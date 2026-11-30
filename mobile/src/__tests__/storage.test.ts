@@ -6,8 +6,7 @@ import {
   getActiveWorkspaceId,
   setActiveWorkspaceId,
   getBaseApiUrl,
-  setBaseApiUrl,
-  DEFAULT_BASE_URL,
+  PRODUCTION_API_URL,
 } from '../services/storage';
 
 jest.mock('expo-secure-store', () => {
@@ -28,9 +27,10 @@ describe('Mobile Secure Storage', () => {
     jest.clearAllMocks();
   });
 
-  it('initializes with default base url and null tokens', async () => {
+  it('initializes with production api url and null tokens', async () => {
     await initStorage();
-    expect(getBaseApiUrl()).toBe(DEFAULT_BASE_URL);
+    expect(getBaseApiUrl()).toBe(PRODUCTION_API_URL);
+    expect(getBaseApiUrl()).toBe('https://stackerstash.com');
   });
 
   it('persists and retrieves auth token', async () => {
@@ -56,10 +56,5 @@ describe('Mobile Secure Storage', () => {
 
     await setActiveWorkspaceId(null);
     expect(getActiveWorkspaceId()).toBeNull();
-  });
-
-  it('persists and strips trailing slash from base url', async () => {
-    await setBaseApiUrl('https://api.stackerstash.com///');
-    expect(getBaseApiUrl()).toBe('https://api.stackerstash.com');
   });
 });

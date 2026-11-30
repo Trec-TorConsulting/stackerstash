@@ -4,12 +4,11 @@ const TOKEN_KEY = 'stackerstash_token';
 const WORKSPACE_ID_KEY = 'stackerstash_workspace_id';
 const BASE_URL_KEY = 'stackerstash_base_url';
 
-// Default production API server. Can be overridden in Settings or Login.
-export const DEFAULT_BASE_URL = 'https://stackerstash.com';
+// Production API Server
+export const PRODUCTION_API_URL = 'https://stackerstash.com';
 
 let cachedToken: string | null = null;
 let cachedWorkspaceId: string | null = null;
-let cachedBaseUrl: string = DEFAULT_BASE_URL;
 let isInitialized = false;
 
 export async function initStorage(): Promise<void> {
@@ -17,10 +16,6 @@ export async function initStorage(): Promise<void> {
   try {
     cachedToken = await SecureStore.getItemAsync(TOKEN_KEY);
     cachedWorkspaceId = await SecureStore.getItemAsync(WORKSPACE_ID_KEY);
-    const storedUrl = await SecureStore.getItemAsync(BASE_URL_KEY);
-    if (storedUrl) {
-      cachedBaseUrl = storedUrl;
-    }
   } catch (err) {
     console.warn('Failed to load secure storage keys:', err);
   } finally {
@@ -63,14 +58,9 @@ export async function setActiveWorkspaceId(workspaceId: string | null): Promise<
 }
 
 export function getBaseApiUrl(): string {
-  return cachedBaseUrl;
+  return PRODUCTION_API_URL;
 }
 
-export async function setBaseApiUrl(url: string): Promise<void> {
-  cachedBaseUrl = url.trim().replace(/\/+$/, '');
-  try {
-    await SecureStore.setItemAsync(BASE_URL_KEY, cachedBaseUrl);
-  } catch (err) {
-    console.warn('Failed to persist base API URL:', err);
-  }
+export async function setBaseApiUrl(_url: string): Promise<void> {
+  // Fixed to production API
 }
