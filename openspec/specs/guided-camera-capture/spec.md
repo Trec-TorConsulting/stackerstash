@@ -20,12 +20,20 @@ The system (PWA and native mobile clients) SHALL provide a live camera viewfinde
 - **WHEN** a user taps the 2x zoom button in the viewfinder
 - **THEN** the camera viewfinder applies 2x zoom smoothly without shifting reticle center
 
+#### Scenario: Category-adaptive shape hints sent to intake
+- **WHEN** photos are captured under circular (coin), card/slab (rect), or currency (note) reticle modes
+- **THEN** the mobile client sends the specific `shape_hint` to the photo upload API with `remove_background=true` so server-side precision cutout activates automatically
+
 ### Requirement: Real-time framing, sharpness, and lighting guidance
 The viewfinder SHALL analyze video frames client-side before capture and display live guidance pills for subject centering, focus sharpness, and lighting exposure.
 
 #### Scenario: Camera detects blur or low light before shutter
 - **WHEN** the live preview frame is excessively blurry or underexposed
 - **THEN** the viewfinder displays a non-intrusive hint (e.g., "Hold steady — focus blurry" or "Move to brighter light") and highlights the reticle amber until quality improves
+
+#### Scenario: Visual edge alignment verification
+- **WHEN** the item is properly centered within the reticle
+- **THEN** the reticle border transitions to a vibrant green indicator signaling optimal framing for high-precision background extraction
 
 ### Requirement: Guided Front and Back capture flow
 The camera flow SHALL guide the user to capture **Front (Obverse)** first, display an auto-cropped local preview when enabled, show a persistent thumbnail of the front capture while framing **Back (Reverse)**, allow 90-degree rotational adjustment during staging review, while allowing single-photo completion for bars or slabs, retaining the normalized uncropped capture for authoritative server-side vault trimming unless the user manually crops or undoes auto-crop.
