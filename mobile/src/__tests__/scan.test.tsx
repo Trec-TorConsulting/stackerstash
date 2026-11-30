@@ -24,6 +24,7 @@ describe('Scan Section Tests', () => {
       defaultOptions: { queries: { retry: false } },
     });
     jest.clearAllMocks();
+    (api.appraiseItem as jest.Mock)?.mockResolvedValue({ id: 'job_123', status: 'PENDING' });
   });
 
   const mockNavigation = {
@@ -48,6 +49,7 @@ describe('Scan Section Tests', () => {
     it('renders captured photo labels and allows submitting with metadata', async () => {
       (api.createItem as jest.Mock).mockResolvedValue({ id: 'item_new_123', name: '1921 Morgan' });
       (api.uploadPhoto as jest.Mock).mockResolvedValue({ id: 'photo_1', is_primary: true });
+      (api.appraiseItem as jest.Mock).mockResolvedValue({ id: 'job_123', status: 'PENDING' });
 
       render(
         <QueryClientProvider client={queryClient}>
@@ -76,6 +78,8 @@ describe('Scan Section Tests', () => {
             title: '1921 Morgan Silver Dollar',
             name: '1921 Morgan Silver Dollar',
             category: 'COIN',
+            intake_source: 'CAMERA',
+            auto_appraise: true,
           })
         );
         expect(api.uploadPhoto).toHaveBeenCalledWith(
@@ -94,6 +98,7 @@ describe('Scan Section Tests', () => {
           'coin',
           true
         );
+        expect(api.appraiseItem).toHaveBeenCalledWith('item_new_123');
       });
     });
 

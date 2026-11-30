@@ -120,6 +120,8 @@ export interface CollectionItem {
   purchase_price?: string | number | null;
   purchase_date?: string | null;
   notes?: string | null;
+  intake_source?: string | null;
+  auto_appraise?: boolean;
   photos: ItemPhoto[];
   primary_photo_url?: string | null;
   primary_thumbnail_url?: string | null;
