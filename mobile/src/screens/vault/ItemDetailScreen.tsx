@@ -10,7 +10,7 @@ import {
   Alert,
 } from 'react-native';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { api, CollectionItem } from '../../services/api';
+import { api, CollectionItem, resolveMediaUrl } from '../../services/api';
 import { Trash2, ShieldCheck, Sparkles, Calendar, DollarSign } from 'lucide-react-native';
 
 export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
@@ -53,20 +53,42 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
     );
   }
 
+  const itemName = item.name || item.title || 'Untitled Item';
+  const rawMarketVal = item.market_value || (item.total_market_value != null ? String(item.total_market_value) : null);
+  const marketValDisplay = rawMarketVal ? (rawMarketVal.startsWith('$') ? rawMarketVal : `$${rawMarketVal}`) : 'Unvalued';
+  const rawMeltVal = item.melt_value || (item.total_melt_value != null ? String(item.total_melt_value) : null);
+  const meltValDisplay = rawMeltVal ? (rawMeltVal.startsWith('$') ? rawMeltVal : `$${rawMeltVal}`) : null;
+
+  const validPhotos = (item.photos || []).filter((p) => p && (p.url || p.image_url || p.thumbnail_url));
+  const fallbackPhoto = resolveMediaUrl(item.primary_photo_url || item.primary_thumbnail_url);
+
   return (
     <ScrollView style={styles.container}>
       {/* Photos Carousel */}
-      {item.photos && item.photos.length > 0 ? (
+      {validPhotos.length > 0 ? (
         <ScrollView horizontal pagingEnabled style={styles.photoCarousel}>
-          {item.photos.map((p) => (
-            <View key={p.id} style={styles.carouselSlide}>
-              <Image source={{ uri: p.image_url }} style={styles.heroImage} />
-              <View style={styles.labelBadge}>
-                <Text style={styles.labelBadgeText}>{p.label}</Text>
+          {validPhotos.map((p) => {
+            const photoUri = resolveMediaUrl(p.url || p.image_url || p.thumbnail_url);
+            return (
+              <View key={p.id} style={styles.carouselSlide}>
+                {photoUri ? (
+                  <Image source={{ uri: photoUri }} style={styles.heroImage} resizeMode="cover" />
+                ) : null}
+                {p.label ? (
+                  <View style={styles.labelBadge}>
+                    <Text style={styles.labelBadgeText}>{p.label}</Text>
+                  </View>
+                ) : null}
               </View>
-            </View>
-          ))}
+            );
+          })}
         </ScrollView>
+      ) : fallbackPhoto ? (
+        <View style={styles.photoCarousel}>
+          <View style={styles.carouselSlide}>
+            <Image source={{ uri: fallbackPhoto }} style={styles.heroImage} resizeMode="cover" />
+          </View>
+        </View>
       ) : (
         <View style={styles.noPhotoBox}>
           <Text style={styles.noPhotoText}>No Photos Uploaded</Text>
@@ -77,7 +99,7 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
       <View style={styles.body}>
         <View style={styles.titleRow}>
           <View style={{ flex: 1 }}>
-            <Text style={styles.name}>{item.name}</Text>
+            <Text style={styles.name}>{itemName}</Text>
             <Text style={styles.category}>{item.category}</Text>
           </View>
           <TouchableOpacity style={styles.deleteButton} onPress={handleDelete}>
@@ -89,14 +111,12 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
         <View style={styles.valuationCard}>
           <View style={styles.valCol}>
             <Text style={styles.valLabel}>Estimated Market Value</Text>
-            <Text style={styles.valValue}>
-              {item.market_value ? `$${item.market_value}` : 'Unvalued'}
-            </Text>
+            <Text style={styles.valValue}>{marketValDisplay}</Text>
           </View>
-          {item.melt_value && (
+          {meltValDisplay && (
             <View style={styles.valCol}>
               <Text style={styles.valLabel}>Melt Value</Text>
-              <Text style={styles.valSubValue}>${item.melt_value}</Text>
+              <Text style={styles.valSubValue}>{meltValDisplay}</Text>
             </View>
           )}
         </View>

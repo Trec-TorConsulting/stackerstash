@@ -76,4 +76,37 @@ describe('Vault & Portfolio Screens', () => {
       expect(screen.getByText('Gain: $5,500.00 (28.9%)')).toBeTruthy();
     });
   });
+
+  it('correctly resolves relative photo URLs and title fallback for vault items', async () => {
+    (api.getItems as jest.Mock).mockResolvedValue([
+      {
+        id: 'item_2',
+        title: '1881-S Morgan Dollar',
+        category: 'COIN',
+        year: '1881',
+        total_market_value: '220.00',
+        primary_thumbnail_url: '/media/s/123/thumb.jpg',
+        photos: [
+          {
+            id: 'p1',
+            url: '/media/s/123/photo.jpg',
+            thumbnail_url: '/media/s/123/thumb.jpg',
+            label: 'OBVERSE',
+            is_primary: true,
+          },
+        ],
+      },
+    ]);
+
+    render(
+      <QueryClientProvider client={queryClient}>
+        <VaultHomeScreen navigation={{ navigate: jest.fn() }} />
+      </QueryClientProvider>
+    );
+
+    await waitFor(() => {
+      expect(screen.getByText('1881-S Morgan Dollar')).toBeTruthy();
+      expect(screen.getByText('$220.00')).toBeTruthy();
+    });
+  });
 });

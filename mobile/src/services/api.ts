@@ -3,7 +3,25 @@ import {
   setAuthToken,
   getActiveWorkspaceId,
   getBaseApiUrl,
+  PRODUCTION_API_URL,
 } from './storage';
+
+export function resolveMediaUrl(url?: string | null): string | undefined {
+  if (!url || typeof url !== 'string') return undefined;
+  const trimmed = url.trim();
+  if (!trimmed) return undefined;
+  if (
+    trimmed.startsWith('http://') ||
+    trimmed.startsWith('https://') ||
+    trimmed.startsWith('file://') ||
+    trimmed.startsWith('data:')
+  ) {
+    return trimmed;
+  }
+  const base = PRODUCTION_API_URL.replace(/\/+$/, '');
+  const path = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+  return `${base}${path}`;
+}
 
 export type WorkspaceRole = 'OWNER' | 'EDITOR' | 'VIEWER';
 
@@ -34,31 +52,40 @@ export interface AuthUser {
 
 export interface ItemPhoto {
   id: string;
-  image_url: string;
+  url?: string;
+  image_url?: string;
   thumbnail_url?: string;
   label: 'OBVERSE' | 'REVERSE' | 'SLAB' | 'OTHER' | string;
   is_primary: boolean;
+  sort_order?: number;
+  width?: number | null;
+  height?: number | null;
   created_at?: string;
 }
 
 export interface CollectionItem {
   id: string;
-  name: string;
+  name?: string;
+  title?: string;
   category: 'COIN' | 'BULLION' | 'CURRENCY' | 'CARD' | string;
-  year?: number | null;
+  year?: number | string | null;
   mint_mark?: string | null;
   denomination?: string | null;
   country?: string | null;
   metal_type?: string | null;
   metal_content_oz?: number | null;
   estimated_grade?: string | null;
+  grade?: string | null;
   market_value?: string | null;
+  total_market_value?: string | number | null;
   melt_value?: string | null;
-  purchase_price?: string | null;
+  total_melt_value?: string | number | null;
+  purchase_price?: string | number | null;
   purchase_date?: string | null;
   notes?: string | null;
   photos: ItemPhoto[];
   primary_photo_url?: string | null;
+  primary_thumbnail_url?: string | null;
   created_at?: string;
   updated_at?: string;
 }

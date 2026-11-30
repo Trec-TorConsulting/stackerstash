@@ -1,4 +1,4 @@
-import { api, apiFetch, ApiError } from '../services/api';
+import { api, apiFetch, ApiError, resolveMediaUrl } from '../services/api';
 import * as storage from '../services/storage';
 
 jest.mock('expo-secure-store', () => ({
@@ -87,5 +87,30 @@ describe('Mobile API Client', () => {
 
     const result = await api.deleteItem('del_123');
     expect(result).toBeUndefined();
+  });
+
+  describe('resolveMediaUrl', () => {
+    it('returns undefined for empty, null, or non-string inputs', () => {
+      expect(resolveMediaUrl(null)).toBeUndefined();
+      expect(resolveMediaUrl(undefined)).toBeUndefined();
+      expect(resolveMediaUrl('')).toBeUndefined();
+      expect(resolveMediaUrl('   ')).toBeUndefined();
+    });
+
+    it('returns absolute http/https/file/data URLs untouched', () => {
+      expect(resolveMediaUrl('https://example.com/photo.jpg')).toBe('https://example.com/photo.jpg');
+      expect(resolveMediaUrl('http://example.com/photo.jpg')).toBe('http://example.com/photo.jpg');
+      expect(resolveMediaUrl('file:///var/mobile/photo.jpg')).toBe('file:///var/mobile/photo.jpg');
+      expect(resolveMediaUrl('data:image/jpeg;base64,abc')).toBe('data:image/jpeg;base64,abc');
+    });
+
+    it('prefixes relative media paths with https://stackerstash.com', () => {
+      expect(resolveMediaUrl('/media/s/123/abc/photo.jpg')).toBe(
+        'https://stackerstash.com/media/s/123/abc/photo.jpg'
+      );
+      expect(resolveMediaUrl('media/s/123/abc/photo.jpg')).toBe(
+        'https://stackerstash.com/media/s/123/abc/photo.jpg'
+      );
+    });
   });
 });
