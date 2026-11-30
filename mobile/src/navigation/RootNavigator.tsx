@@ -26,6 +26,7 @@ function VaultStack() {
         headerStyle: { backgroundColor: '#0B0F19' },
         headerTintColor: '#F8FAFC',
         headerTitleStyle: { fontWeight: '700' },
+        headerBackTitleVisible: false,
       }}
     >
       <VaultStackNav.Screen
@@ -49,6 +50,7 @@ function ScanStack() {
         headerStyle: { backgroundColor: '#0B0F19' },
         headerTintColor: '#F8FAFC',
         headerTitleStyle: { fontWeight: '700' },
+        headerBackTitleVisible: false,
       }}
     >
       <ScanStackNav.Screen
