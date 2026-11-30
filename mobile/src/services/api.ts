@@ -127,6 +127,17 @@ export interface CollectionItem {
   updated_at?: string;
 }
 
+export interface AppraisalJob {
+  id: string;
+  item_id: string;
+  status: 'PENDING' | 'RUNNING' | 'COMPLETED' | 'FAILED';
+  steps: Record<string, string>;
+  error_message: string;
+  created_at: string;
+  completed_at: string | null;
+  item?: CollectionItem | null;
+}
+
 export interface PortfolioSummary {
   total_market_value: string;
   total_melt_value: string;
@@ -322,7 +333,9 @@ export const api = {
     itemId: string,
     fileUri: string,
     label: 'OBVERSE' | 'REVERSE' | 'SLAB' | 'OTHER' = 'OBVERSE',
-    isPrimary = false
+    isPrimary = false,
+    shapeHint?: string,
+    removeBackground = true
   ) => {
     const form = new FormData();
     const filename = fileUri.split('/').pop() || 'photo.jpg';
@@ -331,6 +344,11 @@ export const api = {
     form.append('label', label);
     form.append('is_primary', String(isPrimary));
     form.append('auto_crop', 'true');
+    form.append('remove_background', String(removeBackground));
+    form.append('clean_cutout', String(removeBackground));
+    if (shapeHint) {
+      form.append('shape_hint', shapeHint);
+    }
 
     return apiFetch<ItemPhoto>(`/catalog/items/${itemId}/photos`, {
       method: 'POST',
@@ -344,6 +362,14 @@ export const api = {
     }),
 
   // Valuation & Analytics
+  appraiseItem: (id: string) =>
+    apiFetch<AppraisalJob>(`/valuation/items/${id}/appraise`, {
+      method: 'POST',
+    }),
+
+  getAppraisalJob: (jobId: string) =>
+    apiFetch<AppraisalJob>(`/valuation/jobs/${jobId}`),
+
   getSummary: () => apiFetch<PortfolioSummary>('/analytics/summary'),
 
   refreshSpots: () =>

@@ -580,3 +580,33 @@ def test_image_processing_floodfill_grabcut_coin_slab_rect_and_forensics():
         assert "exif" not in thumb_opened.info
 
 
+def test_process_item_image_remove_background_produces_clean_circular_alpha():
+    img = _carbon_fiber_mat(600, 600)
+    draw = ImageDraw.Draw(img)
+    # Centered silver coin of radius 140 (diameter 280)
+    draw.ellipse((160, 160, 440, 440), fill=(210, 212, 216), outline=(140, 142, 148), width=4)
+    draw.ellipse((185, 185, 415, 415), outline=(170, 172, 176), width=2)
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+
+    proc_bytes, w, h, ext = process_item_image(
+        buf.getvalue(),
+        clean_cutout=True,
+        enhance=False,
+        shape_hint="coin",
+    )
+    assert ext == "png"
+    with Image.open(io.BytesIO(proc_bytes)) as opened:
+        assert opened.mode == "RGBA"
+        arr = np.array(opened)
+        # Corner pixels outside the coin (0,0) must have alpha == 0 (fully transparent)
+        assert arr[0, 0, 3] == 0
+        assert arr[0, -1, 3] == 0
+        assert arr[-1, 0, 3] == 0
+        assert arr[-1, -1, 3] == 0
+        # Center of the coin must be opaque (alpha == 255)
+        cy, cx = h // 2, w // 2
+        assert arr[cy, cx, 3] == 255
+
+
+

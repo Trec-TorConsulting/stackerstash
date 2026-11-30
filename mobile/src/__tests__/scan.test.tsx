@@ -82,13 +82,17 @@ describe('Scan Section Tests', () => {
           'item_new_123',
           'file:///path/obverse.jpg',
           'OBVERSE',
+          true,
+          'coin',
           true
         );
         expect(api.uploadPhoto).toHaveBeenCalledWith(
           'item_new_123',
           'file:///path/reverse.jpg',
           'REVERSE',
-          false
+          false,
+          'coin',
+          true
         );
       });
     });
@@ -150,6 +154,8 @@ describe('Scan Section Tests', () => {
           'item_swapped_1',
           'file:///path/reverse.jpg',
           'OBVERSE',
+          true,
+          'coin',
           true
         );
       });
@@ -312,6 +318,8 @@ describe('Scan Section Tests', () => {
           'item_resilient_123',
           'file:///path/obverse.jpg',
           'OBVERSE',
+          true,
+          'coin',
           true
         );
       });

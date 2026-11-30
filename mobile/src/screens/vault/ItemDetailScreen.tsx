@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -8,10 +8,14 @@ import {
   ActivityIndicator,
   TouchableOpacity,
   Alert,
+  Modal,
+  Dimensions,
 } from 'react-native';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { api, CollectionItem, resolveMediaUrl } from '../../services/api';
-import { Trash2, ShieldCheck, Sparkles, Calendar, DollarSign } from 'lucide-react-native';
+import { api, CollectionItem, resolveMediaUrl, ItemPhoto } from '../../services/api';
+import { Trash2, ShieldCheck, Sparkles, Calendar, DollarSign, X } from 'lucide-react-native';
+
+const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
 
 export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
   route,
@@ -19,6 +23,11 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
 }) => {
   const { id } = route.params;
   const queryClient = useQueryClient();
+
+  const [lightboxVisible, setLightboxVisible] = useState(false);
+  const [activePhotoIndex, setActivePhotoIndex] = useState(0);
+  const [isAppraising, setIsAppraising] = useState(false);
+  const [appraisalStep, setAppraisalStep] = useState<string | null>(null);
 
   const { data: item, isLoading } = useQuery<CollectionItem>({
     queryKey: ['item', id],
@@ -45,6 +54,55 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
     ]);
   };
 
+  const handleAppraise = async () => {
+    if (isAppraising) return;
+    setIsAppraising(true);
+    setAppraisalStep('Requesting valuation...');
+    try {
+      const job = await api.appraiseItem(id);
+      let currentJob = job;
+      let pollCount = 0;
+      while (
+        (currentJob.status === 'PENDING' || currentJob.status === 'RUNNING') &&
+        pollCount < 30
+      ) {
+        await new Promise((r) => setTimeout(r, 1200));
+        pollCount++;
+        currentJob = await api.getAppraisalJob(job.id);
+        if (currentJob.steps) {
+          const activeStep = Object.entries(currentJob.steps).find(
+            ([, s]) => s === 'RUNNING'
+          );
+          if (activeStep) {
+            setAppraisalStep(`Evaluating: ${activeStep[0].replace(/_/g, ' ').toLowerCase()}...`);
+          }
+        }
+      }
+      if (currentJob.status === 'COMPLETED') {
+        setAppraisalStep('Appraisal completed!');
+        queryClient.invalidateQueries({ queryKey: ['item', id] });
+        queryClient.invalidateQueries({ queryKey: ['items'] });
+        queryClient.invalidateQueries({ queryKey: ['summary'] });
+        setTimeout(() => {
+          setAppraisalStep(null);
+          setIsAppraising(false);
+        }, 1500);
+      } else {
+        setAppraisalStep(currentJob.error_message || 'Appraisal failed');
+        setTimeout(() => {
+          setAppraisalStep(null);
+          setIsAppraising(false);
+        }, 2500);
+      }
+    } catch (err: any) {
+      setAppraisalStep(err?.message || 'Failed to start appraisal');
+      setTimeout(() => {
+        setAppraisalStep(null);
+        setIsAppraising(false);
+      }, 2500);
+    }
+  };
+
   if (isLoading || !item) {
     return (
       <View style={styles.center}>
@@ -62,15 +120,36 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
   const validPhotos = (item.photos || []).filter((p) => p && (p.url || p.image_url || p.thumbnail_url));
   const fallbackPhoto = resolveMediaUrl(item.primary_photo_url || item.primary_thumbnail_url);
 
+  const allPhotos: Array<{ id: string; uri: string; label?: string }> = validPhotos.length > 0
+    ? validPhotos.map((p, idx) => ({
+        id: p.id || `p_${idx}`,
+        uri: resolveMediaUrl(p.url || p.image_url || p.thumbnail_url) || '',
+        label: p.label,
+      }))
+    : fallbackPhoto
+    ? [{ id: 'fallback', uri: fallbackPhoto, label: 'PRIMARY' }]
+    : [];
+
+  const currentLightboxPhoto = allPhotos[activePhotoIndex] || allPhotos[0];
+
   return (
     <ScrollView style={styles.container}>
       {/* Photos Carousel */}
       {validPhotos.length > 0 ? (
         <ScrollView horizontal pagingEnabled style={styles.photoCarousel}>
-          {validPhotos.map((p) => {
+          {validPhotos.map((p, idx) => {
             const photoUri = resolveMediaUrl(p.url || p.image_url || p.thumbnail_url);
             return (
-              <View key={p.id} style={styles.carouselSlide}>
+              <TouchableOpacity
+                key={p.id || idx}
+                style={styles.carouselSlide}
+                activeOpacity={0.9}
+                onPress={() => {
+                  setActivePhotoIndex(idx);
+                  setLightboxVisible(true);
+                }}
+                testID={`photo-slide-${idx}`}
+              >
                 {photoUri ? (
                   <Image source={{ uri: photoUri }} style={styles.heroImage} resizeMode="cover" />
                 ) : null}
@@ -79,15 +158,23 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
                     <Text style={styles.labelBadgeText}>{p.label}</Text>
                   </View>
                 ) : null}
-              </View>
+              </TouchableOpacity>
             );
           })}
         </ScrollView>
       ) : fallbackPhoto ? (
         <View style={styles.photoCarousel}>
-          <View style={styles.carouselSlide}>
+          <TouchableOpacity
+            style={styles.carouselSlide}
+            activeOpacity={0.9}
+            onPress={() => {
+              setActivePhotoIndex(0);
+              setLightboxVisible(true);
+            }}
+            testID="photo-slide-fallback"
+          >
             <Image source={{ uri: fallbackPhoto }} style={styles.heroImage} resizeMode="cover" />
-          </View>
+          </TouchableOpacity>
         </View>
       ) : (
         <View style={styles.noPhotoBox}>
@@ -107,7 +194,7 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
           </TouchableOpacity>
         </View>
 
-        {/* Valuation Card */}
+        {/* Valuation Card with Appraise Trigger */}
         <View style={styles.valuationCard}>
           <View style={styles.valCol}>
             <Text style={styles.valLabel}>Estimated Market Value</Text>
@@ -119,7 +206,31 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
               <Text style={styles.valSubValue}>{meltValDisplay}</Text>
             </View>
           )}
+
+          <TouchableOpacity
+            style={[styles.appraiseButton, isAppraising && styles.appraiseButtonDisabled]}
+            onPress={handleAppraise}
+            disabled={isAppraising}
+            testID="appraise-button"
+          >
+            {isAppraising ? (
+              <ActivityIndicator size="small" color="#F59E0B" />
+            ) : (
+              <Sparkles color="#F59E0B" size={16} />
+            )}
+            <Text style={styles.appraiseButtonText}>
+              {isAppraising ? 'Appraising...' : 'Appraise Value'}
+            </Text>
+          </TouchableOpacity>
         </View>
+
+        {/* Live Appraisal Progress Banner */}
+        {appraisalStep && (
+          <View style={styles.appraisalBanner} testID="appraisal-progress-banner">
+            <ActivityIndicator size="small" color="#F59E0B" style={{ marginRight: 8 }} />
+            <Text style={styles.appraisalBannerText}>{appraisalStep}</Text>
+          </View>
+        )}
 
         {/* Specifications Table */}
         <Text style={styles.sectionHeader}>SPECIFICATIONS</Text>
@@ -190,6 +301,77 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
           </>
         )}
       </View>
+
+      {/* Full-Screen Interactive Lightbox Modal */}
+      <Modal
+        visible={lightboxVisible}
+        transparent={false}
+        animationType="fade"
+        onRequestClose={() => setLightboxVisible(false)}
+        testID="photo-lightbox-modal"
+      >
+        <View style={styles.lightboxContainer}>
+          {/* Header with counter and close button */}
+          <View style={styles.lightboxHeader}>
+            <Text style={styles.lightboxCounter}>
+              {allPhotos.length > 1 ? `${activePhotoIndex + 1} / ${allPhotos.length}` : ''}
+            </Text>
+            <TouchableOpacity
+              style={styles.lightboxCloseButton}
+              onPress={() => setLightboxVisible(false)}
+              testID="lightbox-close-button"
+            >
+              <X color="#F8FAFC" size={24} />
+            </TouchableOpacity>
+          </View>
+
+          {/* Native UIScrollView Zoom Container */}
+          <ScrollView
+            style={styles.lightboxScroll}
+            contentContainerStyle={styles.lightboxScrollContent}
+            maximumZoomScale={4}
+            minimumZoomScale={1}
+            showsHorizontalScrollIndicator={false}
+            showsVerticalScrollIndicator={false}
+            centerContent
+          >
+            {currentLightboxPhoto?.uri ? (
+              <Image
+                source={{ uri: currentLightboxPhoto.uri }}
+                style={styles.lightboxImage}
+                resizeMode="contain"
+                testID="lightbox-active-image"
+              />
+            ) : null}
+          </ScrollView>
+
+          {/* Photo label / thumb switch pills */}
+          {allPhotos.length > 1 && (
+            <View style={styles.lightboxThumbRow}>
+              {allPhotos.map((p, idx) => (
+                <TouchableOpacity
+                  key={p.id || idx}
+                  style={[
+                    styles.lightboxThumbPill,
+                    activePhotoIndex === idx && styles.lightboxThumbPillActive,
+                  ]}
+                  onPress={() => setActivePhotoIndex(idx)}
+                  testID={`lightbox-pill-${idx}`}
+                >
+                  <Text
+                    style={[
+                      styles.lightboxThumbText,
+                      activePhotoIndex === idx && styles.lightboxThumbTextActive,
+                    ]}
+                  >
+                    {p.label || `Photo ${idx + 1}`}
+                  </Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+          )}
+        </View>
+      </Modal>
     </ScrollView>
   );
 };
@@ -273,12 +455,15 @@ const styles = StyleSheet.create({
     padding: 16,
     borderWidth: 1,
     borderColor: '#1E293B',
-    marginBottom: 24,
+    marginBottom: 16,
     flexDirection: 'row',
+    flexWrap: 'wrap',
     justifyContent: 'space-between',
+    alignItems: 'center',
+    gap: 12,
   },
   valCol: {
-    flex: 1,
+    minWidth: 120,
   },
   valLabel: {
     color: '#94A3B8',
@@ -294,6 +479,41 @@ const styles = StyleSheet.create({
     color: '#F59E0B',
     fontSize: 18,
     fontWeight: '700',
+  },
+  appraiseButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#F59E0B20',
+    borderColor: '#F59E0B40',
+    borderWidth: 1,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: 8,
+    gap: 6,
+  },
+  appraiseButtonDisabled: {
+    opacity: 0.7,
+  },
+  appraiseButtonText: {
+    color: '#F59E0B',
+    fontSize: 13,
+    fontWeight: '700',
+  },
+  appraisalBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#1E293B',
+    borderColor: '#F59E0B',
+    borderWidth: 1,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    borderRadius: 10,
+    marginBottom: 20,
+  },
+  appraisalBannerText: {
+    color: '#F8FAFC',
+    fontSize: 13,
+    fontWeight: '500',
   },
   sectionHeader: {
     color: '#94A3B8',
@@ -335,5 +555,70 @@ const styles = StyleSheet.create({
     color: '#E2E8F0',
     fontSize: 14,
     lineHeight: 20,
+  },
+  lightboxContainer: {
+    flex: 1,
+    backgroundColor: '#000000',
+    position: 'relative',
+  },
+  lightboxHeader: {
+    position: 'absolute',
+    top: 50,
+    left: 16,
+    right: 16,
+    zIndex: 10,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  lightboxCounter: {
+    color: '#F8FAFC',
+    fontSize: 14,
+    fontWeight: '600',
+  },
+  lightboxCloseButton: {
+    padding: 8,
+    borderRadius: 20,
+    backgroundColor: '#1E293B80',
+  },
+  lightboxScroll: {
+    flex: 1,
+  },
+  lightboxScrollContent: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  lightboxImage: {
+    width: SCREEN_WIDTH,
+    height: SCREEN_HEIGHT * 0.75,
+  },
+  lightboxThumbRow: {
+    position: 'absolute',
+    bottom: 40,
+    left: 0,
+    right: 0,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    gap: 10,
+    zIndex: 10,
+  },
+  lightboxThumbPill: {
+    backgroundColor: '#1E293B90',
+    paddingHorizontal: 14,
+    paddingVertical: 6,
+    borderRadius: 20,
+  },
+  lightboxThumbPillActive: {
+    backgroundColor: '#F59E0B',
+  },
+  lightboxThumbText: {
+    color: '#94A3B8',
+    fontSize: 12,
+    fontWeight: '600',
+  },
+  lightboxThumbTextActive: {
+    color: '#000000',
+    fontWeight: '700',
   },
 });

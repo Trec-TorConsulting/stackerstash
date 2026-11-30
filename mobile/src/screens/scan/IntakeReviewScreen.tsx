@@ -227,16 +227,22 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
         setCreatedItemId(itemId);
       }
 
+      const shapeHint = isGraded || category === 'SLAB' || category === 'CARD'
+        ? 'rect'
+        : category === 'PAPER'
+        ? 'note'
+        : 'coin';
+
       // 2. Upload Obverse photo
       if (obverseUri) {
         setUploadStatus('uploading_obverse');
-        await api.uploadPhoto(itemId, obverseUri, 'OBVERSE', true);
+        await api.uploadPhoto(itemId, obverseUri, 'OBVERSE', true, shapeHint, true);
       }
 
       // 3. Upload Reverse photo
       if (reverseUri) {
         setUploadStatus('uploading_reverse');
-        await api.uploadPhoto(itemId, reverseUri, 'REVERSE', false);
+        await api.uploadPhoto(itemId, reverseUri, 'REVERSE', false, shapeHint, true);
       }
 
       setUploadStatus('success');

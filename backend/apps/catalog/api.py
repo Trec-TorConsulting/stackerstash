@@ -1253,12 +1253,16 @@ def upload_item_photo(
     label: str = Form(ItemPhoto.Label.OBVERSE),
     is_primary: bool = Form(False),
     auto_crop: bool = Form(True),
+    remove_background: bool = Form(False),
+    clean_cutout: bool = Form(False),
+    shape_hint: str | None = Form(None),
 ):
     """
     Upload a photo. When ``auto_crop`` is true (default) the server detects the
-    item's edges and crops to them (rectangle crop only, no background removal).
-    Clients send ``auto_crop=false`` when they have already cropped the photo or
-    the user explicitly chose the framing.
+    item's edges and crops to them. When ``remove_background`` or ``clean_cutout``
+    is true, the server extracts a clean, transparent cutout (circular for coins,
+    rectangular for slabs/notes). Clients send ``auto_crop=false`` when they
+    have already cropped the photo.
     """
     require_editor(request)
     item = get_object_or_404(CollectionItem, id=item_id, workspace=request.workspace)
@@ -1279,11 +1283,11 @@ def upload_item_photo(
     try:
         with Image.open(io.BytesIO(raw_bytes)) as img:
             img.verify()
-        shape_hint = _item_shape_hint(item, label)
-        if shape_hint is None and label in _RECTANGULAR_DOCUMENT_LABELS:
+        effective_shape_hint = shape_hint or _item_shape_hint(item, label)
+        if effective_shape_hint is None and label in _RECTANGULAR_DOCUMENT_LABELS:
             # Receipts, slab labels and assay cards are flat documents: crop to the
             # sheet's edges, never to a coin printed or pictured on them.
-            shape_hint = "rect"
+            effective_shape_hint = "rect"
         target_size: tuple[int, int] | None = None
         if auto_crop and label in (ItemPhoto.Label.OBVERSE, ItemPhoto.Label.REVERSE):
             sibling_label = (
@@ -1297,11 +1301,12 @@ def upload_item_photo(
             )
             if sibling and sibling.width and sibling.height:
                 target_size = (sibling.width, sibling.height)
+        do_clean_cutout = bool(remove_background or clean_cutout)
         processed_bytes, width, height, ext = process_item_image(
             raw_bytes,
-            remove_background=False,
+            clean_cutout=do_clean_cutout,
             enhance=True,
-            shape_hint=shape_hint,
+            shape_hint=effective_shape_hint,
             auto_crop=auto_crop,
             target_size=target_size,
         )

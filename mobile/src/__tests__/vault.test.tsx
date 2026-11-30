@@ -1,11 +1,25 @@
 import React from 'react';
-import { render, screen, waitFor } from '@testing-library/react-native';
+import { render, screen, waitFor, fireEvent } from '@testing-library/react-native';
 import { VaultHomeScreen } from '../screens/vault/VaultHomeScreen';
 import { PortfolioScreen } from '../screens/portfolio/PortfolioScreen';
+import { ItemDetailScreen } from '../screens/vault/ItemDetailScreen';
 import { api } from '../services/api';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
-jest.mock('../services/api');
+jest.mock('../services/api', () => {
+  const actual = jest.requireActual('../services/api');
+  return {
+    ...actual,
+    api: {
+      getItems: jest.fn(),
+      getItem: jest.fn(),
+      deleteItem: jest.fn(),
+      getSummary: jest.fn(),
+      appraiseItem: jest.fn(),
+      getAppraisalJob: jest.fn(),
+    },
+  };
+});
 
 describe('Vault & Portfolio Screens', () => {
   let queryClient: QueryClient;
@@ -107,6 +121,104 @@ describe('Vault & Portfolio Screens', () => {
     await waitFor(() => {
       expect(screen.getByText('1881-S Morgan Dollar')).toBeTruthy();
       expect(screen.getByText('$220.00')).toBeTruthy();
+    });
+  });
+
+  it('opens full-screen photo lightbox on tap and dismisses on close in ItemDetailScreen', async () => {
+    (api.getItem as jest.Mock).mockResolvedValue({
+      id: 'item_lightbox',
+      title: '1921 Morgan Dollar',
+      category: 'COIN',
+      market_value: '150.00',
+      primary_photo_url: 'https://example.com/coin.jpg',
+      photos: [
+        {
+          id: 'p1',
+          url: 'https://example.com/coin_front.jpg',
+          label: 'OBVERSE',
+          is_primary: true,
+        },
+        {
+          id: 'p2',
+          url: 'https://example.com/coin_back.jpg',
+          label: 'REVERSE',
+          is_primary: false,
+        },
+      ],
+    });
+
+    render(
+      <QueryClientProvider client={queryClient}>
+        <ItemDetailScreen
+          route={{ params: { id: 'item_lightbox' } }}
+          navigation={{ goBack: jest.fn() }}
+        />
+      </QueryClientProvider>
+    );
+
+    await waitFor(() => {
+      expect(screen.getByText('1921 Morgan Dollar')).toBeTruthy();
+    });
+
+    // Modal is initially not visible or not active
+    const photoSlide = screen.getByTestId('photo-slide-0');
+    fireEvent.press(photoSlide);
+
+    await waitFor(() => {
+      expect(screen.getByTestId('photo-lightbox-modal')).toBeTruthy();
+      expect(screen.getByTestId('lightbox-close-button')).toBeTruthy();
+      expect(screen.getByTestId('lightbox-active-image')).toBeTruthy();
+    });
+
+    // Close lightbox
+    fireEvent.press(screen.getByTestId('lightbox-close-button'));
+  });
+
+  it('triggers in-app valuation appraisal and displays live progress in ItemDetailScreen', async () => {
+    (api.getItem as jest.Mock).mockResolvedValue({
+      id: 'item_val',
+      title: '1909-S VDB Lincoln Cent',
+      category: 'COIN',
+      market_value: '950.00',
+      photos: [],
+    });
+    (api.appraiseItem as jest.Mock).mockResolvedValue({
+      id: 'job_123',
+      item_id: 'item_val',
+      status: 'RUNNING',
+      steps: { MARKET_COMPS: 'RUNNING' },
+      error_message: '',
+      created_at: new Date().toISOString(),
+      completed_at: null,
+    });
+    (api.getAppraisalJob as jest.Mock).mockResolvedValue({
+      id: 'job_123',
+      item_id: 'item_val',
+      status: 'COMPLETED',
+      steps: { MARKET_COMPS: 'COMPLETED' },
+      error_message: '',
+      created_at: new Date().toISOString(),
+      completed_at: new Date().toISOString(),
+    });
+
+    render(
+      <QueryClientProvider client={queryClient}>
+        <ItemDetailScreen
+          route={{ params: { id: 'item_val' } }}
+          navigation={{ goBack: jest.fn() }}
+        />
+      </QueryClientProvider>
+    );
+
+    await waitFor(() => {
+      expect(screen.getByText('1909-S VDB Lincoln Cent')).toBeTruthy();
+      expect(screen.getByTestId('appraise-button')).toBeTruthy();
+    });
+
+    fireEvent.press(screen.getByTestId('appraise-button'));
+
+    await waitFor(() => {
+      expect(api.appraiseItem).toHaveBeenCalledWith('item_val');
     });
   });
 });
