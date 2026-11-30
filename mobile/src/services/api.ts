@@ -120,7 +120,9 @@ export class ApiError extends Error {
 
 export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
   const baseUrl = getBaseApiUrl();
-  const url = `${baseUrl}${path.startsWith('/') ? path : `/${path}`}`;
+  const normalizedPath = path.startsWith('/') ? path : `/${path}`;
+  const apiPrefix = normalizedPath.startsWith('/api/') ? '' : '/api/v1';
+  const url = `${baseUrl}${apiPrefix}${normalizedPath}`;
   const headers = new Headers(init.headers);
 
   if (!headers.has('Accept')) {

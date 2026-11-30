@@ -34,7 +34,7 @@ describe('Mobile API Client', () => {
     const result = await api.getItem('item_1');
 
     expect(globalThis.fetch).toHaveBeenCalledWith(
-      'https://api.test.com/catalog/items/item_1',
+      'https://api.test.com/api/v1/catalog/items/item_1',
       expect.objectContaining({
         headers: expect.any(Headers),
       })
@@ -72,7 +72,7 @@ describe('Mobile API Client', () => {
     await api.getItems({ category: 'COIN', search: 'Silver' });
 
     expect(globalThis.fetch).toHaveBeenCalledWith(
-      'https://api.test.com/catalog/items?category=COIN&search=Silver',
+      'https://api.test.com/api/v1/catalog/items?category=COIN&search=Silver',
       expect.anything()
     );
   });
