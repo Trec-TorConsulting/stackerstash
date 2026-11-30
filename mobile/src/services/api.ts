@@ -1,0 +1,280 @@
+import {
+  getAuthToken,
+  setAuthToken,
+  getActiveWorkspaceId,
+  getBaseApiUrl,
+} from './storage';
+
+export type WorkspaceRole = 'OWNER' | 'EDITOR' | 'VIEWER';
+
+export interface UserWorkspace {
+  id: string;
+  name: string;
+  slug: string;
+  description?: string;
+  default_currency: string;
+  auto_sort_enabled?: boolean;
+  is_default?: boolean;
+  item_count?: number;
+  total_market_value?: string;
+  role?: WorkspaceRole;
+  is_shared?: boolean;
+  owner_email?: string;
+}
+
+export interface AuthUser {
+  id: string;
+  email: string;
+  display_name: string;
+  is_staff: boolean;
+  is_superuser: boolean;
+  workspace: UserWorkspace;
+  workspaces?: UserWorkspace[];
+}
+
+export interface ItemPhoto {
+  id: string;
+  image_url: string;
+  thumbnail_url?: string;
+  label: 'OBVERSE' | 'REVERSE' | 'SLAB' | 'OTHER' | string;
+  is_primary: boolean;
+  created_at?: string;
+}
+
+export interface CollectionItem {
+  id: string;
+  name: string;
+  category: 'COIN' | 'BULLION' | 'CURRENCY' | 'CARD' | string;
+  year?: number | null;
+  mint_mark?: string | null;
+  denomination?: string | null;
+  country?: string | null;
+  metal_type?: string | null;
+  metal_content_oz?: number | null;
+  estimated_grade?: string | null;
+  market_value?: string | null;
+  melt_value?: string | null;
+  purchase_price?: string | null;
+  purchase_date?: string | null;
+  notes?: string | null;
+  photos: ItemPhoto[];
+  primary_photo_url?: string | null;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface PortfolioSummary {
+  total_market_value: string;
+  total_melt_value: string;
+  total_cost_basis: string;
+  total_gain_loss: string;
+  total_gain_loss_pct: string;
+  total_items: number;
+  currency: string;
+  spot_prices: {
+    gold?: string;
+    silver?: string;
+    platinum?: string;
+    palladium?: string;
+    last_updated?: string;
+  };
+  asset_breakdown: Array<{
+    category: string;
+    count: number;
+    value: string;
+    percentage: number;
+  }>;
+}
+
+export interface VisionIdentifyCandidate {
+  name: string;
+  category: string;
+  year?: number;
+  mint_mark?: string;
+  denomination?: string;
+  confidence: number;
+  description?: string;
+  specifications?: Record<string, unknown>;
+}
+
+export interface VisionIdentifyResponse {
+  candidates: VisionIdentifyCandidate[];
+  detected_text?: string;
+  detected_shape?: string;
+  confidence: number;
+}
+
+export class ApiError extends Error {
+  status: number;
+  code?: string;
+  details?: unknown;
+
+  constructor(message: string, status: number, code?: string, details?: unknown) {
+    super(message);
+    this.name = 'ApiError';
+    this.status = status;
+    this.code = code;
+    this.details = details;
+  }
+}
+
+export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const baseUrl = getBaseApiUrl();
+  const url = `${baseUrl}${path.startsWith('/') ? path : `/${path}`}`;
+  const headers = new Headers(init.headers);
+
+  if (!headers.has('Accept')) {
+    headers.set('Accept', 'application/json');
+  }
+
+  const token = getAuthToken();
+  if (token && !headers.has('Authorization')) {
+    headers.set('Authorization', `Bearer ${token}`);
+  }
+
+  const workspaceId = getActiveWorkspaceId();
+  if (workspaceId && !headers.has('X-Workspace-Id')) {
+    headers.set('X-Workspace-Id', workspaceId);
+  }
+
+  if (
+    init.body &&
+    !(init.body instanceof FormData) &&
+    !headers.has('Content-Type')
+  ) {
+    headers.set('Content-Type', 'application/json');
+  }
+
+  const resp = await fetch(url, { ...init, headers });
+
+  if (resp.status === 401) {
+    await setAuthToken(null);
+    throw new ApiError('Unauthorized. Please log in again.', 401, 'UNAUTHORIZED');
+  }
+
+  if (!resp.ok) {
+    let errMessage = `API error ${resp.status}`;
+    let errCode: string | undefined;
+    let errData: unknown;
+    try {
+      errData = await resp.json();
+      if (typeof errData === 'object' && errData !== null) {
+        const d = errData as Record<string, unknown>;
+        errMessage = (d.detail || d.message || d.error || errMessage) as string;
+        errCode = d.code as string | undefined;
+      }
+    } catch {
+      // Non-JSON response
+    }
+    throw new ApiError(errMessage, resp.status, errCode, errData);
+  }
+
+  if (resp.status === 204) {
+    return undefined as unknown as T;
+  }
+
+  return resp.json() as Promise<T>;
+}
+
+export const api = {
+  // Auth
+  register: (payload: { email: string; password: string; display_name?: string }) =>
+    apiFetch<{ access_token: string; user: AuthUser }>('/auth/register', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  login: (payload: { email: string; password: string }) =>
+    apiFetch<{ access_token: string; user: AuthUser }>('/auth/login', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  me: () => apiFetch<AuthUser>('/auth/me'),
+
+  getWorkspaces: () => apiFetch<UserWorkspace[]>('/auth/workspaces'),
+
+  createWorkspace: (payload: { name: string; default_currency?: string }) =>
+    apiFetch<UserWorkspace>('/auth/workspaces', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  // Catalog / Items
+  getItems: (params: Record<string, string> = {}) => {
+    const qs = new URLSearchParams(
+      Object.entries(params).filter(([, v]) => v !== '' && v !== undefined)
+    ).toString();
+    return apiFetch<CollectionItem[]>(`/catalog/items${qs ? `?${qs}` : ''}`);
+  },
+
+  getItem: (id: string) => apiFetch<CollectionItem>(`/catalog/items/${id}`),
+
+  createItem: (payload: Partial<CollectionItem>) =>
+    apiFetch<CollectionItem>('/catalog/items', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  updateItem: (id: string, payload: Partial<CollectionItem>) =>
+    apiFetch<CollectionItem>(`/catalog/items/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify(payload),
+    }),
+
+  deleteItem: (id: string) =>
+    apiFetch<void>(`/catalog/items/${id}`, { method: 'DELETE' }),
+
+  uploadPhoto: (
+    itemId: string,
+    fileUri: string,
+    label: 'OBVERSE' | 'REVERSE' | 'SLAB' | 'OTHER' = 'OBVERSE',
+    isPrimary = false
+  ) => {
+    const form = new FormData();
+    const filename = fileUri.split('/').pop() || 'photo.jpg';
+    form.append('file', {
+      uri: fileUri,
+      name: filename,
+      type: 'image/jpeg',
+    } as unknown as Blob);
+    form.append('label', label);
+    form.append('is_primary', String(isPrimary));
+    form.append('auto_crop', 'true');
+
+    return apiFetch<ItemPhoto>(`/catalog/items/${itemId}/photos`, {
+      method: 'POST',
+      body: form,
+    });
+  },
+
+  deletePhoto: (itemId: string, photoId: string) =>
+    apiFetch<void>(`/catalog/items/${itemId}/photos/${photoId}`, {
+      method: 'DELETE',
+    }),
+
+  // Valuation & Analytics
+  getSummary: () => apiFetch<PortfolioSummary>('/analytics/summary'),
+
+  refreshSpots: () =>
+    apiFetch<Record<string, string>>('/valuation/spots/refresh', {
+      method: 'POST',
+    }),
+
+  // Vision
+  identifyImages: (fileUris: string[], intakeMode = 'camera') => {
+    const form = new FormData();
+    fileUris.forEach((uri, idx) => {
+      form.append('files', {
+        uri,
+        name: `scan_${idx}.jpg`,
+        type: 'image/jpeg',
+      } as unknown as Blob);
+    });
+    form.append('intake_mode', intakeMode);
+    return apiFetch<VisionIdentifyResponse>('/vision/identify', {
+      method: 'POST',
+      body: form,
+    });
+  },
+};

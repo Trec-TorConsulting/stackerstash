@@ -1,0 +1,91 @@
+# Stackers Stash Mobile (iOS & Android)
+
+Native companion and full collection client for **Stackers Stash**, built with **Expo SDK 58** and **React Native**.
+
+---
+
+## Features
+
+- **CoinSnap-Style Native Camera Viewfinder:**
+  - Real-time top-down shape contour detection with adaptive reticles for **Coins/Rounds** (circles), **Banknotes/Goldbacks** (elongated rectangles), **Slabs/Bars**, and **Trading Cards**.
+  - Auto-snap stability tracker (locks framing for 300ms and triggers high-resolution shutter automatically).
+  - Tactile native haptic feedback (`expo-haptics`).
+  - Torch / flashlight toggle and hardware camera mode controls.
+  - Guided two-sided intake flow (**Front/Obverse** $\rightarrow$ **Back/Reverse**).
+- **AI Smart Attribution & Intake Staging:**
+  - Fast client-side review before vault ingestion.
+  - Multi-image multipart upload to `/catalog/items/<id>/photos`.
+  - Machine vision recognition integration via `/vision/identify`.
+- **API-First Integration:**
+  - Direct communication with the Django REST API backend (`/auth/...`, `/catalog/...`, `/analytics/...`, `/valuation/...`).
+  - Hardware-backed session persistence via iOS Keychain / Android Keystore (`expo-secure-store`).
+  - Seamless multi-workspace / vault switching with automatic `X-Workspace-Id` header injection.
+- **Full Vault & Portfolio Dashboard:**
+  - Real-time search and category filtering (Coins, Bullion, Currency, Cards).
+  - Item detail inspection with high-resolution photo galleries and specifications.
+  - Total vault valuation, gain/loss metrics, asset allocation breakdowns, and live Gold/Silver/Platinum/Palladium spot prices.
+
+---
+
+## Local Development & iPhone Testing ($0 Cost with Free Apple ID)
+
+You do **not** need a paid \$99/year Apple Developer account to run and test this app on your physical iPhone.
+
+### Step 1: Open the Native iOS Workspace in Xcode
+1. Open the project in Xcode:
+   ```bash
+   open mobile/ios/StackersStash.xcworkspace
+   ```
+2. In Xcode, navigate to **Xcode $\rightarrow$ Settings $\rightarrow$ Accounts** and add your free personal Apple ID.
+
+### Step 2: Configure Code Signing
+1. In Xcode's project navigator, select the top-level **StackersStash** project.
+2. Under the **Signing & Capabilities** tab:
+   - Check **Automatically manage signing**.
+   - Under **Team**, select your **Personal Team** (`Your Name (Personal Team)`).
+   - Bundle Identifier defaults to `com.stackerstash.mobile` (or append a unique suffix if prompted by Xcode).
+
+### Step 3: Run on Physical iPhone (Over Wi-Fi or USB)
+1. Plug your iPhone into your Mac via USB and tap **Trust This Computer**.
+2. In Xcode, open **Window $\rightarrow$ Devices and Simulators** (`Cmd + Shift + 2`).
+3. Select your iPhone in the left sidebar and check **Connect via network**. You can now unplug the cable!
+4. Ensure **Developer Mode** is turned on on your iPhone (**Settings $\rightarrow$ Privacy & Security $\rightarrow$ Developer Mode**).
+5. In Xcode's top toolbar, select your iPhone as the target device and click **Run** (or `Cmd + R`).
+6. Alternatively, from the terminal:
+   ```bash
+   cd mobile
+   npx expo run:ios --device
+   ```
+
+*Note: Free Apple ID provisioning profiles last 7 days. Rebuilding or launching from Xcode refreshes the profile automatically.*
+
+---
+
+## Connecting to Your Backend Server
+
+When running on your iPhone, `localhost:8000` refers to the phone itself. To connect to your local development backend:
+1. Ensure your Mac and iPhone are on the same local Wi-Fi network.
+2. Find your Mac's local IP address (`ipconfig getifaddr en0` or via System Settings $\rightarrow$ Wi-Fi $\rightarrow$ Details).
+3. On the login screen or in **Settings $\rightarrow$ Backend Server**, configure the endpoint:
+   ```text
+   http://192.168.1.xxx:8000
+   ```
+4. For production, point to:
+   ```text
+   https://api.stackerstash.com
+   ```
+
+---
+
+## Running Automated Tests
+
+To run the Jest test suite across secure storage, API integration, auth flows, camera scanning, and vault views:
+```bash
+cd mobile
+npm test
+```
+To run TypeScript type checks:
+```bash
+cd mobile
+npx tsc --noEmit
+```
