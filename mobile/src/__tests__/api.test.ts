@@ -1,4 +1,4 @@
-import { api, apiFetch, ApiError, resolveMediaUrl } from '../services/api';
+import { api, apiFetch, ApiError, resolveMediaUrl, createFormDataFilePart } from '../services/api';
 import * as storage from '../services/storage';
 
 jest.mock('expo-secure-store', () => ({
@@ -111,6 +111,22 @@ describe('Mobile API Client', () => {
       expect(resolveMediaUrl('media/s/123/abc/photo.jpg')).toBe(
         'https://stackerstash.com/media/s/123/abc/photo.jpg'
       );
+    });
+  });
+
+  describe('createFormDataFilePart', () => {
+    it('creates file part with bytes method for Expo compatibility', async () => {
+      const mockBlob = new Blob(['mock binary image data'], { type: 'image/jpeg' });
+      globalThis.fetch = jest.fn().mockResolvedValue({
+        blob: jest.fn().mockResolvedValue(mockBlob),
+        arrayBuffer: jest.fn().mockResolvedValue(new ArrayBuffer(8)),
+      });
+
+      const part = await createFormDataFilePart('file:///test/path.jpg', 'path.jpg', 'image/jpeg');
+      expect(part).toBeDefined();
+      expect(typeof (part as any).bytes).toBe('function');
+      const bytes = await (part as any).bytes();
+      expect(bytes).toBeInstanceOf(Uint8Array);
     });
   });
 });

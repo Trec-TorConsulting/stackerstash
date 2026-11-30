@@ -6,11 +6,11 @@ import {
   TouchableOpacity,
   Dimensions,
   Animated,
-  SafeAreaView,
   StatusBar,
   Linking,
   ActivityIndicator,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import * as Haptics from 'expo-haptics';
 import {
