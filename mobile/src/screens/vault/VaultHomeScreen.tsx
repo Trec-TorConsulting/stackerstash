@@ -11,7 +11,7 @@ import {
   RefreshControl,
 } from 'react-native';
 import { useQuery } from '@tanstack/react-query';
-import { api, CollectionItem } from '../../services/api';
+import { api, CollectionItem, resolveMediaUrl } from '../../services/api';
 import { Search, Plus, Coins, Tag } from 'lucide-react-native';
 
 export const VaultHomeScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
@@ -32,7 +32,16 @@ export const VaultHomeScreen: React.FC<{ navigation: any }> = ({ navigation }) =
   ];
 
   const renderItem = ({ item }: { item: CollectionItem }) => {
-    const photoUrl = item.primary_photo_url || (item.photos?.[0]?.image_url);
+    const rawPhoto =
+      item.primary_thumbnail_url ||
+      item.primary_photo_url ||
+      item.photos?.[0]?.thumbnail_url ||
+      item.photos?.[0]?.url ||
+      item.photos?.[0]?.image_url;
+    const photoUrl = resolveMediaUrl(rawPhoto);
+    const itemName = item.name || item.title || 'Untitled Item';
+    const rawValue = item.market_value || (item.total_market_value != null ? String(item.total_market_value) : null);
+    const itemValue = rawValue ? (rawValue.startsWith('$') ? rawValue : `$${rawValue}`) : null;
 
     return (
       <TouchableOpacity
@@ -40,7 +49,7 @@ export const VaultHomeScreen: React.FC<{ navigation: any }> = ({ navigation }) =
         onPress={() => navigation.navigate('ItemDetail', { id: item.id })}
       >
         {photoUrl ? (
-          <Image source={{ uri: photoUrl }} style={styles.thumbnail} />
+          <Image source={{ uri: photoUrl }} style={styles.thumbnail} resizeMode="cover" />
         ) : (
           <View style={styles.thumbnailPlaceholder}>
             <Coins color="#64748B" size={24} />
@@ -49,17 +58,17 @@ export const VaultHomeScreen: React.FC<{ navigation: any }> = ({ navigation }) =
 
         <View style={styles.itemInfo}>
           <Text style={styles.itemName} numberOfLines={1}>
-            {item.name}
+            {itemName}
           </Text>
           <View style={styles.metaRow}>
-            {item.year && <Text style={styles.metaBadge}>{item.year}</Text>}
+            {item.year && <Text style={styles.metaBadge}>{String(item.year)}</Text>}
             <Text style={styles.metaBadge}>{item.category}</Text>
             {item.estimated_grade && (
               <Text style={styles.gradeBadge}>{item.estimated_grade}</Text>
             )}
           </View>
-          {item.market_value && (
-            <Text style={styles.itemValue}>${item.market_value}</Text>
+          {itemValue && (
+            <Text style={styles.itemValue}>{itemValue}</Text>
           )}
         </View>
       </TouchableOpacity>

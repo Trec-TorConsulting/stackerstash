@@ -1,6 +1,7 @@
 import React from 'react';
 import { render, screen, fireEvent, waitFor, act } from '@testing-library/react-native';
 import { IntakeReviewScreen } from '../screens/scan/IntakeReviewScreen';
+import { GuidedScanScreen } from '../screens/scan/GuidedScanScreen';
 import { api } from '../services/api';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
@@ -107,6 +108,19 @@ describe('IntakeReviewScreen', () => {
       expect(api.identifyImages).toHaveBeenCalled();
       expect(screen.getByDisplayValue('1 Utah Goldback')).toBeTruthy();
       expect(screen.getByDisplayValue('2024')).toBeTruthy();
+    });
+  });
+
+  describe('GuidedScanScreen', () => {
+    it('renders viewfinder and controls when camera permission is granted', async () => {
+      render(<GuidedScanScreen navigation={mockNavigation} />);
+
+      await waitFor(() => {
+        expect(screen.getByText('STEP 1: FRONT (OBVERSE)')).toBeTruthy();
+        expect(screen.getByText('Coin')).toBeTruthy();
+        expect(screen.getByText('Note / Goldback')).toBeTruthy();
+        expect(screen.getByText('Slab')).toBeTruthy();
+      });
     });
   });
 });

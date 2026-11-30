@@ -8,6 +8,8 @@ import {
   Animated,
   SafeAreaView,
   StatusBar,
+  Linking,
+  ActivityIndicator,
 } from 'react-native';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import * as Haptics from 'expo-haptics';
@@ -41,7 +43,7 @@ export const GuidedScanScreen: React.FC<{ navigation: any }> = ({ navigation }) 
     reverseUri: null,
   });
   const [isCapturing, setIsCapturing] = useState(false);
-  const [autoSnapEnabled, setAutoSnapEnabled] = useState(true);
+  const [autoSnapEnabled, setAutoSnapEnabled] = useState(false);
   const [stabilityProgress, setStabilityProgress] = useState(0);
 
   const cameraRef = useRef<CameraView>(null);
@@ -64,40 +66,50 @@ export const GuidedScanScreen: React.FC<{ navigation: any }> = ({ navigation }) 
     ).start();
   }, []);
 
-  // Simulated stability tracker: when user holds steady over subject for 300ms+
+  // Auto-request camera permission if undetermined and can ask
   useEffect(() => {
-    if (!autoSnapEnabled || isCapturing) return;
+    if (permission && !permission.granted && permission.canAskAgain) {
+      requestPermission();
+    }
+  }, [permission]);
 
-    let timer: any;
+  // Optional stability tracker when auto-snap is explicitly toggled ON by user
+  useEffect(() => {
+    if (!autoSnapEnabled || isCapturing || !permission?.granted) return;
+
     let ticks = 0;
     const interval = setInterval(() => {
       ticks += 1;
-      setStabilityProgress(Math.min(ticks / 3, 1));
-      if (ticks >= 3) {
+      setStabilityProgress(Math.min(ticks / 20, 1));
+      if (ticks >= 20) {
         clearInterval(interval);
         handleCapture();
       }
     }, 100);
 
     return () => clearInterval(interval);
-  }, [step, autoSnapEnabled, isCapturing]);
+  }, [step, autoSnapEnabled, isCapturing, permission?.granted]);
 
   const handleCapture = async () => {
-    if (isCapturing) return;
+    if (isCapturing || !permission?.granted) return;
     setIsCapturing(true);
 
     try {
       await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
 
-      let photoUri = 'mock_photo_uri.jpg';
+      let photoUri: string | null = null;
       if (cameraRef.current) {
         const photo = await cameraRef.current.takePictureAsync({
-          quality: 0.85,
+          quality: 0.9,
           skipProcessing: false,
         });
         if (photo?.uri) {
           photoUri = photo.uri;
         }
+      }
+
+      if (!photoUri) {
+        photoUri = 'mock_photo_uri.jpg';
       }
 
       await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
@@ -132,18 +144,54 @@ export const GuidedScanScreen: React.FC<{ navigation: any }> = ({ navigation }) 
   };
 
   if (!permission) {
-    return <View style={styles.darkBackground} />;
+    return (
+      <View style={[styles.darkBackground, styles.center]}>
+        <ActivityIndicator size="large" color="#F59E0B" />
+        <Text style={styles.loadingText}>Initializing camera...</Text>
+      </View>
+    );
   }
 
   if (!permission.granted) {
+    const canPromptDirectly = permission.canAskAgain !== false;
+
     return (
       <View style={styles.permissionContainer}>
+        <View style={styles.permissionIconCircle}>
+          <CameraIcon color="#F59E0B" size={40} />
+        </View>
         <Text style={styles.permissionTitle}>Camera Access Required</Text>
         <Text style={styles.permissionSubtitle}>
-          Stackers Stash requires the camera to detect, scan, and catalog your items.
+          Stackers Stash uses your camera to capture high-detail photos of coins, currency, and slabs for your vault.
         </Text>
-        <TouchableOpacity style={styles.permissionButton} onPress={requestPermission}>
-          <Text style={styles.permissionButtonText}>Grant Camera Permission</Text>
+
+        {canPromptDirectly ? (
+          <TouchableOpacity
+            style={[styles.permissionButton, styles.permissionButtonPrimary]}
+            onPress={() => requestPermission()}
+            testID="grant-camera-permission-btn"
+          >
+            <Text style={styles.permissionButtonText}>Allow Camera Access</Text>
+          </TouchableOpacity>
+        ) : null}
+
+        <TouchableOpacity
+          style={[
+            styles.permissionButton,
+            !canPromptDirectly ? styles.permissionButtonPrimary : styles.permissionButtonSecondary,
+          ]}
+          onPress={() => Linking.openSettings()}
+          testID="open-settings-btn"
+        >
+          <Text
+            style={
+              !canPromptDirectly
+                ? styles.permissionButtonText
+                : styles.permissionButtonSecondaryText
+            }
+          >
+            Open Device Settings
+          </Text>
         </TouchableOpacity>
       </View>
     );
@@ -314,6 +362,17 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: 32,
   },
+  permissionIconCircle: {
+    width: 80,
+    height: 80,
+    borderRadius: 40,
+    backgroundColor: '#1E293B',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 20,
+    borderWidth: 1,
+    borderColor: '#334155',
+  },
   permissionTitle: {
     color: '#F8FAFC',
     fontSize: 22,
@@ -329,15 +388,39 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
   permissionButton: {
-    backgroundColor: '#F59E0B',
-    paddingHorizontal: 24,
+    width: '100%',
     paddingVertical: 14,
-    borderRadius: 8,
+    borderRadius: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  permissionButtonPrimary: {
+    backgroundColor: '#F59E0B',
+  },
+  permissionButtonSecondary: {
+    backgroundColor: 'transparent',
+    borderWidth: 1,
+    borderColor: '#475569',
+    marginTop: 12,
   },
   permissionButtonText: {
     color: '#0B0F19',
     fontWeight: '700',
     fontSize: 15,
+  },
+  permissionButtonSecondaryText: {
+    color: '#F8FAFC',
+    fontWeight: '600',
+    fontSize: 15,
+  },
+  loadingText: {
+    color: '#94A3B8',
+    marginTop: 12,
+    fontSize: 14,
+  },
+  center: {
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   overlay: {
     flex: 1,
