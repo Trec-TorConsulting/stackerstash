@@ -23,6 +23,39 @@ export function resolveMediaUrl(url?: string | null): string | undefined {
   return `${base}${path}`;
 }
 
+export async function createFormDataFilePart(
+  fileUri: string,
+  filename: string,
+  mimeType = 'image/jpeg'
+): Promise<Blob | { name: string; type: string; uri: string; bytes: () => Promise<Uint8Array> }> {
+  try {
+    const res = await fetch(fileUri);
+    const blob = await res.blob();
+    if (typeof (blob as any).bytes !== 'function') {
+      (blob as any).bytes = async () => {
+        const buf = await blob.arrayBuffer();
+        return new Uint8Array(buf);
+      };
+    }
+    return blob;
+  } catch {
+    return {
+      name: filename,
+      type: mimeType,
+      uri: fileUri,
+      bytes: async () => {
+        try {
+          const res = await fetch(fileUri);
+          const buf = await res.arrayBuffer();
+          return new Uint8Array(buf);
+        } catch {
+          return new Uint8Array([]);
+        }
+      },
+    };
+  }
+}
+
 export type WorkspaceRole = 'OWNER' | 'EDITOR' | 'VIEWER';
 
 export interface UserWorkspace {
@@ -254,7 +287,7 @@ export const api = {
   deleteItem: (id: string) =>
     apiFetch<void>(`/catalog/items/${id}`, { method: 'DELETE' }),
 
-  uploadPhoto: (
+  uploadPhoto: async (
     itemId: string,
     fileUri: string,
     label: 'OBVERSE' | 'REVERSE' | 'SLAB' | 'OTHER' = 'OBVERSE',
@@ -262,11 +295,8 @@ export const api = {
   ) => {
     const form = new FormData();
     const filename = fileUri.split('/').pop() || 'photo.jpg';
-    form.append('file', {
-      uri: fileUri,
-      name: filename,
-      type: 'image/jpeg',
-    } as unknown as Blob);
+    const filePart = await createFormDataFilePart(fileUri, filename, 'image/jpeg');
+    form.append('file', filePart as unknown as Blob, filename);
     form.append('label', label);
     form.append('is_primary', String(isPrimary));
     form.append('auto_crop', 'true');
@@ -291,15 +321,14 @@ export const api = {
     }),
 
   // Vision
-  identifyImages: (fileUris: string[], intakeMode = 'camera') => {
+  identifyImages: async (fileUris: string[], intakeMode = 'camera') => {
     const form = new FormData();
-    fileUris.forEach((uri, idx) => {
-      form.append('files', {
-        uri,
-        name: `scan_${idx}.jpg`,
-        type: 'image/jpeg',
-      } as unknown as Blob);
-    });
+    for (let idx = 0; idx < fileUris.length; idx++) {
+      const uri = fileUris[idx];
+      const filename = `scan_${idx}.jpg`;
+      const filePart = await createFormDataFilePart(uri, filename, 'image/jpeg');
+      form.append('files', filePart as unknown as Blob, filename);
+    }
     form.append('intake_mode', intakeMode);
     return apiFetch<VisionIdentifyResponse>('/vision/identify', {
       method: 'POST',
