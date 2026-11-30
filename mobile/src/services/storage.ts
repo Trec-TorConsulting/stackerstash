@@ -4,8 +4,8 @@ const TOKEN_KEY = 'stackerstash_token';
 const WORKSPACE_ID_KEY = 'stackerstash_workspace_id';
 const BASE_URL_KEY = 'stackerstash_base_url';
 
-// Default local / network API server. Configurable by the user in Settings.
-export const DEFAULT_BASE_URL = 'http://localhost:8000';
+// Default production API server. Can be overridden in Settings or Login.
+export const DEFAULT_BASE_URL = 'https://stackerstash.com';
 
 let cachedToken: string | null = null;
 let cachedWorkspaceId: string | null = null;
