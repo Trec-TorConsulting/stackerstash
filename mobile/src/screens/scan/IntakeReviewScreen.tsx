@@ -222,6 +222,8 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
           purchase_price: purchasePrice.trim() || undefined,
           market_value: valuation.trim() || undefined,
           notes: notes.trim() || undefined,
+          intake_source: 'CAMERA',
+          auto_appraise: true,
         });
         itemId = createdItem.id;
         setCreatedItemId(itemId);
@@ -245,11 +247,19 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
         await api.uploadPhoto(itemId, reverseUri, 'REVERSE', false, shapeHint, true);
       }
 
+      // 4. Trigger auto-appraisal so pricing guides, melt, and vision comps run with uploaded photos
+      try {
+        await api.appraiseItem(itemId);
+      } catch (appraisalErr) {
+        console.warn('Auto-appraisal trigger error:', appraisalErr);
+      }
+
       setUploadStatus('success');
       await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
 
       queryClient.invalidateQueries({ queryKey: ['items'] });
       queryClient.invalidateQueries({ queryKey: ['summary'] });
+      queryClient.invalidateQueries({ queryKey: ['item', itemId] });
 
       Alert.alert('Success', 'Item successfully cataloged into your vault!', [
         {
