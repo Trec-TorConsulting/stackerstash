@@ -1,0 +1,51 @@
+{
+  "expo": {
+    "name": "Stackers Stash",
+    "slug": "stackers-stash-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "scheme": "stackerstash",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.stackerstash.mobile",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Allow Stackers Stash to access your camera to scan coins, currency, slabs, and collectibles.",
+        "NSPhotoLibraryUsageDescription": "Allow Stackers Stash to select collectible images from your library."
+      }
+    },
+    "android": {
+      "package": "com.stackerstash.mobile",
+      "adaptiveIcon": {
+        "backgroundColor": "#0F172A",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-secure-store",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow Stackers Stash to access your camera to scan coins, currency, slabs, and collectibles."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow Stackers Stash to select collectible images from your library."
+        }
+      ]
+    ]
+  }
+}
