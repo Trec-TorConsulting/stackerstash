@@ -1,3 +1,4 @@
+import { Platform } from 'react-native';
 import {
   getAuthToken,
   setAuthToken,
@@ -27,33 +28,34 @@ export async function createFormDataFilePart(
   fileUri: string,
   filename: string,
   mimeType = 'image/jpeg'
-): Promise<Blob | { name: string; type: string; uri: string; bytes: () => Promise<Uint8Array> }> {
-  try {
-    const res = await fetch(fileUri);
-    const blob = await res.blob();
-    if (typeof (blob as any).bytes !== 'function') {
-      (blob as any).bytes = async () => {
-        const buf = await blob.arrayBuffer();
+): Promise<any> {
+  const filePart: any = {
+    uri: fileUri,
+    name: filename,
+    type: mimeType,
+    bytes: async () => {
+      try {
+        const res = await fetch(fileUri);
+        const buf = await res.arrayBuffer();
         return new Uint8Array(buf);
-      };
+      } catch {
+        return new Uint8Array([]);
+      }
+    },
+  };
+
+  if (Platform.OS === 'web') {
+    try {
+      const res = await fetch(fileUri);
+      const blob = await res.blob();
+      (blob as any).bytes = filePart.bytes;
+      return blob;
+    } catch {
+      return filePart;
     }
-    return blob;
-  } catch {
-    return {
-      name: filename,
-      type: mimeType,
-      uri: fileUri,
-      bytes: async () => {
-        try {
-          const res = await fetch(fileUri);
-          const buf = await res.arrayBuffer();
-          return new Uint8Array(buf);
-        } catch {
-          return new Uint8Array([]);
-        }
-      },
-    };
   }
+
+  return filePart;
 }
 
 export type WorkspaceRole = 'OWNER' | 'EDITOR' | 'VIEWER';
@@ -109,6 +111,8 @@ export interface CollectionItem {
   metal_content_oz?: number | null;
   estimated_grade?: string | null;
   grade?: string | null;
+  grading_service?: string | null;
+  cert_number?: string | null;
   market_value?: string | null;
   total_market_value?: string | number | null;
   melt_value?: string | null;
@@ -121,6 +125,17 @@ export interface CollectionItem {
   primary_thumbnail_url?: string | null;
   created_at?: string;
   updated_at?: string;
+}
+
+export interface AppraisalJob {
+  id: string;
+  item_id: string;
+  status: 'PENDING' | 'RUNNING' | 'COMPLETED' | 'FAILED';
+  steps: Record<string, string>;
+  error_message: string;
+  created_at: string;
+  completed_at: string | null;
+  item?: CollectionItem | null;
 }
 
 export interface PortfolioSummary {
@@ -318,7 +333,9 @@ export const api = {
     itemId: string,
     fileUri: string,
     label: 'OBVERSE' | 'REVERSE' | 'SLAB' | 'OTHER' = 'OBVERSE',
-    isPrimary = false
+    isPrimary = false,
+    shapeHint?: string,
+    removeBackground = true
   ) => {
     const form = new FormData();
     const filename = fileUri.split('/').pop() || 'photo.jpg';
@@ -327,6 +344,11 @@ export const api = {
     form.append('label', label);
     form.append('is_primary', String(isPrimary));
     form.append('auto_crop', 'true');
+    form.append('remove_background', String(removeBackground));
+    form.append('clean_cutout', String(removeBackground));
+    if (shapeHint) {
+      form.append('shape_hint', shapeHint);
+    }
 
     return apiFetch<ItemPhoto>(`/catalog/items/${itemId}/photos`, {
       method: 'POST',
@@ -340,6 +362,14 @@ export const api = {
     }),
 
   // Valuation & Analytics
+  appraiseItem: (id: string) =>
+    apiFetch<AppraisalJob>(`/valuation/items/${id}/appraise`, {
+      method: 'POST',
+    }),
+
+  getAppraisalJob: (jobId: string) =>
+    apiFetch<AppraisalJob>(`/valuation/jobs/${jobId}`),
+
   getSummary: () => apiFetch<PortfolioSummary>('/analytics/summary'),
 
   refreshSpots: () =>

@@ -268,6 +268,12 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
     const isGraded =
       item.is_graded ??
       (item.category === "SLAB" || (item.grading_service && item.grading_service !== "NONE"));
+    const aspectClass =
+      item.category === "CARD" || isGraded
+        ? "aspect-[2.5/3.5]"
+        : item.category === "PAPER"
+        ? "aspect-[3/2]"
+        : "aspect-square";
 
     return (
       <Link
@@ -279,7 +285,7 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
             : "border-slate-800 hover:border-amber-500/40"
         }`}
       >
-        <div className="aspect-[4/3] bg-slate-950 relative overflow-hidden flex items-center justify-center">
+        <div className={`${aspectClass} bg-gradient-to-b from-slate-900 via-slate-900/90 to-slate-950 border-b border-slate-800/80 relative overflow-hidden flex items-center justify-center`}>
           {item.primary_thumbnail_url || item.primary_photo_url ? (
             <img
               src={(item.primary_thumbnail_url || item.primary_photo_url)!}

@@ -27,3 +27,33 @@ jest.mock('expo-camera', () => {
     useCameraPermissions: () => [{ granted: true }, jest.fn()],
   };
 });
+
+jest.mock('expo-image-manipulator', () => ({
+  manipulateAsync: jest.fn(async (uri, _actions, _saveOptions) => ({
+    uri: uri ? `${uri}_manipulated.jpg` : 'file:///mock_manipulated.jpg',
+    width: 1600,
+    height: 1600,
+  })),
+  SaveFormat: {
+    JPEG: 'jpeg',
+    PNG: 'png',
+    WEBP: 'webp',
+  },
+}));
+
+jest.mock('expo-image-picker', () => ({
+  requestMediaLibraryPermissionsAsync: jest.fn(async () => ({
+    granted: true,
+    status: 'granted',
+  })),
+  launchImageLibraryAsync: jest.fn(async () => ({
+    canceled: false,
+    assets: [
+      { uri: 'file:///picked_photo_1.jpg' },
+      { uri: 'file:///picked_photo_2.jpg' },
+    ],
+  })),
+  MediaTypeOptions: {
+    Images: 'Images',
+  },
+}));

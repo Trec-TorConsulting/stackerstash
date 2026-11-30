@@ -86,10 +86,10 @@ function drawNormalizedSource(
   applySoftwareZoom: boolean,
   reticleMode: ReticleMode,
   targetCanvas: HTMLCanvasElement,
-  subjectBox?: SubjectBox | null,
+  _subjectBox?: SubjectBox | null,
 ): boolean {
   const baseZoom = applySoftwareZoom && zoom > 1 ? zoom : 1;
-  // True WYSIWYG: match the exact centered viewfinder, or auto-crop tightly to a confident detected subject
+  // True WYSIWYG: match the exact centered viewfinder without destructive subject clipping
   const targetAspect =
     reticleMode === 'coin'
       ? 1
@@ -98,14 +98,7 @@ function drawNormalizedSource(
         : reticleMode === 'slab'
           ? 4 / 3
           : VIEWFINDER_ASPECT;
-  const useSubjectCrop =
-    Boolean(subjectBox) &&
-    subjectBox!.confidence >= 0.45 &&
-    subjectBox!.areaRatio >= 0.18 &&
-    subjectBox!.areaRatio <= 0.78;
-  const { sx, sy, sw, sh } = useSubjectCrop
-    ? computeSubjectCropRect(srcW, srcH, VIEWFINDER_ASPECT, baseZoom, subjectBox!, 1.25)
-    : computeCoverCropRect(srcW, srcH, targetAspect, baseZoom);
+  const { sx, sy, sw, sh } = computeCoverCropRect(srcW, srcH, targetAspect, baseZoom);
 
   const scale = Math.min(1, MAX_CAPTURE_DIM / Math.max(sw, sh));
   const outW = Math.max(1, Math.round(sw * scale));

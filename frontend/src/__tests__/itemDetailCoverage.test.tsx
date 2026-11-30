@@ -6,7 +6,7 @@ import { ToastProvider } from "../components/ToastProvider";
 import * as apiModule from "../lib/api";
 import * as imageUtils from "../lib/imageUtils";
 import * as offlineCache from "../lib/offlineCache";
-import { ItemDetailPage } from "../pages/ItemDetailPage";
+import { ItemDetailPage, getItemPhotoAspectClass } from "../pages/ItemDetailPage";
 
 const OWNER_WS: apiModule.UserWorkspace = {
   id: "ws-1",
@@ -517,5 +517,45 @@ describe("ItemDetailPage full coverage", () => {
     });
     renderPage("/items/item-stale-photo");
     expect(await screen.findByText("Numismatic Specifications")).toBeInTheDocument();
+  });
+
+  it("supports category-adaptive aspect ratios and interactive lightbox modal", async () => {
+    // 1. Verify aspect ratio helper logic
+    expect(getItemPhotoAspectClass({ ...BASE_COIN, category: "CARD" })).toContain("aspect-[2.5/3.5]");
+    expect(getItemPhotoAspectClass({ ...BASE_COIN, category: "SLAB", grading_service: "PCGS" })).toContain("aspect-[2.5/3.5]");
+    expect(getItemPhotoAspectClass({ ...BASE_COIN, category: "PAPER", grading_service: "NONE" })).toContain("aspect-[3/2]");
+    expect(getItemPhotoAspectClass({ ...BASE_COIN, category: "COIN", grading_service: "NONE" })).toContain("aspect-square");
+
+    // 2. Render item and test clicking photo opens Lightbox
+    vi.spyOn(apiModule.api, "getItem").mockResolvedValue({
+      ...BASE_COIN,
+      photos: [PHOTO_1, PHOTO_2],
+    });
+    vi.spyOn(apiModule.api, "getItemValuations").mockResolvedValue([]);
+    renderPage("/items/item-99");
+
+    const photoBtn = await screen.findByRole("button", { name: /Open high-resolution photo/i });
+    expect(photoBtn).toBeInTheDocument();
+    fireEvent.click(photoBtn);
+
+    // Lightbox modal is open
+    const lightbox = await screen.findByRole("dialog", { name: "Photo Lightbox" });
+    expect(lightbox).toBeInTheDocument();
+
+    // Zoom in and out
+    fireEvent.click(screen.getByRole("button", { name: "Zoom in" }));
+    expect(screen.getByText("150%")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Zoom out" }));
+    expect(screen.getByText("100%")).toBeInTheDocument();
+
+    // Arrow navigation
+    fireEvent.click(screen.getByRole("button", { name: "Next photo" }));
+    expect(screen.getByText("(2 of 2)")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Previous photo" }));
+    expect(screen.getByText("(1 of 2)")).toBeInTheDocument();
+
+    // Keyboard Escape closes lightbox
+    fireEvent.keyDown(window, { key: "Escape" });
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Photo Lightbox" })).not.toBeInTheDocument());
   });
 });

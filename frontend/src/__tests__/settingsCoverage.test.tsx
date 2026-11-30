@@ -384,4 +384,59 @@ describe("SettingsPage full coverage", () => {
     fireEvent.click(screen.getByRole("button", { name: "Leave Vault" }));
     expect(await screen.findByText("Leave err")).toBeInTheDocument();
   });
+
+  it("supports tabbed navigation, deep-linking, and All-Vaults overview switching", async () => {
+    const onSwitchWorkspace = vi.fn();
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    vi.spyOn(apiModule.api, "getWorkspaces").mockResolvedValue([
+      OWNER_USER.workspace,
+      SECOND_VAULT,
+    ]);
+    vi.spyOn(apiModule.api, "getCredentials").mockResolvedValue([]);
+    vi.spyOn(apiModule.api, "getBillingStatus").mockResolvedValue({
+      plan_name: "Plus",
+      price_display: "$9/mo",
+      has_stripe_customer: false,
+      owned_vault_count: 1,
+      max_vaults: 3,
+      item_count: 5,
+      max_items: 500,
+      enforce_tiers: true,
+      source: "STRIPE",
+      tier: "PLUS",
+    });
+
+    render(
+      <QueryClientProvider client={qc}>
+        <ToastProvider>
+          <MemoryRouter initialEntries={["/settings?tab=vaults"]}>
+            <SettingsPage
+              currentUser={OWNER_USER}
+              onSwitchWorkspace={onSwitchWorkspace}
+            />
+          </MemoryRouter>
+        </ToastProvider>
+      </QueryClientProvider>,
+    );
+
+    // 1. Vaults tab is active via deep-link
+    expect(await screen.findByText(/All-Vaults Overview \(2\)/i)).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: /Vaults & Sharing/i })).toHaveAttribute("aria-selected", "true");
+
+    // 2. Click Switch to this Vault in overview
+    const switchBtn = screen.getByRole("button", { name: "Switch to this Vault" });
+    fireEvent.click(switchBtn);
+    expect(onSwitchWorkspace).toHaveBeenCalledWith("ws-2");
+
+    // 3. Switch to Profile tab
+    fireEvent.click(screen.getByRole("tab", { name: /Profile & Account/i }));
+    expect(screen.getByRole("tab", { name: /Profile & Account/i })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByLabelText("Display Name")).toBeInTheDocument();
+    expect(screen.queryByText(/All-Vaults Overview/i)).not.toBeInTheDocument();
+
+    // 4. Switch to All Settings
+    fireEvent.click(screen.getByRole("tab", { name: /All Settings/i }));
+    expect(screen.getByRole("tab", { name: /All Settings/i })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByLabelText("Display Name")).toBeInTheDocument();
+  });
 });

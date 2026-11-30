@@ -20,6 +20,7 @@ import {
   Vault,
 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { ConfirmDialog } from "../components/ConfirmDialog";
 import { useToast } from "../components/ToastProvider";
 import {
@@ -123,6 +124,22 @@ export function SettingsPage({
 }: SettingsPageProps = {}) {
   const qc = useQueryClient();
   const toast = useToast();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const rawTab = searchParams.get("tab");
+  const currentTab: "all" | "profile" | "vaults" | "credentials" | "billing" =
+    rawTab && ["all", "profile", "vaults", "credentials", "billing"].includes(rawTab)
+      ? (rawTab as any)
+      : "all";
+
+  const handleSelectTab = (tab: "all" | "profile" | "vaults" | "credentials" | "billing") => {
+    if (tab === "all") {
+      searchParams.delete("tab");
+      setSearchParams(searchParams);
+    } else {
+      setSearchParams({ tab });
+    }
+  };
+
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [notice, setNotice] = useState<string | null>(null);
 
@@ -515,7 +532,86 @@ export function SettingsPage({
         </div>
       )}
 
-      {billingStatus && (
+      {/* Settings Navigation Tabs */}
+      <div
+        role="tablist"
+        aria-label="Settings sections"
+        className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-900 border border-slate-800 overflow-x-auto text-xs"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={currentTab === "all"}
+          onClick={() => handleSelectTab("all")}
+          className={`flex items-center gap-2 px-3.5 py-2 rounded-lg font-semibold transition shrink-0 ${
+            currentTab === "all"
+              ? "bg-amber-500 text-slate-950 shadow"
+              : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/60"
+          }`}
+        >
+          <span>All Settings</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={currentTab === "profile"}
+          onClick={() => handleSelectTab("profile")}
+          className={`flex items-center gap-2 px-3.5 py-2 rounded-lg font-semibold transition shrink-0 ${
+            currentTab === "profile"
+              ? "bg-amber-500 text-slate-950 shadow"
+              : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/60"
+          }`}
+        >
+          <UserCheck className="h-4 w-4" />
+          <span>Profile &amp; Account</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={currentTab === "vaults"}
+          onClick={() => handleSelectTab("vaults")}
+          className={`flex items-center gap-2 px-3.5 py-2 rounded-lg font-semibold transition shrink-0 ${
+            currentTab === "vaults"
+              ? "bg-amber-500 text-slate-950 shadow"
+              : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/60"
+          }`}
+        >
+          <Vault className="h-4 w-4" />
+          <span>Vaults &amp; Sharing</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={currentTab === "credentials"}
+          onClick={() => handleSelectTab("credentials")}
+          className={`flex items-center gap-2 px-3.5 py-2 rounded-lg font-semibold transition shrink-0 ${
+            currentTab === "credentials"
+              ? "bg-amber-500 text-slate-950 shadow"
+              : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/60"
+          }`}
+        >
+          <KeyRound className="h-4 w-4" />
+          <span>API Keys (BYOK)</span>
+        </button>
+        {billingStatus && (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={currentTab === "billing"}
+            onClick={() => handleSelectTab("billing")}
+            className={`flex items-center gap-2 px-3.5 py-2 rounded-lg font-semibold transition shrink-0 ${
+              currentTab === "billing"
+                ? "bg-amber-500 text-slate-950 shadow"
+                : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/60"
+            }`}
+          >
+            <CreditCard className="h-4 w-4" />
+            <span>Billing &amp; Plans</span>
+          </button>
+        )}
+      </div>
+
+      {(currentTab === "all" || currentTab === "billing") && billingStatus && (
         <section
           id="billing"
           className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-4"
@@ -710,17 +806,84 @@ export function SettingsPage({
       )}
 
       {/* My Vaults */}
-      <section className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
-        <div className="flex items-start gap-3">
-          <Vault className="h-5 w-5 text-amber-400 mt-0.5 shrink-0" />
-          <div>
-            <h2 className="text-sm font-semibold text-slate-100">My Vaults</h2>
-            <p className="text-xs text-slate-400 mt-0.5">
-              Organize separate collections (Personal Stack, IRA Bullion, Trading Cards). Secondary
-              vaults automatically inherit BYOK API keys from your default vault unless overridden.
-            </p>
-          </div>
-        </div>
+      {(currentTab === "all" || currentTab === "vaults") && (
+        <>
+          <section className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
+            <div className="flex items-start gap-3">
+              <Vault className="h-5 w-5 text-amber-400 mt-0.5 shrink-0" />
+              <div>
+                <h2 className="text-sm font-semibold text-slate-100">My Vaults</h2>
+                <p className="text-xs text-slate-400 mt-0.5">
+                  Organize separate collections (Personal Stack, IRA Bullion, Trading Cards). Secondary
+                  vaults automatically inherit BYOK API keys from your default vault unless overridden.
+                </p>
+              </div>
+            </div>
+
+            {/* All-Vaults Overview Hub (visible in Vaults tab) */}
+            {currentTab === "vaults" && vaults.length > 0 && (
+              <div className="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-3">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-xs font-semibold text-slate-300 uppercase tracking-wider">
+                    All-Vaults Overview ({vaults.length})
+                  </h3>
+                  <div className="text-xs text-amber-400 font-mono">
+                    Total Value: {formatUsd(
+                      vaults.reduce((sum, v) => sum + (parseFloat(v.total_market_value || "0") || 0), 0).toFixed(2)
+                    )}
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {vaults.map((v) => {
+                    const isActive = v.id === resolvedUser?.workspace.id || v.id === workspaceSettings?.id;
+                    const isSharedVault = Boolean(v.is_shared);
+                    const vaultRole = getWorkspaceRole(v);
+                    return (
+                      <div
+                        key={`overview-${v.id}`}
+                        className={`p-3 rounded-xl border flex flex-col justify-between gap-2.5 transition ${
+                          isActive
+                            ? "bg-amber-500/10 border-amber-500/40 shadow-sm"
+                            : "bg-slate-900/60 border-slate-800 hover:border-slate-700"
+                        }`}
+                      >
+                        <div>
+                          <div className="flex items-center justify-between gap-1.5">
+                            <span className="font-semibold text-sm text-slate-100 truncate">{v.name}</span>
+                            {isActive ? (
+                              <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[10px] font-semibold shrink-0">
+                                Active
+                              </span>
+                            ) : isSharedVault ? (
+                              <span className="px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30 text-[10px] font-medium shrink-0">
+                                {vaultRole === "EDITOR" ? "Editor" : "Viewer"}
+                              </span>
+                            ) : v.is_default ? (
+                              <span className="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[10px] font-medium shrink-0">
+                                Default
+                              </span>
+                            ) : null}
+                          </div>
+                          <div className="text-xs text-slate-400 mt-1 flex items-center justify-between">
+                            <span>{v.item_count ?? 0} items</span>
+                            <span className="font-mono text-slate-200">{formatUsd(v.total_market_value)}</span>
+                          </div>
+                        </div>
+                        {!isActive && onSwitchWorkspace && (
+                          <button
+                            type="button"
+                            onClick={() => void onSwitchWorkspace(v.id)}
+                            className="w-full py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition text-center"
+                          >
+                            Switch to this Vault
+                          </button>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
 
         <form
           onSubmit={(e) => {
@@ -1226,20 +1389,24 @@ export function SettingsPage({
           if (pendingDeleteVault) deleteVaultMut.mutate(pendingDeleteVault.id);
         }}
       />
+        </>
+      )}
 
       {/* Profile & Account Security */}
-      <section className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
-        <div className="flex items-start gap-3">
-          <UserCheck className="h-5 w-5 text-amber-400 mt-0.5 shrink-0" />
-          <div>
-            <h2 className="text-sm font-semibold text-slate-100">
-              Profile &amp; Account Security
-            </h2>
-            <p className="text-xs text-slate-400 mt-0.5">
-              {resolvedUser?.email ? `Signed in as ${resolvedUser.email}` : "Manage your profile, password, or account deletion."}
-            </p>
-          </div>
-        </div>
+      {(currentTab === "all" || currentTab === "profile") && (
+        <>
+          <section className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
+            <div className="flex items-start gap-3">
+              <UserCheck className="h-5 w-5 text-amber-400 mt-0.5 shrink-0" />
+              <div>
+                <h2 className="text-sm font-semibold text-slate-100">
+                  Profile &amp; Account Security
+                </h2>
+                <p className="text-xs text-slate-400 mt-0.5">
+                  {resolvedUser?.email ? `Signed in as ${resolvedUser.email}` : "Manage your profile, password, or account deletion."}
+                </p>
+              </div>
+            </div>
 
         <form
           onSubmit={(e) => {
@@ -1369,52 +1536,56 @@ export function SettingsPage({
         onCancel={() => setConfirmDeleteOpen(false)}
         onConfirm={() => deleteAccountMut.mutate()}
       />
+        </>
+      )}
 
-      {isOwner && !isSharedActive && (
-        <>
-          <section className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-start gap-3">
-            <FolderTree className="h-5 w-5 text-amber-400 mt-0.5 shrink-0" />
-            <div>
-              <h2 className="text-sm font-semibold text-slate-100">
-                Collection Auto-Sort
-              </h2>
-              <p className="text-xs text-slate-400 mt-0.5">
-                Automatically classify new items in the background into Coins, Paper Currency, Bars,
-                and Rounds with Country/Ancient or Mint/Pourer sub-categories using local rules.
-              </p>
+      {(currentTab === "all" || currentTab === "vaults") && isOwner && !isSharedActive && (
+        <section className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-start gap-3">
+              <FolderTree className="h-5 w-5 text-amber-400 mt-0.5 shrink-0" />
+              <div>
+                <h2 className="text-sm font-semibold text-slate-100">
+                  Collection Auto-Sort
+                </h2>
+                <p className="text-xs text-slate-400 mt-0.5">
+                  Automatically classify new items in the background into Coins, Paper Currency, Bars,
+                  and Rounds with Country/Ancient or Mint/Pourer sub-categories using local rules.
+                </p>
+              </div>
             </div>
+            <label className="inline-flex items-center gap-2 cursor-pointer select-none">
+              <input
+                type="checkbox"
+                aria-label="Auto-Sort Collection Items"
+                checked={workspaceSettings?.auto_sort_enabled ?? true}
+                disabled={toggleAutoSortMut.isPending}
+                onChange={(e) => toggleAutoSortMut.mutate(e.target.checked)}
+                className="h-4 w-4 rounded border-slate-700 bg-slate-950 text-amber-500 focus:ring-amber-500"
+              />
+              <span className="text-xs font-medium text-slate-200">
+                {(workspaceSettings?.auto_sort_enabled ?? true) ? "Enabled" : "Disabled"}
+              </span>
+            </label>
           </div>
-          <label className="inline-flex items-center gap-2 cursor-pointer select-none">
-            <input
-              type="checkbox"
-              aria-label="Auto-Sort Collection Items"
-              checked={workspaceSettings?.auto_sort_enabled ?? true}
-              disabled={toggleAutoSortMut.isPending}
-              onChange={(e) => toggleAutoSortMut.mutate(e.target.checked)}
-              className="h-4 w-4 rounded border-slate-700 bg-slate-950 text-amber-500 focus:ring-amber-500"
-            />
-            <span className="text-xs font-medium text-slate-200">
-              {(workspaceSettings?.auto_sort_enabled ?? true) ? "Enabled" : "Disabled"}
+          <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between gap-3">
+            <span className="text-xs text-slate-500">
+              Manually overridden items are always preserved during re-sort.
             </span>
-          </label>
-        </div>
-        <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between gap-3">
-          <span className="text-xs text-slate-500">
-            Manually overridden items are always preserved during re-sort.
-          </span>
-          <button
-            type="button"
-            disabled={resortMut.isPending}
-            onClick={() => resortMut.mutate()}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 disabled:opacity-50"
-          >
-            <RefreshCw className={`h-3.5 w-3.5 ${resortMut.isPending ? "animate-spin" : ""}`} />
-            {resortMut.isPending ? "Queuing..." : "Re-sort Unpinned Items"}
-          </button>
-        </div>
-      </section>
+            <button
+              type="button"
+              disabled={resortMut.isPending}
+              onClick={() => resortMut.mutate()}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 disabled:opacity-50"
+            >
+              <RefreshCw className={`h-3.5 w-3.5 ${resortMut.isPending ? "animate-spin" : ""}`} />
+              {resortMut.isPending ? "Queuing..." : "Re-sort Unpinned Items"}
+            </button>
+          </div>
+        </section>
+      )}
+
+      {(currentTab === "all" || currentTab === "credentials") && isOwner && !isSharedActive && (
 
       <div className="space-y-6">
         {PROVIDER_GROUPS.map((group) => {
@@ -1530,8 +1701,7 @@ export function SettingsPage({
             </section>
           );
         })}
-          </div>
-        </>
+        </div>
       )}
     </div>
   );

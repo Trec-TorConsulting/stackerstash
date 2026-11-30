@@ -10,11 +10,14 @@ import {
   Linking,
   ActivityIndicator,
   ScrollView,
+  Image,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import { useIsFocused } from '@react-navigation/native';
 import * as Haptics from 'expo-haptics';
+import * as ImagePicker from 'expo-image-picker';
+import { manipulateAsync, SaveFormat } from 'expo-image-manipulator';
 import {
   Zap,
   ZapOff,
@@ -25,9 +28,11 @@ import {
   Square,
   FileText,
   CreditCard,
+  Image as ImageIcon,
+  AlertCircle,
 } from 'lucide-react-native';
 
-const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
+const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
 export type ScanShapeMode = 'coin' | 'note' | 'slab' | 'card';
 
@@ -36,10 +41,26 @@ export interface StagedCapture {
   reverseUri: string | null;
 }
 
+// Client-side image normalizer: bounds to max 1600px edge and 0.84 JPEG compression
+export async function normalizeImage(uri: string): Promise<string> {
+  try {
+    const manipResult = await manipulateAsync(
+      uri,
+      [{ resize: { width: 1600 } }],
+      { compress: 0.84, format: SaveFormat.JPEG }
+    );
+    return manipResult.uri || uri;
+  } catch (err) {
+    console.warn('Image normalization error, using original:', err);
+    return uri;
+  }
+}
+
 export const GuidedScanScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
   const isFocused = useIsFocused();
   const [permission, requestPermission] = useCameraPermissions();
   const [torch, setTorch] = useState(false);
+  const [zoomFactor, setZoomFactor] = useState(0); // 0 = 1x, 0.2 = 2x, 0.4 = 3x
   const [shapeMode, setShapeMode] = useState<ScanShapeMode>('coin');
   const [step, setStep] = useState<'obverse' | 'reverse'>('obverse');
   const [stagedCaptures, setStagedCaptures] = useState<StagedCapture>({
@@ -47,8 +68,9 @@ export const GuidedScanScreen: React.FC<{ navigation: any }> = ({ navigation }) 
     reverseUri: null,
   });
   const [isCapturing, setIsCapturing] = useState(false);
-  const [autoSnapEnabled, setAutoSnapEnabled] = useState(false);
+  const [autoSnapEnabled, setAutoSnapEnabled] = useState(false); // Opt-in
   const [stabilityProgress, setStabilityProgress] = useState(0);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const cameraRef = useRef<CameraView>(null);
   const pulseAnim = useRef(new Animated.Value(1)).current;
@@ -57,7 +79,7 @@ export const GuidedScanScreen: React.FC<{ navigation: any }> = ({ navigation }) 
     Animated.loop(
       Animated.sequence([
         Animated.timing(pulseAnim, {
-          toValue: 1.05,
+          toValue: 1.04,
           duration: 900,
           useNativeDriver: true,
         }),
@@ -70,11 +92,12 @@ export const GuidedScanScreen: React.FC<{ navigation: any }> = ({ navigation }) 
     ).start();
   }, []);
 
-  // When screen loses focus (e.g. user moves to review or other tab), disable auto-snap and reset progress
+  // When screen loses focus, disable auto-snap and reset progress
   useEffect(() => {
     if (!isFocused) {
       setAutoSnapEnabled(false);
       setStabilityProgress(0);
+      setErrorMessage(null);
     }
   }, [isFocused]);
 
@@ -92,8 +115,7 @@ export const GuidedScanScreen: React.FC<{ navigation: any }> = ({ navigation }) 
       return;
     }
 
-    // Give 4.5 seconds for reverse (to allow flipping item) and 2.5 seconds for obverse
-    const maxTicks = step === 'reverse' ? 45 : 25;
+    const maxTicks = step === 'reverse' ? 40 : 25;
     let ticks = 0;
     const interval = setInterval(() => {
       ticks += 1;
@@ -110,34 +132,37 @@ export const GuidedScanScreen: React.FC<{ navigation: any }> = ({ navigation }) 
   const handleCapture = async () => {
     if (isCapturing || !permission?.granted) return;
     setIsCapturing(true);
+    setErrorMessage(null);
 
     try {
       await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
 
-      let photoUri: string | null = null;
+      let rawPhotoUri: string | null = null;
       if (cameraRef.current) {
         const photo = await cameraRef.current.takePictureAsync({
           quality: 0.9,
           skipProcessing: false,
         });
         if (photo?.uri) {
-          photoUri = photo.uri;
+          rawPhotoUri = photo.uri;
         }
       }
 
-      if (!photoUri) {
-        photoUri = 'mock_photo_uri.jpg';
+      if (!rawPhotoUri) {
+        rawPhotoUri = 'mock_photo_uri.jpg';
       }
+
+      // Normalize photo dimension and compression
+      const normalizedUri = await normalizeImage(rawPhotoUri);
 
       await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
 
       if (step === 'obverse') {
-        setStagedCaptures((prev) => ({ ...prev, obverseUri: photoUri }));
+        setStagedCaptures((prev) => ({ ...prev, obverseUri: normalizedUri }));
         setStep('reverse');
         setStabilityProgress(0);
       } else {
-        const finalCaptures = { ...stagedCaptures, reverseUri: photoUri };
-        // Immediately disable auto-snap so background capture loop ceases
+        const finalCaptures = { ...stagedCaptures, reverseUri: normalizedUri };
         setAutoSnapEnabled(false);
         setStabilityProgress(0);
         setStep('obverse');
@@ -148,10 +173,65 @@ export const GuidedScanScreen: React.FC<{ navigation: any }> = ({ navigation }) 
           shapeMode,
         });
       }
-    } catch (err) {
+    } catch (err: any) {
       console.warn('Capture error:', err);
+      setErrorMessage('Camera capture was interrupted. Tap shutter again or pick from gallery.');
+      await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
     } finally {
       setIsCapturing(false);
+    }
+  };
+
+  // Launch photo library to pick 1 or more photos
+  const handlePickFromLibrary = async () => {
+    try {
+      const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
+      if (status !== 'granted') {
+        setErrorMessage('Photo library permission is needed to import photos.');
+        return;
+      }
+
+      const result = await ImagePicker.launchImageLibraryAsync({
+        mediaTypes: ['images'],
+        allowsMultipleSelection: true,
+        quality: 0.9,
+      });
+
+      if (!result.canceled && result.assets && result.assets.length > 0) {
+        await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+
+        if (result.assets.length >= 2) {
+          // If 2+ selected, auto-pair first as obverse, second as reverse
+          const obverseNorm = await normalizeImage(result.assets[0].uri);
+          const reverseNorm = await normalizeImage(result.assets[1].uri);
+
+          navigation.navigate('IntakeReview', {
+            captures: {
+              obverseUri: obverseNorm,
+              reverseUri: reverseNorm,
+            },
+            shapeMode,
+          });
+        } else {
+          // 1 photo selected
+          const singleNorm = await normalizeImage(result.assets[0].uri);
+          if (step === 'obverse') {
+            setStagedCaptures((prev) => ({ ...prev, obverseUri: singleNorm }));
+            setStep('reverse');
+          } else {
+            const finalCaptures = { ...stagedCaptures, reverseUri: singleNorm };
+            setStep('obverse');
+            setStagedCaptures({ obverseUri: null, reverseUri: null });
+            navigation.navigate('IntakeReview', {
+              captures: finalCaptures,
+              shapeMode,
+            });
+          }
+        }
+      }
+    } catch (err) {
+      console.warn('Image picker error:', err);
+      setErrorMessage('Could not open photo library. Please try again.');
     }
   };
 
@@ -171,6 +251,7 @@ export const GuidedScanScreen: React.FC<{ navigation: any }> = ({ navigation }) 
     setStep('obverse');
     setStabilityProgress(0);
     setStagedCaptures({ obverseUri: null, reverseUri: null });
+    setErrorMessage(null);
   };
 
   if (!permission) {
@@ -200,6 +281,8 @@ export const GuidedScanScreen: React.FC<{ navigation: any }> = ({ navigation }) 
             style={[styles.permissionButton, styles.permissionButtonPrimary]}
             onPress={() => requestPermission()}
             testID="grant-camera-permission-btn"
+            accessibilityRole="button"
+            accessibilityLabel="Allow camera access"
           >
             <Text style={styles.permissionButtonText}>Allow Camera Access</Text>
           </TouchableOpacity>
@@ -212,6 +295,8 @@ export const GuidedScanScreen: React.FC<{ navigation: any }> = ({ navigation }) 
           ]}
           onPress={() => Linking.openSettings()}
           testID="open-settings-btn"
+          accessibilityRole="button"
+          accessibilityLabel="Open device settings"
         >
           <Text
             style={
@@ -265,7 +350,9 @@ export const GuidedScanScreen: React.FC<{ navigation: any }> = ({ navigation }) 
           ref={cameraRef}
           style={StyleSheet.absoluteFill}
           enableTorch={torch}
+          zoom={zoomFactor}
           facing="back"
+          testID="camera-viewfinder"
         />
       )}
 
@@ -275,6 +362,9 @@ export const GuidedScanScreen: React.FC<{ navigation: any }> = ({ navigation }) 
           <TouchableOpacity
             style={styles.iconButton}
             onPress={() => setTorch(!torch)}
+            accessibilityRole="button"
+            accessibilityLabel={torch ? 'Turn off flashlight' : 'Turn on flashlight'}
+            testID="toggle-torch-btn"
           >
             {torch ? <Zap color="#F59E0B" size={22} /> : <ZapOff color="#F8FAFC" size={22} />}
           </TouchableOpacity>
@@ -286,10 +376,13 @@ export const GuidedScanScreen: React.FC<{ navigation: any }> = ({ navigation }) 
           </View>
 
           <TouchableOpacity
-            style={styles.iconButton}
+            style={[styles.iconButton, autoSnapEnabled && styles.iconButtonActive]}
             onPress={() => setAutoSnapEnabled(!autoSnapEnabled)}
+            accessibilityRole="button"
+            accessibilityLabel={autoSnapEnabled ? 'Disable auto snap' : 'Enable auto snap'}
+            testID="toggle-autosnap-btn"
           >
-            <Sparkles color={autoSnapEnabled ? '#10B981' : '#64748B'} size={22} />
+            <Sparkles color={autoSnapEnabled ? '#10B981' : '#94A3B8'} size={22} />
           </TouchableOpacity>
         </View>
 
@@ -303,6 +396,8 @@ export const GuidedScanScreen: React.FC<{ navigation: any }> = ({ navigation }) 
             <TouchableOpacity
               style={[styles.shapePill, shapeMode === 'coin' && styles.shapePillActive]}
               onPress={() => setShapeMode('coin')}
+              accessibilityRole="button"
+              accessibilityLabel="Select coin shape mode"
             >
               <Circle color={shapeMode === 'coin' ? '#F59E0B' : '#94A3B8'} size={14} />
               <Text style={[styles.shapePillText, shapeMode === 'coin' && styles.shapePillTextActive]}>
@@ -313,6 +408,8 @@ export const GuidedScanScreen: React.FC<{ navigation: any }> = ({ navigation }) 
             <TouchableOpacity
               style={[styles.shapePill, shapeMode === 'note' && styles.shapePillActive]}
               onPress={() => setShapeMode('note')}
+              accessibilityRole="button"
+              accessibilityLabel="Select banknote shape mode"
             >
               <FileText color={shapeMode === 'note' ? '#F59E0B' : '#94A3B8'} size={14} />
               <Text style={[styles.shapePillText, shapeMode === 'note' && styles.shapePillTextActive]}>
@@ -323,6 +420,8 @@ export const GuidedScanScreen: React.FC<{ navigation: any }> = ({ navigation }) 
             <TouchableOpacity
               style={[styles.shapePill, shapeMode === 'slab' && styles.shapePillActive]}
               onPress={() => setShapeMode('slab')}
+              accessibilityRole="button"
+              accessibilityLabel="Select graded slab shape mode"
             >
               <Square color={shapeMode === 'slab' ? '#F59E0B' : '#94A3B8'} size={14} />
               <Text style={[styles.shapePillText, shapeMode === 'slab' && styles.shapePillTextActive]}>
@@ -333,6 +432,8 @@ export const GuidedScanScreen: React.FC<{ navigation: any }> = ({ navigation }) 
             <TouchableOpacity
               style={[styles.shapePill, shapeMode === 'card' && styles.shapePillActive]}
               onPress={() => setShapeMode('card')}
+              accessibilityRole="button"
+              accessibilityLabel="Select trading card shape mode"
             >
               <CreditCard color={shapeMode === 'card' ? '#F59E0B' : '#94A3B8'} size={14} />
               <Text style={[styles.shapePillText, shapeMode === 'card' && styles.shapePillTextActive]}>
@@ -342,7 +443,15 @@ export const GuidedScanScreen: React.FC<{ navigation: any }> = ({ navigation }) 
           </ScrollView>
         </View>
 
-        {/* Viewfinder Target Reticle */}
+        {/* Error Notification Toast */}
+        {errorMessage && (
+          <View style={styles.errorBanner} testID="scan-error-banner">
+            <AlertCircle color="#EF4444" size={16} />
+            <Text style={styles.errorBannerText}>{errorMessage}</Text>
+          </View>
+        )}
+
+        {/* Viewfinder Target Reticle with Corner Brackets */}
         <View style={styles.viewfinderContainer}>
           <Animated.View
             style={[
@@ -353,18 +462,55 @@ export const GuidedScanScreen: React.FC<{ navigation: any }> = ({ navigation }) 
                 transform: [{ scale: pulseAnim }],
               },
             ]}
+            testID="camera-reticle"
           >
-            <View style={styles.cornerIndicator} />
+            {/* High-contrast corner brackets */}
+            <View style={[styles.cornerBracket, styles.bracketTopLeft]} />
+            <View style={[styles.cornerBracket, styles.bracketTopRight]} />
+            <View style={[styles.cornerBracket, styles.bracketBottomLeft]} />
+            <View style={[styles.cornerBracket, styles.bracketBottomRight]} />
           </Animated.View>
 
-          {/* Stability Pill */}
+          {/* Obverse reference thumbnail card (shown during reverse capture) */}
+          {step === 'reverse' && stagedCaptures.obverseUri && (
+            <View style={styles.obverseRefCard} testID="obverse-thumbnail-ref">
+              <Image source={{ uri: stagedCaptures.obverseUri }} style={styles.obverseRefThumb} />
+              <View style={styles.obverseRefBadge}>
+                <Text style={styles.obverseRefBadgeText}>Front Captured</Text>
+              </View>
+            </View>
+          )}
+
+          {/* Zoom Factor Pills */}
+          <View style={styles.zoomControlBar} testID="zoom-control-bar">
+            {[
+              { label: '1x', val: 0 },
+              { label: '2x', val: 0.2 },
+              { label: '3x', val: 0.4 },
+            ].map((z) => (
+              <TouchableOpacity
+                key={z.label}
+                style={[styles.zoomPill, zoomFactor === z.val && styles.zoomPillActive]}
+                onPress={() => setZoomFactor(z.val)}
+                accessibilityRole="button"
+                accessibilityLabel={`Zoom ${z.label}`}
+                testID={`zoom-btn-${z.label}`}
+              >
+                <Text style={[styles.zoomPillText, zoomFactor === z.val && styles.zoomPillTextActive]}>
+                  {z.label}
+                </Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+
+          {/* Stability Guidance Pill */}
           <View style={styles.guidanceBox}>
             <Text style={styles.guidanceText}>
               {autoSnapEnabled
                 ? step === 'reverse'
                   ? stabilityProgress > 0.8
                     ? 'Holding Steady • Auto-snapping back...'
-                    : `Flip to Back • Auto-snap in ${Math.max(1, Math.ceil((1 - stabilityProgress) * 4.5))}s`
+                    : `Flip to Back • Auto-snap in ${Math.max(1, Math.ceil((1 - stabilityProgress) * 4))}s`
                   : stabilityProgress > 0.7
                   ? 'Holding Steady • Auto-snapping front...'
                   : `Hold steady above front • ${Math.max(1, Math.ceil((1 - stabilityProgress) * 2.5))}s`
@@ -378,17 +524,34 @@ export const GuidedScanScreen: React.FC<{ navigation: any }> = ({ navigation }) 
         {/* Bottom Shutter & Controls */}
         <View style={styles.bottomBar}>
           {step === 'reverse' ? (
-            <TouchableOpacity style={styles.resetButton} onPress={handleResetFlow}>
+            <TouchableOpacity
+              style={styles.iconCircleButton}
+              onPress={handleResetFlow}
+              accessibilityRole="button"
+              accessibilityLabel="Reset capture"
+              testID="reset-flow-btn"
+            >
               <RotateCcw color="#F8FAFC" size={20} />
             </TouchableOpacity>
           ) : (
-            <View style={{ width: 70 }} />
+            <TouchableOpacity
+              style={styles.iconCircleButton}
+              onPress={handlePickFromLibrary}
+              accessibilityRole="button"
+              accessibilityLabel="Choose from photo library"
+              testID="photo-library-picker-btn"
+            >
+              <ImageIcon color="#F8FAFC" size={20} />
+            </TouchableOpacity>
           )}
 
           <TouchableOpacity
             style={[styles.shutterButton, isCapturing && styles.shutterCapturing]}
             onPress={handleCapture}
             disabled={isCapturing}
+            accessibilityRole="button"
+            accessibilityLabel="Capture photo"
+            testID="camera-shutter-btn"
           >
             <View style={styles.shutterInner}>
               <CameraIcon color="#0B0F19" size={26} />
@@ -400,11 +563,13 @@ export const GuidedScanScreen: React.FC<{ navigation: any }> = ({ navigation }) 
               style={styles.skipButton}
               onPress={handleSkipReverse}
               testID="skip-reverse-btn"
+              accessibilityRole="button"
+              accessibilityLabel="Skip back capture"
             >
               <Text style={styles.skipButtonText}>Skip Back</Text>
             </TouchableOpacity>
           ) : (
-            <View style={{ width: 70 }} />
+            <View style={{ width: 60 }} />
           )}
         </View>
       </SafeAreaView>
@@ -507,6 +672,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
+  iconButtonActive: {
+    borderWidth: 1.5,
+    borderColor: '#10B981',
+    backgroundColor: '#10B98120',
+  },
   stepBadge: {
     backgroundColor: '#000000A0',
     paddingHorizontal: 14,
@@ -554,25 +724,122 @@ const styles = StyleSheet.create({
   shapePillTextActive: {
     color: '#F59E0B',
   },
+  errorBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    backgroundColor: '#450A0AE0',
+    borderWidth: 1,
+    borderColor: '#EF4444',
+    marginHorizontal: 16,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: 8,
+    marginTop: 6,
+  },
+  errorBannerText: {
+    color: '#FEE2E2',
+    fontSize: 12,
+    fontWeight: '500',
+    flex: 1,
+  },
   viewfinderContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
+    position: 'relative',
   },
   reticle: {
     borderWidth: 2,
     borderStyle: 'dashed',
     justifyContent: 'center',
     alignItems: 'center',
+    position: 'relative',
   },
-  cornerIndicator: {
-    width: 12,
-    height: 12,
+  cornerBracket: {
+    position: 'absolute',
+    width: 20,
+    height: 20,
+    borderColor: '#F59E0B',
+  },
+  bracketTopLeft: {
+    top: -2,
+    left: -2,
+    borderTopWidth: 3,
+    borderLeftWidth: 3,
+  },
+  bracketTopRight: {
+    top: -2,
+    right: -2,
+    borderTopWidth: 3,
+    borderRightWidth: 3,
+  },
+  bracketBottomLeft: {
+    bottom: -2,
+    left: -2,
+    borderBottomWidth: 3,
+    borderLeftWidth: 3,
+  },
+  bracketBottomRight: {
+    bottom: -2,
+    right: -2,
+    borderBottomWidth: 3,
+    borderRightWidth: 3,
+  },
+  obverseRefCard: {
+    position: 'absolute',
+    top: 10,
+    left: 20,
+    backgroundColor: '#0B0F19D0',
+    borderRadius: 10,
+    padding: 4,
+    borderWidth: 1,
+    borderColor: '#334155',
+    alignItems: 'center',
+  },
+  obverseRefThumb: {
+    width: 54,
+    height: 54,
     borderRadius: 6,
+    backgroundColor: '#1E293B',
+  },
+  obverseRefBadge: {
+    marginTop: 4,
+  },
+  obverseRefBadgeText: {
+    color: '#10B981',
+    fontSize: 9,
+    fontWeight: '700',
+  },
+  zoomControlBar: {
+    flexDirection: 'row',
+    gap: 8,
+    marginTop: 16,
+    backgroundColor: '#00000080',
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: '#334155',
+  },
+  zoomPill: {
+    paddingHorizontal: 12,
+    paddingVertical: 4,
+    borderRadius: 12,
+  },
+  zoomPillActive: {
     backgroundColor: '#F59E0B',
   },
+  zoomPillText: {
+    color: '#94A3B8',
+    fontSize: 12,
+    fontWeight: '700',
+  },
+  zoomPillTextActive: {
+    color: '#0B0F19',
+  },
   guidanceBox: {
-    marginTop: 20,
+    marginTop: 14,
     backgroundColor: '#000000B0',
     paddingHorizontal: 16,
     paddingVertical: 8,
@@ -590,18 +857,20 @@ const styles = StyleSheet.create({
     paddingBottom: 24,
     paddingHorizontal: 20,
   },
-  resetButton: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
+  iconCircleButton: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
     backgroundColor: '#00000080',
     justifyContent: 'center',
     alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#334155',
   },
   skipButton: {
     backgroundColor: '#1E293B',
-    paddingHorizontal: 12,
-    paddingVertical: 8,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
     borderRadius: 16,
     borderWidth: 1,
     borderColor: '#334155',

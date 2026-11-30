@@ -909,8 +909,9 @@ def extract_rectangular_cutout(
     rx = dx * np.cos(rad) - dy * np.sin(rad)
     ry = dx * np.sin(rad) + dy * np.cos(rad)
 
-    hw = rw / 2.0
-    hh = rh / 2.0
+    pad = max(2.0, min(rw, rh) * CROP_PADDING_RATIO)
+    hw = (rw / 2.0) + pad
+    hh = (rh / 2.0) + pad
     cr = max(1.0, min(hw, hh) * corner_ratio * 2.0)
 
     qx = np.abs(rx) - (hw - cr)
@@ -1711,6 +1712,7 @@ def process_item_image(
     raw_bytes: bytes,
     *,
     remove_background: bool = False,
+    clean_cutout: bool = False,
     enhance: bool = True,
     max_dimension: int = MAX_IMAGE_DIMENSION,
     shape_hint: str | None = None,
@@ -1719,9 +1721,9 @@ def process_item_image(
 ) -> tuple[bytes, int, int, str]:
     """
     Normalize EXIF orientation, preserve high resolution (capped at max_dimension),
-    optionally crop to the detected subject's edges (rectangle crop only, no
-    background removal), optionally align to a sibling photo's dimensions for
-    Front/Back symmetry, and optionally enhance coin/slab/bar/note detail.
+    optionally extract clean transparent cutouts (clean_cutout=True) for coins or slabs,
+    optionally crop to the detected subject's edges, optionally align to a sibling photo's dimensions,
+    and optionally enhance coin/slab/bar/note detail.
     Returns (processed_bytes, width, height, extension).
     """
     del remove_background
@@ -1732,7 +1734,38 @@ def process_item_image(
         if max(img.size) > max_dimension:
             img.thumbnail((max_dimension, max_dimension), Image.Resampling.LANCZOS)
 
-        if auto_crop:
+        if clean_cutout:
+            card_rect = detect_card_rectangle(img)
+            if shape_hint == "coin":
+                circle = detect_circular_coin(img)
+                if card_rect is not None and (
+                    circle is None or (np.pi * (circle[2] ** 2)) < 0.25 * (card_rect[2] * card_rect[3])
+                ):
+                    img = extract_rectangular_cutout(img.convert("RGBA"), card_rect, corner_ratio=0.03)
+                elif circle is not None and not _is_embedded_coin_in_card(img, circle):
+                    img = extract_coin_cutout(img.convert("RGBA"), *circle)
+                else:
+                    rgba, used_gc = _remove_background_grabcut_guarded(img)
+                    img = _crop_to_subject(rgba) if used_gc else rgba
+            else:
+                if shape_hint in (None, "rect", "note", "bar") and card_rect is not None:
+                    ratio = _RECT_CORNER_RATIOS.get(shape_hint, 0.03)
+                    img = extract_rectangular_cutout(img.convert("RGBA"), card_rect, corner_ratio=ratio)
+                else:
+                    rgba, used_gc = _remove_background_grabcut_guarded(img)
+                    if used_gc and shape_hint in _RECT_CORNER_RATIOS:
+                        rect = detect_rectangular_subject(rgba)
+                        if rect is not None:
+                            img = extract_rectangular_cutout(
+                                rgba, rect, corner_ratio=_RECT_CORNER_RATIOS[shape_hint]
+                            )
+                        else:
+                            img = _crop_to_subject(rgba)
+                    elif used_gc:
+                        img = _crop_to_subject(rgba)
+                    else:
+                        img = rgba
+        elif auto_crop:
             try:
                 img, _ = deskew_tilted_rectangle(img, shape_hint=shape_hint)
             except Exception:  # pragma: no cover - deskew failures must never block upload
@@ -1759,7 +1792,10 @@ def process_item_image(
         if enhance:
             img = _enhance_detail(img)
 
-        return _encode_processed_image(img, orig_format=orig_format, force_png=False)
+        if clean_cutout and shape_hint in ("note", "rect", None):
+            img = auto_orient_upright(img)
+
+        return _encode_processed_image(img, orig_format=orig_format, force_png=clean_cutout)
 
 
 def extract_coin_and_slab_images(

@@ -280,6 +280,17 @@ def test_image_background_removal_and_tight_crop(api_client, user_a):
     assert raw_resp.status_code == 201
     assert (raw_resp.json()["width"], raw_resp.json()["height"]) == (200, 200)
 
+    # Clean cutout upload produces transparent PNG without background
+    upload_cutout = SimpleUploadedFile("coin_cutout.jpg", buf.getvalue(), content_type="image/jpeg")
+    cutout_resp = api_client.post(
+        f"/api/v1/catalog/items/{item['id']}/photos",
+        data={"file": upload_cutout, "label": "OTHER", "clean_cutout": "true", "shape_hint": "coin"},
+        **headers_a,
+    )
+    assert cutout_resp.status_code == 201
+    cutout_data = cutout_resp.json()
+    assert cutout_data["url"].endswith(".png")
+
 
 @pytest.mark.django_db
 def test_media_files_served_when_debug_false(api_client, user_a, settings):
