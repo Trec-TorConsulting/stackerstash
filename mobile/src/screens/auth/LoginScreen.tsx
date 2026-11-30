@@ -11,14 +11,11 @@ import {
   ScrollView,
 } from 'react-native';
 import { useAuth } from '../../context/AuthContext';
-import { getBaseApiUrl, setBaseApiUrl } from '../../services/storage';
 
 export const LoginScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
   const { login } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [serverUrl, setServerUrl] = useState(getBaseApiUrl());
-  const [showServerConfig, setShowServerConfig] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -30,9 +27,6 @@ export const LoginScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
     setError(null);
     setLoading(true);
     try {
-      if (serverUrl !== getBaseApiUrl()) {
-        await setBaseApiUrl(serverUrl);
-      }
       await login(email.trim(), password);
     } catch (err: any) {
       setError(err?.message || 'Login failed. Please check your credentials.');
@@ -80,32 +74,6 @@ export const LoginScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
             placeholderTextColor="#64748B"
             secureTextEntry
           />
-
-          <TouchableOpacity
-            style={styles.serverToggle}
-            onPress={() => setShowServerConfig(!showServerConfig)}
-          >
-            <Text style={styles.serverToggleText}>
-              {showServerConfig ? '▾ Hide Server Configuration' : '▸ Configure Server URL'}
-            </Text>
-          </TouchableOpacity>
-
-          {showServerConfig && (
-            <View style={styles.serverBox}>
-              <Text style={styles.label}>Backend Server URL</Text>
-              <TextInput
-                style={styles.input}
-                value={serverUrl}
-                onChangeText={setServerUrl}
-                placeholder="http://192.168.1.xxx:8000"
-                placeholderTextColor="#64748B"
-                autoCapitalize="none"
-              />
-              <Text style={styles.helpText}>
-                Points to your local development machine or production domain.
-              </Text>
-            </View>
-          )}
 
           <TouchableOpacity
             style={[styles.button, loading && styles.buttonDisabled]}

@@ -10,7 +10,6 @@ import {
   Alert,
 } from 'react-native';
 import { useAuth } from '../../context/AuthContext';
-import { getBaseApiUrl, setBaseApiUrl } from '../../services/storage';
 import { api } from '../../services/api';
 import { useQueryClient } from '@tanstack/react-query';
 
@@ -20,8 +19,6 @@ export const SettingsScreen: React.FC = () => {
   const [modalVisible, setModalVisible] = useState(false);
   const [newWsModalVisible, setNewWsModalVisible] = useState(false);
   const [newWsName, setNewWsName] = useState('');
-  const [serverUrl, setServerUrl] = useState(getBaseApiUrl());
-  const [isSavingUrl, setIsSavingUrl] = useState(false);
 
   const handleSwitch = async (wsId: string) => {
     await switchWorkspace(wsId);
@@ -40,18 +37,6 @@ export const SettingsScreen: React.FC = () => {
       queryClient.invalidateQueries();
     } catch (err: any) {
       Alert.alert('Error', err?.message || 'Failed to create workspace');
-    }
-  };
-
-  const handleSaveServerUrl = async () => {
-    setIsSavingUrl(true);
-    try {
-      await setBaseApiUrl(serverUrl);
-      Alert.alert('Success', 'Server URL updated successfully.');
-    } catch (err: any) {
-      Alert.alert('Error', 'Failed to save URL');
-    } finally {
-      setIsSavingUrl(false);
     }
   };
 
@@ -80,26 +65,6 @@ export const SettingsScreen: React.FC = () => {
               <Text style={styles.switchButtonText}>Switch</Text>
             </TouchableOpacity>
           </View>
-        </View>
-      </View>
-
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>BACKEND SERVER</Text>
-        <View style={styles.card}>
-          <Text style={styles.label}>Server Endpoint</Text>
-          <TextInput
-            style={styles.input}
-            value={serverUrl}
-            onChangeText={setServerUrl}
-            autoCapitalize="none"
-          />
-          <TouchableOpacity
-            style={styles.saveUrlButton}
-            onPress={handleSaveServerUrl}
-            disabled={isSavingUrl}
-          >
-            <Text style={styles.saveUrlText}>Update Endpoint</Text>
-          </TouchableOpacity>
         </View>
       </View>
 
