@@ -1,5 +1,6 @@
 import React from 'react';
 import { render, screen, fireEvent, waitFor, act } from '@testing-library/react-native';
+import { NavigationContainer } from '@react-navigation/native';
 import { IntakeReviewScreen } from '../screens/scan/IntakeReviewScreen';
 import { GuidedScanScreen } from '../screens/scan/GuidedScanScreen';
 import { api } from '../services/api';
@@ -111,15 +112,58 @@ describe('IntakeReviewScreen', () => {
     });
   });
 
+  it('populates metadata from backend candidate format with title', async () => {
+    (api.identifyImages as jest.Mock).mockResolvedValue({
+      job_id: 'job_456',
+      provider_used: 'GEMINI',
+      candidate: {
+        title: '1921 Morgan Silver Dollar',
+        category: 'COIN',
+        year: '1921',
+        denomination: '$1',
+        metal_type: 'SILVER',
+        series: 'Morgan Dollars',
+        grade: 'MS63',
+      },
+    });
+
+    render(
+      <QueryClientProvider client={queryClient}>
+        <IntakeReviewScreen {...defaultProps} />
+      </QueryClientProvider>
+    );
+
+    await waitFor(() => {
+      expect(screen.getByTestId('ai-identify-btn')).toBeTruthy();
+    });
+
+    const aiButton = screen.getByTestId('ai-identify-btn');
+    await act(async () => {
+      fireEvent.press(aiButton);
+    });
+
+    await waitFor(() => {
+      expect(api.identifyImages).toHaveBeenCalled();
+      expect(screen.getByDisplayValue('1921 Morgan Silver Dollar')).toBeTruthy();
+      expect(screen.getByDisplayValue('1921')).toBeTruthy();
+      expect(screen.getByDisplayValue('$1')).toBeTruthy();
+    });
+  });
+
   describe('GuidedScanScreen', () => {
     it('renders viewfinder and controls when camera permission is granted', async () => {
-      render(<GuidedScanScreen navigation={mockNavigation} />);
+      render(
+        <NavigationContainer>
+          <GuidedScanScreen navigation={mockNavigation} />
+        </NavigationContainer>
+      );
 
       await waitFor(() => {
         expect(screen.getByText('STEP 1: FRONT (OBVERSE)')).toBeTruthy();
         expect(screen.getByText('Coin')).toBeTruthy();
         expect(screen.getByText('Note / Goldback')).toBeTruthy();
         expect(screen.getByText('Slab')).toBeTruthy();
+        expect(screen.getByText('Card')).toBeTruthy();
       });
     });
   });

@@ -147,21 +147,43 @@ export interface PortfolioSummary {
 }
 
 export interface VisionIdentifyCandidate {
-  name: string;
-  category: string;
-  year?: number;
+  title?: string;
+  name?: string;
+  category?: string;
+  year?: number | string;
   mint_mark?: string;
+  mint_or_refiner?: string;
   denomination?: string;
-  confidence: number;
+  confidence?: number;
   description?: string;
+  country?: string;
+  series?: string;
+  metal_type?: string;
+  weight_value?: number;
+  weight_unit?: string;
+  purity?: number;
+  grading_service?: string;
+  cert_number?: string;
+  grade?: string;
+  estimated_grade?: string;
+  serial_number?: string;
+  estimated_value_usd?: number;
+  notes?: string;
   specifications?: Record<string, unknown>;
 }
 
 export interface VisionIdentifyResponse {
-  candidates: VisionIdentifyCandidate[];
+  job_id?: string;
+  provider_used?: string;
+  candidate?: VisionIdentifyCandidate;
+  candidates?: VisionIdentifyCandidate[];
+  warning?: string;
+  provider_errors?: string[];
+  verification_status?: string;
+  verification_warnings?: string[];
   detected_text?: string;
   detected_shape?: string;
-  confidence: number;
+  confidence?: number;
 }
 
 export class ApiError extends Error {
@@ -272,11 +294,16 @@ export const api = {
 
   getItem: (id: string) => apiFetch<CollectionItem>(`/catalog/items/${id}`),
 
-  createItem: (payload: Partial<CollectionItem>) =>
-    apiFetch<CollectionItem>('/catalog/items', {
+  createItem: (payload: Partial<CollectionItem>) => {
+    const body = {
+      ...payload,
+      title: (payload.title || payload.name || '').trim(),
+    };
+    return apiFetch<CollectionItem>('/catalog/items', {
       method: 'POST',
-      body: JSON.stringify(payload),
-    }),
+      body: JSON.stringify(body),
+    });
+  },
 
   updateItem: (id: string, payload: Partial<CollectionItem>) =>
     apiFetch<CollectionItem>(`/catalog/items/${id}`, {

@@ -41,19 +41,51 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
     setIsIdentifying(true);
     try {
       const response = await api.identifyImages(uris);
-      if (response.candidates && response.candidates.length > 0) {
-        setAiSuggestions(response.candidates);
-        const top = response.candidates[0];
-        if (top.name) setName(top.name);
-        if (top.year) setYear(String(top.year));
-        if (top.denomination) setDenomination(top.denomination);
-        if (top.category) setCategory(top.category);
+      const candidate =
+        response.candidate || (response.candidates && response.candidates.length > 0 ? response.candidates[0] : undefined);
+
+      if (candidate && (candidate.title || candidate.name)) {
+        const itemTitle = (candidate.title || candidate.name || '').trim();
+        setName(itemTitle);
+        if (candidate.year) setYear(String(candidate.year));
+        if (candidate.denomination) setDenomination(candidate.denomination);
+        if (candidate.category) setCategory(candidate.category.toUpperCase());
+        if (candidate.metal_type && candidate.metal_type !== 'NONE') {
+          setMetalType(candidate.metal_type.toUpperCase());
+        }
+
+        const noteParts = [
+          candidate.series ? `Series: ${candidate.series}` : '',
+          candidate.grade ? `Grade: ${candidate.grade}` : '',
+          candidate.mint_or_refiner ? `Mint: ${candidate.mint_or_refiner}` : '',
+          candidate.country ? `Country: ${candidate.country}` : '',
+          candidate.cert_number ? `Cert: ${candidate.cert_number}` : '',
+          candidate.notes || '',
+        ].filter(Boolean);
+
+        if (noteParts.length > 0) {
+          setNotes(noteParts.join('\n'));
+        }
+
+        if (response.warning) {
+          Alert.alert('AI Identified', `${itemTitle}\n\nNote: ${response.warning}`);
+        } else {
+          Alert.alert('AI Match Found', `Identified as:\n${itemTitle}`);
+        }
       } else {
-        Alert.alert('Notice', 'No confident match found. You can enter details manually.');
+        const warningMsg =
+          response.warning ||
+          (response.provider_errors && response.provider_errors.length > 0
+            ? response.provider_errors.join('\n')
+            : 'No confident match found. You can enter details manually.');
+        Alert.alert('Notice', warningMsg);
       }
     } catch (err: any) {
       console.warn('AI identification failed:', err);
-      // Non-blocking error: allow user to input manually
+      Alert.alert(
+        'Scan Error',
+        err?.message || 'Could not reach identification service. Please check your network or enter details manually.'
+      );
     } finally {
       setIsIdentifying(false);
     }
@@ -69,12 +101,13 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
     try {
       // 1. Create item in backend catalog
       const createdItem = await api.createItem({
+        title: name.trim(),
         name: name.trim(),
         category,
-        year: year ? parseInt(year, 10) : null,
-        denomination: denomination.trim() || null,
-        metal_type: category === 'COIN' || category === 'BULLION' ? metalType : null,
-        notes: notes.trim() || null,
+        year: year.trim() || undefined,
+        denomination: denomination.trim() || undefined,
+        metal_type: category === 'COIN' || category === 'BULLION' ? metalType : 'NONE',
+        notes: notes.trim() || undefined,
       });
 
       // 2. Upload obverse photo

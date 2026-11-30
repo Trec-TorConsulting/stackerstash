@@ -9,9 +9,11 @@ import {
   StatusBar,
   Linking,
   ActivityIndicator,
+  ScrollView,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { CameraView, useCameraPermissions } from 'expo-camera';
+import { useIsFocused } from '@react-navigation/native';
 import * as Haptics from 'expo-haptics';
 import {
   Zap,
@@ -22,6 +24,7 @@ import {
   Circle,
   Square,
   FileText,
+  CreditCard,
 } from 'lucide-react-native';
 
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
@@ -34,6 +37,7 @@ export interface StagedCapture {
 }
 
 export const GuidedScanScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
+  const isFocused = useIsFocused();
   const [permission, requestPermission] = useCameraPermissions();
   const [torch, setTorch] = useState(false);
   const [shapeMode, setShapeMode] = useState<ScanShapeMode>('coin');
@@ -66,6 +70,14 @@ export const GuidedScanScreen: React.FC<{ navigation: any }> = ({ navigation }) 
     ).start();
   }, []);
 
+  // When screen loses focus (e.g. user moves to review or other tab), disable auto-snap and reset progress
+  useEffect(() => {
+    if (!isFocused) {
+      setAutoSnapEnabled(false);
+      setStabilityProgress(0);
+    }
+  }, [isFocused]);
+
   // Auto-request camera permission if undetermined and can ask
   useEffect(() => {
     if (permission && !permission.granted && permission.canAskAgain) {
@@ -73,22 +85,27 @@ export const GuidedScanScreen: React.FC<{ navigation: any }> = ({ navigation }) 
     }
   }, [permission]);
 
-  // Optional stability tracker when auto-snap is explicitly toggled ON by user
+  // Stability tracker when auto-snap is explicitly toggled ON by user
   useEffect(() => {
-    if (!autoSnapEnabled || isCapturing || !permission?.granted) return;
+    if (!autoSnapEnabled || isCapturing || !permission?.granted || !isFocused) {
+      setStabilityProgress(0);
+      return;
+    }
 
+    // Give 4.5 seconds for reverse (to allow flipping item) and 2.5 seconds for obverse
+    const maxTicks = step === 'reverse' ? 45 : 25;
     let ticks = 0;
     const interval = setInterval(() => {
       ticks += 1;
-      setStabilityProgress(Math.min(ticks / 20, 1));
-      if (ticks >= 20) {
+      setStabilityProgress(Math.min(ticks / maxTicks, 1));
+      if (ticks >= maxTicks) {
         clearInterval(interval);
         handleCapture();
       }
     }, 100);
 
     return () => clearInterval(interval);
-  }, [step, autoSnapEnabled, isCapturing, permission?.granted]);
+  }, [step, autoSnapEnabled, isCapturing, permission?.granted, isFocused]);
 
   const handleCapture = async () => {
     if (isCapturing || !permission?.granted) return;
@@ -120,21 +137,34 @@ export const GuidedScanScreen: React.FC<{ navigation: any }> = ({ navigation }) 
         setStabilityProgress(0);
       } else {
         const finalCaptures = { ...stagedCaptures, reverseUri: photoUri };
-        setStagedCaptures(finalCaptures);
+        // Immediately disable auto-snap so background capture loop ceases
+        setAutoSnapEnabled(false);
+        setStabilityProgress(0);
+        setStep('obverse');
+        setStagedCaptures({ obverseUri: null, reverseUri: null });
+
         navigation.navigate('IntakeReview', {
           captures: finalCaptures,
           shapeMode,
         });
-        // Reset for next scan
-        setStep('obverse');
-        setStabilityProgress(0);
-        setStagedCaptures({ obverseUri: null, reverseUri: null });
       }
     } catch (err) {
       console.warn('Capture error:', err);
     } finally {
       setIsCapturing(false);
     }
+  };
+
+  const handleSkipReverse = () => {
+    setAutoSnapEnabled(false);
+    setStabilityProgress(0);
+    const finalCaptures = { ...stagedCaptures, reverseUri: null };
+    setStep('obverse');
+    setStagedCaptures({ obverseUri: null, reverseUri: null });
+    navigation.navigate('IntakeReview', {
+      captures: finalCaptures,
+      shapeMode,
+    });
   };
 
   const handleResetFlow = () => {
@@ -230,12 +260,14 @@ export const GuidedScanScreen: React.FC<{ navigation: any }> = ({ navigation }) 
   return (
     <View style={styles.container}>
       <StatusBar barStyle="light-content" />
-      <CameraView
-        ref={cameraRef}
-        style={StyleSheet.absoluteFill}
-        enableTorch={torch}
-        facing="back"
-      />
+      {isFocused && (
+        <CameraView
+          ref={cameraRef}
+          style={StyleSheet.absoluteFill}
+          enableTorch={torch}
+          facing="back"
+        />
+      )}
 
       <SafeAreaView style={styles.overlay}>
         {/* Top Controls */}
@@ -262,36 +294,52 @@ export const GuidedScanScreen: React.FC<{ navigation: any }> = ({ navigation }) 
         </View>
 
         {/* Shape Mode Switcher */}
-        <View style={styles.shapeSelector}>
-          <TouchableOpacity
-            style={[styles.shapePill, shapeMode === 'coin' && styles.shapePillActive]}
-            onPress={() => setShapeMode('coin')}
+        <View style={styles.shapeSelectorWrapper}>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={styles.shapeSelector}
           >
-            <Circle color={shapeMode === 'coin' ? '#F59E0B' : '#94A3B8'} size={14} />
-            <Text style={[styles.shapePillText, shapeMode === 'coin' && styles.shapePillTextActive]}>
-              Coin
-            </Text>
-          </TouchableOpacity>
+            <TouchableOpacity
+              style={[styles.shapePill, shapeMode === 'coin' && styles.shapePillActive]}
+              onPress={() => setShapeMode('coin')}
+            >
+              <Circle color={shapeMode === 'coin' ? '#F59E0B' : '#94A3B8'} size={14} />
+              <Text style={[styles.shapePillText, shapeMode === 'coin' && styles.shapePillTextActive]}>
+                Coin
+              </Text>
+            </TouchableOpacity>
 
-          <TouchableOpacity
-            style={[styles.shapePill, shapeMode === 'note' && styles.shapePillActive]}
-            onPress={() => setShapeMode('note')}
-          >
-            <FileText color={shapeMode === 'note' ? '#F59E0B' : '#94A3B8'} size={14} />
-            <Text style={[styles.shapePillText, shapeMode === 'note' && styles.shapePillTextActive]}>
-              Note / Goldback
-            </Text>
-          </TouchableOpacity>
+            <TouchableOpacity
+              style={[styles.shapePill, shapeMode === 'note' && styles.shapePillActive]}
+              onPress={() => setShapeMode('note')}
+            >
+              <FileText color={shapeMode === 'note' ? '#F59E0B' : '#94A3B8'} size={14} />
+              <Text style={[styles.shapePillText, shapeMode === 'note' && styles.shapePillTextActive]}>
+                Note / Goldback
+              </Text>
+            </TouchableOpacity>
 
-          <TouchableOpacity
-            style={[styles.shapePill, shapeMode === 'slab' && styles.shapePillActive]}
-            onPress={() => setShapeMode('slab')}
-          >
-            <Square color={shapeMode === 'slab' ? '#F59E0B' : '#94A3B8'} size={14} />
-            <Text style={[styles.shapePillText, shapeMode === 'slab' && styles.shapePillTextActive]}>
-              Slab
-            </Text>
-          </TouchableOpacity>
+            <TouchableOpacity
+              style={[styles.shapePill, shapeMode === 'slab' && styles.shapePillActive]}
+              onPress={() => setShapeMode('slab')}
+            >
+              <Square color={shapeMode === 'slab' ? '#F59E0B' : '#94A3B8'} size={14} />
+              <Text style={[styles.shapePillText, shapeMode === 'slab' && styles.shapePillTextActive]}>
+                Slab
+              </Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={[styles.shapePill, shapeMode === 'card' && styles.shapePillActive]}
+              onPress={() => setShapeMode('card')}
+            >
+              <CreditCard color={shapeMode === 'card' ? '#F59E0B' : '#94A3B8'} size={14} />
+              <Text style={[styles.shapePillText, shapeMode === 'card' && styles.shapePillTextActive]}>
+                Card
+              </Text>
+            </TouchableOpacity>
+          </ScrollView>
         </View>
 
         {/* Viewfinder Target Reticle */}
@@ -312,8 +360,16 @@ export const GuidedScanScreen: React.FC<{ navigation: any }> = ({ navigation }) 
           {/* Stability Pill */}
           <View style={styles.guidanceBox}>
             <Text style={styles.guidanceText}>
-              {stabilityProgress > 0.7
-                ? 'Holding Steady • Auto-snapping...'
+              {autoSnapEnabled
+                ? step === 'reverse'
+                  ? stabilityProgress > 0.8
+                    ? 'Holding Steady • Auto-snapping back...'
+                    : `Flip to Back • Auto-snap in ${Math.max(1, Math.ceil((1 - stabilityProgress) * 4.5))}s`
+                  : stabilityProgress > 0.7
+                  ? 'Holding Steady • Auto-snapping front...'
+                  : `Hold steady above front • ${Math.max(1, Math.ceil((1 - stabilityProgress) * 2.5))}s`
+                : step === 'reverse'
+                ? 'Flip item over • Tap shutter or Skip Back'
                 : 'Hold camera directly above the item'}
             </Text>
           </View>
@@ -326,7 +382,7 @@ export const GuidedScanScreen: React.FC<{ navigation: any }> = ({ navigation }) 
               <RotateCcw color="#F8FAFC" size={20} />
             </TouchableOpacity>
           ) : (
-            <View style={{ width: 44 }} />
+            <View style={{ width: 70 }} />
           )}
 
           <TouchableOpacity
@@ -339,7 +395,17 @@ export const GuidedScanScreen: React.FC<{ navigation: any }> = ({ navigation }) 
             </View>
           </TouchableOpacity>
 
-          <View style={{ width: 44 }} />
+          {step === 'reverse' ? (
+            <TouchableOpacity
+              style={styles.skipButton}
+              onPress={handleSkipReverse}
+              testID="skip-reverse-btn"
+            >
+              <Text style={styles.skipButtonText}>Skip Back</Text>
+            </TouchableOpacity>
+          ) : (
+            <View style={{ width: 70 }} />
+          )}
         </View>
       </SafeAreaView>
     </View>
@@ -455,11 +521,14 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     letterSpacing: 0.5,
   },
+  shapeSelectorWrapper: {
+    height: 48,
+    marginTop: 8,
+  },
   shapeSelector: {
     flexDirection: 'row',
-    justifyContent: 'center',
+    alignItems: 'center',
     paddingHorizontal: 16,
-    marginTop: 8,
     gap: 8,
   },
   shapePill: {
@@ -528,6 +597,19 @@ const styles = StyleSheet.create({
     backgroundColor: '#00000080',
     justifyContent: 'center',
     alignItems: 'center',
+  },
+  skipButton: {
+    backgroundColor: '#1E293B',
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: '#334155',
+  },
+  skipButtonText: {
+    color: '#F8FAFC',
+    fontSize: 12,
+    fontWeight: '600',
   },
   shutterButton: {
     width: 76,
