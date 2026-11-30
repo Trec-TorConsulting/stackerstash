@@ -399,10 +399,14 @@ describe("SettingsPage full coverage", () => {
       has_stripe_customer: false,
       owned_vault_count: 1,
       max_vaults: 3,
-      item_count: 5,
+      active_item_count: 5,
       max_items: 500,
       enforce_tiers: true,
       source: "STRIPE",
+      status: "active",
+      cancel_at_period_end: false,
+      current_period_end: null,
+      checkout_configured: false,
       tier: "PLUS",
     });
 

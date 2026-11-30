@@ -25,7 +25,6 @@ import {
   SUPPORTED_IMAGE_ACCEPT,
   canvasToOptimizedBlob,
   computeCoverCropRect,
-  computeSubjectCropRect,
   convertHeicToJpeg,
   decodeImageBitmapUpright,
   isHeicFile,
