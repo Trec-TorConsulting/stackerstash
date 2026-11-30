@@ -4,9 +4,12 @@ import {
   AlertTriangle,
   Camera,
   Check,
+  ChevronLeft,
+  ChevronRight,
   Copy,
   ExternalLink,
   Lock,
+  Maximize2,
   Pencil,
   RotateCw,
   Sparkles,
@@ -16,6 +19,8 @@ import {
   Upload,
   WifiOff,
   X,
+  ZoomIn,
+  ZoomOut,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
@@ -74,6 +79,17 @@ function flattenContainers(nodes: ContainerNode[], depth = 0): Array<{ id: strin
   return out;
 }
 
+export function getItemPhotoAspectClass(item: CollectionItem): string {
+  const isSlab = Boolean(item.grading_service && item.grading_service !== "NONE");
+  if (item.category === "CARD" || isSlab) {
+    return "aspect-[2.5/3.5] max-h-[620px]";
+  }
+  if (item.category === "PAPER") {
+    return "aspect-[3/2] max-h-[460px]";
+  }
+  return "aspect-square max-h-[520px]";
+}
+
 export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWorkspace } = {}) {
   const { canEdit } = useWorkspacePermissions(activeWorkspace);
   const { id } = useParams<{ id: string }>();
@@ -88,6 +104,9 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
   const [pendingDeletePhoto, setPendingDeletePhoto] = useState<ItemPhoto | null>(null);
   const [isRotating, setIsRotating] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
+  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
+  const [lightboxIndex, setLightboxIndex] = useState(0);
+  const [lightboxZoom, setLightboxZoom] = useState(1);
   const [isOnline, setIsOnline] = useState(
     typeof navigator !== "undefined" ? navigator.onLine : true
   );
@@ -204,6 +223,23 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
       void cacheItemSnapshot(fetchedItem, valuations);
     }
   }, [fetchedItem, valuations, isOnline]);
+
+  useEffect(() => {
+    if (!isLightboxOpen) return;
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        setIsLightboxOpen(false);
+      } else if (e.key === "ArrowLeft") {
+        setLightboxIndex((idx) => (idx > 0 ? idx - 1 : (item?.photos?.length || 1) - 1));
+        setLightboxZoom(1);
+      } else if (e.key === "ArrowRight") {
+        setLightboxIndex((idx) => (idx < (item?.photos?.length || 1) - 1 ? idx + 1 : 0));
+        setLightboxZoom(1);
+      }
+    }
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isLightboxOpen, item?.photos?.length]);
 
   useEffect(() => {
     if (!activeJob || activeJob.status === "COMPLETED" || activeJob.status === "FAILED") {
@@ -602,9 +638,34 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Photo Gallery */}
         <div className="space-y-3">
-          <div className="aspect-square rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden flex items-center justify-center relative">
+          <div
+            className={`w-full ${getItemPhotoAspectClass(
+              item
+            )} rounded-2xl bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 border border-slate-800 shadow-xl overflow-hidden flex items-center justify-center relative group/photo`}
+          >
             {displayUrl ? (
-              <img src={displayUrl} alt={item.title} className="h-full w-full object-contain p-3" />
+              <button
+                type="button"
+                onClick={() => {
+                  const photoIdx = item.photos.findIndex((p) => p.url === displayUrl);
+                  setLightboxIndex(photoIdx >= 0 ? photoIdx : 0);
+                  setLightboxZoom(1);
+                  setIsLightboxOpen(true);
+                }}
+                className="h-full w-full flex items-center justify-center relative cursor-zoom-in focus:outline-none focus:ring-2 focus:ring-amber-500/50 rounded-2xl"
+                title="Click to view full screen"
+                aria-label="Open high-resolution photo in full screen lightbox"
+              >
+                <img
+                  src={displayUrl}
+                  alt={item.title}
+                  className="h-full w-full object-contain p-3.5 transition-transform duration-200 group-hover/photo:scale-[1.02]"
+                />
+                <div className="absolute bottom-3 left-3 bg-slate-950/80 backdrop-blur border border-slate-800 text-slate-300 text-xs px-2.5 py-1 rounded-lg opacity-0 group-hover/photo:opacity-100 transition flex items-center gap-1.5 pointer-events-none">
+                  <Maximize2 className="h-3.5 w-3.5 text-amber-400" />
+                  <span>Expand</span>
+                </div>
+              </button>
             ) : (
               <span className="text-sm text-slate-500">No photos attached</span>
             )}
@@ -612,12 +673,13 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
               const activePhoto = item.photos.find((p) => p.url === displayUrl) || item.photos[0];
               if (!activePhoto) return null;
               return (
-                <div className="absolute top-3 right-3 flex items-center gap-1.5">
+                <div className="absolute top-3 right-3 flex items-center gap-1.5 z-10">
                   <button
                     type="button"
                     disabled={isRotating}
                     title="Rotate 90° clockwise"
-                    onClick={async () => {
+                    onClick={async (e) => {
+                      e.stopPropagation();
                       setIsRotating(true);
                       try {
                         const updated = await api.rotatePhoto(item.id, activePhoto.id, 90);
@@ -1714,6 +1776,140 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
           }
         }}
       />
+
+      {isLightboxOpen && (() => {
+        const currentPhoto = item.photos[lightboxIndex] || item.photos[0];
+        const photoUrl = currentPhoto?.url || displayUrl;
+        return (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Photo Lightbox"
+            className="fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex flex-col justify-between p-4 select-none animate-in fade-in duration-200"
+            onClick={() => setIsLightboxOpen(false)}
+          >
+            {/* Top controls */}
+            <div
+              className="flex items-center justify-between gap-3 text-slate-200 z-10 px-2 pt-2"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="font-semibold text-sm truncate text-slate-100">{item.title}</span>
+                {currentPhoto && (
+                  <span className="px-2 py-0.5 rounded-full bg-slate-800 text-amber-300 text-xs font-medium shrink-0">
+                    {PHOTO_LABEL_SHORT[currentPhoto.label] || currentPhoto.label}
+                  </span>
+                )}
+                {item.photos.length > 1 && (
+                  <span className="text-xs text-slate-400 shrink-0">
+                    ({lightboxIndex + 1} of {item.photos.length})
+                  </span>
+                )}
+              </div>
+
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setLightboxZoom((z) => Math.max(1, z - 0.5))}
+                  disabled={lightboxZoom <= 1}
+                  className="p-2 rounded-xl bg-slate-900 border border-slate-700 hover:bg-slate-800 text-slate-300 disabled:opacity-40 transition"
+                  title="Zoom out"
+                  aria-label="Zoom out"
+                >
+                  <ZoomOut className="h-4 w-4" />
+                </button>
+                <span className="text-xs font-mono text-slate-400 w-12 text-center">
+                  {Math.round(lightboxZoom * 100)}%
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setLightboxZoom((z) => Math.min(4, z + 0.5))}
+                  disabled={lightboxZoom >= 4}
+                  className="p-2 rounded-xl bg-slate-900 border border-slate-700 hover:bg-slate-800 text-slate-300 disabled:opacity-40 transition"
+                  title="Zoom in"
+                  aria-label="Zoom in"
+                >
+                  <ZoomIn className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIsLightboxOpen(false)}
+                  className="p-2 rounded-xl bg-slate-900 border border-slate-700 hover:bg-rose-500/20 hover:text-rose-300 text-slate-300 transition ml-2"
+                  title="Close (Esc)"
+                  aria-label="Close lightbox"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+
+            {/* Center image container */}
+            <div
+              className="flex-1 overflow-auto flex items-center justify-center p-4 relative"
+              onClick={() => setIsLightboxOpen(false)}
+            >
+              {photoUrl && (
+                <img
+                  src={photoUrl}
+                  alt={item.title}
+                  style={{
+                    transform: `scale(${lightboxZoom})`,
+                    transition: "transform 0.15s ease-out",
+                  }}
+                  className="max-h-[85vh] max-w-[90vw] object-contain rounded-lg shadow-2xl cursor-default"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setLightboxZoom((z) => (z > 1 ? 1 : 2));
+                  }}
+                />
+              )}
+
+              {item.photos.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setLightboxIndex((idx) =>
+                        idx > 0 ? idx - 1 : item.photos.length - 1
+                      );
+                      setLightboxZoom(1);
+                    }}
+                    className="absolute left-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-slate-950/80 border border-slate-700 hover:bg-slate-800 text-slate-200 transition"
+                    title="Previous photo (Left arrow)"
+                    aria-label="Previous photo"
+                  >
+                    <ChevronLeft className="h-5 w-5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setLightboxIndex((idx) =>
+                        idx < item.photos.length - 1 ? idx + 1 : 0
+                      );
+                      setLightboxZoom(1);
+                    }}
+                    className="absolute right-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-slate-950/80 border border-slate-700 hover:bg-slate-800 text-slate-200 transition"
+                    title="Next photo (Right arrow)"
+                    aria-label="Next photo"
+                  >
+                    <ChevronRight className="h-5 w-5" />
+                  </button>
+                </>
+              )}
+            </div>
+
+            {/* Bottom hint */}
+            <div
+              className="text-center text-xs text-slate-500 pb-2 z-10"
+              onClick={(e) => e.stopPropagation()}
+            >
+              Click image to toggle 2x zoom • Arrow keys to switch photos • Esc to close
+            </div>
+          </div>
+        );
+      })()}
     </div>
   );
 }

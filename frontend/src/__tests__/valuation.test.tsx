@@ -1,5 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
 import { AppraisalProgressBanner } from "../components/valuation/AppraisalProgressBanner";
 import { BanknoteSpecsCard } from "../components/valuation/BanknoteSpecsCard";
@@ -325,7 +326,9 @@ describe("Valuation & Specs UI Components", () => {
     const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     render(
       <QueryClientProvider client={qc}>
-        <SettingsPage />
+        <MemoryRouter>
+          <SettingsPage />
+        </MemoryRouter>
       </QueryClientProvider>
     );
 

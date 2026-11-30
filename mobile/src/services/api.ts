@@ -1,3 +1,4 @@
+import { Platform } from 'react-native';
 import {
   getAuthToken,
   setAuthToken,
@@ -27,33 +28,34 @@ export async function createFormDataFilePart(
   fileUri: string,
   filename: string,
   mimeType = 'image/jpeg'
-): Promise<Blob | { name: string; type: string; uri: string; bytes: () => Promise<Uint8Array> }> {
-  try {
-    const res = await fetch(fileUri);
-    const blob = await res.blob();
-    if (typeof (blob as any).bytes !== 'function') {
-      (blob as any).bytes = async () => {
-        const buf = await blob.arrayBuffer();
+): Promise<any> {
+  const filePart: any = {
+    uri: fileUri,
+    name: filename,
+    type: mimeType,
+    bytes: async () => {
+      try {
+        const res = await fetch(fileUri);
+        const buf = await res.arrayBuffer();
         return new Uint8Array(buf);
-      };
+      } catch {
+        return new Uint8Array([]);
+      }
+    },
+  };
+
+  if (Platform.OS === 'web') {
+    try {
+      const res = await fetch(fileUri);
+      const blob = await res.blob();
+      (blob as any).bytes = filePart.bytes;
+      return blob;
+    } catch {
+      return filePart;
     }
-    return blob;
-  } catch {
-    return {
-      name: filename,
-      type: mimeType,
-      uri: fileUri,
-      bytes: async () => {
-        try {
-          const res = await fetch(fileUri);
-          const buf = await res.arrayBuffer();
-          return new Uint8Array(buf);
-        } catch {
-          return new Uint8Array([]);
-        }
-      },
-    };
   }
+
+  return filePart;
 }
 
 export type WorkspaceRole = 'OWNER' | 'EDITOR' | 'VIEWER';
@@ -109,6 +111,8 @@ export interface CollectionItem {
   metal_content_oz?: number | null;
   estimated_grade?: string | null;
   grade?: string | null;
+  grading_service?: string | null;
+  cert_number?: string | null;
   market_value?: string | null;
   total_market_value?: string | number | null;
   melt_value?: string | null;

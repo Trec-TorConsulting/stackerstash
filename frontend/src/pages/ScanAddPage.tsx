@@ -1075,7 +1075,7 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
                       aria-label={`Crop or rotate ${f.label} photo`}
                       className="absolute bottom-1 right-1 inline-flex items-center gap-1 rounded-md bg-slate-950/85 px-1.5 py-0.5 text-[10px] font-medium text-amber-300 ring-1 ring-slate-700 hover:bg-slate-900"
                     >
-                      <Crop className="h-2.5 w-2.5" /> Edit
+                      <Crop className="h-2.5 w-2.5" /> Adjust Crop
                     </button>
                     {f.autoCropped && f.originalFile && (
                       <button

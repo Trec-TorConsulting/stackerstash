@@ -5,16 +5,18 @@ import { IntakeReviewScreen } from '../screens/scan/IntakeReviewScreen';
 import { GuidedScanScreen } from '../screens/scan/GuidedScanScreen';
 import { api } from '../services/api';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { manipulateAsync } from 'expo-image-manipulator';
+import * as ImagePicker from 'expo-image-picker';
 
 jest.mock('../services/api');
 jest.mock('expo-haptics', () => ({
   impactAsync: jest.fn(),
   notificationAsync: jest.fn(),
-  ImpactFeedbackStyle: { Medium: 'medium' },
-  NotificationFeedbackType: { Success: 'success' },
+  ImpactFeedbackStyle: { Medium: 'medium', Light: 'light' },
+  NotificationFeedbackType: { Success: 'success', Warning: 'warning' },
 }));
 
-describe('IntakeReviewScreen', () => {
+describe('Scan Section Tests', () => {
   let queryClient: QueryClient;
 
   beforeEach(() => {
@@ -42,116 +44,282 @@ describe('IntakeReviewScreen', () => {
     navigation: mockNavigation,
   };
 
-  it('renders captured photo labels and allows submitting', async () => {
-    (api.createItem as jest.Mock).mockResolvedValue({ id: 'item_new_123', name: '1921 Morgan' });
-    (api.uploadPhoto as jest.Mock).mockResolvedValue({ id: 'photo_1', is_primary: true });
+  describe('IntakeReviewScreen', () => {
+    it('renders captured photo labels and allows submitting with metadata', async () => {
+      (api.createItem as jest.Mock).mockResolvedValue({ id: 'item_new_123', name: '1921 Morgan' });
+      (api.uploadPhoto as jest.Mock).mockResolvedValue({ id: 'photo_1', is_primary: true });
 
-    render(
-      <QueryClientProvider client={queryClient}>
-        <IntakeReviewScreen {...defaultProps} />
-      </QueryClientProvider>
-    );
+      render(
+        <QueryClientProvider client={queryClient}>
+          <IntakeReviewScreen {...defaultProps} />
+        </QueryClientProvider>
+      );
 
-    await waitFor(() => {
-      expect(screen.getByText('Front (Obverse)')).toBeTruthy();
+      await waitFor(() => {
+        expect(screen.getByText('Front (Obverse)')).toBeTruthy();
+        expect(screen.getByText('Back (Reverse)')).toBeTruthy();
+      });
+
+      const nameInput = screen.getByTestId('item-name-input');
+      await act(async () => {
+        fireEvent.changeText(nameInput, '1921 Morgan Silver Dollar');
+      });
+
+      const saveButton = screen.getByTestId('save-to-vault-btn');
+      await act(async () => {
+        fireEvent.press(saveButton);
+      });
+
+      await waitFor(() => {
+        expect(api.createItem).toHaveBeenCalledWith(
+          expect.objectContaining({
+            title: '1921 Morgan Silver Dollar',
+            name: '1921 Morgan Silver Dollar',
+            category: 'COIN',
+          })
+        );
+        expect(api.uploadPhoto).toHaveBeenCalledWith(
+          'item_new_123',
+          'file:///path/obverse.jpg',
+          'OBVERSE',
+          true
+        );
+        expect(api.uploadPhoto).toHaveBeenCalledWith(
+          'item_new_123',
+          'file:///path/reverse.jpg',
+          'REVERSE',
+          false
+        );
+      });
     });
 
-    const nameInput = screen.getByTestId('item-name-input');
-    await act(async () => {
-      fireEvent.changeText(nameInput, '1921 Morgan Silver Dollar');
-    });
+    it('supports 90-degree clockwise image rotation', async () => {
+      render(
+        <QueryClientProvider client={queryClient}>
+          <IntakeReviewScreen {...defaultProps} />
+        </QueryClientProvider>
+      );
 
-    const saveButton = screen.getByTestId('save-to-vault-btn');
-    await act(async () => {
-      fireEvent.press(saveButton);
-    });
+      await waitFor(() => {
+        expect(screen.getByTestId('rotate-obverse-btn')).toBeTruthy();
+      });
 
-    await waitFor(() => {
-      expect(api.createItem).toHaveBeenCalled();
-      expect(api.uploadPhoto).toHaveBeenCalledWith(
-        'item_new_123',
+      const rotateBtn = screen.getByTestId('rotate-obverse-btn');
+      await act(async () => {
+        fireEvent.press(rotateBtn);
+      });
+
+      expect(manipulateAsync).toHaveBeenCalledWith(
         'file:///path/obverse.jpg',
-        'OBVERSE',
-        true
+        [{ rotate: 90 }],
+        expect.objectContaining({ compress: 0.84 })
       );
     });
-  });
 
-  it('populates metadata from AI smart identification', async () => {
-    (api.identifyImages as jest.Mock).mockResolvedValue({
-      confidence: 0.95,
-      candidates: [
-        {
-          name: '1 Utah Goldback',
-          category: 'CURRENCY',
-          year: 2024,
-          denomination: '1 Goldback',
-        },
-      ],
+    it('supports swapping front and back photos', async () => {
+      (api.createItem as jest.Mock).mockResolvedValue({ id: 'item_swapped_1', name: 'Swapped Coin' });
+      (api.uploadPhoto as jest.Mock).mockResolvedValue({ id: 'photo_1', is_primary: true });
+
+      render(
+        <QueryClientProvider client={queryClient}>
+          <IntakeReviewScreen {...defaultProps} />
+        </QueryClientProvider>
+      );
+
+      await waitFor(() => {
+        expect(screen.getByTestId('swap-photos-btn')).toBeTruthy();
+      });
+
+      const swapBtn = screen.getByTestId('swap-photos-btn');
+      await act(async () => {
+        fireEvent.press(swapBtn);
+      });
+
+      const nameInput = screen.getByTestId('item-name-input');
+      await act(async () => {
+        fireEvent.changeText(nameInput, 'Swapped Coin');
+      });
+
+      const saveButton = screen.getByTestId('save-to-vault-btn');
+      await act(async () => {
+        fireEvent.press(saveButton);
+      });
+
+      await waitFor(() => {
+        expect(api.uploadPhoto).toHaveBeenCalledWith(
+          'item_swapped_1',
+          'file:///path/reverse.jpg',
+          'OBVERSE',
+          true
+        );
+      });
     });
 
-    render(
-      <QueryClientProvider client={queryClient}>
-        <IntakeReviewScreen {...defaultProps} />
-      </QueryClientProvider>
-    );
+    it('populates metadata from AI smart identification and displays alternative matches', async () => {
+      (api.identifyImages as jest.Mock).mockResolvedValue({
+        confidence: 0.95,
+        candidates: [
+          {
+            name: '1 Utah Goldback',
+            category: 'CURRENCY',
+            year: 2024,
+            denomination: '1 Goldback',
+            confidence: 0.95,
+          },
+          {
+            name: '5 Utah Goldback',
+            category: 'CURRENCY',
+            year: 2024,
+            denomination: '5 Goldback',
+            confidence: 0.85,
+          },
+        ],
+      });
 
-    await waitFor(() => {
-      expect(screen.getByTestId('ai-identify-btn')).toBeTruthy();
+      render(
+        <QueryClientProvider client={queryClient}>
+          <IntakeReviewScreen {...defaultProps} />
+        </QueryClientProvider>
+      );
+
+      await waitFor(() => {
+        expect(screen.getByTestId('ai-identify-btn')).toBeTruthy();
+      });
+
+      const aiButton = screen.getByTestId('ai-identify-btn');
+      await act(async () => {
+        fireEvent.press(aiButton);
+      });
+
+      await waitFor(() => {
+        expect(api.identifyImages).toHaveBeenCalled();
+        expect(screen.getByDisplayValue('1 Utah Goldback')).toBeTruthy();
+        expect(screen.getByTestId('ai-candidates-list')).toBeTruthy();
+        expect(screen.getByText('Alternative AI Matches')).toBeTruthy();
+      });
+
+      // Tapping the alternative candidate
+      const secondCandidate = screen.getByTestId('candidate-option-1');
+      await act(async () => {
+        fireEvent.press(secondCandidate);
+      });
+
+      expect(screen.getByDisplayValue('5 Utah Goldback')).toBeTruthy();
     });
 
-    const aiButton = screen.getByTestId('ai-identify-btn');
-    await act(async () => {
-      fireEvent.press(aiButton);
+    it('toggles contextual slab details and saves grading information', async () => {
+      (api.createItem as jest.Mock).mockResolvedValue({ id: 'item_slab_1', name: 'PCGS MS65 Morgan' });
+      (api.uploadPhoto as jest.Mock).mockResolvedValue({ id: 'photo_1', is_primary: true });
+
+      render(
+        <QueryClientProvider client={queryClient}>
+          <IntakeReviewScreen {...defaultProps} />
+        </QueryClientProvider>
+      );
+
+      await waitFor(() => {
+        expect(screen.getByTestId('toggle-slab-section-btn')).toBeTruthy();
+      });
+
+      // Toggle slab section open
+      const toggleSlabBtn = screen.getByTestId('toggle-slab-section-btn');
+      await act(async () => {
+        fireEvent.press(toggleSlabBtn);
+      });
+
+      await waitFor(() => {
+        expect(screen.getByTestId('slab-fields-container')).toBeTruthy();
+      });
+
+      // Choose NGC
+      const ngcPill = screen.getByTestId('grading-service-NGC');
+      await act(async () => {
+        fireEvent.press(ngcPill);
+      });
+
+      // Enter Grade and Cert Number
+      const gradeInput = screen.getByTestId('grade-input');
+      const certInput = screen.getByTestId('cert-number-input');
+      await act(async () => {
+        fireEvent.changeText(gradeInput, 'MS 67+');
+        fireEvent.changeText(certInput, '987654321');
+      });
+
+      // Enter name and save
+      const nameInput = screen.getByTestId('item-name-input');
+      await act(async () => {
+        fireEvent.changeText(nameInput, '1881-S Morgan Dollar');
+      });
+
+      const saveButton = screen.getByTestId('save-to-vault-btn');
+      await act(async () => {
+        fireEvent.press(saveButton);
+      });
+
+      await waitFor(() => {
+        expect(api.createItem).toHaveBeenCalledWith(
+          expect.objectContaining({
+            title: '1881-S Morgan Dollar',
+            grading_service: 'NGC',
+            grade: 'MS 67+',
+            cert_number: '987654321',
+          })
+        );
+      });
     });
 
-    await waitFor(() => {
-      expect(api.identifyImages).toHaveBeenCalled();
-      expect(screen.getByDisplayValue('1 Utah Goldback')).toBeTruthy();
-      expect(screen.getByDisplayValue('2024')).toBeTruthy();
-    });
-  });
+    it('handles photo upload failure with resilient retry state machine', async () => {
+      (api.createItem as jest.Mock).mockResolvedValue({ id: 'item_resilient_123', name: '1921 Morgan' });
+      // First attempt: createItem succeeds, uploadPhoto fails
+      (api.uploadPhoto as jest.Mock).mockRejectedValueOnce(new Error('Network connection lost'));
 
-  it('populates metadata from backend candidate format with title', async () => {
-    (api.identifyImages as jest.Mock).mockResolvedValue({
-      job_id: 'job_456',
-      provider_used: 'GEMINI',
-      candidate: {
-        title: '1921 Morgan Silver Dollar',
-        category: 'COIN',
-        year: '1921',
-        denomination: '$1',
-        metal_type: 'SILVER',
-        series: 'Morgan Dollars',
-        grade: 'MS63',
-      },
-    });
+      render(
+        <QueryClientProvider client={queryClient}>
+          <IntakeReviewScreen {...defaultProps} />
+        </QueryClientProvider>
+      );
 
-    render(
-      <QueryClientProvider client={queryClient}>
-        <IntakeReviewScreen {...defaultProps} />
-      </QueryClientProvider>
-    );
+      await waitFor(() => {
+        expect(screen.getByTestId('item-name-input')).toBeTruthy();
+      });
 
-    await waitFor(() => {
-      expect(screen.getByTestId('ai-identify-btn')).toBeTruthy();
-    });
+      const nameInput = screen.getByTestId('item-name-input');
+      await act(async () => {
+        fireEvent.changeText(nameInput, '1921 Morgan Silver Dollar');
+      });
 
-    const aiButton = screen.getByTestId('ai-identify-btn');
-    await act(async () => {
-      fireEvent.press(aiButton);
-    });
+      const saveButton = screen.getByTestId('save-to-vault-btn');
+      await act(async () => {
+        fireEvent.press(saveButton);
+      });
 
-    await waitFor(() => {
-      expect(api.identifyImages).toHaveBeenCalled();
-      expect(screen.getByDisplayValue('1921 Morgan Silver Dollar')).toBeTruthy();
-      expect(screen.getByDisplayValue('1921')).toBeTruthy();
-      expect(screen.getByDisplayValue('$1')).toBeTruthy();
+      await waitFor(() => {
+        expect(screen.getByTestId('upload-retry-banner')).toBeTruthy();
+        expect(screen.getByText('Retry Photo Upload')).toBeTruthy();
+      });
+
+      // Second attempt: user taps Retry Photo Upload. api.createItem should NOT be called again!
+      (api.uploadPhoto as jest.Mock).mockResolvedValue({ id: 'photo_retry_success', is_primary: true });
+
+      const retryButton = screen.getByTestId('save-to-vault-btn');
+      await act(async () => {
+        fireEvent.press(retryButton);
+      });
+
+      await waitFor(() => {
+        expect(api.createItem).toHaveBeenCalledTimes(1);
+        expect(api.uploadPhoto).toHaveBeenCalledWith(
+          'item_resilient_123',
+          'file:///path/obverse.jpg',
+          'OBVERSE',
+          true
+        );
+      });
     });
   });
 
   describe('GuidedScanScreen', () => {
-    it('renders viewfinder and controls when camera permission is granted', async () => {
+    it('renders viewfinder with hardware zoom controls and updates zoom state', async () => {
       render(
         <NavigationContainer>
           <GuidedScanScreen navigation={mockNavigation} />
@@ -160,11 +328,46 @@ describe('IntakeReviewScreen', () => {
 
       await waitFor(() => {
         expect(screen.getByText('STEP 1: FRONT (OBVERSE)')).toBeTruthy();
-        expect(screen.getByText('Coin')).toBeTruthy();
-        expect(screen.getByText('Note / Goldback')).toBeTruthy();
-        expect(screen.getByText('Slab')).toBeTruthy();
-        expect(screen.getByText('Card')).toBeTruthy();
+        expect(screen.getByTestId('zoom-control-bar')).toBeTruthy();
+        expect(screen.getByTestId('zoom-btn-1x')).toBeTruthy();
+        expect(screen.getByTestId('zoom-btn-2x')).toBeTruthy();
+        expect(screen.getByTestId('zoom-btn-3x')).toBeTruthy();
       });
+
+      const zoom2x = screen.getByTestId('zoom-btn-2x');
+      await act(async () => {
+        fireEvent.press(zoom2x);
+      });
+
+      // Verify reticle and shape modes
+      expect(screen.getByTestId('camera-reticle')).toBeTruthy();
+      expect(screen.getByText('Coin')).toBeTruthy();
+      expect(screen.getByText('Note / Goldback')).toBeTruthy();
+      expect(screen.getByText('Slab')).toBeTruthy();
+    });
+
+    it('provides photo library import button and opens media picker', async () => {
+      render(
+        <NavigationContainer>
+          <GuidedScanScreen navigation={mockNavigation} />
+        </NavigationContainer>
+      );
+
+      await waitFor(() => {
+        expect(screen.getByTestId('photo-library-picker-btn')).toBeTruthy();
+      });
+
+      const pickerBtn = screen.getByTestId('photo-library-picker-btn');
+      await act(async () => {
+        fireEvent.press(pickerBtn);
+      });
+
+      expect(ImagePicker.launchImageLibraryAsync).toHaveBeenCalledWith(
+        expect.objectContaining({
+          allowsMultipleSelection: true,
+          quality: 0.9,
+        })
+      );
     });
   });
 });

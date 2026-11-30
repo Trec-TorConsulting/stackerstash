@@ -148,7 +148,31 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
               <Text style={styles.specValue}>{item.metal_type}</Text>
             </View>
           )}
-          {item.estimated_grade && (
+          {item.grading_service && item.grading_service !== 'NONE' && (
+            <View style={styles.specRow}>
+              <Text style={styles.specLabel}>Grading Service</Text>
+              <Text style={styles.specValue}>{item.grading_service}</Text>
+            </View>
+          )}
+          {item.grade && (
+            <View style={styles.specRow}>
+              <Text style={styles.specLabel}>Grade</Text>
+              <Text style={styles.specGrade}>{item.grade}</Text>
+            </View>
+          )}
+          {item.cert_number && (
+            <View style={styles.specRow}>
+              <Text style={styles.specLabel}>Cert Number</Text>
+              <Text style={styles.specValue}>{item.cert_number}</Text>
+            </View>
+          )}
+          {item.purchase_price != null && (
+            <View style={styles.specRow}>
+              <Text style={styles.specLabel}>Purchase Price</Text>
+              <Text style={styles.specValue}>${item.purchase_price}</Text>
+            </View>
+          )}
+          {item.estimated_grade && !item.grade && (
             <View style={styles.specRow}>
               <Text style={styles.specLabel}>Estimated Grade</Text>
               <Text style={styles.specGrade}>{item.estimated_grade}</Text>

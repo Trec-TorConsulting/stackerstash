@@ -8,6 +8,7 @@
     "userInterfaceStyle": "dark",
     "scheme": "stackerstash",
     "ios": {
+      "deploymentTarget": "17.0",
       "supportsTablet": true,
       "bundleIdentifier": "com.stackerstash.mobile",
       "infoPlist": {

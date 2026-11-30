@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   View,
   Text,
@@ -12,7 +12,21 @@ import {
 } from 'react-native';
 import { api, VisionIdentifyCandidate } from '../../services/api';
 import { useQueryClient } from '@tanstack/react-query';
-import { Sparkles, CheckCircle2 } from 'lucide-react-native';
+import { manipulateAsync, SaveFormat } from 'expo-image-manipulator';
+import * as Haptics from 'expo-haptics';
+import {
+  Sparkles,
+  CheckCircle2,
+  RotateCw,
+  ArrowLeftRight,
+  Award,
+  AlertCircle,
+  DollarSign,
+  ChevronDown,
+  ChevronUp,
+} from 'lucide-react-native';
+
+const GRADING_SERVICES = ['PCGS', 'NGC', 'PMG', 'ANACS', 'CACG', 'PSA', 'BGS', 'CGC', 'OTHER'];
 
 export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
   route,
@@ -20,6 +34,9 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
 }) => {
   const { captures, shapeMode } = route.params;
   const queryClient = useQueryClient();
+
+  const [obverseUri, setObverseUri] = useState<string | null>(captures.obverseUri || null);
+  const [reverseUri, setReverseUri] = useState<string | null>(captures.reverseUri || null);
 
   const [category, setCategory] = useState<string>(
     shapeMode === 'note' ? 'CURRENCY' : shapeMode === 'card' ? 'CARD' : 'COIN'
@@ -30,97 +47,201 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
   const [metalType, setMetalType] = useState('SILVER');
   const [notes, setNotes] = useState('');
 
-  const [isIdentifying, setIsIdentifying] = useState(false);
-  const [isSaving, setIsSaving] = useState(false);
-  const [aiSuggestions, setAiSuggestions] = useState<VisionIdentifyCandidate[]>([]);
+  // Contextual Slab / Graded state
+  const [isGraded, setIsGraded] = useState<boolean>(shapeMode === 'slab');
+  const [gradingService, setGradingService] = useState<string>('PCGS');
+  const [grade, setGrade] = useState<string>('');
+  const [certNumber, setCertNumber] = useState<string>('');
 
+  // Financial fields
+  const [purchasePrice, setPurchasePrice] = useState<string>('');
+  const [valuation, setValuation] = useState<string>('');
+
+  // AI & Upload state machine
+  const [isIdentifying, setIsIdentifying] = useState(false);
+  const [aiSuggestions, setAiSuggestions] = useState<VisionIdentifyCandidate[]>([]);
+  const [aiNotice, setAiNotice] = useState<string | null>(null);
+
+  const [uploadStatus, setUploadStatus] = useState<
+    'idle' | 'creating_item' | 'uploading_obverse' | 'uploading_reverse' | 'success' | 'error'
+  >('idle');
+  const [createdItemId, setCreatedItemId] = useState<string | null>(null);
+  const [uploadError, setUploadError] = useState<string | null>(null);
+
+  // 90-degree clockwise image rotation
+  const handleRotate = async (target: 'obverse' | 'reverse') => {
+    const currentUri = target === 'obverse' ? obverseUri : reverseUri;
+    if (!currentUri) return;
+
+    try {
+      await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+      const manipResult = await manipulateAsync(
+        currentUri,
+        [{ rotate: 90 }],
+        { compress: 0.84, format: SaveFormat.JPEG }
+      );
+      if (target === 'obverse') {
+        setObverseUri(manipResult.uri);
+      } else {
+        setReverseUri(manipResult.uri);
+      }
+    } catch (err) {
+      console.warn('Rotation failed:', err);
+    }
+  };
+
+  // Swap front & back photos
+  const handleSwapPhotos = async () => {
+    await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+    const temp = obverseUri;
+    setObverseUri(reverseUri);
+    setReverseUri(temp);
+  };
+
+  // AI Smart Identification
   const handleAiIdentify = async () => {
-    const uris = [captures.obverseUri, captures.reverseUri].filter(Boolean) as string[];
+    const uris = [obverseUri, reverseUri].filter(Boolean) as string[];
     if (uris.length === 0) return;
 
     setIsIdentifying(true);
+    setAiNotice(null);
+    setAiSuggestions([]);
+
     try {
       const response = await api.identifyImages(uris);
-      const candidate =
-        response.candidate || (response.candidates && response.candidates.length > 0 ? response.candidates[0] : undefined);
+      const candidates =
+        response.candidates && response.candidates.length > 0
+          ? response.candidates
+          : response.candidate
+          ? [response.candidate]
+          : [];
 
-      if (candidate && (candidate.title || candidate.name)) {
-        const itemTitle = (candidate.title || candidate.name || '').trim();
-        setName(itemTitle);
-        if (candidate.year) setYear(String(candidate.year));
-        if (candidate.denomination) setDenomination(candidate.denomination);
-        if (candidate.category) setCategory(candidate.category.toUpperCase());
-        if (candidate.metal_type && candidate.metal_type !== 'NONE') {
-          setMetalType(candidate.metal_type.toUpperCase());
-        }
-
-        const noteParts = [
-          candidate.series ? `Series: ${candidate.series}` : '',
-          candidate.grade ? `Grade: ${candidate.grade}` : '',
-          candidate.mint_or_refiner ? `Mint: ${candidate.mint_or_refiner}` : '',
-          candidate.country ? `Country: ${candidate.country}` : '',
-          candidate.cert_number ? `Cert: ${candidate.cert_number}` : '',
-          candidate.notes || '',
-        ].filter(Boolean);
-
-        if (noteParts.length > 0) {
-          setNotes(noteParts.join('\n'));
-        }
-
+      if (candidates.length > 0) {
+        setAiSuggestions(candidates);
+        applyCandidate(candidates[0]);
         if (response.warning) {
-          Alert.alert('AI Identified', `${itemTitle}\n\nNote: ${response.warning}`);
-        } else {
-          Alert.alert('AI Match Found', `Identified as:\n${itemTitle}`);
+          setAiNotice(response.warning);
         }
+        await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       } else {
-        const warningMsg =
-          response.warning ||
-          (response.provider_errors && response.provider_errors.length > 0
-            ? response.provider_errors.join('\n')
-            : 'No confident match found. You can enter details manually.');
-        Alert.alert('Notice', warningMsg);
+        setAiNotice(
+          response.warning || 'No confident match found. Please verify details manually.'
+        );
       }
     } catch (err: any) {
-      console.warn('AI identification failed:', err);
-      Alert.alert(
-        'Scan Error',
-        err?.message || 'Could not reach identification service. Please check your network or enter details manually.'
-      );
+      console.warn('AI identification error:', err);
+      setAiNotice('Could not reach AI identification service. Please check network.');
     } finally {
       setIsIdentifying(false);
     }
   };
 
+  // Auto-trigger AI identify once on initial presentation when captures exist
+  const autoIdentifiedRef = useRef(false);
+
+  useEffect(() => {
+    if (!autoIdentifiedRef.current && (obverseUri || reverseUri)) {
+      autoIdentifiedRef.current = true;
+      handleAiIdentify();
+    }
+  }, []);
+
+  // Apply candidate metadata to form
+  const applyCandidate = (candidate: VisionIdentifyCandidate) => {
+    if (candidate.title || candidate.name) {
+      setName((candidate.title || candidate.name || '').trim());
+    }
+    if (candidate.year) setYear(String(candidate.year));
+    if (candidate.denomination) setDenomination(candidate.denomination);
+    if (candidate.category) setCategory(candidate.category.toUpperCase());
+    if (candidate.metal_type && candidate.metal_type !== 'NONE') {
+      setMetalType(candidate.metal_type.toUpperCase());
+    }
+
+    // Set estimated valuation if returned by AI
+    if (
+      candidate.estimated_value_usd !== undefined &&
+      candidate.estimated_value_usd !== null &&
+      Number(candidate.estimated_value_usd) > 0
+    ) {
+      setValuation(String(candidate.estimated_value_usd));
+    }
+
+    // Populate slab info if detected by vision AI and grading service is valid
+    const rawService = candidate.grading_service ? candidate.grading_service.toUpperCase().trim() : '';
+    const hasValidService = rawService !== '' && rawService !== 'NONE';
+
+    if (hasValidService || candidate.grade || candidate.cert_number) {
+      setIsGraded(true);
+      if (hasValidService) {
+        setGradingService(rawService);
+      }
+      if (candidate.grade) setGrade(candidate.grade);
+      if (candidate.cert_number) setCertNumber(candidate.cert_number);
+    }
+
+    const noteParts = [
+      candidate.series ? `Series: ${candidate.series}` : '',
+      candidate.grade ? `Grade: ${candidate.grade}` : '',
+      candidate.mint_or_refiner ? `Mint: ${candidate.mint_or_refiner}` : '',
+      candidate.country ? `Country: ${candidate.country}` : '',
+      candidate.cert_number ? `Cert: ${candidate.cert_number}` : '',
+      candidate.notes || '',
+    ].filter(Boolean);
+
+    if (noteParts.length > 0) {
+      setNotes(noteParts.join('\n'));
+    }
+  };
+
+  // Resilient multi-step upload
   const handleSaveToVault = async () => {
     if (!name.trim()) {
       Alert.alert('Required', 'Please enter a name for the collectible.');
       return;
     }
 
-    setIsSaving(true);
+    setUploadError(null);
+
     try {
-      // 1. Create item in backend catalog
-      const createdItem = await api.createItem({
-        title: name.trim(),
-        name: name.trim(),
-        category,
-        year: year.trim() || undefined,
-        denomination: denomination.trim() || undefined,
-        metal_type: category === 'COIN' || category === 'BULLION' ? metalType : 'NONE',
-        notes: notes.trim() || undefined,
-      });
+      let itemId = createdItemId;
 
-      // 2. Upload obverse photo
-      if (captures.obverseUri) {
-        await api.uploadPhoto(createdItem.id, captures.obverseUri, 'OBVERSE', true);
+      // 1. Create Item if not already created
+      if (!itemId) {
+        setUploadStatus('creating_item');
+        const createdItem = await api.createItem({
+          title: name.trim(),
+          name: name.trim(),
+          category,
+          year: year.trim() || undefined,
+          denomination: denomination.trim() || undefined,
+          metal_type: category === 'COIN' || category === 'BULLION' ? metalType : 'NONE',
+          grading_service: isGraded ? gradingService : 'NONE',
+          grade: isGraded ? grade.trim() || undefined : undefined,
+          cert_number: isGraded ? certNumber.trim() || undefined : undefined,
+          purchase_price: purchasePrice.trim() || undefined,
+          market_value: valuation.trim() || undefined,
+          notes: notes.trim() || undefined,
+        });
+        itemId = createdItem.id;
+        setCreatedItemId(itemId);
       }
 
-      // 3. Upload reverse photo
-      if (captures.reverseUri) {
-        await api.uploadPhoto(createdItem.id, captures.reverseUri, 'REVERSE', false);
+      // 2. Upload Obverse photo
+      if (obverseUri) {
+        setUploadStatus('uploading_obverse');
+        await api.uploadPhoto(itemId, obverseUri, 'OBVERSE', true);
       }
 
-      // Invalidate queries to refresh Vault & Portfolio
+      // 3. Upload Reverse photo
+      if (reverseUri) {
+        setUploadStatus('uploading_reverse');
+        await api.uploadPhoto(itemId, reverseUri, 'REVERSE', false);
+      }
+
+      setUploadStatus('success');
+      await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+
       queryClient.invalidateQueries({ queryKey: ['items'] });
       queryClient.invalidateQueries({ queryKey: ['summary'] });
 
@@ -131,29 +252,76 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
         },
       ]);
     } catch (err: any) {
-      Alert.alert('Error', err?.message || 'Failed to save item to vault.');
-    } finally {
-      setIsSaving(false);
+      console.warn('Save or upload failed:', err);
+      setUploadStatus('error');
+      setUploadError(
+        err?.message ||
+          'Upload was interrupted. Your item details are saved. Tap below to retry uploading photos.'
+      );
+      await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
     }
   };
 
+  const isSaving = uploadStatus !== 'idle' && uploadStatus !== 'error' && uploadStatus !== 'success';
+
   return (
-    <ScrollView style={styles.container}>
-      {/* Captured Photos Preview */}
+    <ScrollView style={styles.container} contentContainerStyle={styles.contentContainer}>
+      {/* Captured Photos Preview with Rotation and Swap Controls */}
       <View style={styles.photosRow}>
+        {/* Obverse Box */}
         <View style={styles.photoBox}>
-          <Text style={styles.photoLabel}>Front (Obverse)</Text>
-          {captures.obverseUri ? (
-            <Image source={{ uri: captures.obverseUri }} style={styles.photo} />
+          <View style={styles.photoBoxHeader}>
+            <Text style={styles.photoLabel}>Front (Obverse)</Text>
+            {obverseUri && (
+              <TouchableOpacity
+                onPress={() => handleRotate('obverse')}
+                style={styles.rotateBtn}
+                accessibilityRole="button"
+                accessibilityLabel="Rotate front photo"
+                testID="rotate-obverse-btn"
+              >
+                <RotateCw color="#94A3B8" size={14} />
+              </TouchableOpacity>
+            )}
+          </View>
+          {obverseUri ? (
+            <Image source={{ uri: obverseUri }} style={styles.photo} />
           ) : (
             <View style={styles.emptyPhoto}><Text style={styles.emptyText}>No Photo</Text></View>
           )}
         </View>
 
+        {/* Swap Control */}
+        {obverseUri && reverseUri && (
+          <TouchableOpacity
+            style={styles.swapBtn}
+            onPress={handleSwapPhotos}
+            accessibilityRole="button"
+            accessibilityLabel="Swap front and back photos"
+            testID="swap-photos-btn"
+          >
+            <ArrowLeftRight color="#F59E0B" size={16} />
+          </TouchableOpacity>
+        )}
+
+        {/* Reverse Box */}
         <View style={styles.photoBox}>
-          <Text style={styles.photoLabel}>Back (Reverse)</Text>
-          {captures.reverseUri ? (
-            <Image source={{ uri: captures.reverseUri }} style={styles.photo} />
+          <View style={styles.photoBoxHeader}>
+            <Text style={styles.photoLabel}>Back (Reverse)</Text>
+            {reverseUri && (
+              <TouchableOpacity
+                onPress={() => handleRotate('reverse')}
+                style={styles.rotateBtn}
+                accessibilityRole="button"
+                accessibilityLabel="Rotate back photo"
+                testID="rotate-reverse-btn"
+              >
+                <RotateCw color="#94A3B8" size={14} />
+              </TouchableOpacity>
+            )}
+          </View>
+          {reverseUri ? (
+            <Image source={{ uri: reverseUri }} style={styles.photo} />
           ) : (
             <View style={styles.emptyPhoto}><Text style={styles.emptyText}>No Photo</Text></View>
           )}
@@ -165,7 +333,9 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
         testID="ai-identify-btn"
         style={styles.aiButton}
         onPress={handleAiIdentify}
-        disabled={isIdentifying}
+        disabled={isIdentifying || isSaving}
+        accessibilityRole="button"
+        accessibilityLabel="AI Smart Identify Item"
       >
         {isIdentifying ? (
           <ActivityIndicator color="#0B0F19" />
@@ -177,7 +347,44 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
         )}
       </TouchableOpacity>
 
-      {/* Form Details */}
+      {/* AI Feedback Notice */}
+      {aiNotice && (
+        <View style={styles.noticeBox} testID="ai-notice-box">
+          <AlertCircle color="#F59E0B" size={14} />
+          <Text style={styles.noticeText}>{aiNotice}</Text>
+        </View>
+      )}
+
+      {/* Interactive AI Candidate Selector */}
+      {aiSuggestions.length > 1 && (
+        <View style={styles.candidatesCard} testID="ai-candidates-list">
+          <Text style={styles.candidatesTitle}>Alternative AI Matches</Text>
+          {aiSuggestions.map((c, i) => (
+            <TouchableOpacity
+              key={i}
+              style={styles.candidateRow}
+              onPress={() => applyCandidate(c)}
+              accessibilityRole="button"
+              accessibilityLabel={`Select candidate ${c.title || c.name}`}
+              testID={`candidate-option-${i}`}
+            >
+              <View style={{ flex: 1 }}>
+                <Text style={styles.candidateName}>{c.title || c.name}</Text>
+                <Text style={styles.candidateDetail}>
+                  {[c.year, c.category, c.metal_type].filter(Boolean).join(' • ')}
+                </Text>
+              </View>
+              {c.confidence && (
+                <View style={styles.confidencePill}>
+                  <Text style={styles.confidenceText}>{Math.round(c.confidence * 100)}% Match</Text>
+                </View>
+              )}
+            </TouchableOpacity>
+          ))}
+        </View>
+      )}
+
+      {/* Form Details Card */}
       <View style={styles.formCard}>
         <Text style={styles.formTitle}>Collectible Information</Text>
 
@@ -235,28 +442,147 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
           ))}
         </View>
 
+        {/* Clean Contextual Graded Slab Section */}
+        <TouchableOpacity
+          style={styles.slabToggleHeader}
+          onPress={() => setIsGraded(!isGraded)}
+          accessibilityRole="button"
+          accessibilityLabel="Toggle graded slab attributes"
+          testID="toggle-slab-section-btn"
+        >
+          <View style={styles.slabToggleLeft}>
+            <Award color={isGraded ? '#F59E0B' : '#94A3B8'} size={18} />
+            <Text style={[styles.slabToggleTitle, isGraded && styles.slabToggleTitleActive]}>
+              Graded Slab Details
+            </Text>
+          </View>
+          {isGraded ? <ChevronUp color="#94A3B8" size={16} /> : <ChevronDown color="#94A3B8" size={16} />}
+        </TouchableOpacity>
+
+        {isGraded && (
+          <View style={styles.slabFieldsBox} testID="slab-fields-container">
+            <Text style={styles.subLabel}>Grading Service</Text>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.gradingScroll}>
+              {GRADING_SERVICES.map((srv) => (
+                <TouchableOpacity
+                  key={srv}
+                  style={[styles.servicePill, gradingService === srv && styles.servicePillActive]}
+                  onPress={() => setGradingService(srv)}
+                  testID={`grading-service-${srv}`}
+                >
+                  <Text
+                    style={[
+                      styles.servicePillText,
+                      gradingService === srv && styles.servicePillTextActive,
+                    ]}
+                  >
+                    {srv}
+                  </Text>
+                </TouchableOpacity>
+              ))}
+            </ScrollView>
+
+            <View style={styles.row}>
+              <View style={{ flex: 1, marginRight: 8 }}>
+                <Text style={styles.subLabel}>Grade</Text>
+                <TextInput
+                  testID="grade-input"
+                  style={styles.input}
+                  value={grade}
+                  onChangeText={setGrade}
+                  placeholder="e.g. MS 65"
+                  placeholderTextColor="#64748B"
+                />
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.subLabel}>Cert Number</Text>
+                <TextInput
+                  testID="cert-number-input"
+                  style={styles.input}
+                  value={certNumber}
+                  onChangeText={setCertNumber}
+                  placeholder="e.g. 4829104"
+                  placeholderTextColor="#64748B"
+                />
+              </View>
+            </View>
+          </View>
+        )}
+
+        {/* Financial & Valuation Section */}
+        <View style={styles.row}>
+          <View style={{ flex: 1, marginRight: 8 }}>
+            <Text style={styles.label}>Purchase Price ($)</Text>
+            <TextInput
+              testID="purchase-price-input"
+              style={styles.input}
+              value={purchasePrice}
+              onChangeText={setPurchasePrice}
+              placeholder="0.00"
+              placeholderTextColor="#64748B"
+              keyboardType="decimal-pad"
+            />
+          </View>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.label}>Current Valuation ($)</Text>
+            <TextInput
+              testID="valuation-input"
+              style={styles.input}
+              value={valuation}
+              onChangeText={setValuation}
+              placeholder="0.00"
+              placeholderTextColor="#64748B"
+              keyboardType="decimal-pad"
+            />
+          </View>
+        </View>
+
         <Text style={styles.label}>Notes</Text>
         <TextInput
-          style={[styles.input, { height: 70 }]}
+          style={[styles.input, { height: 60 }]}
           value={notes}
           onChangeText={setNotes}
-          placeholder="Condition, provenance, or luster notes..."
+          placeholder="Condition, luster, or provenance..."
           placeholderTextColor="#64748B"
           multiline
         />
 
+        {/* Upload Error & Resilient Retry Banner */}
+        {uploadError && (
+          <View style={styles.errorBox} testID="upload-retry-banner">
+            <AlertCircle color="#EF4444" size={18} />
+            <View style={{ flex: 1 }}>
+              <Text style={styles.errorBoxText}>{uploadError}</Text>
+            </View>
+          </View>
+        )}
+
+        {/* Action Button: Save / Retry */}
         <TouchableOpacity
           testID="save-to-vault-btn"
           style={[styles.saveButton, isSaving && styles.buttonDisabled]}
           onPress={handleSaveToVault}
           disabled={isSaving}
+          accessibilityRole="button"
+          accessibilityLabel={uploadError ? 'Retry Photo Upload' : 'Add to Vault'}
         >
           {isSaving ? (
-            <ActivityIndicator color="#0B0F19" />
+            <View style={styles.loadingRow}>
+              <ActivityIndicator color="#0B0F19" />
+              <Text style={styles.saveButtonText}>
+                {uploadStatus === 'creating_item'
+                  ? 'Creating Item...'
+                  : uploadStatus === 'uploading_obverse'
+                  ? 'Uploading Front Photo...'
+                  : 'Uploading Back Photo...'}
+              </Text>
+            </View>
           ) : (
             <>
               <CheckCircle2 color="#0B0F19" size={18} />
-              <Text style={styles.saveButtonText}>Add to Vault</Text>
+              <Text style={styles.saveButtonText}>
+                {uploadError ? 'Retry Photo Upload' : 'Add to Vault'}
+              </Text>
             </>
           )}
         </TouchableOpacity>
@@ -269,37 +595,62 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#0B0F19',
+  },
+  contentContainer: {
     padding: 16,
+    paddingBottom: 40,
   },
   photosRow: {
     flexDirection: 'row',
-    gap: 12,
+    gap: 8,
     marginBottom: 16,
+    alignItems: 'center',
   },
   photoBox: {
     flex: 1,
     backgroundColor: '#131B2E',
     borderRadius: 12,
-    padding: 10,
+    padding: 8,
     borderWidth: 1,
     borderColor: '#1E293B',
     alignItems: 'center',
   },
+  photoBoxHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    width: '100%',
+    alignItems: 'center',
+    marginBottom: 6,
+  },
   photoLabel: {
     color: '#94A3B8',
-    fontSize: 12,
+    fontSize: 11,
     fontWeight: '600',
-    marginBottom: 8,
+  },
+  rotateBtn: {
+    padding: 4,
+    backgroundColor: '#1E293B',
+    borderRadius: 6,
+  },
+  swapBtn: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: '#1E293B',
+    borderWidth: 1,
+    borderColor: '#334155',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   photo: {
     width: '100%',
-    height: 140,
+    height: 130,
     borderRadius: 8,
     backgroundColor: '#000',
   },
   emptyPhoto: {
     width: '100%',
-    height: 140,
+    height: 130,
     borderRadius: 8,
     backgroundColor: '#0B0F19',
     justifyContent: 'center',
@@ -317,12 +668,73 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     gap: 8,
-    marginBottom: 16,
+    marginBottom: 12,
   },
   aiButtonText: {
     color: '#0B0F19',
     fontWeight: '700',
     fontSize: 14,
+  },
+  noticeBox: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    backgroundColor: '#78350F25',
+    borderWidth: 1,
+    borderColor: '#F59E0B',
+    padding: 10,
+    borderRadius: 8,
+    marginBottom: 12,
+  },
+  noticeText: {
+    color: '#FDE68A',
+    fontSize: 12,
+    flex: 1,
+  },
+  candidatesCard: {
+    backgroundColor: '#131B2E',
+    borderRadius: 12,
+    padding: 12,
+    marginBottom: 16,
+    borderWidth: 1,
+    borderColor: '#38BDF840',
+  },
+  candidatesTitle: {
+    color: '#38BDF8',
+    fontSize: 12,
+    fontWeight: '700',
+    marginBottom: 8,
+    textTransform: 'uppercase',
+  },
+  candidateRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 8,
+    borderBottomWidth: 1,
+    borderBottomColor: '#1E293B',
+  },
+  candidateName: {
+    color: '#F8FAFC',
+    fontSize: 13,
+    fontWeight: '600',
+  },
+  candidateDetail: {
+    color: '#94A3B8',
+    fontSize: 11,
+    marginTop: 2,
+  },
+  confidencePill: {
+    backgroundColor: '#10B98125',
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#10B981',
+  },
+  confidenceText: {
+    color: '#10B981',
+    fontSize: 10,
+    fontWeight: '700',
   },
   formCard: {
     backgroundColor: '#131B2E',
@@ -330,7 +742,7 @@ const styles = StyleSheet.create({
     padding: 16,
     borderWidth: 1,
     borderColor: '#1E293B',
-    marginBottom: 32,
+    marginBottom: 24,
   },
   formTitle: {
     color: '#F8FAFC',
@@ -343,6 +755,12 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: '600',
     marginBottom: 6,
+  },
+  subLabel: {
+    color: '#94A3B8',
+    fontSize: 12,
+    fontWeight: '600',
+    marginBottom: 4,
   },
   input: {
     backgroundColor: '#0B0F19',
@@ -383,6 +801,79 @@ const styles = StyleSheet.create({
   categoryPillTextActive: {
     color: '#F59E0B',
   },
+  slabToggleHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingVertical: 10,
+    paddingHorizontal: 12,
+    backgroundColor: '#0B0F19',
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#334155',
+    marginBottom: 12,
+  },
+  slabToggleLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  slabToggleTitle: {
+    color: '#94A3B8',
+    fontSize: 13,
+    fontWeight: '600',
+  },
+  slabToggleTitleActive: {
+    color: '#F8FAFC',
+  },
+  slabFieldsBox: {
+    backgroundColor: '#0B0F1980',
+    padding: 12,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#1E293B',
+    marginBottom: 14,
+  },
+  gradingScroll: {
+    flexDirection: 'row',
+    marginBottom: 12,
+  },
+  servicePill: {
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: 6,
+    backgroundColor: '#1E293B',
+    marginRight: 6,
+    borderWidth: 1,
+    borderColor: '#334155',
+  },
+  servicePillActive: {
+    borderColor: '#F59E0B',
+    backgroundColor: '#F59E0B25',
+  },
+  servicePillText: {
+    color: '#94A3B8',
+    fontSize: 11,
+    fontWeight: '700',
+  },
+  servicePillTextActive: {
+    color: '#F59E0B',
+  },
+  errorBox: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    backgroundColor: '#450A0AE0',
+    borderWidth: 1,
+    borderColor: '#EF4444',
+    padding: 12,
+    borderRadius: 8,
+    marginBottom: 14,
+  },
+  errorBoxText: {
+    color: '#FEE2E2',
+    fontSize: 12,
+  },
   saveButton: {
     backgroundColor: '#F59E0B',
     borderRadius: 8,
@@ -391,10 +882,15 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     gap: 8,
-    marginTop: 8,
+    marginTop: 4,
   },
   buttonDisabled: {
     opacity: 0.6,
+  },
+  loadingRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
   },
   saveButtonText: {
     color: '#0B0F19',
