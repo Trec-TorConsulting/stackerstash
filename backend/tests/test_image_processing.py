@@ -609,4 +609,71 @@ def test_process_item_image_remove_background_produces_clean_circular_alpha():
         assert arr[cy, cx, 3] == 255
 
 
+def test_extract_coin_cutout_square_canvas_1to1():
+    img = _carbon_fiber_mat(600, 600)
+    draw = ImageDraw.Draw(img)
+    draw.ellipse((160, 160, 440, 440), fill=(210, 212, 216), outline=(140, 142, 148), width=4)
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+
+    proc_bytes, w, h, ext = process_item_image(
+        buf.getvalue(),
+        clean_cutout=True,
+        shape_hint="coin",
+    )
+    assert ext == "png"
+    assert w == h  # Exact 1:1 square canvas matching CoinSnap specifications
+    with Image.open(io.BytesIO(proc_bytes)) as opened:
+        assert opened.size[0] == opened.size[1]
+        arr = np.array(opened)
+        assert arr[0, 0, 3] == 0
+        assert arr[h // 2, w // 2, 3] == 255
+
+
+def test_extract_deskewed_note_cutout_perspective():
+    img = _carbon_fiber_mat(800, 600)
+    draw = ImageDraw.Draw(img)
+    # Tilted trapezoidal / perspective-skewed banknote
+    note_poly = [(120, 180), (680, 140), (660, 420), (140, 460)]
+    draw.polygon(note_poly, fill=(200, 220, 205), outline=(90, 120, 100))
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+
+    proc_bytes, w, h, ext = process_item_image(
+        buf.getvalue(),
+        clean_cutout=True,
+        shape_hint="note",
+    )
+    assert ext == "png"
+    with Image.open(io.BytesIO(proc_bytes)) as opened:
+        assert opened.mode == "RGBA"
+        # The result must be wider than tall (banknote aspect ratio)
+        assert w > h
+        arr = np.array(opened)
+        assert arr[0, 0, 3] == 0
+        assert arr[h // 2, w // 2, 3] == 255
+
+
+def test_bar_and_card_rounded_rectangle_cutout():
+    img = _carbon_fiber_mat(600, 800)
+    draw = ImageDraw.Draw(img)
+    # Shiny gold bullion bar
+    draw.rounded_rectangle((180, 150, 420, 650), radius=20, fill=(240, 200, 80), outline=(180, 140, 30), width=3)
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+
+    proc_bytes, w, h, ext = process_item_image(
+        buf.getvalue(),
+        clean_cutout=True,
+        shape_hint="bar",
+    )
+    assert ext == "png"
+    with Image.open(io.BytesIO(proc_bytes)) as opened:
+        assert opened.mode == "RGBA"
+        arr = np.array(opened)
+        assert arr[0, 0, 3] == 0
+        assert arr[h // 2, w // 2, 3] == 255
+
+
+
 

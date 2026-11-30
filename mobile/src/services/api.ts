@@ -60,6 +60,81 @@ export async function createFormDataFilePart(
 
 export type WorkspaceRole = 'OWNER' | 'EDITOR' | 'VIEWER';
 
+export interface WorkspaceMember {
+  id: string;
+  user_id: string;
+  email: string;
+  display_name: string;
+  role: WorkspaceRole;
+  is_owner: boolean;
+  created_at: string;
+}
+
+export interface WorkspaceInvitation {
+  id: string;
+  workspace_id: string;
+  workspace_name: string;
+  email: string;
+  role: 'EDITOR' | 'VIEWER';
+  status: 'PENDING' | 'ACCEPTED' | 'DECLINED' | 'REVOKED';
+  token: string;
+  invite_path: string;
+  invited_by_email: string;
+  accepted_by_email?: string | null;
+  expires_at: string;
+  is_expired: boolean;
+  created_at: string;
+  responded_at?: string | null;
+}
+
+export interface WorkspaceSettings {
+  id: string;
+  name: string;
+  slug: string;
+  default_currency: string;
+  auto_sort_enabled: boolean;
+  description?: string;
+  is_default?: boolean;
+  role?: WorkspaceRole;
+  is_shared?: boolean;
+  owner_email?: string;
+}
+
+export interface CredentialStatus {
+  provider: string;
+  label: string;
+  is_configured: boolean;
+  masked_hint: string;
+  updated_at: string | null;
+  is_inherited?: boolean;
+  inherited_from_workspace_name?: string | null;
+}
+
+export interface CsvImportPreview {
+  detected_preset: string;
+  headers: string[];
+  target_fields: string[];
+  suggested_mapping: Record<string, string>;
+  total_rows: number;
+  sample_rows: Array<Record<string, string>>;
+  normalized_preview: Array<{
+    title: string;
+    category: string;
+    metal_type: string;
+    grade: string;
+    quantity: number;
+    purchase_price: string | null;
+    market_value_unit: string;
+  }>;
+}
+
+export interface MappedCsvImportResult {
+  created_count: number;
+  queued_appraisals?: number;
+  errors: Array<{ row: number; error: string }>;
+  warnings: string[];
+}
+
 export interface UserWorkspace {
   id: string;
   name: string;
@@ -295,7 +370,7 @@ export const api = {
 
   getWorkspaces: () => apiFetch<UserWorkspace[]>('/auth/workspaces'),
 
-  createWorkspace: (payload: { name: string; default_currency?: string }) =>
+  createWorkspace: (payload: { name: string; description?: string; default_currency?: string }) =>
     apiFetch<UserWorkspace>('/auth/workspaces', {
       method: 'POST',
       body: JSON.stringify(payload),
@@ -394,4 +469,129 @@ export const api = {
       body: form,
     });
   },
+
+  // Workspaces & Collaborators
+  updateWorkspace: (workspaceId: string, payload: Partial<UserWorkspace>) =>
+    apiFetch<UserWorkspace>(`/auth/workspaces/${workspaceId}`, {
+      method: 'PATCH',
+      body: JSON.stringify(payload),
+    }),
+
+  setDefaultWorkspace: (workspaceId: string) =>
+    apiFetch<UserWorkspace>(`/auth/workspaces/${workspaceId}/set-default`, {
+      method: 'POST',
+    }),
+
+  deleteWorkspace: (workspaceId: string) =>
+    apiFetch<void>(`/auth/workspaces/${workspaceId}`, { method: 'DELETE' }),
+
+  getWorkspaceMembers: (workspaceId: string) =>
+    apiFetch<WorkspaceMember[]>(`/auth/workspaces/${workspaceId}/members`),
+
+  getWorkspaceInvites: (workspaceId: string) =>
+    apiFetch<WorkspaceInvitation[]>(`/auth/workspaces/${workspaceId}/invites`),
+
+  createWorkspaceInvite: (
+    workspaceId: string,
+    email: string,
+    role: 'EDITOR' | 'VIEWER' = 'EDITOR'
+  ) =>
+    apiFetch<WorkspaceInvitation>(`/auth/workspaces/${workspaceId}/invites`, {
+      method: 'POST',
+      body: JSON.stringify({ email, role }),
+    }),
+
+  deleteWorkspaceInvite: (workspaceId: string, inviteId: string) =>
+    apiFetch<void>(`/auth/workspaces/${workspaceId}/invites/${inviteId}`, {
+      method: 'DELETE',
+    }),
+
+  updateWorkspaceMemberRole: (
+    workspaceId: string,
+    membershipId: string,
+    role: WorkspaceRole
+  ) =>
+    apiFetch<WorkspaceMember>(
+      `/auth/workspaces/${workspaceId}/members/${membershipId}`,
+      {
+        method: 'PATCH',
+        body: JSON.stringify({ role }),
+      }
+    ),
+
+  removeWorkspaceMember: (workspaceId: string, membershipId: string) =>
+    apiFetch<void>(
+      `/auth/workspaces/${workspaceId}/members/${membershipId}`,
+      { method: 'DELETE' }
+    ),
+
+  leaveWorkspace: (workspaceId: string) =>
+    apiFetch<void>(`/auth/workspaces/${workspaceId}/leave`, {
+      method: 'POST',
+    }),
+
+  // CSV Import
+  importCsv: async (fileUri: string, filename = 'import.csv') => {
+    const form = new FormData();
+    const filePart = await createFormDataFilePart(fileUri, filename, 'text/csv');
+    form.append('file', filePart as unknown as Blob, filename);
+    return apiFetch<{ created_count: number; errors: Array<{ row: number; error: string }> }>(
+      '/catalog/items/import/csv',
+      { method: 'POST', body: form }
+    );
+  },
+
+  previewCsvImport: async (fileUri: string, filename = 'import.csv') => {
+    const form = new FormData();
+    const filePart = await createFormDataFilePart(fileUri, filename, 'text/csv');
+    form.append('file', filePart as unknown as Blob, filename);
+    return apiFetch<CsvImportPreview>('/catalog/items/import/preview', {
+      method: 'POST',
+      body: form,
+    });
+  },
+
+  importMappedCsv: async (
+    fileUri: string,
+    mapping: Record<string, string>,
+    importPhotos: boolean,
+    filename = 'import.csv'
+  ) => {
+    const form = new FormData();
+    const filePart = await createFormDataFilePart(fileUri, filename, 'text/csv');
+    form.append('file', filePart as unknown as Blob, filename);
+    form.append('mapping', JSON.stringify(mapping));
+    form.append('import_photos', importPhotos ? 'true' : 'false');
+    return apiFetch<MappedCsvImportResult>('/catalog/items/import/mapped', {
+      method: 'POST',
+      body: form,
+    });
+  },
+
+  // Settings & Credentials (BYOK)
+  getWorkspaceSettings: () => apiFetch<WorkspaceSettings>('/settings/workspace'),
+
+  updateWorkspaceSettings: (payload: {
+    name?: string;
+    description?: string;
+    default_currency?: string;
+    auto_sort_enabled?: boolean;
+  }) =>
+    apiFetch<WorkspaceSettings>('/settings/workspace', {
+      method: 'PATCH',
+      body: JSON.stringify(payload),
+    }),
+
+  getCredentials: () => apiFetch<CredentialStatus[]>('/settings/credentials'),
+
+  upsertCredential: (provider: string, value: string) =>
+    apiFetch<CredentialStatus>(`/settings/credentials/${provider}`, {
+      method: 'PUT',
+      body: JSON.stringify({ value }),
+    }),
+
+  deleteCredential: (provider: string) =>
+    apiFetch<void>(`/settings/credentials/${provider}`, {
+      method: 'DELETE',
+    }),
 };
