@@ -685,8 +685,16 @@ def detect_circular_coin(img: Image.Image) -> tuple[int, int, int] | None:
     return cx, cy, r
 
 
-def extract_coin_cutout(rgba: Image.Image, cx: int, cy: int, r: int) -> Image.Image:
-    """Crop tightly around a detected circular coin and apply a clean anti-aliased circular alpha mask."""
+def extract_coin_cutout(
+    rgba: Image.Image,
+    cx: int,
+    cy: int,
+    r: int,
+    *,
+    square_canvas: bool = True,
+) -> Image.Image:
+    """Crop tightly around a detected circular coin and apply a clean anti-aliased circular alpha mask.
+    When square_canvas is True, centers the coin in an exact 1:1 square canvas matching CoinSnap specifications."""
     w, h = rgba.size
     pad = max(2, int(round(r * CROP_PADDING_RATIO)))
     left = max(0, cx - r - pad)
@@ -706,7 +714,20 @@ def extract_coin_cutout(rgba: Image.Image, cx: int, cy: int, r: int) -> Image.Im
 
     arr = np.array(cropped)
     arr[:, :, 3] = np.minimum(arr[:, :, 3], mask_u8)
-    return _crop_to_subject(Image.fromarray(arr, mode="RGBA"))
+    cropped_subj = _crop_to_subject(Image.fromarray(arr, mode="RGBA"))
+
+    if not square_canvas:
+        return cropped_subj
+
+    sw, sh = cropped_subj.size
+    dim = max(sw, sh)
+    pad_out = max(2, int(round(dim * 0.01)))
+    canvas_dim = dim + 2 * pad_out
+    canvas = Image.new("RGBA", (canvas_dim, canvas_dim), (0, 0, 0, 0))
+    paste_x = (canvas_dim - sw) // 2
+    paste_y = (canvas_dim - sh) // 2
+    canvas.paste(cropped_subj, (paste_x, paste_y), cropped_subj)
+    return canvas
 
 
 def _fit_tight_rect_from_mask(mask_u8: np.ndarray) -> tuple[float, float, float, float, float] | None:
@@ -952,6 +973,134 @@ def _crop_to_subject(rgba: Image.Image) -> Image.Image:
         min(h, bottom + pad_y),
     )
     return rgba.crop(crop_box)
+
+
+def _order_quad_points(pts: np.ndarray) -> np.ndarray:
+    """Sort rectangle corners into clockwise order: [top-left, top-right, bottom-right, bottom-left]."""
+    rect = np.zeros((4, 2), dtype=np.float32)
+    s = pts.sum(axis=1)
+    rect[0] = pts[np.argmin(s)]  # Top-left has smallest sum
+    rect[2] = pts[np.argmax(s)]  # Bottom-right has largest sum
+    diff = np.diff(pts, axis=1)
+    rect[1] = pts[np.argmin(diff)]  # Top-right has smallest difference
+    rect[3] = pts[np.argmax(diff)]  # Bottom-left has largest difference
+    return rect
+
+
+def detect_quadrilateral_corners(img: Image.Image) -> np.ndarray | None:
+    """
+    Detect the 4 physical corners of a paper banknote, card, or flat rectangular document
+    under camera perspective keystone. Returns ordered (4, 2) array of [TL, TR, BR, BL] in original coordinates,
+    or None if no convex 4-point polygon is confidently detected.
+    """
+    orig_w, orig_h = img.size
+    if orig_w < 64 or orig_h < 64:
+        return None
+
+    work_max = 640.0
+    scale = min(1.0, work_max / max(orig_w, orig_h))
+    sw = max(32, int(round(orig_w * scale)))
+    sh = max(32, int(round(orig_h * scale)))
+
+    rgb = np.array(img.convert("RGB").resize((sw, sh), Image.Resampling.BILINEAR))
+    gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
+    clahe = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8)).apply(gray)
+    blurred = cv2.GaussianBlur(clahe, (5, 5), 1.2)
+    edges = cv2.Canny(blurred, 30, 110)
+    dilated = cv2.dilate(edges, np.ones((3, 3), np.uint8))
+
+    contours, _ = cv2.findContours(dilated, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    work_area = float(sw * sh)
+    best_quad = None
+    best_area = 0.0
+
+    for cnt in sorted(contours, key=cv2.contourArea, reverse=True)[:10]:
+        area = float(cv2.contourArea(cnt))
+        if area < 0.10 * work_area or area > 0.96 * work_area:
+            continue
+        peri = cv2.arcLength(cnt, True)
+        approx = cv2.approxPolyDP(cnt, 0.025 * peri, True)
+        if len(approx) == 4 and cv2.isContourConvex(approx):
+            pts = approx.reshape(4, 2).astype(np.float32)
+            ordered = _order_quad_points(pts)
+            w_top = np.linalg.norm(ordered[1] - ordered[0])
+            w_bot = np.linalg.norm(ordered[2] - ordered[3])
+            h_left = np.linalg.norm(ordered[3] - ordered[0])
+            h_right = np.linalg.norm(ordered[2] - ordered[1])
+            avg_w = (w_top + w_bot) / 2.0
+            avg_h = (h_left + h_right) / 2.0
+            aspect = max(avg_w, avg_h) / max(1.0, min(avg_w, avg_h))
+            if 1.15 <= aspect <= 3.5:
+                if area > best_area:
+                    best_area = area
+                    best_quad = ordered / scale
+
+    return best_quad
+
+
+def extract_deskewed_note_cutout(
+    rgba: Image.Image,
+    corners: np.ndarray | None = None,
+) -> Image.Image:
+    """
+    Perspective-unwarp and crop a rectangular banknote/currency note flat onto a transparent canvas.
+    """
+    if corners is None:
+        corners = detect_quadrilateral_corners(rgba)
+    if corners is None:
+        card_rect = detect_card_rectangle(rgba)
+        if card_rect is not None:
+            return extract_rectangular_cutout(
+                rgba, card_rect, corner_ratio=_RECT_CORNER_RATIOS.get("note", 0.015)
+            )
+        return rgba
+
+    tl, tr, br, bl = corners
+    width_top = np.linalg.norm(tr - tl)
+    width_bot = np.linalg.norm(br - bl)
+    max_w = int(max(width_top, width_bot))
+
+    height_left = np.linalg.norm(bl - tl)
+    height_right = np.linalg.norm(br - tr)
+    max_h = int(max(height_left, height_right))
+
+    if max_w < 32 or max_h < 32:
+        return rgba
+
+    dst = np.array(
+        [
+            [0, 0],
+            [max_w - 1, 0],
+            [max_w - 1, max_h - 1],
+            [0, max_h - 1],
+        ],
+        dtype=np.float32,
+    )
+
+    M = cv2.getPerspectiveTransform(corners.astype(np.float32), dst)
+    arr = np.array(rgba.convert("RGBA"))
+    warped = cv2.warpPerspective(
+        arr,
+        M,
+        (max_w, max_h),
+        flags=cv2.INTER_LANCZOS4,
+        borderMode=cv2.BORDER_CONSTANT,
+        borderValue=(0, 0, 0, 0),
+    )
+    # Apply a tight 1.5px feathered alpha edge mask to prevent aliasing
+    h, w = warped.shape[:2]
+    mask = np.ones((h, w), dtype=np.float32)
+    if h > 4 and w > 4:
+        mask[0, :] = 0.0
+        mask[-1, :] = 0.0
+        mask[:, 0] = 0.0
+        mask[:, -1] = 0.0
+        mask[1, 1:-1] = 0.70
+        mask[-2, 1:-1] = 0.70
+        mask[1:-1, 1] = 0.70
+        mask[1:-1, -2] = 0.70
+    warped[:, :, 3] = np.minimum(warped[:, :, 3], (mask * 255.0).astype(np.uint8))
+    return Image.fromarray(warped, mode="RGBA")
 
 
 def _enhance_detail(img: Image.Image) -> Image.Image:
@@ -1736,20 +1885,36 @@ def process_item_image(
 
         if clean_cutout:
             card_rect = detect_card_rectangle(img)
-            if shape_hint == "coin":
+            if shape_hint == "note":
+                corners = detect_quadrilateral_corners(img)
+                if corners is not None:
+                    img = extract_deskewed_note_cutout(img.convert("RGBA"), corners)
+                elif card_rect is not None:
+                    img = extract_rectangular_cutout(
+                        img.convert("RGBA"), card_rect, corner_ratio=_RECT_CORNER_RATIOS.get("note", 0.015)
+                    )
+                else:
+                    rgba, used_gc = _remove_background_grabcut_guarded(img)
+                    img = _crop_to_subject(rgba) if used_gc else rgba
+            elif shape_hint == "coin":
                 circle = detect_circular_coin(img)
                 if card_rect is not None and (
                     circle is None or (np.pi * (circle[2] ** 2)) < 0.25 * (card_rect[2] * card_rect[3])
                 ):
                     img = extract_rectangular_cutout(img.convert("RGBA"), card_rect, corner_ratio=0.03)
                 elif circle is not None and not _is_embedded_coin_in_card(img, circle):
-                    img = extract_coin_cutout(img.convert("RGBA"), *circle)
+                    img = extract_coin_cutout(img.convert("RGBA"), *circle, square_canvas=True)
                 else:
                     rgba, used_gc = _remove_background_grabcut_guarded(img)
                     img = _crop_to_subject(rgba) if used_gc else rgba
+            elif shape_hint in ("slab", "rect") and card_rect is not None:
+                img = extract_rectangular_cutout(img.convert("RGBA"), card_rect, corner_ratio=0.04)
             else:
-                if shape_hint in (None, "rect", "note", "bar") and card_rect is not None:
-                    ratio = _RECT_CORNER_RATIOS.get(shape_hint, 0.03)
+                circle = detect_circular_coin(img)
+                if circle is not None and (card_rect is None or not _is_embedded_coin_in_card(img, circle)):
+                    img = extract_coin_cutout(img.convert("RGBA"), *circle, square_canvas=True)
+                elif shape_hint in (None, "rect", "bar") and card_rect is not None:
+                    ratio = _RECT_CORNER_RATIOS.get(shape_hint, 0.04)
                     img = extract_rectangular_cutout(img.convert("RGBA"), card_rect, corner_ratio=ratio)
                 else:
                     rgba, used_gc = _remove_background_grabcut_guarded(img)

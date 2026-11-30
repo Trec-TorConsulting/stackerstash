@@ -1,10 +1,25 @@
 import React from 'react';
-import { render, screen, waitFor, fireEvent } from '@testing-library/react-native';
+import { render, screen, waitFor, fireEvent, cleanup } from '@testing-library/react-native';
 import { VaultHomeScreen } from '../screens/vault/VaultHomeScreen';
 import { PortfolioScreen } from '../screens/portfolio/PortfolioScreen';
 import { ItemDetailScreen } from '../screens/vault/ItemDetailScreen';
+import { FilterModal } from '../screens/vault/FilterModal';
 import { api } from '../services/api';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+
+jest.mock('../context/AuthContext', () => ({
+  useAuth: () => ({
+    user: { id: 'user_1', email: 'test@example.com', display_name: 'Numismatist' },
+    currentWorkspace: { id: 'ws_1', name: 'My Vault', default_currency: 'USD', role: 'OWNER' },
+    workspaces: [
+      { id: 'ws_1', name: 'My Vault', default_currency: 'USD', role: 'OWNER', item_count: 5 },
+      { id: 'ws_2', name: 'Secondary Stash', default_currency: 'USD', role: 'OWNER', item_count: 12 },
+    ],
+    switchWorkspace: jest.fn(),
+    logout: jest.fn(),
+    refreshProfile: jest.fn(),
+  }),
+}));
 
 jest.mock('../services/api', () => {
   const actual = jest.requireActual('../services/api');
@@ -17,6 +32,12 @@ jest.mock('../services/api', () => {
       getSummary: jest.fn(),
       appraiseItem: jest.fn(),
       getAppraisalJob: jest.fn(),
+      previewCsvImport: jest.fn(),
+      importMappedCsv: jest.fn(),
+      getWorkspaceMembers: jest.fn(),
+      getWorkspaceInvites: jest.fn(),
+      createWorkspace: jest.fn(),
+      createWorkspaceInvite: jest.fn(),
     },
   };
 });
@@ -29,6 +50,10 @@ describe('Vault & Portfolio Screens', () => {
       defaultOptions: { queries: { retry: false } },
     });
     jest.clearAllMocks();
+  });
+
+  afterEach(() => {
+    cleanup();
   });
 
   it('renders vault items list with name and value', async () => {
@@ -220,5 +245,53 @@ describe('Vault & Portfolio Screens', () => {
     await waitFor(() => {
       expect(api.appraiseItem).toHaveBeenCalledWith('item_val');
     });
+  });
+
+  it('renders vault switcher pill and filter buttons on VaultHomeScreen', async () => {
+    (api.getItems as jest.Mock).mockResolvedValue([]);
+
+    render(
+      <QueryClientProvider client={queryClient}>
+        <VaultHomeScreen navigation={{ navigate: jest.fn() }} />
+      </QueryClientProvider>
+    );
+
+    await waitFor(() => {
+      expect(screen.getByText('My Vault')).toBeTruthy();
+      expect(screen.getByPlaceholderText('Search items by name, mint, year...')).toBeTruthy();
+    });
+  });
+
+  it('allows applying filters in FilterModal', async () => {
+    const onApply = jest.fn();
+    const onClose = jest.fn();
+    const onReset = jest.fn();
+
+    render(
+      <FilterModal
+        visible={true}
+        filters={{ category: '', gradedStatus: 'all' }}
+        onApply={onApply}
+        onClose={onClose}
+        onReset={onReset}
+      />
+    );
+
+    await waitFor(() => {
+      expect(screen.getByText('Filter & Sort Vault')).toBeTruthy();
+      expect(screen.getByText('COLLECTIBLE CATEGORY')).toBeTruthy();
+    });
+
+    fireEvent.press(screen.getByText('Coins'));
+    fireEvent.press(screen.getByText('Graded Only'));
+    fireEvent.press(screen.getByText('Apply Filters'));
+
+    expect(onApply).toHaveBeenCalledWith(
+      expect.objectContaining({
+        category: 'COIN',
+        gradedStatus: 'graded',
+      })
+    );
+    expect(onClose).toHaveBeenCalled();
   });
 });

@@ -8,6 +8,7 @@ import { LoginScreen } from '../screens/auth/LoginScreen';
 import { RegisterScreen } from '../screens/auth/RegisterScreen';
 import { VaultHomeScreen } from '../screens/vault/VaultHomeScreen';
 import { ItemDetailScreen } from '../screens/vault/ItemDetailScreen';
+import { ImportCsvScreen } from '../screens/vault/ImportCsvScreen';
 import { GuidedScanScreen } from '../screens/scan/GuidedScanScreen';
 import { IntakeReviewScreen } from '../screens/scan/IntakeReviewScreen';
 import { PortfolioScreen } from '../screens/portfolio/PortfolioScreen';
@@ -26,7 +27,6 @@ function VaultStack() {
         headerStyle: { backgroundColor: '#0B0F19' },
         headerTintColor: '#F8FAFC',
         headerTitleStyle: { fontWeight: '700' },
-        headerBackTitleVisible: false,
       }}
     >
       <VaultStackNav.Screen
@@ -39,6 +39,11 @@ function VaultStack() {
         component={ItemDetailScreen}
         options={{ title: 'Collectible Details' }}
       />
+      <VaultStackNav.Screen
+        name="ImportCsv"
+        component={ImportCsvScreen}
+        options={{ title: 'Import Collection' }}
+      />
     </VaultStackNav.Navigator>
   );
 }
@@ -50,7 +55,6 @@ function ScanStack() {
         headerStyle: { backgroundColor: '#0B0F19' },
         headerTintColor: '#F8FAFC',
         headerTitleStyle: { fontWeight: '700' },
-        headerBackTitleVisible: false,
       }}
     >
       <ScanStackNav.Screen

@@ -57,3 +57,17 @@ jest.mock('expo-image-picker', () => ({
     Images: 'Images',
   },
 }));
+
+jest.mock('expo-document-picker', () => ({
+  getDocumentAsync: jest.fn(async () => ({
+    canceled: false,
+    assets: [
+      {
+        uri: 'file:///mock_collection.csv',
+        name: 'mock_collection.csv',
+        mimeType: 'text/csv',
+        size: 1024,
+      },
+    ],
+  })),
+}));
