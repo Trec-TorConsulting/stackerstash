@@ -8,7 +8,8 @@ Native companion and full collection client for **Stackers Stash**, built with *
 
 - **CoinSnap-Style Native Camera Viewfinder:**
   - Real-time top-down shape contour detection with adaptive reticles for **Coins/Rounds** (circles), **Banknotes/Goldbacks** (elongated rectangles), **Slabs/Bars**, and **Trading Cards**.
-  - Auto-snap stability tracker (locks framing for 300ms and triggers high-resolution shutter automatically).
+  - Subject-aware Guided auto-snap (lock gates for presence, shape, framing, sharpness, steadiness, exposure — not a blind timer).
+  - Live subject overlay + torch suggestion when the preview is too dark (torch stays opt-in for foil cards).
   - Tactile native haptic feedback (`expo-haptics`).
   - Torch / flashlight toggle and hardware camera mode controls.
   - Guided two-sided intake flow (**Front/Obverse** $\rightarrow$ **Back/Reverse**).
@@ -74,6 +75,24 @@ When running on your iPhone, `localhost:8000` refers to the phone itself. To con
    ```text
    https://api.stackerstash.com
    ```
+
+---
+
+## Guided subject analyzer & native rebuild
+
+Expo Camera SDK 58 does **not** expose a general preview frame-processor API. Guided mode therefore uses a pluggable analyzer (`mobile/src/scan/guidedAnalyzer.ts`):
+
+- **Default runtime:** emits empty samples at ~10 Hz so Guided **never** blind-fires on an empty desk. Manual shutter always works.
+- **Tests / future Vision bridge:** inject samples via `analyzer.pushSample` / `setSampleProvider`, or pass an `analyzer` prop into `GuidedScanScreen`.
+- **Native Vision / Vision Camera:** when a frame-processor native module is added, rebuild the custom dev client — Expo Go will not pick up new native code:
+
+```bash
+cd mobile
+npx expo run:ios --device
+# or open mobile/ios/*.xcworkspace and Run from Xcode
+```
+
+Until that bridge lands, Guided still improves UX (no timer snaps) and is ready to consume on-device boxes/sharpness/luma samples without changing the lock state machine.
 
 ---
 

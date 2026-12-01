@@ -1,0 +1,93 @@
+import {
+  advanceGuidedLock,
+  createInitialGuidedLockState,
+  preferOuterCardBox,
+  type GuidedLockState,
+} from '../guidedLock';
+import { emptyGuidedSample, lockReadySample, sampleFromDetectedBoxes } from '../guidedAnalyzer';
+
+function feed(
+  state: GuidedLockState,
+  n: number,
+  sampleFactory: () => ReturnType<typeof lockReadySample>,
+  mode: 'coin' | 'card' = 'coin'
+): GuidedLockState {
+  let s = state;
+  for (let i = 0; i < n; i += 1) {
+    s = advanceGuidedLock(s, sampleFactory(), mode);
+  }
+  return s;
+}
+
+describe('guidedLock', () => {
+  it('never completes on empty frames', () => {
+    let state = createInitialGuidedLockState();
+    for (let i = 0; i < 50; i += 1) {
+      state = advanceGuidedLock(state, emptyGuidedSample(), 'coin');
+    }
+    expect(state.completed).toBe(false);
+    expect(state.progress).toBe(0);
+    expect(state.gates.presence).toBe(false);
+  });
+
+  it('resets progress on large motion after acquiring lock', () => {
+    let state = createInitialGuidedLockState();
+    state = feed(state, 3, () => lockReadySample('coin'), 'coin');
+    expect(state.progress).toBeGreaterThan(0.2);
+
+    const moved = lockReadySample('coin', {
+      box: { x: 0.55, y: 0.55, width: 0.4, height: 0.4 },
+    });
+    state = advanceGuidedLock(state, moved, 'coin');
+    expect(state.progress).toBeLessThan(0.2);
+    expect(state.completed).toBe(false);
+  });
+
+  it('tolerates brief soft flicker without hard reset', () => {
+    let state = createInitialGuidedLockState();
+    state = feed(state, 2, () => lockReadySample('card'), 'card');
+    expect(state.progress).toBeGreaterThan(0);
+    expect(state.completed).toBe(false);
+    const before = state.progress;
+    // Soft fail: slightly soft sharpness once
+    state = advanceGuidedLock(
+      state,
+      lockReadySample('card', { sharpness: 0.1 }),
+      'card'
+    );
+    expect(state.progress).toBe(before); // within softFailTolerance
+    state = feed(state, 2, () => lockReadySample('card'), 'card');
+    expect(state.progress).toBeGreaterThan(before);
+  });
+
+  it('completes after sustained lock-ready samples', () => {
+    let state = createInitialGuidedLockState();
+    // 400ms at 10Hz ≈ 4 samples; allow a few extra for ramp
+    state = feed(state, 8, () => lockReadySample('coin'), 'coin');
+    expect(state.completed).toBe(true);
+    expect(state.progress).toBe(1);
+    expect(state.lockReady).toBe(true);
+  });
+
+  it('preferOuterCardBox picks portrait outer over landscape inset', () => {
+    const outer = preferOuterCardBox([
+      { x: 0.3, y: 0.45, width: 0.4, height: 0.22, confidence: 0.95 }, // inner text panel
+      { x: 0.25, y: 0.15, width: 0.5, height: 0.7, confidence: 0.8 }, // outer card
+    ]);
+    expect(outer).not.toBeNull();
+    expect(outer!.height).toBeGreaterThan(outer!.width);
+    expect(outer!.height).toBeCloseTo(0.7);
+  });
+
+  it('sampleFromDetectedBoxes uses outer card in card mode', () => {
+    const sample = sampleFromDetectedBoxes(
+      [
+        { x: 0.3, y: 0.5, width: 0.4, height: 0.2, confidence: 0.99 },
+        { x: 0.25, y: 0.15, width: 0.5, height: 0.7, confidence: 0.7 },
+      ],
+      'card',
+      { sharpness: 0.6, luma: 0.4 }
+    );
+    expect(sample.box?.height).toBeCloseTo(0.7);
+  });
+});

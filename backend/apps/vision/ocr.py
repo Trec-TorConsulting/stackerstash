@@ -122,6 +122,7 @@ _WORD_DENOM_MAP: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\bONE\s+DIME\b", re.I), "10 Cents"),
     (re.compile(r"\bFIVE\s+CENTS\b", re.I), "5 Cents"),
     (re.compile(r"\bONE\s+CENT\b", re.I), "1 Cent"),
+    (re.compile(r"\bPENNY\b", re.I), "1 Cent"),
 ]
 
 
@@ -305,10 +306,33 @@ def parse_ocr_numismatic_hints(
         ("KRUGERRAND", "Krugerrand"),
         ("BRITANNIA", "Britannia"),
         ("MAPLE LEAF", "Maple Leaf"),
+        ("LINCOLN", "Lincoln Cent"),
+        ("SHIELD CENT", "Lincoln Shield Cent"),
     ):
         if kw in upper:
             series = label
             break
+
+    # Circulating US cent bias: ONE CENT / PENNY + year → circulating copper cent, not bullion
+    if denomination == "1 Cent" and year:
+        if not series or series == "Lincoln Cent":
+            try:
+                year_int = int(re.sub(r"[^0-9]", "", year)[:4] or "0")
+            except ValueError:
+                year_int = 0
+            if "SHIELD" in upper or year_int >= 2010:
+                series = "Lincoln Shield Cent"
+            elif "WHEAT" in upper or (1909 <= year_int <= 1958):
+                series = "Lincoln Wheat Cent"
+            else:
+                series = series or "Lincoln Cent"
+        if metal_type in ("NONE", "SILVER", "GOLD") and "CERTIFICATE" not in upper:
+            # Circulating cents are copper / copper-plated zinc, never fine silver/gold
+            if not re.search(r"\b(?:FINE|MEDAL|BULLION|\.999|999\+|TROY|OZ)\b", upper):
+                metal_type = "COPPER"
+        category_force_coin = True
+    else:
+        category_force_coin = False
 
     # 8b. Trading card hints
     card_game = ""
@@ -377,6 +401,8 @@ def parse_ocr_numismatic_hints(
         category = "SLAB"
     elif is_card:
         category = "CARD"
+    elif category_force_coin:
+        category = "COIN"
     elif is_paper:
         category = "PAPER"
     elif any(kw in upper for kw in ("BAR", "INGOT", "GEIGER", "FINE SILVER", "FINE GOLD")) and weight_value > 0:

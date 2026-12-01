@@ -438,6 +438,66 @@ describe('Scan Section Tests', () => {
       );
     });
 
+    it('does not auto-capture on empty analyzer frames when Guided is on', async () => {
+      const { createGuidedAnalyzer, emptyGuidedSample } = require('../scan/guidedAnalyzer');
+      const analyzer = createGuidedAnalyzer({ hz: 10, logSamples: false });
+
+      render(
+        <NavigationContainer>
+          <GuidedScanScreen navigation={mockNavigation} analyzer={analyzer} />
+        </NavigationContainer>
+      );
+
+      await waitFor(() => {
+        expect(screen.getByTestId('toggle-autosnap-btn')).toBeTruthy();
+      });
+
+      await act(async () => {
+        fireEvent.press(screen.getByTestId('toggle-autosnap-btn'));
+      });
+
+      await act(async () => {
+        for (let i = 0; i < 30; i += 1) {
+          analyzer.pushSample(emptyGuidedSample());
+        }
+      });
+
+      expect(mockNavigation.navigate).not.toHaveBeenCalledWith(
+        'IntakeReview',
+        expect.anything()
+      );
+      expect(screen.getByText('STEP 1: FRONT (OBVERSE)')).toBeTruthy();
+    });
+
+    it('auto-captures after sustained lock-ready analyzer samples', async () => {
+      const { createGuidedAnalyzer, lockReadySample } = require('../scan/guidedAnalyzer');
+      const analyzer = createGuidedAnalyzer({ hz: 10, logSamples: false });
+
+      render(
+        <NavigationContainer>
+          <GuidedScanScreen navigation={mockNavigation} analyzer={analyzer} />
+        </NavigationContainer>
+      );
+
+      await waitFor(() => {
+        expect(screen.getByTestId('toggle-autosnap-btn')).toBeTruthy();
+      });
+
+      await act(async () => {
+        fireEvent.press(screen.getByTestId('toggle-autosnap-btn'));
+      });
+
+      await act(async () => {
+        for (let i = 0; i < 12; i += 1) {
+          analyzer.pushSample(lockReadySample('coin'));
+        }
+      });
+
+      await waitFor(() => {
+        expect(screen.getByText('STEP 2: BACK (REVERSE)')).toBeTruthy();
+      });
+    });
+
     it('clears mid-capture state when resetToken changes', async () => {
       const ResetHost: React.FC = () => {
         const [resetToken, setResetToken] = React.useState<number | undefined>(undefined);

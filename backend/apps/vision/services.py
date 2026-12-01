@@ -570,6 +570,119 @@ def _enrich_candidate_from_catalog(
     return normalize_goldback_candidate(candidate)
 
 
+_BULLION_METALS = frozenset({"SILVER", "GOLD", "PLATINUM", "PALLADIUM"})
+_METAL_OCR_RE = re.compile(
+    r"\b(SILVER|GOLD|PLATINUM|PALLADIUM|FINE|MEDAL|BULLION|TROY|\.999|999\+|OZ|OUNCE)\b",
+    re.I,
+)
+_COIN_DENOM_OCR_RE = re.compile(
+    r"\b(ONE\s+CENT|CENTS?|PENNY|DIME|NICKEL|QUARTER|DOLLAR|HALF|PFENNIG|EURO|PENCE)\b",
+    re.I,
+)
+_EMPTY_DENOM = frozenset({"", "NOT APPLICABLE", "N/A", "NONE", "NA"})
+
+
+def _ocr_text_candidate_is_grounded(
+    ocr_text: str,
+    hints: dict[str, Any] | None,
+    candidate: dict[str, Any] | None,
+) -> bool:
+    """
+    Return True when an OCR_TEXT candidate's critical claims are supported by OCR/hints.
+    Blocks motto-only hallucinations (e.g. Lincoln cent → American Liberty silver medal).
+    """
+    hints = hints or {}
+    cand = candidate or {}
+    text = (ocr_text or "").upper()
+    title = str(cand.get("title") or "").upper()
+    category = str(cand.get("category") or hints.get("category") or "").upper()
+    metal = str(cand.get("metal_type") or hints.get("metal_type") or "NONE").upper()
+    denom = str(cand.get("denomination") or hints.get("denomination") or "").upper().strip()
+
+    # Strong slab / card evidence may short-circuit without Vision.
+    if hints.get("grading_service") not in (None, "", "NONE") and hints.get("cert_number"):
+        return True
+    if category == "CARD" or hints.get("card_game") or hints.get("card_number"):
+        if cand.get("card_number") or cand.get("set_name") or cand.get("card_game") or hints.get("card_game"):
+            return True
+
+    try:
+        purity = float(cand.get("purity") or 0)
+    except (TypeError, ValueError):
+        purity = 0.0
+    try:
+        weight_value = float(cand.get("weight_value") or 0)
+    except (TypeError, ValueError):
+        weight_value = 0.0
+
+    claims_precious = (
+        metal in _BULLION_METALS
+        or (
+            purity >= 0.9
+            and weight_value >= 0.5
+            and metal not in ("NONE", "COPPER", "NICKEL", "ZINC", "CLAD", "")
+        )
+        or "MEDAL" in title
+        or "SILVER" in title
+        or "GOLD" in title
+        or "PLATINUM" in title
+    )
+    if claims_precious and not _METAL_OCR_RE.search(text):
+        return False
+
+    # Motto-only OCR (year + LIBERTY/UNITED/PLURIBUS) without denomination/metal is not enough
+    # to finalize a coin/bullion identity via text-only LLM.
+    motto_rich = bool(
+        re.search(r"\b(19|20)\d{2}\b", text)
+        and re.search(r"\b(LIBERTY|PLURIBUS|UNITED\s+STATES|IN\s+GOD\s+WE\s+TRUST)\b", text)
+    )
+    if motto_rich and not _COIN_DENOM_OCR_RE.search(text) and not _METAL_OCR_RE.search(text):
+        return False
+
+    if category in ("CARD", "PAPER"):
+        return True
+
+    if _COIN_DENOM_OCR_RE.search(text):
+        # Denomination in OCR: reject precious-metal medals that ignore it
+        if claims_precious and not _METAL_OCR_RE.search(text):
+            return False
+        return True
+
+    if denom and denom not in _EMPTY_DENOM:
+        denom_token = re.sub(r"[^A-Z0-9]", "", denom)
+        text_compact = re.sub(r"[^A-Z0-9]", "", text)
+        if denom_token and denom_token in text_compact:
+            return True
+        if any(tok and tok in text for tok in denom.replace("$", "").split() if len(tok) > 1):
+            return True
+        return False
+
+    if claims_precious:
+        return bool(_METAL_OCR_RE.search(text))
+
+    # Titled coin/bullion without denom or metal support in OCR
+    if title and not hints.get("denomination") and not hints.get("series") and not _METAL_OCR_RE.search(text):
+        return False
+
+    return True
+
+
+def _cached_ocr_text_hit_is_safe(provider_used: str | None, candidate: dict[str, Any] | None) -> bool:
+    """Reject poisoned OCR_TEXT cache entries that look like speculative bullion/medals."""
+    if (provider_used or "").upper() != "OCR_TEXT":
+        return True
+    cand = candidate or {}
+    metal = str(cand.get("metal_type") or "NONE").upper()
+    title = str(cand.get("title") or "").upper()
+    denom = str(cand.get("denomination") or "").upper().strip()
+    if metal in _BULLION_METALS and denom in _EMPTY_DENOM:
+        if any(tok in title for tok in ("MEDAL", "LIBERTY", "SILVER", "GOLD", "PLATINUM")):
+            return False
+    if "MEDAL" in title and metal in _BULLION_METALS:
+        return False
+    return True
+
+
 def _attempt_ocr_fallback(
     *,
     workspace: Workspace,
@@ -836,15 +949,25 @@ def identify_images(
     # 1. Image hash cache hit (SHA-256 or close perceptual dHash)
     cached_hit = lookup_image_cache(workspace, images)
     if cached_hit and cached_hit.get("parsed_candidate"):
-        return _record_vision_success(
-            workspace,
-            "CACHE",
-            {"parsed": cached_hit["parsed_candidate"], "raw": {"cached_from": cached_hit.get("provider_used")}},
-            images,
-            barcode_hint,
-            intake_mode,
-            warning="Identified instantly from local image cache (0 AI tokens).",
-            cache_result=False,
+        cached_provider = cached_hit.get("provider_used")
+        if _cached_ocr_text_hit_is_safe(cached_provider, cached_hit.get("parsed_candidate")):
+            return _record_vision_success(
+                workspace,
+                "CACHE",
+                {
+                    "parsed": cached_hit["parsed_candidate"],
+                    "raw": {"cached_from": cached_provider},
+                },
+                images,
+                barcode_hint,
+                intake_mode,
+                warning="Identified instantly from local image cache (0 AI tokens).",
+                cache_result=False,
+            )
+        logger.info(
+            "Ignoring ungrounded OCR_TEXT image cache hit (provider=%s title=%s)",
+            cached_provider,
+            (cached_hit.get("parsed_candidate") or {}).get("title"),
         )
 
     vision_images = _prepare_images_for_vision(images)
@@ -961,14 +1084,22 @@ def identify_images(
             and ocr_text_res.get("provider_used") == "OCR_TEXT"
             and (ocr_text_res.get("candidate", {}).get("title") or "").strip()
         ):
-            try:
-                from apps.vision.cache import store_image_cache
+            if _ocr_text_candidate_is_grounded(ocr_text, hints, ocr_text_res.get("candidate")):
+                try:
+                    from apps.vision.cache import store_image_cache
 
-                store_image_cache(workspace, images, "OCR_TEXT", ocr_text_res["candidate"])
-            except Exception as exc:
-                logger.debug("Skipped OCR text image cache store: %s", exc)
-            ocr_text_res["warning"] = "Identified via OCR + text-only LLM (zero image tokens)."
-            return ocr_text_res
+                    store_image_cache(workspace, images, "OCR_TEXT", ocr_text_res["candidate"])
+                except Exception as exc:
+                    logger.debug("Skipped OCR text image cache store: %s", exc)
+                ocr_text_res["warning"] = "Identified via OCR + text-only LLM (zero image tokens)."
+                return ocr_text_res
+            provider_errors.append(
+                "OCR_TEXT: rejected ungrounded candidate; escalating to Vision"
+            )
+            logger.info(
+                "OCR_TEXT grounding failed for title=%s; continuing to Vision",
+                (ocr_text_res.get("candidate") or {}).get("title"),
+            )
 
     # 4. Compact composite Vision AI escalation
     compact_vision_images = _build_vision_composite(vision_images, max_side=768)
@@ -1118,8 +1249,30 @@ def identify_images(
             skip_ollama_text=ollama_failed or (deadline - time.monotonic() < 5.0),
             skip_gemini=gemini_quota_hit or _is_gemini_in_cooldown(workspace),
             deadline=deadline,
+            precomputed_ocr_text=ocr_text or None,
+            precomputed_hints=hints if hints.get("has_usable_hints") else None,
         )
         if ocr_result is not None:
+            if ocr_result.get("provider_used") == "OCR_TEXT" and not _ocr_text_candidate_is_grounded(
+                ocr_text, hints, ocr_result.get("candidate")
+            ):
+                # Last-resort: keep OCR hints only — strip fabricated bullion/medal claims.
+                safe_cand = _normalize_candidate(hints, barcode_hint)
+                metal = str(safe_cand.get("metal_type") or "NONE").upper()
+                if metal in _BULLION_METALS and not _METAL_OCR_RE.search((ocr_text or "").upper()):
+                    safe_cand["metal_type"] = "NONE"
+                    safe_cand["purity"] = 0
+                    safe_cand["weight_value"] = 0
+                if "MEDAL" in str(safe_cand.get("title") or "").upper() and not _METAL_OCR_RE.search(
+                    (ocr_text or "").upper()
+                ):
+                    safe_cand["title"] = str(hints.get("title") or safe_cand.get("year") or "Unknown item")
+                ocr_result["candidate"] = safe_cand
+                ocr_result["warning"] = (
+                    (ocr_result.get("warning") or "")
+                    + " Ungrounded text-only bullion/medal claims were cleared; verify manually."
+                ).strip()
+                provider_errors.append("OCR_TEXT: cleared ungrounded bullion/medal claims")
             return ocr_result
     else:
         provider_errors.append("OCR fallback skipped: request deadline near Gunicorn timeout")

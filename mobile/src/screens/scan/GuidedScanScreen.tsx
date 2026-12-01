@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import {
   View,
   Text,
@@ -31,8 +31,15 @@ import {
   Image as ImageIcon,
   AlertCircle,
 } from 'lucide-react-native';
+import {
+  advanceGuidedLock,
+  createInitialGuidedLockState,
+  type GuidedLockState,
+  type SubjectBox,
+} from '../../scan/guidedLock';
+import { createGuidedAnalyzer, type GuidedAnalyzer } from '../../scan/guidedAnalyzer';
 
-const { width: SCREEN_WIDTH } = Dimensions.get('window');
+const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
 
 export type ScanShapeMode = 'coin' | 'note' | 'slab' | 'card';
 
@@ -56,10 +63,12 @@ export async function normalizeImage(uri: string): Promise<string> {
   }
 }
 
-export const GuidedScanScreen: React.FC<{ navigation: any; route?: any }> = ({
-  navigation,
-  route,
-}) => {
+export const GuidedScanScreen: React.FC<{
+  navigation: any;
+  route?: any;
+  /** Optional analyzer override for tests / native Vision bridge. */
+  analyzer?: GuidedAnalyzer;
+}> = ({ navigation, route, analyzer: analyzerOverride }) => {
   const isFocused = useIsFocused();
   const [permission, requestPermission] = useCameraPermissions();
   const [torch, setTorch] = useState(false);
@@ -73,10 +82,20 @@ export const GuidedScanScreen: React.FC<{ navigation: any; route?: any }> = ({
   const [isCapturing, setIsCapturing] = useState(false);
   const [autoSnapEnabled, setAutoSnapEnabled] = useState(false); // Opt-in
   const [stabilityProgress, setStabilityProgress] = useState(0);
+  const [guidanceText, setGuidanceText] = useState('Hold camera directly above the item');
+  const [suggestTorch, setSuggestTorch] = useState(false);
+  const [overlayBox, setOverlayBox] = useState<SubjectBox | null>(null);
+  const [lockReady, setLockReady] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const cameraRef = useRef<CameraView>(null);
   const pulseAnim = useRef(new Animated.Value(1)).current;
+  const lockStateRef = useRef<GuidedLockState>(createInitialGuidedLockState());
+  const captureInFlightRef = useRef(false);
+  const handleCaptureRef = useRef<() => Promise<void>>(async () => undefined);
+  const shapeModeRef = useRef(shapeMode);
+  shapeModeRef.current = shapeMode;
+  const analyzerRef = useRef<GuidedAnalyzer | null>(null);
   const resetToken = route?.params?.resetToken;
 
   useEffect(() => {
@@ -101,6 +120,11 @@ export const GuidedScanScreen: React.FC<{ navigation: any; route?: any }> = ({
     if (!isFocused) {
       setAutoSnapEnabled(false);
       setStabilityProgress(0);
+      setGuidanceText('Hold camera directly above the item');
+      setSuggestTorch(false);
+      setOverlayBox(null);
+      setLockReady(false);
+      lockStateRef.current = createInitialGuidedLockState();
       setErrorMessage(null);
     }
   }, [isFocused]);
@@ -110,6 +134,11 @@ export const GuidedScanScreen: React.FC<{ navigation: any; route?: any }> = ({
     if (resetToken == null) return;
     setStep('obverse');
     setStabilityProgress(0);
+    setGuidanceText('Hold camera directly above the item');
+    setSuggestTorch(false);
+    setOverlayBox(null);
+    setLockReady(false);
+    lockStateRef.current = createInitialGuidedLockState();
     setStagedCaptures({ obverseUri: null, reverseUri: null });
     setAutoSnapEnabled(false);
     setIsCapturing(false);
@@ -123,30 +152,65 @@ export const GuidedScanScreen: React.FC<{ navigation: any; route?: any }> = ({
     }
   }, [permission]);
 
-  // Stability tracker when auto-snap is explicitly toggled ON by user
+  // Subject-aware Guided lock: analyzer samples drive progress (never blind timers)
   useEffect(() => {
     if (!autoSnapEnabled || isCapturing || !permission?.granted || !isFocused) {
       setStabilityProgress(0);
+      setOverlayBox(null);
+      setLockReady(false);
+      lockStateRef.current = createInitialGuidedLockState();
+      if (!autoSnapEnabled) {
+        setGuidanceText(
+          step === 'reverse'
+            ? 'Flip item over • Tap shutter or Skip Back'
+            : 'Hold camera directly above the item'
+        );
+        setSuggestTorch(false);
+      }
+      analyzerRef.current?.stop();
       return;
     }
 
-    const maxTicks = step === 'reverse' ? 40 : 25;
-    let ticks = 0;
-    const interval = setInterval(() => {
-      ticks += 1;
-      setStabilityProgress(Math.min(ticks / maxTicks, 1));
-      if (ticks >= maxTicks) {
-        clearInterval(interval);
-        handleCapture();
+    const analyzer = analyzerOverride ?? createGuidedAnalyzer({ hz: 10, logSamples: true });
+    analyzerRef.current = analyzer;
+    lockStateRef.current = createInitialGuidedLockState();
+
+    const unsubscribe = analyzer.subscribe((sample) => {
+      if (captureInFlightRef.current) return;
+      const next = advanceGuidedLock(lockStateRef.current, sample, shapeModeRef.current);
+      lockStateRef.current = next;
+      setStabilityProgress(next.progress);
+      setGuidanceText(next.guidance);
+      setSuggestTorch(next.suggestTorch);
+      setOverlayBox(next.smoothedBox);
+      setLockReady(next.lockReady);
+      if (next.completed) {
+        captureInFlightRef.current = true;
+        void handleCaptureRef.current();
       }
-    }, 100);
+    });
 
-    return () => clearInterval(interval);
-  }, [step, autoSnapEnabled, isCapturing, permission?.granted, isFocused]);
+    analyzer.start();
+    return () => {
+      unsubscribe();
+      analyzer.stop();
+      if (analyzerRef.current === analyzer) {
+        analyzerRef.current = null;
+      }
+    };
+  }, [
+    step,
+    autoSnapEnabled,
+    isCapturing,
+    permission?.granted,
+    isFocused,
+    analyzerOverride,
+  ]);
 
-  const handleCapture = async () => {
+  const handleCapture = useCallback(async () => {
     if (isCapturing || !permission?.granted) return;
     setIsCapturing(true);
+    captureInFlightRef.current = true;
     setErrorMessage(null);
 
     try {
@@ -176,10 +240,16 @@ export const GuidedScanScreen: React.FC<{ navigation: any; route?: any }> = ({
         setStagedCaptures((prev) => ({ ...prev, obverseUri: normalizedUri }));
         setStep('reverse');
         setStabilityProgress(0);
+        lockStateRef.current = createInitialGuidedLockState();
+        setOverlayBox(null);
+        setLockReady(false);
       } else {
         const finalCaptures = { ...stagedCaptures, reverseUri: normalizedUri };
         setAutoSnapEnabled(false);
         setStabilityProgress(0);
+        lockStateRef.current = createInitialGuidedLockState();
+        setOverlayBox(null);
+        setLockReady(false);
         setStep('obverse');
         setStagedCaptures({ obverseUri: null, reverseUri: null });
 
@@ -194,8 +264,11 @@ export const GuidedScanScreen: React.FC<{ navigation: any; route?: any }> = ({
       await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
     } finally {
       setIsCapturing(false);
+      captureInFlightRef.current = false;
     }
-  };
+  }, [isCapturing, permission?.granted, step, stagedCaptures, shapeMode, navigation]);
+
+  handleCaptureRef.current = handleCapture;
 
   // Launch photo library to pick 1 or more photos
   const handlePickFromLibrary = async () => {
@@ -369,6 +442,7 @@ export const GuidedScanScreen: React.FC<{ navigation: any; route?: any }> = ({
           enableTorch={torch}
           zoom={zoomFactor}
           facing="back"
+          autofocus={lockReady || stabilityProgress > 0.8 ? 'on' : 'off'}
           testID="camera-viewfinder"
         />
       )}
@@ -475,7 +549,7 @@ export const GuidedScanScreen: React.FC<{ navigation: any; route?: any }> = ({
               styles.reticle,
               getReticleStyle(),
               {
-                borderColor: stabilityProgress > 0.7 ? '#10B981' : '#F59E0B',
+                borderColor: lockReady || stabilityProgress > 0.7 ? '#10B981' : '#F59E0B',
                 transform: [{ scale: pulseAnim }],
               },
             ]}
@@ -487,6 +561,28 @@ export const GuidedScanScreen: React.FC<{ navigation: any; route?: any }> = ({
             <View style={[styles.cornerBracket, styles.bracketBottomLeft]} />
             <View style={[styles.cornerBracket, styles.bracketBottomRight]} />
           </Animated.View>
+
+          {/* Live subject overlay (amber → green); hidden when no subject */}
+          {autoSnapEnabled && overlayBox ? (
+            <View
+              pointerEvents="none"
+              testID="subject-overlay"
+              style={[
+                styles.subjectOverlay,
+                {
+                  left: overlayBox.x * SCREEN_WIDTH,
+                  top: overlayBox.y * SCREEN_HEIGHT * 0.55 + SCREEN_HEIGHT * 0.12,
+                  width: overlayBox.width * SCREEN_WIDTH,
+                  height: overlayBox.height * SCREEN_WIDTH * (shapeMode === 'coin' ? 1 : 1.35),
+                  borderColor: lockReady ? '#10B981' : '#F59E0B',
+                  borderRadius:
+                    shapeMode === 'coin'
+                      ? Math.min(overlayBox.width, overlayBox.height) * SCREEN_WIDTH * 0.5
+                      : 10,
+                },
+              ]}
+            />
+          ) : null}
 
           {/* Obverse reference thumbnail card (shown during reverse capture) */}
           {step === 'reverse' && stagedCaptures.obverseUri && (
@@ -520,22 +616,22 @@ export const GuidedScanScreen: React.FC<{ navigation: any; route?: any }> = ({
             ))}
           </View>
 
-          {/* Stability Guidance Pill */}
-          <View style={styles.guidanceBox}>
-            <Text style={styles.guidanceText}>
-              {autoSnapEnabled
-                ? step === 'reverse'
-                  ? stabilityProgress > 0.8
-                    ? 'Holding Steady • Auto-snapping back...'
-                    : `Flip to Back • Auto-snap in ${Math.max(1, Math.ceil((1 - stabilityProgress) * 4))}s`
-                  : stabilityProgress > 0.7
-                  ? 'Holding Steady • Auto-snapping front...'
-                  : `Hold steady above front • ${Math.max(1, Math.ceil((1 - stabilityProgress) * 2.5))}s`
-                : step === 'reverse'
-                ? 'Flip item over • Tap shutter or Skip Back'
-                : 'Hold camera directly above the item'}
-            </Text>
+          {/* Stability Guidance Pill — countdown copy only while lock-ready */}
+          <View style={styles.guidanceBox} testID="guided-guidance-pill">
+            <Text style={styles.guidanceText}>{guidanceText}</Text>
           </View>
+          {autoSnapEnabled && suggestTorch && !torch ? (
+            <TouchableOpacity
+              style={styles.torchHint}
+              onPress={() => setTorch(true)}
+              testID="torch-suggestion-pill"
+              accessibilityRole="button"
+              accessibilityLabel="Enable torch"
+            >
+              <Zap color="#0B0F19" size={14} />
+              <Text style={styles.torchHintText}>Too dark — tap to enable torch</Text>
+            </TouchableOpacity>
+          ) : null}
         </View>
 
         {/* Bottom Shutter & Controls */}
@@ -854,6 +950,27 @@ const styles = StyleSheet.create({
   },
   zoomPillTextActive: {
     color: '#0B0F19',
+  },
+  subjectOverlay: {
+    position: 'absolute',
+    borderWidth: 2.5,
+    backgroundColor: 'transparent',
+  },
+  torchHint: {
+    marginTop: 10,
+    alignSelf: 'center',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    backgroundColor: '#F59E0B',
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: 8,
+  },
+  torchHintText: {
+    color: '#0B0F19',
+    fontSize: 12,
+    fontWeight: '700',
   },
   guidanceBox: {
     marginTop: 14,

@@ -1205,6 +1205,150 @@ def auto_orient_upright(img: Image.Image) -> Image.Image:
     return img
 
 
+_TRANSPOSE_BY_DEG = {
+    0: None,
+    90: Image.Transpose.ROTATE_90,
+    180: Image.Transpose.ROTATE_180,
+    270: Image.Transpose.ROTATE_270,
+}
+
+
+def _score_coin_content_upright(gray: np.ndarray) -> float:
+    """Higher score = more likely reading-upright for a circular coin face."""
+    h, w = gray.shape
+    if h < 24 or w < 24 or float(gray.std()) < 8.0:
+        return 0.0
+    gx = np.abs(cv2.Sobel(gray, cv2.CV_32F, 1, 0, ksize=3))
+    gy = np.abs(cv2.Sobel(gray, cv2.CV_32F, 0, 1, ksize=3))
+    # Upright Latin legends: vertical stems (gx) dominate horizontal bars (gy)
+    stem = float(np.clip(gx - 0.55 * gy, 0.0, None).mean())
+    bar = float(np.clip(gy - 0.55 * gx, 0.0, None).mean())
+    anisotropy = stem / max(1.0, bar)
+
+    # Horizontal text bands create peaked row energy from vertical edges
+    row_energy = gx.mean(axis=1)
+    y0, y1 = int(h * 0.12), int(h * 0.88)
+    band = row_energy[y0:y1]
+    if band.size < 8:
+        return anisotropy
+    band_peak = float(band.max() / max(1.0, float(band.mean())))
+
+    # Denomination / scroll text usually sits in the lower half on modern reverses;
+    # bust mass / LIBERTY often leave stronger mid-lower detail than the extreme top.
+    lower = float(row_energy[int(h * 0.55) : int(h * 0.92)].mean())
+    upper = float(row_energy[int(h * 0.08) : int(h * 0.42)].mean())
+    lower_bias = lower / max(1.0, upper)
+
+    return anisotropy * 1.35 + band_peak * 0.85 + lower_bias * 0.55
+
+
+def _orient_coin_content_upright(img: Image.Image) -> Image.Image:
+    """Pick 0/90/180/270° for a coin cutout using legend/portrait heuristics + confidence gate."""
+    w, h = img.size
+    if w < 64 or h < 64:
+        return img
+
+    work = img.convert("L")
+    if max(work.size) > 360:
+        work = work.copy()
+        work.thumbnail((360, 360), Image.Resampling.BILINEAR)
+
+    base = np.array(work, dtype=np.float32)
+    scores: list[tuple[int, float]] = []
+    for deg in (0, 90, 180, 270):
+        rotated = np.rot90(base, k=deg // 90) if deg else base
+        scores.append((deg, _score_coin_content_upright(rotated)))
+
+    scores.sort(key=lambda t: t[1], reverse=True)
+    best_deg, best_score = scores[0]
+    second = scores[1][1] if len(scores) > 1 else 0.0
+    if best_deg == 0:
+        return img
+    # Require a clear winner so ambiguous faces are not randomly flipped
+    if best_score < 1.35 or (best_score - second) < max(0.12, 0.08 * best_score):
+        return img
+    op = _TRANSPOSE_BY_DEG.get(best_deg)
+    return img.transpose(op) if op is not None else img
+
+
+def _looks_like_sideways_text_landscape(img: Image.Image) -> bool:
+    """True only when a landscape frame likely contains sideways Latin text (not just borders)."""
+    w, h = img.size
+    if w < h * 1.15 or min(w, h) < 64:
+        return False
+    work = img.convert("L")
+    if max(work.size) > 420:
+        work = work.copy()
+        work.thumbnail((420, 420), Image.Resampling.BILINEAR)
+    g = np.array(work, dtype=np.float32)
+    if float(g.std()) < 12.0:
+        return False
+    gx = np.abs(cv2.Sobel(g, cv2.CV_32F, 1, 0, ksize=3))
+    gy = np.abs(cv2.Sobel(g, cv2.CV_32F, 0, 1, ksize=3))
+    h_grad = np.clip(gx - 0.65 * gy, 0.0, None)
+    v_grad = np.clip(gy - 0.65 * gx, 0.0, None)
+    h_mean = float(h_grad.mean())
+    v_mean = float(v_grad.mean())
+    # Stricter than auto_orient_upright alone so thick card borders do not force portrait.
+    if v_mean <= max(22.0, h_mean * 2.05):
+        return False
+    # Sideways glyph columns create peaked column energy; plain rectangles do not.
+    col_energy = v_grad.mean(axis=0)
+    if float(col_energy.max() / max(1.0, float(col_energy.mean()))) < 1.55:
+        return False
+    return True
+
+
+def _orient_rect_content_upright(img: Image.Image) -> Image.Image:
+    """Upright rectangular subjects (cards/notes/slabs), including 180° when needed."""
+    w, h = img.size
+    oriented = img
+    # Only landscape→portrait when sideways-text confidence is high (protects landscape notes/cards).
+    if w > h * 1.15 and _looks_like_sideways_text_landscape(img):
+        oriented = auto_orient_upright(img)
+
+    ow, oh = oriented.size
+    if oh < ow * 1.05 or min(ow, oh) < 64:
+        return oriented
+
+    work = oriented.convert("L")
+    if max(work.size) > 420:
+        work = work.copy()
+        work.thumbnail((420, 420), Image.Resampling.BILINEAR)
+    g = np.array(work, dtype=np.float32)
+    hh = g.shape[0]
+    # Prefer a brighter top band (common card name/header bars). Edge density alone
+    # mis-fires when the body has dense glyph stems and the header is a flat white slab.
+    top_lum = float(g[int(hh * 0.05) : int(hh * 0.22), :].mean())
+    bottom_lum = float(g[int(hh * 0.78) : int(hh * 0.95), :].mean())
+    if bottom_lum > top_lum * 1.22:
+        flipped = oriented.transpose(Image.Transpose.ROTATE_180)
+        fw = flipped.convert("L")
+        if max(fw.size) > 420:
+            fw = fw.copy()
+            fw.thumbnail((420, 420), Image.Resampling.BILINEAR)
+        fg = np.array(fw, dtype=np.float32)
+        fhh = fg.shape[0]
+        ftop = float(fg[int(fhh * 0.05) : int(fhh * 0.22), :].mean())
+        if ftop >= top_lum:
+            return flipped
+    return oriented
+
+
+def ensure_content_upright(img: Image.Image, *, shape_hint: str | None = None) -> Image.Image:
+    """
+    Rotate isolated subjects to a content-upright reading orientation.
+    Coins use 4-way legend/portrait scoring with a confidence gate; rectangular
+    subjects reuse typography anisotropy plus optional 180° correction.
+    """
+    hint = (shape_hint or "").lower() or None
+    if hint == "coin":
+        return _orient_coin_content_upright(img)
+    if hint in ("rect", "slab", "note", "bar", None):
+        return _orient_rect_content_upright(img)
+    return auto_orient_upright(img)
+
+
 def _strip_image_metadata(img: Image.Image) -> Image.Image:
     """Return a pixel-identical image copy with all EXIF, GPS, XMP, and comment metadata stripped."""
     clean = img.copy()
@@ -1259,19 +1403,18 @@ _RECT_CORNER_RATIOS = {
 }
 
 
-def _best_card_rect_from_contours(
+def _collect_card_rect_candidates(
     edge_map: np.ndarray,
     closed_map: np.ndarray,
     sw: int,
     sh: int,
     scale: float,
-) -> tuple[tuple[float, float, float, float, float] | None, float]:
-    """Score rectangular contours from an edge map and return (rect, score)."""
+) -> list[dict[str, Any]]:
+    """Collect qualifying rectangular contour candidates with base edge scores."""
     edge_support = cv2.dilate(edge_map, np.ones((5, 5), np.uint8))
     contours, _ = cv2.findContours(closed_map, cv2.RETR_LIST, cv2.CHAIN_APPROX_SIMPLE)
     work_area = float(sw * sh)
-    best_rect: tuple[float, float, float, float, float] | None = None
-    best_score = -1.0
+    candidates: list[dict[str, Any]] = []
 
     for cnt in contours:
         rect = cv2.minAreaRect(cnt)
@@ -1300,7 +1443,6 @@ def _best_card_rect_from_contours(
         if touching >= 4 and rect_area > work_area * 0.95:
             continue
 
-        # Verify strong edge support along all 4 sides of the fitted rectangle
         side_covs: list[float] = []
         for i in range(4):
             p1 = box[i]
@@ -1314,25 +1456,145 @@ def _best_card_rect_from_contours(
             continue
 
         touch_penalty = 0.25 if touching >= 2 else (0.7 if touching == 1 else 1.0)
-        score = float(np.sqrt(rect_area)) * extent * float(np.mean(side_covs)) * touch_penalty
+        edge_mean = float(np.mean(side_covs))
+        base_score = float(np.sqrt(rect_area)) * extent * edge_mean * touch_penalty
+        candidates.append(
+            {
+                "rect": (
+                    float(cx) / scale,
+                    float(cy) / scale,
+                    float(rw) / scale,
+                    float(rh) / scale,
+                    float(angle),
+                ),
+                "work_area": rect_area,
+                "extent": extent,
+                "edge_mean": edge_mean,
+                "touch_penalty": touch_penalty,
+                "base_score": base_score,
+            }
+        )
+    return candidates
+
+
+def _oriented_rect_wh(rw: float, rh: float, angle: float) -> tuple[float, float]:
+    """
+    Normalize minAreaRect width/height into image-axis width/height.
+    OpenCV may swap rw/rh depending on angle; map to axis-aligned extents.
+    """
+    box = cv2.boxPoints(((0.0, 0.0), (float(rw), float(rh)), float(angle)))
+    aa_w = float(box[:, 0].max() - box[:, 0].min())
+    aa_h = float(box[:, 1].max() - box[:, 1].min())
+    return max(1.0, aa_w), max(1.0, aa_h)
+
+
+def _card_aspect_prior(rw: float, rh: float, angle: float, shape_hint: str | None) -> float:
+    """Boost TCG/slab-like aspects; demote skinny landscape insets for card cutouts."""
+    if shape_hint not in ("rect", "slab"):
+        return 1.0
+    eff_w, eff_h = _oriented_rect_wh(rw, rh, angle)
+    short = min(eff_w, eff_h)
+    long = max(eff_w, eff_h)
+    ratio = short / max(1.0, long)
+    portrait = eff_h >= eff_w * 0.98
+    if portrait and 0.58 <= ratio <= 0.82:
+        return 1.45  # standard TCG ~2.5×3.5
+    if portrait and 0.42 <= ratio < 0.58:
+        return 1.3  # tall graded slab / proof set
+    if 0.82 <= ratio <= 1.0:
+        return 1.2  # near-square slab / assay
+    if not portrait and ratio < 0.85:
+        return 0.5
+    return 1.0
+
+
+def _select_card_rect_candidate(
+    candidates: list[dict[str, Any]],
+    *,
+    shape_hint: str | None = None,
+) -> tuple[tuple[float, float, float, float, float] | None, float]:
+    """Pick the best rectangle, applying outer-card priors for rect/slab hints."""
+    if not candidates:
+        return None, -1.0
+
+    if shape_hint not in ("rect", "slab"):
+        best = max(candidates, key=lambda c: float(c["base_score"]))
+        return best["rect"], float(best["base_score"])
+
+    max_area = max(float(c["work_area"]) for c in candidates)
+    portrait_outers: list[dict[str, Any]] = []
+    for c in candidates:
+        _cx, _cy, rw, rh, ang = c["rect"]
+        eff_w, eff_h = _oriented_rect_wh(rw, rh, ang)
+        ratio = min(eff_w, eff_h) / max(1.0, max(eff_w, eff_h))
+        if (
+            eff_h >= eff_w * 0.98
+            and 0.42 <= ratio <= 0.85
+            and float(c["work_area"]) >= max_area * 0.50
+        ):
+            portrait_outers.append(c)
+    has_portrait_outer = bool(portrait_outers)
+
+    best_rect: tuple[float, float, float, float, float] | None = None
+    best_score = -1.0
+    best_area = 0.0
+    for c in candidates:
+        cx, cy, rw, rh, angle = c["rect"]
+        area = float(c["work_area"])
+        # Prefer area^0.75 over sqrt(area) for outer cards
+        area_boost = area ** 0.25  # converts sqrt(area) base → area^0.75
+        prior = _card_aspect_prior(rw, rh, angle, shape_hint)
+        score = float(c["base_score"]) * area_boost * prior
+
+        eff_w, eff_h = _oriented_rect_wh(rw, rh, angle)
+        is_landscape = eff_w > eff_h * 1.05
+        ratio = min(eff_w, eff_h) / max(1.0, max(eff_w, eff_h))
+        if has_portrait_outer and is_landscape and area < max_area * 0.55:
+            score *= 0.2
+        elif area < max_area * 0.45 and ratio < 0.85:
+            score *= 0.35
+
         if score > best_score:
             best_score = score
-            best_rect = (
-                float(cx) / scale,
-                float(cy) / scale,
-                float(rw) / scale,
-                float(rh) / scale,
-                float(angle),
+            best_rect = (cx, cy, rw, rh, angle)
+            best_area = area
+
+    # Reject a remaining small landscape inset when a portrait outer exists
+    if best_rect is not None and has_portrait_outer:
+        _cx, _cy, rw, rh, ang = best_rect
+        eff_w, eff_h = _oriented_rect_wh(rw, rh, ang)
+        if eff_w > eff_h * 1.05 and best_area < max_area * 0.55:
+            outer = max(portrait_outers, key=lambda c: float(c["work_area"]))
+            return (
+                outer["rect"],
+                float(outer["base_score"]) * (float(outer["work_area"]) ** 0.25) * 1.45,
             )
 
     return best_rect, best_score
 
 
-def detect_card_rectangle(img: Image.Image) -> tuple[float, float, float, float, float] | None:
+def _best_card_rect_from_contours(
+    edge_map: np.ndarray,
+    closed_map: np.ndarray,
+    sw: int,
+    sh: int,
+    scale: float,
+    shape_hint: str | None = None,
+) -> tuple[tuple[float, float, float, float, float] | None, float]:
+    """Score rectangular contours from an edge map and return (rect, score)."""
+    candidates = _collect_card_rect_candidates(edge_map, closed_map, sw, sh, scale)
+    return _select_card_rect_candidate(candidates, shape_hint=shape_hint)
+
+
+def detect_card_rectangle(
+    img: Image.Image,
+    shape_hint: str | None = None,
+) -> tuple[float, float, float, float, float] | None:
     """
     Detect an opaque rectangular card, assay pack, graded slab, proof set, or banknote
     directly from multi-channel edge contours before running pixel-level GrabCut.
     Returns (cx, cy, rw, rh, angle) in original image pixel coordinates, or None.
+    When shape_hint is rect/slab, prefers outer card-like aspects over inner text panels.
     """
     orig_w, orig_h = img.size
     if orig_w < 48 or orig_h < 48:
@@ -1358,7 +1620,7 @@ def detect_card_rectangle(img: Image.Image) -> tuple[float, float, float, float,
         cv2.MORPH_CLOSE,
         np.ones((7, 7), np.uint8),
     )
-    best_rect, best_score = _best_card_rect_from_contours(sharp_edges, sharp_closed, sw, sh, scale)
+    all_cands = _collect_card_rect_candidates(sharp_edges, sharp_closed, sw, sh, scale)
 
     # Bilateral-filtered pass suppresses woven mat texture (e.g. carbon fiber under
     # glare) that otherwise merges with the subject in the dilated CLAHE pass.
@@ -1367,22 +1629,16 @@ def detect_card_rectangle(img: Image.Image) -> tuple[float, float, float, float,
     for ch in range(3):
         smooth_edges = np.maximum(smooth_edges, cv2.Canny(smooth_lab[:, :, ch], 35, 105))
     smooth_closed = cv2.morphologyEx(smooth_edges, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
-    smooth_rect, smooth_score = _best_card_rect_from_contours(
-        smooth_edges, smooth_closed, sw, sh, scale
-    )
-    if smooth_rect is not None and smooth_score > best_score:
-        best_rect, best_score = smooth_rect, smooth_score
+    all_cands.extend(_collect_card_rect_candidates(smooth_edges, smooth_closed, sw, sh, scale))
 
     # Low-contrast smoothed-CLAHE pass catches dark-on-dark slab outlines while
     # suppressing fine carbon-fiber weave texture.
     smooth_clahe = cv2.bilateralFilter(clahe, 9, 55, 55)
     clahe_edges = cv2.Canny(smooth_clahe, 24, 72)
     clahe_closed = cv2.morphologyEx(clahe_edges, cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8))
-    clahe_rect, clahe_score = _best_card_rect_from_contours(
-        clahe_edges, clahe_closed, sw, sh, scale
-    )
-    if clahe_rect is not None and clahe_score > best_score:
-        return clahe_rect
+    all_cands.extend(_collect_card_rect_candidates(clahe_edges, clahe_closed, sw, sh, scale))
+
+    best_rect, _best_score = _select_card_rect_candidate(all_cands, shape_hint=shape_hint)
     return best_rect
 
 
@@ -1658,7 +1914,7 @@ def deskew_tilted_rectangle(
     if w < 64 or h < 64:
         return img, 0.0
 
-    card_rect = detect_card_rectangle(img)
+    card_rect = detect_card_rectangle(img, shape_hint=shape_hint)
     if card_rect is None:
         return img, 0.0
 
@@ -1718,7 +1974,7 @@ def detect_subject_crop_box(
     if w < 64 or h < 64:
         return None
 
-    card_rect = detect_card_rectangle(img)
+    card_rect = detect_card_rectangle(img, shape_hint=shape_hint)
     circle = detect_circular_coin(img) if shape_hint in ("coin", None) else None
     if circle is not None and _is_embedded_coin_in_card(img, circle):
         circle = None
@@ -1884,7 +2140,7 @@ def process_item_image(
             img.thumbnail((max_dimension, max_dimension), Image.Resampling.LANCZOS)
 
         if clean_cutout:
-            card_rect = detect_card_rectangle(img)
+            card_rect = detect_card_rectangle(img, shape_hint=shape_hint)
             if shape_hint == "note":
                 corners = detect_quadrilateral_corners(img)
                 if corners is not None:
@@ -1907,8 +2163,22 @@ def process_item_image(
                 else:
                     rgba, used_gc = _remove_background_grabcut_guarded(img)
                     img = _crop_to_subject(rgba) if used_gc else rgba
-            elif shape_hint in ("slab", "rect") and card_rect is not None:
-                img = extract_rectangular_cutout(img.convert("RGBA"), card_rect, corner_ratio=0.04)
+            elif shape_hint in ("slab", "rect"):
+                if card_rect is not None:
+                    img = extract_rectangular_cutout(img.convert("RGBA"), card_rect, corner_ratio=0.04)
+                else:
+                    # No outer card candidate survived priors — prefer GrabCut over a clipped inset
+                    rgba, used_gc = _remove_background_grabcut_guarded(img)
+                    if used_gc:
+                        rect = detect_rectangular_subject(rgba)
+                        if rect is not None:
+                            img = extract_rectangular_cutout(
+                                rgba, rect, corner_ratio=_RECT_CORNER_RATIOS.get(shape_hint, 0.04)
+                            )
+                        else:
+                            img = _crop_to_subject(rgba)
+                    else:
+                        img = rgba
             else:
                 circle = detect_circular_coin(img)
                 if circle is not None and (card_rect is None or not _is_embedded_coin_in_card(img, circle)):
@@ -1957,8 +2227,13 @@ def process_item_image(
         if enhance:
             img = _enhance_detail(img)
 
-        if clean_cutout and shape_hint in ("note", "rect", None):
-            img = auto_orient_upright(img)
+        # Content-upright after subject isolation (clean cutout and/or auto-crop).
+        # Coins included — EXIF alone does not fix upside-down / sideways faces.
+        if clean_cutout or auto_crop:
+            try:
+                img = ensure_content_upright(img, shape_hint=shape_hint)
+            except Exception:  # pragma: no cover - orientation must never block upload
+                logger.warning("Content upright orientation failed; keeping prior framing", exc_info=True)
 
         return _encode_processed_image(img, orig_format=orig_format, force_png=clean_cutout)
 
