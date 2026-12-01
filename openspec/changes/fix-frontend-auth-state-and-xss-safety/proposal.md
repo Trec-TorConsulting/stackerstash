@@ -1,0 +1,20 @@
+# Change: Harden Frontend Auth State, Workspace Isolation, XSS/URL Safety, and Settings/Billing Reliability
+
+## Why
+Audit Pod 6 and Pod 7A identified multiple High- and Medium-severity security, multi-tenant isolation, and production-readiness defects in the web frontend core (`frontend/src/lib/api.ts`, `workspaceContext.tsx`, `App.tsx`, `AuthPage.tsx`, `InviteAcceptPage.tsx`, `DashboardPage.tsx`, `AdminPortalPage.tsx`, `SettingsPage.tsx`, and valuation link surfaces):
+- **External URL / XSS / Open Redirect Risks (`P6-SEC-03`, `P7A-SEC-01`, `P6-SEC-08`):** Unvalidated `dedicated_url`, Stripe redirect `session.url`, AI `grounded_sources[].uri`, `quote.verification_url`, `certInfo.url`, and `tcgplayer_url` (`startsWith("http")`) allow `javascript:` URI injection (React 19 render-crash DoS) and phishing redirects; `getSafeNextPath` in `AuthPage.tsx:13-18` allows `/\evil.com` backslash open redirects.
+- **Client-Side Path Traversal (`P6-SEC-04`):** Over 25 API client methods in `api.ts` interpolate dynamic IDs (`workspaceId`, `id`, `itemId`, `photoId`, `jobId`, `provider`, `userId`, `instanceId`) without `encodeURIComponent`.
+- **Cross-Vault Corruption & Fail-Open RBAC (`P6-SEC-02`, `P6-SEC-07`, `P6-SEC-01`):** Any HTTP `403` in `api.ts:562-576` clears `activeWorkspaceId` in `localStorage` without updating React state; `getWorkspaceRole` (`api.ts:154-161`) fails open to `"OWNER"` when `ws` is null/missing; `401` teardown leaves `activeWorkspaceId`, React Query, and IndexedDB caches intact.
+- **Settings Monolith, SSRF Hint & Billing Drift (`P6-ENT-02`, `P6-SEC-05`, `P6-SEC-11`, `P6-PROD-01`):** `SettingsPage.tsx` is a 1,709-LOC monolith with zero query loading/error states, retains BYOK drafts across vault switches, leaks `http://ollama.ollama.svc.cluster.local:11434` in the public bundle, lacks Stripe checkout return reconciliation and `past_due`/`cancel_at_period_end` banners, and uses broken `#billing` links in `VaultSwitcher.tsx` and `ImportWizardModal.tsx`.
+- **Dashboard Quota Storm (`P6-PERF-01`, `P6-PROD-03`):** `DashboardPage.tsx:16-51` fires `POST /valuation/spots/refresh` unconditionally on every mount and in background-tab intervals, omits `realized_pnl`, and shows `<TrendingUp />` on negative P&L.
+
+## What Changes
+- Introduce a shared `sanitizeExternalUrl` helper (`https:`/`http:` only, with optional hostname allowlists) and enforce it on all external links and Stripe redirects; harden `getSafeNextPath` and `InviteAcceptPage` email/token handling.
+- Add `encodePathSegment` across every dynamic path segment in `frontend/src/lib/api.ts`, plus request timeouts, non-JSON guards, and `{ auth, workspace }` flags for public endpoints.
+- Stop arbitrary `403` responses from clearing `activeWorkspaceId` (require explicit `WORKSPACE_ACCESS_REVOKED` / `WORKSPACE_NOT_FOUND` codes), synchronize `401`/logout/vault-switch cache purges across tabs, and make `getWorkspaceRole` fail closed to `"VIEWER"`.
+- Decompose `SettingsPage.tsx` into modular tab components with loading/error states, clear BYOK drafts on vault switch, remove the `ollama.ollama.svc.cluster.local` hint, and implement Stripe checkout return reconciliation, `past_due`/`cancel_at_period_end` UI, and `/settings?tab=billing` links.
+- Remove unconditional mount/background `POST /valuation/spots/refresh` calls in `DashboardPage.tsx`, rely on visibility-aware `GET /analytics/summary` polling, and fix P&L trend direction and `realized_pnl` display.
+
+## Impact
+- **Affected specs:** `platform-readiness-and-ux-polish`
+- **Affected code:** `frontend/src/lib/api.ts`, `frontend/src/lib/urlSafety.ts` (new), `frontend/src/lib/workspaceContext.tsx`, `frontend/src/App.tsx`, `frontend/src/pages/AuthPage.tsx`, `frontend/src/pages/InviteAcceptPage.tsx`, `frontend/src/pages/DashboardPage.tsx`, `frontend/src/pages/AdminPortalPage.tsx`, `frontend/src/pages/SettingsPage.tsx` (split), `frontend/src/components/VaultSwitcher.tsx`, `frontend/src/components/ImportWizardModal.tsx`, `frontend/src/components/valuation/ValuationBreakdownCard.tsx`, `frontend/src/components/valuation/CardSpecsCard.tsx`, `frontend/src/pages/ItemDetailPage.tsx`

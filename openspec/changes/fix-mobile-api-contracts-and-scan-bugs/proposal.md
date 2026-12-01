@@ -1,0 +1,20 @@
+# Change: Fix Mobile API Contracts, Portfolio/BYOK Drift, Enum/Badge Bugs & Camera Scan Defects
+
+## Why
+Audit Pod 9 uncovered severe client-server contract mismatches and scan/storage bugs across the React Native mobile client (`mobile/src/`):
+- **Broken Search & Portfolio Contract (`P9-REL-01`):** `VaultHomeScreen.tsx:45-48` sends `?search=...` while backend `GET /api/v1/catalog/items` expects `?q=...`, firing un-debounced keystroke requests that return the entire unfiltered vault, and ignores `isError` (falling through to `"No Collectibles Found"`). `PortfolioScreen` also has spot/P&L/allocation contract drift relative to `PortfolioSummary`.
+- **BYOK Provider & Casing Drift:** Mobile `SettingsScreen` BYOK key handling has `gemini` casing and supported-provider mismatches relative to the 18 backend providers (`backend/apps/accounts/models.py:181-199`).
+- **Enum Drift (`CURRENCY`/`BULLION`) & Mis-Cropped Banknotes (`P9-REL-02`):** `IntakeReviewScreen.tsx:29, 41-43, 232-236, 443`, `VaultHomeScreen.tsx:32, 36, 50-56`, and `FilterModal.tsx:31-37, 48-57` use invalid `CURRENCY` and `BULLION` enums instead of `PAPER`, `BAR`, `ROUND`, `SLAB`, omit grading services (`PCGS_BANKNOTE`, `ICG`, `SGC`, `TAG`), and upload banknotes with `shapeHint='coin'`.
+- **Discarded Valuations & Double Appraisal (`P9-REL-03`):** `IntakeReviewScreen.tsx:222-227, 250-255` sends `market_value` instead of `market_value_unit` (silently dropped by Django Ninja), triggers two concurrent appraisals (`auto_appraise: true` before photo upload + `api.appraiseItem()` after), and `ItemDetailScreen.tsx:115-118` / `VaultHomeScreen.tsx:123` show `$0.00` melt values on cards/notes.
+- **`"NONE"` Slab Badge & Broken Raw/Graded Filter (`P9-REL-04`):** `VaultHomeScreen.tsx:81-85, 146-148` treats backend `grading_service: "NONE"` as truthy, breaking Raw/Graded filters and rendering a blue `"NONE"` slab badge on every raw item.
+- **`'mock_photo_uri.jpg'` Fallback & `normalizeImage` EXIF/Upscaling (`P9-REL-06`, `P9-REL-07`, `P9-REL-09`, `P9-SEC-01`, `P9-SEC-03`, `P9-SEC-05`):** `GuidedScanScreen.tsx:140-156` falls back to `'mock_photo_uri.jpg'` in production, `111-130` uses a blind timer disguised as stability tracking, `normalizeImage` (`44-57`) upscales `<1600px` images, exceeds 1600px on portrait height, and fails open retaining EXIF GPS metadata, `IntakeReviewScreen.tsx:47` hardcodes `metalType = 'SILVER'` with no picker, and unencrypted temp photos/CSVs remain on disk.
+
+## What Changes
+- Align `PortfolioScreen` with backend `PortfolioSummary` spot/P&L/allocation fields, fix `SettingsScreen` BYOK `gemini` casing and supported provider registry, and switch `VaultHomeScreen` search from `search` to debounced `q` with `AbortSignal`, pagination, and `isError` retry UI.
+- Replace `CURRENCY`/`BULLION` with canonical `COIN`, `PAPER`, `BAR`, `ROUND`, `CARD`, `SLAB`, `FLIPPER`, `OTHER` and all 13 grading services across `IntakeReviewScreen`, `VaultHomeScreen`, and `FilterModal`, fixing `shapeHint` (`'note'`/`'bar'`/`'rect'`/`'coin'`).
+- Send `market_value_unit` with `auto_appraise: false` on multi-step camera `createItem` (appraising once after photo upload), fix `$0.00`/Melt Value display, and use `item.is_graded` / `grading_service !== 'NONE'` to remove `"NONE"` slab badges and fix Raw/Graded filters.
+- Remove `'mock_photo_uri.jpg'` fallback, replace blind timer auto-snap with real sensor/subject gating or honest countdown labeling, fix `normalizeImage` (no upscaling, longest-edge `<= 1600px`, fail closed on error), add Metal Type picker + per-photo upload tracking + `dirtyFields` + `popToTop()`, add `tempFileRegistry` disk cleanup, `openSafeExternalUrl`, `https:`-only `resolveMediaUrl`, and workspace-scoped React Query cache purges.
+
+## Impact
+- **Affected specs:** `native-mobile-client`
+- **Affected code:** `mobile/src/services/api.ts`, `mobile/src/screens/vault/{VaultHomeScreen,ItemDetailScreen,FilterModal,ImportCsvScreen}.tsx`, `mobile/src/screens/scan/{GuidedScanScreen,IntakeReviewScreen}.tsx`, `mobile/src/screens/portfolio/PortfolioScreen.tsx`, `mobile/src/screens/settings/SettingsScreen.tsx`, `mobile/src/context/AuthContext.tsx`
