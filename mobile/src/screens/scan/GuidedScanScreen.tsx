@@ -38,6 +38,7 @@ import {
   type SubjectBox,
 } from '../../scan/guidedLock';
 import { createGuidedAnalyzer, type GuidedAnalyzer } from '../../scan/guidedAnalyzer';
+import { analyzeJpegBase64ToGuidedSample } from '../../scan/guidedPreviewAnalysis';
 
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
 
@@ -171,7 +172,10 @@ export const GuidedScanScreen: React.FC<{
       return;
     }
 
-    const analyzer = analyzerOverride ?? createGuidedAnalyzer({ hz: 10, logSamples: true });
+    // Default path: passive analyzer fed by silent low-res stills (JS prototype).
+    // Tests / Vision bridge pass analyzerOverride and drive samples themselves.
+    const analyzer =
+      analyzerOverride ?? createGuidedAnalyzer({ passive: true, logSamples: true });
     analyzerRef.current = analyzer;
     lockStateRef.current = createInitialGuidedLockState();
 
@@ -191,7 +195,54 @@ export const GuidedScanScreen: React.FC<{
     });
 
     analyzer.start();
+
+    let cancelled = false;
+    let previewBusy = false;
+    let prevLuma: Float32Array | null = null;
+    let previewTimer: ReturnType<typeof setInterval> | null = null;
+
+    if (!analyzerOverride) {
+      previewTimer = setInterval(() => {
+        if (cancelled || previewBusy || captureInFlightRef.current || !cameraRef.current) return;
+        previewBusy = true;
+        void (async () => {
+          try {
+            const photo = await cameraRef.current?.takePictureAsync({
+              quality: 0.2,
+              base64: true,
+              shutterSound: false,
+              skipProcessing: true,
+            });
+            if (cancelled || !photo?.base64) return;
+            const { sample, luma } = analyzeJpegBase64ToGuidedSample(
+              photo.base64,
+              shapeModeRef.current,
+              prevLuma
+            );
+            prevLuma = luma;
+            analyzer.pushSample(sample);
+          } catch {
+            // Preview still failed — push empty so lock decays instead of stalling
+            if (!cancelled) {
+              analyzer.pushSample({
+                timestampMs: Date.now(),
+                box: null,
+                shapeConfidence: 0,
+                sharpness: 0,
+                luma: 0.5,
+                glareFraction: 0,
+              });
+            }
+          } finally {
+            previewBusy = false;
+          }
+        })();
+      }, 450);
+    }
+
     return () => {
+      cancelled = true;
+      if (previewTimer) clearInterval(previewTimer);
       unsubscribe();
       analyzer.stop();
       if (analyzerRef.current === analyzer) {
