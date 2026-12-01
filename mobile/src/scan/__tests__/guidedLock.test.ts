@@ -90,4 +90,23 @@ describe('guidedLock', () => {
     );
     expect(sample.box?.height).toBeCloseTo(0.7);
   });
+
+  it('suggests torch in a dark scene without completing lock', () => {
+    let state = createInitialGuidedLockState();
+    state = advanceGuidedLock(
+      state,
+      lockReadySample('coin', { luma: 0.05, sharpness: 0.7 }),
+      'coin'
+    );
+    expect(state.suggestTorch).toBe(true);
+    expect(state.guidance.toLowerCase()).toContain('torch');
+    expect(state.completed).toBe(false);
+  });
+
+  it('locks for card, slab, and note shape modes', () => {
+    for (const mode of ['card', 'slab', 'note'] as const) {
+      const state = feed(createInitialGuidedLockState(), 8, () => lockReadySample(mode), mode);
+      expect(state.completed).toBe(true);
+    }
+  });
 });
