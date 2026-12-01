@@ -80,19 +80,17 @@ When running on your iPhone, `localhost:8000` refers to the phone itself. To con
 
 ## Guided subject analyzer & native rebuild
 
-Expo Camera SDK 58 does **not** expose a general preview frame-processor API. Guided mode therefore uses a pluggable analyzer (`mobile/src/scan/guidedAnalyzer.ts`):
+Expo Camera SDK 58 does **not** expose a continuous preview frame-processor API. Guided mode uses a pluggable analyzer (`mobile/src/scan/guidedAnalyzer.ts`) plus an interim **silent stills** prototype (`guidedPreviewAnalysis.ts` + shared `cameraMetrics.ts`):
 
-- **Default runtime:** emits empty samples at ~10 Hz so Guided **never** blind-fires on an empty desk. Manual shutter always works.
-- **Tests / future Vision bridge:** inject samples via `analyzer.pushSample` / `setSampleProvider`, or pass an `analyzer` prop into `GuidedScanScreen`.
-- **Native Vision / Vision Camera:** when a frame-processor native module is added, rebuild the custom dev client — Expo Go will not pick up new native code:
+- **Default runtime:** while Guided is on, the screen takes low-res stills (~2 Hz, `shutterSound: false`) and runs saliency/shape metrics → lock samples. Empty desks do not blind-fire; manual shutter always works.
+- **Tests / Vision bridge:** inject samples via `analyzer.pushSample` / `setSampleProvider`, or pass an `analyzer` prop into `GuidedScanScreen` (skips the stills loop).
+- **Native Vision / Vision Camera:** a true frame-processor module remains the preferred long-term path; rebuild the custom dev client if you add one — Expo Go will not pick up new native code:
 
 ```bash
 cd mobile
 npx expo run:ios --device
 # or open mobile/ios/*.xcworkspace and Run from Xcode
 ```
-
-Until that bridge lands, Guided still improves UX (no timer snaps) and is ready to consume on-device boxes/sharpness/luma samples without changing the lock state machine.
 
 ---
 

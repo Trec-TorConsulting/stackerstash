@@ -10,7 +10,7 @@ function feed(
   state: GuidedLockState,
   n: number,
   sampleFactory: () => ReturnType<typeof lockReadySample>,
-  mode: 'coin' | 'card' = 'coin'
+  mode: 'coin' | 'card' | 'slab' | 'note' = 'coin'
 ): GuidedLockState {
   let s = state;
   for (let i = 0; i < n; i += 1) {

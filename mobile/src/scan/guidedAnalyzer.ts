@@ -89,8 +89,11 @@ export function sampleFromDetectedBoxes(
 export function createGuidedAnalyzer(options?: {
   hz?: number;
   logSamples?: boolean;
+  /** When true, only `pushSample` emits (no empty-tick timer). Used by stills preview analysis. */
+  passive?: boolean;
 }): GuidedAnalyzer {
   const hz = options?.hz ?? 10;
+  const passive = Boolean(options?.passive);
   const logSamples =
     options?.logSamples ?? (typeof __DEV__ !== 'undefined' ? Boolean(__DEV__) : false);
   let running = false;
@@ -126,6 +129,7 @@ export function createGuidedAnalyzer(options?: {
     start() {
       if (running) return;
       running = true;
+      if (passive) return;
       timer = setInterval(tick, Math.max(50, Math.round(1000 / hz)));
       tick();
     },
