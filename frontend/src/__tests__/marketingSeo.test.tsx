@@ -119,11 +119,18 @@ describe("Static Crawler Assets & Edge Config", () => {
     expect(nginxConf).toContain('add_header Cache-Control "public, max-age=31536000, immutable";');
     expect(nginxConf).toContain('add_header Cache-Control "no-cache, must-revalidate";');
     expect(nginxConf).toContain("include /etc/nginx/snippets/security-headers.conf;");
+    expect(nginxConf).toContain("listen 8080;");
+    expect(nginxConf).toContain("proxy_set_header X-Real-IP $remote_addr;");
+    expect(nginxConf).toContain("proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;");
+    expect(nginxConf).toContain("proxy_set_header X-Forwarded-Proto $scheme;");
 
     const headersConf = fs.readFileSync(
       path.join(FRONTEND_DIR, "nginx-security-headers.conf"),
       "utf8",
     );
+    expect(headersConf).toContain("Strict-Transport-Security");
+    expect(headersConf).toContain("Cross-Origin-Opener-Policy");
+    expect(headersConf).toContain("Cross-Origin-Resource-Policy");
     expect(headersConf).toContain("X-Content-Type-Options");
     expect(headersConf).toContain("X-Frame-Options");
     expect(headersConf).toContain("Referrer-Policy");

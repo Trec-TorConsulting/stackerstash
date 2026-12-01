@@ -38,7 +38,8 @@ describe('Mobile Secure Storage', () => {
     expect(getAuthToken()).toBe('jwt_test_token_123');
     expect(SecureStore.setItemAsync).toHaveBeenCalledWith(
       'stackerstash_token',
-      'jwt_test_token_123'
+      'jwt_test_token_123',
+      expect.objectContaining({ keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY })
     );
 
     await setAuthToken(null);
@@ -51,7 +52,8 @@ describe('Mobile Secure Storage', () => {
     expect(getActiveWorkspaceId()).toBe('ws_vault_99');
     expect(SecureStore.setItemAsync).toHaveBeenCalledWith(
       'stackerstash_workspace_id',
-      'ws_vault_99'
+      'ws_vault_99',
+      expect.objectContaining({ keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY })
     );
 
     await setActiveWorkspaceId(null);

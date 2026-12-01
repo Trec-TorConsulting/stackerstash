@@ -12,6 +12,17 @@ spec:
       labels:
         app: stackerstash-worker
     spec:
+      automountServiceAccountToken: false
+      {{- if .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml .Values.imagePullSecrets | nindent 8 }}
+      {{- end }}
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: worker
           image: {{ .Values.backend.image }}
@@ -22,19 +33,33 @@ spec:
           env:
             - name: DJANGO_DEBUG
               value: {{ .Values.env.DJANGO_DEBUG | quote }}
-            - name: DATABASE_URL
-              value: {{ .Values.env.DATABASE_URL | quote }}
-            - name: REDIS_URL
-              value: {{ .Values.env.REDIS_URL | quote }}
             - name: MEDIA_ROOT
               value: {{ .Values.media.mountPath | quote }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          livenessProbe:
+            exec:
+              command: ["sh", "-c", "celery -A config inspect ping -d celery@$(hostname) --timeout=5 >/dev/null 2>&1 || pgrep -f 'celery.*worker' >/dev/null"]
+            initialDelaySeconds: 20
+            periodSeconds: 30
+          readinessProbe:
+            exec:
+              command: ["sh", "-c", "pgrep -f 'celery.*worker' >/dev/null"]
+            initialDelaySeconds: 10
+            periodSeconds: 15
           volumeMounts:
             - name: media
               mountPath: {{ .Values.media.mountPath }}
+            - name: tmp
+              mountPath: /tmp
           resources:
             {{- toYaml .Values.worker.resources | nindent 12 }}
       volumes:
         - name: media
           persistentVolumeClaim:
             claimName: stackerstash-media
-
+        - name: tmp
+          emptyDir: {}

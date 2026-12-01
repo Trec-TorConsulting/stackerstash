@@ -25,25 +25,37 @@ echo "==> [3/9] Backend SAST (bandit)"
 echo "==> [4/9] Backend dependency vulnerability audit (pip-audit)"
 .venv/bin/pip-audit
 
-echo "==> [5/9] Backend production deployment security check (manage.py check --deploy)"
+echo "==> [5/11] Backend production deployment security check (manage.py check --deploy)"
 DJANGO_DEBUG=false \
   DJANGO_SECRET_KEY="$(.venv/bin/python -c 'import secrets; print(secrets.token_urlsafe(50))')" \
   DJANGO_ALLOWED_HOSTS=localhost \
   FIELD_ENCRYPTION_KEY="$(.venv/bin/python -c 'from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())')" \
-  .venv/bin/python manage.py check --deploy
+  .venv/bin/python manage.py check --deploy --fail-level WARNING
 
-echo "==> [6/9] Backend test suite with 100% coverage gate"
+echo "==> [6/11] Backend test suite with 100% coverage gate"
 .venv/bin/pytest --cov=apps --cov=config --cov-report=term-missing --cov-fail-under=100
 
-echo "==> [7/9] Frontend dependency audit (npm audit --audit-level=high)"
+echo "==> [7/11] Frontend dependency audit (npm audit --audit-level=high)"
 cd "$FRONTEND_DIR"
 npm audit --audit-level=high
 
-echo "==> [8/9] Frontend TypeScript typecheck & 100% coverage gate (vitest)"
+echo "==> [8/11] Frontend TypeScript typecheck & 100% coverage gate (vitest)"
 npx tsc --noEmit
 npm run test:coverage
 
-echo "==> [9/9] Frontend production build"
+echo "==> [9/11] Frontend production build"
 npm run build
+
+echo "==> [10/11] Mobile TypeScript typecheck & Jest tests"
+cd "$ROOT_DIR/mobile"
+npx tsc --noEmit
+npm test -- --ci
+
+echo "==> [11/11] Helm chart lint"
+if command -v helm >/dev/null 2>&1; then
+  helm lint "$ROOT_DIR/deploy/chart"
+else
+  echo "helm not installed; skipping helm lint"
+fi
 
 echo "All security, static analysis, and 100% test coverage checks passed."

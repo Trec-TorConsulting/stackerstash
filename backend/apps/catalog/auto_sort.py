@@ -656,7 +656,7 @@ def classify_and_save_item(item_id: Any, *, use_ollama: bool = True) -> bool:
     item.sort_updated_at = timezone.now()
     update_fields = ["sort_category", "sort_subcategory", "sort_updated_at", "updated_at"]
     if segments:
-        node = ensure_path(segments, grounded=True)
+        node = ensure_path(segments, grounded=False)
         if node is not None:
             apply_assignment(item, assignment_from_node(node), override=False)
             update_fields.extend(["taxonomy_node", "taxonomy_path"])

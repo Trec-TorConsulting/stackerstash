@@ -3,16 +3,25 @@
 # See openspec/specs/k3s-deployment/spec.md.
 hostname: stackerstash.com
 
+imagePullSecrets: []
+
 gateway:
   enabled: true
   name: traefik-gateway
   namespace: traefik
   sectionName: websecure
+  httpSectionName: web
 
 tls:
   enabled: true
   issuerName: letsencrypt-prod
   secretName: stackerstash-tls
+
+superAdmin:
+  enabled: false
+
+networkPolicy:
+  enabled: true
 
 backend:
   image: registry.homelab.local/stackerstash-backend:0.1.0
@@ -20,26 +29,31 @@ backend:
   port: 8000
   resources:
     requests:
-      cpu: 100m
-      memory: 256Mi
+      cpu: 200m
+      memory: 1Gi
     limits:
-      cpu: 500m
-      memory: 512Mi
+      cpu: 1000m
+      memory: 2Gi
+  hpa:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 6
+    targetCPUUtilizationPercentage: 75
 
 worker:
   replicas: 1
   resources:
     requests:
-      cpu: 100m
-      memory: 256Mi
+      cpu: 200m
+      memory: 1Gi
     limits:
-      cpu: 500m
-      memory: 512Mi
+      cpu: 1000m
+      memory: 2Gi
 
 frontend:
   image: registry.homelab.local/stackerstash-frontend:0.1.0
   replicas: 2
-  port: 80
+  port: 8080
   resources:
     requests:
       cpu: 50m
@@ -47,6 +61,11 @@ frontend:
     limits:
       cpu: 200m
       memory: 128Mi
+  hpa:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 4
+    targetCPUUtilizationPercentage: 75
 
 media:
   storageClassName: longhorn
@@ -55,7 +74,4 @@ media:
 
 env:
   DJANGO_DEBUG: "false"
-  DATABASE_URL: "postgresql://stackerstash:changeme@postgresql.postgresql.svc.cluster.local:5432/stackerstash"
-  REDIS_URL: "redis://redis.redis.svc.cluster.local:6379/0"
   SECRET_NAME: "stackerstash-secrets"
-

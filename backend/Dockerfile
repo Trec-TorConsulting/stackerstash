@@ -1,4 +1,4 @@
-FROM python:3.12-slim AS builder
+FROM python:3.12-slim@sha256:9f24d416a9f5785d999eb99b3fa62199b4363506d93007f57f7f0030b650c276 AS builder
 
 WORKDIR /app
 RUN pip install --no-cache-dir uv
@@ -9,7 +9,7 @@ RUN uv venv /app/.venv \
     && uv pip uninstall --python /app/.venv/bin/python opencv-python \
     && uv pip install --python /app/.venv/bin/python opencv-python-headless
 
-FROM python:3.12-slim
+FROM python:3.12-slim@sha256:9f24d416a9f5785d999eb99b3fa62199b4363506d93007f57f7f0030b650c276
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -28,5 +28,5 @@ RUN mkdir -p /app/media /app/staticfiles \
 USER app
 EXPOSE 8000
 
-CMD ["gunicorn", "config.wsgi:application", "--bind", "0.0.0.0:8000", "--workers", "4", "--timeout", "120"]
+CMD ["gunicorn", "config.wsgi:application", "--bind", "0.0.0.0:8000", "--workers", "4", "--timeout", "120", "--max-requests", "500", "--max-requests-jitter", "50"]
 

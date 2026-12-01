@@ -2,7 +2,21 @@ from __future__ import annotations
 
 import io
 import json
+import io
 from decimal import Decimal
+from PIL import Image
+
+def _valid_jpeg_bytes(color=(180, 140, 80), seed: int = 0) -> bytes:
+    buf = io.BytesIO()
+    im = Image.new("RGB", (32, 32), color)
+    if seed:
+        from PIL import ImageDraw
+
+        draw = ImageDraw.Draw(im)
+        for i in range(0, 32, 4):
+            draw.line([(i, 0), (31 - i if seed % 2 else i, 31)], fill=((seed * 73) % 255, (seed * 41) % 255, 220), width=2)
+    im.save(buf, format="JPEG")
+    return buf.getvalue()
 
 import httpx
 import pytest
@@ -100,7 +114,7 @@ def test_vision_gemini_fallback_to_ollama_and_manual(api_client, user_a):
     headers = {"HTTP_AUTHORIZATION": f"Bearer {token}"}
 
     # 1. No providers configured -> graceful MANUAL fallback
-    img = SimpleUploadedFile("bill.jpg", b"fake-jpeg-bytes", content_type="image/jpeg")
+    img = SimpleUploadedFile("bill.jpg", _valid_jpeg_bytes(), content_type="image/jpeg")
     manual_resp = api_client.post(
         "/api/v1/vision/identify",
         data={"files": [img], "barcode_hint": "45678901"},
@@ -144,7 +158,7 @@ def test_vision_gemini_fallback_to_ollama_and_manual(api_client, user_a):
         )
     )
 
-    img2 = SimpleUploadedFile("geiger.jpg", b"fake-jpeg-bytes", content_type="image/jpeg")
+    img2 = SimpleUploadedFile("geiger.jpg", _valid_jpeg_bytes(), content_type="image/jpeg")
     ollama_resp = api_client.post(
         "/api/v1/vision/identify",
         data={"files": [img2]},
@@ -235,7 +249,7 @@ def test_vision_reports_sanitized_provider_errors_when_all_fail(api_client, user
         side_effect=httpx.ConnectError("Connection refused")
     )
 
-    img = SimpleUploadedFile("coin.jpg", b"fake-jpeg-bytes", content_type="image/jpeg")
+    img = SimpleUploadedFile("coin.jpg", _valid_jpeg_bytes(), content_type="image/jpeg")
     resp = api_client.post("/api/v1/vision/identify", data={"files": [img]}, **headers)
     assert resp.status_code == 200
     body = resp.json()
@@ -289,7 +303,7 @@ def test_vision_gemini_model_cascade_and_groq_openrouter_fallback(api_client, us
         )
     )
 
-    img = SimpleUploadedFile("note.jpg", b"fake-jpeg-bytes", content_type="image/jpeg")
+    img = SimpleUploadedFile("note.jpg", _valid_jpeg_bytes(), content_type="image/jpeg")
     resp = api_client.post("/api/v1/vision/identify", data={"files": [img]}, **headers)
     assert resp.status_code == 200
     assert resp.json()["provider_used"] == "GEMINI"
@@ -335,7 +349,7 @@ def test_vision_gemini_model_cascade_and_groq_openrouter_fallback(api_client, us
         )
     )
 
-    img2 = SimpleUploadedFile("round.jpg", b"fake-jpeg-bytes-2", content_type="image/jpeg")
+    img2 = SimpleUploadedFile("round.jpg", _valid_jpeg_bytes(seed=2), content_type="image/jpeg")
     resp2 = api_client.post("/api/v1/vision/identify", data={"files": [img2]}, **headers)
     assert resp2.status_code == 200
     assert resp2.json()["provider_used"] == "OPENROUTER"
@@ -361,7 +375,7 @@ def test_vision_ocr_catalog_and_text_only_fallback(api_client, user_a, monkeypat
         return_value=httpx.Response(200, json={"PriceGuideValue": 185.0})
     )
 
-    img = SimpleUploadedFile("slab.jpg", b"fake-jpeg-bytes", content_type="image/jpeg")
+    img = SimpleUploadedFile("slab.jpg", _valid_jpeg_bytes(), content_type="image/jpeg")
     resp = api_client.post("/api/v1/vision/identify", data={"files": [img]}, **headers)
     assert resp.status_code == 200
     body = resp.json()
@@ -415,7 +429,7 @@ def test_vision_ocr_catalog_and_text_only_fallback(api_client, user_a, monkeypat
 
     respx.post("https://api.groq.com/openai/v1/chat/completions").mock(side_effect=groq_handler)
 
-    img2 = SimpleUploadedFile("bill.jpg", b"fake-jpeg-bytes-note", content_type="image/jpeg")
+    img2 = SimpleUploadedFile("bill.jpg", _valid_jpeg_bytes(seed=3), content_type="image/jpeg")
     resp2 = api_client.post("/api/v1/vision/identify", data={"files": [img2]}, **headers)
     assert resp2.status_code == 200
     body2 = resp2.json()
@@ -526,7 +540,12 @@ def test_identify_images_429_falls_back_to_ollama_and_marks_quota_deferred(user_
         )
     )
 
-    res = identify_images([(b"fake-img", "image/jpeg")], workspace)
+    import io
+    from PIL import Image
+
+    buf = io.BytesIO()
+    Image.new("RGB", (32, 32), (180, 140, 80)).save(buf, format="JPEG")
+    res = identify_images([(buf.getvalue(), "image/jpeg")], workspace)
     assert res["provider_used"] == "OLLAMA"
     assert res["quota_deferred"] is True
     assert res["candidate"]["title"] == "1921 Morgan Dollar"
@@ -1025,20 +1044,22 @@ def test_infer_image_mime_and_vision_heic_support(api_client, user_a):
 
     from apps.vision.services import _infer_image_mime
 
-    # 1. Test all branches of _infer_image_mime
+    from ninja.errors import HttpError
+
+    # 1. Test strict _infer_image_mime allowlist & magic-byte detection
     assert _infer_image_mime(b"\x00\x00\x00\x18ftypheic", None) == "image/heic"
     assert _infer_image_mime(b"\x00\x00\x00\x18ftypheif", None) == "image/heif"
-    assert _infer_image_mime(b"\x00\x00\x00\x18ftypavif", None) == "image/avif"
-    assert _infer_image_mime(b"BM\x00\x00\x00", None) == "image/bmp"
-    assert _infer_image_mime(b"II*\x00\x00", None) == "image/tiff"
-    assert _infer_image_mime(b"MM\x00*\x00", None) == "image/tiff"
-    assert _infer_image_mime(b"GIF87a\x00", None) == "image/gif"
-    assert _infer_image_mime(b"GIF89a\x00", None) == "image/gif"
     assert _infer_image_mime(b"\x89PNG\r\n\x1a\n", None) == "image/png"
     assert _infer_image_mime(b"RIFF\x00\x00\x00\x00WEBP", None) == "image/webp"
     assert _infer_image_mime(b"\xff\xd8\xff\xe0", None) == "image/jpeg"
     assert _infer_image_mime(b"unknown-data", "image/png") == "image/png"
-    assert _infer_image_mime(b"unknown-data", "application/octet-stream") == "image/jpeg"
+    for bad_bytes, bad_mime in [
+        (b"\x00\x00\x00\x18ftypavif", None),
+        (b"BM\x00\x00\x00", None),
+        (b"unknown-data", "application/octet-stream"),
+    ]:
+        with pytest.raises(HttpError):
+            _infer_image_mime(bad_bytes, bad_mime)
 
     # 2. Test identify API with HEIC file
     _, ws, token = user_a
@@ -1148,7 +1169,7 @@ def test_convert_image_endpoint(api_client, user_a):
     corrupt_file = SimpleUploadedFile("bad.heic", b"not-a-real-heic-file", content_type="application/octet-stream")
     resp_bad = api_client.post("/api/v1/vision/convert-image", data={"file": corrupt_file}, **headers)
     assert resp_bad.status_code == 400
-    assert "Could not decode image format" in resp_bad.json()["detail"]
+    assert "Invalid or unsupported image file" in resp_bad.json()["detail"]
 
     # 6. Fallback filename when name has no base prefix
     heif_buf_noname = io.BytesIO()

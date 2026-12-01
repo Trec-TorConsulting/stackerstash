@@ -1,0 +1,19 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: stackerstash-backend-pdb
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: stackerstash-backend
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: stackerstash-frontend-pdb
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: stackerstash-frontend

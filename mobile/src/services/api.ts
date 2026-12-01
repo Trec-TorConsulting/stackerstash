@@ -11,13 +11,13 @@ export function resolveMediaUrl(url?: string | null): string | undefined {
   if (!url || typeof url !== 'string') return undefined;
   const trimmed = url.trim();
   if (!trimmed) return undefined;
-  if (
-    trimmed.startsWith('http://') ||
-    trimmed.startsWith('https://') ||
-    trimmed.startsWith('file://') ||
-    trimmed.startsWith('data:')
-  ) {
+  if (trimmed.startsWith('https://') || trimmed.startsWith('file://') || trimmed.startsWith('data:')) {
     return trimmed;
+  }
+  if (trimmed.startsWith('http://')) {
+    return typeof __DEV__ !== 'undefined' && __DEV__
+      ? trimmed
+      : trimmed.replace(/^http:\/\//i, 'https://');
   }
   const base = PRODUCTION_API_URL.replace(/\/+$/, '');
   const path = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
@@ -150,12 +150,32 @@ export interface UserWorkspace {
   owner_email?: string;
 }
 
+export interface UserPlanSummary {
+  tier: 'FREE' | 'PLUS' | 'UNLIMITED' | 'DEDICATED' | string;
+  name: string;
+  max_vaults: number | null;
+  max_items: number | null;
+}
+
+export interface BillingStatus {
+  tier: string;
+  plan_name: string;
+  status: string;
+  source: string;
+  owned_vaults_used: number;
+  owned_vaults_limit: number | null;
+  active_items_used: number;
+  active_items_limit: number | null;
+  cancel_at_period_end: boolean;
+}
+
 export interface AuthUser {
   id: string;
   email: string;
   display_name: string;
   is_staff: boolean;
   is_superuser: boolean;
+  plan?: UserPlanSummary;
   workspace: UserWorkspace;
   workspaces?: UserWorkspace[];
 }
@@ -311,6 +331,12 @@ export class ApiError extends Error {
   }
 }
 
+let onUnauthorizedHandler: (() => void) | null = null;
+
+export function setOnUnauthorizedHandler(handler: (() => void) | null): void {
+  onUnauthorizedHandler = handler;
+}
+
 export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
   const baseUrl = getBaseApiUrl();
   const normalizedPath = path.startsWith('/') ? path : `/${path}`;
@@ -344,6 +370,9 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise
 
   if (resp.status === 401) {
     await setAuthToken(null);
+    if (onUnauthorizedHandler) {
+      onUnauthorizedHandler();
+    }
     throw new ApiError('Unauthorized. Please log in again.', 401, 'UNAUTHORIZED');
   }
 
@@ -611,13 +640,32 @@ export const api = {
   getCredentials: () => apiFetch<CredentialStatus[]>('/settings/credentials'),
 
   upsertCredential: (provider: string, value: string) =>
-    apiFetch<CredentialStatus>(`/settings/credentials/${provider}`, {
+    apiFetch<CredentialStatus>(`/settings/credentials/${encodeURIComponent(provider)}`, {
       method: 'PUT',
       body: JSON.stringify({ value }),
     }),
 
   deleteCredential: (provider: string) =>
-    apiFetch<void>(`/settings/credentials/${provider}`, {
+    apiFetch<void>(`/settings/credentials/${encodeURIComponent(provider)}`, {
       method: 'DELETE',
+    }),
+
+  deleteAccount: (password: string) =>
+    apiFetch<void>('/auth/me', {
+      method: 'DELETE',
+      body: JSON.stringify({ password }),
+    }),
+
+  getBillingStatus: () => apiFetch<BillingStatus>('/billing/status'),
+
+  verifyIapPurchase: (payload: {
+    platform: 'ios' | 'android';
+    product_id: string;
+    transaction_id: string;
+    receipt_data?: string;
+  }) =>
+    apiFetch<BillingStatus>('/billing/iap/verify', {
+      method: 'POST',
+      body: JSON.stringify(payload),
     }),
 };

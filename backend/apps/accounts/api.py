@@ -1,13 +1,17 @@
 import logging
-from datetime import datetime
+import secrets
+from datetime import datetime, timedelta
 from typing import Any
 from uuid import UUID
 
+from django.conf import settings
 from django.contrib.auth import authenticate
+from django.contrib.auth.models import update_last_login
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
+from django.core.validators import validate_email as django_validate_email
 from django.db import transaction
-from django.db.models import Case, Count, F, IntegerField, Sum, Value, When
+from django.db.models import Case, Count, F, IntegerField, Q, Sum, Value, When
 from django.utils import timezone
 from django.utils.text import slugify
 from ninja import Router, Schema, Status
@@ -15,14 +19,22 @@ from ninja.errors import HttpError
 
 from .auth import (
     WorkspaceAuth,
+    decode_access_token,
     enforce_rate_limit,
+    get_client_ip,
     issue_access_token,
+    issue_mfa_pending_token,
     require_owner,
     resolve_user_workspace,
 )
 from .models import (
+    EmailVerificationToken,
+    MFARecoveryCode,
+    PasswordResetToken,
     ProviderCredential,
     User,
+    UserMFADevice,
+    UserSession,
     Workspace,
     WorkspaceInvitation,
     WorkspaceMembership,
@@ -30,7 +42,15 @@ from .models import (
     create_default_workspace_for_user,
     get_owner_default_workspace,
     get_user_entitlement_status,
+    record_audit_event,
     validate_ollama_url,
+)
+from .totp import (
+    build_otpauth_uri,
+    generate_recovery_codes,
+    generate_totp_secret,
+    hash_token,
+    verify_totp_code,
 )
 
 logger = logging.getLogger(__name__)
@@ -122,9 +142,48 @@ class UserOut(Schema):
 
 
 class AuthResponse(Schema):
-    access_token: str
+    access_token: str = ""
+    refresh_token: str = ""
     token_type: str = "bearer"  # noqa: S105  # nosec B105
-    user: UserOut
+    user: UserOut | None = None
+    mfa_required: bool = False
+    mfa_token: str = ""
+    verification_required: bool = False
+    detail: str = ""
+
+
+class VerifyEmailIn(Schema):
+    token: str
+
+
+class RefreshIn(Schema):
+    refresh_token: str
+
+
+class LogoutIn(Schema):
+    refresh_token: str = ""
+
+
+class ForgotPasswordIn(Schema):
+    email: str
+
+
+class ResetPasswordIn(Schema):
+    token: str
+    new_password: str
+
+
+class MfaVerifyIn(Schema):
+    mfa_token: str
+    code: str
+
+
+class MfaCodeIn(Schema):
+    code: str
+
+
+class InviteTokenIn(Schema):
+    token: str
 
 
 class CredentialOut(Schema):
@@ -319,13 +378,37 @@ def _serialize_user(user: User, workspace=None) -> UserOut:
     )
 
 
+def _issue_session_tokens(
+    request,
+    user: User,
+    *,
+    amr: list[str] | None = None,
+    family_id=None,
+) -> tuple[str, str]:
+    raw_refresh = secrets.token_urlsafe(48)
+    ttl_seconds = int(getattr(settings, "JWT_REFRESH_TTL_SECONDS", 30 * 86400))
+    session_kwargs: dict[str, Any] = {
+        "user": user,
+        "token_hash": hash_token(raw_refresh),
+        "user_agent": (request.headers.get("User-Agent") or "")[:255],
+        "ip_address": get_client_ip(request)[:64],
+        "expires_at": timezone.now() + timedelta(seconds=ttl_seconds),
+    }
+    if family_id is not None:
+        session_kwargs["family_id"] = family_id
+    UserSession.objects.create(**session_kwargs)
+    return issue_access_token(user, amr=amr), raw_refresh
+
+
 @auth_router.post("/register", response={201: AuthResponse})
 @transaction.atomic
 def register(request, payload: RegisterIn):
-    enforce_rate_limit(request, "auth_register")
-    email = payload.email.strip().lower()
-    if not email or "@" not in email:
-        raise HttpError(400, "Valid email is required.")
+    email = (payload.email or "").strip().lower()
+    enforce_rate_limit(request, "auth_register", identifier=email)
+    try:
+        django_validate_email(email)
+    except ValidationError as exc:
+        raise HttpError(400, "Valid email is required.") from exc
     try:
         validate_password(
             payload.password,
@@ -334,16 +417,60 @@ def register(request, payload: RegisterIn):
     except ValidationError as exc:
         raise HttpError(400, " ".join(exc.messages)) from exc
     if User.objects.filter(email=email).exists():
-        raise HttpError(409, "An account with this email already exists.")
+        # Non-enumerating response: do not reveal existing account or issue tokens
+        return Status(
+            201,
+            AuthResponse(
+                verification_required=True,
+                detail="If this email is eligible, verification instructions have been sent.",
+            ),
+        )
 
     user = User.objects.create_user(
         email=email,
         password=payload.password,
         display_name=payload.display_name.strip(),
+        email_verified=False,
+    )
+    raw_verify = secrets.token_urlsafe(32)
+    EmailVerificationToken.objects.create(
+        user=user,
+        token_hash=hash_token(raw_verify),
+        expires_at=timezone.now() + timedelta(hours=24),
     )
     workspace = create_default_workspace_for_user(user, name=payload.workspace_name)
-    token = issue_access_token(user)
-    return Status(201, AuthResponse(access_token=token, user=_serialize_user(user, workspace)))
+    access_token, refresh_token = _issue_session_tokens(request, user)
+    return Status(
+        201,
+        AuthResponse(
+            access_token=access_token,
+            refresh_token=refresh_token,
+            user=_serialize_user(user, workspace),
+            verification_required=True,
+        ),
+    )
+
+
+@auth_router.post("/verify-email")
+@transaction.atomic
+def verify_email(request, payload: VerifyEmailIn):
+    enforce_rate_limit(request, "auth_verify_email")
+    tok_hash = hash_token(payload.token)
+    rec = (
+        EmailVerificationToken.objects.select_for_update()
+        .select_related("user")
+        .filter(token_hash=tok_hash)
+        .first()
+    )
+    if rec is None or rec.used_at is not None or rec.expires_at <= timezone.now():
+        raise HttpError(400, "Invalid or expired verification token.")
+    rec.used_at = timezone.now()
+    rec.save(update_fields=["used_at"])
+    user = rec.user
+    user.email_verified = True
+    user.email_verified_at = timezone.now()
+    user.save(update_fields=["email_verified", "email_verified_at"])
+    return {"detail": "Email verified.", "email_verified": True}
 
 
 @auth_router.post("/login", response=AuthResponse)
@@ -353,8 +480,102 @@ def login(request, payload: LoginIn):
     user = authenticate(request, username=email, password=payload.password)
     if not user or not user.is_active:
         raise HttpError(401, "Invalid email or password.")
-    token = issue_access_token(user)
-    return AuthResponse(access_token=token, user=_serialize_user(user))
+    update_last_login(None, user)
+    mfa_dev = UserMFADevice.objects.filter(user=user, is_verified=True).first()
+    if mfa_dev is not None:
+        return AuthResponse(
+            mfa_required=True,
+            mfa_token=issue_mfa_pending_token(user),
+            detail="MFA verification required.",
+        )
+    access_token, refresh_token = _issue_session_tokens(request, user, amr=["pwd"])
+    return AuthResponse(
+        access_token=access_token,
+        refresh_token=refresh_token,
+        user=_serialize_user(user),
+    )
+
+
+@auth_router.post("/refresh", response=AuthResponse)
+def refresh_session(request, payload: RefreshIn):
+    enforce_rate_limit(request, "auth_refresh")
+    tok_hash = hash_token(payload.refresh_token)
+    reuse_detected = False
+    expired = False
+    next_raw = ""
+    session_user = None
+
+    with transaction.atomic():
+        session = (
+            UserSession.objects.select_for_update()
+            .select_related("user")
+            .filter(token_hash=tok_hash)
+            .first()
+        )
+        if session is None:
+            raise HttpError(401, "Invalid refresh token.")
+        if session.revoked_at is not None:
+            # Refresh token reuse detected -> revoke entire token family (committed!)
+            UserSession.objects.filter(
+                family_id=session.family_id, revoked_at__isnull=True
+            ).update(revoked_at=timezone.now())
+            session.user.rotate_token_version()
+            reuse_detected = True
+        elif session.expires_at <= timezone.now() or not session.user.is_active:
+            session.revoked_at = timezone.now()
+            session.save(update_fields=["revoked_at"])
+            expired = True
+        else:
+            now = timezone.now()
+            next_raw = secrets.token_urlsafe(48)
+            ttl_seconds = int(getattr(settings, "JWT_REFRESH_TTL_SECONDS", 30 * 86400))
+            next_session = UserSession.objects.create(
+                user=session.user,
+                family_id=session.family_id,
+                token_hash=hash_token(next_raw),
+                user_agent=(request.headers.get("User-Agent") or "")[:255],
+                ip_address=get_client_ip(request)[:64],
+                expires_at=now + timedelta(seconds=ttl_seconds),
+                last_used_at=now,
+            )
+            session.revoked_at = now
+            session.replaced_by = next_session
+            session.last_used_at = now
+            session.save(update_fields=["revoked_at", "replaced_by", "last_used_at"])
+            session_user = session.user
+
+    if reuse_detected:
+        raise HttpError(401, "Refresh token reuse detected. All sessions in family revoked.")
+    if expired or session_user is None:
+        raise HttpError(401, "Refresh token expired.")
+
+    access_token = issue_access_token(session_user)
+    return AuthResponse(
+        access_token=access_token,
+        refresh_token=next_raw,
+        user=_serialize_user(session_user),
+    )
+
+
+@auth_router.post("/logout", auth=WorkspaceAuth())
+def logout(request, payload: LogoutIn | None = None):
+    if payload and payload.refresh_token:
+        UserSession.objects.filter(
+            user=request.user,
+            token_hash=hash_token(payload.refresh_token),
+            revoked_at__isnull=True,
+        ).update(revoked_at=timezone.now())
+    return {"detail": "Logged out."}
+
+
+@auth_router.post("/logout-all", auth=WorkspaceAuth())
+@transaction.atomic
+def logout_all(request):
+    request.user.rotate_token_version()
+    UserSession.objects.filter(user=request.user, revoked_at__isnull=True).update(
+        revoked_at=timezone.now()
+    )
+    return {"detail": "All sessions revoked."}
 
 
 @auth_router.get("/me", response=UserOut, auth=WorkspaceAuth())
@@ -371,6 +592,7 @@ def update_me(request, payload: MePatchIn):
 
 
 @auth_router.post("/change-password", auth=WorkspaceAuth())
+@transaction.atomic
 def change_password(request, payload: ChangePasswordIn):
     user = request.user
     enforce_rate_limit(request, "auth_change_password", identifier=str(user.id))
@@ -381,19 +603,185 @@ def change_password(request, payload: ChangePasswordIn):
     except ValidationError as exc:
         raise HttpError(400, " ".join(exc.messages)) from exc
     user.set_password(payload.new_password)
-    user.save(update_fields=["password"])
-    return {"detail": "Password updated.", "access_token": issue_access_token(user)}
+    user.token_version = __import__("uuid").uuid4()
+    user.save(update_fields=["password", "token_version"])
+    UserSession.objects.filter(user=user, revoked_at__isnull=True).update(
+        revoked_at=timezone.now()
+    )
+    access_token, refresh_token = _issue_session_tokens(
+        request, user, amr=getattr(request, "token_amr", ["pwd"])
+    )
+    return {
+        "detail": "Password updated.",
+        "access_token": access_token,
+        "refresh_token": refresh_token,
+    }
+
+
+@auth_router.post("/forgot-password")
+def forgot_password(request, payload: ForgotPasswordIn):
+    email = (payload.email or "").strip().lower()
+    enforce_rate_limit(request, "auth_forgot_password", identifier=email)
+    user = User.objects.filter(email=email, is_active=True).first()
+    if user is not None:
+        raw_reset = secrets.token_urlsafe(32)
+        PasswordResetToken.objects.create(
+            user=user,
+            token_hash=hash_token(raw_reset),
+            expires_at=timezone.now() + timedelta(minutes=20),
+        )
+    return {"detail": "If an account exists for that email, a password reset link has been sent."}
+
+
+@auth_router.post("/reset-password")
+@transaction.atomic
+def reset_password(request, payload: ResetPasswordIn):
+    enforce_rate_limit(request, "auth_reset_password")
+    tok_hash = hash_token(payload.token)
+    rec = (
+        PasswordResetToken.objects.select_for_update()
+        .select_related("user")
+        .filter(token_hash=tok_hash)
+        .first()
+    )
+    if rec is None or rec.used_at is not None or rec.expires_at <= timezone.now():
+        raise HttpError(400, "Invalid or expired password reset token.")
+    user = rec.user
+    try:
+        validate_password(payload.new_password, user=user)
+    except ValidationError as exc:
+        raise HttpError(400, " ".join(exc.messages)) from exc
+    rec.used_at = timezone.now()
+    rec.save(update_fields=["used_at"])
+    user.set_password(payload.new_password)
+    user.token_version = __import__("uuid").uuid4()
+    user.save(update_fields=["password", "token_version"])
+    UserSession.objects.filter(user=user, revoked_at__isnull=True).update(
+        revoked_at=timezone.now()
+    )
+    return {"detail": "Password has been reset."}
+
+
+@auth_router.post("/mfa/setup", auth=WorkspaceAuth())
+@transaction.atomic
+def mfa_setup(request):
+    user = request.user
+    secret = generate_totp_secret()
+    device, _ = UserMFADevice.objects.get_or_create(user=user)
+    device.set_secret(secret)
+    device.is_verified = False
+    device.verified_at = None
+    device.save(update_fields=["encrypted_secret", "is_verified", "verified_at"])
+    return {
+        "secret": secret,
+        "otpauth_uri": build_otpauth_uri(user.email, secret),
+    }
+
+
+@auth_router.post("/mfa/enable", auth=WorkspaceAuth())
+@transaction.atomic
+def mfa_enable(request, payload: MfaCodeIn):
+    user = request.user
+    enforce_rate_limit(request, "auth_mfa_enable", identifier=str(user.id))
+    device = UserMFADevice.objects.select_for_update().filter(user=user).first()
+    if device is None or not verify_totp_code(device.get_secret(), payload.code):
+        raise HttpError(400, "Invalid MFA verification code.")
+    device.is_verified = True
+    device.verified_at = timezone.now()
+    device.save(update_fields=["is_verified", "verified_at"])
+    MFARecoveryCode.objects.filter(user=user).delete()
+    codes = generate_recovery_codes()
+    MFARecoveryCode.objects.bulk_create(
+        [MFARecoveryCode(user=user, code_hash=hash_token(c)) for c in codes]
+    )
+    access_token, refresh_token = _issue_session_tokens(request, user, amr=["pwd", "totp"])
+    return {
+        "detail": "MFA enabled.",
+        "recovery_codes": codes,
+        "access_token": access_token,
+        "refresh_token": refresh_token,
+    }
+
+
+@auth_router.post("/mfa/verify", response=AuthResponse)
+@transaction.atomic
+def mfa_verify(request, payload: MfaVerifyIn):
+    enforce_rate_limit(request, "auth_mfa_verify")
+    decoded = decode_access_token(payload.mfa_token, expected_typ="mfa_pending")
+    if not decoded or "sub" not in decoded:
+        raise HttpError(401, "Invalid or expired MFA challenge token.")
+    user = User.objects.filter(id=decoded["sub"], is_active=True).first()
+    if user is None or str(decoded.get("ver")) != str(user.token_version):
+        raise HttpError(401, "Invalid or expired MFA challenge token.")
+    device = UserMFADevice.objects.filter(user=user, is_verified=True).first()
+    if device is None:
+        raise HttpError(400, "MFA is not enabled on this account.")
+
+    code = (payload.code or "").strip()
+    verified = verify_totp_code(device.get_secret(), code)
+    if not verified:
+        rec = (
+            MFARecoveryCode.objects.select_for_update()
+            .filter(user=user, code_hash=hash_token(code.upper()), used_at__isnull=True)
+            .first()
+        )
+        if rec is None:
+            raise HttpError(401, "Invalid MFA code.")
+        rec.used_at = timezone.now()
+        rec.save(update_fields=["used_at"])
+
+    access_token, refresh_token = _issue_session_tokens(request, user, amr=["pwd", "totp"])
+    return AuthResponse(
+        access_token=access_token,
+        refresh_token=refresh_token,
+        user=_serialize_user(user),
+    )
+
+
+@auth_router.post("/mfa/disable", auth=WorkspaceAuth())
+@transaction.atomic
+def mfa_disable(request, payload: MfaCodeIn):
+    user = request.user
+    device = UserMFADevice.objects.filter(user=user, is_verified=True).first()
+    if device is None:
+        raise HttpError(400, "MFA is not enabled.")
+    if not verify_totp_code(device.get_secret(), payload.code):
+        raise HttpError(400, "Invalid MFA code.")
+    device.delete()
+    MFARecoveryCode.objects.filter(user=user).delete()
+    return {"detail": "MFA disabled."}
+
+
+def _schedule_media_cleanup(media_cleanup: list[tuple[Any, str]]) -> None:
+    if not media_cleanup:
+        return
+
+    def _delete_files() -> None:
+        for storage, name in media_cleanup:
+            try:
+                storage.delete(name)
+            except Exception as exc:
+                logger.debug("Media cleanup failed for %s: %s", name, exc)
+
+    transaction.on_commit(_delete_files)
 
 
 @auth_router.delete("/me", response={204: None}, auth=WorkspaceAuth())
 @transaction.atomic
 def delete_me(request, payload: DeleteAccountIn):
+    from apps.accounts.billing_api import cancel_stripe_subscription_for_user
+    from apps.accounts.models import DedicatedServerInstance
     from apps.catalog.models import ItemPhoto
 
-    user = request.user
+    user = User.objects.select_for_update().get(pk=request.user.pk)
     enforce_rate_limit(request, "auth_delete_me", identifier=str(user.id))
     if not user.check_password(payload.password):
         raise HttpError(403, "Password verification failed.")
+
+    cancel_stripe_subscription_for_user(user)
+    DedicatedServerInstance.objects.filter(user=user).update(
+        status=DedicatedServerInstance.Status.SUSPENDED
+    )
 
     owned_workspaces = list(Workspace.objects.filter(owner=user))
     media_cleanup: list[tuple[Any, str]] = []
@@ -406,13 +794,7 @@ def delete_me(request, payload: DeleteAccountIn):
         Workspace.objects.filter(id__in=[ws.id for ws in owned_workspaces]).delete()
 
     user.delete()
-
-    for storage, name in media_cleanup:
-        try:
-            storage.delete(name)
-        except Exception as exc:
-            logger.debug("Media cleanup failed for %s: %s", name, exc)
-
+    _schedule_media_cleanup(media_cleanup)
     return Status(204, None)
 
 
@@ -474,10 +856,13 @@ def _mask_email(email: str) -> str:
     return f"{local[0]}***@{domain}"
 
 
-def _serialize_invite(inv: WorkspaceInvitation) -> WorkspaceInviteOut:
+def _serialize_invite(
+    inv: WorkspaceInvitation, *, raw_token: str = ""
+) -> WorkspaceInviteOut:
     is_active_pending = (
         inv.status == WorkspaceInvitation.Status.PENDING and not inv.is_expired
     )
+    exposed_token = raw_token if (is_active_pending and raw_token) else ""
     return WorkspaceInviteOut(
         id=inv.id,
         workspace_id=inv.workspace_id,
@@ -485,8 +870,8 @@ def _serialize_invite(inv: WorkspaceInvitation) -> WorkspaceInviteOut:
         email=inv.email,
         role=inv.role,
         status=inv.status,
-        token=inv.token if is_active_pending else "",
-        invite_path=f"/invite/{inv.token}" if is_active_pending else "",
+        token=exposed_token,
+        invite_path=f"/invite/{exposed_token}" if exposed_token else "",
         invited_by_email=inv.invited_by.email,
         accepted_by_email=inv.accepted_by.email if inv.accepted_by_id else None,
         expires_at=inv.expires_at,
@@ -554,6 +939,7 @@ def set_default_workspace(request, workspace_id: UUID):
 def delete_workspace(request, workspace_id: UUID):
     from apps.catalog.models import ItemPhoto
 
+    User.objects.select_for_update().get(pk=request.user.pk)
     ws = _get_owned_workspace(request.user, workspace_id)
     owned_count = Workspace.objects.filter(owner=request.user).count()
     if owned_count <= 1:
@@ -591,13 +977,7 @@ def delete_workspace(request, workspace_id: UUID):
             media_cleanup.append((photo.thumbnail.storage, photo.thumbnail.name))
 
     ws.delete()
-
-    for storage, name in media_cleanup:
-        try:
-            storage.delete(name)
-        except Exception as exc:
-            logger.debug("Media cleanup failed for %s: %s", name, exc)
-
+    _schedule_media_cleanup(media_cleanup)
     return Status(204, None)
 
 
@@ -627,6 +1007,7 @@ def list_workspace_invites(request, workspace_id: UUID):
 def create_workspace_invite(request, workspace_id: UUID, payload: WorkspaceInviteCreateIn):
     import re
 
+    enforce_rate_limit(request, "invite_create", identifier=str(request.user.id))
     ws = _get_owned_workspace(request.user, workspace_id)
     email = (payload.email or "").strip().lower()
     if not re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", email):
@@ -651,13 +1032,16 @@ def create_workspace_invite(request, workspace_id: UUID, payload: WorkspaceInvit
         responded_at=timezone.now(),
     )
 
+    raw_token = secrets.token_urlsafe(32)
     inv = WorkspaceInvitation.objects.create(
         workspace=ws,
         invited_by=request.user,
         email=email,
         role=role,
+        token=None,
+        token_hash=hash_token(raw_token),
     )
-    return Status(201, _serialize_invite(inv))
+    return Status(201, _serialize_invite(inv, raw_token=raw_token))
 
 
 @auth_router.delete(
@@ -723,8 +1107,18 @@ def update_workspace_member(
     if membership.user_id == ws.owner_id:
         raise HttpError(400, "Cannot change the role of the vault owner.")
 
+    old_role = membership.role
     membership.role = role
     membership.save(update_fields=["role"])
+    record_audit_event(
+        action="vault.member.role_update",
+        actor=request.user,
+        target_model="WorkspaceMembership",
+        target_id=str(membership.id),
+        workspace_id=ws.id,
+        diff={"role": {"from": old_role, "to": role}},
+        request=request,
+    )
     return _serialize_member(membership, ws.owner_id)
 
 
@@ -742,8 +1136,17 @@ def remove_workspace_member(request, workspace_id: UUID, membership_id: UUID):
         raise HttpError(404, "Vault member not found.")
     if membership.user_id == ws.owner_id:
         raise HttpError(400, "Cannot remove the vault owner.")
+    mid = str(membership.id)
     membership.delete()
     Workspace.objects.filter(id=ws.id).update(media_key_version=F("media_key_version") + 1)
+    record_audit_event(
+        action="vault.member.remove",
+        actor=request.user,
+        target_model="WorkspaceMembership",
+        target_id=mid,
+        workspace_id=ws.id,
+        request=request,
+    )
     return Status(204, None)
 
 
@@ -763,9 +1166,36 @@ def leave_workspace(request, workspace_id: UUID):
     ).first()
     if membership is None:
         raise HttpError(404, "You are not a member of this vault.")
+    mid = str(membership.id)
     membership.delete()
     Workspace.objects.filter(id=ws.id).update(media_key_version=F("media_key_version") + 1)
+    record_audit_event(
+        action="vault.member.remove",
+        actor=request.user,
+        target_model="WorkspaceMembership",
+        target_id=mid,
+        workspace_id=ws.id,
+        request=request,
+    )
     return Status(204, None)
+
+
+def _find_invitation(raw_token: str) -> WorkspaceInvitation | None:
+    cleaned = (raw_token or "").strip()
+    if not cleaned:
+        return None
+    return (
+        WorkspaceInvitation.objects.select_related(
+            "workspace", "workspace__owner", "invited_by"
+        )
+        .filter(Q(token_hash=hash_token(cleaned)) | Q(token=cleaned))
+        .first()
+    )
+
+
+def _require_verified_email(user: User) -> None:
+    if not getattr(user, "email_verified", False):
+        raise HttpError(403, "Please verify your email address before managing vault invitations.")
 
 
 @auth_router.get(
@@ -774,6 +1204,7 @@ def leave_workspace(request, workspace_id: UUID):
     auth=WorkspaceAuth(),
 )
 def list_pending_invites(request):
+    _require_verified_email(request.user)
     invites = (
         WorkspaceInvitation.objects.select_related(
             "workspace", "workspace__owner", "invited_by", "accepted_by"
@@ -788,16 +1219,9 @@ def list_pending_invites(request):
     return [_serialize_invite(inv) for inv in invites]
 
 
-@auth_router.get("/invites/{token}", response=InvitePreviewOut)
-def preview_invite(request, token: str):
+def _build_invite_preview(request, token: str) -> InvitePreviewOut:
     enforce_rate_limit(request, "invite_preview")
-    inv = (
-        WorkspaceInvitation.objects.select_related(
-            "workspace", "workspace__owner", "invited_by"
-        )
-        .filter(token=token)
-        .first()
-    )
+    inv = _find_invitation(token)
     if inv is None:
         raise HttpError(404, "Invitation not found.")
     if inv.status != WorkspaceInvitation.Status.PENDING or inv.is_expired:
@@ -825,17 +1249,10 @@ def preview_invite(request, token: str):
     )
 
 
-@auth_router.post("/invites/{token}/accept", response=WorkspaceOut, auth=WorkspaceAuth())
-@transaction.atomic
-def accept_invite(request, token: str):
+def _accept_invite_token(request, token: str) -> WorkspaceOut:
     enforce_rate_limit(request, "invite_accept", identifier=str(request.user.id))
-    inv = (
-        WorkspaceInvitation.objects.select_related(
-            "workspace", "workspace__owner", "invited_by"
-        )
-        .filter(token=token)
-        .first()
-    )
+    _require_verified_email(request.user)
+    inv = _find_invitation(token)
     if inv is None:
         raise HttpError(404, "Invitation not found.")
     if inv.email.lower() != request.user.email.lower():
@@ -871,9 +1288,10 @@ def accept_invite(request, token: str):
     )
 
 
-@auth_router.post("/invites/{token}/decline", response={204: None}, auth=WorkspaceAuth())
-def decline_invite(request, token: str):
-    inv = WorkspaceInvitation.objects.filter(token=token).first()
+def _decline_invite_token(request, token: str) -> Status:
+    enforce_rate_limit(request, "invite_decline", identifier=str(request.user.id))
+    _require_verified_email(request.user)
+    inv = _find_invitation(token)
     if inv is None:
         raise HttpError(404, "Invitation not found.")
     if inv.email.lower() != request.user.email.lower():
@@ -889,6 +1307,38 @@ def decline_invite(request, token: str):
     inv.responded_at = timezone.now()
     inv.save(update_fields=["status", "responded_at"])
     return Status(204, None)
+
+
+@auth_router.post("/invites/preview", response=InvitePreviewOut)
+def preview_invite_body(request, payload: InviteTokenIn):
+    return _build_invite_preview(request, payload.token)
+
+
+@auth_router.post("/invites/accept", response=WorkspaceOut, auth=WorkspaceAuth())
+@transaction.atomic
+def accept_invite_body(request, payload: InviteTokenIn):
+    return _accept_invite_token(request, payload.token)
+
+
+@auth_router.post("/invites/decline", response={204: None}, auth=WorkspaceAuth())
+def decline_invite_body(request, payload: InviteTokenIn):
+    return _decline_invite_token(request, payload.token)
+
+
+@auth_router.get("/invites/{token}", response=InvitePreviewOut)
+def preview_invite(request, token: str):
+    return _build_invite_preview(request, token)
+
+
+@auth_router.post("/invites/{token}/accept", response=WorkspaceOut, auth=WorkspaceAuth())
+@transaction.atomic
+def accept_invite(request, token: str):
+    return _accept_invite_token(request, token)
+
+
+@auth_router.post("/invites/{token}/decline", response={204: None}, auth=WorkspaceAuth())
+def decline_invite(request, token: str):
+    return _decline_invite_token(request, token)
 
 
 @settings_router.get("/workspace", response=WorkspaceSettingsOut)
@@ -1023,6 +1473,15 @@ def upsert_credential(request, provider: str, payload: CredentialIn):
     )
     cred.set_secret(secret_value)
     cred.save()
+    record_audit_event(
+        action="settings.credential.upsert",
+        actor=request.user,
+        target_model="ProviderCredential",
+        target_id=str(cred.id),
+        workspace_id=request.workspace.id,
+        diff={"provider": provider},
+        request=request,
+    )
     return CredentialOut(
         provider=cred.provider,
         label=valid_providers[cred.provider],
@@ -1041,4 +1500,13 @@ def delete_credential(request, provider: str):
         workspace=request.workspace,
         provider=provider,
     ).delete()
+    record_audit_event(
+        action="settings.credential.delete",
+        actor=request.user,
+        target_model="ProviderCredential",
+        target_id=provider,
+        workspace_id=request.workspace.id,
+        diff={"provider": provider},
+        request=request,
+    )
     return Status(204, None)

@@ -76,6 +76,12 @@ def lookup_pcgs_cert(
     if not cert_number or not pcgs_token:
         return None
     from apps.vision.cache import lookup_cert_cache, store_cert_cache
+    from config.safe_http import encode_cert_number
+
+    try:
+        encoded_cert = encode_cert_number(cert_number)
+    except ValueError:
+        return None
 
     cached = lookup_cert_cache("PCGS", cert_number, workspace=workspace)
     if cached and cached.get("market_value"):
@@ -86,7 +92,7 @@ def lookup_pcgs_cert(
             "raw": cached.get("raw") or {},
         }
 
-    url = f"https://api.pcgs.com/publicapi/coindetails/GetCoinFactsByCertNo/{cert_number}"
+    url = f"https://api.pcgs.com/publicapi/coindetails/GetCoinFactsByCertNo/{encoded_cert}"
     try:
         with httpx.Client(timeout=timeout) as client:
             resp = client.get(
@@ -829,13 +835,19 @@ def lookup_psa_cert(
     if not cert or not psa_token:
         return None
     from django.core.cache import cache
+    from config.safe_http import encode_cert_number
+
+    try:
+        encoded_cert = encode_cert_number(cert)
+    except ValueError:
+        return None
 
     cache_key = _card_cache_key("psa_cert", cert)
     cached = cache.get(cache_key)
     if cached is not None:
         return cached or None
 
-    url = f"https://api.psacard.com/publicapi/cert/GetByCertNumber/{cert}"
+    url = f"https://api.psacard.com/publicapi/cert/GetByCertNumber/{encoded_cert}"
     headers = {"Authorization": f"bearer {psa_token}", "Accept": "application/json"}
     try:
         with httpx.Client(timeout=timeout) as client:
@@ -1161,8 +1173,11 @@ def lookup_pricecharting_card(
         }
         cache.set(cache_key, res, timeout=21600)
         return res
+    except httpx.HTTPStatusError as exc:
+        logger.warning("PriceCharting lookup failed for %r: HTTP %s", title, exc.response.status_code)
+        return None
     except Exception as exc:
-        logger.warning("PriceCharting lookup failed for %r: %s", title, exc)
+        logger.warning("PriceCharting lookup failed for %r: %s", title, type(exc).__name__)
         return None
 
 

@@ -2,18 +2,42 @@ import * as SecureStore from 'expo-secure-store';
 
 const TOKEN_KEY = 'stackerstash_token';
 const WORKSPACE_ID_KEY = 'stackerstash_workspace_id';
-const BASE_URL_KEY = 'stackerstash_base_url';
+const CACHE_ENC_KEY = 'stackerstash_cache_enc_key';
 
 // Production API Server
 export const PRODUCTION_API_URL = 'https://stackerstash.com';
+
+const SECURE_STORE_OPTS: SecureStore.SecureStoreOptions = {
+  keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY,
+};
 
 let cachedToken: string | null = null;
 let cachedWorkspaceId: string | null = null;
 let isInitialized = false;
 
+async function ensureFreshInstallKeychainClean(): Promise<void> {
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const FileSystem = require('expo-file-system');
+    const docDir: string | undefined = FileSystem?.documentDirectory;
+    if (!docDir || !FileSystem.getInfoAsync || !FileSystem.writeAsStringAsync) return;
+    const sentinel = `${docDir}.stackerstash_installed`;
+    const info = await FileSystem.getInfoAsync(sentinel);
+    if (!info?.exists) {
+      await SecureStore.deleteItemAsync(TOKEN_KEY).catch(() => {});
+      await SecureStore.deleteItemAsync(WORKSPACE_ID_KEY).catch(() => {});
+      await SecureStore.deleteItemAsync(CACHE_ENC_KEY).catch(() => {});
+      await FileSystem.writeAsStringAsync(sentinel, '1').catch(() => {});
+    }
+  } catch {
+    // Web or test environments without native FileSystem
+  }
+}
+
 export async function initStorage(): Promise<void> {
   if (isInitialized) return;
   try {
+    await ensureFreshInstallKeychainClean();
     cachedToken = await SecureStore.getItemAsync(TOKEN_KEY);
     cachedWorkspaceId = await SecureStore.getItemAsync(WORKSPACE_ID_KEY);
   } catch (err) {
@@ -31,7 +55,7 @@ export async function setAuthToken(token: string | null): Promise<void> {
   cachedToken = token;
   try {
     if (token) {
-      await SecureStore.setItemAsync(TOKEN_KEY, token);
+      await SecureStore.setItemAsync(TOKEN_KEY, token, SECURE_STORE_OPTS);
     } else {
       await SecureStore.deleteItemAsync(TOKEN_KEY);
     }
@@ -48,12 +72,51 @@ export async function setActiveWorkspaceId(workspaceId: string | null): Promise<
   cachedWorkspaceId = workspaceId;
   try {
     if (workspaceId) {
-      await SecureStore.setItemAsync(WORKSPACE_ID_KEY, workspaceId);
+      await SecureStore.setItemAsync(WORKSPACE_ID_KEY, workspaceId, SECURE_STORE_OPTS);
     } else {
       await SecureStore.deleteItemAsync(WORKSPACE_ID_KEY);
     }
   } catch (err) {
     console.warn('Failed to persist active workspace ID:', err);
+  }
+}
+
+export async function getOrCreateCacheEncryptionKey(): Promise<string> {
+  const existing = await SecureStore.getItemAsync(CACHE_ENC_KEY).catch(() => null);
+  if (existing) return existing;
+  const randomBytes = Array.from({ length: 32 }, () =>
+    Math.floor(Math.random() * 256)
+      .toString(16)
+      .padStart(2, '0')
+  ).join('');
+  await SecureStore.setItemAsync(CACHE_ENC_KEY, randomBytes, SECURE_STORE_OPTS).catch(() => {});
+  return randomBytes;
+}
+
+export function xorEncryptString(plainText: string, hexKey: string): string {
+  if (!hexKey) return plainText;
+  const out: number[] = [];
+  for (let i = 0; i < plainText.length; i++) {
+    const keyByte = parseInt(hexKey.slice((i * 2) % hexKey.length, ((i * 2) % hexKey.length) + 2) || '5a', 16);
+    out.push(plainText.charCodeAt(i) ^ keyByte);
+  }
+  return out.map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+export async function purgeTemporaryCacheFiles(): Promise<void> {
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const FileSystem = require('expo-file-system');
+    const cacheDir: string | undefined = FileSystem?.cacheDirectory;
+    if (!cacheDir || !FileSystem.readDirectoryAsync || !FileSystem.deleteAsync) return;
+    const entries: string[] = await FileSystem.readDirectoryAsync(cacheDir);
+    await Promise.all(
+      entries
+        .filter((name) => name.startsWith('stackerstash_') || name.endsWith('.enc'))
+        .map((name) => FileSystem.deleteAsync(`${cacheDir}${name}`, { idempotent: true }).catch(() => {}))
+    );
+  } catch {
+    // Ignore on web/test
   }
 }
 

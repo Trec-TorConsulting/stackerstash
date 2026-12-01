@@ -1019,4 +1019,12 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     fontSize: 15,
   },
+  noticeBanner: {
+    backgroundColor: '#1E293B',
+    borderRadius: 8,
+    padding: 10,
+    borderWidth: 1,
+    borderColor: '#334155',
+    marginBottom: 12,
+  },
 });

@@ -2,60 +2,80 @@ from __future__ import annotations
 
 import io
 import logging
+import math
 import re
+import threading
+import time
 from typing import Any
 
 from PIL import Image, ImageOps
 
+from apps.catalog.image_io import safe_open_image
+
 logger = logging.getLogger(__name__)
 
+_OCR_LOCK = threading.Lock()
 _OCR_ENGINE: Any = None
-_OCR_INIT_FAILED = False
+_OCR_LAST_FAIL_TS: float = 0.0
+_OCR_RETRY_BACKOFF_SECONDS = 60.0
 
 
 def _get_ocr_engine() -> Any:
-    """Lazy-load and cache RapidOCR engine so startup is unaffected when vision APIs succeed."""
-    global _OCR_ENGINE, _OCR_INIT_FAILED
+    """Lazy-load and cache RapidOCR engine with thread safety and 60s failure backoff."""
+    global _OCR_ENGINE, _OCR_LAST_FAIL_TS
     if _OCR_ENGINE is not None:
         return _OCR_ENGINE
-    if _OCR_INIT_FAILED:
-        return None
-    try:
-        from rapidocr_onnxruntime import RapidOCR
+    with _OCR_LOCK:
+        if _OCR_ENGINE is not None:
+            return _OCR_ENGINE
+        now = time.monotonic()
+        if _OCR_LAST_FAIL_TS and (now - _OCR_LAST_FAIL_TS) < _OCR_RETRY_BACKOFF_SECONDS:
+            return None
+        try:
+            from rapidocr_onnxruntime import RapidOCR
 
-        _OCR_ENGINE = RapidOCR(intra_op_num_threads=1, inter_op_num_threads=1)
-        return _OCR_ENGINE
-    except Exception as exc:
-        _OCR_INIT_FAILED = True
-        logger.warning("Failed to initialize RapidOCR engine: %s", exc)
-        return None
+            _OCR_ENGINE = RapidOCR(intra_op_num_threads=1, inter_op_num_threads=1)
+            _OCR_LAST_FAIL_TS = 0.0
+            return _OCR_ENGINE
+        except Exception as exc:
+            _OCR_LAST_FAIL_TS = time.monotonic()
+            logger.warning("Failed to initialize RapidOCR engine: %s", exc)
+            return None
 
 
 def _preprocess_image_for_ocr(img_bytes: bytes, max_dimension: int = 800) -> bytes | None:
     """Normalize EXIF orientation, enhance contrast, and resize for local OCR."""
     try:
-        with Image.open(io.BytesIO(img_bytes)) as opened:
-            img = ImageOps.exif_transpose(opened)
-            if max(img.size) > max_dimension:
-                img.thumbnail((max_dimension, max_dimension), Image.Resampling.LANCZOS)
-            gray = ImageOps.grayscale(img)
-            enhanced = ImageOps.autocontrast(gray, cutoff=1).convert("RGB")
-            out = io.BytesIO()
-            enhanced.save(out, format="JPEG", quality=85)
-            return out.getvalue()
+        img, _ = safe_open_image(img_bytes, draft_max_dimension=max_dimension)
+        if max(img.size) > max_dimension:
+            img.thumbnail((max_dimension, max_dimension), Image.Resampling.LANCZOS)
+        gray = ImageOps.grayscale(img)
+        enhanced = ImageOps.autocontrast(gray, cutoff=1).convert("RGB")
+        out = io.BytesIO()
+        enhanced.save(out, format="JPEG", quality=85)
+        return out.getvalue()
     except Exception:
         return None
 
 
-def extract_text_from_images(images: list[tuple[bytes, str]]) -> str:
-    """Run local in-process OCR across uploaded images and return extracted text lines."""
+def extract_text_from_images(
+    images: list[tuple[bytes, str]],
+    *,
+    deadline: float | None = None,
+    max_lines: int = 120,
+    max_chars: int = 4000,
+) -> str:
+    """Run local in-process OCR across uploaded images and return bounded extracted text lines."""
     engine = _get_ocr_engine()
     if engine is None:
         return ""
 
     lines: list[str] = []
     seen: set[str] = set()
+    total_chars = 0
     for img_bytes, _ in images:
+        if deadline is not None and time.monotonic() >= deadline:
+            break
         preprocessed = _preprocess_image_for_ocr(img_bytes)
         if not preprocessed:
             continue
@@ -70,11 +90,19 @@ def extract_text_from_images(images: list[tuple[bytes, str]]) -> str:
             if not isinstance(entry, (list, tuple)) or len(entry) < 2:
                 continue
             text = str(entry[1]).strip()
-            conf = float(entry[2]) if len(entry) > 2 and entry[2] is not None else 1.0
-            if text and conf >= 0.4 and text not in seen:
+            try:
+                conf = float(entry[2]) if len(entry) > 2 and entry[2] is not None else 1.0
+            except (TypeError, ValueError):
+                continue
+            if not math.isfinite(conf) or conf < 0.4:
+                continue
+            if text and text not in seen:
                 seen.add(text)
                 lines.append(text)
-    return "\n".join(lines)
+                total_chars += len(text) + 1
+                if len(lines) >= max_lines or total_chars >= max_chars:
+                    return "\n".join(lines)[:max_chars]
+    return "\n".join(lines)[:max_chars]
 
 
 def extract_barcode_hint(images: list[tuple[bytes, str]]) -> str:
@@ -91,18 +119,17 @@ def extract_barcode_hint(images: list[tuple[bytes, str]]) -> str:
     detector = cv2.QRCodeDetector()
     for img_bytes, _ in images:
         try:
-            with Image.open(io.BytesIO(img_bytes)) as opened:
-                img = ImageOps.exif_transpose(opened).convert("RGB")
-                if max(img.size) > 1200:
-                    img.thumbnail((1200, 1200), Image.Resampling.LANCZOS)
-                arr = cv2.cvtColor(np.array(img), cv2.COLOR_RGB2BGR)
+            img, _ = safe_open_image(img_bytes, draft_max_dimension=1200)
+            img = img.convert("RGB")
+            if max(img.size) > 1200:
+                img.thumbnail((1200, 1200), Image.Resampling.LANCZOS)
+            arr = cv2.cvtColor(np.array(img), cv2.COLOR_RGB2BGR)
             data, _, _ = detector.detectAndDecode(arr)
             if not data:
                 continue
             m = re.search(r"(\d{7,10}(?:-\d{3})?)", data)
             if m:
                 return m.group(1)
-            return data.strip()[:64]
         except Exception as exc:
             logger.debug("QR barcode rotation variant decode failed: %s", exc)
             continue

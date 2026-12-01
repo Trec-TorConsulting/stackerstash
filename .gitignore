@@ -17,10 +17,25 @@ frontend/coverage/
 frontend/.vite/
 frontend/.certs/
 
-# Environment / Secrets
+# Environment / Secrets / Keys / DB Dumps
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+*.jks
+*.keystore
+*.p8
+*.p12
+*.mobileprovision
+*.dump
+*.sql
+*.bak
+
+# Mobile Build Artifacts
+mobile/ios/build/
+mobile/android/app/build/
+mobile/ios/main.jsbundle
 
 # OS / IDE
 .DS_Store

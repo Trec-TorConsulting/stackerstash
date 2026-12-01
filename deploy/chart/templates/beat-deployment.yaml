@@ -4,6 +4,8 @@ metadata:
   name: stackerstash-beat
 spec:
   replicas: 1
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: stackerstash-beat
@@ -12,20 +14,47 @@ spec:
       labels:
         app: stackerstash-beat
     spec:
+      automountServiceAccountToken: false
+      {{- if .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml .Values.imagePullSecrets | nindent 8 }}
+      {{- end }}
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: beat
           image: {{ .Values.backend.image }}
-          command: ["celery", "-A", "config", "beat", "-l", "info"]
+          command: ["celery", "-A", "config", "beat", "-l", "info", "--schedule", "/tmp/celerybeat-schedule"]
           envFrom:
             - secretRef:
                 name: {{ .Values.env.SECRET_NAME }}
           env:
             - name: DJANGO_DEBUG
               value: {{ .Values.env.DJANGO_DEBUG | quote }}
-            - name: DATABASE_URL
-              value: {{ .Values.env.DATABASE_URL | quote }}
-            - name: REDIS_URL
-              value: {{ .Values.env.REDIS_URL | quote }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          livenessProbe:
+            exec:
+              command: ["sh", "-c", "pgrep -f 'celery.*beat' >/dev/null"]
+            initialDelaySeconds: 15
+            periodSeconds: 30
+          readinessProbe:
+            exec:
+              command: ["sh", "-c", "pgrep -f 'celery.*beat' >/dev/null"]
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
           resources:
             {{- toYaml .Values.worker.resources | nindent 12 }}
-
+      volumes:
+        - name: tmp
+          emptyDir: {}

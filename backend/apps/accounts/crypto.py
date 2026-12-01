@@ -1,24 +1,34 @@
 from __future__ import annotations
 
-from cryptography.fernet import Fernet
+from cryptography.fernet import Fernet, MultiFernet
 from django.conf import settings
 
 
-def _get_fernet() -> Fernet:
-    return Fernet(settings.FIELD_ENCRYPTION_KEY)
+def _get_fernet() -> MultiFernet:
+    keys = getattr(settings, "FIELD_ENCRYPTION_KEYS", None)
+    if not keys:
+        keys = [settings.FIELD_ENCRYPTION_KEY]
+    return MultiFernet([Fernet(k) for k in keys])
 
 
 def encrypt_secret(plaintext: str) -> str:
-    """Encrypt a sensitive string using the configured Fernet key."""
+    """Encrypt a sensitive string using the primary configured Fernet key."""
     token = _get_fernet().encrypt(plaintext.encode("utf-8"))
     return token.decode("utf-8")
 
 
 def decrypt_secret(ciphertext: str) -> str:
-    """Decrypt a previously encrypted string."""
+    """Decrypt a previously encrypted string across the configured key ring."""
     if not ciphertext:
         return ""
     return _get_fernet().decrypt(ciphertext.encode("utf-8")).decode("utf-8")
+
+
+def rotate_ciphertext(ciphertext: str) -> str:
+    """Re-encrypt an existing ciphertext under the primary Fernet key."""
+    if not ciphertext:
+        return ""
+    return _get_fernet().rotate(ciphertext.encode("utf-8")).decode("utf-8")
 
 
 def mask_secret(plaintext: str) -> str:
@@ -27,4 +37,3 @@ def mask_secret(plaintext: str) -> str:
     if len(stripped) <= 4:
         return "••••"
     return f"••••{stripped[-4:]}"
-

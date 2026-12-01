@@ -10,9 +10,11 @@ import {
   Alert,
   ActivityIndicator,
   Switch,
+  Linking,
+  Platform,
 } from 'react-native';
 import { useAuth } from '../../context/AuthContext';
-import { api, CredentialStatus, WorkspaceSettings } from '../../services/api';
+import { api, BillingStatus, CredentialStatus, WorkspaceSettings } from '../../services/api';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import {
   Key,
@@ -53,6 +55,18 @@ export const SettingsScreen: React.FC = () => {
   const [selectedProvider, setSelectedProvider] = useState<string>('openai');
   const [apiKeyInput, setApiKeyInput] = useState('');
   const [isSavingKey, setIsSavingKey] = useState(false);
+  const [deleteModalVisible, setDeleteModalVisible] = useState(false);
+  const [deletePassword, setDeletePassword] = useState('');
+  const [isDeletingAccount, setIsDeletingAccount] = useState(false);
+  const [isRestoringIap, setIsRestoringIap] = useState(false);
+
+  const isOwner = (currentWorkspace?.role || 'OWNER') === 'OWNER';
+
+  // Fetch live Billing / Entitlement status
+  const { data: billingStatus, refetch: refetchBilling } = useQuery<BillingStatus | null>({
+    queryKey: ['billing-status', currentWorkspace?.id],
+    queryFn: () => (api.getBillingStatus ? api.getBillingStatus().catch(() => null) : Promise.resolve(null)),
+  });
 
   // Fetch BYOK credentials
   const { data: credentials = [], isLoading: isLoadingCreds, refetch: refetchCreds } = useQuery<CredentialStatus[]>({
@@ -148,8 +162,37 @@ export const SettingsScreen: React.FC = () => {
           <Text style={styles.userEmail}>{user?.email}</Text>
           <View style={styles.tierRow}>
             <View style={styles.tierBadge}>
-              <Text style={styles.tierText}>COLLECTOR PRO</Text>
+              <Text style={styles.tierText}>
+                {(billingStatus?.plan_name || user?.plan?.name || 'Collector Vault (Free)').toUpperCase()}
+              </Text>
             </View>
+          </View>
+          {billingStatus && (
+            <Text style={styles.wsSub}>
+              Vaults: {billingStatus.owned_vaults_used}/{billingStatus.owned_vaults_limit ?? 'Unlimited'} • Items: {billingStatus.active_items_used}/{billingStatus.active_items_limit ?? 'Unlimited'}
+            </Text>
+          )}
+          <View style={{ flexDirection: 'row', gap: 12, marginTop: 12 }}>
+            <TouchableOpacity
+              testID="restore-purchases-btn"
+              onPress={async () => {
+                setIsRestoringIap(true);
+                try {
+                  await refetchBilling();
+                  await refreshProfile();
+                  Alert.alert('Purchases Restored', 'Your subscription entitlements have been synced.');
+                } catch (err: any) {
+                  Alert.alert('Restore Failed', err?.message || 'Unable to restore purchases.');
+                } finally {
+                  setIsRestoringIap(false);
+                }
+              }}
+              disabled={isRestoringIap}
+            >
+              <Text style={styles.manageLink}>
+                {isRestoringIap ? 'Restoring...' : Platform.OS === 'ios' ? 'Restore App Store Purchases' : 'Restore Play Purchases'}
+              </Text>
+            </TouchableOpacity>
           </View>
         </View>
       </View>
@@ -284,13 +327,108 @@ export const SettingsScreen: React.FC = () => {
         </View>
       </View>
 
-      {/* 5. Sign Out */}
+      {/* 5. Legal & Compliance */}
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>LEGAL & PRIVACY</Text>
+        <View style={styles.card}>
+          <TouchableOpacity
+            style={styles.row}
+            onPress={() => Linking.openURL('https://stackerstash.com/privacy')}
+          >
+            <Text style={styles.wsName}>Privacy Policy</Text>
+            <ChevronRight color="#64748B" size={18} />
+          </TouchableOpacity>
+          <View style={styles.divider} />
+          <TouchableOpacity
+            style={styles.row}
+            onPress={() => Linking.openURL('https://stackerstash.com/terms')}
+          >
+            <Text style={styles.wsName}>Terms of Service</Text>
+            <ChevronRight color="#64748B" size={18} />
+          </TouchableOpacity>
+        </View>
+      </View>
+
+      {/* 6. Sign Out & Account Deletion */}
       <View style={styles.section}>
         <TouchableOpacity style={styles.logoutButton} onPress={logout}>
           <LogOut color="#EF4444" size={18} style={{ marginRight: 8 }} />
           <Text style={styles.logoutText}>Sign Out</Text>
         </TouchableOpacity>
+
+        {isOwner && (
+          <TouchableOpacity
+            testID="open-delete-account-btn"
+            style={[styles.logoutButton, { marginTop: 10, borderColor: '#7F1D1D' }]}
+            onPress={() => {
+              setDeletePassword('');
+              setDeleteModalVisible(true);
+            }}
+          >
+            <Trash2 color="#EF4444" size={18} style={{ marginRight: 8 }} />
+            <Text style={styles.logoutText}>Delete Account Permanently</Text>
+          </TouchableOpacity>
+        )}
       </View>
+
+      {/* Delete Account Modal */}
+      <Modal visible={deleteModalVisible} transparent animationType="slide">
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalSheet}>
+            <Text style={[styles.modalTitle, { color: '#EF4444', marginBottom: 8 }]}>
+              Delete Account Permanently
+            </Text>
+            <Text style={styles.modalSubtitle}>
+              This permanently erases your account, vaults, items, and uploaded photos. Enter your password to confirm.
+            </Text>
+            <TextInput
+              testID="delete-account-password-input"
+              style={styles.keyInput}
+              placeholder="Current password"
+              placeholderTextColor="#64748B"
+              secureTextEntry
+              value={deletePassword}
+              onChangeText={setDeletePassword}
+            />
+            <View style={styles.modalBtnRow}>
+              <TouchableOpacity
+                testID="confirm-delete-account-btn"
+                style={[styles.saveKeyBtn, { backgroundColor: '#EF4444' }]}
+                disabled={isDeletingAccount}
+                onPress={async () => {
+                  if (!deletePassword.trim()) {
+                    Alert.alert('Password Required', 'Please enter your current password.');
+                    return;
+                  }
+                  setIsDeletingAccount(true);
+                  try {
+                    await api.deleteAccount(deletePassword);
+                    setDeleteModalVisible(false);
+                    await logout();
+                  } catch (err: any) {
+                    Alert.alert('Deletion Failed', err?.message || 'Unable to delete account.');
+                  } finally {
+                    setIsDeletingAccount(false);
+                  }
+                }}
+              >
+                {isDeletingAccount ? (
+                  <ActivityIndicator color="#FFFFFF" />
+                ) : (
+                  <Text style={[styles.saveKeyText, { color: '#FFFFFF' }]}>Confirm Delete</Text>
+                )}
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={styles.cancelKeyBtn}
+                onPress={() => setDeleteModalVisible(false)}
+                disabled={isDeletingAccount}
+              >
+                <Text style={styles.cancelKeyText}>Cancel</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </Modal>
 
       {/* Vault Management Modal */}
       <VaultManagementModal

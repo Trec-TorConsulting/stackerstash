@@ -24,12 +24,18 @@ CERT_VERIFICATION_URLS: dict[str, str] = {
 
 def build_cert_verification_url(grading_service: str, cert_number: str) -> str | None:
     """Return official third-party cert lookup URL deterministically without API calls."""
+    from config.safe_http import encode_cert_number
+
     srv = (grading_service or "").strip().upper()
     cert = (cert_number or "").strip()
     if not cert or srv not in CERT_VERIFICATION_URLS:
         return None
+    try:
+        safe_cert = encode_cert_number(cert)
+    except ValueError:
+        return None
     template = CERT_VERIFICATION_URLS[srv]
-    return template.format(cert=cert)
+    return template.format(cert=safe_cert)
 
 
 # ---------------------------------------------------------------------------

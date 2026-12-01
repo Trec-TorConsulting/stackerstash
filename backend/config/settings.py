@@ -5,37 +5,63 @@ from __future__ import annotations
 import base64
 import hashlib
 import os
+import sys
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 from celery.schedules import crontab
 from corsheaders.defaults import default_headers
+from cryptography.fernet import Fernet
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-DEBUG = os.getenv("DJANGO_DEBUG", "true").lower() in {"1", "true", "yes"}
+_INSECURE_SECRET_KEYS = {
+    "dev-insecure-secret-key-change-in-production",
+    "local-compose-secret",
+    "changeme",
+    "secret",
+}
+
+_default_debug = "true" if "pytest" in sys.modules else "false"
+DEBUG = os.getenv("DJANGO_DEBUG", _default_debug).lower() in {"1", "true", "yes"}
 SECRET_KEY = os.getenv(
     "DJANGO_SECRET_KEY",
     "dev-insecure-secret-key-change-in-production" if DEBUG else "",
-)
+).strip()
 if not SECRET_KEY:
     raise RuntimeError("DJANGO_SECRET_KEY must be set when DJANGO_DEBUG is false.")
+if not DEBUG and (len(SECRET_KEY) < 50 or SECRET_KEY in _INSECURE_SECRET_KEYS):
+    raise RuntimeError(
+        "DJANGO_SECRET_KEY must be at least 50 characters and not a known dev secret when DJANGO_DEBUG is false."
+    )
 
-# Fernet key for encrypting BYOK provider credentials at rest.
-_raw_enc_key = os.getenv("FIELD_ENCRYPTION_KEY", "")
-if _raw_enc_key:
-    FIELD_ENCRYPTION_KEY = _raw_enc_key.encode("utf-8")
+# Fernet key(s) for encrypting BYOK provider credentials at rest (supports MultiFernet rotation).
+_raw_enc_keys = os.getenv("FIELD_ENCRYPTION_KEYS", "").strip() or os.getenv("FIELD_ENCRYPTION_KEY", "").strip()
+if _raw_enc_keys:
+    FIELD_ENCRYPTION_KEYS = [k.strip().encode("utf-8") for k in _raw_enc_keys.split(",") if k.strip()]
+    for _fk in FIELD_ENCRYPTION_KEYS:
+        Fernet(_fk)
+    FIELD_ENCRYPTION_KEY = FIELD_ENCRYPTION_KEYS[0]
 elif DEBUG:
     digest = hashlib.sha256(SECRET_KEY.encode("utf-8")).digest()
     FIELD_ENCRYPTION_KEY = base64.urlsafe_b64encode(digest)
+    FIELD_ENCRYPTION_KEYS = [FIELD_ENCRYPTION_KEY]
 else:
-    raise RuntimeError("FIELD_ENCRYPTION_KEY must be set when DJANGO_DEBUG is false.")
+    raise RuntimeError("FIELD_ENCRYPTION_KEY or FIELD_ENCRYPTION_KEYS must be set when DJANGO_DEBUG is false.")
 
+_raw_media_keys = os.getenv("MEDIA_SIGNING_KEYS", "").strip()
+MEDIA_SIGNING_KEYS = [k.strip() for k in _raw_media_keys.split(",") if k.strip()]
+
+_default_allowed_hosts = "localhost,127.0.0.1,0.0.0.0" if DEBUG else ""
 ALLOWED_HOSTS = [
     h.strip()
-    for h in os.getenv("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,0.0.0.0,*").split(",")
+    for h in os.getenv("DJANGO_ALLOWED_HOSTS", _default_allowed_hosts).split(",")
     if h.strip()
 ]
+if not DEBUG and (not ALLOWED_HOSTS or "*" in ALLOWED_HOSTS or "0.0.0.0" in ALLOWED_HOSTS):
+    raise RuntimeError(
+        "DJANGO_ALLOWED_HOSTS must be explicitly set without '*' or '0.0.0.0' when DJANGO_DEBUG is false."
+    )
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -53,6 +79,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "config.api.api_security_headers_middleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "corsheaders.middleware.CorsMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -61,7 +88,6 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
-    "config.api.api_security_headers_middleware",
 ]
 
 ROOT_URLCONF = "config.urls"
@@ -87,6 +113,8 @@ WSGI_APPLICATION = "config.wsgi.application"
 def _build_databases() -> dict:
     db_url = os.getenv("DATABASE_URL", "").strip()
     if not db_url:
+        if not DEBUG and "check" not in sys.argv:
+            raise RuntimeError("DATABASE_URL must be configured when DJANGO_DEBUG is false.")
         return {
             "default": {
                 "ENGINE": "django.db.backends.sqlite3",
@@ -98,7 +126,7 @@ def _build_databases() -> dict:
         query_params = parse_qs(parsed.query)
         sslmode = (
             (query_params.get("sslmode") or [""])[0].strip()
-            or os.getenv("DB_SSLMODE", "").strip()
+            or os.getenv("DB_SSLMODE", "" if DEBUG else "require").strip()
         )
         db_cfg: dict = {
             "ENGINE": "django.db.backends.postgresql",
@@ -108,6 +136,7 @@ def _build_databases() -> dict:
             "HOST": parsed.hostname or "localhost",
             "PORT": str(parsed.port or 5432),
             "CONN_MAX_AGE": int(os.getenv("DB_CONN_MAX_AGE", "60")),
+            "CONN_HEALTH_CHECKS": True,
         }
         if sslmode:
             db_cfg["OPTIONS"] = {"sslmode": sslmode}
@@ -148,32 +177,39 @@ MEDIA_ROOT = Path(os.getenv("MEDIA_ROOT", str(BASE_DIR / "media")))
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # CORS & CSRF
+_default_cors_origins = "http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000" if DEBUG else "https://stackerstash.com"
 CORS_ALLOWED_ORIGINS = [
     o.strip()
-    for o in os.getenv(
-        "CORS_ALLOWED_ORIGINS",
-        "http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000",
-    ).split(",")
+    for o in os.getenv("CORS_ALLOWED_ORIGINS", _default_cors_origins).split(",")
     if o.strip()
 ]
 CORS_ALLOW_CREDENTIALS = True
 CORS_ALLOW_HEADERS = [*default_headers, "x-workspace-id"]
 
+_default_csrf_origins = "http://localhost:5173,http://127.0.0.1:5173,http://localhost:8000" if DEBUG else "https://stackerstash.com"
 CSRF_TRUSTED_ORIGINS = [
     o.strip()
-    for o in os.getenv(
-        "CSRF_TRUSTED_ORIGINS",
-        "http://localhost:5173,http://127.0.0.1:5173,http://localhost:8000",
-    ).split(",")
+    for o in os.getenv("CSRF_TRUSTED_ORIGINS", _default_csrf_origins).split(",")
     if o.strip()
 ]
 
-# Security headers for production
+if not DEBUG:
+    for _origin in [*CORS_ALLOWED_ORIGINS, *CSRF_TRUSTED_ORIGINS]:
+        if "*" in _origin or not _origin.startswith("https://"):
+            raise RuntimeError(f"Production CORS/CSRF origin must use https:// without wildcards: {_origin}")
+
+# Security headers & cookies
+SECURE_CONTENT_TYPE_NOSNIFF = True
+X_FRAME_OPTIONS = "DENY"
+SESSION_COOKIE_HTTPONLY = True
+SESSION_COOKIE_SAMESITE = "Strict"
+CSRF_COOKIE_HTTPONLY = True
+SESSION_COOKIE_AGE = 3600
+
 if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
-    SECURE_CONTENT_TYPE_NOSNIFF = True
     SECURE_SSL_REDIRECT = os.getenv("SECURE_SSL_REDIRECT", "false").lower() in {"1", "true", "yes"}
     SECURE_HSTS_SECONDS = int(os.getenv("SECURE_HSTS_SECONDS", "31536000"))
     SECURE_HSTS_INCLUDE_SUBDOMAINS = True
@@ -184,22 +220,86 @@ READY_CHECK_REDIS = os.getenv("READY_CHECK_REDIS", "false" if DEBUG else "true")
     "true",
     "yes",
 }
+READYZ_CACHE_TTL = float(os.getenv("READYZ_CACHE_TTL", "0.0" if DEBUG else "2.0"))
+ADMIN_REQUIRE_MFA = os.getenv("ADMIN_REQUIRE_MFA", "false" if DEBUG else "true").lower() in {
+    "1",
+    "true",
+    "yes",
+}
 
-# JWT config
-JWT_ACCESS_TTL_SECONDS = int(os.getenv("JWT_ACCESS_TTL_SECONDS", "86400"))
+# Cache (Redis in production, LocMem in local dev/pytest unless USE_REDIS_CACHE=true)
+REDIS_URL = os.getenv("REDIS_URL", "redis://localhost:6379/0").strip()
+if not DEBUG and not REDIS_URL:
+    raise RuntimeError("REDIS_URL must be configured when DJANGO_DEBUG is false.")
 
-# Self-hosted Ollama SSRF allowlist (includes common local/cluster defaults or explicit OLLAMA_ALLOWED_HOSTS)
-OLLAMA_ALLOWED_HOSTS = [
-    h.strip().lower()
-    for h in os.getenv(
-        "OLLAMA_ALLOWED_HOSTS",
-        "ollama.local,localhost,127.0.0.1,ollama.ollama.svc.cluster.local",
+if (not DEBUG or os.getenv("USE_REDIS_CACHE", "false").lower() in {"1", "true", "yes"}) and "pytest" not in sys.modules:
+    CACHES = {
+        "default": {
+            "BACKEND": "django.core.cache.backends.redis.RedisCache",
+            "LOCATION": REDIS_URL,
+        }
+    }
+else:
+    CACHES = {
+        "default": {
+            "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
+        }
+    }
+
+# Trusted reverse-proxy CIDRs for client IP extraction
+import ipaddress as _ipaddress
+
+TRUSTED_PROXY_CIDRS = [
+    _ipaddress.ip_network(cidr.strip(), strict=False)
+    for cidr in os.getenv(
+        "TRUSTED_PROXY_CIDRS",
+        "127.0.0.1/32,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16",
     ).split(",")
-    if h.strip()
+    if cidr.strip()
 ]
 
+# JWT config (15-min access tokens, rotating refresh sessions, dedicated signing keys with kid)
+JWT_ACCESS_TTL_SECONDS = int(os.getenv("JWT_ACCESS_TTL_SECONDS", "900"))
+JWT_REFRESH_TTL_SECONDS = int(os.getenv("JWT_REFRESH_TTL_SECONDS", str(30 * 86400)))
+JWT_ISSUER = os.getenv("JWT_ISSUER", "stackerstash").strip()
+JWT_AUDIENCE = os.getenv("JWT_AUDIENCE", "stackerstash-api").strip()
+
+_raw_jwt_keys = os.getenv("JWT_SIGNING_KEYS", "").strip()
+if _raw_jwt_keys:
+    JWT_SIGNING_KEYS: list[tuple[str, str]] = []
+    for _entry in _raw_jwt_keys.split(","):
+        _entry = _entry.strip()
+        if ":" in _entry:
+            _kid, _sec = _entry.split(":", 1)
+            JWT_SIGNING_KEYS.append((_kid.strip(), _sec.strip()))
+        elif _entry:
+            JWT_SIGNING_KEYS.append((f"k{len(JWT_SIGNING_KEYS) + 1}", _entry))
+else:
+    _derived_jwt = base64.urlsafe_b64encode(
+        hashlib.sha256(f"stackerstash.jwt.v1:{SECRET_KEY}".encode("utf-8")).digest()
+    ).decode("ascii")
+    JWT_SIGNING_KEYS = [("v1", _derived_jwt)]
+
+# Self-hosted Ollama SSRF allowlist (fail-closed in production unless explicitly configured)
+_DEFAULT_OLLAMA_HOSTS = "ollama.local,localhost,127.0.0.1" if DEBUG else ""
+OLLAMA_ALLOWED_HOSTS = [
+    h.strip().lower().rstrip(".")
+    for h in os.getenv("OLLAMA_ALLOWED_HOSTS", _DEFAULT_OLLAMA_HOSTS).split(",")
+    if h.strip()
+]
+OLLAMA_ALLOWED_PORTS = {
+    int(p.strip())
+    for p in os.getenv("OLLAMA_ALLOWED_PORTS", "80,443,11434").split(",")
+    if p.strip()
+}
+
 # Subscription Tiers & Stripe Billing
-APP_BASE_URL = os.getenv("APP_BASE_URL", "http://localhost:5173").rstrip("/")
+APP_BASE_URL = os.getenv(
+    "APP_BASE_URL",
+    "http://localhost:5173" if DEBUG else "https://stackerstash.com",
+).rstrip("/")
+if not DEBUG and not APP_BASE_URL.startswith("https://"):
+    raise RuntimeError("APP_BASE_URL must use https:// when DJANGO_DEBUG is false.")
 BILLING_ENFORCE_TIERS = os.getenv("BILLING_ENFORCE_TIERS", "true").lower() in {
     "1",
     "true",
@@ -212,7 +312,6 @@ STRIPE_PRICE_UNLIMITED = os.getenv("STRIPE_PRICE_UNLIMITED", "").strip()
 STRIPE_PRICE_DEDICATED = os.getenv("STRIPE_PRICE_DEDICATED", "").strip()
 
 # Celery / Redis
-REDIS_URL = os.getenv("REDIS_URL", "redis://localhost:6379/0")
 CELERY_BROKER_URL = os.getenv("CELERY_BROKER_URL", REDIS_URL)
 CELERY_RESULT_BACKEND = os.getenv("CELERY_RESULT_BACKEND", REDIS_URL)
 CELERY_TASK_ALWAYS_EAGER = os.getenv("CELERY_TASK_ALWAYS_EAGER", "false").lower() in {
@@ -247,6 +346,11 @@ CELERY_BEAT_SCHEDULE = {
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
+    "filters": {
+        "secret_redaction": {
+            "()": "config.logging_filters.SecretRedactionFilter",
+        },
+    },
     "formatters": {
         "standard": {
             "format": "%(asctime)s %(levelname)s [%(name)s] %(message)s",
@@ -256,11 +360,38 @@ LOGGING = {
         "console": {
             "class": "logging.StreamHandler",
             "formatter": "standard",
+            "filters": ["secret_redaction"],
         },
+    },
+    "loggers": {
+        "httpx": {"level": "WARNING"},
+        "httpcore": {"level": "WARNING"},
     },
     "root": {
         "handlers": ["console"],
         "level": os.getenv("LOG_LEVEL", "INFO"),
     },
 }
+
+MEDIA_STORAGE_BACKEND = os.getenv("MEDIA_STORAGE_BACKEND", "local").strip().lower()
+USE_X_ACCEL_REDIRECT = os.getenv("USE_X_ACCEL_REDIRECT", "false").lower() in {"1", "true", "yes"}
+if MEDIA_STORAGE_BACKEND == "s3":
+    STORAGES = {
+        "default": {
+            "BACKEND": "storages.backends.s3.S3Storage",
+            "OPTIONS": {
+                "bucket_name": os.getenv("AWS_STORAGE_BUCKET_NAME", ""),
+                "endpoint_url": os.getenv("AWS_S3_ENDPOINT_URL", "") or None,
+                "region_name": os.getenv("AWS_S3_REGION_NAME", "auto"),
+                "default_acl": "private",
+                "querystring_auth": True,
+                "querystring_expire": 300,
+                "signature_version": "s3v4",
+                "file_overwrite": False,
+            },
+        },
+        "staticfiles": {
+            "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+        },
+    }
 
