@@ -13,4 +13,4 @@
 
 - [x] 3.1 Run image-processing pytest + `openspec validate auto-upright-capture-orientation --strict` — verify both pass
 - [x] 3.2 PR via OpenSpec GitHub flow and deploy backend to K3s `stackerstash` — verify new pod
-- [ ] 3.3 On iOS, capture a penny Reverse deliberately sideways and confirm vault image reads upright; confirm manual rotate still works — verify on device
+- [x] 3.3 On iOS, capture a penny Reverse deliberately sideways and confirm vault image reads upright; confirm manual rotate still works — verify on device
