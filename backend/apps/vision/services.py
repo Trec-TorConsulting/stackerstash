@@ -675,10 +675,14 @@ def _cached_ocr_text_hit_is_safe(provider_used: str | None, candidate: dict[str,
     metal = str(cand.get("metal_type") or "NONE").upper()
     title = str(cand.get("title") or "").upper()
     denom = str(cand.get("denomination") or "").upper().strip()
-    if metal in _BULLION_METALS and denom in _EMPTY_DENOM:
-        if any(tok in title for tok in ("MEDAL", "LIBERTY", "SILVER", "GOLD", "PLATINUM")):
-            return False
-    if "MEDAL" in title and metal in _BULLION_METALS:
+    if denom not in _EMPTY_DENOM:
+        return True
+    # Production poison (job 000e1970) stored metal=NONE with a silver-medal title.
+    if "MEDAL" in title:
+        return False
+    if any(tok in title for tok in ("SILVER", "GOLD", "PLATINUM", "PALLADIUM")) and "CERTIFICATE" not in title:
+        return False
+    if metal in _BULLION_METALS and any(tok in title for tok in ("LIBERTY", "MEDAL", "SILVER", "GOLD")):
         return False
     return True
 

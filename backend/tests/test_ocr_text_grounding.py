@@ -84,6 +84,13 @@ def test_cached_ocr_text_poison_rejected():
     }
     assert services._cached_ocr_text_hit_is_safe("OCR_TEXT", bad) is False
     assert services._cached_ocr_text_hit_is_safe("GEMINI", bad) is True
+    # Observed production poison: medal title with metal_type left as NONE
+    none_metal = {
+        "title": "2019 American Liberty Silver Medal",
+        "metal_type": "NONE",
+        "denomination": "",
+    }
+    assert services._cached_ocr_text_hit_is_safe("OCR_TEXT", none_metal) is False
     good = {"title": "2019 Lincoln Cent", "metal_type": "COPPER", "denomination": "1 Cent"}
     assert services._cached_ocr_text_hit_is_safe("OCR_TEXT", good) is True
 
