@@ -7,7 +7,9 @@ from apps.catalog.image_processing import (
     AUTO_CROP_PADDING_RATIO,
     MAX_IMAGE_DIMENSION,
     deskew_tilted_rectangle,
+    detect_card_rectangle,
     detect_subject_crop_box,
+    ensure_content_upright,
     generate_image_thumbnail,
     process_item_image,
     rotate_item_image,
@@ -675,5 +677,180 @@ def test_bar_and_card_rounded_rectangle_cutout():
         assert arr[h // 2, w // 2, 3] == 255
 
 
+def _synthetic_shield_cent_face(*, upright: bool = True) -> Image.Image:
+    """Copper coin with lower-band vertical stems simulating ONE CENT / shield scroll text."""
+    img = Image.new("RGB", (400, 400), (18, 18, 18))
+    draw = ImageDraw.Draw(img)
+    draw.ellipse((36, 36, 364, 364), fill=(196, 120, 60), outline=(120, 70, 30), width=3)
+    draw.ellipse((110, 150, 290, 300), fill=(170, 105, 50))
+    for x in range(100, 300, 8):
+        draw.line((x, 248, x, 308), fill=(35, 22, 12), width=2)
+    draw.line((95, 310, 305, 310), fill=(35, 22, 12), width=3)
+    if not upright:
+        img = img.transpose(Image.Transpose.ROTATE_180)
+    return img
+
+
+def test_ensure_content_upright_rotates_sideways_coin_legend():
+    upright = _synthetic_shield_cent_face(upright=True)
+    sideways = upright.transpose(Image.Transpose.ROTATE_90)
+    fixed = ensure_content_upright(sideways, shape_hint="coin")
+    a = np.array(upright.convert("L"), dtype=np.float32)
+    b = np.array(fixed.convert("L"), dtype=np.float32)
+    assert float(np.mean((a - b) ** 2)) < 1.0
+
+
+def test_ensure_content_upright_rotates_upside_down_coin_obverse():
+    upright = _synthetic_shield_cent_face(upright=True)
+    inverted = upright.transpose(Image.Transpose.ROTATE_180)
+    fixed = ensure_content_upright(inverted, shape_hint="coin")
+    a = np.array(upright.convert("L"), dtype=np.float32)
+    b = np.array(fixed.convert("L"), dtype=np.float32)
+    assert float(np.mean((a - b) ** 2)) < 1.0
+
+
+def test_ensure_content_upright_low_confidence_leaves_ambiguous_coin():
+    img = Image.new("RGB", (400, 400), (18, 18, 18))
+    draw = ImageDraw.Draw(img)
+    draw.ellipse((40, 40, 360, 360), fill=(180, 180, 180))
+    sideways = img.transpose(Image.Transpose.ROTATE_90)
+    fixed = ensure_content_upright(sideways, shape_hint="coin")
+    assert fixed.tobytes() == sideways.tobytes()
+
+
+def test_process_item_image_orients_coin_clean_cutout_upright():
+    upright = _synthetic_shield_cent_face(upright=True)
+    # Place upright coin on mat, then rotate whole capture 90° before upload
+    mat = _carbon_fiber_mat(500, 500)
+    mat.paste(upright.resize((420, 420)), (40, 40))
+    rotated_capture = mat.transpose(Image.Transpose.ROTATE_90)
+    buf = io.BytesIO()
+    rotated_capture.save(buf, format="PNG")
+    proc_bytes, _, _, ext = process_item_image(
+        buf.getvalue(),
+        clean_cutout=True,
+        enhance=False,
+        shape_hint="coin",
+    )
+    assert ext == "png"
+    with Image.open(io.BytesIO(proc_bytes)) as opened:
+        gray = np.array(opened.convert("L"), dtype=np.float32)
+        # After uprighting, lower half should carry more vertical-edge energy than a
+        # sideways result (legend band near bottom when upright).
+        from apps.catalog.image_processing import _score_coin_content_upright
+
+        score0 = _score_coin_content_upright(gray)
+        score90 = _score_coin_content_upright(np.rot90(gray, k=1))
+        assert score0 >= score90
+
+
+def test_ensure_content_upright_flips_upside_down_card_header_to_top():
+    card = Image.new("RGB", (360, 520), (40, 90, 170))
+    draw = ImageDraw.Draw(card)
+    draw.rectangle((20, 18, 340, 90), fill=(250, 250, 250))
+    for x in range(50, 310, 7):
+        draw.line((x, 140, x, 420), fill=(230, 235, 245), width=2)
+    upside_down = card.transpose(Image.Transpose.ROTATE_180)
+    fixed = ensure_content_upright(upside_down, shape_hint="rect")
+    arr = np.array(fixed.convert("L"), dtype=np.float32)
+    h = arr.shape[0]
+    top = float(arr[: max(1, h // 5), :].mean())
+    bottom = float(arr[h - max(1, h // 5) :, :].mean())
+    assert top >= bottom * 0.9
+
+
+def test_process_item_image_orients_sideways_card_to_portrait():
+    # Portrait trading card with bright header + vertical glyph stems (Latin text).
+    card = Image.new("RGB", (360, 520), (40, 90, 170))
+    draw = ImageDraw.Draw(card)
+    draw.rectangle((20, 18, 340, 90), fill=(250, 250, 250))
+    for x in range(50, 310, 7):
+        draw.line((x, 140, x, 420), fill=(230, 235, 245), width=2)
+    capture = _carbon_fiber_mat(640, 640)
+    capture.paste(card, (140, 60))
+    capture = capture.transpose(Image.Transpose.ROTATE_90)
+    buf = io.BytesIO()
+    capture.save(buf, format="PNG")
+    proc_bytes, w, h, ext = process_item_image(
+        buf.getvalue(),
+        clean_cutout=True,
+        enhance=False,
+        shape_hint="rect",
+    )
+    assert ext == "png"
+    assert h >= w * 0.9  # portrait-ish after upright
+
+
+def _synthetic_pokemon_style_card_with_inner_panel() -> Image.Image:
+    """Portrait TCG card on a dark desk with a strong landscape inner text panel."""
+    desk = _carbon_fiber_mat(720, 900)
+    # Outer portrait card (~2.5×3.5 aspect)
+    card_left, card_top = 160, 90
+    card_w, card_h = 400, 560
+    card_right, card_bottom = card_left + card_w, card_top + card_h
+    draw = ImageDraw.Draw(desk)
+    draw.rounded_rectangle(
+        (card_left, card_top, card_right, card_bottom),
+        radius=18,
+        fill=(28, 95, 170),
+        outline=(240, 245, 250),
+        width=4,
+    )
+    # Upper art band (distinct teal) — must survive cutout
+    draw.rectangle(
+        (card_left + 28, card_top + 36, card_right - 28, card_top + 250),
+        fill=(40, 180, 160),
+    )
+    # Strong landscape inner text/rules panel (the historical false winner)
+    panel_left = card_left + 36
+    panel_top = card_top + 290
+    panel_right = card_right - 36
+    panel_bottom = card_top + 470
+    draw.rectangle(
+        (panel_left, panel_top, panel_right, panel_bottom),
+        fill=(250, 248, 240),
+        outline=(20, 20, 25),
+        width=3,
+    )
+    for y in range(panel_top + 16, panel_bottom - 12, 14):
+        draw.line((panel_left + 18, y, panel_right - 18, y), fill=(30, 30, 35), width=3)
+    return desk
+
+
+def test_detect_card_rectangle_prefers_outer_portrait_over_inner_panel():
+    from apps.catalog.image_processing import _oriented_rect_wh
+
+    img = _synthetic_pokemon_style_card_with_inner_panel()
+    rect = detect_card_rectangle(img, shape_hint="rect")
+    assert rect is not None
+    _cx, _cy, rw, rh, ang = rect
+    eff_w, eff_h = _oriented_rect_wh(rw, rh, ang)
+    assert eff_h >= eff_w * 0.95  # portrait outer card in image axes
+    assert rw * rh > 400 * 500 * 0.7  # near full card area, not text panel only
+
+
+def test_process_item_image_rect_cutout_keeps_art_band_not_text_panel_only():
+    img = _synthetic_pokemon_style_card_with_inner_panel()
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+    proc_bytes, w, h, ext = process_item_image(
+        buf.getvalue(),
+        clean_cutout=True,
+        enhance=False,
+        shape_hint="rect",
+    )
+    assert ext == "png"
+    assert h > w  # portrait result
+    with Image.open(io.BytesIO(proc_bytes)) as opened:
+        arr = np.array(opened.convert("RGB"))
+        # Upper fifth should still contain teal art pixels (not cream text-panel only)
+        top_band = arr[: max(1, arr.shape[0] // 5), :, :]
+        # Teal-ish: G high, B mid-high relative to cream panel (R≈250,G≈248,B≈240)
+        teal_mask = (
+            (top_band[:, :, 1] > top_band[:, :, 0] + 20)
+            & (top_band[:, :, 1] > 100)
+            & (top_band[:, :, 2] > 80)
+        )
+        assert float(teal_mask.mean()) > 0.08
 
 
