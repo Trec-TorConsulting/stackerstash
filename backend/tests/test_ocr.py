@@ -47,3 +47,12 @@ def test_parse_ocr_sports_card_hints():
     assert "Sports" in h["card_game"]
     assert h["metal_type"] == "NONE"
     assert h["weight_value"] == 0
+
+
+def test_parse_ocr_bare_cent_line_prefers_circulating_cent():
+    """OCR often drops ONE and only returns CENT on the shield reverse."""
+    h = parse_ocr_numismatic_hints("2019\nLIBERTY\nUNITED\nPLURIBUS UNUM\nCENT")
+    assert h["denomination"] == "1 Cent"
+    assert h["metal_type"] == "COPPER"
+    assert "Lincoln" in (h.get("series") or "")
+    assert parse_ocr_numismatic_hints("FIVE CENTS 2005")["denomination"] == "5 Cents"

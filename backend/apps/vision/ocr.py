@@ -123,6 +123,8 @@ _WORD_DENOM_MAP: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\bFIVE\s+CENTS\b", re.I), "5 Cents"),
     (re.compile(r"\bONE\s+CENT\b", re.I), "1 Cent"),
     (re.compile(r"\bPENNY\b", re.I), "1 Cent"),
+    # Bare CENT line when OCR drops "ONE" (do not use CENTS — that matches 5/50 CENTS)
+    (re.compile(r"(?<!\d)\bCENT\b", re.I), "1 Cent"),
 ]
 
 
