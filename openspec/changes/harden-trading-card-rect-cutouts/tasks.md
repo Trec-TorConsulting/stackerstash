@@ -13,4 +13,4 @@
 
 - [x] 3.1 Run `openspec validate --change harden-trading-card-rect-cutouts --strict` with zero errors
 - [x] 3.2 Open PR via `branch → commit → push → PR → merge` and deploy backend to HomeLab K3s `stackerstash` — verify pod rolls to new image
-- [ ] 3.3 Manually re-scan a Pokémon-style card on iOS against production and confirm full-face cutout in vault — verify visually on device
+- [x] 3.3 Manually re-scan a Pokémon-style card on iOS against production and confirm full-face cutout in vault — verify visually on device
