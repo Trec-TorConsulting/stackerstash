@@ -20,6 +20,18 @@ from apps.accounts.models import (
 )
 from apps.catalog.models import CollectionItem
 from apps.catalog.reference_catalog import match_static_reference
+from apps.catalog.taxonomy import (
+    MAIN_BARS,
+    MAIN_CARDS,
+    MAIN_COINS,
+    MAIN_OTHER,
+    MAIN_PAPER,
+    MAIN_ROUNDS,
+    SORT_TO_MAIN,
+    apply_assignment,
+    assignment_from_node,
+    ensure_path,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -272,6 +284,129 @@ CARD_KEYWORDS = (
 class SortResult:
     sort_category: str
     sort_subcategory: str
+    taxonomy_segments: tuple[str, ...] = ()
+
+
+def _is_goldback(item: CollectionItem, text: str) -> bool:
+    return "goldback" in text or "aurum" in text
+
+
+def _is_silverback(item: CollectionItem, text: str) -> bool:
+    return "silverback" in text
+
+
+def _is_frack(item: CollectionItem, text: str) -> bool:
+    return "frack" in text or "frack pack" in text
+
+
+def _is_flip_2x2(item: CollectionItem, text: str) -> bool:
+    if item.category == CollectionItem.Category.FLIPPER:
+        return True
+    return "2x2" in text or ("flip" in text and "2x2" in text)
+
+
+def _trading_franchise_segment(franchise: str) -> str:
+    mapping = {
+        "Pokémon": "Pokemon",
+        "Pokemon": "Pokemon",
+        "Magic: The Gathering": "Magic: The Gathering",
+        "Sports — Baseball": "Baseball",
+        "Sports — Basketball": "Basketball",
+        "Sports — Football": "Football",
+        "Other Cards": "Other",
+    }
+    return mapping.get(franchise, franchise or "Other")
+
+
+def taxonomy_segments_for_sort(item: CollectionItem, sort_cat: str, subcat: str) -> tuple[str, ...]:
+    """Build grounded taxonomy path segments from classification + item fields."""
+    main = SORT_TO_MAIN.get(sort_cat, MAIN_OTHER)
+    text = " ".join(
+        filter(
+            None,
+            [
+                item.title,
+                item.series,
+                item.denomination,
+                item.notes,
+                item.mint_or_refiner,
+                subcat,
+            ]
+        )
+    ).lower()
+    attrs = item.attributes if isinstance(item.attributes, dict) else {}
+
+    if sort_cat == CollectionItem.SortCategory.PAPER:
+        if _is_goldback(item, text):
+            return (MAIN_PAPER, "Goldback")
+        if _is_silverback(item, text):
+            return (MAIN_PAPER, "Silverback")
+        country = subcat if subcat and subcat != "Uncategorized" else _normalize_country_or_era(item)
+        if country and country != "Uncategorized":
+            return (MAIN_PAPER, "World", country)
+        return (MAIN_PAPER,)
+
+    if sort_cat == CollectionItem.SortCategory.COIN:
+        if _is_flip_2x2(item, text):
+            return (MAIN_COINS, "Flip-2x2")
+        country = subcat if subcat and subcat != "Uncategorized" else _normalize_country_or_era(item)
+        if country == "United States":
+            return (MAIN_COINS, "United States")
+        if country and country != "Uncategorized":
+            return (MAIN_COINS, "World", country)
+        return (MAIN_COINS,)
+
+    if sort_cat == CollectionItem.SortCategory.CARD:
+        if _is_frack(item, text):
+            return (MAIN_CARDS, "Frack")
+        franchise = subcat or _normalize_card_franchise(item)
+        seg = _trading_franchise_segment(franchise)
+        segments = [MAIN_CARDS, "Trading", seg]
+        team = str(attrs.get("team") or attrs.get("card_team") or "").strip()
+        year = (item.year or str(attrs.get("card_year") or "")).strip()
+        if team:
+            segments.append(team)
+        if year:
+            segments.append(year)
+        return tuple(segments)
+
+    if sort_cat == CollectionItem.SortCategory.BAR:
+        mint = subcat if subcat and subcat != "Uncategorized" else _normalize_mint_or_pourer(item)
+        if mint and mint != "Uncategorized":
+            return (MAIN_BARS, mint)
+        return (MAIN_BARS,)
+
+    if sort_cat == CollectionItem.SortCategory.ROUND:
+        mint = subcat if subcat and subcat != "Uncategorized" else _normalize_mint_or_pourer(item)
+        if mint and mint != "Uncategorized":
+            return (MAIN_ROUNDS, mint)
+        return (MAIN_ROUNDS,)
+
+    return (main,)
+
+
+def taxonomy_segments_from_candidate(candidate: dict[str, Any]) -> tuple[str, ...]:
+    """Map a vision identify candidate dict onto taxonomy path segments (no DB write)."""
+    stub = CollectionItem(
+        category=str(candidate.get("category") or CollectionItem.Category.OTHER),
+        title=str(candidate.get("title") or ""),
+        country=str(candidate.get("country") or ""),
+        year=str(candidate.get("year") or ""),
+        mint_or_refiner=str(candidate.get("mint_or_refiner") or ""),
+        denomination=str(candidate.get("denomination") or ""),
+        series=str(candidate.get("series") or candidate.get("set_name") or ""),
+        notes=str(candidate.get("notes") or ""),
+        grading_service=str(candidate.get("grading_service") or ""),
+        attributes={
+            "card_game": candidate.get("card_game") or "",
+            "team": candidate.get("team") or "",
+            "card_year": candidate.get("year") or "",
+        },
+    )
+    result = classify_item_deterministic(stub)
+    if result.taxonomy_segments:
+        return result.taxonomy_segments
+    return taxonomy_segments_for_sort(stub, result.sort_category, result.sort_subcategory)
 
 
 def _contains_any(haystack: str, needles: tuple[str, ...]) -> bool:
@@ -384,6 +519,15 @@ def _normalize_card_franchise(item: CollectionItem) -> str:
     return "Other Cards"
 
 
+def _sort_result(item: CollectionItem, sort_cat: str, subcat: str) -> SortResult:
+    segments = taxonomy_segments_for_sort(item, sort_cat, subcat)
+    return SortResult(
+        sort_category=sort_cat,
+        sort_subcategory=subcat,
+        taxonomy_segments=segments,
+    )
+
+
 def classify_item_deterministic(item: CollectionItem) -> SortResult:
     """Classify an item into canonical sort_category and sort_subcategory using local rules."""
     # Tier 0: Static collectible reference catalog matching
@@ -403,16 +547,16 @@ def classify_item_deterministic(item: CollectionItem) -> SortResult:
             cand_cat = cand.get("category", "")
             if cand_cat == "CARD":
                 sub = cand.get("series") or _normalize_card_franchise(item)
-                return SortResult(sort_category=CollectionItem.SortCategory.CARD, sort_subcategory=sub)
+                return _sort_result(item, CollectionItem.SortCategory.CARD, sub)
             if cand_cat == "PAPER":
                 sub = cand.get("country") or "United States"
-                return SortResult(sort_category=CollectionItem.SortCategory.PAPER, sort_subcategory=sub)
+                return _sort_result(item, CollectionItem.SortCategory.PAPER, sub)
             if cand_cat in ("BAR", "ROUND"):
                 sub = cand.get("mint_or_refiner") or _normalize_mint_or_pourer(item)
-                return SortResult(sort_category=cand_cat, sort_subcategory=sub)
+                return _sort_result(item, cand_cat, sub)
             if cand_cat in ("COIN", "SLAB"):
                 sub = cand.get("country") or _normalize_country_or_era(item)
-                return SortResult(sort_category=CollectionItem.SortCategory.COIN, sort_subcategory=sub)
+                return _sort_result(item, CollectionItem.SortCategory.COIN, sub)
 
     sort_cat = _determine_sort_category(item)
     if sort_cat in (CollectionItem.SortCategory.COIN, CollectionItem.SortCategory.PAPER):
@@ -425,7 +569,7 @@ def classify_item_deterministic(item: CollectionItem) -> SortResult:
         subcat = _normalize_country_or_era(item)
         if subcat == "Uncategorized":
             subcat = _normalize_mint_or_pourer(item)
-    return SortResult(sort_category=sort_cat, sort_subcategory=subcat)
+    return _sort_result(item, sort_cat, subcat)
 
 
 def _get_workspace_ollama_config(workspace_id: Any) -> tuple[str | None, str]:
@@ -493,6 +637,7 @@ def classify_and_save_item(item_id: Any, *, use_ollama: bool = True) -> bool:
 
     result = classify_item_deterministic(item)
     subcat = result.sort_subcategory
+    segments = list(result.taxonomy_segments)
 
     if subcat == "Uncategorized" and use_ollama:
         ollama_url, ollama_model = _get_workspace_ollama_config(item.workspace_id)
@@ -502,11 +647,20 @@ def classify_and_save_item(item_id: Any, *, use_ollama: bool = True) -> bool:
             )
             if ollama_sub:
                 subcat = ollama_sub
+                segments = list(
+                    taxonomy_segments_for_sort(item, result.sort_category, subcat)
+                )
 
     item.sort_category = result.sort_category
     item.sort_subcategory = subcat
     item.sort_updated_at = timezone.now()
-    item.save(update_fields=["sort_category", "sort_subcategory", "sort_updated_at", "updated_at"])
+    update_fields = ["sort_category", "sort_subcategory", "sort_updated_at", "updated_at"]
+    if segments:
+        node = ensure_path(segments, grounded=True)
+        if node is not None:
+            apply_assignment(item, assignment_from_node(node), override=False)
+            update_fields.extend(["taxonomy_node", "taxonomy_path"])
+    item.save(update_fields=update_fields)
     return True
 
 

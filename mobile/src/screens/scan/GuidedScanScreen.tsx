@@ -38,7 +38,12 @@ import {
   type SubjectBox,
 } from '../../scan/guidedLock';
 import { createGuidedAnalyzer, type GuidedAnalyzer } from '../../scan/guidedAnalyzer';
-import { analyzeJpegBase64ToGuidedSample } from '../../scan/guidedPreviewAnalysis';
+import {
+  analyzeJpegBase64ToGuidedSample,
+  analyzeJpegBase64ToSoftAssist,
+} from '../../scan/guidedPreviewAnalysis';
+import { softAssistRisingEdge } from '../../scan/softAssistReadiness';
+import { api, type VisionIdentifyCandidate } from '../../services/api';
 
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
 
@@ -87,6 +92,8 @@ export const GuidedScanScreen: React.FC<{
   const [suggestTorch, setSuggestTorch] = useState(false);
   const [overlayBox, setOverlayBox] = useState<SubjectBox | null>(null);
   const [lockReady, setLockReady] = useState(false);
+  const [softAssistReady, setSoftAssistReady] = useState(false);
+  const [liveIdentifyChip, setLiveIdentifyChip] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const cameraRef = useRef<CameraView>(null);
@@ -96,7 +103,16 @@ export const GuidedScanScreen: React.FC<{
   const handleCaptureRef = useRef<() => Promise<void>>(async () => undefined);
   const shapeModeRef = useRef(shapeMode);
   shapeModeRef.current = shapeMode;
+  const stepRef = useRef(step);
+  stepRef.current = step;
   const analyzerRef = useRef<GuidedAnalyzer | null>(null);
+  const softAssistReadyRef = useRef(false);
+  const onGreenSteadyRef = useRef(0);
+  const onGreenBusyRef = useRef(false);
+  const identifySessionRef = useRef<{
+    obverse?: VisionIdentifyCandidate;
+    reverse?: VisionIdentifyCandidate;
+  }>({});
   const resetToken = route?.params?.resetToken;
 
   useEffect(() => {
@@ -152,6 +168,112 @@ export const GuidedScanScreen: React.FC<{
       requestPermission();
     }
   }, [permission]);
+
+  // Soft-assist (always-on): green reticle + rising-edge haptic without requiring Guided autosnap.
+  useEffect(() => {
+    if (!permission?.granted || !isFocused || isCapturing || analyzerOverride) {
+      if (!isFocused) {
+        setSoftAssistReady(false);
+        softAssistReadyRef.current = false;
+      }
+      return;
+    }
+
+    let cancelled = false;
+    let busy = false;
+    let prevLuma: Float32Array | null = null;
+    const timer = setInterval(() => {
+      if (cancelled || busy || captureInFlightRef.current || !cameraRef.current) return;
+      // When Guided autosnap owns the still loop, soft-assist rides those samples via lockReady.
+      if (autoSnapEnabled) return;
+      busy = true;
+      void (async () => {
+        try {
+          const photo = await cameraRef.current?.takePictureAsync({
+            quality: 0.2,
+            base64: true,
+            shutterSound: false,
+            skipProcessing: true,
+          });
+          if (cancelled || !photo?.base64) return;
+          const { readiness, luma } = analyzeJpegBase64ToSoftAssist(photo.base64, prevLuma);
+          prevLuma = luma;
+          setSoftAssistReady(readiness.ready);
+          if (softAssistRisingEdge(softAssistReadyRef.current, readiness.ready)) {
+            try {
+              await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+            } catch {
+              // Haptics optional on simulators / restricted devices
+            }
+          }
+          softAssistReadyRef.current = readiness.ready;
+
+          // On-green identify: steady ready window (~400ms * 2) → downscaled still identify.
+          // Never blocks shutter; optional candidate chip only.
+          if (readiness.ready) {
+            onGreenSteadyRef.current += 1;
+          } else {
+            onGreenSteadyRef.current = 0;
+          }
+          if (
+            onGreenSteadyRef.current >= 2 &&
+            !onGreenBusyRef.current &&
+            photo.uri
+          ) {
+            onGreenBusyRef.current = true;
+            onGreenSteadyRef.current = 0;
+            void (async () => {
+              try {
+                const res = await api.identifyImages([photo.uri!], 'camera');
+                const candidate =
+                  res.candidate ||
+                  (res.candidates && res.candidates[0]) ||
+                  undefined;
+                if (candidate) {
+                  const face = stepRef.current === 'reverse' ? 'reverse' : 'obverse';
+                  identifySessionRef.current = {
+                    ...identifySessionRef.current,
+                    [face]: candidate,
+                  };
+                  const label =
+                    candidate.title ||
+                    candidate.name ||
+                    candidate.taxonomy_path ||
+                    res.taxonomy_path ||
+                    'Match found';
+                  setLiveIdentifyChip(String(label));
+                }
+              } catch {
+                // Soft-fail: identify is assistive only
+              } finally {
+                onGreenBusyRef.current = false;
+              }
+            })();
+          }
+        } catch {
+          // Soft-assist still failed — decay to not-ready
+          if (!cancelled) {
+            setSoftAssistReady(false);
+            softAssistReadyRef.current = false;
+            onGreenSteadyRef.current = 0;
+          }
+        } finally {
+          busy = false;
+        }
+      })();
+    }, 400);
+
+    return () => {
+      cancelled = true;
+      clearInterval(timer);
+    };
+  }, [
+    permission?.granted,
+    isFocused,
+    isCapturing,
+    autoSnapEnabled,
+    analyzerOverride,
+  ]);
 
   // Subject-aware Guided lock: analyzer samples drive progress (never blind timers)
   useEffect(() => {
@@ -307,7 +429,10 @@ export const GuidedScanScreen: React.FC<{
         navigation.navigate('IntakeReview', {
           captures: finalCaptures,
           shapeMode,
+          identifySession: identifySessionRef.current,
         });
+        identifySessionRef.current = {};
+        setLiveIdentifyChip(null);
       }
     } catch (err: any) {
       console.warn('Capture error:', err);
@@ -593,6 +718,15 @@ export const GuidedScanScreen: React.FC<{
           </View>
         )}
 
+        {liveIdentifyChip && (
+          <View style={styles.liveIdentifyChip} testID="on-green-identify-chip">
+            <Sparkles color="#10B981" size={14} />
+            <Text style={styles.liveIdentifyChipText} numberOfLines={1}>
+              {liveIdentifyChip}
+            </Text>
+          </View>
+        )}
+
         {/* Viewfinder Target Reticle with Corner Brackets */}
         <View style={styles.viewfinderContainer}>
           <Animated.View
@@ -600,11 +734,15 @@ export const GuidedScanScreen: React.FC<{
               styles.reticle,
               getReticleStyle(),
               {
-                borderColor: lockReady || stabilityProgress > 0.7 ? '#10B981' : '#F59E0B',
+                borderColor:
+                  softAssistReady || lockReady || stabilityProgress > 0.7
+                    ? '#10B981'
+                    : '#F59E0B',
                 transform: [{ scale: pulseAnim }],
               },
             ]}
             testID="camera-reticle"
+            accessibilityState={{ selected: softAssistReady || lockReady }}
           >
             {/* High-contrast corner brackets */}
             <View style={[styles.cornerBracket, styles.bracketTopLeft]} />
@@ -906,6 +1044,26 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '500',
     flex: 1,
+  },
+  liveIdentifyChip: {
+    alignSelf: 'center',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    maxWidth: '88%',
+    marginTop: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 999,
+    backgroundColor: 'rgba(6, 78, 59, 0.92)',
+    borderWidth: 1,
+    borderColor: 'rgba(16, 185, 129, 0.55)',
+  },
+  liveIdentifyChipText: {
+    color: '#A7F3D0',
+    fontSize: 12,
+    fontWeight: '600',
+    flexShrink: 1,
   },
   viewfinderContainer: {
     flex: 1,

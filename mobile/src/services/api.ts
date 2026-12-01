@@ -203,6 +203,7 @@ export interface CollectionItem {
   purchase_price?: string | number | null;
   purchase_date?: string | null;
   notes?: string | null;
+  taxonomy_path?: string | null;
   intake_source?: string | null;
   auto_appraise?: boolean;
   photos: ItemPhoto[];
@@ -270,6 +271,14 @@ export interface VisionIdentifyCandidate {
   estimated_value_usd?: number;
   notes?: string;
   specifications?: Record<string, unknown>;
+  taxonomy_path?: string;
+  taxonomy_path_grounded?: boolean;
+  field_confidences?: Record<string, number>;
+  ai_confidence?: number;
+  card_game?: string;
+  set_name?: string;
+  set_code?: string;
+  card_number?: string;
 }
 
 export interface VisionIdentifyResponse {
@@ -277,6 +286,8 @@ export interface VisionIdentifyResponse {
   provider_used?: string;
   candidate?: VisionIdentifyCandidate;
   candidates?: VisionIdentifyCandidate[];
+  taxonomy_path?: string;
+  field_confidences?: Record<string, number>;
   warning?: string;
   provider_errors?: string[];
   verification_status?: string;

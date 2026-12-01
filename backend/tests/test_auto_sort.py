@@ -510,3 +510,94 @@ def test_auto_sort_remaining_categories_fallbacks_tasks_and_dispatch():
         assert paper_res2.sort_category == CollectionItem.SortCategory.PAPER
         assert paper_res2.sort_subcategory == "United States"
 
+
+@pytest.mark.django_db
+def test_taxonomy_path_branches_and_override(workspace):
+    from apps.catalog.taxonomy import MAIN_BARS, MAIN_CARDS, MAIN_COINS, MAIN_PAPER, seed_taxonomy
+
+    seed_taxonomy(force=True)
+
+    cases = [
+        (
+            CollectionItem(
+                workspace=workspace,
+                category=CollectionItem.Category.PAPER,
+                title="Utah Goldback 1",
+            ),
+            (MAIN_PAPER, "Goldback"),
+        ),
+        (
+            CollectionItem(
+                workspace=workspace,
+                category=CollectionItem.Category.PAPER,
+                title="Silverback Note",
+            ),
+            (MAIN_PAPER, "Silverback"),
+        ),
+        (
+            CollectionItem(
+                workspace=workspace,
+                category=CollectionItem.Category.FLIPPER,
+                title="Lincoln Cent in Flip",
+                country="USA",
+            ),
+            (MAIN_COINS, "Flip-2x2"),
+        ),
+        (
+            CollectionItem(
+                workspace=workspace,
+                category=CollectionItem.Category.CARD,
+                title="Frack Pack Silver",
+            ),
+            (MAIN_CARDS, "Frack"),
+        ),
+        (
+            CollectionItem(
+                workspace=workspace,
+                category=CollectionItem.Category.CARD,
+                title="2020 Topps Baseball Card",
+                year="2020",
+                attributes={"card_game": "baseball"},
+            ),
+            (MAIN_CARDS, "Trading", "Baseball"),
+        ),
+        (
+            CollectionItem(
+                workspace=workspace,
+                category=CollectionItem.Category.BAR,
+                title="Geiger Square Bar",
+                mint_or_refiner="Geiger",
+            ),
+            (MAIN_BARS, "Geiger Edelmetalle"),
+        ),
+        (
+            CollectionItem(
+                workspace=workspace,
+                category=CollectionItem.Category.COIN,
+                title="Mexican Libertad",
+                country="Mexico",
+            ),
+            (MAIN_COINS, "World", "Mexico"),
+        ),
+    ]
+    for item, expected_segs in cases:
+        res = classify_item_deterministic(item)
+        assert res.taxonomy_segments[: len(expected_segs)] == expected_segs, item.title
+
+    saved = CollectionItem.objects.create(
+        workspace=workspace,
+        category=CollectionItem.Category.PAPER,
+        title="Nevada Goldback",
+    )
+    assert classify_and_save_item(saved.id, use_ollama=False) is True
+    saved.refresh_from_db()
+    assert saved.taxonomy_path == f"{MAIN_PAPER}/Goldback"
+    assert saved.sort_category == CollectionItem.SortCategory.PAPER
+
+    saved.taxonomy_path = f"{MAIN_PAPER}/World/Canada"
+    saved.sort_override = True
+    saved.save(update_fields=["taxonomy_path", "sort_override", "updated_at"])
+    assert classify_and_save_item(saved.id, use_ollama=False) is False
+    saved.refresh_from_db()
+    assert saved.taxonomy_path == f"{MAIN_PAPER}/World/Canada"
+

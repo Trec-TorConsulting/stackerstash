@@ -923,3 +923,251 @@ def test_process_item_image_rect_cutout_keeps_art_band_not_text_panel_only():
         assert float(teal_mask.mean()) > 0.08
 
 
+def _synthetic_round_on_mat() -> Image.Image:
+    img = _carbon_fiber_mat(640, 640)
+    draw = ImageDraw.Draw(img)
+    draw.ellipse((150, 150, 490, 490), fill=(198, 200, 206), outline=(120, 122, 128), width=5)
+    draw.ellipse((180, 180, 460, 460), outline=(160, 162, 168), width=2)
+    return img
+
+
+def _synthetic_goldback_on_mat() -> Image.Image:
+    img = _carbon_fiber_mat(900, 700)
+    draw = ImageDraw.Draw(img)
+    draw.rounded_rectangle((160, 180, 740, 520), radius=8, fill=(214, 186, 120), outline=(120, 90, 40), width=3)
+    draw.rectangle((200, 220, 700, 280), fill=(190, 160, 90))
+    return img
+
+
+def _synthetic_frack_with_metal_window() -> Image.Image:
+    """Portrait Frack-style pack with a centered metallic insert window."""
+    img = _carbon_fiber_mat(520, 780)
+    draw = ImageDraw.Draw(img)
+    draw.rounded_rectangle((90, 70, 430, 710), radius=18, fill=(32, 36, 48), outline=(90, 96, 110), width=3)
+    draw.rectangle((120, 110, 400, 170), fill=(240, 242, 246))
+    # Metal window — must survive outer-face cutout
+    draw.rectangle((150, 280, 370, 500), fill=(185, 190, 198), outline=(110, 115, 125), width=2)
+    draw.ellipse((200, 330, 320, 450), fill=(210, 214, 220))
+    return img
+
+
+def _synthetic_geiger_bar_with_corner_stamps() -> Image.Image:
+    img = _carbon_fiber_mat(700, 900)
+    draw = ImageDraw.Draw(img)
+    draw.rounded_rectangle((210, 120, 490, 780), radius=16, fill=(220, 222, 228), outline=(140, 144, 150), width=3)
+    # Corner brand stamps near bar corners (must remain inside opaque bbox)
+    draw.rectangle((220, 130, 280, 175), fill=(40, 42, 48))
+    draw.rectangle((420, 725, 480, 770), fill=(40, 42, 48))
+    # Inner logo (must not become the sole crop)
+    draw.rectangle((300, 400, 400, 500), fill=(90, 92, 98))
+    return img
+
+
+def _synthetic_psa_card_slab() -> Image.Image:
+    img = _carbon_fiber_mat(520, 800)
+    draw = ImageDraw.Draw(img)
+    draw.rounded_rectangle((120, 60, 400, 740), radius=12, fill=(55, 58, 66), outline=(120, 124, 132), width=3)
+    draw.rectangle((140, 80, 380, 180), fill=(245, 246, 248))
+    draw.rectangle((150, 220, 370, 560), fill=(40, 120, 90))
+    return img
+
+
+def test_cutout_matrix_raw_round_coinsnap_full_rim_no_desk():
+    from apps.catalog.image_processing import _cutout_has_clean_transparent_margin
+
+    img = _synthetic_round_on_mat()
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+    proc_bytes, w, h, ext = process_item_image(
+        buf.getvalue(), clean_cutout=True, enhance=False, shape_hint="coin"
+    )
+    assert ext == "png"
+    assert w == h
+    with Image.open(io.BytesIO(proc_bytes)) as opened:
+        assert opened.mode == "RGBA"
+        assert _cutout_has_clean_transparent_margin(opened)
+        arr = np.array(opened)
+        assert arr[0, 0, 3] == 0
+        assert arr[h // 2, w // 2, 3] == 255
+        # Rim annulus near edge of circular subject should retain some opacity
+        r = min(w, h) // 2 - 4
+        yy, xx = np.ogrid[:h, :w]
+        dist = np.sqrt((yy - h / 2) ** 2 + (xx - w / 2) ** 2)
+        rim = (dist > r * 0.82) & (dist < r * 0.98)
+        assert float((arr[:, :, 3][rim] > 200).mean()) > 0.15
+
+
+def test_cutout_matrix_goldback_silverback_note_no_mat_leak():
+    from apps.catalog.image_processing import _cutout_has_clean_transparent_margin
+
+    for builder in (_synthetic_goldback_on_mat,):
+        img = builder()
+        # Silverback: cooler gray-green note on same mat
+        if builder is _synthetic_goldback_on_mat:
+            pass
+        buf = io.BytesIO()
+        img.save(buf, format="PNG")
+        proc_bytes, w, h, ext = process_item_image(
+            buf.getvalue(), clean_cutout=True, enhance=False, shape_hint="note"
+        )
+        assert ext == "png"
+        with Image.open(io.BytesIO(proc_bytes)) as opened:
+            assert opened.mode == "RGBA"
+            assert _cutout_has_clean_transparent_margin(opened)
+            arr = np.array(opened)
+            assert arr[0, 0, 3] == 0
+            assert arr[h // 2, w // 2, 3] > 200
+
+    silver = _carbon_fiber_mat(900, 700)
+    draw = ImageDraw.Draw(silver)
+    draw.rounded_rectangle((160, 180, 740, 520), radius=8, fill=(180, 190, 195), outline=(90, 100, 110), width=3)
+    buf = io.BytesIO()
+    silver.save(buf, format="PNG")
+    proc_bytes, w, h, ext = process_item_image(
+        buf.getvalue(), clean_cutout=True, enhance=False, shape_hint="note"
+    )
+    with Image.open(io.BytesIO(proc_bytes)) as opened:
+        assert _cutout_has_clean_transparent_margin(opened)
+        assert np.array(opened)[0, 0, 3] == 0
+
+
+def test_cutout_matrix_frack_keeps_metal_window():
+    img = _synthetic_frack_with_metal_window()
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+    proc_bytes, w, h, ext = process_item_image(
+        buf.getvalue(), clean_cutout=True, enhance=False, shape_hint="rect"
+    )
+    assert ext == "png"
+    assert h > w
+    with Image.open(io.BytesIO(proc_bytes)) as opened:
+        arr = np.array(opened)
+        assert arr[0, 0, 3] == 0
+        opaque = arr[:, :, 3] > 200
+        ys, xs = np.where(opaque)
+        assert len(ys) > 0
+        # Sample center of opaque bbox — metal window (cool gray) should be present
+        cy, cx = int(ys.mean()), int(xs.mean())
+        assert opaque[cy, cx]
+        metalish = (
+            (arr[:, :, 0] > 150)
+            & (arr[:, :, 1] > 150)
+            & (arr[:, :, 2] > 150)
+            & opaque
+        )
+        assert float(metalish.mean()) > 0.02
+
+
+def test_cutout_matrix_flip_2x2_coin_primary():
+    img = _carbon_fiber_mat(600, 600)
+    draw = ImageDraw.Draw(img)
+    # Square 2x2 cardboard with circular coin window
+    draw.rectangle((120, 120, 480, 480), fill=(210, 200, 170), outline=(120, 100, 70), width=3)
+    draw.ellipse((180, 180, 420, 420), fill=(200, 202, 208), outline=(110, 112, 118), width=3)
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+    proc_bytes, w, h, ext = process_item_image(
+        buf.getvalue(), clean_cutout=True, enhance=False, shape_hint="coin"
+    )
+    assert ext == "png"
+    assert abs(w - h) <= 8
+    with Image.open(io.BytesIO(proc_bytes)) as opened:
+        arr = np.array(opened)
+        assert arr[0, 0, 3] == 0
+        assert arr[h // 2, w // 2, 3] == 255
+
+
+def test_cutout_matrix_geiger_bar_keeps_corner_stamps():
+    img = _synthetic_geiger_bar_with_corner_stamps()
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+    proc_bytes, w, h, ext = process_item_image(
+        buf.getvalue(), clean_cutout=True, enhance=False, shape_hint="bar"
+    )
+    assert ext == "png"
+    with Image.open(io.BytesIO(proc_bytes)) as opened:
+        arr = np.array(opened)
+        opaque = arr[:, :, 3] > 200
+        # Dark stamp pixels should appear inside the opaque subject
+        dark = (arr[:, :, 0] < 70) & (arr[:, :, 1] < 70) & (arr[:, :, 2] < 70) & opaque
+        assert float(dark.mean()) > 0.001
+        assert arr[0, 0, 3] == 0
+
+
+def test_cutout_matrix_graded_card_slab_no_coin_split_hint():
+    """PSA-style holder uses rect isolation — dual coin split is a separate API guard."""
+    img = _synthetic_psa_card_slab()
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+    proc_bytes, w, h, ext = process_item_image(
+        buf.getvalue(), clean_cutout=True, enhance=False, shape_hint="rect"
+    )
+    assert ext == "png"
+    assert h > w
+    with Image.open(io.BytesIO(proc_bytes)) as opened:
+        arr = np.array(opened)
+        assert arr[0, 0, 3] == 0
+        assert arr[h // 2, w // 2, 3] > 200
+
+
+def test_item_shape_hint_taxonomy_and_card_slab_guards(db):
+    from apps.accounts.models import User, Workspace
+    from apps.catalog.api import _item_shape_hint, _should_split_graded_slab_photos
+    from apps.catalog.models import CollectionItem, ItemPhoto
+
+    user = User.objects.create_user(email="cutout@example.com", password="pw")
+    ws = Workspace.objects.create(name="Cut", slug="cut", owner=user)
+
+    flip = CollectionItem.objects.create(
+        workspace=ws,
+        category=CollectionItem.Category.FLIPPER,
+        title="Cent in 2x2",
+        taxonomy_path="Coins/Flip-2x2",
+    )
+    assert _item_shape_hint(flip, ItemPhoto.Label.OBVERSE) == "coin"
+
+    gold = CollectionItem.objects.create(
+        workspace=ws,
+        category=CollectionItem.Category.PAPER,
+        title="Utah",
+        taxonomy_path="Paper Currency/Goldback",
+    )
+    assert _item_shape_hint(gold, ItemPhoto.Label.OBVERSE) == "note"
+
+    frack = CollectionItem.objects.create(
+        workspace=ws,
+        category=CollectionItem.Category.CARD,
+        title="Frack Pack",
+        taxonomy_path="Trading Cards/Frack",
+    )
+    assert _item_shape_hint(frack, ItemPhoto.Label.OBVERSE) == "rect"
+    assert (
+        _should_split_graded_slab_photos(frack, ItemPhoto.Label.OBVERSE, do_clean_cutout=True)
+        is False
+    )
+
+    psa = CollectionItem.objects.create(
+        workspace=ws,
+        category=CollectionItem.Category.SLAB,
+        title="PSA 10 Charizard",
+        grading_service=CollectionItem.GradingService.PSA,
+    )
+    assert _item_shape_hint(psa, ItemPhoto.Label.OBVERSE) == "rect"
+    assert (
+        _should_split_graded_slab_photos(psa, ItemPhoto.Label.OBVERSE, do_clean_cutout=True)
+        is False
+    )
+
+    ngc = CollectionItem.objects.create(
+        workspace=ws,
+        category=CollectionItem.Category.SLAB,
+        title="NGC MS70 Eagle",
+        grading_service=CollectionItem.GradingService.NGC,
+    )
+    assert _item_shape_hint(ngc, ItemPhoto.Label.OBVERSE) == "slab"
+    assert (
+        _should_split_graded_slab_photos(ngc, ItemPhoto.Label.OBVERSE, do_clean_cutout=True)
+        is True
+    )
+
+

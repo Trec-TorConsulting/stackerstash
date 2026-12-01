@@ -172,7 +172,54 @@ def _normalize_candidate(raw: dict[str, Any], barcode_hint: str | None = None) -
     }
     from apps.catalog.goldback import normalize_goldback_candidate
 
-    return normalize_goldback_candidate(candidate)
+    candidate = normalize_goldback_candidate(candidate)
+    base_conf = float(candidate.get("ai_confidence") or 0.0)
+    raw_fc = raw.get("field_confidences") if isinstance(raw.get("field_confidences"), dict) else {}
+    field_confidences: dict[str, float] = {}
+    for key, value in candidate.items():
+        if key in ("field_confidences", "notes") or value in (None, "", [], {}, 0, 0.0):
+            continue
+        if key in raw_fc:
+            try:
+                field_confidences[key] = float(raw_fc[key])
+                continue
+            except (TypeError, ValueError):
+                pass
+        # Cert / barcode style fields from OCR or hint get high confidence
+        if key in ("cert_number", "serial_number", "grading_service", "grade") and value:
+            field_confidences[key] = max(base_conf, 0.9 if barcode_hint or raw.get(key) else base_conf)
+        else:
+            field_confidences[key] = base_conf
+    candidate["field_confidences"] = field_confidences
+    return candidate
+
+
+def _enrich_identify_taxonomy(candidate: dict[str, Any], *, grounded: bool) -> dict[str, Any]:
+    """Attach suggested taxonomy_path (and optionally grow nodes when grounded)."""
+    from apps.catalog.auto_sort import taxonomy_segments_from_candidate
+    from apps.catalog.taxonomy import ensure_path, path_join, seed_taxonomy
+
+    try:
+        seed_taxonomy()
+    except Exception:
+        pass
+    segments = list(taxonomy_segments_from_candidate(candidate))
+    if not segments:
+        candidate.setdefault("taxonomy_path", "")
+        candidate.setdefault("taxonomy_path_grounded", False)
+        return candidate
+    suggested = path_join(*segments)
+    node = ensure_path(segments, grounded=bool(grounded))
+    if node is not None:
+        candidate["taxonomy_path"] = node.path
+        candidate["taxonomy_path_grounded"] = True
+    else:
+        candidate["taxonomy_path"] = suggested
+        candidate["taxonomy_path_grounded"] = False
+    fc = dict(candidate.get("field_confidences") or {})
+    fc["taxonomy_path"] = float(candidate.get("ai_confidence") or 0.0) if grounded else 0.35
+    candidate["field_confidences"] = fc
+    return candidate
 
 
 def _sanitize_error_message(message: str) -> str:
@@ -904,6 +951,12 @@ def _record_vision_success(
     cache_result: bool = True,
 ) -> dict[str, Any]:
     candidate = _normalize_candidate(res["parsed"], barcode_hint)
+    grounded = bool(
+        barcode_hint
+        or str(candidate.get("cert_number") or "").strip()
+        or float(candidate.get("ai_confidence") or 0.0) >= 0.55
+    )
+    candidate = _enrich_identify_taxonomy(candidate, grounded=grounded)
     if cache_result and provider_used not in ("MANUAL", "CACHE"):
         try:
             from apps.vision.cache import store_image_cache
@@ -925,6 +978,8 @@ def _record_vision_success(
         "job_id": str(job.id),
         "provider_used": provider_used,
         "candidate": candidate,
+        "taxonomy_path": candidate.get("taxonomy_path") or "",
+        "field_confidences": candidate.get("field_confidences") or {},
         "warning": warning,
         "verification_status": verification_status,
         "verification_warnings": verification_warnings,

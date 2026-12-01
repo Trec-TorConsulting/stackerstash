@@ -8,9 +8,14 @@ import {
   computeSharpnessScore,
   evaluateFrameMetrics,
   type DetectedShape,
+  type FrameMetricsResult,
 } from './cameraMetrics';
 import { preferOuterCardBox, type GuidedFrameSample, type ScanShapeMode, type SubjectBox } from './guidedLock';
 import { emptyGuidedSample } from './guidedAnalyzer';
+import {
+  evaluateSoftAssistReadiness,
+  type SoftAssistReadiness,
+} from './softAssistReadiness';
 
 function base64ToUint8Array(base64: string): Uint8Array {
   const clean = base64.replace(/^data:image\/\w+;base64,/, '');
@@ -146,4 +151,32 @@ export function analyzeJpegBase64ToGuidedSample(
     },
     luma,
   };
+}
+
+/**
+ * Soft-assist readiness from a downscaled still (always-on; independent of Guided autosnap).
+ */
+export function analyzeJpegBase64ToSoftAssist(
+  base64: string,
+  prevLuma: Float32Array | null = null
+): { readiness: SoftAssistReadiness; metrics: FrameMetricsResult; luma: Float32Array } {
+  const decoded = decodeJpeg(base64ToUint8Array(base64), { useTArray: true });
+  const sampleW = 160;
+  const sampleH = 120;
+  const { rgba, luma } = downsampleRgba(
+    decoded.data as Uint8Array,
+    decoded.width,
+    decoded.height,
+    sampleW,
+    sampleH
+  );
+  const metrics = evaluateFrameMetrics(luma, prevLuma, sampleW, sampleH, 1, rgba);
+  const readiness = evaluateSoftAssistReadiness({
+    hasSubject: metrics.hasSubject,
+    framingState: metrics.framingState,
+    hasGlare: metrics.hasGlare,
+    meanLuma: metrics.meanLuma,
+    isSharp: Math.max(metrics.meanEdge, metrics.innerEdge * 0.75) >= 4.5,
+  });
+  return { readiness, metrics, luma };
 }

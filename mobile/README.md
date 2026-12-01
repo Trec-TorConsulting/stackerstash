@@ -7,16 +7,18 @@ Native companion and full collection client for **Stackers Stash**, built with *
 ## Features
 
 - **CoinSnap-Style Native Camera Viewfinder:**
-  - Real-time top-down shape contour detection with adaptive reticles for **Coins/Rounds** (circles), **Banknotes/Goldbacks** (elongated rectangles), **Slabs/Bars**, and **Trading Cards**.
-  - Subject-aware Guided auto-snap (lock gates for presence, shape, framing, sharpness, steadiness, exposure — not a blind timer).
+  - Real-time top-down shape contour detection with adaptive reticles for **Coins/Rounds** (circles), **Banknotes/Goldbacks/Silverbacks** (elongated rectangles), **Slabs/Bars**, **Trading Cards / Frack**, and **Flip/2x2**.
+  - Soft-assist (always-on): green reticle + rising-edge haptic when subject/center/sharp/lit are ready — **does not require Guided** and never blocks the manual shutter.
+  - On-green piece ID: after a short steady-green window, a downscaled still hits `/vision/identify` and shows an optional candidate chip (shutter still works anytime).
+  - Subject-aware Guided auto-snap (lock gates for presence, shape, framing, sharpness, steadiness, exposure — not a blind timer). Guided / Auto-Snap perfection remains deferred.
   - Live subject overlay + torch suggestion when the preview is too dark (torch stays opt-in for foil cards).
   - Tactile native haptic feedback (`expo-haptics`).
   - Torch / flashlight toggle and hardware camera mode controls.
-  - Guided two-sided intake flow (**Front/Obverse** $\rightarrow$ **Back/Reverse**).
+  - Guided two-sided intake flow (**Front/Obverse** $\rightarrow$ **Back/Reverse**) with best-of-both merge prefill and editable taxonomy path.
 - **AI Smart Attribution & Intake Staging:**
-  - Fast client-side review before vault ingestion.
+  - Fast client-side review before vault ingestion (identify never auto-creates vault items).
   - Multi-image multipart upload to `/catalog/items/<id>/photos`.
-  - Machine vision recognition integration via `/vision/identify`.
+  - Machine vision recognition integration via `/vision/identify` (taxonomy path + field confidences).
 - **API-First Integration:**
   - Direct communication with the Django REST API backend (`/auth/...`, `/catalog/...`, `/analytics/...`, `/valuation/...`).
   - Hardware-backed session persistence via iOS Keychain / Android Keystore (`expo-secure-store`).
@@ -82,7 +84,7 @@ When running on your iPhone, `localhost:8000` refers to the phone itself. To con
 
 Expo Camera SDK 58 does **not** expose a continuous preview frame-processor API. Guided mode uses a pluggable analyzer (`mobile/src/scan/guidedAnalyzer.ts`) plus an interim **silent stills** prototype (`guidedPreviewAnalysis.ts` + shared `cameraMetrics.ts`):
 
-- **Default runtime:** while Guided is on, the screen takes low-res stills (~2 Hz, `shutterSound: false`) and runs saliency/shape metrics → lock samples. Empty desks do not blind-fire; manual shutter always works.
+- **Soft-assist runtime:** always-on low-res stills (~2.5 Hz when Guided is off) feed `softAssistReadiness` (subject/center/sharp/lit). Guided autosnap still uses ~2 Hz stills for lock samples when enabled. Empty desks do not blind-fire; manual shutter always works.
 - **Tests / Vision bridge:** inject samples via `analyzer.pushSample` / `setSampleProvider`, or pass an `analyzer` prop into `GuidedScanScreen` (skips the stills loop).
 - **Native Vision / Vision Camera:** a true frame-processor module remains the preferred long-term path; rebuild the custom dev client if you add one — Expo Go will not pick up new native code:
 

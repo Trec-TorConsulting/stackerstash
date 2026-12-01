@@ -365,6 +365,8 @@ export interface CollectionItem {
   sort_subcategory?: string;
   sort_override?: boolean;
   sort_updated_at?: string | null;
+  taxonomy_path?: string;
+  taxonomy_node_id?: string | null;
   is_graded?: boolean;
   is_card_item?: boolean;
   card_game?: string;
@@ -529,12 +531,17 @@ export interface VisionCandidate {
   estimated_value_usd: number;
   ai_confidence: number;
   notes: string;
+  taxonomy_path?: string;
+  taxonomy_path_grounded?: boolean;
+  field_confidences?: Record<string, number>;
 }
 
 export interface VisionIdentifyResponse {
   job_id: string;
   provider_used: string;
   candidate: VisionCandidate;
+  taxonomy_path?: string;
+  field_confidences?: Record<string, number>;
   warning: string | null;
   verification_status?: "VERIFIED" | "FLAGGED" | string;
   verification_warnings?: string[];

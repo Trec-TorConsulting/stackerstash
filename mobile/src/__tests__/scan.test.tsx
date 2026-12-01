@@ -508,6 +508,21 @@ describe('Scan Section Tests', () => {
       });
     });
 
+    it('manual shutter stays enabled regardless of soft-assist / lock state', async () => {
+      render(
+        <NavigationContainer>
+          <GuidedScanScreen navigation={mockNavigation} />
+        </NavigationContainer>
+      );
+
+      await waitFor(() => {
+        expect(screen.getByTestId('camera-shutter-btn')).toBeTruthy();
+      });
+      const shutter = screen.getByTestId('camera-shutter-btn');
+      // Soft-assist / Guided readiness must never disable shutter (only isCapturing does).
+      expect(shutter.props.accessibilityState?.disabled ?? shutter.props.disabled).toBeFalsy();
+    });
+
     it('clears mid-capture state when resetToken changes', async () => {
       const ResetHost: React.FC = () => {
         const [resetToken, setResetToken] = React.useState<number | undefined>(undefined);
