@@ -829,6 +829,55 @@ def test_detect_card_rectangle_prefers_outer_portrait_over_inner_panel():
     assert rw * rh > 400 * 500 * 0.7  # near full card area, not text panel only
 
 
+def _synthetic_slab_with_inner_coin_window() -> Image.Image:
+    """Tall grading slab with a high-contrast near-square inner coin window."""
+    desk = _carbon_fiber_mat(720, 1100)
+    draw = ImageDraw.Draw(desk)
+    ox, oy, ow, oh = 180, 90, 360, 900
+    draw.rounded_rectangle(
+        (ox, oy, ox + ow, oy + oh),
+        radius=22,
+        fill=(236, 238, 242),
+        outline=(170, 178, 188),
+        width=4,
+    )
+    draw.rectangle((ox + 22, oy + 36, ox + ow - 22, oy + 170), fill=(250, 250, 252), outline=(35, 35, 40), width=2)
+    wx, wy, ww = ox + 48, oy + 310, 264
+    draw.rectangle((wx, wy, wx + ww, wy + ww), fill=(255, 255, 255), outline=(18, 18, 22), width=5)
+    cx, cy, r = wx + ww // 2, wy + ww // 2, 102
+    draw.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(168, 168, 174), outline=(45, 45, 50), width=3)
+    return desk
+
+
+def test_detect_card_rectangle_slab_hint_prefers_outer_holder_not_coin_window():
+    from apps.catalog.image_processing import _oriented_rect_wh
+
+    img = _synthetic_slab_with_inner_coin_window()
+    rect = detect_card_rectangle(img, shape_hint="slab")
+    assert rect is not None
+    _cx, _cy, rw, rh, ang = rect
+    eff_w, eff_h = _oriented_rect_wh(rw, rh, ang)
+    ratio = min(eff_w, eff_h) / max(eff_w, eff_h)
+    assert eff_h >= eff_w * 0.95
+    assert ratio <= 0.72  # full holder, not ~1:1 coin window
+    assert rw * rh > 300 * 700 * 0.55
+
+
+def test_process_item_image_slab_cutout_keeps_tall_holder():
+    img = _synthetic_slab_with_inner_coin_window()
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+    proc_bytes, w, h, ext = process_item_image(
+        buf.getvalue(),
+        clean_cutout=True,
+        enhance=False,
+        shape_hint="slab",
+    )
+    assert ext == "png"
+    assert h > w
+    assert w / h <= 0.75
+
+
 def test_process_item_image_rect_cutout_keeps_art_band_not_text_panel_only():
     img = _synthetic_pokemon_style_card_with_inner_panel()
     buf = io.BytesIO()

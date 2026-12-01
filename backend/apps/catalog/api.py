@@ -1208,19 +1208,32 @@ _RECTANGULAR_DOCUMENT_LABELS = frozenset(
     {ItemPhoto.Label.RECEIPT, ItemPhoto.Label.SLAB_LABEL, ItemPhoto.Label.ASSAY}
 )
 
+_PAPER_GRADING_SERVICES = frozenset(
+    {
+        CollectionItem.GradingService.PMG,
+        CollectionItem.GradingService.PCGS_BANKNOTE,
+    }
+)
+
 
 def _item_shape_hint(item: CollectionItem, label: str) -> str | None:
-    """Return 'bar', 'note', 'rect', or 'coin' so cropping/masking snaps cleanly to item edges."""
+    """Return 'bar', 'note', 'rect', 'slab', or 'coin' so cropping/masking snaps cleanly to item edges."""
     if label in _RECTANGULAR_DOCUMENT_LABELS:
         return None
     if item.category == CollectionItem.Category.BAR:
         return "bar"
     if item.is_card_item:
         return "rect"
-    if item.category == CollectionItem.Category.PAPER or item.grading_service in (
-        CollectionItem.GradingService.PMG,
-        CollectionItem.GradingService.PCGS_BANKNOTE,
+    # Coin slab services (NGC/PCGS/ICG/…) win over a mistaken PAPER category — never note-crop holders.
+    if (
+        item.category == CollectionItem.Category.SLAB
+        or (
+            item.grading_service not in ("", CollectionItem.GradingService.NONE)
+            and item.grading_service not in _PAPER_GRADING_SERVICES
+        )
     ):
+        return "slab"
+    if item.category == CollectionItem.Category.PAPER or item.grading_service in _PAPER_GRADING_SERVICES:
         return "note"
     # Front/Back consistency & CoA/Assay pre-check: never crop an assay card or proof set as a bare coin
     card_text = f"{item.title} {item.notes}".lower()
@@ -1231,11 +1244,6 @@ def _item_shape_hint(item: CollectionItem, label: str) -> str | None:
         aspect = max(sibling.width, sibling.height) / max(1, min(sibling.width, sibling.height))
         if aspect >= 1.25:
             return "rect"
-    if (
-        item.category == CollectionItem.Category.SLAB
-        or item.grading_service != CollectionItem.GradingService.NONE
-    ):
-        return "rect"
     if (
         item.category in (CollectionItem.Category.COIN, CollectionItem.Category.ROUND)
         and item.grading_service == CollectionItem.GradingService.NONE
