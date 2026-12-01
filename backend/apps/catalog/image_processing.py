@@ -509,10 +509,20 @@ def detect_coin_in_slab(rgba: Image.Image) -> tuple[int, int, int] | None:
         if annulus_grad > 1.0 and core_grad > annulus_grad * 1.25:
             relief_ratio_bonus = min(36.0, (core_grad / annulus_grad - 1.0) * 28.0)
 
+        # Prefer coin-sized radii (~22–34% of slab width). Tiny device circles and
+        # oversized gasket rings both score poorly vs CoinSnap full-rim crops.
+        r_frac = r_s / max(1.0, float(sw))
+        size_bonus = 0.0
+        if 0.18 <= r_frac <= 0.36:
+            size_bonus = 42.0 - abs(r_frac - 0.27) * 120.0
+        else:
+            size_bonus = -abs(r_frac - 0.27) * 160.0
+
         score = (
             aligned_cov * 1.8
             + min(24.0, core_grad * 0.25)
             + relief_ratio_bonus
+            + size_bonus
             - horiz_err * 95.0
         )
         if score > best_score:
@@ -2183,33 +2193,11 @@ def process_item_image(
                     rgba, used_gc = _remove_background_grabcut_guarded(img)
                     img = _crop_to_subject(rgba) if used_gc else rgba
             elif shape_hint in ("slab", "rect"):
-                # CoinSnap-style: prefer perspective quad corners for flat holders, then outer rect.
-                # Reject quads that look like the inner coin window (near-square).
-                corners = detect_quadrilateral_corners(img) if shape_hint == "slab" else None
-                use_corners = False
-                if corners is not None:
-                    tl, tr, br, bl = corners
-                    quad_w = float(max(np.linalg.norm(tr - tl), np.linalg.norm(br - bl)))
-                    quad_h = float(max(np.linalg.norm(bl - tl), np.linalg.norm(br - tr)))
-                    q_ratio = min(quad_w, quad_h) / max(1.0, max(quad_w, quad_h))
-                    use_corners = q_ratio <= 0.82 and quad_h >= quad_w * 0.95
-                if use_corners and corners is not None:
-                    img = extract_deskewed_note_cutout(img.convert("RGBA"), corners)
-                elif card_rect is not None:
-                    img = extract_rectangular_cutout(img.convert("RGBA"), card_rect, corner_ratio=0.04)
-                else:
-                    # No outer card candidate survived priors — prefer GrabCut over a clipped inset
-                    rgba, used_gc = _remove_background_grabcut_guarded(img)
-                    if used_gc:
-                        rect = detect_rectangular_subject(rgba)
-                        if rect is not None:
-                            img = extract_rectangular_cutout(
-                                rgba, rect, corner_ratio=_RECT_CORNER_RATIOS.get(shape_hint, 0.04)
-                            )
-                        else:
-                            img = _crop_to_subject(rgba)
-                    else:
-                        img = rgba
+                img = _isolate_rectangular_holder(
+                    img,
+                    shape_hint=shape_hint,
+                    card_rect=card_rect,
+                )
             else:
                 circle = detect_circular_coin(img)
                 if circle is not None and (card_rect is None or not _is_embedded_coin_in_card(img, circle)):
@@ -2269,6 +2257,549 @@ def process_item_image(
         return _encode_processed_image(img, orig_format=orig_format, force_png=clean_cutout)
 
 
+def _quad_looks_like_slab_holder(
+    corners: np.ndarray, image_size: tuple[int, int]
+) -> bool:
+    """True when a detected quad matches a graded-holder silhouette (tall / not near-square)."""
+    tl, tr, br, bl = corners
+    quad_w = float(max(np.linalg.norm(tr - tl), np.linalg.norm(br - bl)))
+    quad_h = float(max(np.linalg.norm(bl - tl), np.linalg.norm(br - tr)))
+    if quad_w < 40 or quad_h < 40:
+        return False
+    q_ratio = min(quad_w, quad_h) / max(1.0, max(quad_w, quad_h))
+    # Portrait holders and mild perspective trapezoids; reject near-square coin windows.
+    if q_ratio > 0.86:
+        return False
+    # Graded slabs are portrait — reject landscape bands (hologram / label strips).
+    if quad_h < quad_w * 1.12:
+        return False
+    img_w, img_h = float(image_size[0]), float(image_size[1])
+    img_area = max(1.0, img_w * img_h)
+    quad_area = quad_w * quad_h
+    if quad_area < 0.12 * img_area:
+        return False
+    # Reject near-full-frame quads (image border mistaken for holder edge).
+    if quad_w >= 0.92 * img_w and quad_h >= 0.92 * img_h:
+        return False
+    margin = 0.035
+    near_border = 0
+    for pt in (tl, tr, br, bl):
+        if (
+            float(pt[0]) <= margin * img_w
+            or float(pt[0]) >= (1.0 - margin) * img_w
+            or float(pt[1]) <= margin * img_h
+            or float(pt[1]) >= (1.0 - margin) * img_h
+        ):
+            near_border += 1
+    if near_border >= 4:
+        return False
+    return True
+
+
+def _cutout_has_clean_transparent_margin(rgba: Image.Image, *, max_edge_opaque: float = 0.18) -> bool:
+    """Reject 'cutouts' that still contain opaque desk pixels along the frame edge."""
+    arr = np.array(rgba.convert("RGBA"))
+    if arr.ndim != 3 or arr.shape[2] < 4:
+        return False
+    h, w = arr.shape[:2]
+    if h < 16 or w < 16:
+        return False
+    edge = np.concatenate(
+        [
+            arr[0, :, 3],
+            arr[-1, :, 3],
+            arr[:, 0, 3],
+            arr[:, -1, 3],
+        ]
+    )
+    return float((edge > 200).mean()) <= max_edge_opaque
+
+
+def _corners_from_alpha_mask(rgba: Image.Image) -> np.ndarray | None:
+    """Fit an ordered TL/TR/BR/BL quad to the opaque subject silhouette."""
+    arr = np.array(rgba.convert("RGBA"))
+    alpha = (arr[:, :, 3] > 24).astype(np.uint8) * 255
+    if int(alpha.sum()) < 500 * 255:
+        return None
+    h, w = alpha.shape
+    # Close small holes from glare/holes in clear plastic.
+    k = max(3, int(min(h, w) * 0.012) | 1)
+    alpha = cv2.morphologyEx(alpha, cv2.MORPH_CLOSE, np.ones((k, k), np.uint8))
+    cnts, _ = cv2.findContours(alpha, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    if not cnts:
+        return None
+    cnt = max(cnts, key=cv2.contourArea)
+    area = float(cv2.contourArea(cnt))
+    if area < 0.08 * float(w * h):
+        return None
+    peri = cv2.arcLength(cnt, True)
+    approx = cv2.approxPolyDP(cnt, 0.02 * peri, True)
+    if len(approx) == 4 and cv2.isContourConvex(approx):
+        return _order_quad_points(approx.reshape(4, 2).astype(np.float32))
+    # Fall back to min-area rect corners (handles rounded slab edges).
+    rect = cv2.minAreaRect(cnt)
+    box = cv2.boxPoints(rect).astype(np.float32)
+    return _order_quad_points(box)
+
+
+def _desk_texture_in_corners(rgba: Image.Image) -> bool:
+    """True when corner patches look like a woven/textured desk still inside the cutout."""
+    arr = np.array(rgba.convert("RGBA"))
+    h, w = arr.shape[:2]
+    bw, bh = max(8, w // 8), max(8, h // 8)
+    patches = [
+        arr[0:bh, 0:bw],
+        arr[0:bh, w - bw : w],
+        arr[h - bh : h, 0:bw],
+        arr[h - bh : h, w - bw : w],
+    ]
+    textured = 0
+    for patch in patches:
+        opaque = patch[:, :, 3] > 200
+        if float(opaque.mean()) < 0.35:
+            continue
+        gray = cv2.cvtColor(patch[:, :, :3], cv2.COLOR_RGB2GRAY).astype(np.float32)
+        lap = cv2.Laplacian(gray, cv2.CV_32F)
+        # Ribbed mats show high mid-frequency energy in opaque corners.
+        if float(np.std(lap[opaque])) > 12.0 and float(np.mean(gray[opaque])) < 90.0:
+            textured += 1
+    return textured >= 2
+
+
+def _isolate_rectangular_holder(
+    img: Image.Image,
+    *,
+    shape_hint: str,
+    card_rect: tuple[float, float, float, float, float] | None = None,
+) -> Image.Image:
+    """
+    Isolate a flat rectangular holder (slab/card) with transparent outside.
+    Prefers perspective deskew of a true holder quad, then GrabCut + mask deskew.
+    """
+    src = img.convert("RGB")
+    rgba_src = img.convert("RGBA")
+
+    def _finalize_holder(cut: Image.Image) -> Image.Image | None:
+        if not _cutout_has_clean_transparent_margin(cut):
+            return None
+        if shape_hint == "slab" and _desk_texture_in_corners(cut):
+            return None
+        return cut
+
+    if shape_hint == "slab":
+        corners = detect_quadrilateral_corners(src)
+        if corners is not None and _quad_looks_like_slab_holder(corners, src.size):
+            cut = _finalize_holder(extract_deskewed_note_cutout(rgba_src, corners))
+            if cut is not None:
+                return cut
+
+    if card_rect is None:
+        card_rect = detect_card_rectangle(src, shape_hint=shape_hint)
+
+    if card_rect is not None:
+        cut = _finalize_holder(
+            extract_rectangular_cutout(rgba_src, card_rect, corner_ratio=0.04)
+        )
+        if cut is not None:
+            return cut
+
+    rgba, used_gc = _remove_background_grabcut_guarded(src)
+    if used_gc:
+        # Prefer corners from the GrabCut silhouette — works on angled phone shots
+        # where edge detectors latch onto the photo border instead of the holder.
+        mask_corners = _corners_from_alpha_mask(rgba) if shape_hint == "slab" else None
+        if mask_corners is not None and _quad_looks_like_slab_holder(mask_corners, rgba.size):
+            cut = _finalize_holder(extract_deskewed_note_cutout(rgba, mask_corners))
+            if cut is not None:
+                return cut
+        corners = detect_quadrilateral_corners(rgba) if shape_hint == "slab" else None
+        if corners is not None and _quad_looks_like_slab_holder(corners, rgba.size):
+            cut = _finalize_holder(extract_deskewed_note_cutout(rgba, corners))
+            if cut is not None:
+                return cut
+        rect = detect_card_rectangle(rgba, shape_hint=shape_hint) or detect_rectangular_subject(rgba)
+        if rect is not None:
+            cut = extract_rectangular_cutout(
+                rgba, rect, corner_ratio=_RECT_CORNER_RATIOS.get(shape_hint, 0.04)
+            )
+            finalized = _finalize_holder(cut)
+            if finalized is not None:
+                return finalized
+            # Even if corners look textured, GrabCut subject crop is still better than desk.
+            return _crop_to_subject(rgba)
+        return _crop_to_subject(rgba)
+
+    if card_rect is not None:
+        return extract_rectangular_cutout(rgba_src, card_rect, corner_ratio=0.04)
+    return rgba_src
+
+
+def _ellipse_from_radial_gasket_rim(
+    rgb: Image.Image,
+    cx: float,
+    cy: float,
+    r_hint: float,
+) -> tuple[tuple[float, float], tuple[float, float], float] | None:
+    """
+    Sample metal→gasket transitions around a center hint and fit an ellipse.
+    Handles angled phone shots where the coin is oval in the frame.
+    """
+    arr = np.array(rgb.convert("RGB"))
+    gray = cv2.cvtColor(arr, cv2.COLOR_RGB2GRAY).astype(np.float32)
+    h, w = gray.shape
+    angles = np.linspace(0, 2 * np.pi, 72, endpoint=False)
+    pts: list[list[float]] = []
+    for ang in angles:
+        cos_t, sin_t = float(np.cos(ang)), float(np.sin(ang))
+        prev = float(gray[min(h - 1, max(0, int(round(cy)))), min(w - 1, max(0, int(round(cx))))])
+        found: float | None = None
+        for rr in np.arange(r_hint * 0.72, r_hint * 1.22, 0.75):
+            x = int(round(cx + rr * cos_t))
+            y = int(round(cy + rr * sin_t))
+            if not (0 <= x < w and 0 <= y < h):
+                break
+            vals = []
+            for drr in (-1.0, 0.0, 1.0):
+                xx = int(round(cx + (rr + drr) * cos_t))
+                yy = int(round(cy + (rr + drr) * sin_t))
+                if 0 <= xx < w and 0 <= yy < h:
+                    vals.append(float(gray[yy, xx]))
+            mean = float(np.mean(vals)) if vals else float(gray[y, x])
+            if (mean < 55.0 and prev > 70.0) or (prev - mean > 22.0 and mean < 95.0):
+                found = float(rr)
+                break
+            prev = mean
+        pts.append([cx + (found if found is not None else r_hint) * cos_t,
+                    cy + (found if found is not None else r_hint) * sin_t])
+    if len(pts) < 40:
+        return None
+    try:
+        ell = cv2.fitEllipse(np.asarray(pts, dtype=np.float32).reshape(-1, 1, 2))
+    except Exception:
+        return None
+    (ecx, ecy), (aw, ah), ang = ell
+    maj, minr = max(aw, ah), min(aw, ah)
+    if maj < r_hint * 1.2 or maj > r_hint * 2.6:
+        return None
+    if minr / max(1.0, maj) < 0.62:
+        return None
+    # Slight inset so gasket foam stays outside the circularized mask.
+    return (float(ecx), float(ecy)), (float(aw) * 0.97, float(ah) * 0.97), float(ang)
+
+
+def _snap_radius_to_gasket_rim(
+    rgb: Image.Image,
+    cx: float,
+    cy: float,
+    r_hint: float,
+) -> float:
+    """
+    Walk outward from a coin-center hint and snap to the metal→dark-gasket transition.
+    Returns a refined radius in pixels.
+    """
+    arr = np.array(rgb.convert("RGB"))
+    h, w = arr.shape[:2]
+    gray = cv2.cvtColor(arr, cv2.COLOR_RGB2GRAY).astype(np.float32)
+    angles = np.linspace(0, 2 * np.pi, 96, endpoint=False)
+    cos_a = np.cos(angles)
+    sin_a = np.sin(angles)
+
+    def _ring_stats(r: float) -> tuple[float, float]:
+        xs = np.clip(np.round(cx + r * cos_a).astype(int), 0, w - 1)
+        ys = np.clip(np.round(cy + r * sin_a).astype(int), 0, h - 1)
+        vals = gray[ys, xs]
+        return float(vals.mean()), float((vals < 55.0).mean())
+
+    r0 = max(8.0, r_hint * 0.55)
+    r1 = min(float(min(cx, cy, w - cx, h - cy) - 2), r_hint * 1.45)
+    if r1 <= r0 + 4:
+        return float(r_hint)
+
+    radii = np.arange(r0, r1 + 1.0, 1.0)
+    means = []
+    dark_fracs = []
+    for r in radii:
+        m, d = _ring_stats(float(r))
+        means.append(m)
+        dark_fracs.append(d)
+    means_a = np.asarray(means, dtype=np.float32)
+    dark_a = np.asarray(dark_fracs, dtype=np.float32)
+    if len(means_a) >= 5:
+        kernel = np.ones(5, dtype=np.float32) / 5.0
+        smooth = np.convolve(means_a, kernel, mode="same")
+        dark_s = np.convolve(dark_a, kernel, mode="same")
+    else:
+        smooth, dark_s = means_a, dark_a
+
+    # Walk outward and take the FIRST metal→gasket transition near the hint.
+    # Scoring the global max jump prefers the outer gasket OD and pulls in prongs.
+    snapped = float(r_hint)
+    for i in range(2, len(smooth) - 2):
+        r = float(radii[i])
+        if r < r_hint * 0.78 or r > r_hint * 1.08:
+            continue
+        interior = float(smooth[max(0, i - 6) : i].mean()) if i >= 1 else float(smooth[i])
+        ahead = float(smooth[i : min(len(smooth), i + 4)].mean())
+        drop = interior - ahead
+        dark_jump = float(dark_s[i : min(len(dark_s), i + 3)].mean()) - float(
+            dark_s[max(0, i - 3) : i].mean()
+        )
+        if drop > 8.0 or dark_jump > 0.12:
+            snapped = r
+            break
+
+    # If the rim ring itself is still mostly gasket foam, shrink until metal dominates.
+    for _ in range(24):
+        _m, dark_frac = _ring_stats(snapped * 0.97)
+        if dark_frac < 0.18:
+            break
+        snapped *= 0.97
+        if snapped < r_hint * 0.78:
+            break
+    # Never expand past the detector hint — gasket OD is outside the metal rim.
+    return min(snapped, float(r_hint) * 1.02)
+
+
+def _detect_coin_ellipse_in_slab(
+    rgba: Image.Image,
+) -> tuple[tuple[float, float], tuple[float, float], float] | None:
+    """
+    Fit an ellipse to the coin (or dark gasket ring) in the lower half of a tall slab.
+    Returns OpenCV ellipse ``((cx,cy), (axis_w, axis_h), angle_deg)`` in image coords.
+    """
+    arr = np.array(rgba.convert("RGBA"))
+    h, w = arr.shape[:2]
+    if h < 80 or w < 60:
+        return None
+    y0 = int(h * 0.32)
+    roi_rgb = arr[y0:, :, :3]
+    roi_a = arr[y0:, :, 3]
+    rh, rw = roi_rgb.shape[:2]
+    gray = cv2.cvtColor(roi_rgb, cv2.COLOR_RGB2GRAY)
+    gray = gray.copy()
+    gray[roi_a < 24] = 255
+    blur = cv2.GaussianBlur(gray, (7, 7), 1.4)
+
+    candidates: list[tuple[float, tuple]] = []
+
+    # 1) Dark gasket / foam ring (common in NGC/PCGS holders) — strongest CoinSnap prior.
+    hsv = cv2.cvtColor(roi_rgb, cv2.COLOR_RGB2HSV)
+    dark = ((hsv[:, :, 2] < 78) & (hsv[:, :, 1] < 90) & (roi_a > 24)).astype(np.uint8) * 255
+    dark = cv2.morphologyEx(dark, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
+    cnts, _ = cv2.findContours(dark, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    for c in cnts:
+        area = float(cv2.contourArea(c))
+        if area < 0.015 * rw * rh or area > 0.45 * rw * rh or len(c) < 40:
+            continue
+        ell = cv2.fitEllipse(c)
+        (cx, cy), (aw, ah), ang = ell
+        maj, minr = max(aw, ah), min(aw, ah)
+        # Outer gasket ring is larger than the metal; keep coin-sized fits only.
+        if maj < 0.20 * rw or maj > 0.48 * rw:
+            continue
+        if minr / max(1.0, maj) < 0.55:
+            continue
+        if abs(cx - 0.5 * rw) > 0.18 * rw:
+            continue
+        if cy < 0.15 * rh or cy > 0.92 * rh:
+            continue
+        r_frac = (0.5 * maj) / max(1.0, float(rw))
+        size_term = 1.0 - abs(r_frac - 0.28) * 3.0
+        score = 1000.0 + area * (minr / maj) * max(0.1, size_term)
+        # Shrink from gasket OD toward metal rim.
+        shrink = 0.86
+        ell_adj = ((cx, cy), (aw * shrink, ah * shrink), ang)
+        candidates.append((score, ell_adj))
+
+    # 2) Hough circles — capped so holder windows / prong rings cannot win.
+    min_r = max(12, int(rw * 0.14))
+    max_r = max(min_r + 4, int(rw * 0.30))
+    for p2 in (32, 24, 18):
+        circles = cv2.HoughCircles(
+            blur,
+            cv2.HOUGH_GRADIENT,
+            dp=1.2,
+            minDist=rw * 0.15,
+            param1=80,
+            param2=p2,
+            minRadius=min_r,
+            maxRadius=max_r,
+        )
+        if circles is None:
+            continue
+        for c in circles[0]:
+            cx, cy, r = float(c[0]), float(c[1]), float(c[2])
+            if abs(cx - 0.5 * rw) > 0.16 * rw:
+                continue
+            if cy < 0.12 * rh or cy > 0.90 * rh:
+                continue
+            r_frac = r / max(1.0, float(rw))
+            score = 200.0 + r * r * (1.0 - abs(r_frac - 0.26) * 4.0)
+            candidates.append((score, ((cx, cy), (2 * r, 2 * r), 0.0)))
+
+    if not candidates:
+        return None
+    candidates.sort(key=lambda t: t[0], reverse=True)
+    (cx, cy), axes, ang = candidates[0][1]
+    return (cx, cy + y0), axes, ang
+
+
+def _extract_circularized_ellipse_coin(
+    rgba: Image.Image,
+    ellipse: tuple[tuple[float, float], tuple[float, float], float],
+    *,
+    canvas: int = 512,
+) -> Image.Image:
+    """Perspective-free affine circularize: map fitted ellipse → filled circle on transparent canvas."""
+    (cx, cy), (aw, ah), ang = ellipse
+    aw = max(8.0, float(aw))
+    ah = max(8.0, float(ah))
+    # Sample destination circle back into source ellipse.
+    out = np.zeros((canvas, canvas, 4), dtype=np.uint8)
+    src = np.array(rgba.convert("RGBA"))
+    yy, xx = np.mgrid[0:canvas, 0:canvas]
+    # Normalized coords in circle space [-1,1]
+    ndx = (xx + 0.5) / canvas * 2.0 - 1.0
+    ndy = (yy + 0.5) / canvas * 2.0 - 1.0
+    inside = ndx * ndx + ndy * ndy <= 1.0
+    # Ellipse local axes (semi)
+    a = aw * 0.5 * 1.02  # slight pad so rim isn't clipped
+    b = ah * 0.5 * 1.02
+    rad = np.deg2rad(ang)
+    cos_t, sin_t = np.cos(rad), np.sin(rad)
+    # Circle → axis-aligned ellipse → rotate by ang → translate
+    ex = ndx * a
+    ey = ndy * b
+    sx = cx + ex * cos_t - ey * sin_t
+    sy = cy + ex * sin_t + ey * cos_t
+    # Bilinear sample
+    h, w = src.shape[:2]
+    sx_clip = np.clip(sx, 0, w - 1.001)
+    sy_clip = np.clip(sy, 0, h - 1.001)
+    x0 = np.floor(sx_clip).astype(np.int32)
+    y0 = np.floor(sy_clip).astype(np.int32)
+    x1 = np.clip(x0 + 1, 0, w - 1)
+    y1 = np.clip(y0 + 1, 0, h - 1)
+    wx = sx_clip - x0
+    wy = sy_clip - y0
+    for c in range(4):
+        Ia = src[y0, x0, c].astype(np.float32)
+        Ib = src[y0, x1, c].astype(np.float32)
+        Ic = src[y1, x0, c].astype(np.float32)
+        Id = src[y1, x1, c].astype(np.float32)
+        val = (
+            Ia * (1 - wx) * (1 - wy)
+            + Ib * wx * (1 - wy)
+            + Ic * (1 - wx) * wy
+            + Id * wx * wy
+        )
+        channel = np.zeros((canvas, canvas), dtype=np.float32)
+        channel[inside] = val[inside]
+        out[:, :, c] = np.clip(channel, 0, 255).astype(np.uint8)
+    # Soft circular alpha edge
+    dist = np.sqrt(ndx * ndx + ndy * ndy)
+    soft = np.clip((1.0 - dist) / 0.02, 0.0, 1.0)
+    out[:, :, 3] = np.minimum(out[:, :, 3], (soft * 255.0).astype(np.uint8))
+    out[~inside, 3] = 0
+    return Image.fromarray(out, mode="RGBA")
+
+
+def _coinsnap_coin_from_holder(slab_rgba: Image.Image, *, enhance: bool) -> Image.Image | None:
+    """Circular CoinSnap-style coin isolate from a holder (full rim, square canvas)."""
+    if slab_rgba.mode != "RGBA":
+        slab_rgba = slab_rgba.convert("RGBA")
+
+    sw = max(1, slab_rgba.size[0])
+    ell = _detect_coin_ellipse_in_slab(slab_rgba)
+    circle = detect_coin_in_slab(slab_rgba)
+    if circle is None and not _cutout_has_clean_transparent_margin(slab_rgba):
+        arr = np.array(slab_rgba.convert("RGBA"))
+        arr[:, :, 3] = 255
+        circle = detect_coin_in_slab(Image.fromarray(arr, mode="RGBA"))
+
+    def _circle_size_ok(r: float) -> bool:
+        return 0.16 * sw <= r <= 0.36 * sw
+
+    use_ellipse = False
+    if ell is not None:
+        (ecx, ecy), (aw, ah), eang = ell
+        maj, minr = max(aw, ah), min(aw, ah)
+        ecc = minr / max(1.0, maj)
+        ell_r = 0.5 * maj
+        ell_size_ok = _circle_size_ok(ell_r)
+        circle_ok = circle is not None and _circle_size_ok(float(circle[2]))
+        # Only circularize when the coin is clearly oval AND sized like a coin.
+        if ell_size_ok and ecc < 0.88 and not circle_ok:
+            use_ellipse = True
+        elif ell_size_ok and circle is None:
+            use_ellipse = True
+        elif ell_size_ok and circle_ok and ecc < 0.82:
+            # Strong perspective — ellipse wins even if a circle was also found.
+            use_ellipse = True
+
+    if use_ellipse and ell is not None:
+        (ecx, ecy), (aw, ah), eang = ell
+        # Snap major/minor toward gasket rim using mean axis as hint.
+        r_hint = 0.25 * (aw + ah)
+        radial = _ellipse_from_radial_gasket_rim(slab_rgba, ecx, ecy, r_hint)
+        if radial is not None:
+            ell = radial
+        else:
+            r_snap = _snap_radius_to_gasket_rim(slab_rgba, ecx, ecy, r_hint)
+            scale = (2.0 * r_snap) / max(1.0, max(aw, ah))
+            ell = ((ecx, ecy), (aw * scale, ah * scale), eang)
+        maj = max(ell[1])
+        canvas = 512 if maj >= 280 else max(64, int(round(maj * 1.06)))
+        coin = _extract_circularized_ellipse_coin(slab_rgba, ell, canvas=canvas)
+    else:
+        if circle is None:
+            raw = detect_circular_coin(slab_rgba.convert("RGB"))
+            if raw is None and ell is not None and _circle_size_ok(0.25 * sum(ell[1])):
+                (ecx, ecy), (aw, ah), eang = ell
+                maj = max(aw, ah)
+                canvas = 512 if maj >= 280 else max(64, int(round(maj * 1.06)))
+                coin = _extract_circularized_ellipse_coin(slab_rgba, ell, canvas=canvas)
+                try:
+                    coin = ensure_content_upright(coin, shape_hint="coin")
+                except Exception:
+                    logger.debug("Coin upright after slab extract failed", exc_info=True)
+                if enhance:
+                    coin = _enhance_detail(coin)
+                return coin
+            if raw is None:
+                return None
+            if raw[2] > 0.42 * sw:
+                return None
+            circle = raw
+        cx, cy, r = float(circle[0]), float(circle[1]), float(circle[2])
+        # Prefer radial ellipse circularize on real angled photos (large enough source).
+        radial = _ellipse_from_radial_gasket_rim(slab_rgba, cx, cy, r) if r >= 90 else None
+        if radial is not None and max(radial[1]) >= 200:
+            maj = max(radial[1])
+            canvas = 512 if maj >= 280 else max(64, int(round(maj * 1.06)))
+            coin = _extract_circularized_ellipse_coin(slab_rgba, radial, canvas=canvas)
+        else:
+            r_snap = _snap_radius_to_gasket_rim(slab_rgba, cx, cy, r)
+            if _circle_size_ok(r_snap):
+                r_exp = max(r_snap, r * 0.92)
+            else:
+                r_exp = max(r + 1.0, r * 1.03)
+            coin = extract_coin_cutout(
+                slab_rgba, int(round(cx)), int(round(cy)), int(round(r_exp)), square_canvas=True
+            )
+            side = max(coin.size)
+            if 280 <= side < 512 and r_exp >= 120:
+                coin = coin.resize((512, 512), Image.Resampling.LANCZOS)
+
+    try:
+        coin = ensure_content_upright(coin, shape_hint="coin")
+    except Exception:
+        logger.debug("Coin upright after slab extract failed", exc_info=True)
+    if enhance:
+        coin = _enhance_detail(coin)
+    return coin
+
+
 def extract_coin_and_slab_images(
     raw_bytes: bytes,
     *,
@@ -2276,73 +2807,70 @@ def extract_coin_and_slab_images(
     max_dimension: int = MAX_IMAGE_DIMENSION,
 ) -> tuple[tuple[bytes, int, int, str] | None, tuple[bytes, int, int, str] | None]:
     """
-    Dual-layer graded-slab extraction.
+    Dual-layer graded-slab extraction aiming for CoinSnap-like isolation.
 
     Returns ``(coin_encoded, slab_encoded)`` where each encoded value is
     ``(bytes, width, height, ext)`` or ``None`` when that layer could not be isolated.
 
-    - Full holder: CoinSnap-style rectangular cutout via ``shape_hint=slab``.
-    - Inner coin: circular cutout from the holder (square canvas) when a coin is detected.
+    - Full holder: perspective-deskewed rectangular cutout with transparent outside.
+    - Inner coin: circular cutout on a square canvas (full rim, no gasket).
     - Raw coins (no holder): circular cutout only → ``(coin, None)``.
     """
     with Image.open(io.BytesIO(raw_bytes)) as opened:
         img = ImageOps.exif_transpose(opened)
         if max(img.size) > max_dimension:
             img.thumbnail((max_dimension, max_dimension), Image.Resampling.LANCZOS)
-        work_buf = io.BytesIO()
-        img.save(work_buf, format="PNG")
-        work_bytes = work_buf.getvalue()
 
-    slab_encoded: tuple[bytes, int, int, str] | None = None
+    slab_rgba = _isolate_rectangular_holder(img, shape_hint="slab")
+    slab_clean = _cutout_has_clean_transparent_margin(slab_rgba)
+    slab_tall = slab_rgba.size[1] >= int(slab_rgba.size[0] * 1.15)
+    slab_ok = slab_clean and slab_tall
+
+    # Detect the coin BEFORE slab upright — rotating the holder can move the coin
+    # out of the lower-half search band used by detect_coin_in_slab.
+    coin_img = _coinsnap_coin_from_holder(
+        slab_rgba if (slab_ok or slab_tall) else img.convert("RGBA"),
+        enhance=False,
+    )
+    found_in_holder = coin_img is not None
+
+    if coin_img is None:
+        # Always fall back to a raw circular detect — needed when GrabCut invents a
+        # tall "holder" around a loose coin (proof rounds on dark mats).
+        raw_circle = detect_circular_coin(img.convert("RGB"))
+        if raw_circle is not None:
+            coin_img = extract_coin_cutout(img.convert("RGBA"), *raw_circle, square_canvas=True)
+
     try:
-        slab_bytes, sw, sh, sext = process_item_image(
-            work_bytes,
-            clean_cutout=True,
-            enhance=enhance,
-            max_dimension=max_dimension,
-            shape_hint="slab",
-            auto_crop=False,
-        )
-        slab_encoded = (slab_bytes, sw, sh, sext)
+        slab_rgba = ensure_content_upright(slab_rgba, shape_hint="slab")
     except Exception:
-        logger.warning("Slab holder cutout failed; trying GrabCut fallback", exc_info=True)
-        with Image.open(io.BytesIO(work_bytes)) as opened:
-            img = ImageOps.exif_transpose(opened).convert("RGB")
-        slab_rgba = _crop_to_subject(_remove_background_grabcut(img))
-        if enhance:
-            slab_rgba = _enhance_detail(slab_rgba)
-        slab_encoded = _encode_processed_image(slab_rgba, force_png=True)
+        logger.debug("Slab upright failed", exc_info=True)
 
-    coin_encoded: tuple[bytes, int, int, str] | None = None
-    if slab_encoded is not None:
-        with Image.open(io.BytesIO(slab_encoded[0])) as slab_img:
-            slab_rgba = slab_img.convert("RGBA")
-        circle = detect_coin_in_slab(slab_rgba)
-        if circle is not None:
-            coin_rgba = extract_coin_cutout(slab_rgba, *circle, square_canvas=True)
+    if coin_img is not None:
+        try:
+            coin_img = ensure_content_upright(coin_img, shape_hint="coin")
+        except Exception:
+            logger.debug("Coin upright failed", exc_info=True)
+        if enhance:
+            coin_img = _enhance_detail(coin_img)
+        coin_encoded = _encode_processed_image(coin_img, force_png=True)
+        keep_slab = False
+        if slab_ok and found_in_holder:
+            keep_slab = True
+        elif slab_ok and not found_in_holder:
+            # Raw coin + incidental tall cutout: only keep slab when it's a real holder.
+            keep_slab = slab_rgba.size[1] >= max(coin_img.size) * 2.2
+        if keep_slab:
             if enhance:
-                coin_rgba = _enhance_detail(coin_rgba)
-            coin_encoded = _encode_processed_image(coin_rgba, force_png=True)
-            return coin_encoded, slab_encoded
-
-    # Circular coin on the original frame (raw coins, or slab when in-slab Hough missed).
-    with Image.open(io.BytesIO(work_bytes)) as opened:
-        img = ImageOps.exif_transpose(opened)
-    raw_circle = detect_circular_coin(img)
-    if raw_circle is not None:
-        coin_rgba = extract_coin_cutout(img.convert("RGBA"), *raw_circle, square_canvas=True)
-        if enhance:
-            coin_rgba = _enhance_detail(coin_rgba)
-        coin_encoded = _encode_processed_image(coin_rgba, force_png=True)
-        # Keep a portrait holder companion when the slab cutout looks like a grading holder.
-        if slab_encoded is not None:
-            _sb, sw, sh, _se = slab_encoded
-            if sh >= sw * 1.1:
-                return coin_encoded, slab_encoded
+                slab_rgba = _enhance_detail(slab_rgba)
+            return coin_encoded, _encode_processed_image(slab_rgba, force_png=True)
         return coin_encoded, None
 
-    # Holder cutout only (coin not found inside slab).
-    return None, slab_encoded
+    if slab_ok:
+        if enhance:
+            slab_rgba = _enhance_detail(slab_rgba)
+        return None, _encode_processed_image(slab_rgba, force_png=True)
+    return None, None
 
 
 def rotate_item_image(raw_bytes: bytes, *, degrees: int = 90) -> tuple[bytes, int, int, str]:

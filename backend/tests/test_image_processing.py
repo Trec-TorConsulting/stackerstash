@@ -382,13 +382,13 @@ def test_image_processing_floodfill_grabcut_coin_slab_rect_and_forensics():
     b_d.polygon([(35, 35), (185, 35), (185, 65), (70, 65), (70, 185), (35, 185)], fill=(20, 30, 140))
     assert _remove_background_grabcut_guarded(boomerang)[1] is False
 
-    # Plain matte bar in extract_coin_and_slab_images hits no-circle slab fallback (lines 1797-1798)
+    # Plain matte bar: no circular coin and not a tall holder → neither layer.
     plain_bar = Image.new("RGB", (240, 240), (245, 245, 245))
     ImageDraw.Draw(plain_bar).rectangle((55, 70, 185, 170), fill=(150, 152, 156))
     pb_buf = io.BytesIO()
     plain_bar.save(pb_buf, format="PNG")
     c_bar, s_bar = extract_coin_and_slab_images(pb_buf.getvalue(), enhance=False)
-    assert s_bar is None and len(c_bar[0]) > 0
+    assert c_bar is None and s_bar is None
 
     tiny_spot_rgb = Image.new("RGB", (120, 120), (245, 245, 245))
     ImageDraw.Draw(tiny_spot_rgb).rectangle((55, 55, 65, 65), fill=(15, 15, 15))
