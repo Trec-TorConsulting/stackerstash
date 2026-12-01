@@ -12,4 +12,4 @@
 
 - [x] 3.1 Run vision/OCR pytest coverage for new branches and `openspec validate fix-ocr-text-overconfident-misid --strict` — verify both pass
 - [x] 3.2 Open PR (`branch → push → PR → merge`) and deploy backend to HomeLab K3s `stackerstash` — verify new pod image
-- [ ] 3.3 Re-identify or rescan the 2019 Lincoln Shield Cent on device and confirm title/metal are cent/copper-plated—not American Liberty silver medal — verify in vault UI
+- [x] 3.3 Re-identify or rescan the 2019 Lincoln Shield Cent on device and confirm title/metal are cent/copper-plated—not American Liberty silver medal — verify in vault UI
