@@ -1497,6 +1497,17 @@ def _card_aspect_prior(rw: float, rh: float, angle: float, shape_hint: str | Non
     long = max(eff_w, eff_h)
     ratio = short / max(1.0, long)
     portrait = eff_h >= eff_w * 0.98
+    if shape_hint == "slab":
+        # Prefer full coin-holder outline over the near-square inner coin window.
+        if portrait and 0.40 <= ratio <= 0.72:
+            return 1.6
+        if portrait and 0.72 < ratio <= 0.85:
+            return 1.25
+        if ratio > 0.85:
+            return 0.55  # demote coin-window / gasket squares
+        if not portrait and ratio < 0.85:
+            return 0.45
+        return 1.0
     if portrait and 0.58 <= ratio <= 0.82:
         return 1.45  # standard TCG ~2.5×3.5
     if portrait and 0.42 <= ratio < 0.58:
@@ -1522,6 +1533,9 @@ def _select_card_rect_candidate(
         return best["rect"], float(best["base_score"])
 
     max_area = max(float(c["work_area"]) for c in candidates)
+    # Slab holders: accept slightly smaller outer candidates so faint clear-plastic
+    # borders still beat the high-contrast inner coin window.
+    outer_area_floor = 0.35 if shape_hint == "slab" else 0.50
     portrait_outers: list[dict[str, Any]] = []
     for c in candidates:
         _cx, _cy, rw, rh, ang = c["rect"]
@@ -1529,8 +1543,8 @@ def _select_card_rect_candidate(
         ratio = min(eff_w, eff_h) / max(1.0, max(eff_w, eff_h))
         if (
             eff_h >= eff_w * 0.98
-            and 0.42 <= ratio <= 0.85
-            and float(c["work_area"]) >= max_area * 0.50
+            and 0.40 <= ratio <= 0.85
+            and float(c["work_area"]) >= max_area * outer_area_floor
         ):
             portrait_outers.append(c)
     has_portrait_outer = bool(portrait_outers)
@@ -1551,6 +1565,8 @@ def _select_card_rect_candidate(
         ratio = min(eff_w, eff_h) / max(1.0, max(eff_w, eff_h))
         if has_portrait_outer and is_landscape and area < max_area * 0.55:
             score *= 0.2
+        elif has_portrait_outer and shape_hint == "slab" and ratio > 0.85 and area < max_area * 0.70:
+            score *= 0.25  # demote near-square coin windows when a tall outer exists
         elif area < max_area * 0.45 and ratio < 0.85:
             score *= 0.35
 
@@ -1563,7 +1579,10 @@ def _select_card_rect_candidate(
     if best_rect is not None and has_portrait_outer:
         _cx, _cy, rw, rh, ang = best_rect
         eff_w, eff_h = _oriented_rect_wh(rw, rh, ang)
-        if eff_w > eff_h * 1.05 and best_area < max_area * 0.55:
+        ratio = min(eff_w, eff_h) / max(1.0, max(eff_w, eff_h))
+        if (eff_w > eff_h * 1.05 and best_area < max_area * 0.55) or (
+            shape_hint == "slab" and ratio > 0.85 and best_area < max_area * 0.70
+        ):
             outer = max(portrait_outers, key=lambda c: float(c["work_area"]))
             return (
                 outer["rect"],
@@ -2164,7 +2183,19 @@ def process_item_image(
                     rgba, used_gc = _remove_background_grabcut_guarded(img)
                     img = _crop_to_subject(rgba) if used_gc else rgba
             elif shape_hint in ("slab", "rect"):
-                if card_rect is not None:
+                # CoinSnap-style: prefer perspective quad corners for flat holders, then outer rect.
+                # Reject quads that look like the inner coin window (near-square).
+                corners = detect_quadrilateral_corners(img) if shape_hint == "slab" else None
+                use_corners = False
+                if corners is not None:
+                    tl, tr, br, bl = corners
+                    quad_w = float(max(np.linalg.norm(tr - tl), np.linalg.norm(br - bl)))
+                    quad_h = float(max(np.linalg.norm(bl - tl), np.linalg.norm(br - tr)))
+                    q_ratio = min(quad_w, quad_h) / max(1.0, max(quad_w, quad_h))
+                    use_corners = q_ratio <= 0.82 and quad_h >= quad_w * 0.95
+                if use_corners and corners is not None:
+                    img = extract_deskewed_note_cutout(img.convert("RGBA"), corners)
+                elif card_rect is not None:
                     img = extract_rectangular_cutout(img.convert("RGBA"), card_rect, corner_ratio=0.04)
                 else:
                     # No outer card candidate survived priors — prefer GrabCut over a clipped inset

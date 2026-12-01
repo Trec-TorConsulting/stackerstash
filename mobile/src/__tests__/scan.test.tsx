@@ -26,6 +26,8 @@ describe('Scan Section Tests', () => {
     });
     jest.clearAllMocks();
     (api.appraiseItem as jest.Mock)?.mockResolvedValue({ id: 'job_123', status: 'PENDING' });
+    // Auto-identify on mount must not leak category/shape hints between tests
+    (api.identifyImages as jest.Mock)?.mockResolvedValue({ confidence: 0, candidates: [] });
   });
 
   const mockNavigation = {
@@ -276,6 +278,14 @@ describe('Scan Section Tests', () => {
             grade: 'MS 67+',
             cert_number: '987654321',
           })
+        );
+        expect(api.uploadPhoto).toHaveBeenCalledWith(
+          'item_slab_1',
+          'file:///path/obverse.jpg',
+          'OBVERSE',
+          true,
+          'slab',
+          true
         );
       });
     });

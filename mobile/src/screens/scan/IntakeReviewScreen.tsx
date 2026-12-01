@@ -26,7 +26,25 @@ import {
   ChevronUp,
 } from 'lucide-react-native';
 
-const GRADING_SERVICES = ['PCGS', 'NGC', 'PMG', 'ANACS', 'CACG', 'PSA', 'BGS', 'CGC', 'OTHER'];
+const GRADING_SERVICES = ['PCGS', 'NGC', 'PMG', 'ANACS', 'CACG', 'ICG', 'PSA', 'BGS', 'CGC', 'OTHER'];
+const CARD_GRADING_SERVICES = new Set(['PSA', 'BGS', 'CGC', 'SGC', 'TAG']);
+const PAPER_GRADING_SERVICES = new Set(['PMG', 'PCGS_BANKNOTE']);
+const INTAKE_CATEGORIES = ['COIN', 'SLAB', 'PAPER', 'CARD', 'BAR'] as const;
+
+function normalizeIntakeCategory(raw: string | undefined | null, fallback = 'COIN'): string {
+  const cat = (raw || fallback).toUpperCase().trim();
+  if (cat === 'CURRENCY' || cat === 'BANKNOTE' || cat === 'NOTE') return 'PAPER';
+  if (cat === 'BULLION' || cat === 'INGOT') return 'BAR';
+  if ((INTAKE_CATEGORIES as readonly string[]).includes(cat)) return cat;
+  return fallback;
+}
+
+function initialCategoryForShapeMode(shapeMode: string | undefined): string {
+  if (shapeMode === 'note') return 'PAPER';
+  if (shapeMode === 'card') return 'CARD';
+  if (shapeMode === 'slab') return 'SLAB';
+  return 'COIN';
+}
 
 export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
   route,
@@ -38,9 +56,7 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
   const [obverseUri, setObverseUri] = useState<string | null>(captures.obverseUri || null);
   const [reverseUri, setReverseUri] = useState<string | null>(captures.reverseUri || null);
 
-  const [category, setCategory] = useState<string>(
-    shapeMode === 'note' ? 'CURRENCY' : shapeMode === 'card' ? 'CARD' : 'COIN'
-  );
+  const [category, setCategory] = useState<string>(initialCategoryForShapeMode(shapeMode));
   const [name, setName] = useState('');
   const [year, setYear] = useState('');
   const [denomination, setDenomination] = useState('');
@@ -153,7 +169,6 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
     }
     if (candidate.year) setYear(String(candidate.year));
     if (candidate.denomination) setDenomination(candidate.denomination);
-    if (candidate.category) setCategory(candidate.category.toUpperCase());
     if (candidate.metal_type && candidate.metal_type !== 'NONE') {
       setMetalType(candidate.metal_type.toUpperCase());
     }
@@ -178,6 +193,19 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
       }
       if (candidate.grade) setGrade(candidate.grade);
       if (candidate.cert_number) setCertNumber(candidate.cert_number);
+    }
+
+    // Coin/card graders must stay SLAB/CARD — never keep a mistaken PAPER category for cutouts.
+    let nextCategory = normalizeIntakeCategory(candidate.category, category);
+    if (hasValidService && CARD_GRADING_SERVICES.has(rawService)) {
+      nextCategory = 'CARD';
+    } else if (hasValidService && !PAPER_GRADING_SERVICES.has(rawService)) {
+      nextCategory = 'SLAB';
+    } else if (hasValidService && PAPER_GRADING_SERVICES.has(rawService)) {
+      nextCategory = 'PAPER';
+    }
+    if (candidate.category || hasValidService) {
+      setCategory(nextCategory);
     }
 
     const noteParts = [
@@ -209,13 +237,17 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
       // 1. Create Item if not already created
       if (!itemId) {
         setUploadStatus('creating_item');
+        const resolvedCategory = normalizeIntakeCategory(category);
         const createdItem = await api.createItem({
           title: name.trim(),
           name: name.trim(),
-          category,
+          category: resolvedCategory,
           year: year.trim() || undefined,
           denomination: denomination.trim() || undefined,
-          metal_type: category === 'COIN' || category === 'BULLION' ? metalType : 'NONE',
+          metal_type:
+            resolvedCategory === 'COIN' || resolvedCategory === 'BAR' || resolvedCategory === 'ROUND'
+              ? metalType
+              : 'NONE',
           grading_service: isGraded ? gradingService : 'NONE',
           grade: isGraded ? grade.trim() || undefined : undefined,
           cert_number: isGraded ? certNumber.trim() || undefined : undefined,
@@ -229,11 +261,23 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
         setCreatedItemId(itemId);
       }
 
-      const shapeHint = isGraded || category === 'SLAB' || category === 'CARD'
-        ? 'rect'
-        : category === 'PAPER'
-        ? 'note'
-        : 'coin';
+      const resolvedCategory = normalizeIntakeCategory(category);
+      let shapeHint: string = 'coin';
+      if (isGraded || resolvedCategory === 'SLAB') {
+        if (resolvedCategory === 'CARD' || CARD_GRADING_SERVICES.has(gradingService)) {
+          shapeHint = 'rect';
+        } else if (resolvedCategory === 'PAPER' || PAPER_GRADING_SERVICES.has(gradingService)) {
+          shapeHint = 'note';
+        } else {
+          shapeHint = 'slab';
+        }
+      } else if (resolvedCategory === 'CARD') {
+        shapeHint = 'rect';
+      } else if (resolvedCategory === 'PAPER') {
+        shapeHint = 'note';
+      } else if (resolvedCategory === 'BAR') {
+        shapeHint = 'bar';
+      }
 
       // 2. Upload Obverse photo
       if (obverseUri) {
@@ -447,11 +491,14 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
 
         <Text style={styles.label}>Category</Text>
         <View style={styles.categoryRow}>
-          {['COIN', 'BULLION', 'CURRENCY', 'CARD'].map((cat) => (
+          {INTAKE_CATEGORIES.map((cat) => (
             <TouchableOpacity
               key={cat}
               style={[styles.categoryPill, category === cat && styles.categoryPillActive]}
-              onPress={() => setCategory(cat)}
+              onPress={() => {
+                setCategory(cat);
+                if (cat === 'SLAB') setIsGraded(true);
+              }}
             >
               <Text
                 style={[

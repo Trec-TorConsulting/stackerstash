@@ -1500,6 +1500,15 @@ def test_catalog_models_goldback_filters_cards_photos_and_import_edges(api_clien
     assert _item_shape_hint(pmg_note, ItemPhoto.Label.OBVERSE) == "note"
     assert _item_shape_hint(assay_item, ItemPhoto.Label.OBVERSE) == "rect"
     assert _item_shape_hint(other_item, ItemPhoto.Label.OBVERSE) is None
+    # Coin graders must never note-crop even when category was mis-tagged PAPER
+    paper_ngc = CollectionItem.objects.create(
+        workspace=ws, title="Mayflower Quarter NGC", category="PAPER", grading_service="NGC"
+    )
+    icg_slab = CollectionItem.objects.create(
+        workspace=ws, title="ICG World", category="SLAB", grading_service="ICG"
+    )
+    assert _item_shape_hint(paper_ngc, ItemPhoto.Label.OBVERSE) == "slab"
+    assert _item_shape_hint(icg_slab, ItemPhoto.Label.OBVERSE) == "slab"
 
     # Photo upload errors, thumbnail failure fallbacks, rotate, set primary, delete item with photos
     buf = io.BytesIO()
