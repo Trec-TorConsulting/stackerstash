@@ -263,6 +263,13 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
 
       Alert.alert('Success', 'Item successfully cataloged into your vault!', [
         {
+          text: 'Scan Next',
+          onPress: () =>
+            navigation.navigate('GuidedScan', {
+              resetToken: Date.now(),
+            }),
+        },
+        {
           text: 'View in Vault',
           onPress: () => navigation.navigate('VaultTab'),
         },

@@ -56,7 +56,10 @@ export async function normalizeImage(uri: string): Promise<string> {
   }
 }
 
-export const GuidedScanScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
+export const GuidedScanScreen: React.FC<{ navigation: any; route?: any }> = ({
+  navigation,
+  route,
+}) => {
   const isFocused = useIsFocused();
   const [permission, requestPermission] = useCameraPermissions();
   const [torch, setTorch] = useState(false);
@@ -74,6 +77,7 @@ export const GuidedScanScreen: React.FC<{ navigation: any }> = ({ navigation }) 
 
   const cameraRef = useRef<CameraView>(null);
   const pulseAnim = useRef(new Animated.Value(1)).current;
+  const resetToken = route?.params?.resetToken;
 
   useEffect(() => {
     Animated.loop(
@@ -100,6 +104,17 @@ export const GuidedScanScreen: React.FC<{ navigation: any }> = ({ navigation }) 
       setErrorMessage(null);
     }
   }, [isFocused]);
+
+  // Scan tab press / post-save navigates here with a fresh resetToken
+  useEffect(() => {
+    if (resetToken == null) return;
+    setStep('obverse');
+    setStabilityProgress(0);
+    setStagedCaptures({ obverseUri: null, reverseUri: null });
+    setAutoSnapEnabled(false);
+    setIsCapturing(false);
+    setErrorMessage(null);
+  }, [resetToken]);
 
   // Auto-request camera permission if undetermined and can ask
   useEffect(() => {
@@ -251,6 +266,8 @@ export const GuidedScanScreen: React.FC<{ navigation: any }> = ({ navigation }) 
     setStep('obverse');
     setStabilityProgress(0);
     setStagedCaptures({ obverseUri: null, reverseUri: null });
+    setAutoSnapEnabled(false);
+    setIsCapturing(false);
     setErrorMessage(null);
   };
 

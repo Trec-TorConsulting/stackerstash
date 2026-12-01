@@ -21,9 +21,16 @@ jest.mock('expo-camera', () => {
   const React = require('react');
   const { View } = require('react-native');
   return {
-    CameraView: React.forwardRef((props, ref) =>
-      React.createElement(View, { testID: 'mock-camera-view', ref, ...props })
-    ),
+    CameraView: React.forwardRef((props, ref) => {
+      React.useImperativeHandle(ref, () => ({
+        takePictureAsync: jest.fn(async () => ({
+          uri: 'file:///mock_capture.jpg',
+          width: 1600,
+          height: 1600,
+        })),
+      }));
+      return React.createElement(View, { testID: 'mock-camera-view', ...props });
+    }),
     useCameraPermissions: () => [{ granted: true }, jest.fn()],
   };
 });
