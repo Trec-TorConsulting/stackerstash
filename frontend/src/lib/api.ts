@@ -780,7 +780,12 @@ export const api = {
     file: File,
     label = "OBVERSE",
     isPrimary = false,
-    options: { autoCrop?: boolean } = {}
+    options: {
+      autoCrop?: boolean;
+      removeBackground?: boolean;
+      cleanCutout?: boolean;
+      shapeHint?: string;
+    } = {}
   ) => {
     const form = new FormData();
     form.append("file", file);
@@ -789,6 +794,15 @@ export const api = {
     // Server-side edge-detect crop. Disable when the client already cropped or the
     // user explicitly kept/edited the framing, so we never second-guess them.
     form.append("auto_crop", String(options.autoCrop ?? true));
+    if (options.removeBackground !== undefined) {
+      form.append("remove_background", String(options.removeBackground));
+    }
+    if (options.cleanCutout !== undefined) {
+      form.append("clean_cutout", String(options.cleanCutout));
+    }
+    if (options.shapeHint) {
+      form.append("shape_hint", options.shapeHint);
+    }
     return apiFetch<ItemPhoto>(`/catalog/items/${itemId}/photos`, { method: "POST", body: form });
   },
   rotatePhoto: (itemId: string, photoId: string, degrees: number = 90) =>

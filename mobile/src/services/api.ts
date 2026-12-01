@@ -165,7 +165,15 @@ export interface ItemPhoto {
   url?: string;
   image_url?: string;
   thumbnail_url?: string;
-  label: 'OBVERSE' | 'REVERSE' | 'SLAB' | 'OTHER' | string;
+  label:
+    | 'OBVERSE'
+    | 'REVERSE'
+    | 'SLAB_FRONT'
+    | 'SLAB_BACK'
+    | 'SLAB_LABEL'
+    | 'SLAB'
+    | 'OTHER'
+    | string;
   is_primary: boolean;
   sort_order?: number;
   width?: number | null;
@@ -409,7 +417,14 @@ export const api = {
   uploadPhoto: async (
     itemId: string,
     fileUri: string,
-    label: 'OBVERSE' | 'REVERSE' | 'SLAB' | 'OTHER' = 'OBVERSE',
+    label:
+      | 'OBVERSE'
+      | 'REVERSE'
+      | 'SLAB_FRONT'
+      | 'SLAB_BACK'
+      | 'SLAB_LABEL'
+      | 'SLAB'
+      | 'OTHER' = 'OBVERSE',
     isPrimary = false,
     shapeHint?: string,
     removeBackground = true

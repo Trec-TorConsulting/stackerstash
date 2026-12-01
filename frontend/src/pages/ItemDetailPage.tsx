@@ -367,7 +367,17 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
             : !existingLabels.has("REVERSE")
               ? "REVERSE"
               : "OTHER";
-      const uploaded = await api.uploadPhoto(id, normalized, nextLabel, !existingLabels.size);
+      const gradedCoinSlab =
+        (nextLabel === "OBVERSE" || nextLabel === "REVERSE") &&
+        item &&
+        !["PSA", "BGS", "CGC", "SGC", "TAG", "PMG", "PCGS_BANKNOTE"].includes(item.grading_service) &&
+        (item.category === "SLAB" || (item.grading_service && item.grading_service !== "NONE"));
+      const uploaded = await api.uploadPhoto(id, normalized, nextLabel, !existingLabels.size, {
+        autoCrop: true,
+        ...(gradedCoinSlab
+          ? { removeBackground: true, cleanCutout: true, shapeHint: "slab" }
+          : {}),
+      });
       setActivePhotoUrl(uploaded.url);
       toast.success("Photo uploaded.");
       qc.invalidateQueries({ queryKey: ["item", id] });
@@ -533,9 +543,11 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
   const flatContainers = flattenContainers(containers);
 
   const PHOTO_LABEL_SHORT: Record<string, string> = {
-    OBVERSE: "Front",
-    REVERSE: "Back",
-    SLAB_LABEL: "Slab",
+    OBVERSE: "Front Coin",
+    REVERSE: "Back Coin",
+    SLAB_FRONT: "Full Slab Front",
+    SLAB_BACK: "Full Slab Back",
+    SLAB_LABEL: "Slab Label",
     ASSAY: "Assay",
     RECEIPT: "Receipt",
     OTHER: "Other",
@@ -773,8 +785,10 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
                   className="h-9 px-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-300"
                 >
                   <option value="AUTO">Label: Auto</option>
-                  <option value="OBVERSE">Obverse (Front)</option>
-                  <option value="REVERSE">Reverse (Back)</option>
+                  <option value="OBVERSE">Front Coin</option>
+                  <option value="REVERSE">Back Coin</option>
+                  <option value="SLAB_FRONT">Full Slab Front</option>
+                  <option value="SLAB_BACK">Full Slab Back</option>
                   <option value="SLAB_LABEL">Slab Label</option>
                   <option value="ASSAY">Assay / CoA</option>
                   <option value="RECEIPT">Receipt</option>

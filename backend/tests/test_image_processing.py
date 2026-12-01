@@ -878,6 +878,26 @@ def test_process_item_image_slab_cutout_keeps_tall_holder():
     assert w / h <= 0.75
 
 
+def test_extract_coin_and_slab_images_returns_both_layers():
+    from apps.catalog.image_processing import extract_coin_and_slab_images
+
+    img = _synthetic_slab_with_inner_coin_window()
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+    coin_res, slab_res = extract_coin_and_slab_images(buf.getvalue(), enhance=False)
+    assert coin_res is not None
+    assert slab_res is not None
+    coin_bytes, cw, ch, cext = coin_res
+    slab_bytes, sw, sh, sext = slab_res
+    assert cext == "png" and sext == "png"
+    assert abs(cw - ch) < 30
+    assert sh > sw
+    assert sh > ch
+    with Image.open(io.BytesIO(coin_bytes)) as coin_img:
+        assert coin_img.mode == "RGBA"
+        assert coin_img.getpixel((0, 0))[3] == 0
+
+
 def test_process_item_image_rect_cutout_keeps_art_band_not_text_panel_only():
     img = _synthetic_pokemon_style_card_with_inner_panel()
     buf = io.BytesIO()

@@ -249,6 +249,21 @@ Independently for each uploaded face (Obverse/Front and Reverse/Back), after sub
 - **WHEN** orientation cues are too weak to choose among 90° multiples with adequate confidence
 - **THEN** the system leaves the processed framing unrotated (aside from EXIF normalization already applied) rather than guessing randomly, and the user can still manually rotate
 
+### Requirement: Four-image graded coin slab pipeline
+When a graded coin slab (category `SLAB` or a non-paper, non-card grading service such as NGC/PCGS/ICG/ANACS/CACG) receives an Obverse or Reverse upload with background removal / clean cutout enabled, the system SHALL derive **two** stored photos from that single capture: a circular coin-only cutout labeled `OBVERSE` or `REVERSE`, and a full-holder cutout with transparent background labeled `SLAB_FRONT` (from Obverse) or `SLAB_BACK` (from Reverse). Capturing Front and Back therefore yields up to four vault images. Coin front (`OBVERSE`) SHALL be primary when present. Paper banknote graders (`PMG`, `PCGS_BANKNOTE`) and trading-card graders SHALL NOT use this dual split.
+
+#### Scenario: Front and Back graded slab intake yields four photos
+- **WHEN** a user uploads Front and Back photos for an NGC/PCGS/ICG graded coin slab with clean cutout enabled
+- **THEN** the item stores `OBVERSE` (front coin), `REVERSE` (back coin), `SLAB_FRONT` (full front holder), and `SLAB_BACK` (full back holder)
+
+#### Scenario: Coin cutout is near-square; holder cutout stays portrait
+- **WHEN** dual extraction succeeds on a tall grading holder containing a circular coin
+- **THEN** the coin photo is a near-square transparent circular cutout and the companion slab photo remains taller than it is wide with the desk/mat removed
+
+#### Scenario: PMG note slab does not dual-split
+- **WHEN** a PMG or PCGS Banknote item receives an Obverse upload with clean cutout
+- **THEN** the system stores a single note/holder cutout as `OBVERSE` and does not create `SLAB_FRONT` or a circular coin crop
+
 ### Requirement: Outer-boundary preference for rectangular card detection
 When ranking rectangular candidates for `shape_hint=rect` or `slab`, the system SHALL prefer larger outer-card/slab candidates that match expected collectible aspect ranges over smaller high-edge-contrast inset rectangles, and SHALL discard inner-panel winners when a qualifying outer candidate exists.
 

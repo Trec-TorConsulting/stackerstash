@@ -89,6 +89,38 @@ export function hasIdentifiedCandidateInfo(candidate: Partial<VisionCandidate>):
   return false;
 }
 
+const PAPER_GRADING = new Set(["PMG", "PCGS_BANKNOTE"]);
+const CARD_GRADING = new Set(["PSA", "BGS", "CGC", "SGC", "TAG"]);
+
+/** Upload options that trigger server dual coin+slab extract for graded coin holders. */
+export function gradedSlabUploadOptions(
+  category: string,
+  gradingService: string,
+  label: string,
+  autoCrop = true
+): {
+  autoCrop: boolean;
+  removeBackground?: boolean;
+  cleanCutout?: boolean;
+  shapeHint?: string;
+} {
+  const face = label === "OBVERSE" || label === "REVERSE";
+  const gradedCoinSlab =
+    face &&
+    !CARD_GRADING.has(gradingService) &&
+    !PAPER_GRADING.has(gradingService) &&
+    (category === "SLAB" || (gradingService && gradingService !== "NONE"));
+  if (gradedCoinSlab) {
+    return {
+      autoCrop,
+      removeBackground: true,
+      cleanCutout: true,
+      shapeHint: "slab",
+    };
+  }
+  return { autoCrop };
+}
+
 /** A photo staged for identification / upload on the scan page. */
 interface StagedPhoto {
   file: File;
@@ -679,9 +711,18 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
       for (let i = 0; i < files.length; i++) {
         const sourceFile = files[i].originalFile ?? files[i].file;
         const uploadFile = await normalizeImageFileForUpload(sourceFile, 2048, 0.92);
-        await api.uploadPhoto(created.id, uploadFile, files[i].label, i === 0, {
-          autoCrop: files[i].serverAutoCrop,
-        });
+        await api.uploadPhoto(
+          created.id,
+          uploadFile,
+          files[i].label,
+          i === 0,
+          gradedSlabUploadOptions(
+            form.category,
+            form.grading_service,
+            files[i].label,
+            files[i].serverAutoCrop
+          )
+        );
       }
       qc.invalidateQueries({ queryKey: ["items"] });
       qc.invalidateQueries({ queryKey: ["portfolio-summary"] });
@@ -759,9 +800,19 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
         for (let i = 0; i < pair.length; i++) {
           const uploadSource = pair[i].originalFile ?? pair[i].file;
           const uploadFile = await normalizeImageFileForUpload(uploadSource, 2048, 0.92);
-          await api.uploadPhoto(created.id, uploadFile, i === 0 ? "OBVERSE" : "REVERSE", i === 0, {
-            autoCrop: pair[i].serverAutoCrop,
-          });
+          const faceLabel = i === 0 ? "OBVERSE" : "REVERSE";
+          await api.uploadPhoto(
+            created.id,
+            uploadFile,
+            faceLabel,
+            i === 0,
+            gradedSlabUploadOptions(
+              candidate.category || "COIN",
+              candidate.grading_service || "NONE",
+              faceLabel,
+              pair[i].serverAutoCrop
+            )
+          );
         }
       }
       qc.invalidateQueries({ queryKey: ["items"] });
@@ -1111,8 +1162,10 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
                     }}
                     className="w-full text-[11px] bg-slate-950 border border-slate-800 rounded-lg px-1 py-0.5"
                   >
-                    <option value="OBVERSE">Obverse</option>
-                    <option value="REVERSE">Reverse</option>
+                    <option value="OBVERSE">Front Coin</option>
+                    <option value="REVERSE">Back Coin</option>
+                    <option value="SLAB_FRONT">Full Slab Front</option>
+                    <option value="SLAB_BACK">Full Slab Back</option>
                     <option value="SLAB_LABEL">Slab Label</option>
                     <option value="ASSAY">Assay</option>
                     <option value="RECEIPT">Receipt</option>
