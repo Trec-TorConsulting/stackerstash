@@ -154,3 +154,49 @@ def test_reference_sync_status_endpoint(api_client, user_a):
     assert len(data) >= 1
     assert data[0]["sync_tier"] == "WEEKLY"
     assert data[0]["records_upserted"] == 42
+
+    # Negative / non-finite grading-roi rejected with 400
+    bad_roi = api_client.get("/api/v1/catalog/reference/grading-roi?raw_value=-1&graded_value=10", **headers)
+    assert bad_roi.status_code == 400
+
+    # TaxonomyNode.__str__, authentication mint keys, and reference_catalog branches
+    from apps.catalog.models import StaticNumismaticSpec, TaxonomyNode
+    from apps.catalog.reference_catalog import match_static_reference
+    from apps.catalog.reference_data.authentication import get_authentication_profile
+
+    tn = TaxonomyNode.objects.create(slug="test-coins", name="Test Coins", path="Test Coins")
+    assert str(tn) == "Test Coins"
+
+    assert get_authentication_profile("Royal Canadian Mint Maple")["security_features"]
+    assert get_authentication_profile("Royal Mint Britannia")["security_features"]
+    assert get_authentication_profile("PAMP Suisse Fortuna")["security_features"]
+
+    StaticNumismaticSpec.objects.create(
+        ref_key="ref_vintage_bar_1",
+        item_kind=StaticNumismaticSpec.ItemKind.VINTAGE_BAR,
+        country="USA",
+        series="Engelhard",
+        denomination="10 oz",
+        mint_or_refiner="Engelhard",
+        metal_type="SILVER",
+        keywords=["engelhard", "10 oz", "vintage bar"],
+    )
+    assert match_static_reference("ENGELHARD 10 OZ VINTAGE BAR")["candidate"]["category"] == "BAR"
+
+    StaticNumismaticSpec.objects.create(
+        ref_key="ref_other_kind_1",
+        item_kind="MEDALLION",
+        country="USA",
+        series="Liberty Medallion",
+        denomination="1 oz",
+        mint_or_refiner="Private",
+        metal_type="SILVER",
+        keywords=["liberty medallion", "1 oz"],
+    )
+    assert match_static_reference("LIBERTY MEDALLION 1 OZ")["candidate"]["category"] == "COIN"
+
+    from unittest.mock import patch
+
+    with patch("apps.catalog.models.StaticNumismaticSpec.objects.all", side_effect=ValueError("unexpected")):
+        with pytest.raises(ValueError, match="unexpected"):
+            match_static_reference("SILVER EAGLE", {"year": "2024"})

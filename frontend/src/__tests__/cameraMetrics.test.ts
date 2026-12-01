@@ -256,14 +256,43 @@ describe("cameraMetrics", () => {
     expect(detectSubjectBox(new Float32Array(64), 8, 8)).toBeNull();
     expect(computeSharpnessScore(new Float32Array(4), 2, 2)).toBe(0);
 
-    // 1-pixel vertical subtle line (lumaDiff=14 >= 12, edgeMag=14 < 16) in 40x30 -> minCol === maxCol -> null (line 241)
+    // 1-pixel vertical subtle line (lumaDiff=14 >= 12, edgeMag=14 < 16) in 40x30 -> validComps empty -> null (line 302)
     const w = 40;
     const h = 30;
     const hairline = new Float32Array(w * h).fill(80);
-    for (let r = 2; r < h - 2; r++) {
+    for (let r = 8; r < h - 8; r++) {
       hairline[r * w + 20] = 94;
     }
     expect(detectSubjectBox(hairline, w, h)).toBeNull();
+
+    // Huge >92% interior component (area > maxArea) -> validComps.length === 0 -> null (line 302)
+    const huge = new Float32Array(w * h).fill(80);
+    for (let r = 1; r < h - 1; r++) {
+      for (let c = 1; c < w - 1; c++) huge[r * w + c] = 200;
+    }
+    expect(detectSubjectBox(huge, w, h)).toBeNull();
+
+    // Nested secondary component inside L-shaped main component + nearby >=8% secondary component (lines 340-354)
+    const cw = 80;
+    const ch = 60;
+    const multi = new Float32Array(cw * ch).fill(80);
+    // L-shape main component: top bar r=12..18, c=20..50; left bar r=12..42, c=20..26
+    for (let r = 12; r <= 18; r++) {
+      for (let c = 20; c <= 50; c++) multi[r * cw + c] = 200;
+    }
+    for (let r = 12; r <= 42; r++) {
+      for (let c = 20; c <= 26; c++) multi[r * cw + c] = 200;
+    }
+    // Nested island inside [20..50, 12..42] bounding box (disconnected): r=26..32, c=34..42
+    for (let r = 26; r <= 32; r++) {
+      for (let c = 34; c <= 42; c++) multi[r * cw + c] = 200;
+    }
+    // Nearby component 4px away (within padX=4, not bridged by 1px closing): r=15..38, c=54..63 (area = 240 >= 0.08 * mainArea)
+    for (let r = 15; r <= 38; r++) {
+      for (let c = 54; c <= 63; c++) multi[r * cw + c] = 200;
+    }
+    const multiBox = detectSubjectBox(multi, cw, ch);
+    expect(multiBox).not.toBeNull();
   });
 
   it("produces dark, bright, edge_clipped, off_center, and low-edge-detail frame warnings", () => {

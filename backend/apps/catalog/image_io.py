@@ -29,8 +29,10 @@ def configure_image_decoders() -> None:
             opts.THUMBNAILS = False
             opts.DECODE_THREADS = 1
             opts.DISABLE_SECURITY_LIMITS = False
-    except Exception:
-        pass
+    except Exception as exc:
+        import logging
+
+        logging.getLogger(__name__).debug("pillow_heif options unavailable: %s", exc)
     register_heif_opener()
     _DECODERS_CONFIGURED = True
 

@@ -1,7 +1,7 @@
 from django.core.management.base import BaseCommand
 
-from apps.catalog.taxonomy import seed_taxonomy
 from apps.catalog.models import TaxonomyNode
+from apps.catalog.taxonomy import seed_taxonomy
 
 
 class Command(BaseCommand):

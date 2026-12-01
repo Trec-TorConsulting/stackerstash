@@ -270,7 +270,10 @@ export const METALS_CATALOG: MetalSpec[] = [
 ];
 
 export const GOLDBACK_AURUM_DENOMINATIONS = [
+  { denomination: "1/4", fineTroyOz: "0.000250", aurumMg: "7.776 mg", goldGrams: "0.0078 g", desc: "1/4000th oz 24K pure gold layer (Quarter)" },
+  { denomination: "1/2", fineTroyOz: "0.000500", aurumMg: "15.552 mg", goldGrams: "0.0156 g", desc: "1/2000th oz 24K pure gold layer (Half)" },
   { denomination: "1", fineTroyOz: "0.001000", aurumMg: "31.103 mg", goldGrams: "0.0311 g", desc: "1/1000th oz 24K pure gold layer" },
+  { denomination: "2", fineTroyOz: "0.002000", aurumMg: "62.207 mg", goldGrams: "0.0622 g", desc: "1/500th oz 24K pure gold layer" },
   { denomination: "5", fineTroyOz: "0.005000", aurumMg: "155.517 mg", goldGrams: "0.1555 g", desc: "1/200th oz 24K pure gold layer" },
   { denomination: "10", fineTroyOz: "0.010000", aurumMg: "311.035 mg", goldGrams: "0.3110 g", desc: "1/100th oz 24K pure gold layer" },
   { denomination: "25", fineTroyOz: "0.025000", aurumMg: "777.587 mg", goldGrams: "0.7776 g", desc: "1/40th oz 24K pure gold layer" },

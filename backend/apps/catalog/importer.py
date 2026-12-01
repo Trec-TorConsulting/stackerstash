@@ -5,7 +5,6 @@ import io
 import ipaddress
 import logging
 import re
-import socket
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from decimal import Decimal, InvalidOperation
@@ -683,43 +682,20 @@ def _resolve_container_by_name(
 
 
 def _enqueue_csv_batch_appraisals(item_ids: list[Any], workspace_id: Any) -> None:
-    """Run background appraisals after commit, sequentially on SQLite to avoid locks."""
-    import threading
+    """Enqueue CSV batch appraisals via Celery after DB commit."""
+    if not item_ids:
+        return
+    from django.conf import settings
+    from django.db import transaction
 
-    from django.db import close_old_connections, connection, transaction
+    from apps.catalog.tasks import appraise_csv_batch_task
 
-    from apps.accounts.models import Workspace
-    from apps.valuation.services import start_appraisal_job
-
-    is_sqlite = connection.vendor == "sqlite"
-
-    def _worker() -> None:
-        close_old_connections()
-        try:
-            ws = Workspace.objects.get(id=workspace_id)
-
-            def _run_one(iid: Any) -> None:
-                close_old_connections()
-                try:
-                    it = CollectionItem.objects.prefetch_related("photos").get(id=iid, workspace=ws)
-                    start_appraisal_job(it, ws, sync=True)
-                except Exception as exc:
-                    logger.debug("CSV batch appraisal failed for item %s: %s", iid, exc)
-                finally:
-                    close_old_connections()
-
-            if is_sqlite:
-                for iid in item_ids:
-                    _run_one(iid)
-            else:
-                with ThreadPoolExecutor(max_workers=2) as pool:
-                    list(pool.map(_run_one, item_ids))
-        except Exception as exc:
-            logger.debug("CSV batch appraisal worker failed for workspace %s: %s", workspace_id, exc)
-        finally:
-            close_old_connections()
-
-    transaction.on_commit(lambda: threading.Thread(target=_worker, daemon=True).start())
+    str_ids = [str(iid) for iid in item_ids]
+    ws_id = str(workspace_id)
+    if getattr(settings, "CELERY_TASK_ALWAYS_EAGER", False):
+        transaction.on_commit(lambda: appraise_csv_batch_task(str_ids, ws_id))
+    else:
+        transaction.on_commit(lambda: appraise_csv_batch_task.delay(str_ids, ws_id))
 
 
 def import_mapped_csv(
@@ -735,6 +711,8 @@ def import_mapped_csv(
     text = raw_bytes.decode("utf-8-sig", errors="replace")
     reader = csv.DictReader(io.StringIO(text))
     headers = [h for h in (reader.fieldnames or []) if h is not None]
+    if len(headers) > 100:
+        raise ValueError("CSV file exceeds maximum of 100 columns.")
     preset, auto_mapping = detect_preset_and_mapping(headers)
     effective_mapping = mapping if mapping else auto_mapping
 
@@ -742,11 +720,19 @@ def import_mapped_csv(
     pending_photos: list[tuple[CollectionItem, str, str, bool]] = []
     created_item_ids: list[Any] = []
     container_cache: dict[str, Container] = {}
+    existing_certs = {
+        c.lower()
+        for c in CollectionItem.objects.filter(workspace=workspace)
+        .exclude(cert_number="")
+        .values_list("cert_number", flat=True)
+    }
 
     initial_remaining = get_remaining_active_item_slots(workspace.owner)
     remaining = initial_remaining
 
     for idx, row in enumerate(reader, start=2):
+        if idx - 1 > 5000:
+            raise ValueError("CSV file exceeds maximum of 5000 rows per import.")
         extracted = _extract_mapped_row(row, effective_mapping)
         if not extracted:
             result.errors.append({"row": idx, "error": "Row has no mapped values."})
@@ -766,9 +752,7 @@ def import_mapped_csv(
             if kwargs.get("title"):
                 kwargs["title"] = _clean_item_title(kwargs["title"])
             cert_num = str(kwargs.get("cert_number") or "").strip()
-            if cert_num and CollectionItem.objects.filter(
-                workspace=workspace, cert_number__iexact=cert_num
-            ).exists():
+            if cert_num and cert_num.lower() in existing_certs:
                 raise ValueError(f"Duplicate cert_number '{cert_num}' in workspace.")
             container = _resolve_container_by_name(
                 workspace, extracted.get("container"), container_cache
@@ -779,6 +763,8 @@ def import_mapped_csv(
                 intake_source=CollectionItem.IntakeSource.CSV,
                 **kwargs,
             )
+            if cert_num:
+                existing_certs.add(cert_num.lower())
             if is_active_row and remaining is not None:
                 remaining -= 1
             refresh_item_melt_from_latest_spot(item)

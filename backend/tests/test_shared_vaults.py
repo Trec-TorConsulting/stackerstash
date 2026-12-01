@@ -430,7 +430,7 @@ def test_rbac_matrix_viewer_read_only_and_editor_ai_without_key_exposure(
             api_client.post(
                 "/api/v1/valuation/spots/refresh", **_headers(bob_token, secondary_ws.id)
             ).status_code
-            == 200
+            == 403
         )
 
     # Blocked VIEWER mutations & owner settings

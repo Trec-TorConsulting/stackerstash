@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import hmac
 import ipaddress
+import logging
 import time
 import uuid
 from typing import Any
@@ -74,8 +75,8 @@ def _atomic_incr(cache_key: str, window: int) -> int:
             client = raw_client.get_client(write=True)
             if hasattr(client, "eval"):
                 return int(client.eval(_REDIS_INCR_LUA, 1, cache_key, int(window)))
-        except Exception:
-            pass
+        except Exception as exc:
+            logging.getLogger(__name__).debug("Redis Lua rate limit fallback: %s", exc)
     if cache.add(cache_key, 1, timeout=window):
         return 1
     try:
@@ -105,13 +106,13 @@ def enforce_rate_limit(
         else int(getattr(settings, "AUTH_RATE_LIMIT_WINDOW_SECONDS", 60))
     )
     client_ip = get_client_ip(request)
-    ip_digest = hashlib.sha256(f"{scope}:ip:{client_ip}".encode("utf-8")).hexdigest()[:32]
+    ip_digest = hashlib.sha256(f"{scope}:ip:{client_ip}".encode()).hexdigest()[:32]
     if _atomic_incr(f"ratelimit:{scope}:ip:{ip_digest}", window) > max_attempts:
         raise RateLimitExceeded(window)
 
     ident = (identifier or "").strip().lower()
     if ident:
-        acct_digest = hashlib.sha256(f"{scope}:acct:{ident}".encode("utf-8")).hexdigest()[:32]
+        acct_digest = hashlib.sha256(f"{scope}:acct:{ident}".encode()).hexdigest()[:32]
         if _atomic_incr(f"ratelimit:{scope}:acct:{acct_digest}", window) > max_attempts:
             raise RateLimitExceeded(window)
 

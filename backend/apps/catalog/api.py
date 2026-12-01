@@ -11,10 +11,10 @@ from uuid import UUID
 from django.core.files.base import ContentFile
 from django.db import transaction
 from django.db.models import Q
-from django.http import HttpResponse
+from django.http import StreamingHttpResponse
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
-from ninja import File, Form, Router, Schema, Status, UploadedFile
+from ninja import File, Form, Query, Router, Schema, Status, UploadedFile
 from ninja.errors import HttpError
 from PIL import Image
 
@@ -48,7 +48,6 @@ from .taxonomy import (
     apply_assignment,
     assignment_from_node,
     ensure_path,
-    get_node_by_path,
     seed_taxonomy,
     serialize_tree,
 )
@@ -68,8 +67,9 @@ def _csv_safe_cell(value: Any) -> Any:
     if isinstance(value, (int, float)) and not isinstance(value, bool):
         return value
     text = str(value)
-    if text.startswith(_CSV_FORMULA_PREFIXES):
-        if text[0] in {"+", "-"} and _SIGNED_DECIMAL_RE.match(text):
+    stripped = text.lstrip(" \t\r\n")
+    if text.startswith(_CSV_FORMULA_PREFIXES) or text.startswith("\n") or stripped.startswith(_CSV_FORMULA_PREFIXES):
+        if stripped and stripped[0] in {"+", "-"} and _SIGNED_DECIMAL_RE.match(stripped):
             return text
         return f"'{text}"
     return text
@@ -552,11 +552,18 @@ def _item_to_out(item: CollectionItem, appraisal_job_id: UUID | None = None) -> 
 
 
 def _delete_photo_files(photo: ItemPhoto) -> None:
-    """Remove both full-size image and thumbnail derivatives from storage."""
-    if photo.image:
-        photo.image.delete(save=False)
-    if photo.thumbnail:
-        photo.thumbnail.delete(save=False)
+    """Schedule removal of full-size image and thumbnail derivatives after DB commit."""
+    storage = photo.image.storage if photo.image else None
+    names = [
+        n
+        for n in (
+            photo.image.name if photo.image else "",
+            photo.thumbnail.name if photo.thumbnail else "",
+        )
+        if n
+    ]
+    if storage and names:
+        transaction.on_commit(lambda: [storage.delete(n) for n in names])
 
 
 def _validate_container(workspace, container_id: UUID | None) -> Container | None:
@@ -569,14 +576,19 @@ def _validate_container(workspace, container_id: UUID | None) -> Container | Non
 
 
 def _assert_no_container_cycle(container: Container, new_parent: Container | None) -> None:
-    """Reject assigning a container's parent to itself or any descendant."""
+    """Reject assigning a container's parent to itself or any descendant in a single query."""
+    if new_parent is None:
+        return
+    parent_map = dict(
+        Container.objects.filter(workspace=container.workspace).values_list("id", "parent_id")
+    )
     seen: set[UUID] = {container.id}
-    current = new_parent
-    while current is not None:
-        if current.id in seen:
+    curr_id: UUID | None = new_parent.id
+    while curr_id is not None:
+        if curr_id in seen:
             raise HttpError(400, "Circular container hierarchy is not allowed.")
-        seen.add(current.id)
-        current = current.parent
+        seen.add(curr_id)
+        curr_id = parent_map.get(curr_id)
 
 
 def _build_container_tree(workspace) -> list[ContainerOut]:
@@ -761,6 +773,8 @@ def list_items(
     is_estimate: bool | None = None,
     q: str | None = None,
     sort: str = "-created_at",
+    limit: int = Query(200, ge=1, le=200),
+    offset: int = Query(0, ge=0),
 ):
     qs = (
         CollectionItem.objects.filter(workspace=request.workspace)
@@ -828,7 +842,7 @@ def list_items(
     key_fn = sort_key_map.get(sort, sort_key_map["-created_at"])
     items.sort(key=key_fn, reverse=reverse)
 
-    return [_item_to_out(i) for i in items]
+    return [_item_to_out(i) for i in items[offset : offset + limit]]
 
 
 def _check_duplicate_cert_number(
@@ -1252,6 +1266,8 @@ def update_item(request, item_id: UUID, payload: ItemPatch):
 
 @catalog_router.post("/items/{item_id}/duplicate", response={201: ItemOut})
 @transaction.atomic
+@catalog_router.post("/items/{item_id}/duplicate", response={201: ItemOut})
+@transaction.atomic
 def duplicate_item(request, item_id: UUID):
     from apps.catalog.auto_sort import enqueue_item_auto_sort
     from apps.valuation.services import refresh_item_melt_from_latest_spot
@@ -1264,7 +1280,7 @@ def duplicate_item(request, item_id: UUID):
         workspace=request.workspace,
     )
     suffix = " (Copy)"
-    base_title = src.title[: 240 - len(suffix)] if len(src.title) + len(suffix) > 240 else src.title
+    base_title = src.title[: 200 - len(suffix)] if len(src.title) + len(suffix) > 200 else src.title
     cloned = CollectionItem.objects.create(
         workspace=request.workspace,
         container=src.container,
@@ -1457,8 +1473,6 @@ def _item_shape_hint(item: CollectionItem, label: str) -> str | None:
     if item.is_card_item or item.grading_service in CollectionItem.CARD_GRADING_SERVICES:
         return "rect"
     # Coin slab services (NGC/PCGS/ICG/…) win over a mistaken PAPER category — never note-crop holders.
-    if item.grading_service in CollectionItem.CARD_GRADING_SERVICES:
-        return "rect"
     if (
         item.category == CollectionItem.Category.SLAB
         or (
@@ -1684,7 +1698,7 @@ def rotate_item_photo(request, item_id: UUID, photo_id: UUID, payload: RotatePho
 @transaction.atomic
 def set_primary_photo(request, item_id: UUID, photo_id: UUID):
     require_editor(request)
-    item = get_object_or_404(CollectionItem, id=item_id, workspace=request.workspace)
+    item = get_object_or_404(CollectionItem.objects.select_for_update(), id=item_id, workspace=request.workspace)
     photo = get_object_or_404(ItemPhoto, id=photo_id, item=item, workspace=request.workspace)
     item.photos.update(is_primary=False)
     photo.is_primary = True
@@ -1693,9 +1707,10 @@ def set_primary_photo(request, item_id: UUID, photo_id: UUID):
 
 
 @catalog_router.delete("/items/{item_id}/photos/{photo_id}", response={204: None})
+@transaction.atomic
 def delete_item_photo(request, item_id: UUID, photo_id: UUID):
     require_editor(request)
-    item = get_object_or_404(CollectionItem, id=item_id, workspace=request.workspace)
+    item = get_object_or_404(CollectionItem.objects.select_for_update(), id=item_id, workspace=request.workspace)
     photo = get_object_or_404(ItemPhoto, id=photo_id, item=item, workspace=request.workspace)
     was_primary = photo.is_primary
     _delete_photo_files(photo)
@@ -1715,92 +1730,113 @@ def delete_item_photo(request, item_id: UUID, photo_id: UUID):
 
 @catalog_router.get("/items/export/csv")
 def export_items_csv(request):
-    items = CollectionItem.objects.filter(workspace=request.workspace).select_related("container")
-    buf = io.StringIO()
-    writer = csv.writer(buf)
-    writer.writerow([
-        "id",
-        "title",
-        "category",
-        "status",
-        "container",
-        "quantity",
-        "metal_type",
-        "weight_value",
-        "weight_unit",
-        "purity",
-        "fine_troy_oz",
-        "grading_service",
-        "cert_number",
-        "grade",
-        "serial_number",
-        "purchase_price",
-        "purchase_date",
-        "melt_value_total",
-        "market_value_total",
-        "valuation_source",
-        "is_estimate",
-        "card_game",
-        "set_name",
-        "set_code",
-        "card_number",
-        "rarity",
-        "card_finish",
-        "card_edition",
-        "language",
-        "raw_condition",
-    ])
-    for item in items:
-        attrs = item.attributes if isinstance(item.attributes, dict) else {}
+    items_qs = CollectionItem.objects.filter(workspace=request.workspace).select_related("container")
+
+    def _stream():
+        buf = io.StringIO()
+        writer = csv.writer(buf)
         writer.writerow([
-            _csv_safe_cell(cell)
-            for cell in [
-                str(item.id),
-                item.title,
-                item.category,
-                item.status,
-                item.container.name if item.container else "",
-                item.quantity,
-                item.metal_type,
-                str(item.weight_value),
-                item.weight_unit,
-                str(item.purity),
-                str(item.fine_troy_oz),
-                item.grading_service,
-                item.cert_number,
-                item.grade,
-                item.serial_number,
-                str(item.purchase_price or ""),
-                str(item.purchase_date or ""),
-                str(item.total_melt_value),
-                str(item.total_market_value),
-                item.valuation_source,
-                str(item.is_estimate),
-                str(attrs.get("card_game") or ""),
-                str(attrs.get("set_name") or (item.series if item.is_card_item else "") or ""),
-                str(attrs.get("set_code") or ""),
-                str(attrs.get("card_number") or ""),
-                str(attrs.get("rarity") or ""),
-                str(attrs.get("card_finish") or ""),
-                str(attrs.get("card_edition") or ""),
-                str(attrs.get("language") or ""),
-                str(attrs.get("raw_condition") or ""),
-            ]
+            "id",
+            "title",
+            "category",
+            "status",
+            "container",
+            "quantity",
+            "metal_type",
+            "weight_value",
+            "weight_unit",
+            "purity",
+            "fine_troy_oz",
+            "grading_service",
+            "cert_number",
+            "grade",
+            "serial_number",
+            "purchase_price",
+            "purchase_date",
+            "melt_value_total",
+            "market_value_total",
+            "valuation_source",
+            "is_estimate",
+            "card_game",
+            "set_name",
+            "set_code",
+            "card_number",
+            "rarity",
+            "card_finish",
+            "card_edition",
+            "language",
+            "raw_condition",
         ])
-    resp = HttpResponse(buf.getvalue(), content_type="text/csv")
+        yield buf.getvalue()
+        buf.seek(0)
+        buf.truncate(0)
+        for item in items_qs.iterator(chunk_size=500):
+            attrs = item.attributes if isinstance(item.attributes, dict) else {}
+            writer.writerow([
+                _csv_safe_cell(cell)
+                for cell in [
+                    str(item.id),
+                    item.title,
+                    item.category,
+                    item.status,
+                    item.container.name if item.container else "",
+                    item.quantity,
+                    item.metal_type,
+                    str(item.weight_value),
+                    item.weight_unit,
+                    str(item.purity),
+                    str(item.fine_troy_oz),
+                    item.grading_service,
+                    item.cert_number,
+                    item.grade,
+                    item.serial_number,
+                    str(item.purchase_price or ""),
+                    str(item.purchase_date or ""),
+                    str(item.total_melt_value),
+                    str(item.total_market_value),
+                    item.valuation_source,
+                    str(item.is_estimate),
+                    str(attrs.get("card_game") or ""),
+                    str(attrs.get("set_name") or (item.series if item.is_card_item else "") or ""),
+                    str(attrs.get("set_code") or ""),
+                    str(attrs.get("card_number") or ""),
+                    str(attrs.get("rarity") or ""),
+                    str(attrs.get("card_finish") or ""),
+                    str(attrs.get("card_edition") or ""),
+                    str(attrs.get("language") or ""),
+                    str(attrs.get("raw_condition") or ""),
+                ]
+            ])
+            yield buf.getvalue()
+            buf.seek(0)
+            buf.truncate(0)
+
+    resp = StreamingHttpResponse(_stream(), content_type="text/csv")
     resp["Content-Disposition"] = 'attachment; filename="stackerstash-collection.csv"'
     return resp
 
 
 @catalog_router.get("/items/export/json")
 def export_items_json(request):
-    items = (
+    items_qs = (
         CollectionItem.objects.filter(workspace=request.workspace)
         .select_related("container")
         .prefetch_related("photos")
     )
-    payload = [_item_to_out(i).model_dump(mode="json") for i in items]
-    resp = HttpResponse(json.dumps(payload, indent=2), content_type="application/json")
+
+    def _stream():
+        yield "[\n"
+        first = True
+        for item in items_qs.iterator(chunk_size=500):
+            chunk = json.dumps(_item_to_out(item).model_dump(mode="json"), indent=2)
+            if first:
+                yield chunk
+                first = False
+            else:
+                yield ",\n" + chunk
+        yield "\n]"
+
+    resp = StreamingHttpResponse(_stream(), content_type="application/json")
     resp["Content-Disposition"] = 'attachment; filename="stackerstash-collection.json"'
     return resp
 
@@ -1817,7 +1853,12 @@ def _read_bounded_csv_bytes(file: UploadedFile) -> bytes:
 def import_items_csv(request, file: UploadedFile = File(...)):
     require_editor(request)
     raw = _read_bounded_csv_bytes(file).decode("utf-8-sig", errors="replace")
-    rows = list(csv.DictReader(io.StringIO(raw)))
+    reader = csv.DictReader(io.StringIO(raw))
+    if len(reader.fieldnames or []) > 100:
+        raise HttpError(400, "CSV file exceeds maximum of 100 columns.")
+    rows = list(reader)
+    if len(rows) > 5000:
+        raise HttpError(400, "CSV file exceeds maximum of 5000 rows per import.")
     created_count = 0
     errors: list[CsvImportRowError] = []
 

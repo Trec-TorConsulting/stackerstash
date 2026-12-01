@@ -687,7 +687,7 @@ export function GuidedCameraModal({
             if (!blob) return;
             const file = new File([blob], `on-green-${step}.jpg`, { type: 'image/jpeg' });
             const res = await api.identifyImages([file], undefined, 'camera', 'fast_local');
-            const candidate = res.candidate as Record<string, unknown> | undefined;
+            const candidate = res.candidate as unknown as Record<string, unknown> | undefined;
             if (candidate) {
               const face = step === 'back' ? 'back' : 'front';
               identifySessionRef.current = {

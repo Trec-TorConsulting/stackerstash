@@ -18,7 +18,7 @@ describe("certPatterns", () => {
       "https://www.pcgs.com/cert/12345678"
     );
     expect(buildCertVerificationUrl("NGC", "1234567-001")).toBe(
-      "https://www.ngccoin.com/certlookup/1234567001/"
+      "https://www.ngccoin.com/certlookup/1234567-001/"
     );
     expect(buildCertVerificationUrl("PMG", "8888888")).toBe(
       "https://www.pmgnotes.com/certlookup/8888888/"
@@ -27,13 +27,13 @@ describe("certPatterns", () => {
       "https://www.cacgrading.com/cert/5555"
     );
     expect(buildCertVerificationUrl("CAC", "9999")).toBe(
-      "https://www.caccoin.com/lookup/?cert=9999"
+      "https://www.caccoin.com/verify-cert/?cert=9999"
     );
     expect(buildCertVerificationUrl("ANACS", "7777")).toBe(
-      "https://www.anacs.com/verify-cert/?cert=7777"
+      "https://www.anacs.com/Verify/CertVerification.aspx?cert=7777"
     );
     expect(buildCertVerificationUrl("ICG", "6666")).toBe(
-      "https://www.icgcoin.com/verify-cert/?cert=6666"
+      "https://www.icgcoin.com/verify-coin/?cert=6666"
     );
     expect(buildCertVerificationUrl("PSA", "11223344")).toBe(
       "https://www.psacard.com/cert/11223344"
@@ -45,10 +45,10 @@ describe("certPatterns", () => {
       "https://www.cgccards.com/certlookup/998877/"
     );
     expect(buildCertVerificationUrl("SGC", "332211")).toBe(
-      "https://www.gosgc.com/cert-verification?certNumber=332211"
+      "https://www.gosgc.com/cert-code-lookup?cert=332211"
     );
     expect(buildCertVerificationUrl("TAG", "T1001")).toBe(
-      "https://taggrading.com/verify/T1001"
+      "https://my.taggrading.com/card/T1001"
     );
     expect(buildCertVerificationUrl("UNKNOWN_SVC", "999")).toBe(
       "https://www.google.com/search?q=UNKNOWN_SVC+cert+999"
@@ -82,6 +82,28 @@ describe("certPatterns", () => {
     expect(parseSlabBarcode("12345678")).toEqual({
       grading_service: "PSA",
       cert_number: "12345678",
+    });
+
+    // URL QR codes
+    expect(parseSlabBarcode("https://my.taggrading.com/card/T9988")).toEqual({
+      grading_service: "TAG",
+      cert_number: "T9988",
+    });
+    expect(parseSlabBarcode("https://www.pcgs.com/banknote/cert/BN-4455")).toEqual({
+      grading_service: "PCGS_BANKNOTE",
+      cert_number: "BN-4455",
+    });
+    expect(parseSlabBarcode("https://www.pcgs.com/cert/87654321")).toEqual({
+      grading_service: "PCGS",
+      cert_number: "87654321",
+    });
+    expect(parseSlabBarcode("https://www.psacard.com/cert/11223344")).toEqual({
+      grading_service: "PSA",
+      cert_number: "11223344",
+    });
+    expect(parseSlabBarcode("https://www.ngccoin.com/certlookup/1234567-001/")).toEqual({
+      grading_service: "NGC",
+      cert_number: "1234567-001",
     });
 
     // Invalid / empty

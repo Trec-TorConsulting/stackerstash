@@ -187,8 +187,9 @@ def test_vision_cache_error_and_fallback_branches(monkeypatch):
 @pytest.mark.django_db
 def test_vision_pipeline_hardening_regressions(api_client, user_a, monkeypatch):
     import io
-    from PIL import Image, ImageDraw
+
     from django.core.files.uploadedfile import SimpleUploadedFile
+    from PIL import Image, ImageDraw
 
     from apps.catalog.image_io import safe_open_image
     from apps.vision import ocr

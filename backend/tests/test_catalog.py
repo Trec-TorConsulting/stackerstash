@@ -149,7 +149,8 @@ def test_csv_import_and_export(api_client, user_a):
 
     exp = api_client.get("/api/v1/catalog/items/export/csv", **headers)
     assert exp.status_code == 200
-    assert "Geiger 1oz Silver Square" in exp.content.decode("utf-8")
+    body = b"".join(exp.streaming_content).decode("utf-8")
+    assert "Geiger 1oz Silver Square" in body
 
 
 @pytest.mark.django_db
@@ -1170,7 +1171,9 @@ def test_signed_media_blocks_unsigned_tampered_expired_and_traversal(api_client,
 
 
 @pytest.mark.django_db
-def test_container_cycle_guard_rollup_duplicate_item_and_thumbnail_cleanup(api_client, user_a):
+def test_container_cycle_guard_rollup_duplicate_item_and_thumbnail_cleanup(
+    api_client, user_a, django_capture_on_commit_callbacks
+):
     from apps.catalog.models import ItemPhoto
 
     _, ws, token_a = user_a
@@ -1284,21 +1287,23 @@ def test_container_cycle_guard_rollup_duplicate_item_and_thumbnail_cleanup(api_c
     p2_img, p2_thumb = photo2.image.name, photo2.thumbnail.name
     assert st.exists(p1_img) and st.exists(p1_thumb)
 
-    del_p1 = api_client.delete(
-        f"/api/v1/catalog/items/{dup['id']}/photos/{p1['id']}",
-        **headers_a,
-    )
+    with django_capture_on_commit_callbacks(execute=True):
+        del_p1 = api_client.delete(
+            f"/api/v1/catalog/items/{dup['id']}/photos/{p1['id']}",
+            **headers_a,
+        )
     assert del_p1.status_code == 204
     assert not st.exists(p1_img)
     assert not st.exists(p1_thumb)
 
     # Bulk delete remaining duplicated item -> photo2 image & thumbnail also removed from disk
-    bulk_del = api_client.post(
-        "/api/v1/catalog/items/bulk-delete",
-        data=json.dumps({"item_ids": [dup["id"]]}),
-        content_type="application/json",
-        **headers_a,
-    )
+    with django_capture_on_commit_callbacks(execute=True):
+        bulk_del = api_client.post(
+            "/api/v1/catalog/items/bulk-delete",
+            data=json.dumps({"item_ids": [dup["id"]]}),
+            content_type="application/json",
+            **headers_a,
+        )
     assert bulk_del.status_code == 200
     assert bulk_del.json()["deleted_count"] == 1
     assert not st.exists(p2_img)

@@ -80,7 +80,7 @@ def test_run_weekly_static_sync_mocked_http():
     mock_resp_yugioh.status_code = 200
     mock_resp_yugioh.json.return_value = [{"set_code": "RA01", "set_name": "25th Anniversary Rarity Collection"}]
 
-    def get_router(url):
+    def get_router(url, **kwargs):
         if "scryfall" in url:
             return mock_resp_scryfall
         if "pokemontcg" in url:
@@ -114,9 +114,16 @@ def test_run_weekly_static_sync_upstream_error_resilience():
 @pytest.mark.django_db
 def test_run_daily_reference_sync_mocked_http():
     # Setup Spot snapshots and CertLookupCache for rollups
+    from django.contrib.auth import get_user_model
+
+    from apps.accounts.models import Workspace
+
+    u = get_user_model().objects.create_user(email="sync1@example.com", password="pw")
+    ws = Workspace.objects.create(name="Sync WS 1", slug="sync-ws-1", owner=u)
     SpotPriceSnapshot.objects.create(metal_type="GOLD", price_usd_per_troy_oz=Decimal("2600.00"))
     SpotPriceSnapshot.objects.create(metal_type="SILVER", price_usd_per_troy_oz=Decimal("31.00"))
     CertLookupCache.objects.create(
+        workspace=ws,
         grading_service="PSA",
         cert_number="12345678",
         payload={"TotalPopulation": 42},
@@ -247,8 +254,15 @@ def test_run_daily_reference_sync_client_none_and_exceptions():
         assert res["status"] in ("SUCCESS", "PARTIAL")
         instance.close.assert_called_once()
 
+    from django.contrib.auth import get_user_model
+
+    from apps.accounts.models import Workspace
+
+    u2 = get_user_model().objects.create_user(email="sync2@example.com", password="pw")
+    ws2 = Workspace.objects.create(name="Sync WS 2", slug="sync-ws-2", owner=u2)
     # Test pop ValueError and outer pop exception
     CertLookupCache.objects.create(
+        workspace=ws2,
         grading_service="NGC",
         cert_number="8888888",
         payload={"TotalPopulation": "invalid_integer"},

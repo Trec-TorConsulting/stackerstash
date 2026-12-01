@@ -2,6 +2,7 @@ from decimal import Decimal
 from unittest.mock import MagicMock, patch
 
 import httpx
+import pytest
 import respx
 
 from apps.valuation.providers import (
@@ -241,70 +242,84 @@ def test_lookup_ebay_browse_active_with_listings():
     assert res["count"] == 2
 
 
-def test_lookup_zero_key_public_comps_empty_inputs():
+def test_lookup_zero_key_public_comps_disabled():
     assert lookup_zero_key_public_comps("") is None
-    assert lookup_zero_key_public_comps("   ") is None
-    assert lookup_zero_key_public_comps("!@#$%^&*()") is None
-
-
-@respx.mock
-def test_lookup_zero_key_public_comps_success():
-    router = respx.mock
-    mock_html = """
-    <html>
-      <body>
-        <div class="s-item__price">$45.00</div>
-        <div class="s-item__price">$50.00</div>
-        <div class="s-item__price">$55.00</div>
-        <div class="s-item__price">$60.00</div>
-      </body>
-    </html>
-    """
-    router.get("https://www.ebay.com/sch/i.html").mock(
-        return_value=httpx.Response(200, text=mock_html)
-    )
-
-    res = lookup_zero_key_public_comps("1921 Morgan Dollar")
-    assert res is not None
-    assert res["source"] == "ZERO_KEY_COMPS"
-    assert res["is_blended"] is False
-    assert res["is_ask"] is False
-    assert res["count"] == 4
-    assert res["median"] == Decimal("52.50")
-    assert res["low"] == Decimal("45.00")
-    assert res["high"] == Decimal("60.00")
-    assert res["sold"]["count"] == 4
-    assert res["raw"]["tier"] == "ZERO_KEY"
-
-
-@respx.mock
-def test_lookup_zero_key_public_comps_throttled_or_error():
-    router = respx.mock
-    # 403 Forbidden
-    router.get("https://www.ebay.com/sch/i.html").mock(return_value=httpx.Response(403))
-    assert lookup_zero_key_public_comps("1921 Morgan Dollar") is None
-
-    # 429 Too Many Requests
-    router.get("https://www.ebay.com/sch/i.html").mock(return_value=httpx.Response(429))
-    assert lookup_zero_key_public_comps("1921 Morgan Dollar") is None
-
-    # 500 Error
-    router.get("https://www.ebay.com/sch/i.html").mock(return_value=httpx.Response(500))
     assert lookup_zero_key_public_comps("1921 Morgan Dollar") is None
 
 
-@respx.mock
-def test_lookup_zero_key_public_comps_no_prices_or_network_exception():
-    router = respx.mock
-    router.get("https://www.ebay.com/sch/i.html").mock(
-        return_value=httpx.Response(200, text="<html><body>No items found</body></html>")
-    )
-    assert lookup_zero_key_public_comps("Unobtainium Coin") is None
+@pytest.mark.django_db
+def test_multicurrency_comp_filtering_decimal_median_and_resilience(monkeypatch):
+    from django.core.cache import cache
 
-    # Network exception
-    router.get("https://www.ebay.com/sch/i.html").mock(
-        side_effect=httpx.ConnectTimeout("Connection timed out")
+    from apps.valuation.providers import (
+        _filter_comp_listings,
+        _get_ebay_token,
+        decimal_median,
+        fetch_spot_prices_from_gold_api,
+        quantize_usd,
+        resilient_get,
     )
-    assert lookup_zero_key_public_comps("Timeout Coin") is None
+
+    cache.clear()
+    # 1. Multi-currency comp listings: USD, EUR, JPY converted; unsupported currency skipped
+    listings = [
+        {"title": "1921 Morgan Dollar", "price": {"value": "50.00", "currency": "USD"}},
+        {"title": "1921 Morgan Dollar", "price": {"value": "92.00", "currency": "EUR"}},
+        {"title": "1921 Morgan Dollar", "price": {"value": "15500", "currency": "JPY"}},
+        {"title": "1921 Morgan Dollar", "price": {"value": "999.00", "currency": "XYZ"}},
+    ]
+    prices = _filter_comp_listings(listings, query="1921 Morgan Dollar")
+    assert prices == [Decimal("50.00"), Decimal("100.00"), Decimal("100.00")]
+
+    # 2. Decimal median & ROUND_HALF_UP
+    assert decimal_median([Decimal("10.005"), Decimal("10.005")]) == Decimal("10.005")
+    assert quantize_usd(Decimal("10.005")) == Decimal("10.01")
+
+    # 3. eBay OAuth2 token caching
+    calls = {"tok": 0}
+
+    class FakeResp:
+        def __init__(self, status_code, payload):
+            self.status_code = status_code
+            self._payload = payload
+
+        def json(self):
+            return self._payload
+
+        def raise_for_status(self):
+            if self.status_code >= 400:
+                raise httpx.HTTPStatusError("err", request=None, response=self)
+
+    class FakeClient:
+        def post(self, url, **kwargs):
+            calls["tok"] += 1
+            return FakeResp(200, {"access_token": "tok_abc", "expires_in": 7200})
+
+        def get(self, url, **kwargs):
+            return FakeResp(500, {})
+
+    c = FakeClient()
+    assert _get_ebay_token(c, "cid", "csec", "scope1") == "tok_abc"
+    assert _get_ebay_token(c, "cid", "csec", "scope1") == "tok_abc"
+    assert calls["tok"] == 1
+
+    # 4. Circuit breaker trips after 5 failures
+    for _ in range(5):
+        resilient_get(c, "https://example.com/test", provider_name="test_cb", max_retries=0)
+    assert resilient_get(c, "https://example.com/test", provider_name="test_cb", max_retries=0) is None
+
+    # 5. Unknown spot unit skipped
+    class BadUnitClient:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def get(self, url, **kwargs):
+            return FakeResp(200, {"price": "4.00", "unit": "bushel"})
+
+    monkeypatch.setattr("apps.valuation.providers.httpx.Client", lambda **kw: BadUnitClient())
+    assert fetch_spot_prices_from_gold_api() == {}
 
 

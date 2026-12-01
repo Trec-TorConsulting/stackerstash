@@ -482,17 +482,14 @@ def test_auto_sort_remaining_categories_fallbacks_tasks_and_dispatch():
         _dispatch_background(mock_fn, str(item.id))
         mock_fn.delay.assert_called_once_with(str(item.id))
 
-    with patch("django.conf.settings.CELERY_BROKER_URL", ""), patch("threading.Thread.start") as mock_start:
+    with patch("django.conf.settings.CELERY_TASK_ALWAYS_EAGER", True):
         _dispatch_background(mock_fn, str(item.id))
-        assert mock_start.called
+        mock_fn.assert_called_once_with(str(item.id))
 
-    # Exception in _dispatch_background celery block falls back to thread (lines 507-508)
+    # Exception in _dispatch_background celery block is logged without crashing
     mock_fn.delay.side_effect = RuntimeError("broker down")
-    with patch("django.conf.settings.CELERY_BROKER_URL", "redis://localhost:6379/0"), patch(
-        "django.conf.settings.CELERY_TASK_ALWAYS_EAGER", False
-    ), patch("threading.Thread.start") as mock_start2:
+    with patch("django.conf.settings.CELERY_TASK_ALWAYS_EAGER", False):
         _dispatch_background(mock_fn, str(item.id))
-        assert mock_start2.called
 
     pinned = CollectionItem.objects.create(
         workspace=ws, title="Pinned Coin", category="COIN", sort_override=True

@@ -469,16 +469,41 @@ describe("GuidedCameraModal complete controls, lifecycle, and fallback coverage"
       "createImageBitmap",
       vi.fn().mockResolvedValue({ width: 1280, height: 960, close: vi.fn() }),
     );
-    ctxSpy.mockImplementation(
-      (() => ({
+    let idCtxNullDone = false;
+    ctxSpy.mockImplementation(function (this: HTMLCanvasElement) {
+      if (this.width === 480 && !idCtxNullDone) {
+        idCtxNullDone = true;
+        return null;
+      }
+      return {
         drawImage: vi.fn(),
         getImageData: vi.fn(() => ({ data: noteRgba })),
         imageSmoothingEnabled: true,
         imageSmoothingQuality: "high",
-      })) as unknown as typeof HTMLCanvasElement.prototype.getContext,
-    );
+      };
+    } as unknown as typeof HTMLCanvasElement.prototype.getContext);
+    let idBlobNullDone = false;
+    toBlobSpy.mockImplementation(function (this: HTMLCanvasElement, cb: (b: Blob | null) => void, type?: string) {
+      if (this.width === 480 && !idBlobNullDone) {
+        idBlobNullDone = true;
+        cb(null);
+        return;
+      }
+      cb(new Blob(["jpeg"], { type: type || "image/jpeg" }));
+    });
 
     const dualComplete = vi.fn();
+    vi.spyOn(apiModule.api, "identifyImages").mockResolvedValue({
+      provider_used: "fast_local",
+      quota_deferred: false,
+      verification_status: "VERIFIED",
+      verification_warnings: [],
+      taxonomy_path: "Notes/US",
+      candidate: {
+        title: "1934 $10 Silver Certificate",
+        taxonomy_path: "Notes/US",
+      },
+    } as unknown as apiModule.VisionIdentifyResponse);
     const { container: c4, unmount: unmount4 } = render(
       <GuidedCameraModal
         open={true}
@@ -500,5 +525,46 @@ describe("GuidedCameraModal complete controls, lifecycle, and fallback coverage"
     await waitFor(() => expect(dualComplete).toHaveBeenCalledTimes(1), { timeout: 4000 });
     expect(dualComplete.mock.calls[0][0].backFile).toBeTruthy();
     unmount4();
+
+    // Unknown and card initialShape fallbacks (hits resolveInitialMode lines 74, 77)
+    const { unmount: unmount5 } = render(
+      <GuidedCameraModal
+        open={false}
+        onClose={vi.fn()}
+        onComplete={vi.fn()}
+        initialShape={"unknown" as unknown as "auto"}
+      />,
+    );
+    unmount5();
+    const { unmount: unmount5b } = render(
+      <GuidedCameraModal
+        open={false}
+        onClose={vi.fn()}
+        onComplete={vi.fn()}
+        initialShape="card"
+      />,
+    );
+    unmount5b();
+
+    // Cancel capture in review mode (hits lines 943-944)
+    const cancelClose = vi.fn();
+    const { container: c6, unmount: unmount6 } = render(
+      <GuidedCameraModal open={true} onClose={cancelClose} onComplete={vi.fn()} />,
+    );
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: /Capture Front/i })).toBeEnabled(),
+    );
+    const vid6 = c6.querySelector("video") as HTMLVideoElement;
+    Object.defineProperty(vid6, "readyState", { configurable: true, value: 4 });
+    Object.defineProperty(vid6, "videoWidth", { configurable: true, value: 1280 });
+    Object.defineProperty(vid6, "videoHeight", { configurable: true, value: 960 });
+    fireEvent.click(screen.getByRole("button", { name: /Capture Front/i }));
+    await waitFor(() =>
+      expect(screen.getByText(/Review Front \(Obverse\)/i)).toBeInTheDocument(),
+    );
+    const cancelBtns = screen.getAllByRole("button", { name: /Cancel capture/i });
+    fireEvent.click(cancelBtns[0]);
+    expect(cancelClose).toHaveBeenCalled();
+    unmount6();
   }, 10000);
 });

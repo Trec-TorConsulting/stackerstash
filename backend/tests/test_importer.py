@@ -101,7 +101,7 @@ def test_mapped_import_with_remote_photos_and_nonfatal_failures(
     import socket
 
     monkeypatch.setattr(
-        "apps.catalog.importer.socket.getaddrinfo",
+        "config.safe_http.socket.getaddrinfo",
         lambda host, port, *a, **kw: [
             (socket.AF_INET, socket.SOCK_STREAM, 6, "", ("93.184.215.14", port))
         ],
@@ -146,7 +146,7 @@ def test_coinsnap_real_export_headers_and_webp_photos(api_client, user_a, monkey
     import socket
 
     monkeypatch.setattr(
-        "apps.catalog.importer.socket.getaddrinfo",
+        "config.safe_http.socket.getaddrinfo",
         lambda host, port, *a, **kw: [
             (socket.AF_INET, socket.SOCK_STREAM, 6, "", ("93.184.215.14", port))
         ],
@@ -346,15 +346,15 @@ def test_importer_helpers_photo_limits_redirects_and_appraisals(user_a, monkeypa
     assert _resolve_container_by_name(ws, "existing box", c_cache) == existing_box
 
     # DNS failure / empty addrinfo in _validate_public_http_url
-    with patch("apps.catalog.importer.socket.getaddrinfo", side_effect=OSError("dns error")):
+    with patch("config.safe_http.socket.getaddrinfo", side_effect=OSError("dns error")):
         with pytest.raises(ValueError, match="Could not resolve"):
             _validate_public_http_url("https://unresolvable.example.com/a.jpg")
-    with patch("apps.catalog.importer.socket.getaddrinfo", return_value=[]):
+    with patch("config.safe_http.socket.getaddrinfo", return_value=[]):
         with pytest.raises(ValueError, match="No IP addresses resolved"):
             _validate_public_http_url("https://empty-dns.example.com/a.jpg")
 
     monkeypatch.setattr(
-        "apps.catalog.importer.socket.getaddrinfo",
+        "config.safe_http.socket.getaddrinfo",
         lambda host, port, **kwargs: [
             (socket.AF_INET, socket.SOCK_STREAM, 6, "", ("93.184.215.14", port or 443))
         ],

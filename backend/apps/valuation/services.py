@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import logging
 import re
-import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from decimal import ROUND_HALF_UP, Decimal
 from typing import Any
@@ -80,34 +79,77 @@ _SPOT_FETCH_COOLDOWN_KEY = "valuation:spot_fetch_cooldown"
 _SPOT_FETCH_COOLDOWN_SECONDS = 30
 
 
-@transaction.atomic
 def refresh_spot_prices(workspace: Workspace | None = None) -> dict[str, Decimal]:
-    """Fetch live spot prices, store snapshots, and recalculate bullion melt values."""
+    """Fetch live spot prices outside DB transaction, store snapshots, and bulk-update melt values."""
     from django.core.cache import cache
 
-    if not cache.get(_SPOT_FETCH_COOLDOWN_KEY) or not SpotPriceSnapshot.objects.exists():
-        fetched = fetch_spot_prices_from_gold_api()
+    fetched: dict[str, Decimal] | None = None
+    has_snapshots = SpotPriceSnapshot.objects.exists()
+    if (not has_snapshots or cache.add(_SPOT_FETCH_COOLDOWN_KEY, True, timeout=_SPOT_FETCH_COOLDOWN_SECONDS)):
+        try:
+            fetched = fetch_spot_prices_from_gold_api()
+        except Exception as exc:
+            logger.warning("Spot fetch failed: %s", exc)
+            cache.delete(_SPOT_FETCH_COOLDOWN_KEY)
+
+    with transaction.atomic():
         if fetched:
-            for metal_type, price in fetched.items():
-                SpotPriceSnapshot.objects.create(
-                    metal_type=metal_type,
-                    price_usd_per_troy_oz=price,
-                    source="gold-api.com",
-                )
-            cache.set(_SPOT_FETCH_COOLDOWN_KEY, True, timeout=_SPOT_FETCH_COOLDOWN_SECONDS)
-    spots = get_latest_spot_map()
-    bullion_items = CollectionItem.objects.exclude(
-        metal_type=CollectionItem.MetalType.NONE
-    )
-    if workspace is not None:
-        bullion_items = bullion_items.filter(workspace=workspace)
-    for item in bullion_items:
-        refresh_item_melt_from_latest_spot(item, spots)
+            SpotPriceSnapshot.objects.bulk_create(
+                [
+                    SpotPriceSnapshot(
+                        metal_type=metal_type,
+                        price_usd_per_troy_oz=price,
+                        source="gold-api.com",
+                    )
+                    for metal_type, price in fetched.items()
+                ]
+            )
+        spots = get_latest_spot_map()
+        bullion_qs = CollectionItem.objects.exclude(metal_type=CollectionItem.MetalType.NONE)
+        if workspace is not None:
+            bullion_qs = bullion_qs.filter(workspace=workspace)
+        changed: list[CollectionItem] = []
+        now = timezone.now()
+        for item in bullion_qs.iterator(chunk_size=200):
+            if item.metal_type not in spots:
+                continue
+            old_melt = item.melt_value_unit
+            old_market = item.market_value_unit
+            melt = (item.fine_troy_oz * spots[item.metal_type]).quantize(
+                Decimal("0.01"), rounding=ROUND_HALF_UP
+            )
+            if melt != old_melt:
+                item.melt_value_unit = melt
+                prov = dict(item.specs_provenance or {})
+                if prov.get("market_value_unit") != "USER" and (
+                    item.valuation_source == CollectionItem.ValuationSource.SPOT_MELT
+                    or old_market == Decimal("0.00")
+                ):
+                    item.market_value_unit = melt
+                    item.valuation_source = CollectionItem.ValuationSource.SPOT_MELT
+                    item.is_estimate = False
+                    item.valued_at = now
+                changed.append(item)
+        if changed:
+            CollectionItem.objects.bulk_update(
+                changed,
+                [
+                    "melt_value_unit",
+                    "market_value_unit",
+                    "valuation_source",
+                    "is_estimate",
+                    "valued_at",
+                    "updated_at",
+                ],
+                batch_size=200,
+            )
     return spots
 
 
-def convert_to_usd(amount: Decimal | float | int | str, currency: str) -> Decimal:
-    """Convert foreign currency to USD using synced StaticMarketBaseline FX rates with static fallback."""
+def convert_to_usd(amount: Decimal | float | int | str, currency: str) -> Decimal | None:
+    """Convert foreign currency to USD using synced StaticMarketBaseline FX rates with static fallback.
+    Returns None for unsupported currencies rather than treating foreign amounts as USD.
+    """
     amt = Decimal(str(amount))
     cur = (currency or "USD").upper().strip()
     if cur == "USD":
@@ -140,7 +182,8 @@ def convert_to_usd(amount: Decimal | float | int | str, currency: str) -> Decima
 
     if rate and rate > 0:
         return (amt / rate).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
-    return amt.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+    logger.warning("Unsupported currency %r in convert_to_usd; skipping conversion.", cur)
+    return None
 
 
 def compute_grading_roi_usd(
@@ -788,14 +831,20 @@ def appraise_item(
 
     with ThreadPoolExecutor(max_workers=5) as pool:
         future_map = {pool.submit(fn): name for name, fn in tasks.items()}
-        for fut in as_completed(future_map):
-            name = future_map[fut]
-            try:
-                results[name] = fut.result()
-            except Exception as exc:
-                sanitized_err = _sanitize_error_message(str(exc))
-                logger.warning("Appraisal provider %s failed for item %s: %s", name, item.id, sanitized_err)
-                errors[name] = sanitized_err
+        try:
+            for fut in as_completed(future_map, timeout=25):
+                name = future_map[fut]
+                try:
+                    results[name] = fut.result()
+                except Exception as exc:
+                    sanitized_err = _sanitize_error_message(str(exc))
+                    logger.warning("Appraisal provider %s failed for item %s: %s", name, item.id, sanitized_err)
+                    errors[name] = sanitized_err
+        except TimeoutError:
+            for fut, name in future_map.items():
+                if not fut.done():
+                    fut.cancel()
+                    errors[name] = "Provider timed out."
 
     _update_job_step(job, "specs", "DONE")
     _update_job_step(job, "price_guides", "DONE")
@@ -956,7 +1005,28 @@ def appraise_item(
         item.valuation_drivers = drivers
         item.is_estimate = is_estimate
         item.valued_at = timezone.now()
-        item.save()
+        item.save(
+            update_fields=[
+                "market_value_unit",
+                "market_value_low",
+                "market_value_high",
+                "valuation_source",
+                "valuation_confidence",
+                "collectibility_tier",
+                "hold_outlook",
+                "valuation_drivers",
+                "is_estimate",
+                "valued_at",
+                "ai_enrichment_pending",
+                "ai_enqueued_at",
+                "ai_enrichment_last_error",
+                "estimated_grade",
+                "estimated_grade_range",
+                "estimated_grade_rationale",
+                "grading_upside_usd",
+                "updated_at",
+            ]
+        )
 
         ValuationHistory.objects.create(
             item=item,
@@ -1016,39 +1086,73 @@ def _run_appraisal_job_thread(job_id: Any) -> None:
         close_old_connections()
 
 
+_ACTIVE_APPRAISAL_CAP_PER_WORKSPACE = 25
+_STALE_APPRAISAL_JOB_MINUTES = 5
+
+
 def start_appraisal_job(
     item: CollectionItem, workspace: Workspace, sync: bool = False
 ) -> AppraisalJob:
-    """Create or reuse an active AppraisalJob; refresh melt immediately and run deep checks."""
-    active = AppraisalJob.objects.filter(
-        item=item,
-        workspace=workspace,
-        status__in=[AppraisalJob.Status.PENDING, AppraisalJob.Status.RUNNING],
-    ).first()
-    if active:
-        return active
+    """Create or reuse an active AppraisalJob with row locking and Celery dispatch."""
+    from datetime import timedelta
 
-    spots = get_latest_spot_map()
-    refresh_item_melt_from_latest_spot(item, spots)
+    from django.conf import settings
+    from ninja.errors import HttpError
 
-    job = AppraisalJob.objects.create(
-        workspace=workspace,
-        item=item,
-        status=AppraisalJob.Status.PENDING,
-        steps={
-            "melt": "DONE",
-            "specs": "PENDING",
-            "price_guides": "PENDING",
-            "comps": "PENDING",
-            "ai": "PENDING",
-        },
-    )
-    if sync:
+    with transaction.atomic():
+        locked_item = CollectionItem.objects.select_for_update().get(id=item.id, workspace=workspace)
+        stale_cutoff = timezone.now() - timedelta(minutes=_STALE_APPRAISAL_JOB_MINUTES)
+        AppraisalJob.objects.filter(
+            item=locked_item,
+            workspace=workspace,
+            status__in=[AppraisalJob.Status.PENDING, AppraisalJob.Status.RUNNING],
+            updated_at__lt=stale_cutoff,
+        ).update(
+            status=AppraisalJob.Status.FAILED,
+            error_message="Expired orphaned appraisal job.",
+            completed_at=timezone.now(),
+        )
+
+        active = AppraisalJob.objects.filter(
+            item=locked_item,
+            workspace=workspace,
+            status__in=[AppraisalJob.Status.PENDING, AppraisalJob.Status.RUNNING],
+        ).first()
+        if active:
+            return active
+
+        active_count = AppraisalJob.objects.filter(
+            workspace=workspace,
+            status__in=[AppraisalJob.Status.PENDING, AppraisalJob.Status.RUNNING],
+        ).count()
+        if active_count >= _ACTIVE_APPRAISAL_CAP_PER_WORKSPACE:
+            raise HttpError(429, "Too many concurrent appraisal jobs in this workspace.")
+
+        spots = get_latest_spot_map()
+        refresh_item_melt_from_latest_spot(locked_item, spots)
+
+        job = AppraisalJob.objects.create(
+            workspace=workspace,
+            item=locked_item,
+            status=AppraisalJob.Status.PENDING,
+            steps={
+                "melt": "DONE",
+                "specs": "PENDING",
+                "price_guides": "PENDING",
+                "comps": "PENDING",
+                "ai": "PENDING",
+            },
+        )
+        run_eager = sync or getattr(settings, "CELERY_TASK_ALWAYS_EAGER", False)
+        if not run_eager:
+            from apps.valuation.tasks import appraise_item_task
+
+            job_id_str = str(job.id)
+            transaction.on_commit(lambda: appraise_item_task.delay(job_id_str))
+
+    if sync or getattr(settings, "CELERY_TASK_ALWAYS_EAGER", False):
         _run_appraisal_job_thread(job.id)
         job.refresh_from_db()
-    else:
-        t = threading.Thread(target=_run_appraisal_job_thread, args=(job.id,), daemon=True)
-        t.start()
     return job
 
 

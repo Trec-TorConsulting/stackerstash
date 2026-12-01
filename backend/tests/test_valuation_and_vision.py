@@ -2,9 +2,17 @@ from __future__ import annotations
 
 import io
 import json
-import io
 from decimal import Decimal
+
+import httpx
+import pytest
+import respx
+from django.core.files.uploadedfile import SimpleUploadedFile
 from PIL import Image
+
+from apps.accounts.models import ProviderCredential
+from apps.catalog.models import CollectionItem
+
 
 def _valid_jpeg_bytes(color=(180, 140, 80), seed: int = 0) -> bytes:
     buf = io.BytesIO()
@@ -17,15 +25,6 @@ def _valid_jpeg_bytes(color=(180, 140, 80), seed: int = 0) -> bytes:
             draw.line([(i, 0), (31 - i if seed % 2 else i, 31)], fill=((seed * 73) % 255, (seed * 41) % 255, 220), width=2)
     im.save(buf, format="JPEG")
     return buf.getvalue()
-
-import httpx
-import pytest
-import respx
-from django.core.files.uploadedfile import SimpleUploadedFile
-from PIL import Image
-
-from apps.accounts.models import ProviderCredential
-from apps.catalog.models import CollectionItem
 
 
 @pytest.mark.django_db
@@ -541,6 +540,7 @@ def test_identify_images_429_falls_back_to_ollama_and_marks_quota_deferred(user_
     )
 
     import io
+
     from PIL import Image
 
     buf = io.BytesIO()
@@ -1040,11 +1040,10 @@ def test_valuation_api_models_tasks_and_services_edges(api_client, user_a):
 def test_infer_image_mime_and_vision_heic_support(api_client, user_a):
     import io
 
+    from ninja.errors import HttpError
     from PIL import Image
 
     from apps.vision.services import _infer_image_mime
-
-    from ninja.errors import HttpError
 
     # 1. Test strict _infer_image_mime allowlist & magic-byte detection
     assert _infer_image_mime(b"\x00\x00\x00\x18ftypheic", None) == "image/heic"

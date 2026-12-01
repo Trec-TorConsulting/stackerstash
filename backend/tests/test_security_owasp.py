@@ -135,7 +135,7 @@ def test_a03_csv_formula_injection_sql_and_xss_neutralization(api_client, user_a
 
     csv_resp = api_client.get("/api/v1/catalog/items/export/csv", **_headers(alice_token))
     assert csv_resp.status_code == 200
-    rows = list(csv.reader(io.StringIO(csv_resp.content.decode("utf-8"))))
+    rows = list(csv.reader(io.StringIO(b"".join(csv_resp.streaming_content).decode("utf-8"))))
     headers = rows[0]
     title_idx = headers.index("title")
     price_idx = headers.index("purchase_price")
@@ -383,7 +383,7 @@ def test_a10_ssrf_url_validation_redirect_and_stream_cap(api_client, user_a, mon
 
     # Hostname resolving to private DNS IP blocked
     monkeypatch.setattr(
-        "apps.catalog.importer.socket.getaddrinfo",
+        "config.safe_http.socket.getaddrinfo",
         lambda host, port, *a, **kw: [
             (socket.AF_INET, socket.SOCK_STREAM, 6, "", ("169.254.169.254", port))
         ],
@@ -393,7 +393,7 @@ def test_a10_ssrf_url_validation_redirect_and_stream_cap(api_client, user_a, mon
 
     # Public DNS resolves cleanly
     monkeypatch.setattr(
-        "apps.catalog.importer.socket.getaddrinfo",
+        "config.safe_http.socket.getaddrinfo",
         lambda host, port, *a, **kw: [
             (socket.AF_INET, socket.SOCK_STREAM, 6, "", ("93.184.215.14", port))
         ]
@@ -441,8 +441,10 @@ def test_a10_ssrf_url_validation_redirect_and_stream_cap(api_client, user_a, mon
 
 def test_a10_pinned_ssrf_transport_and_cert_encoding(monkeypatch):
     import socket
+
     import httpcore
     import httpx
+
     from apps.catalog.reference_data.cert_patterns import build_cert_verification_url
     from apps.valuation.providers import lookup_pcgs_cert, lookup_psa_cert
     from apps.vision.services import _normalize_candidate

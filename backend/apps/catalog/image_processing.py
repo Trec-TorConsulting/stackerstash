@@ -1263,8 +1263,6 @@ def _score_coin_content_upright(gray: np.ndarray) -> float:
     row_energy = gx.mean(axis=1)
     y0, y1 = int(h * 0.12), int(h * 0.88)
     band = row_energy[y0:y1]
-    if band.size < 8:
-        return anisotropy
     band_peak = float(band.max() / max(1.0, float(band.mean())))
 
     # Denomination / scroll text usually sits in the lower half on modern reverses;
@@ -2321,8 +2319,6 @@ def _quad_looks_like_slab_holder(
 def _cutout_has_clean_transparent_margin(rgba: Image.Image, *, max_edge_opaque: float = 0.18) -> bool:
     """Reject 'cutouts' that still contain opaque desk pixels along the frame edge."""
     arr = np.array(rgba.convert("RGBA"))
-    if arr.ndim != 3 or arr.shape[2] < 4:
-        return False
     h, w = arr.shape[:2]
     if h < 16 or w < 16:
         return False
@@ -2493,8 +2489,6 @@ def _ellipse_from_radial_gasket_rim(
             prev = mean
         pts.append([cx + (found if found is not None else r_hint) * cos_t,
                     cy + (found if found is not None else r_hint) * sin_t])
-    if len(pts) < 40:
-        return None
     try:
         ell = cv2.fitEllipse(np.asarray(pts, dtype=np.float32).reshape(-1, 1, 2))
     except Exception:
@@ -2546,12 +2540,9 @@ def _snap_radius_to_gasket_rim(
         dark_fracs.append(d)
     means_a = np.asarray(means, dtype=np.float32)
     dark_a = np.asarray(dark_fracs, dtype=np.float32)
-    if len(means_a) >= 5:
-        kernel = np.ones(5, dtype=np.float32) / 5.0
-        smooth = np.convolve(means_a, kernel, mode="same")
-        dark_s = np.convolve(dark_a, kernel, mode="same")
-    else:
-        smooth, dark_s = means_a, dark_a
+    kernel = np.ones(5, dtype=np.float32) / 5.0
+    smooth = np.convolve(means_a, kernel, mode="same")
+    dark_s = np.convolve(dark_a, kernel, mode="same")
 
     # Walk outward and take the FIRST metal→gasket transition near the hint.
     # Scoring the global max jump prefers the outer gasket OD and pulls in prongs.
@@ -2776,18 +2767,6 @@ def _coinsnap_coin_from_holder(slab_rgba: Image.Image, *, enhance: bool) -> Imag
     else:
         if circle is None:
             raw = detect_circular_coin(slab_rgba.convert("RGB"))
-            if raw is None and ell is not None and _circle_size_ok(0.25 * sum(ell[1])):
-                (ecx, ecy), (aw, ah), eang = ell
-                maj = max(aw, ah)
-                canvas = 512 if maj >= 280 else max(64, int(round(maj * 1.06)))
-                coin = _extract_circularized_ellipse_coin(slab_rgba, ell, canvas=canvas)
-                try:
-                    coin = ensure_content_upright(coin, shape_hint="coin")
-                except Exception:
-                    logger.debug("Coin upright after slab extract failed", exc_info=True)
-                if enhance:
-                    coin = _enhance_detail(coin)
-                return coin
             if raw is None:
                 return None
             if raw[2] > 0.42 * sw:

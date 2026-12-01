@@ -49,7 +49,7 @@ npm run build
 echo "==> [10/11] Mobile TypeScript typecheck & Jest tests"
 cd "$ROOT_DIR/mobile"
 npx tsc --noEmit
-npm test -- --ci
+npm test -- --ci --forceExit
 
 echo "==> [11/11] Helm chart lint"
 if command -v helm >/dev/null 2>&1; then

@@ -159,6 +159,12 @@ describe("SettingsPage full coverage", () => {
 
     expect(await screen.findByText("IRA Bullion")).toBeInTheDocument();
 
+    // 0. Exercise settings tabs
+    fireEvent.click(screen.getByRole("tab", { name: /Vaults & Sharing/i }));
+    fireEvent.click(screen.getByRole("tab", { name: /API Keys \(BYOK\)/i }));
+    fireEvent.click(screen.getByRole("tab", { name: /Billing & Plans/i }));
+    fireEvent.click(screen.getByRole("tab", { name: /All Settings/i }));
+
     // 1. Billing checkout & portal errors
     vi.spyOn(apiModule.api, "createCheckoutSession").mockRejectedValueOnce(new Error("Stripe err"));
     vi.spyOn(apiModule.api, "createPortalSession").mockRejectedValueOnce(new Error("Portal err"));

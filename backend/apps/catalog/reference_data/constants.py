@@ -229,10 +229,10 @@ def detect_transition_year_metal(
     d_norm = (denomination or "").strip().lower()
     mm_norm = (mint_mark or "").strip().upper()
 
-    # United States
-    if any(k in c_norm for k in ("united states", "usa", "us", "america")):
+    # United States (word-boundary match so Australia/Austria/Russia/Prussia never match)
+    if re.search(r"\b(?:united\s+states|u\.?s\.?a?|america)\b", c_norm):
         # Dimes, Quarters
-        if any(d in d_norm for d in ("dime", "10c", "quarter", "25c")):
+        if any(d in d_norm for d in ("dime", "10c", "10 cent", "ten cent", "quarter", "25c", "25 cent")):
             if yr <= 1964:
                 return {
                     "metal_type": "SILVER",
@@ -326,8 +326,10 @@ def detect_transition_year_metal(
                 "is_precious_metal": False,
             }
 
-    # Canada
-    if "canada" in c_norm:
+    # Canada (silver denominations only)
+    if "canada" in c_norm and any(
+        d in d_norm for d in ("10c", "10 cent", "dime", "25c", "25 cent", "quarter", "50c", "50 cent", "half", "dollar", "$1")
+    ):
         if yr <= 1966:
             return {
                 "metal_type": "SILVER",

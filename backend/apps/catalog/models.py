@@ -3,7 +3,10 @@ from __future__ import annotations
 import uuid
 from decimal import ROUND_HALF_UP, Decimal
 
-from django.db import models
+from django.db import models, transaction
+from django.db.models.functions import Lower
+from django.db.models.signals import post_delete
+from django.dispatch import receiver
 
 from apps.accounts.models import Workspace
 
@@ -373,12 +376,14 @@ class CollectionItem(models.Model):
             models.Index(fields=["workspace", "metal_type"]),
             models.Index(fields=["workspace", "status"]),
             models.Index(fields=["workspace", "-market_value_unit"]),
+            models.Index(fields=["workspace", "-created_at"], name="cat_item_ws_created_idx"),
         ]
         constraints = [
             models.UniqueConstraint(
-                fields=["workspace", "cert_number"],
+                models.F("workspace"),
+                Lower("cert_number"),
                 condition=~models.Q(cert_number=""),
-                name="uniq_workspace_cert_number",
+                name="uniq_ws_lower_cert_number",
             ),
         ]
 
@@ -487,9 +492,27 @@ class ItemPhoto(models.Model):
 
     class Meta:
         ordering = ["-is_primary", "sort_order", "created_at"]
+        indexes = [
+            models.Index(fields=["item", "label"], name="cat_photo_item_label_idx"),
+        ]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["item"],
+                condition=models.Q(is_primary=True),
+                name="uniq_primary_photo_per_item",
+            ),
+        ]
 
     def __str__(self) -> str:
         return f"{self.item.title} [{self.label}]"
+
+
+@receiver(post_delete, sender=ItemPhoto)
+def _cleanup_item_photo_files_on_delete(sender, instance: ItemPhoto, **kwargs) -> None:
+    storage = instance.image.storage if instance.image else None
+    names = [n for n in (instance.image.name if instance.image else "", instance.thumbnail.name if instance.thumbnail else "") if n]
+    if storage and names:
+        transaction.on_commit(lambda: [storage.delete(n) for n in names])
 
 
 # ---------------------------------------------------------------------------

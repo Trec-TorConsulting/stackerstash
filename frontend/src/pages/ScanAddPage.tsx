@@ -122,6 +122,60 @@ export function gradedSlabUploadOptions(
   return { autoCrop };
 }
 
+export function applyGuidedShapeCategory(
+  prevCategory: string,
+  detectedShape?: string,
+): string {
+  if (detectedShape === "card" && prevCategory !== "CARD") return "CARD";
+  if (detectedShape === "coin" && prevCategory !== "COIN") return "COIN";
+  if (detectedShape === "note" && prevCategory !== "PAPER") return "PAPER";
+  return prevCategory;
+}
+
+export function mergeGuidedIdentifyFields<
+  T extends {
+    title: string;
+    category: string;
+    country: string;
+    year: string;
+    mint_or_refiner: string;
+    denomination: string;
+    series: string;
+    grading_service: string;
+    cert_number: string;
+    grade: string;
+    taxonomy_path: string;
+    notes: string;
+  },
+>(
+  form: T,
+  identifySession?: { front?: Record<string, unknown>; back?: Record<string, unknown> },
+): { nextForm: T; matched: boolean } {
+  if (!identifySession?.front && !identifySession?.back) {
+    return { nextForm: form, matched: false };
+  }
+  const merged = mergeIdentifyFaces(identifySession.front, identifySession.back);
+  const c = merged.merged;
+  return {
+    matched: true,
+    nextForm: {
+      ...form,
+      title: String(c.title || form.title || ""),
+      category: String(c.category || form.category || "COIN"),
+      country: String(c.country || form.country || ""),
+      year: String(c.year || form.year || ""),
+      mint_or_refiner: String(c.mint_or_refiner || form.mint_or_refiner || ""),
+      denomination: String(c.denomination || form.denomination || ""),
+      series: String(c.series || form.series || ""),
+      grading_service: String(c.grading_service || form.grading_service || "NONE"),
+      cert_number: String(c.cert_number || form.cert_number || ""),
+      grade: String(c.grade || form.grade || ""),
+      taxonomy_path: String(c.taxonomy_path || form.taxonomy_path || ""),
+      notes: String(c.notes || form.notes || ""),
+    },
+  };
+}
+
 /** A photo staged for identification / upload on the scan page. */
 interface StagedPhoto {
   file: File;
@@ -1941,33 +1995,15 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
           onClose={() => setGuidedModalOpen(false)}
           onComplete={({ frontFile, backFile, detectedShape, identifySession }) => {
             setGuidedModalOpen(false);
-            if (detectedShape === "card" && form.category !== "CARD") {
-              setForm((prev) => ({ ...prev, category: "CARD" }));
-            } else if (detectedShape === "coin" && form.category !== "COIN") {
-              setForm((prev) => ({ ...prev, category: "COIN" }));
-            } else if (detectedShape === "note" && form.category !== "PAPER") {
-              setForm((prev) => ({ ...prev, category: "PAPER" }));
-            }
-            if (identifySession?.front || identifySession?.back) {
-              const merged = mergeIdentifyFaces(identifySession.front, identifySession.back);
-              const c = merged.merged;
-              setForm((f) => ({
-                ...f,
-                title: String(c.title || f.title || ""),
-                category: String(c.category || f.category || "COIN"),
-                country: String(c.country || f.country || ""),
-                year: String(c.year || f.year || ""),
-                mint_or_refiner: String(c.mint_or_refiner || f.mint_or_refiner || ""),
-                denomination: String(c.denomination || f.denomination || ""),
-                series: String(c.series || f.series || ""),
-                grading_service: String(c.grading_service || f.grading_service || "NONE"),
-                cert_number: String(c.cert_number || f.cert_number || ""),
-                grade: String(c.grade || f.grade || ""),
-                taxonomy_path: String(c.taxonomy_path || f.taxonomy_path || ""),
-                notes: String(c.notes || f.notes || ""),
-              }));
-              setDetailsOpen(true);
-            }
+            setForm((prev) => {
+              const withShape = {
+                ...prev,
+                category: applyGuidedShapeCategory(prev.category, detectedShape),
+              };
+              const { nextForm, matched } = mergeGuidedIdentifyFields(withShape, identifySession);
+              setDetailsOpen((open) => open || matched);
+              return nextForm;
+            });
             const captures = backFile ? [frontFile, backFile] : [frontFile];
             ingestFiles(captures, "OBVERSE", "CAMERA");
           }}

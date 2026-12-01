@@ -260,7 +260,21 @@ describe("ItemDetailPage full coverage", () => {
     fireEvent.click(screen.getByRole("button", { name: /Re-appraise/i }));
     expect(await screen.findByText("Appraisal started.")).toBeInTheDocument();
 
-    // Photos: select second photo, upload (empty, error, AUTO, ASSAY), rotate error+ok, primary error+ok, delete cancel/error/ok
+    // Photos: select second photo, open/navigate/zoom/close lightbox, upload (empty, error, AUTO, ASSAY), rotate error+ok, primary error+ok, delete cancel/error/ok
+    fireEvent.click(screen.getByLabelText("Open high-resolution photo in full screen lightbox"));
+    const lightbox = await screen.findByRole("dialog", { name: "Photo Lightbox" });
+    fireEvent.keyDown(window, { key: "ArrowLeft" });
+    fireEvent.keyDown(window, { key: "ArrowRight" });
+    const lbImg = lightbox.querySelector("img")!;
+    fireEvent.click(lbImg);
+    fireEvent.click(lbImg);
+    fireEvent.click(screen.getByText(/Click image to toggle 2x zoom/i));
+    fireEvent.click(lbImg.parentElement!);
+    fireEvent.click(screen.getByLabelText("Open high-resolution photo in full screen lightbox"));
+    fireEvent.click(screen.getByLabelText("Close lightbox"));
+    fireEvent.click(screen.getByLabelText("Open high-resolution photo in full screen lightbox"));
+    fireEvent.click(screen.getByRole("dialog", { name: "Photo Lightbox" }));
+
     fireEvent.click(screen.getByAltText("REVERSE").closest("button")!);
 
     vi.spyOn(apiModule.api, "rotatePhoto")

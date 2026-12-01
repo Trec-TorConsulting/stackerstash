@@ -1,76 +1,133 @@
 import logging
 from datetime import timedelta
+from typing import Any
 
+import httpx
 from celery import shared_task
 from django.conf import settings
+from django.core.cache import cache
+from django.db import OperationalError
 from django.db.models import Q
 from django.utils import timezone
 
 from apps.accounts.models import ProviderCredential, resolve_workspace_credential
 from apps.catalog.models import CollectionItem
 
-from .services import appraise_item, refresh_item_melt_from_latest_spot, refresh_spot_prices
+from .models import AppraisalJob
+from .services import (
+    _run_appraisal_job_thread,
+    appraise_item,
+    refresh_item_melt_from_latest_spot,
+    refresh_spot_prices,
+)
 
 logger = logging.getLogger(__name__)
 
+_VALUATION_TASK_KW: dict[str, Any] = {
+    "acks_late": True,
+    "reject_on_worker_lost": True,
+    "soft_time_limit": 120,
+    "time_limit": 150,
+    "autoretry_for": (httpx.TransportError, OperationalError),
+    "retry_backoff": True,
+    "retry_jitter": True,
+    "max_retries": 3,
+}
 
-@shared_task(name="apps.valuation.tasks.refresh_spot_prices_task")
+
+@shared_task(name="apps.valuation.tasks.refresh_spot_prices_task", **_VALUATION_TASK_KW)
 def refresh_spot_prices_task() -> dict[str, str]:
-    spots = refresh_spot_prices()
-    return {k: str(v) for k, v in spots.items()}
+    if not cache.add("lock:valuation:refresh_spot_prices", True, timeout=120):
+        return {"skipped": "locked"}
+    try:
+        spots = refresh_spot_prices()
+        return {k: str(v) for k, v in spots.items()}
+    finally:
+        cache.delete("lock:valuation:refresh_spot_prices")
 
 
-@shared_task(name="apps.valuation.tasks.process_deferred_ai_enrichment_task")
+@shared_task(name="apps.valuation.tasks.appraise_item_task", **_VALUATION_TASK_KW)
+def appraise_item_task(job_id: str) -> str:
+    lock_key = f"lock:valuation:appraisal:{job_id}"
+    if not cache.add(lock_key, True, timeout=180):
+        return "locked"
+    try:
+        _run_appraisal_job_thread(job_id)
+        return "done"
+    finally:
+        cache.delete(lock_key)
+
+
+@shared_task(name="apps.valuation.tasks.recover_orphaned_appraisal_jobs_task", **_VALUATION_TASK_KW)
+def recover_orphaned_appraisal_jobs_task() -> int:
+    cutoff = timezone.now() - timedelta(minutes=5)
+    return AppraisalJob.objects.filter(
+        status__in=[AppraisalJob.Status.PENDING, AppraisalJob.Status.RUNNING],
+        updated_at__lt=cutoff,
+    ).update(
+        status=AppraisalJob.Status.FAILED,
+        error_message="Expired orphaned appraisal job.",
+        completed_at=timezone.now(),
+    )
+
+
+@shared_task(name="apps.valuation.tasks.process_deferred_ai_enrichment_task", **_VALUATION_TASK_KW)
 def process_deferred_ai_enrichment_task(batch_size: int = 5) -> dict[str, int]:
     """Batch-process items queued after Gemini 429 quota limits once quota recovers."""
-    pending = list(
-        CollectionItem.objects.select_related("workspace", "workspace__owner")
-        .filter(ai_enrichment_pending=True, ai_enrichment_attempts__lt=10)
-        .order_by("ai_enqueued_at", "created_at")[:batch_size]
-    )
-    upgraded = 0
-    deferred = 0
-
-    for item in pending:
-        gemini_cred, _ = resolve_workspace_credential(
-            item.workspace, ProviderCredential.Provider.GEMINI
+    if not cache.add("lock:valuation:deferred_ai", True, timeout=300):
+        return {"checked": 0, "upgraded": 0, "deferred": 0}
+    try:
+        pending = list(
+            CollectionItem.objects.select_related("workspace", "workspace__owner")
+            .filter(ai_enrichment_pending=True, ai_enrichment_attempts__lt=10)
+            .exclude(status=CollectionItem.Status.SOLD)
+            .order_by("ai_enqueued_at", "created_at")[:batch_size]
         )
-        if gemini_cred is None:
-            continue
+        upgraded = 0
+        deferred = 0
 
-        try:
-            updated = appraise_item(item, item.workspace)
-            if not updated.ai_enrichment_pending:
-                upgraded += 1
-            else:
-                updated.ai_enrichment_attempts += 1
-                updated.save(update_fields=["ai_enrichment_attempts", "updated_at"])
+        for item in pending:
+            gemini_cred, _ = resolve_workspace_credential(
+                item.workspace, ProviderCredential.Provider.GEMINI
+            )
+            if gemini_cred is None:
+                continue
+
+            try:
+                updated = appraise_item(item, item.workspace)
+                if not updated.ai_enrichment_pending:
+                    upgraded += 1
+                else:
+                    updated.ai_enrichment_attempts += 1
+                    updated.save(update_fields=["ai_enrichment_attempts", "updated_at"])
+                    deferred += 1
+                    break
+            except Exception as exc:
+                from apps.vision.services import _sanitize_error_message
+
+                sanitized_err = _sanitize_error_message(str(exc))
+                logger.warning("Deferred AI enrichment failed for item %s: %s", item.id, sanitized_err)
+                item.ai_enrichment_attempts += 1
+                item.ai_enrichment_last_error = sanitized_err[:500]
+                item.save(update_fields=["ai_enrichment_attempts", "ai_enrichment_last_error", "updated_at"])
                 deferred += 1
-                # Stop batch early if Gemini is still returning 429 quota errors
-                break
-        except Exception as exc:
-            from apps.vision.services import _sanitize_error_message
 
-            sanitized_err = _sanitize_error_message(str(exc))
-            logger.warning("Deferred AI enrichment failed for item %s: %s", item.id, sanitized_err)
-            item.ai_enrichment_attempts += 1
-            item.ai_enrichment_last_error = sanitized_err[:500]
-            item.save(update_fields=["ai_enrichment_attempts", "ai_enrichment_last_error", "updated_at"])
-            deferred += 1
-
-    return {"checked": len(pending), "upgraded": upgraded, "deferred": deferred}
+        return {"checked": len(pending), "upgraded": upgraded, "deferred": deferred}
+    finally:
+        cache.delete("lock:valuation:deferred_ai")
 
 
 def reappraise_stale_items(
     stale_days: int | None = None,
     batch_size: int = 25,
 ) -> dict[str, int]:
-    """Re-appraise stale items while preserving USER-locked market values."""
+    """Re-appraise stale active items while preserving USER-locked market values."""
     days = stale_days if stale_days is not None else int(getattr(settings, "VALUATION_STALE_DAYS", 7))
     cutoff = timezone.now() - timedelta(days=days)
     stale_qs = (
         CollectionItem.objects.select_related("workspace")
         .filter(Q(valued_at__isnull=True) | Q(valued_at__lt=cutoff))
+        .exclude(status=CollectionItem.Status.SOLD)
         .order_by("valued_at", "created_at")[:batch_size]
     )
     items = list(stale_qs)
@@ -94,6 +151,8 @@ def reappraise_stale_items(
             reappraised += 1
         except Exception as exc:
             logger.warning("Stale re-appraisal failed for item %s: %s", item.id, exc)
+            item.valued_at = timezone.now()
+            item.save(update_fields=["valued_at", "updated_at"])
             failed += 1
 
     return {
@@ -104,7 +163,11 @@ def reappraise_stale_items(
     }
 
 
-@shared_task(name="apps.valuation.tasks.reappraise_stale_items_task")
+@shared_task(name="apps.valuation.tasks.reappraise_stale_items_task", **_VALUATION_TASK_KW)
 def reappraise_stale_items_task(stale_days: int | None = None, batch_size: int = 25) -> dict[str, int]:
-    return reappraise_stale_items(stale_days=stale_days, batch_size=batch_size)
-
+    if not cache.add("lock:valuation:reappraise_stale", True, timeout=300):
+        return {"checked": 0, "reappraised": 0, "skipped_locked": 0, "failed": 0}
+    try:
+        return reappraise_stale_items(stale_days=stale_days, batch_size=batch_size)
+    finally:
+        cache.delete("lock:valuation:reappraise_stale")

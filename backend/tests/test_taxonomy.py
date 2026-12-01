@@ -13,7 +13,6 @@ from apps.catalog.taxonomy import (
     MAIN_PAPER,
     apply_assignment,
     backfill_item_from_sort,
-    ensure_path,
     grow_path_from_identify,
     seed_taxonomy,
     serialize_tree,
