@@ -56,6 +56,7 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
   const [category, setCategory] = useState("");
   const [sortCategory, setSortCategory] = useState("");
   const [sortSubcategory, setSortSubcategory] = useState("");
+  const [taxonomyPath, setTaxonomyPath] = useState("");
   const [gradedFilter, setGradedFilter] = useState("");
   const [metalType, setMetalType] = useState("");
   const [status, setStatus] = useState("");
@@ -88,6 +89,7 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
         category,
         sortCategory,
         sortSubcategory,
+        taxonomyPath,
         gradedFilter,
         metalType,
         status,
@@ -101,6 +103,7 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
         category,
         sort_category: sortCategory,
         sort_subcategory: sortSubcategory,
+        ...(taxonomyPath ? { taxonomy_path: taxonomyPath } : {}),
         graded: gradedFilter,
         metal_type: metalType,
         status,
@@ -125,7 +128,12 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
   const groupedHierarchy = useMemo(() => {
     const byPrimary = new Map<string, Map<string, CollectionItem[]>>();
     for (const item of items) {
+      const pathParts = (item.taxonomy_path || "")
+        .split("/")
+        .map((p) => p.trim())
+        .filter(Boolean);
       const primary =
+        pathParts[0] ||
         item.sort_category ||
         (isCardItem(item)
           ? "CARD"
@@ -136,14 +144,39 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
                 ? "CARD"
                 : "COIN"
             : item.category || "OTHER");
-      const sub = item.sort_subcategory || "Uncategorized";
+      // Prefer deeper taxonomy branch (e.g. World/Mexico or Trading/Baseball) over flat subcategory.
+      const sub =
+        pathParts.length >= 3
+          ? pathParts.slice(1).join(" / ")
+          : pathParts[1] || item.sort_subcategory || "Uncategorized";
       if (!byPrimary.has(primary)) byPrimary.set(primary, new Map());
       const subMap = byPrimary.get(primary)!;
       if (!subMap.has(sub)) subMap.set(sub, []);
       subMap.get(sub)!.push(item);
     }
 
-    return SORT_CATEGORY_ORDER.filter((cat) => byPrimary.has(cat)).map((cat) => {
+    const TAXONOMY_TO_SORT: Record<string, string> = {
+      Coins: "COIN",
+      "Paper Currency": "PAPER",
+      "Bars & Ingots": "BAR",
+      Rounds: "ROUND",
+      "Trading Cards": "CARD",
+      Other: "OTHER",
+    };
+    const preferredKeys = [
+      ...SORT_CATEGORY_ORDER,
+      "Coins",
+      "Paper Currency",
+      "Bars & Ingots",
+      "Rounds",
+      "Trading Cards",
+      "Other",
+    ];
+    const orderedKeys = [
+      ...preferredKeys.filter((k) => byPrimary.has(k)),
+      ...Array.from(byPrimary.keys()).filter((k) => !preferredKeys.includes(k)),
+    ];
+    return orderedKeys.map((cat) => {
       const subMap = byPrimary.get(cat)!;
       const subcategories = Array.from(subMap.entries())
         .sort(([a], [b]) => {
@@ -157,9 +190,10 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
           totalMarket: subItems.reduce((acc, i) => acc + Number(i.total_market_value || 0), 0),
         }));
       const catItems = subcategories.flatMap((s) => s.items);
+      const sortKey = TAXONOMY_TO_SORT[cat] || cat;
       return {
         key: cat,
-        label: SORT_CATEGORY_LABELS[cat] || cat,
+        label: SORT_CATEGORY_LABELS[sortKey] || SORT_CATEGORY_LABELS[cat] || cat,
         count: catItems.length,
         totalMarket: catItems.reduce((acc, i) => acc + Number(i.total_market_value || 0), 0),
         subcategories,
@@ -608,6 +642,15 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
               </option>
             ))}
           </select>
+
+          <input
+            aria-label="Filter by taxonomy path"
+            data-testid="taxonomy-path-filter"
+            value={taxonomyPath}
+            onChange={(e) => setTaxonomyPath(e.target.value)}
+            placeholder="Taxonomy path (e.g. Coins/World)"
+            className="px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300"
+          />
 
           <select
             aria-label="Filter by metal"

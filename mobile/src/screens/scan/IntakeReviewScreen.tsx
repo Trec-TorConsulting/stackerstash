@@ -25,6 +25,7 @@ import {
   ChevronDown,
   ChevronUp,
 } from 'lucide-react-native';
+import { mergeIdentifyFaces, type FieldConflict } from '../../scan/identifyMerge';
 
 const GRADING_SERVICES = ['PCGS', 'NGC', 'PMG', 'ANACS', 'CACG', 'ICG', 'PSA', 'BGS', 'CGC', 'OTHER'];
 const CARD_GRADING_SERVICES = new Set(['PSA', 'BGS', 'CGC', 'SGC', 'TAG']);
@@ -50,11 +51,11 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
   route,
   navigation,
 }) => {
-  const { captures, shapeMode } = route.params;
+  const { captures, shapeMode, identifySession } = route.params || {};
   const queryClient = useQueryClient();
 
-  const [obverseUri, setObverseUri] = useState<string | null>(captures.obverseUri || null);
-  const [reverseUri, setReverseUri] = useState<string | null>(captures.reverseUri || null);
+  const [obverseUri, setObverseUri] = useState<string | null>(captures?.obverseUri || null);
+  const [reverseUri, setReverseUri] = useState<string | null>(captures?.reverseUri || null);
 
   const [category, setCategory] = useState<string>(initialCategoryForShapeMode(shapeMode));
   const [name, setName] = useState('');
@@ -62,6 +63,8 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
   const [denomination, setDenomination] = useState('');
   const [metalType, setMetalType] = useState('SILVER');
   const [notes, setNotes] = useState('');
+  const [taxonomyPath, setTaxonomyPath] = useState('');
+  const [identifyConflicts, setIdentifyConflicts] = useState<FieldConflict[]>([]);
 
   // Contextual Slab / Graded state
   const [isGraded, setIsGraded] = useState<boolean>(shapeMode === 'slab');
@@ -156,13 +159,27 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
   const autoIdentifiedRef = useRef(false);
 
   useEffect(() => {
-    if (!autoIdentifiedRef.current && (obverseUri || reverseUri)) {
+    if (autoIdentifiedRef.current) return;
+    const session = identifySession as
+      | { obverse?: VisionIdentifyCandidate; reverse?: VisionIdentifyCandidate }
+      | undefined;
+    if (session?.obverse || session?.reverse) {
+      autoIdentifiedRef.current = true;
+      const merged = mergeIdentifyFaces(
+        (session.obverse || null) as Record<string, unknown> | null,
+        (session.reverse || null) as Record<string, unknown> | null,
+      );
+      setIdentifyConflicts(merged.conflicts);
+      applyCandidate(merged.merged as VisionIdentifyCandidate);
+      return;
+    }
+    if (obverseUri || reverseUri) {
       autoIdentifiedRef.current = true;
       handleAiIdentify();
     }
   }, []);
 
-  // Apply candidate metadata to form
+  // Apply candidate metadata to form (never auto-creates vault items)
   const applyCandidate = (candidate: VisionIdentifyCandidate) => {
     if (candidate.title || candidate.name) {
       setName((candidate.title || candidate.name || '').trim());
@@ -171,6 +188,9 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
     if (candidate.denomination) setDenomination(candidate.denomination);
     if (candidate.metal_type && candidate.metal_type !== 'NONE') {
       setMetalType(candidate.metal_type.toUpperCase());
+    }
+    if (candidate.taxonomy_path) {
+      setTaxonomyPath(String(candidate.taxonomy_path));
     }
 
     // Set estimated valuation if returned by AI
@@ -254,6 +274,7 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
           purchase_price: purchasePrice.trim() || undefined,
           market_value: valuation.trim() || undefined,
           notes: notes.trim() || undefined,
+          taxonomy_path: taxonomyPath.trim() || undefined,
           intake_source: 'CAMERA',
           auto_appraise: true,
         });
@@ -472,6 +493,25 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
           placeholder="e.g. 1921 Morgan Silver Dollar"
           placeholderTextColor="#64748B"
         />
+
+        <Text style={styles.label}>Taxonomy path</Text>
+        <TextInput
+          testID="taxonomy-path-input"
+          style={styles.input}
+          value={taxonomyPath}
+          onChangeText={setTaxonomyPath}
+          placeholder="e.g. Coins/United States"
+          placeholderTextColor="#64748B"
+          autoCapitalize="none"
+        />
+        {identifyConflicts.length > 0 && (
+          <View style={styles.noticeBanner} testID="identify-conflicts">
+            <AlertCircle color="#F59E0B" size={14} />
+            <Text style={styles.noticeText}>
+              Review conflicts: {identifyConflicts.map((c) => c.field).join(', ')}
+            </Text>
+          </View>
+        )}
 
         <View style={styles.row}>
           <View style={{ flex: 1, marginRight: 8 }}>

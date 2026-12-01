@@ -82,6 +82,46 @@ class Container(models.Model):
         return f"{self.name} ({self.get_container_type_display()})"
 
 
+class TaxonomyNode(models.Model):
+    """Canonical hierarchical collectible taxonomy node (Main / Sub / deeper)."""
+
+    class Kind(models.TextChoices):
+        MAIN = "MAIN", "Main"
+        BRANCH = "BRANCH", "Branch"
+        LEAF = "LEAF", "Leaf"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    parent = models.ForeignKey(
+        "self",
+        null=True,
+        blank=True,
+        on_delete=models.CASCADE,
+        related_name="children",
+    )
+    slug = models.SlugField(max_length=80)
+    name = models.CharField(max_length=120)
+    kind = models.CharField(max_length=16, choices=Kind.choices, default=Kind.BRANCH)
+    path = models.CharField(max_length=512, unique=True, db_index=True)
+    sort_key = models.CharField(max_length=64, blank=True, default="")
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["path"]
+        indexes = [
+            models.Index(fields=["parent", "slug"]),
+        ]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["parent", "slug"],
+                name="uniq_taxonomy_parent_slug",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.path
+
+
 class CollectionItem(models.Model):
     """Unified polymorphic record for coins, paper currency, bars, rounds, slabs, and flips."""
 
@@ -308,6 +348,14 @@ class CollectionItem(models.Model):
     sort_subcategory = models.CharField(max_length=120, blank=True, default="", db_index=True)
     sort_override = models.BooleanField(default=False)
     sort_updated_at = models.DateTimeField(null=True, blank=True)
+    taxonomy_node = models.ForeignKey(
+        TaxonomyNode,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="items",
+    )
+    taxonomy_path = models.CharField(max_length=512, blank=True, default="", db_index=True)
 
     tags = models.JSONField(default=list, blank=True)
     attributes = models.JSONField(default=dict, blank=True)
@@ -321,6 +369,7 @@ class CollectionItem(models.Model):
         indexes = [
             models.Index(fields=["workspace", "category"]),
             models.Index(fields=["workspace", "sort_category", "sort_subcategory"]),
+            models.Index(fields=["workspace", "taxonomy_path"]),
             models.Index(fields=["workspace", "metal_type"]),
             models.Index(fields=["workspace", "status"]),
             models.Index(fields=["workspace", "-market_value_unit"]),

@@ -35,6 +35,7 @@ import {
   type AutoCropResult,
 } from "../lib/autoCrop";
 import { evaluateImageFileGlare } from "../lib/cameraMetrics";
+import { mergeIdentifyFaces } from "../lib/identifyMerge";
 import { CATEGORY_LABELS, GRADING_SERVICE_OPTIONS, METAL_LABELS } from "../lib/format";
 import {
   SUPPORTED_IMAGE_ACCEPT,
@@ -321,6 +322,7 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
     card_edition: "",
     language: "",
     raw_condition: "",
+    taxonomy_path: "",
   });
 
   function canIdentifyFiles(targetFiles: StagedPhoto[]) {
@@ -658,6 +660,12 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
         card_edition: String(c.card_edition || f.card_edition || ""),
         language: String(c.language || f.language || ""),
         raw_condition: String(c.raw_condition || f.raw_condition || ""),
+        taxonomy_path: String(
+          (c as { taxonomy_path?: string }).taxonomy_path ||
+            (res as { taxonomy_path?: string }).taxonomy_path ||
+            f.taxonomy_path ||
+            "",
+        ),
       }));
       if (hasIdentifiedCandidateInfo(c)) {
         setDetailsOpen(true);
@@ -1389,6 +1397,17 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
             <form onSubmit={handleSave} className="space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="sm:col-span-2">
+            <label htmlFor="scan-taxonomy-path" className="block text-xs text-slate-400 mb-1">
+              Taxonomy path
+            </label>
+            <input
+              id="scan-taxonomy-path"
+              data-testid="taxonomy-path-input"
+              className="mb-3 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100"
+              value={form.taxonomy_path}
+              onChange={(e) => setForm({ ...form, taxonomy_path: e.target.value })}
+              placeholder="e.g. Coins/United States"
+            />
             <label htmlFor="scan-title" className="block text-xs text-slate-400 mb-1">Title *</label>
             <input
               id="scan-title"
@@ -1920,7 +1939,7 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
         <GuidedCameraModal
           open={guidedModalOpen}
           onClose={() => setGuidedModalOpen(false)}
-          onComplete={({ frontFile, backFile, detectedShape }) => {
+          onComplete={({ frontFile, backFile, detectedShape, identifySession }) => {
             setGuidedModalOpen(false);
             if (detectedShape === "card" && form.category !== "CARD") {
               setForm((prev) => ({ ...prev, category: "CARD" }));
@@ -1928,6 +1947,26 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
               setForm((prev) => ({ ...prev, category: "COIN" }));
             } else if (detectedShape === "note" && form.category !== "PAPER") {
               setForm((prev) => ({ ...prev, category: "PAPER" }));
+            }
+            if (identifySession?.front || identifySession?.back) {
+              const merged = mergeIdentifyFaces(identifySession.front, identifySession.back);
+              const c = merged.merged;
+              setForm((f) => ({
+                ...f,
+                title: String(c.title || f.title || ""),
+                category: String(c.category || f.category || "COIN"),
+                country: String(c.country || f.country || ""),
+                year: String(c.year || f.year || ""),
+                mint_or_refiner: String(c.mint_or_refiner || f.mint_or_refiner || ""),
+                denomination: String(c.denomination || f.denomination || ""),
+                series: String(c.series || f.series || ""),
+                grading_service: String(c.grading_service || f.grading_service || "NONE"),
+                cert_number: String(c.cert_number || f.cert_number || ""),
+                grade: String(c.grade || f.grade || ""),
+                taxonomy_path: String(c.taxonomy_path || f.taxonomy_path || ""),
+                notes: String(c.notes || f.notes || ""),
+              }));
+              setDetailsOpen(true);
             }
             const captures = backFile ? [frontFile, backFile] : [frontFile];
             ingestFiles(captures, "OBVERSE", "CAMERA");

@@ -41,9 +41,17 @@ from .importer import (
     normalize_weight_unit,
     preview_csv,
 )
-from .models import CollectionItem, Container, ItemPhoto
+from .models import CollectionItem, Container, ItemPhoto, TaxonomyNode
 from .presets import ITEM_PRESETS
 from .reference_api import reference_router
+from .taxonomy import (
+    apply_assignment,
+    assignment_from_node,
+    ensure_path,
+    get_node_by_path,
+    seed_taxonomy,
+    serialize_tree,
+)
 
 logger = logging.getLogger(__name__)
 catalog_router = Router(tags=["Catalog"], auth=WorkspaceAuth())
@@ -213,6 +221,7 @@ class ItemPatch(Schema):
     sort_category: str | None = None
     sort_subcategory: str | None = None
     sort_override: bool | None = None
+    taxonomy_path: str | None = None
     card_game: str | None = None
     set_name: str | None = None
     set_code: str | None = None
@@ -294,6 +303,8 @@ class ItemOut(Schema):
     sort_subcategory: str
     sort_override: bool
     sort_updated_at: datetime | None
+    taxonomy_path: str = ""
+    taxonomy_node_id: UUID | None = None
     is_graded: bool
     is_card_item: bool = False
     card_game: str = ""
@@ -514,6 +525,8 @@ def _item_to_out(item: CollectionItem, appraisal_job_id: UUID | None = None) -> 
         sort_subcategory=item.sort_subcategory,
         sort_override=item.sort_override,
         sort_updated_at=item.sort_updated_at,
+        taxonomy_path=item.taxonomy_path or "",
+        taxonomy_node_id=item.taxonomy_node_id,
         is_graded=item.is_graded,
         is_card_item=is_card,
         card_game=str(attrs.get("card_game") or ""),
@@ -706,12 +719,37 @@ def get_item_presets(request):
     return ITEM_PRESETS
 
 
+class TaxonomyNodeOut(Schema):
+    id: str
+    name: str
+    slug: str
+    kind: str
+    path: str
+    child_count: int
+    children: list["TaxonomyNodeOut"] = []
+
+
+@catalog_router.get("/taxonomy/tree")
+def get_taxonomy_tree(request):
+    if TaxonomyNode.objects.filter(kind=TaxonomyNode.Kind.MAIN).count() < 5:
+        seed_taxonomy()
+    return serialize_tree()
+
+
+@catalog_router.post("/taxonomy/seed")
+def post_taxonomy_seed(request):
+    require_editor(request)
+    n = seed_taxonomy(force=True)
+    return {"seeded": n, "total": TaxonomyNode.objects.count(), "tree": serialize_tree()}
+
+
 @catalog_router.get("/items", response=list[ItemOut])
 def list_items(
     request,
     category: str | None = None,
     sort_category: str | None = None,
     sort_subcategory: str | None = None,
+    taxonomy_path: str | None = None,
     graded: bool | None = None,
     metal_type: str | None = None,
     container_id: UUID | None = None,
@@ -724,7 +762,7 @@ def list_items(
 ):
     qs = (
         CollectionItem.objects.filter(workspace=request.workspace)
-        .select_related("container")
+        .select_related("container", "taxonomy_node")
         .prefetch_related("photos")
     )
 
@@ -734,6 +772,9 @@ def list_items(
         qs = qs.filter(sort_category=sort_category)
     if sort_subcategory:
         qs = qs.filter(sort_subcategory=sort_subcategory)
+    if taxonomy_path:
+        prefix = taxonomy_path.strip().rstrip("/")
+        qs = qs.filter(Q(taxonomy_path=prefix) | Q(taxonomy_path__startswith=prefix + "/"))
     if graded is True:
         qs = qs.filter(
             Q(category=CollectionItem.Category.SLAB)
@@ -881,12 +922,20 @@ def create_item(request, payload: ItemIn):
     item.catalog_numbers = payload.catalog_numbers
     _apply_card_fields(item, payload.dict())
 
+    taxonomy_path = (payload.taxonomy_path or "").strip()
+    if taxonomy_path:
+        segments = [p for p in taxonomy_path.split("/") if p.strip()]
+        node = ensure_path(segments, grounded=True)
+        if node is not None:
+            apply_assignment(item, assignment_from_node(node), override=True)
+
     item.save()
     refresh_item_melt_from_latest_spot(item)
 
     from apps.catalog.auto_sort import enqueue_item_auto_sort
 
-    enqueue_item_auto_sort(item)
+    if not item.sort_override:
+        enqueue_item_auto_sort(item)
 
     job_id: UUID | None = None
     if payload.auto_appraise and payload.intake_source in {
@@ -1079,6 +1128,7 @@ def update_item(request, item_id: UUID, payload: ItemPatch):
         )
     if "container_id" in data:
         item.container = _validate_container(request.workspace, data.pop("container_id"))
+    taxonomy_path = data.pop("taxonomy_path", None)
     provenance = dict(item.specs_provenance or {})
     card_updates = {f: data.pop(f) for f in CARD_ATTRIBUTE_FIELDS if f in data}
     for field, value in data.items():
@@ -1091,6 +1141,18 @@ def update_item(request, item_id: UUID, payload: ItemPatch):
     if card_updates:
         _apply_card_fields(item, card_updates, provenance=provenance)
     item.specs_provenance = provenance
+    if taxonomy_path is not None:
+        path = (taxonomy_path or "").strip()
+        if path:
+            segments = [p for p in path.split("/") if p.strip()]
+            node = ensure_path(segments, grounded=True)
+            if node is None:
+                raise HttpError(400, "invalid taxonomy_path")
+            apply_assignment(item, assignment_from_node(node), override=True)
+            item.sort_updated_at = timezone.now()
+        else:
+            item.taxonomy_node = None
+            item.taxonomy_path = ""
     if ("sort_category" in data or "sort_subcategory" in data) and data.get("sort_override") is not False:
         item.sort_override = True
         item.sort_updated_at = timezone.now()
@@ -1239,7 +1301,12 @@ def _should_split_graded_slab_photos(
         return False
     if item.is_card_item:
         return False
+    if item.grading_service in CollectionItem.CARD_GRADING_SERVICES:
+        return False
     if item.grading_service in _PAPER_GRADING_SERVICES:
+        return False
+    tax = (item.taxonomy_path or "").lower()
+    if "/frack" in f"/{tax}" or tax.endswith("frack") or "/trading" in f"/{tax}":
         return False
     return (
         item.category == CollectionItem.Category.SLAB
@@ -1291,16 +1358,34 @@ def _item_shape_hint(item: CollectionItem, label: str) -> str | None:
     """Return 'bar', 'note', 'rect', 'slab', or 'coin' so cropping/masking snaps cleanly to item edges."""
     if label in _RECTANGULAR_DOCUMENT_LABELS:
         return None
-    if item.category == CollectionItem.Category.BAR:
+
+    tax = (item.taxonomy_path or "").strip()
+    tax_l = tax.lower()
+    # Taxonomy-aware defaults (branch names from seed tree).
+    if "goldback" in tax_l or "silverback" in tax_l:
+        return "note"
+    if "/frack" in f"/{tax_l}" or tax_l.endswith("frack"):
+        return "rect"
+    if "flip-2x2" in tax_l or item.category == CollectionItem.Category.FLIPPER:
+        return "coin"
+    if item.category == CollectionItem.Category.BAR or tax.startswith("Bars"):
         return "bar"
-    if item.is_card_item:
+    if item.category == CollectionItem.Category.ROUND and item.grading_service in (
+        "",
+        CollectionItem.GradingService.NONE,
+    ):
+        return "coin"
+    if item.is_card_item or item.grading_service in CollectionItem.CARD_GRADING_SERVICES:
         return "rect"
     # Coin slab services (NGC/PCGS/ICG/…) win over a mistaken PAPER category — never note-crop holders.
+    if item.grading_service in CollectionItem.CARD_GRADING_SERVICES:
+        return "rect"
     if (
         item.category == CollectionItem.Category.SLAB
         or (
             item.grading_service not in ("", CollectionItem.GradingService.NONE)
             and item.grading_service not in _PAPER_GRADING_SERVICES
+            and item.grading_service not in CollectionItem.CARD_GRADING_SERVICES
         )
     ):
         return "slab"
@@ -1308,15 +1393,22 @@ def _item_shape_hint(item: CollectionItem, label: str) -> str | None:
         return "note"
     # Front/Back consistency & CoA/Assay pre-check: never crop an assay card or proof set as a bare coin
     card_text = f"{item.title} {item.notes}".lower()
-    if any(k in card_text for k in ("certificate of authenticity", "assay", "proof set", "themed card")):
+    if any(k in card_text for k in ("certificate of authenticity", "assay", "proof set", "themed card", "frack")):
         return "rect"
+    if any(k in card_text for k in ("goldback", "silverback")):
+        return "note"
     sibling = item.photos.exclude(label=label).filter(width__isnull=False, height__isnull=False).first()
     if sibling and sibling.width and sibling.height:
         aspect = max(sibling.width, sibling.height) / max(1, min(sibling.width, sibling.height))
-        if aspect >= 1.25:
+        # Flip holders are near-square; do not steal coin-primary cutouts via sibling aspect.
+        if aspect >= 1.25 and item.category != CollectionItem.Category.FLIPPER:
             return "rect"
     if (
-        item.category in (CollectionItem.Category.COIN, CollectionItem.Category.ROUND)
+        item.category in (
+            CollectionItem.Category.COIN,
+            CollectionItem.Category.ROUND,
+            CollectionItem.Category.FLIPPER,
+        )
         and item.grading_service == CollectionItem.GradingService.NONE
     ):
         return "coin"

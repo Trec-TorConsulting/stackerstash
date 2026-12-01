@@ -31,6 +31,11 @@ import {
   normalizeImageFileForUpload,
   rotateImageFile90,
 } from '../lib/imageUtils';
+import {
+  evaluateSoftAssistReadiness,
+  softAssistRisingEdge,
+} from '../lib/softAssistReadiness';
+import { api } from '../lib/api';
 import { PhotoCropRotateView } from './PhotoCropRotateView';
 
 const MAX_CAPTURE_DIM = 1600;
@@ -39,6 +44,8 @@ const BURST_FRAMES = 5;
 const BURST_INTERVAL_MS = 50;
 const AUTO_CAPTURE_TICKS = 3;
 const FLIP_COOLDOWN_MS = 1400;
+/** Soft-assist still sampling cadence (~5 Hz). Spec allows 2–4 Hz; slightly faster is OK. */
+const SOFT_ASSIST_INTERVAL_MS = 200;
 
 export type ReticleMode = 'auto' | 'coin' | 'card' | 'slab' | 'note';
 
@@ -222,6 +229,10 @@ export interface GuidedCameraResult {
   frontFile: File;
   backFile: File | null;
   detectedShape?: DetectedShape;
+  identifySession?: {
+    front?: Record<string, unknown>;
+    back?: Record<string, unknown>;
+  };
 }
 
 interface GuidedCameraModalProps {
@@ -248,6 +259,13 @@ export function GuidedCameraModal({
   const hardwareZoomSupportedRef = useRef(false);
   const steadyTicksRef = useRef(0);
   const flipCooldownUntilRef = useRef(0);
+  const softAssistReadyRef = useRef(false);
+  const onGreenSteadyRef = useRef(0);
+  const onGreenBusyRef = useRef(false);
+  const identifySessionRef = useRef<{
+    front?: Record<string, unknown>;
+    back?: Record<string, unknown>;
+  }>({});
 
   const [reticleMode, setReticleMode] = useState<ReticleMode>(() => resolveInitialMode(initialShape));
   const [detectedShape, setDetectedShape] = useState<DetectedShape>('coin');
@@ -281,6 +299,8 @@ export function GuidedCameraModal({
     tone: 'warn',
     isGood: false,
   });
+  const [softAssistReady, setSoftAssistReady] = useState(false);
+  const [liveIdentifyChip, setLiveIdentifyChip] = useState<string | null>(null);
 
   const activeShape: DetectedShape = reticleMode === 'auto' ? detectedShape : reticleMode;
 
@@ -463,13 +483,27 @@ export function GuidedCameraModal({
             setStep('back');
           } else {
             stopStream();
-            onComplete({ frontFile: file, backFile: null, detectedShape: activeShape });
+            onComplete({
+              frontFile: file,
+              backFile: null,
+              detectedShape: activeShape,
+              identifySession: identifySessionRef.current,
+            });
+            identifySessionRef.current = {};
+            setLiveIdentifyChip(null);
           }
           return;
         }
         if (frontFile) {
           stopStream();
-          onComplete({ frontFile, backFile: file, detectedShape: activeShape });
+          onComplete({
+            frontFile,
+            backFile: file,
+            detectedShape: activeShape,
+            identifySession: identifySessionRef.current,
+          });
+          identifySessionRef.current = {};
+          setLiveIdentifyChip(null);
           return;
         }
       }
@@ -614,6 +648,64 @@ export function GuidedCameraModal({
       }
       setQuality(metrics.quality);
 
+      const readiness = evaluateSoftAssistReadiness({
+        hasSubject: metrics.hasSubject,
+        framingState: metrics.framingState,
+        hasGlare: metrics.hasGlare,
+        meanLuma: metrics.meanLuma,
+        isSharp: Math.max(metrics.meanEdge, metrics.innerEdge * 0.75) >= 4.5,
+      });
+      setSoftAssistReady(readiness.ready);
+      if (softAssistRisingEdge(softAssistReadyRef.current, readiness.ready)) {
+        try {
+          navigator.vibrate?.(25);
+        } catch {
+          // Ignore vibration errors on unsupported browsers
+        }
+      }
+      softAssistReadyRef.current = readiness.ready;
+
+      if (readiness.ready) {
+        onGreenSteadyRef.current += 1;
+      } else {
+        onGreenSteadyRef.current = 0;
+      }
+      if (onGreenSteadyRef.current >= 3 && !onGreenBusyRef.current && !capturing) {
+        onGreenBusyRef.current = true;
+        onGreenSteadyRef.current = 0;
+        void (async () => {
+          try {
+            const idCanvas = document.createElement('canvas');
+            idCanvas.width = 480;
+            idCanvas.height = 360;
+            const idCtx = idCanvas.getContext('2d');
+            if (!idCtx || !video) return;
+            idCtx.drawImage(video, 0, 0, idCanvas.width, idCanvas.height);
+            const blob = await new Promise<Blob | null>((resolve) =>
+              idCanvas.toBlob((b) => resolve(b), 'image/jpeg', 0.7),
+            );
+            if (!blob) return;
+            const file = new File([blob], `on-green-${step}.jpg`, { type: 'image/jpeg' });
+            const res = await api.identifyImages([file], undefined, 'camera', 'fast_local');
+            const candidate = res.candidate as Record<string, unknown> | undefined;
+            if (candidate) {
+              const face = step === 'back' ? 'back' : 'front';
+              identifySessionRef.current = {
+                ...identifySessionRef.current,
+                [face]: candidate,
+              };
+              const label =
+                String(candidate.title || candidate.taxonomy_path || res.taxonomy_path || 'Match found');
+              setLiveIdentifyChip(label);
+            }
+          } catch {
+            // Assistive only — ignore failures
+          } finally {
+            onGreenBusyRef.current = false;
+          }
+        })();
+      }
+
       const inFlipCooldown = Date.now() < flipCooldownUntilRef.current;
       if (!inFlipCooldown) {
         setFlipNotice((prev) => (prev ? null : prev));
@@ -622,7 +714,7 @@ export function GuidedCameraModal({
       if (
         autoCapture &&
         !inFlipCooldown &&
-        metrics.quality.isGood &&
+        readiness.ready &&
         metrics.framingState === 'locked' &&
         !metrics.hasGlare &&
         metrics.isSteady &&
@@ -649,7 +741,7 @@ export function GuidedCameraModal({
             : 0,
         );
       }
-    }, 200);
+    }, SOFT_ASSIST_INTERVAL_MS);
 
     return () => window.clearInterval(timer);
   }, [open, cameraReady, pendingReviewFile, zoom, autoCapture, capturing, captureCurrentFrame]);
@@ -668,11 +760,25 @@ export function GuidedCameraModal({
         setStep('back');
       } else {
         stopStream();
-        onComplete({ frontFile: confirmedFile, backFile: null, detectedShape: activeShape });
+        onComplete({
+          frontFile: confirmedFile,
+          backFile: null,
+          detectedShape: activeShape,
+          identifySession: identifySessionRef.current,
+        });
+        identifySessionRef.current = {};
+        setLiveIdentifyChip(null);
       }
     } else if (frontFile) {
       stopStream();
-      onComplete({ frontFile, backFile: confirmedFile, detectedShape: activeShape });
+      onComplete({
+        frontFile,
+        backFile: confirmedFile,
+        detectedShape: activeShape,
+        identifySession: identifySessionRef.current,
+      });
+      identifySessionRef.current = {};
+      setLiveIdentifyChip(null);
     }
   };
 
@@ -698,7 +804,14 @@ export function GuidedCameraModal({
 
   const handleFinishSingle = () => {
     stopStream();
-    onComplete({ frontFile: frontFile!, backFile: null, detectedShape: activeShape });
+    onComplete({
+      frontFile: frontFile!,
+      backFile: null,
+      detectedShape: activeShape,
+      identifySession: identifySessionRef.current,
+    });
+    identifySessionRef.current = {};
+    setLiveIdentifyChip(null);
   };
 
   const confirmLabel =
@@ -948,10 +1061,11 @@ export function GuidedCameraModal({
                     <div
                       data-testid="auto-scan-brackets"
                       className={`relative h-52 w-64 rounded-2xl border-2 border-dashed transition-colors duration-200 sm:h-60 sm:w-72 ${
-                        quality.isGood
+                        softAssistReady
                           ? 'border-emerald-400/90 shadow-[0_0_0_9999px_rgba(2,6,23,0.38)]'
                           : 'border-amber-400/75 shadow-[0_0_0_9999px_rgba(2,6,23,0.35)]'
                       }`}
+                      data-soft-assist-ready={softAssistReady ? 'true' : 'false'}
                     >
                       <div className="absolute -bottom-7 left-1/2 flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-slate-950/90 px-2.5 py-0.5 text-[11px] font-medium text-slate-200 ring-1 ring-slate-700">
                         <Scan className="h-3 w-3 text-amber-400" />
@@ -990,10 +1104,19 @@ export function GuidedCameraModal({
                       ? flipNotice
                       : autoCapture && lockProgress > 0
                         ? `Holding steady… Auto-snapping (${lockProgress}%)`
-                        : quality.isGood
+                        : softAssistReady
                           ? 'Ready — tap shutter'
                           : quality.label}
                   </span>
+                  {liveIdentifyChip && (
+                    <span
+                      data-testid="on-green-identify-chip"
+                      className="inline-flex max-w-[90vw] items-center gap-1.5 truncate rounded-full bg-emerald-950/90 px-3 py-1 text-xs font-medium text-emerald-300 ring-1 ring-emerald-500/40"
+                    >
+                      <Sparkles className="h-3 w-3 shrink-0" />
+                      {liveIdentifyChip}
+                    </span>
+                  )}
                   {autoCapture && framingState === 'locked' && (
                     <div className="h-1 w-32 overflow-hidden rounded-full bg-slate-900/90 ring-1 ring-slate-700">
                       <div
