@@ -62,9 +62,11 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
       const job = await api.appraiseItem(id);
       let currentJob = job;
       let pollCount = 0;
+      // AI cascade (Gemini→Groq→OpenRouter→Ollama) can exceed 60s when primary providers
+      // are rate-limited; keep polling long enough to avoid a false "failed" banner.
       while (
         (currentJob.status === 'PENDING' || currentJob.status === 'RUNNING') &&
-        pollCount < 30
+        pollCount < 90
       ) {
         await new Promise((r) => setTimeout(r, 1200));
         pollCount++;

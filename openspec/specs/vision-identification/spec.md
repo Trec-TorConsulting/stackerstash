@@ -34,7 +34,7 @@ The system SHALL allow users on mobile and desktop browsers to capture photos di
 
 #### Scenario: Gemini 429 quota exhaustion with Groq fallback
 - **WHEN** Gemini vision returns an HTTP 429 quota exhaustion error and Groq is configured
-- **THEN** the identification pipeline cascades to supported Groq vision models (`llama-3.2-11b-vision-preview` / `llama-3.2-90b-vision-preview`) and successfully identifies the collectible
+- **THEN** the identification pipeline cascades to supported Groq vision models (`qwen/qwen3.8-27b`) and successfully identifies the collectible
 
 #### Scenario: Local cluster Ollama intake
 - **WHEN** a user or environment configures Ollama URL using an allowlisted cluster hostname (e.g. `http://ollama.ollama.svc.cluster.local:11434`)

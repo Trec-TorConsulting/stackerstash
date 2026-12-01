@@ -36,24 +36,29 @@ GEMINI_VISION_MODELS: tuple[str, ...] = (
     "gemini-2.5-flash-lite",
 )
 GROQ_CHAT_URL = "https://api.groq.com/openai/v1/chat/completions"
+# Groq retired llama-3.2-*-vision-preview (Apr 2025) and llama-4-scout (Jul 2026).
+# Current multimodal model: qwen/qwen3.8-27b. llama-3.3-70b-versatile is enterprise-only.
 GROQ_VISION_MODELS: tuple[str, ...] = (
-    "llama-3.2-11b-vision-preview",
-    "llama-3.2-90b-vision-preview",
+    "qwen/qwen3.8-27b",
 )
-GROQ_VISION_MODEL = os.getenv("GROQ_VISION_MODEL", "llama-3.2-11b-vision-preview")
-GROQ_TEXT_MODEL = "llama-3.3-70b-versatile"
+GROQ_VISION_MODEL = os.getenv("GROQ_VISION_MODEL", "qwen/qwen3.8-27b")
+GROQ_TEXT_MODEL = os.getenv("GROQ_TEXT_MODEL", "openai/gpt-oss-120b")
 OPENROUTER_CHAT_URL = "https://openrouter.ai/api/v1/chat/completions"
+# Prefer free multimodal endpoints first; paid Qwen VL remains as a last resort.
 OPENROUTER_VISION_MODELS: tuple[str, ...] = (
-    "qwen/qwen2.5-vl-72b-instruct",
-    "qwen/qwen2.5-vl-72b-instruct:free",
+    "nvidia/nemotron-3.5-super-vl:free",
     "openrouter/free",
+    "qwen/qwen2.5-vl-72b-instruct",
 )
-OPENROUTER_VISION_MODEL = os.getenv("OPENROUTER_VISION_MODEL", "qwen/qwen2.5-vl-72b-instruct")
+OPENROUTER_VISION_MODEL = os.getenv(
+    "OPENROUTER_VISION_MODEL", "nvidia/nemotron-3.5-super-vl:free"
+)
 OPENROUTER_TEXT_MODELS: tuple[str, ...] = (
+    "openrouter/free",
     "meta-llama/llama-3.3-70b-instruct",
-    "meta-llama/llama-3.3-70b-instruct:free",
 )
-OPENROUTER_TEXT_MODEL = os.getenv("OPENROUTER_TEXT_MODEL", "meta-llama/llama-3.3-70b-instruct:free")
+OPENROUTER_TEXT_MODEL = os.getenv("OPENROUTER_TEXT_MODEL", "openrouter/free")
+OPENAI_COMPAT_MAX_TOKENS = int(os.getenv("OPENAI_COMPAT_MAX_TOKENS", "1024"))
 
 IDENTIFICATION_PROMPT = """You are an expert numismatist, paper-currency specialist, trading-card authenticator, and precious-metals bullion appraiser.
 Analyze the provided image(s) of a collectible or bullion item (which may be a coin, paper banknote, bar/ingot such as Geiger or 1kg copper, round, coin flip, trading/TCG/sports card, or PCGS/NGC/PMG/CACG/ANACS/PSA/BGS/CGC/SGC/TAG graded slab).
@@ -417,6 +422,7 @@ def _call_openai_compat_chat(
         "model": model_name,
         "messages": [{"role": "user", "content": content}],
         "temperature": 0.1,
+        "max_tokens": OPENAI_COMPAT_MAX_TOKENS,
         "response_format": {"type": "json_object"},
     }
     with httpx.Client(timeout=timeout) as client:

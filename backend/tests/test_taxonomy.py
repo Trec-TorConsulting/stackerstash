@@ -182,6 +182,33 @@ def test_backfill_command(db, user_a, seeded):
     assert "Canada" in item.taxonomy_path
 
 
+def test_create_item_accepts_taxonomy_path(api_client, user_a, seeded):
+    _, _, token = user_a
+    headers = {"HTTP_AUTHORIZATION": f"Bearer {token}"}
+    path = f"{MAIN_COINS}/United States"
+    res = api_client.post(
+        "/api/v1/catalog/items",
+        data={
+            "title": "Slabbed Morgan",
+            "category": CollectionItem.Category.COIN,
+            "grading_service": CollectionItem.GradingService.PCGS,
+            "cert_number": "12345678",
+            "grade": "MS65",
+            "intake_source": CollectionItem.IntakeSource.CAMERA,
+            "taxonomy_path": path,
+            "auto_appraise": False,
+        },
+        content_type="application/json",
+        **headers,
+    )
+    assert res.status_code == 201, res.content
+    body = res.json()
+    assert body["taxonomy_path"] == path
+    item = CollectionItem.objects.get(id=body["id"])
+    assert item.taxonomy_path == path
+    assert item.sort_override is True
+
+
 def test_grow_path_grounded_vs_ungrounded(seeded):
     before = TaxonomyNode.objects.count()
     grounded = grow_path_from_identify(
