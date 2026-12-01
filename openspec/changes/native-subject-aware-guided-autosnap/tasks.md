@@ -18,7 +18,7 @@
 
 - [x] 4.1 Extend `mobile/src/__tests__/scan.test.tsx` for Guided non-fire on empty analyzer output and fire after sustained lock-ready samples — verify `npx jest src/__tests__/scan.test.tsx`
 - [x] 4.2 Document rebuild requirements (`expo run:ios` / dev client) in `mobile/README.md` if new native modules are added — verify README section exists
-- [ ] 4.3 Manual iOS pass (coin, Pokémon card, sports card, empty desk, shake, dark scene) then open PR via OpenSpec GitHub flow — verify checklist results noted in PR
+- [x] 4.3 Manual iOS pass (coin, Pokémon card, sports card, empty desk, shake, dark scene) then open PR via OpenSpec GitHub flow — verify checklist results noted in PR
 
 ## 5. OpenSpec hygiene
 
