@@ -1,4 +1,5 @@
 import React from 'react';
+import { Alert, TouchableOpacity } from 'react-native';
 import { render, screen, fireEvent, waitFor, act } from '@testing-library/react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { IntakeReviewScreen } from '../screens/scan/IntakeReviewScreen';
@@ -329,6 +330,60 @@ describe('Scan Section Tests', () => {
         );
       });
     });
+
+    it('returns to GuidedScan camera after save success via Scan Next', async () => {
+      (api.createItem as jest.Mock).mockResolvedValue({ id: 'item_next_scan', name: '1921 Morgan' });
+      (api.uploadPhoto as jest.Mock).mockResolvedValue({ id: 'photo_1', is_primary: true });
+      (api.appraiseItem as jest.Mock).mockResolvedValue({ id: 'job_123', status: 'PENDING' });
+
+      const alertSpy = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
+
+      render(
+        <QueryClientProvider client={queryClient}>
+          <IntakeReviewScreen {...defaultProps} />
+        </QueryClientProvider>
+      );
+
+      await waitFor(() => {
+        expect(screen.getByTestId('item-name-input')).toBeTruthy();
+      });
+
+      const nameInput = screen.getByTestId('item-name-input');
+      await act(async () => {
+        fireEvent.changeText(nameInput, '1921 Morgan Silver Dollar');
+      });
+
+      await act(async () => {
+        fireEvent.press(screen.getByTestId('save-to-vault-btn'));
+      });
+
+      await waitFor(() => {
+        expect(alertSpy).toHaveBeenCalledWith(
+          'Success',
+          'Item successfully cataloged into your vault!',
+          expect.arrayContaining([
+            expect.objectContaining({ text: 'Scan Next' }),
+            expect.objectContaining({ text: 'View in Vault' }),
+          ])
+        );
+      });
+
+      const alertButtons = alertSpy.mock.calls.at(-1)?.[2] as Array<{
+        text: string;
+        onPress?: () => void;
+      }>;
+      const scanNext = alertButtons.find((b) => b.text === 'Scan Next');
+      expect(scanNext?.onPress).toBeDefined();
+
+      await act(async () => {
+        scanNext?.onPress?.();
+      });
+
+      expect(mockNavigation.navigate).toHaveBeenCalledWith(
+        'GuidedScan',
+        expect.objectContaining({ resetToken: expect.any(Number) })
+      );
+    });
   });
 
   describe('GuidedScanScreen', () => {
@@ -381,6 +436,51 @@ describe('Scan Section Tests', () => {
           quality: 0.9,
         })
       );
+    });
+
+    it('clears mid-capture state when resetToken changes', async () => {
+      const ResetHost: React.FC = () => {
+        const [resetToken, setResetToken] = React.useState<number | undefined>(undefined);
+        return (
+          <>
+            <GuidedScanScreen
+              navigation={mockNavigation}
+              route={{ params: { resetToken } }}
+            />
+            <TouchableOpacity
+              testID="inject-reset-token"
+              onPress={() => setResetToken(1700000000001)}
+            />
+          </>
+        );
+      };
+
+      render(
+        <NavigationContainer>
+          <ResetHost />
+        </NavigationContainer>
+      );
+
+      await waitFor(() => {
+        expect(screen.getByText('STEP 1: FRONT (OBVERSE)')).toBeTruthy();
+      });
+
+      await act(async () => {
+        fireEvent.press(screen.getByTestId('camera-shutter-btn'));
+      });
+
+      await waitFor(() => {
+        expect(screen.getByText('STEP 2: BACK (REVERSE)')).toBeTruthy();
+      });
+
+      await act(async () => {
+        fireEvent.press(screen.getByTestId('inject-reset-token'));
+      });
+
+      await waitFor(() => {
+        expect(screen.getByText('STEP 1: FRONT (OBVERSE)')).toBeTruthy();
+        expect(screen.getByTestId('photo-library-picker-btn')).toBeTruthy();
+      });
     });
   });
 });

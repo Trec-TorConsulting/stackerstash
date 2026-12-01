@@ -106,6 +106,14 @@ function MainTabs() {
           tabBarLabel: 'Scan',
           tabBarIcon: ({ color, size }) => <Camera color={color} size={size} />,
         }}
+        listeners={({ navigation }) => ({
+          tabPress: () => {
+            navigation.navigate('ScanTab', {
+              screen: 'GuidedScan',
+              params: { resetToken: Date.now() },
+            });
+          },
+        })}
       />
       <Tab.Screen
         name="PortfolioTab"
