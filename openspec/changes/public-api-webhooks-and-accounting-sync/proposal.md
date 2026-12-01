@@ -1,27 +1,31 @@
-# Proposal
+# Change: Dealer Mode v2 — Public API, Webhooks & Accounting Sync
 
 ## Why
 
-High-volume bullion dealers, coin shops, and power-user stackers need programmatic access to their vaults (`Unlimited`+ read API, `Dealer Pro`/`Dedicated` full read/write API), real-time event webhooks (`item.created`, `item.sold`, `appraisal.completed`, `spot.alert`), turnkey **QuickBooks Online / Xero** accounting sync for COGS, inventory valuation, and sales tax, and **Greysheet / CDN Exchange** enterprise wholesale workflows. Locking in these integrations makes Stackers Stash mission-critical infrastructure with near-zero churn.
+High-volume shops and power users need programmatic vault access, signed webhooks, QuickBooks Online / Xero COGS sync, and Greysheet/CDN wholesale workflows. This is **Dealer Mode v2**: it depends on Dealer Mode v1 (`DEALER_PRO`, shop workspaces, buy-desk/POS events) and must use the existing **Django Ninja** API stack (not DRF).
 
 ## What Changes
 
-- **Scoped Public REST API & API Keys:** Issue workspace-scoped API keys (`ss_live_...`) with granular scopes (`items:read`, `items:write`, `valuations:read`, `pos:write`, `webhooks:manage`), rate limiting, and OpenAPI documentation.
-- **Real-Time Signed Webhooks:** Configurable webhook endpoints receiving `HMAC-SHA256` signed payloads (`X-Stackers-Signature`) with exponential-backoff retries, delivery logs, and dead-letter status for `item.created`, `item.updated`, `item.sold`, `appraisal.completed`, and `spot.alert`.
-- **QuickBooks Online & Xero Accounting Sync:** OAuth-connected accounting sync mapping vault purchases, Buy-Desk payouts, POS/channel sales, sales tax collected, and Cost of Goods Sold (COGS) journal entries to QuickBooks Online or Xero accounts.
-- **Greysheet / CDN Exchange Enterprise Workflows:** Support enterprise dealer-credentialed Greysheet wholesale Bid/CPG Retail margin sync and CDN Exchange listing/bid-feed export on `DEALER_PRO` and `DEDICATED` tiers.
-- **Tiering:** Read-only API keys on `UNLIMITED`; full read/write API, webhooks, QuickBooks/Xero sync, and Greysheet/CDN workflows on `DEALER_PRO` and `DEDICATED`.
+- **Scoped Public REST API & API Keys (Django Ninja):** Workspace-scoped keys (`ss_live_...`) with scopes (`items:read`, `items:write`, `valuations:read`, `pos:write`, `webhooks:manage`), rate limiting, OpenAPI docs under `/api/v1/public/*`.
+- **Real-Time Signed Webhooks:** HMAC-SHA256 (`X-Stackers-Signature`), retries, delivery logs for `item.created`, `item.updated`, `item.sold`, `appraisal.completed`, `spot.alert`.
+- **QuickBooks Online & Xero:** OAuth sync for purchases, Buy-Desk payouts, POS/channel sales, tax, COGS (shop workspaces).
+- **Greysheet / CDN Exchange:** Dealer-credentialed wholesale Bid/CPG sync on `DEALER_PRO`/`DEDICATED` shop workspaces.
+- **Tiering:** Read-only API keys on `UNLIMITED` (any workspace); write scopes, webhooks, accounting, and CDN on `DEALER_PRO`/`DEDICATED` and preferably `SHOP` for commercial write/POS scopes.
 
 ## Capabilities
 
 ### New Capabilities
-- `public-api-and-webhooks`: Scoped REST API keys, HMAC-signed real-time webhooks, QuickBooks Online / Xero accounting sync, and Greysheet/CDN Exchange enterprise workflows.
+- `public-api-and-webhooks`: Ninja API keys, HMAC webhooks, QBO/Xero sync, Greysheet/CDN workflows.
 
 ### Modified Capabilities
-- None.
+- None (consumes canonical `tiered-access-and-billing` and `identity-tenancy` from Dealer Mode v1).
+
+## Depends On
+- `dealer-buy-desk-consignment-and-crm` (v1)
+- Prefer after `thermal-label-studio-and-offline-pos` (v1.5) when syncing POS sales into accounting
 
 ## Impact
 
-- Backend: `integrations` module (`ApiKey`, `WebhookEndpoint`, `WebhookDeliveryLog`, `AccountingConnection`, `AccountingSyncJob`, `CdnExchangeCredential`), custom DRF API-key authentication & scope permissions, HMAC signer, and Celery/async webhook + accounting workers.
-- Frontend: Developer & Integrations settings tab (API key generator, webhook endpoint & delivery log inspector, QuickBooks/Xero account mapping, Greysheet/CDN credential config).
-- Security: API keys stored as SHA-256 hashes (shown once on creation); OAuth tokens and CDN credentials encrypted via Fernet.
+- Backend: `integrations` app with Ninja auth/router for API keys (Bearer), webhook workers, accounting OAuth; **no Django REST Framework**.
+- Frontend: Developer & Integrations settings (keys, webhooks, QBO/Xero, CDN).
+- Security: Keys hashed at rest; OAuth/CDN secrets Fernet-encrypted; webhook URL SSRF checks.

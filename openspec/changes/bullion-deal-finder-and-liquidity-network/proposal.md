@@ -9,7 +9,7 @@ Free-tier stackers rarely convert to subscriptions unless they see immediate mon
 - **Live Bullion Dealer Premium Comparison Feed:** Compare live in-stock premiums over spot (`$/ozt` and `%` over spot) across major online bullion dealers (e.g., JM Bullion, SD Bullion, Monument Metals, Bullion Exchanges, APMEX, CollectPure) with "Spot Deal" alerts and inline Want-List deal cards.
 - **Verified LCS & Auction Directory:** Searchable directory of verified brick-and-mortar Local Coin Shops and auction houses filtered by city/state/ZIP, specialty (Bullion, US/World Coins, Banknotes, Cards), and published buy/sell spreads.
 - **"Get 3 Buyback / Consignment Quotes" Broker Referral Flow:** One-click liquidity request on high-value items, bulk bullion lots, or estate packets that routes anonymized item specs/photos to up to 3 vetted buyers/auction houses (e.g., CollectPure, Heritage, GreatCollections, Stack's Bowers, verified LCS partners) and tracks quote responses & referral status.
-- **Tiering:** Deal Finder & LCS Directory open to all tiers (`FREE`+); priority quote routing & dealer directory featured placement tied to `DEALER_PRO` partner profiles.
+- **Tiering:** Deal Finder & LCS Directory open to all tiers (`FREE`+); priority quote routing & dealer directory featured placement tied to canonical `DEALER_PRO` / `DEDICATED` partner profiles (defined in `dealer-buy-desk-consignment-and-crm`). Partner listings SHOULD link to a verified `SHOP` workspace when the partner is a Stackers Stash dealer.
 
 ## Capabilities
 
@@ -18,6 +18,9 @@ Free-tier stackers rarely convert to subscriptions unless they see immediate mon
 
 ### Modified Capabilities
 - None.
+
+## Depends On
+- Canonical `DEALER_PRO` entitlements from `dealer-buy-desk-consignment-and-crm` (do not redefine plan tiers here).
 
 ## Impact
 

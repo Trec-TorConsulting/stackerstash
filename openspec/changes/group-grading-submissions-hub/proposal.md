@@ -23,4 +23,4 @@ Coin clubs, Reddit `r/coins` communities, and local dealers routinely coordinate
 
 - Backend: `group_grading` module (`GroupSubmissionBatch`, `GroupSubmissionEntry`, `CustodyCheckpoint`), proportional fee-allocation calculator, and batch status broadcast notifications.
 - Frontend: Group Submissions Hub (Host dashboard, Participant join & coin-selection flow, Cost-Split Ledger, Chain-of-Custody photo gallery).
-- Tiering: Hosting a group submission requires `PLUS`+ (or `DEALER_PRO` for unlimited concurrent batches); joining an invited batch is available on all tiers including `FREE`.
+- Tiering: Hosting a group submission requires `PLUS`+; `DEALER_PRO`/`DEDICATED` (canonical tier from `dealer-buy-desk-consignment-and-crm`) unlock unlimited concurrent hosted batches—organizers may host from a `PERSONAL` or `SHOP` workspace. Joining an invited batch is available on all tiers including `FREE`.

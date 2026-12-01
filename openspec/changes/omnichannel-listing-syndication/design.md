@@ -1,33 +1,35 @@
-# Design
+# Design: Dealer Mode v2 — Omnichannel Syndication
 
 ## Context
 
-Stackers Stash already produces auto-cropped obverse/reverse/slab images, AI-generated titles/descriptions, and structured numismatic/bullion metadata (`year`, `mint`, `grading_service`, `cert_number`, `metal_type`, `weight_ozt`, `fineness`). Sellers currently copy these manually into eBay, Whatnot, HiBid, Shopify, and `r/pmsforsale`.
+Stackers Stash already produces cropped images, AI titles/descriptions, and structured metadata. Dealer Mode v1 defines `DEALER_PRO`, shop workspaces, and `hold_until`. Syndication adapters must respect those contracts and must not redefine billing.
 
 ## Goals / Non-Goals
 
 - **Goals:**
-  - Single unified `SyndicationChannelAdapter` abstraction supporting CSV/ZIP file exports and OAuth API push.
-  - Accurate channel fee preview (`eBay ~13.25%`, `Whatnot ~6.9%`, `r/pmsforsale 0%`) alongside cost basis to show projected net profit.
-  - Secure OAuth credential storage reusing Stackers Stash's Fernet encryption utilities.
+  - Unified `SyndicationChannelAdapter` for CSV/ZIP export and OAuth API push.
+  - Channel fee + net-proceeds preview before export.
+  - Enforce police-hold locks and formula-injection-safe CSVs.
+  - Secure OAuth storage via existing Fernet helpers.
 - **Non-Goals:**
-  - Real-time two-way order fulfillment or shipping label purchasing (covered by marketplace native hubs or POS).
-  - Automated Reddit posting via Reddit API (user copies generated Markdown & proof image to avoid anti-spam/TOS bans).
+  - Two-way order fulfillment / shipping labels.
+  - Automated Reddit posting via Reddit API.
+  - Inventing new plan tiers.
 
 ## Decisions
 
-1. **Adapter Pattern per Channel:** Implement `EbayCsvAdapter`, `EbayApiAdapter`, `WhatnotCsvAdapter`, `HiBidZipAdapter`, `ShopifyAdapter`, and `RedditPmsforsaleAdapter` behind a common `ChannelExportService`.
-2. **Proof Watermark Compositor:** Use Pillow server-side (or Canvas fallback offline) to stamp a semi-transparent banner with `u/<username>` and ISO date onto a user-selected group photo or collage of selected items.
-3. **Spot-Pegged Shopify Pricing:** Store `pricing_mode = FIXED | SPOT_PLUS_PREMIUM` on `ChannelListingLink` so a periodic background task (every 5 min spot poll) updates Shopify variants only when delta exceeds a configurable `min_price_delta_pct` (default `0.5%`).
+1. **Adapter registry:** `EbayCsvAdapter`, `EbayApiAdapter`, `WhatnotCsvAdapter`, `HiBidZipAdapter`, `ShopifyAdapter`, `RedditPmsforsaleAdapter` behind `ChannelExportService`.
+2. **Hold lock:** Export/sync services call the same hold check as sale paths; blocked items return `HOLD_PERIOD_ACTIVE`.
+3. **Tier gates:** `UNLIMITED`+ for CSV/`r/pmsforsale`; `DEALER_PRO`+ for eBay/Shopify API and HiBid ZIP. Shop workspace required for storing dealer OAuth `ChannelConnection`s used in live sync.
+4. **Proof watermark:** Pillow (server) with Canvas fallback; stamp `u/<username>` + ISO date.
+5. **Spot-pegged Shopify:** `pricing_mode = FIXED | SPOT_PLUS_PREMIUM` with min delta threshold before variant update.
 
 ## Data Model & API Surface
 
-- `ChannelConnection`: `id`, `workspace`, `channel` (`EBAY`, `SHOPIFY`), `encrypted_tokens`, `shop_domain`, `status`.
-- `ChannelListingLink`: `id`, `item`, `connection`, `external_id`, `channel`, `asking_price`, `pricing_mode`, `premium_amount`, `last_synced_at`.
-- `ListingExportJob`: `id`, `workspace`, `channel`, `item_ids`, `status`, `artifact_url`, `created_at`.
-- Endpoints: `POST /api/v1/syndication/export/`, `POST /api/v1/syndication/pmsforsale/`, `POST /api/v1/syndication/connections/{channel}/oauth/`, `POST /api/v1/syndication/sync/`.
+- `ChannelConnection`, `ChannelListingLink`, `ListingExportJob` (workspace-scoped).
+- Endpoints: `POST /api/v1/syndication/export/`, `POST /api/v1/syndication/pmsforsale/`, OAuth connect/sync routes.
 
 ## Risks / Trade-offs
 
-- **eBay/Shopify API Rate Limits & Schema Drift:** Mitigated by versioned adapter mappers, exponential backoff on `429`, and falling back to Seller Hub CSV export.
-- **Public Image URLs for CSVs:** Marketplace CSV importers require fetchable image URLs; generate time-limited signed media URLs (e.g., 7-day expiry) for export jobs.
+- Marketplace API drift → versioned adapters + CSV fallback.
+- Public image URLs → time-limited signed media for export jobs.
