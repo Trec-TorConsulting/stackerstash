@@ -49,11 +49,24 @@ function downsampleRgba(
   return { rgba, luma };
 }
 
-function shapeConfidenceForMode(detected: DetectedShape, mode: ScanShapeMode): number {
+function shapeConfidenceForMode(
+  detected: DetectedShape,
+  mode: ScanShapeMode,
+  box: SubjectBox | null
+): number {
   if (detected === mode) return 0.92;
   // Card/slab are both tall rects — soft match
   if ((mode === 'card' || mode === 'slab') && (detected === 'card' || detected === 'slab')) {
     return 0.72;
+  }
+  // Trust user-selected coin mode when the box itself is near-square
+  if (mode === 'coin' && box) {
+    const ratio = Math.min(box.width, box.height) / Math.max(box.width, box.height);
+    if (ratio >= 0.82) return 0.85;
+  }
+  // Portrait box in card mode even if classifier said coin
+  if ((mode === 'card' || mode === 'slab') && box && box.height >= box.width * 1.05) {
+    return 0.78;
   }
   return 0.35;
 }
@@ -80,7 +93,8 @@ export function analyzeJpegBase64ToGuidedSample(
 
   const metrics = evaluateFrameMetrics(luma, prevLuma, sampleW, sampleH, 1, rgba);
   const sharpRaw = computeSharpnessScore(luma, sampleW, sampleH);
-  const sharpness = Math.max(0, Math.min(1, sharpRaw / 90));
+  // Downscaled stills compress edge energy — normalize generously for lock gates
+  const sharpness = Math.max(0, Math.min(1, sharpRaw / 55));
   const meanLuma01 = Math.max(0, Math.min(1, metrics.meanLuma / 255));
 
   if (!metrics.hasSubject || !metrics.subjectBox) {
@@ -108,12 +122,25 @@ export function analyzeJpegBase64ToGuidedSample(
     if (preferred) box = preferred;
   }
 
+  // Coin mode: force a square subject box from the detected center (coins are circular)
+  if (mode === 'coin') {
+    const side = Math.min(box.width, box.height);
+    const cx = box.x + box.width / 2;
+    const cy = box.y + box.height / 2;
+    box = {
+      x: Math.max(0, cx - side / 2),
+      y: Math.max(0, cy - side / 2),
+      width: side,
+      height: side,
+    };
+  }
+
   return {
     sample: {
       timestampMs,
       box,
-      shapeConfidence: shapeConfidenceForMode(metrics.detectedShape, mode),
-      sharpness: metrics.quality.isGood ? Math.max(sharpness, 0.35) : sharpness,
+      shapeConfidence: shapeConfidenceForMode(metrics.detectedShape, mode, box),
+      sharpness: metrics.quality.isGood ? Math.max(sharpness, 0.4) : Math.max(sharpness, 0.3),
       luma: meanLuma01,
       glareFraction: metrics.glareRatio,
     },
