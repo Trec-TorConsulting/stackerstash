@@ -77,6 +77,7 @@ def test_invite_lifecycle_preview_pending_accept_decline_revoke_expiry(api_clien
     )
     assert inv_resp.status_code == 201
     invite = inv_resp.json()
+    prior_token = invite["token"]
     assert invite["email"] == "bob@example.com"
     assert invite["role"] == "EDITOR"
     assert invite["status"] == "PENDING"
@@ -120,7 +121,8 @@ def test_invite_lifecycle_preview_pending_accept_decline_revoke_expiry(api_clien
     assert authed_preview["owner_email"] == alice.email
 
     # Prior revoked invite token returns 410 on preview and is redacted in owner invites list
-    assert api_client.get(f"/api/v1/auth/invites/{prior_inv.token}").status_code == 410
+    assert prior_inv.token is None
+    assert api_client.get(f"/api/v1/auth/invites/{prior_token}").status_code == 410
     owner_invites = api_client.get(
         f"/api/v1/auth/workspaces/{alice_ws.id}/invites", **_headers(alice_token)
     ).json()

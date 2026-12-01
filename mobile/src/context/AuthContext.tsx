@@ -4,13 +4,16 @@ import {
   UserWorkspace,
   api,
   ApiError,
+  setOnUnauthorizedHandler,
 } from '../services/api';
+import { queryClient } from '../services/queryClient';
 import {
   initStorage,
   getAuthToken,
   setAuthToken,
   getActiveWorkspaceId,
   setActiveWorkspaceId,
+  purgeTemporaryCacheFiles,
 } from '../services/storage';
 
 interface AuthContextType {
@@ -56,6 +59,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   useEffect(() => {
+    setOnUnauthorizedHandler(() => {
+      queryClient.cancelQueries();
+      queryClient.clear();
+      setUser(null);
+      setCurrentWorkspace(null);
+      setWorkspaces([]);
+    });
     const bootstrap = async () => {
       try {
         await initStorage();
@@ -99,6 +109,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const logout = async () => {
+    queryClient.cancelQueries();
+    queryClient.clear();
+    await purgeTemporaryCacheFiles();
     await setAuthToken(null);
     await setActiveWorkspaceId(null);
     setUser(null);
@@ -111,6 +124,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (matched) {
       setCurrentWorkspace(matched);
       await setActiveWorkspaceId(matched.id);
+      queryClient.invalidateQueries();
     }
   };
 

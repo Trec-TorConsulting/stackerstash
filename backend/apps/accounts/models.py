@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import ipaddress
+import re
 import secrets
 import uuid
 from datetime import timedelta
@@ -9,7 +10,8 @@ from urllib.parse import urlparse
 
 from django.conf import settings
 from django.contrib.auth.models import AbstractUser, BaseUserManager
-from django.db import models
+from django.db import models, transaction
+from django.db.models import Q
 from django.utils import timezone
 from django.utils.text import slugify
 
@@ -25,6 +27,7 @@ class UserManager(BaseUserManager["User"]):
         if not email:
             raise ValueError("An email address is required.")
         normalized_email = self.normalize_email(email).lower()
+        extra_fields.setdefault("email_verified", True)
         user = self.model(email=normalized_email, username=normalized_email, **extra_fields)
         user.set_password(password)
         user.save(using=self._db)
@@ -49,13 +52,22 @@ class User(AbstractUser):
     """Email-authenticated user model."""
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    username = models.CharField(max_length=254, unique=True)
     email = models.EmailField(unique=True)
     display_name = models.CharField(max_length=120, blank=True, default="")
+    email_verified = models.BooleanField(default=False)
+    email_verified_at = models.DateTimeField(null=True, blank=True)
+    token_version = models.UUIDField(default=uuid.uuid4)
 
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS: list[str] = []
 
     objects = UserManager()
+
+    def rotate_token_version(self) -> None:
+        """Rotate token_version to immediately invalidate all previously issued JWTs."""
+        self.token_version = uuid.uuid4()
+        self.save(update_fields=["token_version"])
 
     def __str__(self) -> str:
         return self.email
@@ -140,7 +152,10 @@ class WorkspaceInvitation(models.Model):
     email = models.EmailField()
     role = models.CharField(max_length=16, choices=Role.choices, default=Role.VIEWER)
     token = models.CharField(
-        max_length=128, unique=True, default=_default_invitation_token
+        max_length=128, null=True, blank=True, default=None
+    )
+    token_hash = models.CharField(
+        max_length=64, unique=True, null=True, blank=True, db_index=True
     )
     status = models.CharField(
         max_length=16, choices=Status.choices, default=Status.PENDING
@@ -168,11 +183,179 @@ class WorkspaceInvitation(models.Model):
         return timezone.now() >= self.expires_at
 
     def save(self, *args, **kwargs) -> None:
+        from .totp import hash_token
+
         self.email = (self.email or "").strip().lower()
+        if self.token and not self.token_hash:
+            self.token_hash = hash_token(self.token)
+        elif not self.token and not self.token_hash:
+            raw = _default_invitation_token()
+            self.token = raw
+            self.token_hash = hash_token(raw)
         super().save(*args, **kwargs)
 
     def __str__(self) -> str:
         return f"{self.email} -> {self.workspace.slug} ({self.role}, {self.status})"
+
+
+class EmailVerificationToken(models.Model):
+    """Single-use hashed email verification token."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    user = models.ForeignKey(
+        User, on_delete=models.CASCADE, related_name="email_verification_tokens"
+    )
+    token_hash = models.CharField(max_length=64, unique=True)
+    expires_at = models.DateTimeField()
+    used_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+
+class PasswordResetToken(models.Model):
+    """Single-use hashed password reset token."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    user = models.ForeignKey(
+        User, on_delete=models.CASCADE, related_name="password_reset_tokens"
+    )
+    token_hash = models.CharField(max_length=64, unique=True)
+    expires_at = models.DateTimeField()
+    used_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+
+class UserSession(models.Model):
+    """Rotating single-use refresh token session with reuse-detection family tracking."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    user = models.ForeignKey(
+        User, on_delete=models.CASCADE, related_name="auth_sessions"
+    )
+    family_id = models.UUIDField(default=uuid.uuid4, db_index=True)
+    token_hash = models.CharField(max_length=64, unique=True)
+    user_agent = models.CharField(max_length=255, blank=True, default="")
+    ip_address = models.CharField(max_length=64, blank=True, default="")
+    expires_at = models.DateTimeField()
+    revoked_at = models.DateTimeField(null=True, blank=True)
+    replaced_by = models.ForeignKey(
+        "self",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="replaces",
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    last_used_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        indexes = [
+            models.Index(fields=("user", "revoked_at")),
+            models.Index(fields=("family_id", "revoked_at")),
+        ]
+
+
+class UserMFADevice(models.Model):
+    """Encrypted TOTP authenticator device for a user."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    user = models.OneToOneField(
+        User, on_delete=models.CASCADE, related_name="mfa_device"
+    )
+    encrypted_secret = models.TextField()
+    is_verified = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+    verified_at = models.DateTimeField(null=True, blank=True)
+
+    def set_secret(self, raw_secret: str) -> None:
+        self.encrypted_secret = encrypt_secret(raw_secret)
+
+    def get_secret(self) -> str:
+        return decrypt_secret(self.encrypted_secret)
+
+
+class MFARecoveryCode(models.Model):
+    """Single-use hashed MFA recovery code."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    user = models.ForeignKey(
+        User, on_delete=models.CASCADE, related_name="mfa_recovery_codes"
+    )
+    code_hash = models.CharField(max_length=64)
+    used_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        indexes = [models.Index(fields=("user", "used_at"))]
+
+
+class AuditLog(models.Model):
+    """Append-only security and admin audit trail."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    actor = models.ForeignKey(
+        User, on_delete=models.SET_NULL, null=True, blank=True, related_name="audit_logs"
+    )
+    actor_email = models.CharField(max_length=254, blank=True, default="")
+    action = models.CharField(max_length=80, db_index=True)
+    target_model = models.CharField(max_length=80, blank=True, default="")
+    target_id = models.CharField(max_length=64, blank=True, default="")
+    workspace_id = models.UUIDField(null=True, blank=True, db_index=True)
+    diff = models.JSONField(default=dict, blank=True)
+    client_ip = models.CharField(max_length=64, blank=True, default="")
+    user_agent = models.CharField(max_length=255, blank=True, default="")
+    correlation_id = models.CharField(max_length=64, blank=True, default="")
+    created_at = models.DateTimeField(auto_now_add=True, db_index=True)
+
+    class Meta:
+        ordering = ("-created_at",)
+        indexes = [models.Index(fields=("action", "created_at"))]
+
+
+def record_audit_event(
+    *,
+    action: str,
+    actor: User | None = None,
+    target_model: str = "",
+    target_id: str = "",
+    workspace_id=None,
+    diff: dict[str, Any] | None = None,
+    request=None,
+) -> AuditLog:
+    """Persist an immutable AuditLog entry and emit a structured security.audit log."""
+    import logging
+
+    client_ip = ""
+    user_agent = ""
+    correlation_id = ""
+    if request is not None:
+        from .auth import get_client_ip
+
+        client_ip = get_client_ip(request)[:64]
+        user_agent = (request.headers.get("User-Agent") or "")[:255]
+        correlation_id = (request.headers.get("X-Request-ID") or "")[:64]
+
+    entry = AuditLog.objects.create(
+        actor=actor if (actor and getattr(actor, "pk", None)) else None,
+        actor_email=(getattr(actor, "email", "") or "")[:254],
+        action=action[:80],
+        target_model=target_model[:80],
+        target_id=str(target_id)[:64],
+        workspace_id=workspace_id,
+        diff=diff or {},
+        client_ip=client_ip,
+        user_agent=user_agent,
+        correlation_id=correlation_id,
+    )
+    logging.getLogger("security.audit").info(
+        "audit action=%s actor=%s target=%s:%s workspace=%s ip=%s",
+        entry.action,
+        entry.actor_email or "system",
+        entry.target_model,
+        entry.target_id,
+        entry.workspace_id,
+        entry.client_ip,
+    )
+    return entry
 
 
 class ProviderCredential(models.Model):
@@ -290,6 +473,8 @@ _BLOCKED_OLLAMA_EXACT_HOSTS = {
 
 def validate_ollama_url(raw_url: str) -> str:
     """Validate an OLLAMA_URL credential against SSRF, cloud metadata, and internal cluster services."""
+    from config.safe_http import is_global_ip
+
     cleaned = (raw_url or "").strip().rstrip("/")
     parsed = urlparse(cleaned)
     scheme = (parsed.scheme or "").lower()
@@ -297,8 +482,17 @@ def validate_ollama_url(raw_url: str) -> str:
         raise ValueError("OLLAMA_URL must be a valid http:// or https:// URL.")
     if parsed.username or parsed.password:
         raise ValueError("OLLAMA_URL must not contain embedded credentials.")
+    if parsed.path not in {"", "/"} or parsed.params or parsed.query or parsed.fragment:
+        raise ValueError("OLLAMA_URL must not contain a path, query string, or fragment.")
 
-    hostname = parsed.hostname.strip().lower()
+    hostname = parsed.hostname.strip().lower().rstrip(".")
+    if not hostname:
+        raise ValueError("OLLAMA_URL must be a valid http:// or https:// URL.")
+
+    allowed_ports = set(getattr(settings, "OLLAMA_ALLOWED_PORTS", {80, 443, 11434}))
+    port = parsed.port or (443 if scheme == "https" else 80)
+    if port not in allowed_ports:
+        raise ValueError(f"Port {port} is not allowed for OLLAMA_URL.")
 
     # Always block cloud metadata endpoints
     if (
@@ -307,19 +501,25 @@ def validate_ollama_url(raw_url: str) -> str:
     ):
         raise ValueError(f"Blocked internal or metadata host for OLLAMA_URL: {hostname}")
 
-    allowed_hosts = {
-        h.strip().lower()
-        for h in getattr(
-            settings,
-            "OLLAMA_ALLOWED_HOSTS",
-            ["ollama.local", "localhost", "127.0.0.1", "ollama.ollama.svc.cluster.local"],
+    # Reject non-canonical numeric/hex/octal IPv4 literals (e.g. 2130706433, 0x7f000001, 0177.0.0.1)
+    if hostname.isdigit() or hostname.startswith("0x") or (
+        all(part.isdigit() or part.startswith("0x") for part in hostname.split("."))
+        and any(
+            (len(part) > 1 and part.startswith("0")) or part.startswith("0x")
+            for part in hostname.split(".")
         )
+    ):
+        raise ValueError(f"Non-canonical IP literal rejected for OLLAMA_URL: {hostname}")
+
+    allowed_hosts = {
+        h.strip().lower().rstrip(".")
+        for h in getattr(settings, "OLLAMA_ALLOWED_HOSTS", [])
         if h.strip()
     }
 
     # If the host is explicitly allowlisted by cluster operator or settings, permit it
     if hostname in allowed_hosts:
-        return cleaned
+        return f"{scheme}://{parsed.netloc}"
 
     if hostname in _BLOCKED_OLLAMA_EXACT_HOSTS or hostname.endswith(_BLOCKED_OLLAMA_HOST_SUFFIXES):
         raise ValueError(f"Blocked internal or metadata host for OLLAMA_URL: {hostname}")
@@ -329,15 +529,12 @@ def validate_ollama_url(raw_url: str) -> str:
         ip = None
 
     if ip is not None:
-        if ip.is_link_local or ip.is_multicast or ip.is_unspecified or ip.is_reserved:
-            raise ValueError(f"Blocked non-routable IP address for OLLAMA_URL: {hostname}")
-        if (ip.is_private or ip.is_loopback) and hostname not in allowed_hosts:
-            raise ValueError(f"Private or loopback IP for OLLAMA_URL is not allowlisted: {hostname}")
+        if not is_global_ip(str(ip)):
+            raise ValueError(f"Blocked non-global IP address for OLLAMA_URL: {hostname}")
     elif hostname in {"localhost", "localhost.localdomain"} or hostname.endswith((".localhost", ".local")):
-        if hostname not in allowed_hosts:
-            raise ValueError(f"Local hostname for OLLAMA_URL is not allowlisted: {hostname}")
+        raise ValueError(f"Local hostname for OLLAMA_URL is not allowlisted: {hostname}")
 
-    return cleaned
+    return f"{scheme}://{parsed.netloc}"
 
 
 def create_default_workspace_for_user(
@@ -423,12 +620,15 @@ class AccountSubscription(models.Model):
     class Source(models.TextChoices):
         DEFAULT = "DEFAULT", "Default Free"
         STRIPE = "STRIPE", "Stripe Subscription"
+        APPLE_IAP = "APPLE_IAP", "Apple App Store IAP"
+        GOOGLE_PLAY = "GOOGLE_PLAY", "Google Play Billing"
         ADMIN_OVERRIDE = "ADMIN_OVERRIDE", "Global Admin Override"
 
     class Status(models.TextChoices):
         ACTIVE = "ACTIVE", "Active"
         TRIALING = "TRIALING", "Trialing"
         PAST_DUE = "PAST_DUE", "Past Due"
+        PAUSED = "PAUSED", "Paused"
         CANCELED = "CANCELED", "Canceled"
         INCOMPLETE = "INCOMPLETE", "Incomplete"
 
@@ -445,17 +645,106 @@ class AccountSubscription(models.Model):
     status = models.CharField(
         max_length=16, choices=Status.choices, default=Status.ACTIVE
     )
+    stripe_tier = models.CharField(
+        max_length=16, choices=PlanTier.choices, default=PlanTier.FREE
+    )
+    stripe_status = models.CharField(
+        max_length=16, choices=Status.choices, default=Status.ACTIVE
+    )
     stripe_customer_id = models.CharField(max_length=128, blank=True, default="")
     stripe_subscription_id = models.CharField(max_length=128, blank=True, default="")
     stripe_price_id = models.CharField(max_length=128, blank=True, default="")
+    iap_transaction_id = models.CharField(max_length=256, blank=True, default="", db_index=True)
     current_period_end = models.DateTimeField(null=True, blank=True)
+    last_stripe_event_created = models.DateTimeField(null=True, blank=True)
     cancel_at_period_end = models.BooleanField(default=False)
     admin_notes = models.TextField(blank=True, default="")
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["stripe_customer_id"],
+                condition=~Q(stripe_customer_id=""),
+                name="uniq_nonempty_stripe_customer_id",
+            ),
+            models.UniqueConstraint(
+                fields=["stripe_subscription_id"],
+                condition=~Q(stripe_subscription_id=""),
+                name="uniq_nonempty_stripe_subscription_id",
+            ),
+        ]
+
     def __str__(self) -> str:
         return f"{self.user.email}: {self.tier} ({self.source}/{self.status})"
+
+
+class StripeWebhookEvent(models.Model):
+    """Idempotency ledger for processed Stripe webhook event IDs."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    event_id = models.CharField(max_length=128, unique=True)
+    event_type = models.CharField(max_length=128)
+    stripe_created = models.DateTimeField(null=True, blank=True)
+    processed_at = models.DateTimeField(auto_now_add=True)
+
+
+_SUBDOMAIN_RE = re.compile(r"^[a-z0-9](?:[a-z0-9-]{1,61}[a-z0-9])?$")
+_RESERVED_SUBDOMAINS = {
+    "www",
+    "api",
+    "admin",
+    "super-admin",
+    "app",
+    "mail",
+    "smtp",
+    "ftp",
+    "status",
+    "docs",
+    "support",
+    "billing",
+    "auth",
+    "cdn",
+    "media",
+    "static",
+}
+
+
+def validate_dedicated_subdomain(raw: str, *, exclude_user_id=None) -> str:
+    """Validate RFC 1035 dedicated subdomain format, reserved list, and uniqueness."""
+    cleaned = (raw or "").strip().lower()
+    if not cleaned:
+        return ""
+    if not _SUBDOMAIN_RE.fullmatch(cleaned):
+        raise ValueError(
+            "Subdomain must be 3-63 lowercase alphanumeric characters or hyphens."
+        )
+    if cleaned in _RESERVED_SUBDOMAINS:
+        raise ValueError(f"Subdomain '{cleaned}' is reserved.")
+    qs = DedicatedServerInstance.objects.filter(requested_subdomain__iexact=cleaned)
+    if exclude_user_id is not None:
+        qs = qs.exclude(user_id=exclude_user_id)
+    if qs.exists():
+        raise ValueError(f"Subdomain '{cleaned}' is already taken.")
+    return cleaned
+
+
+def validate_dedicated_url(raw: str) -> str:
+    """Validate dedicated_url is HTTPS, <= 200 chars, and matches configured base domain."""
+    cleaned = (raw or "").strip()
+    if not cleaned:
+        return ""
+    if len(cleaned) > 200:
+        raise ValueError("Dedicated URL must be at most 200 characters.")
+    parsed = urlparse(cleaned)
+    if (parsed.scheme or "").lower() != "https" or not parsed.hostname:
+        raise ValueError("Dedicated URL must use https://.")
+    base_domain = (getattr(settings, "DEDICATED_HOST_BASE_DOMAIN", "") or "").strip().lower()
+    host = parsed.hostname.strip().lower()
+    if base_domain and not (host == base_domain or host.endswith(f".{base_domain}")):
+        raise ValueError(f"Dedicated URL host must end with .{base_domain}.")
+    return cleaned
 
 
 class DedicatedServerInstance(models.Model):
@@ -515,7 +804,7 @@ def ensure_dedicated_instance(
     user: User, requested_subdomain: str = ""
 ) -> DedicatedServerInstance:
     """Create or update a DedicatedServerInstance tracking record when DEDICATED activates."""
-    cleaned_sub = (requested_subdomain or "").strip()[:80]
+    cleaned_sub = validate_dedicated_subdomain(requested_subdomain, exclude_user_id=user.id)
     inst, created = DedicatedServerInstance.objects.get_or_create(
         user=user,
         defaults={"requested_subdomain": cleaned_sub},
@@ -589,39 +878,43 @@ def assert_can_create_vault(user: User, adding: int = 1) -> None:
     """Raise `PlanLimitExceeded` if creating another owned vault exceeds the user's tier."""
     if adding <= 0:
         return
-    ent = get_user_entitlement_status(user)
-    if not ent["enforce_tiers"] or ent["max_vaults"] is None:
-        return
-    if ent["owned_vault_count"] + adding > ent["max_vaults"]:
-        raise PlanLimitExceeded(
-            detail=(
-                f"Your {ent['plan']['name']} plan includes up to "
-                f"{ent['max_vaults']} owned vault(s). Upgrade your plan to add more vaults."
-            ),
-            limit_type="vaults",
-            current_usage=ent["owned_vault_count"],
-            limit=ent["max_vaults"],
-            current_tier=ent["tier"],
-        )
+    with transaction.atomic():
+        locked_user = User.objects.select_for_update().get(pk=user.pk)
+        ent = get_user_entitlement_status(locked_user)
+        if not ent["enforce_tiers"] or ent["max_vaults"] is None:
+            return
+        if ent["owned_vault_count"] + adding > ent["max_vaults"]:
+            raise PlanLimitExceeded(
+                detail=(
+                    f"Your {ent['plan']['name']} plan includes up to "
+                    f"{ent['max_vaults']} owned vault(s). Upgrade your plan to add more vaults."
+                ),
+                limit_type="vaults",
+                current_usage=ent["owned_vault_count"],
+                limit=ent["max_vaults"],
+                current_tier=ent["tier"],
+            )
 
 
 def assert_can_add_active_items(user: User, adding: int = 1) -> None:
     """Raise `PlanLimitExceeded` if adding non-SOLD catalog items exceeds `user`'s tier."""
     if adding <= 0:
         return
-    ent = get_user_entitlement_status(user)
-    if not ent["enforce_tiers"] or ent["max_items"] is None:
-        return
-    if ent["active_item_count"] + adding > ent["max_items"]:
-        raise PlanLimitExceeded(
-            detail=(
-                f"Your {ent['plan']['name']} plan includes up to "
-                f"{ent['max_items']} active items across your vaults. "
-                "Upgrade your plan or mark sold items as Sold to add more."
-            ),
-            limit_type="items",
-            current_usage=ent["active_item_count"],
-            limit=ent["max_items"],
-            current_tier=ent["tier"],
-        )
+    with transaction.atomic():
+        locked_user = User.objects.select_for_update().get(pk=user.pk)
+        ent = get_user_entitlement_status(locked_user)
+        if not ent["enforce_tiers"] or ent["max_items"] is None:
+            return
+        if ent["active_item_count"] + adding > ent["max_items"]:
+            raise PlanLimitExceeded(
+                detail=(
+                    f"Your {ent['plan']['name']} plan includes up to "
+                    f"{ent['max_items']} active items across your vaults. "
+                    "Upgrade your plan or mark sold items as Sold to add more."
+                ),
+                limit_type="items",
+                current_usage=ent["active_item_count"],
+                limit=ent["max_items"],
+                current_tier=ent["tier"],
+            )
 

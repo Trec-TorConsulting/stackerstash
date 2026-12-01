@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+import os
+
+os.environ.setdefault("DJANGO_DEBUG", "true")
+
 import pytest
 from django.test import Client
 

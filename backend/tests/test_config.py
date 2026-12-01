@@ -36,24 +36,50 @@ from config.media_signing import (
 
 @pytest.mark.django_db
 def test_health_error_and_unconfigured_redis(client):
+    health._readyz_cached_at = 0.0
+    health._readyz_cached_ok = False
     with patch("config.health.connection.cursor", side_effect=RuntimeError("db down")):
         ok, err = health.check_db_health()
         assert ok is False
         assert "db down" in (err or "")
         resp = client.get("/readyz")
         assert resp.status_code == 503
-        assert resp.json()["status"] == "error"
+        assert resp.json() == {"status": "error", "detail": "service unavailable"}
+        assert resp["Cache-Control"] == "no-store"
 
     with override_settings(REDIS_URL=""):
         ok, err = health.check_redis_health()
         assert ok is False
         assert "REDIS_URL" in (err or "")
 
+    health._redis_pools.clear()
+    with override_settings(REDIS_URL="redis://localhost:6379/0"):
+        with patch("redis.ConnectionPool.from_url", return_value=object()):
+            with patch("redis.Redis", return_value=SimpleNamespace(ping=lambda: True)):
+                assert health.check_redis_health() == (True, None)
+            with patch("redis.Redis", return_value=SimpleNamespace(ping=lambda: (_ for _ in ()).throw(RuntimeError("redis down")))):
+                ok, err = health.check_redis_health()
+                assert ok is False and "redis down" in (err or "")
+
+    with override_settings(READY_CHECK_REDIS=True):
+        with patch("config.health.check_db_health", return_value=(True, None)):
+            with patch("config.health.check_redis_health", return_value=(False, "redis secret leak")):
+                resp = client.get("/readyz")
+                assert resp.status_code == 503
+                assert resp.json() == {"status": "error", "detail": "service unavailable"}
+
+    assert client.get("/healthz")["Cache-Control"] == "no-store"
+    with override_settings(READYZ_CACHE_TTL=2.0):
+        assert client.get("/readyz").status_code == 200
+        assert client.get("/readyz").status_code == 200  # memoized hit
+
     api_resp = client.get("/api/v1/billing/plans")
     assert api_resp.status_code == 200
     assert api_resp["Cache-Control"] == "no-store"
     assert api_resp["Referrer-Policy"] == "strict-origin-when-cross-origin"
     assert api_resp["X-Content-Type-Options"] == "nosniff"
+    assert api_resp["X-Frame-Options"] == "DENY"
+    assert "frame-ancestors 'none'" in api_resp["Content-Security-Policy"]
 
     with override_settings(DEBUG=False):
         assert client.get("/api/v1/docs").status_code == 404
@@ -84,27 +110,54 @@ def test_media_signing_edge_cases(tmp_path):
 def test_settings_production_branches_and_database_url(monkeypatch):
     import config.settings as settings_mod
 
+    long_secret = "p" * 60
     try:
         monkeypatch.setenv("DJANGO_DEBUG", "false")
         monkeypatch.delenv("DJANGO_SECRET_KEY", raising=False)
         with pytest.raises(RuntimeError, match="DJANGO_SECRET_KEY"):
             importlib.reload(settings_mod)
 
-        monkeypatch.setenv("DJANGO_SECRET_KEY", "test-prod-secret-key-not-for-prod-123456")
+        monkeypatch.setenv("DJANGO_SECRET_KEY", "short-secret")
+        with pytest.raises(RuntimeError, match="50 characters"):
+            importlib.reload(settings_mod)
+
+        monkeypatch.setenv("DJANGO_SECRET_KEY", long_secret)
         monkeypatch.delenv("FIELD_ENCRYPTION_KEY", raising=False)
+        monkeypatch.delenv("FIELD_ENCRYPTION_KEYS", raising=False)
         with pytest.raises(RuntimeError, match="FIELD_ENCRYPTION_KEY"):
             importlib.reload(settings_mod)
 
         monkeypatch.setenv("FIELD_ENCRYPTION_KEY", "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=")
+        monkeypatch.setenv("DJANGO_ALLOWED_HOSTS", "*")
+        with pytest.raises(RuntimeError, match="DJANGO_ALLOWED_HOSTS"):
+            importlib.reload(settings_mod)
+
+        monkeypatch.setenv("DJANGO_ALLOWED_HOSTS", "stackerstash.com")
+        monkeypatch.delenv("DATABASE_URL", raising=False)
+        with pytest.raises(RuntimeError, match="DATABASE_URL"):
+            importlib.reload(settings_mod)
+
         monkeypatch.setenv("DATABASE_URL", "postgres://stackuser:stackpass@dbhost:5433/stackdb?sslmode=require")
+        monkeypatch.setenv("CORS_ALLOWED_ORIGINS", "http://insecure.example.com")
+        with pytest.raises(RuntimeError, match="https://"):
+            importlib.reload(settings_mod)
+
+        monkeypatch.setenv("CORS_ALLOWED_ORIGINS", "https://stackerstash.com")
+        monkeypatch.setenv("CSRF_TRUSTED_ORIGINS", "https://stackerstash.com")
+        monkeypatch.setenv("APP_BASE_URL", "http://insecure.example.com")
+        with pytest.raises(RuntimeError, match="APP_BASE_URL"):
+            importlib.reload(settings_mod)
+
+        monkeypatch.setenv("APP_BASE_URL", "https://stackerstash.com")
         importlib.reload(settings_mod)
         assert settings_mod.DATABASES["default"]["ENGINE"] == "django.db.backends.postgresql"
         assert settings_mod.DATABASES["default"]["HOST"] == "dbhost"
         assert settings_mod.DATABASES["default"]["OPTIONS"] == {"sslmode": "require"}
+        assert settings_mod.DATABASES["default"]["CONN_HEALTH_CHECKS"] is True
         assert settings_mod.SESSION_COOKIE_SECURE is True
 
         monkeypatch.setenv("DATABASE_URL", "postgres://stackuser:stackpass@dbhost:5433/stackdb")
-        assert "OPTIONS" not in settings_mod._build_databases()["default"]
+        assert settings_mod._build_databases()["default"]["OPTIONS"] == {"sslmode": "require"}
 
         monkeypatch.setenv("DATABASE_URL", "mysql://bad/db")
         with pytest.raises(ValueError, match="Unsupported DATABASE_URL scheme"):
@@ -113,6 +166,11 @@ def test_settings_production_branches_and_database_url(monkeypatch):
         monkeypatch.setenv("DJANGO_DEBUG", "true")
         monkeypatch.delenv("DJANGO_SECRET_KEY", raising=False)
         monkeypatch.delenv("FIELD_ENCRYPTION_KEY", raising=False)
+        monkeypatch.delenv("FIELD_ENCRYPTION_KEYS", raising=False)
+        monkeypatch.delenv("DJANGO_ALLOWED_HOSTS", raising=False)
+        monkeypatch.delenv("CORS_ALLOWED_ORIGINS", raising=False)
+        monkeypatch.delenv("CSRF_TRUSTED_ORIGINS", raising=False)
+        monkeypatch.delenv("APP_BASE_URL", raising=False)
         monkeypatch.delenv("DATABASE_URL", raising=False)
         importlib.reload(settings_mod)
 
@@ -180,3 +238,63 @@ def test_crypto_auth_and_account_model_helpers():
     sub.source = AccountSubscription.Source.ADMIN_OVERRIDE
     sub.save()
     assert get_remaining_active_item_slots(owner) is None
+
+
+@pytest.mark.django_db
+def test_multifernet_rotation_log_redaction_and_media_signing_bounds():
+    import logging
+    import uuid
+    from cryptography.fernet import Fernet
+    from django.core.management import call_command
+    from apps.accounts.crypto import encrypt_secret, rotate_ciphertext
+    from config.logging_filters import SecretRedactionFilter
+
+    k1 = Fernet.generate_key()
+    k2 = Fernet.generate_key()
+    with override_settings(FIELD_ENCRYPTION_KEYS=[], FIELD_ENCRYPTION_KEY=k1):
+        old_ct = encrypt_secret("AIzaSySuperSecret1234567890")
+        assert rotate_ciphertext("") == ""
+
+    owner = User.objects.create_user(email="rot-owner@example.com", password="Password123!")
+    ws = create_default_workspace_for_user(owner, name="RotVault")
+    cred = ProviderCredential.objects.create(
+        workspace=ws,
+        provider=ProviderCredential.Provider.GEMINI,
+        encrypted_value=old_ct,
+    )
+    with override_settings(FIELD_ENCRYPTION_KEYS=[k2, k1]):
+        call_command("rotate_provider_credentials")
+        cred.refresh_from_db()
+        assert cred.encrypted_value != old_ct
+        with override_settings(FIELD_ENCRYPTION_KEYS=[k2]):
+            assert decrypt_secret(cred.encrypted_value) == "AIzaSySuperSecret1234567890"
+
+    filt = SecretRedactionFilter()
+    rec1 = logging.LogRecord("t", logging.INFO, "", 1, "url=https://x?key=AIzaSecret1234567890", ("Bearer tok123",), None)
+    assert filt.filter(rec1) is True
+    assert "AIzaSecret1234567890" not in rec1.msg
+    assert "tok123" not in rec1.args[0]
+    rec2 = logging.LogRecord("t", logging.INFO, "", 1, "msg", ({"k": "https://p?t=secret999"},), None)
+    assert filt.filter(rec2) is True
+    assert "secret999" not in rec2.args["k"]
+
+    # Media signing exp bound (>12 digits rejected), traversal 404, expiry, missing workspace 404, invalid sig, and rotated key
+    with pytest.raises(Http404):
+        verify_signed_media_path("../evil.png")
+    with pytest.raises(MediaSignatureError):
+        verify_signed_media_path("s/9999999999999/0123456789abcdef0123456789abcdef/a.jpg")
+    missing_ws = uuid.uuid4()
+    with pytest.raises(Http404):
+        build_signed_media_url(f"workspaces/{missing_ws}/items/a.jpg")
+
+    with override_settings(MEDIA_SIGNING_KEYS=["new-media-key", "old-media-key"]):
+        url_new = build_signed_media_url("static-test.png")
+        assert "/media/s/" in url_new
+        raw_new = url_new.split("/media/", 1)[1]
+        with pytest.raises(MediaSignatureError, match="expired"):
+            verify_signed_media_path(raw_new, now=10**11)
+        with override_settings(MEDIA_SIGNING_KEYS=["old-media-key", "new-media-key"]):
+            assert verify_signed_media_path(raw_new) == "static-test.png"
+        with override_settings(MEDIA_SIGNING_KEYS=["wrong-key"]):
+            with pytest.raises(MediaSignatureError, match="Invalid media signature"):
+                verify_signed_media_path(raw_new)

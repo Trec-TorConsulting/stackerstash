@@ -4,6 +4,7 @@ from ninja import NinjaAPI
 
 from apps.accounts.admin_api import admin_router
 from apps.accounts.api import auth_router, settings_router
+from apps.accounts.auth import RateLimitExceeded
 from apps.accounts.billing_api import billing_router
 from apps.accounts.models import PlanLimitExceeded
 from apps.catalog.api import catalog_router
@@ -23,8 +24,14 @@ def api_security_headers_middleware(get_response):
         response = get_response(request)
         response.setdefault("X-Content-Type-Options", "nosniff")
         response.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+        response.setdefault("X-Frame-Options", "DENY")
+        response.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
         if request.path.startswith("/api/"):
             response["Cache-Control"] = "no-store"
+            if settings.DEBUG and request.path.rstrip("/") == "/api/v1/docs":
+                pass
+            else:
+                response.setdefault("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'")
         return response
 
     return middleware
@@ -37,6 +44,17 @@ api = NinjaAPI(
     docs_url="/docs" if settings.DEBUG else None,
     openapi_url="/openapi.json" if settings.DEBUG else None,
 )
+
+
+@api.exception_handler(RateLimitExceeded)
+def handle_rate_limit_exceeded(request, exc: RateLimitExceeded):
+    resp = api.create_response(
+        request,
+        {"detail": exc.detail},
+        status=429,
+    )
+    resp["Retry-After"] = str(exc.retry_after)
+    return resp
 
 
 @api.exception_handler(PlanLimitExceeded)

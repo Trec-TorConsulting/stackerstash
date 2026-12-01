@@ -9,9 +9,15 @@ from typing import Any
 import cv2
 import numpy as np
 from PIL import ExifTags, Image, ImageEnhance, ImageFilter, ImageOps, ImageStat
-from pillow_heif import register_heif_opener
 
-register_heif_opener()
+from .image_io import (
+    ALLOWED_IMAGE_FORMATS,
+    configure_image_decoders,
+    safe_open_image,
+    strip_image_metadata,
+)
+
+configure_image_decoders()
 
 logger = logging.getLogger(__name__)
 
@@ -424,7 +430,8 @@ def detect_coin_in_slab(rgba: Image.Image) -> tuple[int, int, int] | None:
     y0, y1 = int(ys.min()), int(ys.max())
     slab_w = x1 - x0
     slab_h = y1 - y0
-    if slab_w < 60 or slab_h < 60 or (slab_h / max(1, slab_w)) < 1.15:
+    aspect = slab_h / max(1, slab_w)
+    if slab_w < 60 or slab_h < 60 or aspect < 1.15 or aspect > 3.5:
         return None
 
     rgb = arr[:, :, :3].copy()
@@ -433,7 +440,7 @@ def detect_coin_in_slab(rgba: Image.Image) -> tuple[int, int, int] | None:
 
     crop = gray[y0:y1, x0:x1]
     target_w = 400.0
-    scale = target_w / slab_w
+    scale = min(1.0, target_w / slab_w)
     sw = max(32, int(round(slab_w * scale)))
     sh = max(32, int(round(slab_h * scale)))
     small = cv2.resize(crop, (sw, sh), interpolation=cv2.INTER_AREA)
@@ -605,13 +612,13 @@ def detect_circular_coin(img: Image.Image) -> tuple[int, int, int] | None:
     angles = np.linspace(0, 2 * np.pi, 72, endpoint=False)
     cos_a = np.cos(angles)
     sin_a = np.sin(angles)
-    yy, xx = np.ogrid[:sh, :sw]
 
     best_inner: tuple[float, float, float] | None = None
     best_inner_score = -1e9
     best_outer: tuple[float, float, float] | None = None
     best_outer_score = -1e9
 
+    shortlist: list[tuple[int, float, float, float]] = []
     for cx_s, cy_s, r_s in candidates:
         is_hough = (int(round(cx_s)), int(round(cy_s)), int(round(r_s))) in hough_candidates
         max_dx = 0.22 * sw if is_hough else 0.18 * sw
@@ -635,23 +642,40 @@ def detect_circular_coin(img: Image.Image) -> tuple[int, int, int] | None:
             aligned |= (edges[py, px] > 0) & (dot >= 0.72)
         aligned_cov = int(aligned.sum())
         min_cov = 48 if (is_hough and (abs(cx_s - 0.5 * sw) > 0.18 * sw or abs(cy_s - 0.5 * sh) > 0.20 * sh)) else 38
-        if aligned_cov < min_cov:
-            continue
+        if aligned_cov >= min_cov:
+            shortlist.append((aligned_cov, cx_s, cy_s, r_s))
 
-        dist = np.sqrt((xx - cx_s) ** 2 + (yy - cy_s) ** 2)
-        inner_mask = (dist >= 0.65 * r_s) & (dist <= 0.92 * r_s)
-        outer_mask = (dist >= 1.06 * r_s) & (dist <= 1.25 * r_s)
+    shortlist.sort(key=lambda item: item[0], reverse=True)
+    for aligned_cov, cx_s, cy_s, r_s in shortlist[:25]:
+        max_annulus = min(0.44 * min_dim, 1.65 * r_s)
+        pad = int(math.ceil(max(1.25 * r_s, max_annulus))) + 1
+        bx0 = max(0, int(math.floor(cx_s)) - pad)
+        bx1 = min(sw, int(math.ceil(cx_s)) + pad + 1)
+        by0 = max(0, int(math.floor(cy_s)) - pad)
+        by1 = min(sh, int(math.ceil(cy_s)) + pad + 1)
+        yy_c, xx_c = np.ogrid[by0:by1, bx0:bx1]
+        dist_sq = (xx_c.astype(np.float32) - np.float32(cx_s)) ** 2 + (
+            yy_c.astype(np.float32) - np.float32(cy_s)
+        ) ** 2
+        r2 = r_s * r_s
+        inner_mask = (dist_sq >= (0.65 * 0.65) * r2) & (dist_sq <= (0.92 * 0.92) * r2)
+        outer_mask = (dist_sq >= (1.06 * 1.06) * r2) & (dist_sq <= (1.25 * 1.25) * r2)
+        lab_crop = lab[by0:by1, bx0:bx1]
+        mag_crop = mag[by0:by1, bx0:bx1]
+        gray_crop = gray[by0:by1, bx0:bx1]
         lab_diff = 0.0
         if inner_mask.any() and outer_mask.any():
-            lab_diff = float(np.linalg.norm(lab[inner_mask].mean(axis=0) - lab[outer_mask].mean(axis=0)))
+            lab_diff = float(
+                np.linalg.norm(lab_crop[inner_mask].mean(axis=0) - lab_crop[outer_mask].mean(axis=0))
+            )
 
-        core_mask = dist <= 0.82 * r_s
-        core_grad = float(mag[core_mask].mean()) if core_mask.any() else 0.0
-        interior_std = float(gray[core_mask].std()) if core_mask.any() else 0.0
+        core_mask = dist_sq <= (0.82 * 0.82) * r2
+        core_grad = float(mag_crop[core_mask].mean()) if core_mask.any() else 0.0
+        interior_std = float(gray_crop[core_mask].std()) if core_mask.any() else 0.0
         center_err = float(np.hypot((cx_s - 0.5 * sw) / sw, (cy_s - 0.5 * sh) / sh))
 
-        annulus_mask = (dist >= 1.15 * r_s) & (dist <= min(0.44 * min_dim, 1.65 * r_s))
-        annulus_grad = float(mag[annulus_mask].mean()) if annulus_mask.any() else core_grad
+        annulus_mask = (dist_sq >= (1.15 * 1.15) * r2) & (dist_sq <= max_annulus * max_annulus)
+        annulus_grad = float(mag_crop[annulus_mask].mean()) if annulus_mask.any() else core_grad
 
         # Check if this is a distinct smaller coin nested inside a gasket/assay card/holder ring
         is_distinct_inner_coin = (
@@ -933,9 +957,9 @@ def extract_rectangular_cutout(
     arr = np.array(rgba.convert("RGBA"))
     h, w = arr.shape[:2]
 
-    yy, xx = np.mgrid[:h, :w].astype(np.float32)
-    dx = xx - cx
-    dy = yy - cy
+    yy, xx = np.ogrid[:h, :w]
+    dx = (xx - cx).astype(np.float32)
+    dy = (yy - cy).astype(np.float32)
     rad = np.deg2rad(-angle)
     rx = dx * np.cos(rad) - dy * np.sin(rad)
     ry = dx * np.sin(rad) + dy * np.cos(rad)
@@ -1361,9 +1385,7 @@ def ensure_content_upright(img: Image.Image, *, shape_hint: str | None = None) -
 
 def _strip_image_metadata(img: Image.Image) -> Image.Image:
     """Return a pixel-identical image copy with all EXIF, GPS, XMP, and comment metadata stripped."""
-    clean = img.copy()
-    clean.info.clear()
-    return clean
+    return strip_image_metadata(img)
 
 
 def _encode_processed_image(
@@ -2873,24 +2895,33 @@ def extract_coin_and_slab_images(
     return None, None
 
 
-def rotate_item_image(raw_bytes: bytes, *, degrees: int = 90) -> tuple[bytes, int, int, str]:
+def rotate_item_image(
+    raw_bytes: bytes,
+    *,
+    degrees: int = 90,
+    max_dimension: int = MAX_IMAGE_DIMENSION,
+) -> tuple[bytes, int, int, str]:
     """Rotate an item image clockwise by 90, 180, or 270 degrees, preserving alpha transparency."""
     norm = degrees % 360
     if norm not in (90, 180, 270):
         raise ValueError("Rotation degrees must be a multiple of 90 (90, 180, 270, or -90).")
 
-    with Image.open(io.BytesIO(raw_bytes)) as opened:
-        img = ImageOps.exif_transpose(opened)
-        orig_format = (opened.format or "PNG").upper()
-        if norm == 90:
-            rotated = img.transpose(Image.Transpose.ROTATE_270)
-        elif norm == 180:
-            rotated = img.transpose(Image.Transpose.ROTATE_180)
-        else:
-            rotated = img.transpose(Image.Transpose.ROTATE_90)
-        return _encode_processed_image(
-            rotated, orig_format=orig_format, force_png=(rotated.mode == "RGBA")
-        )
+    img, orig_format = safe_open_image(raw_bytes, draft_max_dimension=max_dimension)
+    if max(img.size) > max_dimension:
+        img.thumbnail((max_dimension, max_dimension), Image.Resampling.LANCZOS)
+    if img.mode in ("RGBA", "LA", "P"):
+        img = img.convert("RGBA")
+    elif img.mode != "RGB":
+        img = img.convert("RGB")
+    if norm == 90:
+        rotated = img.transpose(Image.Transpose.ROTATE_270)
+    elif norm == 180:
+        rotated = img.transpose(Image.Transpose.ROTATE_180)
+    else:
+        rotated = img.transpose(Image.Transpose.ROTATE_90)
+    return _encode_processed_image(
+        rotated, orig_format=orig_format, force_png=(rotated.mode == "RGBA")
+    )
 
 
 _SUSPICIOUS_SOFTWARE_MARKERS = (
@@ -2919,7 +2950,10 @@ def analyze_image_quality_and_forensics(
     warnings: list[str] = []
     metrics: dict[str, Any] = {}
     try:
-        with Image.open(io.BytesIO(raw_bytes)) as opened:
+        with Image.open(io.BytesIO(raw_bytes), formats=ALLOWED_IMAGE_FORMATS) as opened:
+            ow, oh = opened.size
+            if ow <= 0 or oh <= 0 or ow > 8192 or oh > 8192 or ow * oh > 25_000_000:
+                raise ValueError("Image dimensions exceed security limits.")
             exif_raw = opened.getexif()
             img = ImageOps.exif_transpose(opened)
             width, height = img.size
@@ -2959,36 +2993,19 @@ def analyze_image_quality_and_forensics(
                         "Heavy specular glare detected over subject — tilt the item or diffuse lighting."
                     )
 
-                detected_box = detect_subject_crop_box(img)
-                is_safely_inside = False
-                if detected_box is not None:
-                    b_left, b_top, b_right, b_bottom = detected_box
-                    if (
-                        b_left >= int(width * 0.015)
-                        and b_top >= int(height * 0.015)
-                        and b_right <= int(width * 0.985)
-                        and b_bottom <= int(height * 0.985)
-                    ):
-                        is_safely_inside = True
-
-                if is_safely_inside:
-                    metrics["clipped_edges"] = 0
-                else:
-                    luma_q = cv2.cvtColor(arr_q, cv2.COLOR_RGB2GRAY).astype(np.float32)
-                    edge_strips = [
-                        luma_q[:3, :],
-                        luma_q[-3:, :],
-                        luma_q[:, :3],
-                        luma_q[:, -3:],
-                    ]
-                    # When a subject is not safely within the borders (e.g. touches frame edges),
-                    # check if multiple strips show high variation indicating the subject cuts across them.
-                    clipped_edges = sum(1 for strip in edge_strips if float(strip.std()) > 22.0)
-                    metrics["clipped_edges"] = clipped_edges
-                    if clipped_edges >= 2:
-                        warnings.append(
-                            "Subject appears clipped near frame edges — reframe with a small border."
-                        )
+                luma_q = cv2.cvtColor(arr_q, cv2.COLOR_RGB2GRAY).astype(np.float32)
+                edge_strips = [
+                    luma_q[:3, :],
+                    luma_q[-3:, :],
+                    luma_q[:, :3],
+                    luma_q[:, -3:],
+                ]
+                clipped_edges = sum(1 for strip in edge_strips if float(strip.std()) > 22.0)
+                metrics["clipped_edges"] = clipped_edges
+                if clipped_edges >= 2:
+                    warnings.append(
+                        "Subject appears clipped near frame edges — reframe with a small border."
+                    )
 
             edges = gray.filter(ImageFilter.FIND_EDGES)
             ew, eh = edges.size

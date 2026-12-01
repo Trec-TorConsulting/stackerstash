@@ -2,7 +2,8 @@ import re
 
 from django.conf import settings
 from django.contrib import admin
-from django.http import HttpResponseForbidden
+from django.core.files.storage import default_storage
+from django.http import HttpResponse, HttpResponseForbidden, HttpResponseRedirect
 from django.urls import path, re_path
 from django.views.static import serve
 
@@ -20,7 +21,13 @@ def serve_media(request, path: str):
         rel_path = verify_signed_media_path(path)
     except MediaSignatureError as exc:
         return HttpResponseForbidden(str(exc))
-    response = serve(request, rel_path, document_root=settings.MEDIA_ROOT)
+    if getattr(settings, "MEDIA_STORAGE_BACKEND", "local") == "s3":
+        response = HttpResponseRedirect(default_storage.url(rel_path))
+    elif getattr(settings, "USE_X_ACCEL_REDIRECT", False):
+        response = HttpResponse()
+        response["X-Accel-Redirect"] = f"/_internal_media/{rel_path}"
+    else:
+        response = serve(request, rel_path, document_root=settings.MEDIA_ROOT)
     response["Cache-Control"] = "private, max-age=3600, no-transform"
     response["X-Content-Type-Options"] = "nosniff"
     response["Content-Security-Policy"] = "default-src 'none'; img-src 'self'"

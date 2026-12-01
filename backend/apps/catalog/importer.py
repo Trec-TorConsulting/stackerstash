@@ -554,32 +554,23 @@ def _is_public_ip(ip_str: str) -> bool:
 
 
 def _validate_public_http_url(url: str) -> str:
-    """Validate an external photo URL uses HTTP(S) and resolves strictly to public IPs."""
+    """Validate an external photo URL uses HTTP(S) and resolves strictly to global public IPs."""
+    from config.safe_http import validate_and_resolve_host
+
     parsed = urlparse((url or "").strip())
     scheme = (parsed.scheme or "").lower()
     if scheme not in {"http", "https"} or not parsed.hostname:
         raise ValueError(f"Unsupported or malformed photo URL scheme: {url}")
+    if parsed.username or parsed.password:
+        raise ValueError(f"Embedded credentials are not allowed in photo URL: {url}")
 
-    hostname = parsed.hostname.strip().lower()
-    if hostname in {"localhost", "localhost.localdomain"} or hostname.endswith(
-        (".localhost", ".local", ".internal")
-    ):
-        raise ValueError(f"Blocked internal host for remote photo URL: {url}")
-
+    hostname = parsed.hostname.strip().lower().rstrip(".")
     port = parsed.port or (443 if scheme == "https" else 80)
-    try:
-        addrinfo = socket.getaddrinfo(hostname, port, type=socket.SOCK_STREAM)
-    except OSError as exc:
-        raise ValueError(f"Could not resolve photo host '{hostname}': {exc}") from exc
-
-    if not addrinfo:
-        raise ValueError(f"No IP addresses resolved for photo host '{hostname}'")
-
-    for entry in addrinfo:
-        sockaddr = entry[4]
-        if not sockaddr or not _is_public_ip(str(sockaddr[0])):
-            raise ValueError(f"Blocked non-public IP address for remote photo URL: {url}")
+    validate_and_resolve_host(hostname, port)
     return parsed.geturl()
+
+
+_ALLOWED_IMPORT_IMAGE_FORMATS = {"JPEG", "PNG", "WEBP", "HEIF", "HEIC", "MPO"}
 
 
 def _download_and_validate_photo(
@@ -590,50 +581,74 @@ def _download_and_validate_photo(
     shape_hint: str | None = None,
 ) -> tuple[tuple[bytes, int, int, str] | None, str | None]:
     """Download, validate, and process a remote image URL. Returns ((content, width, height, ext), warning)."""
+    from config.safe_http import PinnedSSRFSafeTransport
+
     try:
         current_url = _validate_public_http_url(url)
         raw_content: bytes | None = None
-        for _redirect_idx in range(MAX_PHOTO_REDIRECTS + 1):
-            with client.stream(
-                "GET", current_url, follow_redirects=False
-            ) as resp:
-                if resp.is_redirect:
-                    location = resp.headers.get("location")
-                    if not location:
-                        raise ValueError("Redirect missing Location header")
-                    next_url = urljoin(current_url, location)
-                    current_url = _validate_public_http_url(next_url)
-                    continue
+        # Ensure transport pins DNS if caller passed a generic client
+        owns_client = not isinstance(getattr(client, "_transport", None), PinnedSSRFSafeTransport)
+        active_client = (
+            httpx.Client(
+                timeout=PHOTO_FETCH_TIMEOUT,
+                follow_redirects=False,
+                trust_env=False,
+                transport=PinnedSSRFSafeTransport(),
+            )
+            if owns_client
+            else client
+        )
+        try:
+            for _redirect_idx in range(MAX_PHOTO_REDIRECTS + 1):
+                with active_client.stream(
+                    "GET", current_url, follow_redirects=False
+                ) as resp:
+                    if resp.is_redirect:
+                        location = resp.headers.get("location")
+                        if not location:
+                            raise ValueError("Redirect missing Location header")
+                        next_url = urljoin(current_url, location)
+                        current_url = _validate_public_http_url(next_url)
+                        continue
 
-                resp.raise_for_status()
-                content_length = resp.headers.get("content-length")
-                if content_length:
-                    try:
-                        if int(content_length) > MAX_PHOTO_BYTES:
+                    resp.raise_for_status()
+                    ctype = (resp.headers.get("content-type") or "").split(";", 1)[0].strip().lower()
+                    if ctype and (not ctype.startswith("image/") or ctype == "image/svg+xml"):
+                        raise ValueError(f"Unsupported remote Content-Type '{ctype}'")
+
+                    content_length = resp.headers.get("content-length")
+                    if content_length:
+                        try:
+                            if int(content_length) > MAX_PHOTO_BYTES:
+                                return (
+                                    None,
+                                    f"Skipped oversized photo (>10MB) for '{item_title}': {url}",
+                                )
+                        except ValueError:
+                            pass
+
+                    buf = bytearray()
+                    for chunk in resp.iter_bytes():
+                        buf.extend(chunk)
+                        if len(buf) > MAX_PHOTO_BYTES:
                             return (
                                 None,
                                 f"Skipped oversized photo (>10MB) for '{item_title}': {url}",
                             )
-                    except ValueError:
-                        pass
-
-                buf = bytearray()
-                for chunk in resp.iter_bytes():
-                    buf.extend(chunk)
-                    if len(buf) > MAX_PHOTO_BYTES:
-                        return (
-                            None,
-                            f"Skipped oversized photo (>10MB) for '{item_title}': {url}",
-                        )
-                raw_content = bytes(buf)
-                break
-        else:
-            raise ValueError("Too many redirects while fetching photo")
+                    raw_content = bytes(buf)
+                    break
+            else:
+                raise ValueError("Too many redirects while fetching photo")
+        finally:
+            if owns_client:
+                active_client.close()
 
         if not raw_content:
             raise ValueError("Empty remote photo response")
 
         with Image.open(io.BytesIO(raw_content)) as img:
+            if (img.format or "").upper() not in _ALLOWED_IMPORT_IMAGE_FORMATS:
+                raise ValueError(f"Unsupported image format: {img.format}")
             img.verify()
         processed, width, height, ext = process_item_image(
             raw_content,

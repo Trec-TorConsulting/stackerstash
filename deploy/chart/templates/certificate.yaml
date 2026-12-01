@@ -10,5 +10,5 @@ spec:
     kind: ClusterIssuer
   dnsNames:
     - {{ .Values.hostname | quote }}
+    - {{ printf "www.%s" .Values.hostname | quote }}
 {{- end }}
-

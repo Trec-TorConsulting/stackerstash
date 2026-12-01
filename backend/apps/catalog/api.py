@@ -739,7 +739,8 @@ def get_taxonomy_tree(request):
 
 @catalog_router.post("/taxonomy/seed")
 def post_taxonomy_seed(request):
-    require_editor(request)
+    if not (request.user.is_staff or request.user.is_superuser):
+        raise HttpError(403, "Global Admin access required to seed global taxonomy.")
     n = seed_taxonomy(force=True)
     return {"seeded": n, "total": TaxonomyNode.objects.count(), "tree": serialize_tree()}
 
@@ -847,9 +848,78 @@ def _check_duplicate_cert_number(
         )
 
 
+_EDITABLE_ITEM_FIELDS = {
+    "category",
+    "status",
+    "title",
+    "country",
+    "year",
+    "mint_or_refiner",
+    "denomination",
+    "series",
+    "quantity",
+    "metal_type",
+    "weight_value",
+    "weight_unit",
+    "purity",
+    "grading_service",
+    "cert_number",
+    "grade",
+    "estimated_grade",
+    "estimated_grade_range",
+    "estimated_grade_rationale",
+    "grading_upside_usd",
+    "serial_number",
+    "purchase_price",
+    "purchase_date",
+    "vendor",
+    "sold_price",
+    "sold_date",
+    "market_value_unit",
+    "mint_mark",
+    "mintage",
+    "variety",
+    "composition",
+    "gross_weight_grams",
+    "diameter_mm",
+    "thickness_mm",
+    "edge_type",
+    "designer",
+    "catalog_numbers",
+    "sort_category",
+    "sort_subcategory",
+    "sort_override",
+    "tags",
+    "attributes",
+    "notes",
+}
+
+
+def _validate_item_choices_and_bounds(data: dict[str, Any]) -> None:
+    choice_map = {
+        "category": set(CollectionItem.Category.values),
+        "status": set(CollectionItem.Status.values),
+        "metal_type": set(CollectionItem.MetalType.values),
+        "weight_unit": set(CollectionItem.WeightUnit.values),
+        "grading_service": set(CollectionItem.GradingService.values),
+        "intake_source": set(CollectionItem.IntakeSource.values),
+    }
+    for field, allowed in choice_map.items():
+        if field in data and data[field] is not None and data[field] not in allowed:
+            raise HttpError(400, f"Invalid {field}: {data[field]}")
+    if "weight_value" in data and data["weight_value"] is not None and data["weight_value"] < 0:
+        raise HttpError(400, "weight_value must be >= 0")
+    if "purity" in data and data["purity"] is not None and not (Decimal("0") <= data["purity"] <= Decimal("1")):
+        raise HttpError(400, "purity must be between 0 and 1")
+    if "market_value_unit" in data and data["market_value_unit"] is not None and data["market_value_unit"] < 0:
+        raise HttpError(400, "market_value_unit must be >= 0")
+
+
 @catalog_router.post("/items", response={201: ItemOut})
+@transaction.atomic
 def create_item(request, payload: ItemIn):
     require_editor(request)
+    _validate_item_choices_and_bounds(payload.dict())
     if payload.status != CollectionItem.Status.SOLD:
         assert_can_add_active_items(request.workspace.owner, adding=1)
     container = _validate_container(request.workspace, payload.container_id)
@@ -874,9 +944,9 @@ def create_item(request, payload: ItemIn):
         cert_number=payload.cert_number.strip(),
         grade=payload.grade.strip(),
         estimated_grade=payload.estimated_grade.strip(),
-        ai_confidence=payload.ai_confidence,
-        ai_enrichment_pending=payload.ai_enrichment_pending,
-        ai_enqueued_at=timezone.now() if payload.ai_enrichment_pending else None,
+        ai_confidence=None,
+        ai_enrichment_pending=False,
+        ai_enqueued_at=None,
         serial_number=payload.serial_number.strip(),
         purchase_price=payload.purchase_price,
         purchase_date=payload.purchase_date,
@@ -884,8 +954,8 @@ def create_item(request, payload: ItemIn):
         sold_price=payload.sold_price,
         sold_date=payload.sold_date,
         market_value_unit=payload.market_value_unit,
-        valuation_source=payload.valuation_source,
-        is_estimate=payload.is_estimate,
+        valuation_source=CollectionItem.ValuationSource.MANUAL,
+        is_estimate=False,
         valued_at=timezone.now() if payload.market_value_unit > 0 else None,
         tags=payload.tags,
         attributes=payload.attributes,
@@ -926,9 +996,11 @@ def create_item(request, payload: ItemIn):
     taxonomy_path = (payload.taxonomy_path or "").strip()
     if taxonomy_path:
         segments = [p for p in taxonomy_path.split("/") if p.strip()]
-        node = ensure_path(segments, grounded=True)
+        node = ensure_path(segments, grounded=False)
         if node is not None:
             apply_assignment(item, assignment_from_node(node), override=True)
+        else:
+            item.taxonomy_path = "/".join(segments)[:240]
 
     item.save()
     refresh_item_melt_from_latest_spot(item)
@@ -1105,6 +1177,7 @@ SPEC_FIELDS = {
 
 
 @catalog_router.patch("/items/{item_id}", response=ItemOut)
+@transaction.atomic
 def update_item(request, item_id: UUID, payload: ItemPatch):
     require_editor(request)
     item = get_object_or_404(
@@ -1113,6 +1186,7 @@ def update_item(request, item_id: UUID, payload: ItemPatch):
         workspace=request.workspace,
     )
     data = payload.dict(exclude_unset=True)
+    _validate_item_choices_and_bounds(data)
     if (
         item.status == CollectionItem.Status.SOLD
         and "status" in data
@@ -1133,6 +1207,8 @@ def update_item(request, item_id: UUID, payload: ItemPatch):
     provenance = dict(item.specs_provenance or {})
     card_updates = {f: data.pop(f) for f in CARD_ATTRIBUTE_FIELDS if f in data}
     for field, value in data.items():
+        if field not in _EDITABLE_ITEM_FIELDS:
+            continue
         setattr(item, field, value)
         if field in SPEC_FIELDS:
             if value not in (None, "", {}):
@@ -1146,10 +1222,12 @@ def update_item(request, item_id: UUID, payload: ItemPatch):
         path = (taxonomy_path or "").strip()
         if path:
             segments = [p for p in path.split("/") if p.strip()]
-            node = ensure_path(segments, grounded=True)
-            if node is None:
-                raise HttpError(400, "invalid taxonomy_path")
-            apply_assignment(item, assignment_from_node(node), override=True)
+            node = ensure_path(segments, grounded=False)
+            if node is not None:
+                apply_assignment(item, assignment_from_node(node), override=True)
+            else:
+                item.taxonomy_node = None
+                item.taxonomy_path = "/".join(segments)[:240]
             item.sort_updated_at = timezone.now()
         else:
             item.taxonomy_node = None

@@ -163,9 +163,12 @@ def test_vision_services_comprehensive_branches(monkeypatch):
     assert services._infer_image_mime(b"RIFF1234WEBP", None) == "image/webp"
     assert services._infer_image_mime(b"\x00\x00\x00\x18ftypheic", None) == "image/heic"
     assert services._infer_image_mime(b"\x00\x00\x00\x18ftypheif", None) == "image/heif"
-    assert services._infer_image_mime(b"randombytes123", None) == "image/jpeg"
+    from ninja.errors import HttpError
 
-    # _prepare_images_for_vision RGBA paste onto white, Grayscale 'L', 1-bit '1' convert (214), and unreadable bytes fallback
+    with pytest.raises(HttpError):
+        services._infer_image_mime(b"randombytes123", None)
+
+    # _prepare_images_for_vision RGBA paste onto white, Grayscale 'L', 1-bit '1' convert, and fail-closed on corrupt bytes
     rgba_buf = io.BytesIO()
     Image.new("RGBA", (2000, 2000), (200, 180, 100, 128)).save(rgba_buf, format="PNG")
     l_buf = io.BytesIO()
@@ -180,11 +183,12 @@ def test_vision_services_comprehensive_branches(monkeypatch):
             (l_buf.getvalue(), "image/png"),
             (one_buf.getvalue(), "image/png"),
             (rgb_buf.getvalue(), "image/jpeg"),
-            (b"\xff\xd8\xffbad", "application/octet-stream"),
         ],
         max_dimension=400,
     )
-    assert len(prepped) == 5
+    assert len(prepped) == 4
+    with pytest.raises(HttpError):
+        services._prepare_images_for_vision([(b"\xff\xd8\xffbad", "application/octet-stream")])
 
     # _extract_gemini_text edge cases
     with pytest.raises(ValueError, match="no candidates"):

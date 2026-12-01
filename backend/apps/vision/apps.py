@@ -7,7 +7,7 @@ class VisionConfig(AppConfig):
     verbose_name = "Vision Identification"
 
     def ready(self) -> None:
-        from pillow_heif import register_heif_opener
+        from apps.catalog.image_io import configure_image_decoders
 
-        register_heif_opener()
+        configure_image_decoders()
 

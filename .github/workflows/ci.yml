@@ -1,0 +1,130 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  secrets:
+    name: Secret Scan (Gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  backend:
+    name: Backend Lint, SAST, Audit & 100% Tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: stackerstash
+          POSTGRES_USER: stackerstash
+          POSTGRES_PASSWORD: stackerstash_ci_pw
+        ports: ["5432:5432"]
+        options: --health-cmd="pg_isready -U stackerstash" --health-interval=5s --health-timeout=5s --health-retries=10
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+        options: --health-cmd="redis-cli ping" --health-interval=5s --health-timeout=5s --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+      - name: Install backend dependencies
+        working-directory: backend
+        run: uv sync --frozen
+      - name: Ruff lint
+        working-directory: backend
+        run: uv run ruff check .
+      - name: Bandit SAST
+        working-directory: backend
+        run: uv run bandit -r apps config -q
+      - name: Dependency audit (pip-audit)
+        working-directory: backend
+        run: uv run pip-audit
+      - name: Django deploy check
+        working-directory: backend
+        env:
+          DJANGO_DEBUG: "false"
+          DJANGO_SECRET_KEY: "ci-ephemeral-secret-key-must-be-at-least-50-characters-long"
+          DJANGO_ALLOWED_HOSTS: "localhost,stackerstash.com"
+          FIELD_ENCRYPTION_KEY: "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+          DATABASE_URL: "postgresql://stackerstash:stackerstash_ci_pw@127.0.0.1:5432/stackerstash?sslmode=disable"
+          REDIS_URL: "redis://127.0.0.1:6379/0"
+        run: uv run python manage.py check --deploy --fail-level WARNING
+      - name: Pytest 100% coverage
+        working-directory: backend
+        env:
+          DATABASE_URL: "postgresql://stackerstash:stackerstash_ci_pw@127.0.0.1:5432/stackerstash?sslmode=disable"
+          REDIS_URL: "redis://127.0.0.1:6379/0"
+        run: uv run pytest --cov=apps --cov=config --cov-branch --cov-report=term-missing --cov-fail-under=100
+
+  frontend:
+    name: Frontend Audit, Typecheck, 100% Tests & Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - working-directory: frontend
+        run: npm ci
+      - working-directory: frontend
+        run: npm audit --audit-level=moderate
+      - working-directory: frontend
+        run: npx tsc --noEmit
+      - working-directory: frontend
+        run: npm run test:coverage
+      - working-directory: frontend
+        run: npm run build
+
+  mobile:
+    name: Mobile Audit, Typecheck & Jest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - working-directory: mobile
+        run: npm ci
+      - working-directory: mobile
+        run: npm audit --audit-level=moderate
+      - working-directory: mobile
+        run: npx tsc --noEmit
+      - working-directory: mobile
+        run: npm test -- --ci
+
+  containers-and-iac:
+    name: Hadolint, Helm Lint & Trivy IaC
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hadolint/hadolint-action@v3.1.0
+        with:
+          dockerfile: backend/Dockerfile
+      - uses: hadolint/hadolint-action@v3.1.0
+        with:
+          dockerfile: frontend/Dockerfile
+      - uses: azure/setup-helm@v4
+      - run: helm lint deploy/chart
+      - uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: config
+          scan-ref: deploy/chart
+          severity: CRITICAL,HIGH
+          exit-code: "1"

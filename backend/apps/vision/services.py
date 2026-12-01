@@ -122,18 +122,13 @@ def _get_secret(workspace: Workspace, provider: str) -> str:
 
 def _extract_json_block(text: str) -> dict[str, Any]:
     cleaned = text.strip()
-    if cleaned.startswith("```"):
-        lines = cleaned.splitlines()
-        if lines and lines[0].startswith("```"):
-            lines = lines[1:]
-        if lines and lines[-1].startswith("```"):
-            lines = lines[:-1]
-        cleaned = "\n".join(lines).strip()
     start = cleaned.find("{")
-    end = cleaned.rfind("}")
-    if start != -1 and end != -1:
-        cleaned = cleaned[start : end + 1]
-    return json.loads(cleaned)
+    if start == -1:
+        raise ValueError("LLM response did not contain a JSON object.")
+    parsed, _ = json.JSONDecoder().raw_decode(cleaned[start:])
+    if not isinstance(parsed, dict):
+        raise ValueError("LLM response JSON root must be an object.")
+    return parsed
 
 
 def _normalize_candidate(raw: dict[str, Any], barcode_hint: str | None = None) -> dict[str, Any]:
@@ -144,6 +139,14 @@ def _normalize_candidate(raw: dict[str, Any], barcode_hint: str | None = None) -
         or grading_service in {"PSA", "BGS", "CGC", "SGC", "TAG"}
         or bool(card_game)
     )
+    from config.safe_http import validate_cert_number
+
+    raw_cert = str(raw.get("cert_number") or (barcode_hint or "")).strip()
+    try:
+        safe_cert = validate_cert_number(raw_cert) if raw_cert else ""
+    except ValueError:
+        safe_cert = ""
+
     candidate = {
         "category": raw.get("category") or ("CARD" if is_card else "COIN"),
         "title": raw.get("title") or "",
@@ -157,7 +160,7 @@ def _normalize_candidate(raw: dict[str, Any], barcode_hint: str | None = None) -
         "weight_unit": raw.get("weight_unit") or "OZ_T",
         "purity": raw.get("purity") if raw.get("purity") is not None else 0.999,
         "grading_service": grading_service,
-        "cert_number": raw.get("cert_number") or (barcode_hint or ""),
+        "cert_number": safe_cert,
         "grade": raw.get("grade") or "",
         "slab_designation": raw.get("slab_designation") or "",
         "estimated_grade": raw.get("estimated_grade") or "",
@@ -229,9 +232,14 @@ def _enrich_identify_taxonomy(candidate: dict[str, Any], *, grounded: bool) -> d
 
 def _sanitize_error_message(message: str) -> str:
     """Redact API keys and bearer tokens before logging or returning error diagnostics."""
-    cleaned = re.sub(r"([?&](?:key|api_key|token)=)[^&\s\"']+", r"\1***", str(message), flags=re.IGNORECASE)
-    cleaned = re.sub(r"(Bearer\s+)[^\s\"']+", r"\1***", cleaned, flags=re.IGNORECASE)
-    cleaned = re.sub(r"\b(AIza[0-9A-Za-z_-]{10,}|gsk_[0-9A-Za-z_-]{10,}|sk-or-v1-[0-9A-Za-z_-]{10,})\b", "***", cleaned)
+    cleaned = re.sub(
+        r"([?&](?:key|t|api_key|token)=|key%3D)[^&\s\"']+",
+        r"\1***",
+        str(message),
+        flags=re.IGNORECASE,
+    )
+    cleaned = re.sub(r"(Bearer\s+|x-goog-api-key['\"]?\s*[:=]\s*['\"]?)[^\s\"',}]+", r"\1***", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\b(AIza[0-9A-Za-z_-]{10,}|gsk_[0-9A-Za-z_-]{10,}|sk-[0-9A-Za-z_-]{10,})\b", "***", cleaned)
     return cleaned
 
 
@@ -246,10 +254,16 @@ def _is_retryable_quota_error(exc: Exception) -> bool:
     return "HTTP 429:" in msg or "HTTP 503:" in msg or "429 Too Many Requests" in msg
 
 
+_ALLOWED_IMAGE_MIMES = {
+    "image/jpeg",
+    "image/png",
+    "image/webp",
+    "image/heic",
+    "image/heif",
+}
+
+
 def _infer_image_mime(img_bytes: bytes, declared_mime: str | None) -> str:
-    mime = (declared_mime or "").strip().lower()
-    if mime and mime != "application/octet-stream":
-        return mime
     if img_bytes.startswith(b"\xff\xd8\xff"):
         return "image/jpeg"
     if img_bytes.startswith(b"\x89PNG\r\n\x1a\n"):
@@ -262,15 +276,12 @@ def _infer_image_mime(img_bytes: bytes, declared_mime: str | None) -> str:
             return "image/heic"
         if brand in {b"heif", b"msf1"}:
             return "image/heif"
-        if brand in {b"avif", b"avis"}:
-            return "image/avif"
-    if img_bytes.startswith(b"BM"):
-        return "image/bmp"
-    if img_bytes.startswith((b"II*\x00", b"MM\x00*")):
-        return "image/tiff"
-    if img_bytes.startswith((b"GIF87a", b"GIF89a")):
-        return "image/gif"
-    return "image/jpeg"
+    mime = (declared_mime or "").strip().lower()
+    if mime in _ALLOWED_IMAGE_MIMES:
+        return mime
+    from ninja.errors import HttpError
+
+    raise HttpError(400, "Unsupported or unrecognized image format.")
 
 
 def _prepare_images_for_vision(
@@ -278,30 +289,33 @@ def _prepare_images_for_vision(
 ) -> list[tuple[bytes, str]]:
     """
     Normalize EXIF orientation, auto-orient sideways notes/slabs upright, apply studio
-    shadow-lift enhancement, downscale, and re-encode as JPEG for Vision AI APIs.
+    shadow-lift enhancement, strip metadata, downscale, and re-encode as JPEG for Vision AI APIs.
     """
+    from ninja.errors import HttpError
+
+    from apps.catalog.image_io import safe_open_image, strip_image_metadata
     from apps.catalog.image_processing import _enhance_detail, auto_orient_upright
 
     prepared: list[tuple[bytes, str]] = []
-    for img_bytes, mime_type in images:
+    for img_bytes, _mime_type in images:
         try:
-            with Image.open(io.BytesIO(img_bytes)) as opened:
-                img = ImageOps.exif_transpose(opened)
-                if max(img.size) > max_dimension:
-                    img.thumbnail((max_dimension, max_dimension), Image.Resampling.LANCZOS)
-                img = auto_orient_upright(_enhance_detail(img))
-                if img.mode in {"RGBA", "LA", "P"}:
-                    rgba = img.convert("RGBA")
-                    bg = Image.new("RGB", rgba.size, (255, 255, 255))
-                    bg.paste(rgba, mask=rgba.split()[-1])
-                    rgb = bg
-                else:
-                    rgb = img if img.mode == "RGB" else img.convert("RGB")
-                out = io.BytesIO()
-                rgb.save(out, format="JPEG", quality=88, optimize=True)
-                prepared.append((out.getvalue(), "image/jpeg"))
-        except Exception:
-            prepared.append((img_bytes, _infer_image_mime(img_bytes, mime_type)))
+            img, _ = safe_open_image(img_bytes, draft_max_dimension=max_dimension)
+            if max(img.size) > max_dimension:
+                img.thumbnail((max_dimension, max_dimension), Image.Resampling.LANCZOS)
+            img = auto_orient_upright(_enhance_detail(img))
+            if img.mode in {"RGBA", "LA", "P"}:
+                rgba = img.convert("RGBA")
+                bg = Image.new("RGB", rgba.size, (255, 255, 255))
+                bg.paste(rgba, mask=rgba.split()[-1])
+                rgb = bg
+            else:
+                rgb = img if img.mode == "RGB" else img.convert("RGB")
+            clean = strip_image_metadata(rgb)
+            out = io.BytesIO()
+            clean.save(out, format="JPEG", quality=88, optimize=True)
+            prepared.append((out.getvalue(), "image/jpeg"))
+        except Exception as exc:
+            raise HttpError(400, "Invalid or unsupported image file.") from exc
     return prepared
 
 
@@ -340,7 +354,7 @@ def _call_gemini_vision_model(
         )
     url = (
         "https://generativelanguage.googleapis.com/v1beta/models/"
-        f"{model_name}:generateContent?key={api_key}"
+        f"{model_name}:generateContent"
     )
     payload = {
         "contents": [{"parts": parts}],
@@ -352,7 +366,7 @@ def _call_gemini_vision_model(
         },
     }
     with httpx.Client(timeout=timeout) as client:
-        resp = client.post(url, json=payload)
+        resp = client.post(url, json=payload, headers={"x-goog-api-key": api_key})
         try:
             resp.raise_for_status()
         except httpx.HTTPStatusError as exc:
@@ -510,13 +524,19 @@ def _parse_ollama_response(raw_body: str) -> tuple[str, Any]:
     raise ValueError("Ollama returned non-JSON response")
 
 
+_MAX_OLLAMA_RESPONSE_BYTES = 2 * 1024 * 1024
+
+
 def _post_ollama_chat(
     ollama_url: str,
     model_name: str,
     messages: list[dict[str, Any]],
     timeout: float = 45.0,
 ) -> tuple[dict[str, Any], Any]:
-    """Call Ollama /api/chat with thinking disabled and JSON output enforced."""
+    """Call Ollama /api/chat with thinking disabled, SSRF pinning, and 2 MB response cap."""
+    from django.conf import settings as django_settings
+    from config.safe_http import create_safe_httpx_client, read_bounded_response
+
     safe_base = validate_ollama_url(ollama_url)
     endpoint = f"{safe_base}/api/chat"
     payload: dict[str, Any] = {
@@ -527,16 +547,32 @@ def _post_ollama_chat(
         "options": {"temperature": 0.1, "num_predict": 512},
         "messages": messages,
     }
-    with httpx.Client(timeout=timeout) as client:
-        resp = client.post(endpoint, json=payload)
-        if resp.status_code == 400 and "think" in resp.text.lower():
-            payload.pop("think", None)
+    allowed_hosts = {
+        h.strip().lower().rstrip(".")
+        for h in getattr(django_settings, "OLLAMA_ALLOWED_HOSTS", [])
+        if h.strip()
+    }
+    allowed_ports = set(getattr(django_settings, "OLLAMA_ALLOWED_PORTS", {80, 443, 11434}))
+    try:
+        with create_safe_httpx_client(
+            timeout=timeout,
+            allowed_hosts=allowed_hosts,
+            allowed_ports=allowed_ports,
+        ) as client:
             resp = client.post(endpoint, json=payload)
-        try:
-            resp.raise_for_status()
-        except httpx.HTTPStatusError as exc:
-            raise RuntimeError(f"HTTP {exc.response.status_code}: Ollama request failed") from exc
-        raw_body = resp.text
+            if resp.status_code == 400 and "think" in resp.text.lower():
+                payload.pop("think", None)
+                resp = client.post(endpoint, json=payload)
+            try:
+                resp.raise_for_status()
+            except httpx.HTTPStatusError as exc:
+                raise RuntimeError(f"HTTP {exc.response.status_code}: Ollama request failed") from exc
+            raw_bytes = read_bounded_response(resp, _MAX_OLLAMA_RESPONSE_BYTES)
+    except RuntimeError:
+        raise
+    except (httpx.HTTPError, ValueError) as exc:
+        raise RuntimeError("Ollama provider unavailable") from exc
+    raw_body = raw_bytes.decode("utf-8", errors="replace")
     text, data = _parse_ollama_response(raw_body)
     return _extract_json_block(text), data
 
@@ -912,34 +948,42 @@ def _build_vision_composite(
     images: list[tuple[bytes, str]], max_side: int = 768
 ) -> list[tuple[bytes, str]]:
     """
-    Combine 2+ prepared images into a single side-by-side composite JPEG
-    (<= max_side px) to cut Vision AI image token usage by ~50-65%.
-    Falls back to the input list if any image cannot be decoded.
+    Combine 2..4 prepared images into a single 1x2 or 2x2 grid composite JPEG
+    (<= max_side px) to cut Vision AI image token usage while preserving all photos.
     """
     if len(images) <= 1:
         return images
     try:
+        from apps.catalog.image_io import safe_open_image, strip_image_metadata
+
         decoded: list[Image.Image] = []
-        for raw, _ in images[:2]:
-            with Image.open(io.BytesIO(raw)) as opened:
-                decoded.append(ImageOps.exif_transpose(opened).convert("RGB"))
-        target_h = min(max_side // 2, max(im.height for im in decoded))
-        target_h = max(128, target_h)
+        for raw, _ in images[:4]:
+            im, _ = safe_open_image(raw, draft_max_dimension=max_side)
+            decoded.append(im.convert("RGB"))
+        cols = 2
+        rows = 1 if len(decoded) <= 2 else 2
+        cell_max = max(128, (max_side - 8) // 2)
         resized = []
         for im in decoded:
-            w = max(1, int(round(im.width * (target_h / max(1, im.height)))))
-            resized.append(im.resize((w, target_h), Image.Resampling.LANCZOS))
+            copy_im = im.copy()
+            copy_im.thumbnail((cell_max, cell_max), Image.Resampling.LANCZOS)
+            resized.append(copy_im)
         gap = 8
-        total_w = sum(im.width for im in resized) + gap
-        canvas = Image.new("RGB", (total_w, target_h), (24, 24, 28))
-        x = 0
-        for im in resized:
-            canvas.paste(im, (x, 0))
-            x += im.width + gap
+        cell_w = max(im.width for im in resized)
+        cell_h = max(im.height for im in resized)
+        total_w = cols * cell_w + (cols - 1) * gap
+        total_h = rows * cell_h + (rows - 1) * gap
+        canvas = Image.new("RGB", (total_w, total_h), (24, 24, 28))
+        for idx, im in enumerate(resized):
+            r_idx, c_idx = divmod(idx, cols)
+            x = c_idx * (cell_w + gap) + (cell_w - im.width) // 2
+            y = r_idx * (cell_h + gap) + (cell_h - im.height) // 2
+            canvas.paste(im, (x, y))
         if max(canvas.size) > max_side:
             canvas.thumbnail((max_side, max_side), Image.Resampling.LANCZOS)
+        clean = strip_image_metadata(canvas)
         out = io.BytesIO()
-        canvas.save(out, format="JPEG", quality=85, optimize=True)
+        clean.save(out, format="JPEG", quality=85, optimize=True)
         return [(out.getvalue(), "image/jpeg")]
     except Exception:
         return images
@@ -963,7 +1007,12 @@ def _record_vision_success(
         or float(candidate.get("ai_confidence") or 0.0) >= 0.55
     )
     candidate = _enrich_identify_taxonomy(candidate, grounded=grounded)
-    if cache_result and provider_used not in ("MANUAL", "CACHE"):
+    if (
+        cache_result
+        and not quota_deferred
+        and provider_used not in ("MANUAL", "CACHE")
+        and float(candidate.get("ai_confidence") or 0.0) >= 0.70
+    ):
         try:
             from apps.vision.cache import store_image_cache
 
@@ -1011,6 +1060,8 @@ def identify_images(
     from apps.catalog.reference_catalog import match_static_reference
     from apps.vision.cache import lookup_cert_cache, lookup_image_cache
 
+    deadline = time.monotonic() + 35.0
+
     # 1. Image hash cache hit (SHA-256 or close perceptual dHash)
     cached_hit = lookup_image_cache(workspace, images)
     if cached_hit and cached_hit.get("parsed_candidate"):
@@ -1044,14 +1095,17 @@ def identify_images(
     ocr_text = ""
     hints: dict[str, Any] = {}
     try:
-        ocr_text = extract_text_from_images(vision_images)
+        try:
+            ocr_text = extract_text_from_images(vision_images, deadline=deadline)
+        except TypeError:
+            ocr_text = extract_text_from_images(vision_images)
         if ocr_text.strip() or barcode_hint:
             hints = parse_ocr_numismatic_hints(ocr_text, barcode_hint=barcode_hint)
     except Exception as exc:
         logger.debug("Pre-vision OCR pass skipped: %s", exc)
 
     if hints.get("grading_service") not in (None, "", "NONE") and hints.get("cert_number"):
-        cert_cached = lookup_cert_cache(hints["grading_service"], hints["cert_number"])
+        cert_cached = lookup_cert_cache(hints["grading_service"], hints["cert_number"], workspace=workspace)
         if cert_cached:
             if cert_cached.get("title") and not hints.get("title"):
                 hints["title"] = cert_cached["title"]
@@ -1120,12 +1174,15 @@ def identify_images(
 
     provider_errors: list[str] = []
     # Stay safely under Gunicorn's 60s worker timeout in production
-    deadline = time.monotonic() + 40.0
     ollama_failed = False
     gemini_quota_hit = False
 
     # 3. Text-only LLM tier when OCR extracted rich text (avoids sending image tokens)
-    if len(ocr_text.strip()) >= 25 and hints.get("has_usable_hints"):
+    if (
+        (deadline - time.monotonic()) > 2.0
+        and len(ocr_text.strip()) >= 25
+        and hints.get("has_usable_hints")
+    ):
         ocr_text_res = _attempt_ocr_fallback(
             workspace=workspace,
             images=images,
@@ -1150,12 +1207,13 @@ def identify_images(
             and (ocr_text_res.get("candidate", {}).get("title") or "").strip()
         ):
             if _ocr_text_candidate_is_grounded(ocr_text, hints, ocr_text_res.get("candidate")):
-                try:
-                    from apps.vision.cache import store_image_cache
+                if float((ocr_text_res.get("candidate") or {}).get("ai_confidence") or 0.0) >= 0.70:
+                    try:
+                        from apps.vision.cache import store_image_cache
 
-                    store_image_cache(workspace, images, "OCR_TEXT", ocr_text_res["candidate"])
-                except Exception as exc:
-                    logger.debug("Skipped OCR text image cache store: %s", exc)
+                        store_image_cache(workspace, images, "OCR_TEXT", ocr_text_res["candidate"])
+                    except Exception as exc:
+                        logger.debug("Skipped OCR text image cache store: %s", exc)
                 ocr_text_res["warning"] = "Identified via OCR + text-only LLM (zero image tokens)."
                 return ocr_text_res
             provider_errors.append(
@@ -1525,17 +1583,23 @@ def _normalize_ai_appraisal(
     if mid_val <= Decimal("0.00"):
         return None, {}
 
-    def _dec_or_none(val: Any) -> str | None:
+    def _dec_or_none(val: Any) -> Decimal | None:
         if val is None or val == "":
             return None
         try:
             d = Decimal(str(val)).quantize(Decimal("0.01"))
-            return str(d) if d > 0 else None
+            return d if d.is_finite() and d > 0 else None
         except Exception:
             return None
 
-    low_str = _dec_or_none(parsed.get("low_usd"))
-    high_str = _dec_or_none(parsed.get("high_usd"))
+    low_dec = _dec_or_none(parsed.get("low_usd")) or (mid_val * Decimal("0.85")).quantize(Decimal("0.01"))
+    high_dec = _dec_or_none(parsed.get("high_usd")) or (mid_val * Decimal("1.15")).quantize(Decimal("0.01"))
+    if low_dec > mid_val:
+        low_dec = mid_val
+    if high_dec < mid_val:
+        high_dec = mid_val
+    low_str = str(low_dec)
+    high_str = str(high_dec)
     drivers = [str(d).strip() for d in (parsed.get("valuation_drivers") or []) if str(d).strip()]
     if not photo_inspected:
         drivers.append("Surface condition was not visually inspected (text-only appraisal).")
@@ -1578,6 +1642,8 @@ def _normalize_ai_appraisal(
 
 
 def _extract_gemini_grounded_sources(data: dict[str, Any]) -> list[dict[str, str]]:
+    from urllib.parse import urlparse
+
     chunks = (
         data.get("candidates", [{}])[0]
         .get("groundingMetadata", {})
@@ -1588,7 +1654,7 @@ def _extract_gemini_grounded_sources(data: dict[str, Any]) -> list[dict[str, str
         web = chunk.get("web") or {}
         uri = str(web.get("uri") or "").strip()
         title = str(web.get("title") or "").strip()
-        if uri:
+        if uri and urlparse(uri).scheme.lower() in {"http", "https"}:
             out.append({"title": title or uri, "uri": uri})
     return out[:5]
 
@@ -1670,7 +1736,7 @@ def estimate_item_value_with_ai(
                     break
                 url = (
                     "https://generativelanguage.googleapis.com/v1beta/models/"
-                    f"{model_name}:generateContent?key={gemini_key}"
+                    f"{model_name}:generateContent"
                 )
                 quota_exhausted = False
                 # Ground only on primary flash model to conserve quota/tokens on lite fallback
@@ -1696,7 +1762,7 @@ def estimate_item_value_with_ai(
                         payload_body["tools"] = [{"google_search": {}}]
                     try:
                         with httpx.Client(timeout=min(25.0, remaining)) as client:
-                            resp = client.post(url, json=payload_body)
+                            resp = client.post(url, json=payload_body, headers={"x-goog-api-key": gemini_key})
                             resp.raise_for_status()
                             data = resp.json()
                         text_out = _extract_gemini_text(data)

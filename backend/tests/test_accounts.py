@@ -124,10 +124,14 @@ def test_health_and_readiness_probes(api_client, settings, monkeypatch):
         def close(self):
             pass
 
-    monkeypatch.setattr(redis, "from_url", lambda *args, **kwargs: _DownRedis())
+    from config import health as health_mod
+
+    health_mod._redis_pools.clear()
+    monkeypatch.setattr(redis.ConnectionPool, "from_url", lambda *args, **kwargs: object())
+    monkeypatch.setattr(redis, "Redis", lambda *args, **kwargs: _DownRedis())
     down_resp = api_client.get("/readyz")
     assert down_resp.status_code == 503
-    assert "redis unreachable" in down_resp.json()["detail"]
+    assert down_resp.json()["detail"] == "service unavailable"
 
     class _UpRedis:
         def ping(self):
@@ -136,12 +140,12 @@ def test_health_and_readiness_probes(api_client, settings, monkeypatch):
         def close(self):
             pass
 
-    monkeypatch.setattr(redis, "from_url", lambda *args, **kwargs: _UpRedis())
+    monkeypatch.setattr(redis, "Redis", lambda *args, **kwargs: _UpRedis())
     assert api_client.get("/readyz").status_code == 200
 
 
 @pytest.mark.django_db
-def test_self_service_account_crud_and_deletion_cleanup(api_client, user_a):
+def test_self_service_account_crud_and_deletion_cleanup(api_client, user_a, django_capture_on_commit_callbacks):
     import io
 
     from django.core.files.uploadedfile import SimpleUploadedFile
@@ -251,12 +255,13 @@ def test_self_service_account_crud_and_deletion_cleanup(api_client, user_a):
     assert User.objects.filter(id=user.id).exists()
 
     # Correct password deletes user, workspace, and stored photo/thumbnail files on commit
-    del_resp = api_client.delete(
-        "/api/v1/auth/me",
-        data=json.dumps({"password": "NewPassword123!"}),
-        content_type="application/json",
-        **headers,
-    )
+    with django_capture_on_commit_callbacks(execute=True):
+        del_resp = api_client.delete(
+            "/api/v1/auth/me",
+            data=json.dumps({"password": "NewPassword123!"}),
+            content_type="application/json",
+            **headers,
+        )
     assert del_resp.status_code == 204
     assert not User.objects.filter(id=user.id).exists()
     assert not Workspace.objects.filter(id=ws.id).exists()
@@ -266,7 +271,9 @@ def test_self_service_account_crud_and_deletion_cleanup(api_client, user_a):
 
 
 @pytest.mark.django_db
-def test_multiple_vaults_crud_isolation_headers_and_byok_inheritance(api_client, user_a, user_b, monkeypatch):
+def test_multiple_vaults_crud_isolation_headers_and_byok_inheritance(
+    api_client, user_a, user_b, monkeypatch, django_capture_on_commit_callbacks
+):
     import io
     import uuid
 
@@ -477,7 +484,8 @@ def test_multiple_vaults_crud_isolation_headers_and_byok_inheritance(api_client,
     api_client.post(f"/api/v1/auth/workspaces/{default_ws.id}/set-default", **headers_a)
 
     # Delete current default vault -> promotes IRA to default & migrates GEMINI credential + cleans up media
-    del_default = api_client.delete(f"/api/v1/auth/workspaces/{default_ws.id}", **headers_a)
+    with django_capture_on_commit_callbacks(execute=True):
+        del_default = api_client.delete(f"/api/v1/auth/workspaces/{default_ws.id}", **headers_a)
     assert del_default.status_code == 204
     ira_ws.refresh_from_db()
     assert ira_ws.is_default is True
@@ -528,14 +536,14 @@ def test_accounts_error_and_edge_branches(api_client):
         ).status_code
         == 201
     )
-    assert (
-        api_client.post(
-            "/api/v1/auth/register",
-            data=json.dumps({"email": "dup@example.com", "password": "Password123!"}),
-            content_type="application/json",
-        ).status_code
-        == 409
+    dup_resp = api_client.post(
+        "/api/v1/auth/register",
+        data=json.dumps({"email": "dup@example.com", "password": "Password123!"}),
+        content_type="application/json",
     )
+    assert dup_resp.status_code == 201
+    assert dup_resp.json()["access_token"] == ""
+    assert dup_resp.json()["verification_required"] is True
 
     # _serialize_user auto-provisions a default workspace for a user without workspaces
     orphan = User.objects.create_user(email="orphan@example.com", password="Password123!")
@@ -809,5 +817,194 @@ def test_accounts_error_and_edge_branches(api_client):
             ).status_code
             == 204
         )
+
+
+@pytest.mark.django_db
+def test_auth_hardening_mfa_refresh_reset_and_rate_limits(api_client, settings):
+    import ipaddress
+    import secrets
+    import time
+    from datetime import timedelta
+    from types import SimpleNamespace
+    from django.test import override_settings
+    from django.utils import timezone
+    from apps.accounts.auth import get_client_ip, issue_access_token
+    from apps.accounts.models import (
+        EmailVerificationToken,
+        PasswordResetToken,
+        User,
+        UserSession,
+        WorkspaceInvitation,
+    )
+    from apps.accounts.totp import _totp_at, hash_token, verify_totp_code
+
+    # 1. Trusted proxy client IP extraction
+    with override_settings(TRUSTED_PROXY_CIDRS=[ipaddress.ip_network("10.0.0.0/8")]):
+        untrusted_req = SimpleNamespace(
+            META={"REMOTE_ADDR": "198.51.100.7", "HTTP_X_FORWARDED_FOR": "203.0.113.1"}
+        )
+        assert get_client_ip(untrusted_req) == "198.51.100.7"
+        trusted_req = SimpleNamespace(
+            META={"REMOTE_ADDR": "10.0.0.5", "HTTP_X_FORWARDED_FOR": "1.2.3.4, 198.51.100.9, 10.0.0.2"}
+        )
+        assert get_client_ip(trusted_req) == "198.51.100.9"
+
+    # 2. Register unverified -> blocked from /invites/pending -> verify email -> allowed
+    reg = api_client.post(
+        "/api/v1/auth/register",
+        data=json.dumps({"email": "verifyme@example.com", "password": "Password123!"}),
+        content_type="application/json",
+    )
+    assert reg.status_code == 201
+    reg_data = reg.json()
+    tok = reg_data["access_token"]
+    ref = reg_data["refresh_token"]
+    hdr = {"HTTP_AUTHORIZATION": f"Bearer {tok}"}
+    assert api_client.get("/api/v1/auth/invites/pending", **hdr).status_code == 403
+
+    u = User.objects.get(email="verifyme@example.com")
+    raw_ver = secrets.token_urlsafe(24)
+    EmailVerificationToken.objects.create(
+        user=u,
+        token_hash=hash_token(raw_ver),
+        expires_at=timezone.now() + timedelta(hours=1),
+    )
+    assert api_client.post(
+        "/api/v1/auth/verify-email",
+        data=json.dumps({"token": raw_ver}),
+        content_type="application/json",
+    ).status_code == 200
+    assert api_client.post(
+        "/api/v1/auth/verify-email",
+        data=json.dumps({"token": raw_ver}),
+        content_type="application/json",
+    ).status_code == 400
+    assert api_client.get("/api/v1/auth/invites/pending", **hdr).status_code == 200
+
+    # 3. Refresh token rotation + reuse detection revokes family
+    ref_resp = api_client.post(
+        "/api/v1/auth/refresh",
+        data=json.dumps({"refresh_token": ref}),
+        content_type="application/json",
+    )
+    assert ref_resp.status_code == 200
+    ref2 = ref_resp.json()["refresh_token"]
+    assert ref2 != ref
+    # Replaying old refresh token revokes the entire family
+    replay = api_client.post(
+        "/api/v1/auth/refresh",
+        data=json.dumps({"refresh_token": ref}),
+        content_type="application/json",
+    )
+    assert replay.status_code == 401
+    assert api_client.post(
+        "/api/v1/auth/refresh",
+        data=json.dumps({"refresh_token": ref2}),
+        content_type="application/json",
+    ).status_code == 401
+    assert api_client.get("/api/v1/auth/me", **hdr).status_code == 401
+
+    # 4. Login + logout + logout-all + forgot/reset password
+    login_resp = api_client.post(
+        "/api/v1/auth/login",
+        data=json.dumps({"email": "verifyme@example.com", "password": "Password123!"}),
+        content_type="application/json",
+    )
+    assert login_resp.status_code == 200
+    tok_l = login_resp.json()["access_token"]
+    ref_l = login_resp.json()["refresh_token"]
+    hdr_l = {"HTTP_AUTHORIZATION": f"Bearer {tok_l}"}
+    assert api_client.post(
+        "/api/v1/auth/logout",
+        data=json.dumps({"refresh_token": ref_l}),
+        content_type="application/json",
+        **hdr_l,
+    ).status_code == 200
+    assert api_client.post("/api/v1/auth/logout-all", **hdr_l).status_code == 200
+    assert api_client.get("/api/v1/auth/me", **hdr_l).status_code == 401
+
+    assert api_client.post(
+        "/api/v1/auth/forgot-password",
+        data=json.dumps({"email": "verifyme@example.com"}),
+        content_type="application/json",
+    ).status_code == 200
+    raw_rst = secrets.token_urlsafe(24)
+    PasswordResetToken.objects.create(
+        user=u,
+        token_hash=hash_token(raw_rst),
+        expires_at=timezone.now() + timedelta(minutes=15),
+    )
+    assert api_client.post(
+        "/api/v1/auth/reset-password",
+        data=json.dumps({"token": raw_rst, "new_password": "NewStrongPassword999!"}),
+        content_type="application/json",
+    ).status_code == 200
+
+    # 5. TOTP MFA setup, enable, login challenge, recovery code, admin enforcement, disable
+    u.refresh_from_db()
+    u.is_staff = True
+    u.save(update_fields=["is_staff"])
+    fresh_tok = issue_access_token(u)
+    fresh_hdr = {"HTTP_AUTHORIZATION": f"Bearer {fresh_tok}"}
+    with override_settings(ADMIN_REQUIRE_MFA=True):
+        assert api_client.get("/api/v1/admin/overview", **fresh_hdr).status_code == 403
+
+    setup_resp = api_client.post("/api/v1/auth/mfa/setup", **fresh_hdr)
+    assert setup_resp.status_code == 200
+    secret = setup_resp.json()["secret"]
+    assert setup_resp.json()["otpauth_uri"].startswith("otpauth://totp/")
+    code_now = _totp_at(secret, int(time.time()) // 30)
+    assert verify_totp_code(secret, "bad") is False
+
+    enable_resp = api_client.post(
+        "/api/v1/auth/mfa/enable",
+        data=json.dumps({"code": code_now}),
+        content_type="application/json",
+        **fresh_hdr,
+    )
+    assert enable_resp.status_code == 200
+    recovery_codes = enable_resp.json()["recovery_codes"]
+    assert len(recovery_codes) == 8
+
+    mfa_login = api_client.post(
+        "/api/v1/auth/login",
+        data=json.dumps({"email": "verifyme@example.com", "password": "NewStrongPassword999!"}),
+        content_type="application/json",
+    )
+    assert mfa_login.status_code == 200
+    assert mfa_login.json()["mfa_required"] is True
+    mfa_tok = mfa_login.json()["mfa_token"]
+
+    mfa_done = api_client.post(
+        "/api/v1/auth/mfa/verify",
+        data=json.dumps({"mfa_token": mfa_tok, "code": recovery_codes[0]}),
+        content_type="application/json",
+    )
+    assert mfa_done.status_code == 200
+    mfa_hdr = {"HTTP_AUTHORIZATION": f"Bearer {mfa_done.json()['access_token']}"}
+    assert api_client.get("/api/v1/admin/overview", **mfa_hdr).status_code == 200
+
+    assert api_client.post(
+        "/api/v1/auth/mfa/disable",
+        data=json.dumps({"code": _totp_at(secret, int(time.time()) // 30)}),
+        content_type="application/json",
+        **mfa_hdr,
+    ).status_code == 200
+
+    # 6. Rate limit returns 429 with Retry-After
+    with override_settings(AUTH_RATE_LIMIT_MAX_ATTEMPTS=2, AUTH_RATE_LIMIT_WINDOW_SECONDS=45):
+        for _ in range(2):
+            api_client.post(
+                "/api/v1/auth/login",
+                data=json.dumps({"email": "rl@example.com", "password": "wrong"}),
+                content_type="application/json",
+            )
+        throttled = api_client.post(
+            "/api/v1/auth/login",
+            data=json.dumps({"email": "rl@example.com", "password": "wrong"}),
+            content_type="application/json",
+        )
+        assert throttled.status_code == 429
+        assert throttled["Retry-After"] == "45"
 
 

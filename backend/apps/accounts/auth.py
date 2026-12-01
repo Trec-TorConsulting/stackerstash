@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import hmac
+import ipaddress
 import time
 import uuid
 from typing import Any
@@ -16,6 +17,73 @@ from ninja.security import HttpBearer
 
 from .models import User, Workspace, WorkspaceMembership
 
+_REDIS_INCR_LUA = """
+local current = redis.call('INCR', KEYS[1])
+if current == 1 then
+    redis.call('EXPIRE', KEYS[1], tonumber(ARGV[1]))
+end
+return current
+"""
+
+
+class RateLimitExceeded(Exception):
+    """Raised when a client exceeds a rate-limit bucket; carries Retry-After seconds."""
+
+    def __init__(self, retry_after: int, detail: str = "Too many attempts. Please wait and try again.") -> None:
+        super().__init__(detail)
+        self.retry_after = max(1, int(retry_after))
+        self.detail = detail
+
+
+def _is_trusted_proxy(raw_ip: str) -> bool:
+    try:
+        ip = ipaddress.ip_address((raw_ip or "").strip())
+    except ValueError:
+        return False
+    cidrs = getattr(settings, "TRUSTED_PROXY_CIDRS", ())
+    return any(ip in net for net in cidrs)
+
+
+def get_client_ip(request: HttpRequest) -> str:
+    """Extract the rightmost untrusted client IP using TRUSTED_PROXY_CIDRS."""
+    meta = getattr(request, "META", None) or {}
+    remote_addr = (meta.get("REMOTE_ADDR") or "").strip()
+    if not remote_addr or not _is_trusted_proxy(remote_addr):
+        return remote_addr or "unknown"
+
+    forwarded = meta.get("HTTP_X_FORWARDED_FOR") or ""
+    if not forwarded:
+        return remote_addr
+
+    hops = [h.strip() for h in forwarded.split(",") if h.strip()]
+    for hop in reversed(hops):
+        try:
+            ipaddress.ip_address(hop)
+        except ValueError:
+            continue
+        if not _is_trusted_proxy(hop):
+            return hop
+    return hops[0] if hops else remote_addr
+
+
+def _atomic_incr(cache_key: str, window: int) -> int:
+    # Use native Redis Lua script when django RedisCache client is available
+    raw_client = getattr(cache, "_cache", None)
+    if raw_client is not None and hasattr(raw_client, "get_client"):
+        try:
+            client = raw_client.get_client(write=True)
+            if hasattr(client, "eval"):
+                return int(client.eval(_REDIS_INCR_LUA, 1, cache_key, int(window)))
+        except Exception:
+            pass
+    if cache.add(cache_key, 1, timeout=window):
+        return 1
+    try:
+        return int(cache.incr(cache_key))
+    except ValueError:
+        cache.set(cache_key, 1, timeout=window)
+        return 1
+
 
 def enforce_rate_limit(
     request: HttpRequest,
@@ -25,7 +93,7 @@ def enforce_rate_limit(
     limit: int | None = None,
     window_seconds: int | None = None,
 ) -> None:
-    """Enforce a cache-backed request rate limit per scope + client IP/identifier."""
+    """Enforce atomic dual-bucket (IP + account identifier) rate limits with Retry-After."""
     max_attempts = (
         limit
         if limit is not None
@@ -36,41 +104,97 @@ def enforce_rate_limit(
         if window_seconds is not None
         else int(getattr(settings, "AUTH_RATE_LIMIT_WINDOW_SECONDS", 60))
     )
-    forwarded = (request.META.get("HTTP_X_FORWARDED_FOR") or "").split(",")[0].strip()
-    client_ip = forwarded or (request.META.get("REMOTE_ADDR") or "unknown").strip()
-    key_raw = f"{scope}:{client_ip}:{identifier.strip().lower()}"
-    digest = hashlib.sha256(key_raw.encode("utf-8")).hexdigest()[:32]
-    cache_key = f"ratelimit:{scope}:{digest}"
-    count = int(cache.get(cache_key, 0) or 0) + 1
-    if count > max_attempts:
-        raise HttpError(429, "Too many attempts. Please wait and try again.")
-    cache.set(cache_key, count, timeout=window)
+    client_ip = get_client_ip(request)
+    ip_digest = hashlib.sha256(f"{scope}:ip:{client_ip}".encode("utf-8")).hexdigest()[:32]
+    if _atomic_incr(f"ratelimit:{scope}:ip:{ip_digest}", window) > max_attempts:
+        raise RateLimitExceeded(window)
+
+    ident = (identifier or "").strip().lower()
+    if ident:
+        acct_digest = hashlib.sha256(f"{scope}:acct:{ident}".encode("utf-8")).hexdigest()[:32]
+        if _atomic_incr(f"ratelimit:{scope}:acct:{acct_digest}", window) > max_attempts:
+            raise RateLimitExceeded(window)
 
 
-def _password_fingerprint(user: User) -> str:
-    """Return a short non-reversible SHA-256 fingerprint of the user's current password hash."""
-    return hashlib.sha256((user.password or "").encode("utf-8")).hexdigest()[:16]
+def _get_jwt_signing_keys() -> list[tuple[str, str]]:
+    keys = getattr(settings, "JWT_SIGNING_KEYS", None)
+    if keys:
+        return list(keys)
+    return [("default", settings.SECRET_KEY)]
 
 
-def issue_access_token(user: User) -> str:
-    """Issue a signed HS256 JWT for the authenticated user bound to their current password hash."""
+def issue_access_token(user: User, *, amr: list[str] | None = None) -> str:
+    """Issue a short-lived HS256 access JWT bound to user.token_version."""
     now = int(time.time())
+    kid, signing_key = _get_jwt_signing_keys()[0]
     payload = {
         "sub": str(user.id),
         "email": user.email,
-        "pwd": _password_fingerprint(user),
+        "jti": str(uuid.uuid4()),
+        "iss": getattr(settings, "JWT_ISSUER", "stackerstash"),
+        "aud": getattr(settings, "JWT_AUDIENCE", "stackerstash-api"),
+        "nbf": now,
         "iat": now,
         "exp": now + settings.JWT_ACCESS_TTL_SECONDS,
+        "typ": "access",
+        "ver": str(user.token_version),
+        "amr": amr or ["pwd"],
     }
-    return jwt.encode(payload, settings.SECRET_KEY, algorithm="HS256")
+    return jwt.encode(payload, signing_key, algorithm="HS256", headers={"kid": kid})
 
 
-def decode_access_token(token: str) -> dict[str, Any] | None:
-    """Decode and validate an HS256 JWT access token."""
+def issue_mfa_pending_token(user: User) -> str:
+    """Issue a 5-minute MFA challenge token prior to full session issuance."""
+    now = int(time.time())
+    kid, signing_key = _get_jwt_signing_keys()[0]
+    payload = {
+        "sub": str(user.id),
+        "email": user.email,
+        "jti": str(uuid.uuid4()),
+        "iss": getattr(settings, "JWT_ISSUER", "stackerstash"),
+        "aud": getattr(settings, "JWT_AUDIENCE", "stackerstash-api"),
+        "nbf": now,
+        "iat": now,
+        "exp": now + 300,
+        "typ": "mfa_pending",
+        "ver": str(user.token_version),
+        "amr": ["pwd"],
+    }
+    return jwt.encode(payload, signing_key, algorithm="HS256", headers={"kid": kid})
+
+
+def decode_access_token(token: str, *, expected_typ: str = "access") -> dict[str, Any] | None:
+    """Decode and validate an HS256 JWT against configured signing keys and strict claims."""
     try:
-        return jwt.decode(token, settings.SECRET_KEY, algorithms=["HS256"])
+        header = jwt.get_unverified_header(token)
     except jwt.PyJWTError:
         return None
+    kid = header.get("kid")
+    keys = _get_jwt_signing_keys()
+    candidate_keys = [sec for k, sec in keys if k == kid] if kid else []
+    if not candidate_keys:
+        candidate_keys = [sec for _, sec in keys]
+
+    issuer = getattr(settings, "JWT_ISSUER", "stackerstash")
+    audience = getattr(settings, "JWT_AUDIENCE", "stackerstash-api")
+    for signing_key in candidate_keys:
+        try:
+            payload = jwt.decode(
+                token,
+                signing_key,
+                algorithms=["HS256"],
+                issuer=issuer,
+                audience=audience,
+                options={
+                    "require": ["exp", "iat", "sub", "jti", "iss", "aud", "nbf", "typ", "ver"],
+                },
+            )
+            if payload.get("typ") != expected_typ:
+                return None
+            return payload
+        except jwt.PyJWTError:
+            continue
+    return None
 
 
 def resolve_user_membership(
@@ -135,18 +259,30 @@ def require_owner(request: HttpRequest) -> str:
     return role
 
 
-class WorkspaceAuth(HttpBearer):
-    """Bearer JWT authentication that binds `request.user`, `request.workspace`, and role."""
+class JWTUserAuth(HttpBearer):
+    """Bearer JWT authentication that binds `request.user` and `request.token_amr` without requiring a workspace."""
 
     def authenticate(self, request: HttpRequest, token: str) -> User | None:
-        payload = decode_access_token(token)
+        payload = decode_access_token(token, expected_typ="access")
         if not payload or "sub" not in payload:
             return None
         user = User.objects.filter(id=payload["sub"], is_active=True).first()
         if not user:
             return None
-        token_pwd = str(payload.get("pwd") or "")
-        if not token_pwd or not hmac.compare_digest(token_pwd, _password_fingerprint(user)):
+        token_ver = str(payload.get("ver") or "")
+        if not token_ver or not hmac.compare_digest(token_ver, str(user.token_version)):
+            return None
+        request.user = user
+        request.token_amr = list(payload.get("amr") or ["pwd"])  # type: ignore[attr-defined]
+        return user
+
+
+class WorkspaceAuth(JWTUserAuth):
+    """Bearer JWT authentication that binds `request.user`, `request.workspace`, and role."""
+
+    def authenticate(self, request: HttpRequest, token: str) -> User | None:
+        user = super().authenticate(request, token)
+        if user is None:
             return None
 
         requested_ws_id = (request.headers.get("X-Workspace-Id") or "").strip()
@@ -169,9 +305,7 @@ class WorkspaceAuth(HttpBearer):
             if workspace.owner_id == user.id
             else membership.role
         )
-        request.user = user
         request.workspace = workspace  # type: ignore[attr-defined]
         request.workspace_membership = membership  # type: ignore[attr-defined]
         request.workspace_role = effective_role  # type: ignore[attr-defined]
         return user
-

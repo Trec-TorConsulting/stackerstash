@@ -12,6 +12,7 @@
       "supportsTablet": true,
       "bundleIdentifier": "com.stackerstash.mobile",
       "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
         "NSCameraUsageDescription": "Allow Stackers Stash to access your camera to scan coins, currency, slabs, and collectibles.",
         "NSPhotoLibraryUsageDescription": "Allow Stackers Stash to select collectible images from your library."
       }
@@ -25,9 +26,7 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "permissions": [
-        "CAMERA",
-        "READ_EXTERNAL_STORAGE",
-        "WRITE_EXTERNAL_STORAGE"
+        "CAMERA"
       ]
     },
     "web": {
@@ -38,13 +37,16 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Allow Stackers Stash to access your camera to scan coins, currency, slabs, and collectibles."
+          "cameraPermission": "Allow Stackers Stash to access your camera to scan coins, currency, slabs, and collectibles.",
+          "recordAudioAndroid": false,
+          "microphonePermission": false
         }
       ],
       [
         "expo-image-picker",
         {
-          "photosPermission": "Allow Stackers Stash to select collectible images from your library."
+          "photosPermission": "Allow Stackers Stash to select collectible images from your library.",
+          "microphonePermission": false
         }
       ]
     ]

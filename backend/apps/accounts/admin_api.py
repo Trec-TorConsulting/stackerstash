@@ -4,6 +4,7 @@ from datetime import datetime, timedelta
 from decimal import Decimal
 from uuid import UUID
 
+from django.conf import settings
 from django.db.models import Count, F, Q, Sum
 from django.utils import timezone
 from ninja import Router, Schema
@@ -14,24 +15,26 @@ from apps.valuation.models import AppraisalJob, SpotPriceSnapshot
 from apps.vision.models import IdentificationJob
 from config.health import check_db_health, check_redis_health
 
-from .auth import WorkspaceAuth, resolve_user_workspace
+from .auth import JWTUserAuth, resolve_user_workspace
 from .models import (
     AccountSubscription,
     DedicatedServerInstance,
     PlanTier,
     ProviderCredential,
     User,
+    UserMFADevice,
     Workspace,
     WorkspaceMembership,
     ensure_dedicated_instance,
     get_or_create_subscription,
     get_owner_default_workspace,
     get_user_entitlement_status,
+    record_audit_event,
 )
 
 
-class GlobalAdminAuth(WorkspaceAuth):
-    """Bearer JWT authentication restricted to Global Admins (staff or superuser)."""
+class GlobalAdminAuth(JWTUserAuth):
+    """Bearer JWT authentication restricted to Global Admins (staff or superuser) with MFA."""
 
     def authenticate(self, request, token: str):
         user = super().authenticate(request, token)
@@ -39,6 +42,10 @@ class GlobalAdminAuth(WorkspaceAuth):
             return None
         if not (user.is_staff or user.is_superuser):
             raise HttpError(403, "Global Admin access required.")
+        has_mfa = UserMFADevice.objects.filter(user=user, is_verified=True).exists()
+        require_mfa = getattr(settings, "ADMIN_REQUIRE_MFA", False)
+        if (has_mfa or require_mfa) and "totp" not in getattr(request, "token_amr", []):
+            raise HttpError(403, "MFA verification required for Global Admin access.")
         return user
 
 
@@ -108,6 +115,8 @@ class AdminDedicatedInstanceOut(Schema):
     requested_subdomain: str
     dedicated_url: str
     admin_notes: str
+    subscription_tier: str = PlanTier.FREE
+    subscription_status: str = AccountSubscription.Status.ACTIVE
     provisioned_at: datetime | None = None
     created_at: datetime
     updated_at: datetime
@@ -275,22 +284,38 @@ def update_admin_user(request, user_id: UUID, payload: AdminUserPatchIn):
         if payload.is_staff is False and not target.is_superuser:
             raise HttpError(400, "You cannot remove your own staff access.")
 
-    if target.is_superuser and payload.is_active is False and not request.user.is_superuser:
-        raise HttpError(403, "Only a superuser can deactivate another superuser.")
+    if target.is_superuser and not request.user.is_superuser:
+        raise HttpError(403, "Only a superuser can modify a superuser account.")
+    if payload.is_staff is not None and not request.user.is_superuser:
+        raise HttpError(403, "Only a superuser can modify staff privileges.")
 
+    diff: dict[str, dict[str, object]] = {}
     update_fields: list[str] = []
-    if payload.is_active is not None:
+    if payload.is_active is not None and payload.is_active != target.is_active:
+        diff["is_active"] = {"from": target.is_active, "to": payload.is_active}
         target.is_active = payload.is_active
         update_fields.append("is_active")
-    if payload.is_staff is not None:
+    if payload.is_staff is not None and payload.is_staff != target.is_staff:
+        diff["is_staff"] = {"from": target.is_staff, "to": payload.is_staff}
         target.is_staff = payload.is_staff
         update_fields.append("is_staff")
     if payload.display_name is not None:
-        target.display_name = payload.display_name.strip()
+        cleaned_name = payload.display_name.strip()
+        if cleaned_name != target.display_name:
+            diff["display_name"] = {"from": target.display_name, "to": cleaned_name}
+        target.display_name = cleaned_name
         update_fields.append("display_name")
 
     if update_fields:
         target.save(update_fields=update_fields)
+        record_audit_event(
+            action="admin.user.update",
+            actor=request.user,
+            target_model="User",
+            target_id=str(target.id),
+            diff=diff,
+            request=request,
+        )
 
     return _serialize_admin_user(target)
 
@@ -337,6 +362,7 @@ def list_admin_workspaces(request, q: str = ""):
 def _serialize_admin_dedicated_instance(
     inst: DedicatedServerInstance,
 ) -> AdminDedicatedInstanceOut:
+    sub = AccountSubscription.objects.filter(user=inst.user).first()
     return AdminDedicatedInstanceOut(
         id=inst.id,
         user_id=inst.user_id,
@@ -346,6 +372,8 @@ def _serialize_admin_dedicated_instance(
         requested_subdomain=inst.requested_subdomain,
         dedicated_url=inst.dedicated_url,
         admin_notes=inst.admin_notes,
+        subscription_tier=sub.tier if sub else PlanTier.FREE,
+        subscription_status=sub.status if sub else AccountSubscription.Status.ACTIVE,
         provisioned_at=inst.provisioned_at,
         created_at=inst.created_at,
         updated_at=inst.updated_at,
@@ -356,18 +384,19 @@ def _serialize_admin_dedicated_instance(
 def update_user_subscription(
     request, user_id: UUID, payload: AdminSubscriptionPatchIn
 ):
+    from .billing_api import sync_subscription_from_stripe
+
+    if (payload.clear_override or payload.tier is not None) and not request.user.is_superuser:
+        raise HttpError(403, "Only a superuser can grant or clear billing overrides.")
+
     target = User.objects.filter(id=user_id).first()
     if target is None:
         raise HttpError(404, "User not found.")
 
     sub = get_or_create_subscription(target)
+    prev_tier, prev_source = sub.tier, sub.source
     if payload.clear_override:
-        if sub.stripe_subscription_id:
-            sub.source = AccountSubscription.Source.STRIPE
-        else:
-            sub.tier = PlanTier.FREE
-            sub.source = AccountSubscription.Source.DEFAULT
-            sub.status = AccountSubscription.Status.ACTIVE
+        sync_subscription_from_stripe(sub)
     elif payload.tier is not None:
         tier = (payload.tier or "").strip().upper()
         if tier not in PlanTier.values:
@@ -377,10 +406,22 @@ def update_user_subscription(
         sub.status = AccountSubscription.Status.ACTIVE
         if tier == PlanTier.DEDICATED:
             ensure_dedicated_instance(target, payload.requested_subdomain)
+        else:
+            DedicatedServerInstance.objects.filter(user=target).exclude(
+                status=DedicatedServerInstance.Status.SUSPENDED
+            ).update(status=DedicatedServerInstance.Status.SUSPENDED)
 
     if payload.admin_notes is not None:
         sub.admin_notes = payload.admin_notes.strip()
     sub.save()
+    record_audit_event(
+        action="admin.subscription.update",
+        actor=request.user,
+        target_model="AccountSubscription",
+        target_id=str(sub.id),
+        diff={"tier": {"from": prev_tier, "to": sub.tier}, "source": {"from": prev_source, "to": sub.source}},
+        request=request,
+    )
     return _serialize_admin_user(target)
 
 
@@ -420,17 +461,23 @@ def update_dedicated_instance(
             inst.provisioned_at = timezone.now()
 
     if payload.dedicated_url is not None:
-        url_val = payload.dedicated_url.strip()
-        if url_val and not (
-            url_val.startswith("https://") or url_val.startswith("http://")
-        ):
-            raise HttpError(
-                400, "dedicated_url must start with https:// or http://"
-            )
-        inst.dedicated_url = url_val
+        from .models import validate_dedicated_url
+
+        try:
+            inst.dedicated_url = validate_dedicated_url(payload.dedicated_url)
+        except ValueError as exc:
+            raise HttpError(400, str(exc)) from exc
 
     if payload.admin_notes is not None:
         inst.admin_notes = payload.admin_notes.strip()
 
     inst.save()
+    record_audit_event(
+        action="admin.dedicated_instance.update",
+        actor=request.user,
+        target_model="DedicatedServerInstance",
+        target_id=str(inst.id),
+        diff={"status": inst.status, "dedicated_url": inst.dedicated_url},
+        request=request,
+    )
     return _serialize_admin_dedicated_instance(inst)

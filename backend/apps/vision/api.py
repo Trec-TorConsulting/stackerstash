@@ -1,52 +1,55 @@
 import io
 import re
+from typing import Literal
 
 from django.http import HttpResponse
 from ninja import File, Form, Router, UploadedFile
 from ninja.errors import HttpError
-from PIL import Image, ImageOps
-from pillow_heif import register_heif_opener
+from PIL import Image
 
-from apps.accounts.auth import WorkspaceAuth, require_editor
+from apps.accounts.auth import WorkspaceAuth, enforce_rate_limit, require_editor
+from apps.catalog.image_io import safe_open_image, strip_image_metadata
 
 from .services import _infer_image_mime, identify_images
-
-register_heif_opener()
 
 vision_router = Router(tags=["Vision"], auth=WorkspaceAuth())
 MAX_VISION_FILES = 4
 MAX_VISION_FILE_BYTES = 10 * 1024 * 1024
+_BARCODE_HINT_RE = re.compile(r"^[A-Za-z0-9._/-]{1,32}$")
+_SAFE_FILENAME_RE = re.compile(r"[^A-Za-z0-9_-]+")
 
 
 @vision_router.post("/convert-image")
 def convert_image(request, file: UploadedFile = File(...)):
     require_editor(request)
+    enforce_rate_limit(request, "vision_convert", identifier=str(request.user.id), limit=30, window_seconds=60)
     file.seek(0)
     raw_bytes = file.read(MAX_VISION_FILE_BYTES + 1)
     if not raw_bytes or len(raw_bytes) > MAX_VISION_FILE_BYTES:
         raise HttpError(400, "Image file must be non-empty and at most 10 MB.")
 
     try:
-        with Image.open(io.BytesIO(raw_bytes)) as opened:
-            img = ImageOps.exif_transpose(opened)
-            if max(img.size) > 2048:
-                img.thumbnail((2048, 2048), Image.Resampling.LANCZOS)
-            if img.mode in {"RGBA", "LA", "P"}:
-                rgba = img.convert("RGBA")
-                bg = Image.new("RGB", rgba.size, (255, 255, 255))
-                bg.paste(rgba, mask=rgba.split()[-1])
-                img = bg
-            elif img.mode != "RGB":
-                img = img.convert("RGB")
+        img, _ = safe_open_image(raw_bytes, draft_max_dimension=2048)
+        if max(img.size) > 2048:
+            img.thumbnail((2048, 2048), Image.Resampling.LANCZOS)
+        if img.mode in {"RGBA", "LA", "P"}:
+            rgba = img.convert("RGBA")
+            bg = Image.new("RGB", rgba.size, (255, 255, 255))
+            bg.paste(rgba, mask=rgba.split()[-1])
+            img = bg
+        elif img.mode != "RGB":
+            img = img.convert("RGB")
 
-            out = io.BytesIO()
-            img.save(out, format="JPEG", quality=90, optimize=True)
-            jpeg_bytes = out.getvalue()
+        clean = strip_image_metadata(img)
+        out = io.BytesIO()
+        clean.save(out, format="JPEG", quality=90, optimize=True)
+        jpeg_bytes = out.getvalue()
     except Exception as exc:
-        raise HttpError(400, f"Could not decode image format: {exc}") from exc
+        raise HttpError(400, "Invalid or unsupported image file.") from exc
 
     response = HttpResponse(jpeg_bytes, content_type="image/jpeg")
-    base_name = re.sub(r"\.[^.]+$", "", getattr(file, "name", "") or "converted") or "converted"
+    raw_base = re.sub(r"\.[^.]+$", "", getattr(file, "name", "") or "converted")
+    base_name = _SAFE_FILENAME_RE.sub("_", raw_base).strip("_-")[:64] or "converted"
     response["Content-Disposition"] = f'inline; filename="{base_name}.jpg"'
     return response
 
@@ -56,10 +59,14 @@ def identify_item_from_photos(
     request,
     files: list[UploadedFile] = File(...),
     barcode_hint: str | None = Form(None),
-    intake_mode: str = Form("camera"),
-    identify_mode: str = Form("full"),
+    intake_mode: Literal["camera", "upload"] = Form("camera"),
+    identify_mode: Literal["full", "fast_local"] = Form("full"),
 ):
     require_editor(request)
+    enforce_rate_limit(request, "vision_identify", identifier=str(request.user.id), limit=15, window_seconds=60)
+    cleaned_barcode = barcode_hint.strip() or None if isinstance(barcode_hint, str) else None
+    if cleaned_barcode is not None and not _BARCODE_HINT_RE.match(cleaned_barcode):
+        raise HttpError(400, "Invalid barcode_hint format.")
     if not files:
         raise HttpError(400, "At least one image file is required.")
     if len(files) > MAX_VISION_FILES:
@@ -72,12 +79,10 @@ def identify_item_from_photos(
             raise HttpError(400, "Each uploaded image must be non-empty and at most 10 MB.")
         content_type = _infer_image_mime(raw_bytes, getattr(f, "content_type", None))
         image_tuples.append((raw_bytes, content_type))
-    mode = "upload" if intake_mode == "upload" else "camera"
-    id_mode = "fast_local" if identify_mode == "fast_local" else "full"
     return identify_images(
         image_tuples,
         request.workspace,
-        barcode_hint=barcode_hint,
-        intake_mode=mode,
-        identify_mode=id_mode,
+        barcode_hint=cleaned_barcode,
+        intake_mode=intake_mode,
+        identify_mode=identify_mode,
     )

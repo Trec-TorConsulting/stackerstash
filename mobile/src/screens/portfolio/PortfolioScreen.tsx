@@ -35,7 +35,13 @@ export const PortfolioScreen: React.FC = () => {
     );
   }
 
-  const spots = summary?.spot_prices || {};
+  const spots = (summary?.spot_prices || {}) as Record<string, string | undefined>;
+  const goldSpot = spots.GOLD ?? spots.gold;
+  const silverSpot = spots.SILVER ?? spots.silver;
+  const platinumSpot = spots.PLATINUM ?? spots.platinum;
+  const palladiumSpot = spots.PALLADIUM ?? spots.palladium;
+  const unrealizedPnl = (summary as any)?.unrealized_pnl ?? summary?.total_gain_loss ?? '0.00';
+  const breakdown = (summary as any)?.category_breakdown ?? summary?.asset_breakdown ?? [];
 
   return (
     <ScrollView
@@ -57,7 +63,7 @@ export const PortfolioScreen: React.FC = () => {
         <View style={styles.gainRow}>
           <TrendingUp color="#10B981" size={16} />
           <Text style={styles.gainText}>
-            Gain: ${summary?.total_gain_loss || '0.00'} ({summary?.total_gain_loss_pct || '0'}%)
+            Gain: ${unrealizedPnl} ({summary?.total_gain_loss_pct || '0'}%)
           </Text>
         </View>
 
@@ -93,38 +99,38 @@ export const PortfolioScreen: React.FC = () => {
         <View style={styles.spotCard}>
           <Text style={styles.spotMetal}>GOLD</Text>
           <Text style={styles.spotPrice}>
-            {spots.gold ? `$${parseFloat(spots.gold).toFixed(2)}` : '--'}
+            {goldSpot ? `$${parseFloat(goldSpot).toFixed(2)}` : '--'}
           </Text>
         </View>
 
         <View style={styles.spotCard}>
           <Text style={styles.spotMetal}>SILVER</Text>
           <Text style={styles.spotPrice}>
-            {spots.silver ? `$${parseFloat(spots.silver).toFixed(2)}` : '--'}
+            {silverSpot ? `$${parseFloat(silverSpot).toFixed(2)}` : '--'}
           </Text>
         </View>
 
         <View style={styles.spotCard}>
           <Text style={styles.spotMetal}>PLATINUM</Text>
           <Text style={styles.spotPrice}>
-            {spots.platinum ? `$${parseFloat(spots.platinum).toFixed(2)}` : '--'}
+            {platinumSpot ? `$${parseFloat(platinumSpot).toFixed(2)}` : '--'}
           </Text>
         </View>
 
         <View style={styles.spotCard}>
           <Text style={styles.spotMetal}>PALLADIUM</Text>
           <Text style={styles.spotPrice}>
-            {spots.palladium ? `$${parseFloat(spots.palladium).toFixed(2)}` : '--'}
+            {palladiumSpot ? `$${parseFloat(palladiumSpot).toFixed(2)}` : '--'}
           </Text>
         </View>
       </View>
 
       {/* Asset Breakdown */}
-      {summary?.asset_breakdown && summary.asset_breakdown.length > 0 && (
+      {breakdown.length > 0 && (
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>ASSET ALLOCATION</Text>
           <View style={styles.breakdownCard}>
-            {summary.asset_breakdown.map((item) => (
+            {breakdown.map((item: any) => (
               <View key={item.category} style={styles.breakdownRow}>
                 <View style={styles.breakdownInfo}>
                   <Text style={styles.breakdownCategory}>{item.category}</Text>

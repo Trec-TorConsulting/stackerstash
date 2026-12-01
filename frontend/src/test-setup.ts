@@ -1,8 +1,8 @@
 import "@testing-library/jest-dom/vitest";
 
-const store: Record<string, string> = {};
-Object.defineProperty(globalThis, "localStorage", {
-  value: {
+const makeStorage = () => {
+  const store: Record<string, string> = {};
+  return {
     getItem: (k: string) => store[k] ?? null,
     setItem: (k: string, v: string) => {
       store[k] = String(v);
@@ -13,6 +13,14 @@ Object.defineProperty(globalThis, "localStorage", {
     clear: () => {
       Object.keys(store).forEach((k) => delete store[k]);
     },
-  },
+  };
+};
+
+Object.defineProperty(globalThis, "localStorage", {
+  value: makeStorage(),
+  configurable: true,
+});
+Object.defineProperty(globalThis, "sessionStorage", {
+  value: makeStorage(),
   configurable: true,
 });

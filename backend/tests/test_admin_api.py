@@ -345,7 +345,8 @@ def test_admin_filters_validation_and_edge_branches(client):
         content_type="application/json",
         **su_headers,
     )
-    assert clr.status_code == 200 and clr.json()["subscription_source"] == "STRIPE"
+    assert clr.status_code == 200 and clr.json()["subscription_source"] == "DEFAULT"
+    assert clr.json()["tier"] == "FREE"
 
     # Dedicated instance 404 and invalid status 400
     assert (
@@ -367,4 +368,133 @@ def test_admin_filters_validation_and_edge_branches(client):
         ).status_code
         == 400
     )
+
+
+@pytest.mark.django_db
+def test_rbac_privilege_separation_audit_log_and_tenant_isolation(client):
+    from apps.accounts.models import (
+        AuditLog,
+        WorkspaceMembership,
+    )
+    from apps.catalog.models import TaxonomyNode
+
+    # 1. Workspace-less superuser can access GlobalAdminAuth even with bogus X-Workspace-Id
+    su = User.objects.create_superuser(email="su-noworkspace@stackerstash.com", password="password123")
+    assert not WorkspaceMembership.objects.filter(user=su).exists()
+    su_headers = {
+        "HTTP_AUTHORIZATION": f"Bearer {issue_access_token(su)}",
+        "HTTP_X_WORKSPACE_ID": "00000000-0000-0000-0000-000000000099",
+    }
+    assert client.get("/api/v1/admin/overview", **su_headers).status_code == 200
+
+    # 2. Non-superuser is_staff cannot modify is_staff, is_superuser, or grant/clear ADMIN_OVERRIDE
+    staff = User.objects.create_user(email="staff-limited@stackerstash.com", password="password123", is_staff=True)
+    target = User.objects.create_user(email="target-user@example.com", password="password123")
+    ws_target = create_default_workspace_for_user(target, name="Target Vault")
+    staff_headers = {"HTTP_AUTHORIZATION": f"Bearer {issue_access_token(staff)}"}
+
+    assert (
+        client.patch(
+            f"/api/v1/admin/users/{target.id}",
+            data=json.dumps({"is_staff": True}),
+            content_type="application/json",
+            **staff_headers,
+        ).status_code
+        == 403
+    )
+    assert (
+        client.patch(
+            f"/api/v1/admin/users/{su.id}",
+            data=json.dumps({"display_name": "Hacked"}),
+            content_type="application/json",
+            **staff_headers,
+        ).status_code
+        == 403
+    )
+    assert (
+        client.patch(
+            f"/api/v1/admin/users/{target.id}/subscription",
+            data=json.dumps({"tier": "PLUS"}),
+            content_type="application/json",
+            **staff_headers,
+        ).status_code
+        == 403
+    )
+
+    # Superuser CAN grant is_staff and ADMIN_OVERRIDE, and AuditLog records both
+    assert (
+        client.patch(
+            f"/api/v1/admin/users/{target.id}",
+            data=json.dumps({"is_staff": True}),
+            content_type="application/json",
+            **su_headers,
+        ).status_code
+        == 200
+    )
+    assert (
+        client.patch(
+            f"/api/v1/admin/users/{target.id}/subscription",
+            data=json.dumps({"tier": "PLUS"}),
+            content_type="application/json",
+            **su_headers,
+        ).status_code
+        == 200
+    )
+    assert AuditLog.objects.filter(action="admin.user.update", target_id=str(target.id)).exists()
+    assert AuditLog.objects.filter(action="admin.subscription.update", target_model="AccountSubscription").exists()
+
+    # 3. VIEWER gets 403 on POST /api/v1/valuation/spots/refresh
+    viewer = User.objects.create_user(email="viewer-rbac@example.com", password="password123")
+    WorkspaceMembership.objects.create(workspace=ws_target, user=viewer, role=WorkspaceMembership.Role.VIEWER)
+    viewer_headers = {
+        "HTTP_AUTHORIZATION": f"Bearer {issue_access_token(viewer)}",
+        "HTTP_X_WORKSPACE_ID": str(ws_target.id),
+    }
+    assert client.post("/api/v1/valuation/spots/refresh", **viewer_headers).status_code == 403
+
+    # 4. Non-staff gets 403 on POST /api/v1/catalog/taxonomy/seed
+    target_headers = {
+        "HTTP_AUTHORIZATION": f"Bearer {issue_access_token(viewer)}",
+        "HTTP_X_WORKSPACE_ID": str(ws_target.id),
+    }
+    assert client.post("/api/v1/catalog/taxonomy/seed", **target_headers).status_code == 403
+
+    # 5. create_item/update_item do not create global TaxonomyNode rows, ignore internal fields, and validate bounds
+    owner_headers = {
+        "HTTP_AUTHORIZATION": f"Bearer {issue_access_token(target)}",
+        "HTTP_X_WORKSPACE_ID": str(ws_target.id),
+    }
+    before_nodes = TaxonomyNode.objects.count()
+    bad_resp = client.post(
+        "/api/v1/catalog/items",
+        data=json.dumps({"title": "Bad Coin", "weight_value": -1}),
+        content_type="application/json",
+        **owner_headers,
+    )
+    assert bad_resp.status_code == 400
+
+    bad_purity = client.post(
+        "/api/v1/catalog/items",
+        data=json.dumps({"title": "Bad Purity", "purity": 1.5}),
+        content_type="application/json",
+        **owner_headers,
+    )
+    assert bad_purity.status_code == 400
+
+    create_resp = client.post(
+        "/api/v1/catalog/items",
+        data=json.dumps({
+            "title": "Custom Taxonomy Coin",
+            "taxonomy_path": "Mars / Secret / Custom",
+            "ai_confidence": 0.99,
+            "valuation_source": "FORGED",
+        }),
+        content_type="application/json",
+        **owner_headers,
+    )
+    assert create_resp.status_code == 201
+    created = create_resp.json()
+    assert TaxonomyNode.objects.count() == before_nodes
+    assert created["ai_confidence"] is None
+    assert created["valuation_source"] != "FORGED"
 

@@ -325,12 +325,28 @@ def test_a10_ssrf_url_validation_redirect_and_stream_cap(api_client, user_a, mon
         "http://redis.redis.svc:6379",
         "http://10.0.0.8:11434",
         "http://unlisted.local:11434",
+        "http://100.64.0.1:11434",
+        "http://[::ffff:169.254.169.254]:11434",
+        "http://[fd00:ec2::254]:11434",
+        "http://2130706433:11434",
+        "http://0x7f000001:11434",
+        "http://0177.0.0.1:11434",
+        "https://ollama.example.com:11434/extra?foo=bar#frag",
+        "https://ollama.example.com:9200",
+        "http://ollama.ollama.svc.cluster.local:11434",
     ]
     for bad_ol in bad_ollama_urls:
         with pytest.raises(ValueError):
             validate_ollama_url(bad_ol)
 
     assert validate_ollama_url("https://ollama.example.com:11434/") == "https://ollama.example.com:11434"
+    from django.conf import settings as dj_settings
+
+    monkeypatch.setattr(dj_settings, "OLLAMA_ALLOWED_HOSTS", [])
+    with pytest.raises(ValueError):
+        validate_ollama_url("http://127.0.0.1.:11434")
+
+    monkeypatch.setattr(dj_settings, "OLLAMA_ALLOWED_HOSTS", ["ollama.ollama.svc.cluster.local"])
     assert validate_ollama_url("http://ollama.ollama.svc.cluster.local:11434") == "http://ollama.ollama.svc.cluster.local:11434"
     assert (
         api_client.put(
@@ -372,7 +388,7 @@ def test_a10_ssrf_url_validation_redirect_and_stream_cap(api_client, user_a, mon
             (socket.AF_INET, socket.SOCK_STREAM, 6, "", ("169.254.169.254", port))
         ],
     )
-    with pytest.raises(ValueError, match="Blocked non-public IP"):
+    with pytest.raises(ValueError, match="Blocked non-global IP"):
         _validate_public_http_url("https://rebind.attacker.example/photo.jpg")
 
     # Public DNS resolves cleanly
@@ -408,3 +424,102 @@ def test_a10_ssrf_url_validation_redirect_and_stream_cap(api_client, user_a, mon
             res, warn = _download_and_validate_photo(client, "id-2", "Huge Coin", "https://public.example/huge.jpg")
             assert res is None
             assert warn is not None and "oversized" in warn.lower()
+
+        # SVG Content-Type rejected before body decode
+        with respx.mock as mock_http:
+            mock_http.get("https://public.example/vector.svg").mock(
+                return_value=httpx.Response(
+                    200,
+                    headers={"content-type": "image/svg+xml"},
+                    content=b"<svg xmlns='http://www.w3.org/2000/svg'/>",
+                )
+            )
+            res, warn = _download_and_validate_photo(client, "id-3", "SVG", "https://public.example/vector.svg")
+            assert res is None
+            assert warn is not None and "Content-Type" in warn
+
+
+def test_a10_pinned_ssrf_transport_and_cert_encoding(monkeypatch):
+    import socket
+    import httpcore
+    import httpx
+    from apps.catalog.reference_data.cert_patterns import build_cert_verification_url
+    from apps.valuation.providers import lookup_pcgs_cert, lookup_psa_cert
+    from apps.vision.services import _normalize_candidate
+    from config.safe_http import (
+        PinnedSSRFSafeBackend,
+        SSRFBlockedError,
+        encode_cert_number,
+        is_global_ip,
+        read_bounded_response,
+        validate_and_resolve_host,
+    )
+
+    assert is_global_ip("8.8.8.8") is True
+    assert is_global_ip("::ffff:169.254.169.254") is False
+    assert is_global_ip("100.64.0.1") is False
+    assert is_global_ip("not-an-ip") is False
+
+    with pytest.raises(SSRFBlockedError):
+        validate_and_resolve_host("", 80)
+    with pytest.raises(SSRFBlockedError):
+        validate_and_resolve_host("example.com", 9200, allowed_ports={80, 443})
+
+    # Cover OSError and empty sockaddr edge cases in validate_and_resolve_host
+    monkeypatch.setattr(
+        "config.safe_http.socket.getaddrinfo",
+        lambda *a, **kw: (_ for _ in ()).throw(OSError("dns fail")),
+    )
+    with pytest.raises(SSRFBlockedError, match="Could not resolve"):
+        validate_and_resolve_host("fail.example.com", 443)
+    monkeypatch.setattr(
+        "config.safe_http.socket.getaddrinfo",
+        lambda *a, **kw: [(socket.AF_INET, socket.SOCK_STREAM, 6, "", None)],
+    )
+    with pytest.raises(SSRFBlockedError, match="No usable socket address"):
+        validate_and_resolve_host("empty-sock.example.com", 443)
+
+    monkeypatch.setattr(
+        "config.safe_http.socket.getaddrinfo",
+        lambda host, port, *a, **kw: [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("93.184.215.14", port))],
+    )
+    assert validate_and_resolve_host("example.com", 443) == "93.184.215.14"
+
+    # PinnedSSRFSafeBackend connects directly to pinned IP and blocks SSRF at TCP connect
+    captured = {}
+
+    def fake_connect(self, host, port, timeout=None, local_address=None, socket_options=None):
+        captured["host"] = host
+        captured["port"] = port
+        return "stream"
+
+    monkeypatch.setattr(httpcore.SyncBackend, "connect_tcp", fake_connect)
+    backend = PinnedSSRFSafeBackend(allowed_ports={80, 443})
+    assert backend.connect_tcp("example.com", 443) == "stream"
+    assert captured == {"host": "93.184.215.14", "port": 443}
+
+    monkeypatch.setattr(
+        "config.safe_http.socket.getaddrinfo",
+        lambda host, port, *a, **kw: [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("127.0.0.1", port))],
+    )
+    with pytest.raises(httpcore.ConnectError):
+        backend.connect_tcp("rebind.example.com", 443)
+
+    # read_bounded_response rejects oversized Content-Length and chunked streams
+    resp_big_hdr = httpx.Response(200, headers={"content-length": "9999"}, content=b"ok")
+    with pytest.raises(ValueError, match="exceeds"):
+        read_bounded_response(resp_big_hdr, 100)
+    resp_big_body = httpx.Response(200, stream=httpx.ByteStream(b"x" * 200))
+    with pytest.raises(ValueError, match="exceeds"):
+        read_bounded_response(resp_big_body, 100)
+    resp_ok = httpx.Response(200, headers={"content-length": "bad"}, content=b"ok")
+    assert read_bounded_response(resp_ok, 100) == b"ok"
+
+    # Cert number validation & encoding
+    assert encode_cert_number("1234567-001") == "1234567-001"
+    with pytest.raises(ValueError):
+        encode_cert_number("../etc/passwd")
+    assert build_cert_verification_url("PCGS", "../evil") is None
+    assert lookup_pcgs_cert("../evil", "tok") is None
+    assert lookup_psa_cert("123?admin=1", "tok") is None
+    assert _normalize_candidate({"cert_number": "../../etc/passwd"})["cert_number"] == ""
