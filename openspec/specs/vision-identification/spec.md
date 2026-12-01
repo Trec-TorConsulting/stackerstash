@@ -41,7 +41,7 @@ The system SHALL allow users on mobile and desktop browsers to capture photos di
 - **THEN** URL validation accepts the allowlisted cluster service URL without triggering SSRF suffix rejections
 
 ### Requirement: Multimodal Vision AI identification with fallback
-The system SHALL identify items using a local-first cascade—checking image hash caches, decoding barcodes/QR codes, running local OCR, and matching the static reference catalog before invoking a text-only LLM tier on rich OCR text or escalating to Vision AI only when local and text tiers cannot resolve the item.
+The system SHALL identify items using a local-first cascade—checking image hash caches, decoding barcodes/QR codes, running local OCR, and matching the static reference catalog before invoking a text-only LLM tier on rich OCR text or escalating to Vision AI when local and text tiers cannot **confidently and grounded** resolve the item. A text-only LLM result SHALL NOT finalize identification when its title, denomination, metal, purity, or weight claims are not supported by the OCR text or a static/catalog match.
 
 #### Scenario: Identify a Geiger silver bar or paper bill via Vision AI
 - **WHEN** a user submits a photo of a Geiger silver slab or US/foreign paper banknote that requires Vision AI escalation
@@ -56,8 +56,12 @@ The system SHALL identify items using a local-first cascade—checking image has
 - **THEN** the system returns structured candidate metadata in under one second using zero AI tokens and labels the provider as local/OCR
 
 #### Scenario: Text-only LLM tier when OCR extracts text without a static match
-- **WHEN** local OCR extracts substantial text from the image(s) that does not match a static catalog entry
-- **THEN** the system sends only the extracted OCR text (without images) to the configured LLM before considering Vision AI
+- **WHEN** local OCR extracts substantial text from the image(s) that does not match a static catalog entry **and** the text contains grounded identifying fields for the claimed type (e.g. denomination and/or metal for coins, cert+service for slabs, set/card number for cards)
+- **THEN** the system may send only the extracted OCR text (without images) to the configured LLM before considering Vision AI
+
+#### Scenario: Under-specified OCR mottos escalate to Vision AI
+- **WHEN** OCR yields generic circulating mottos and a year (e.g. `LIBERTY`, `UNITED STATES`, `E PLURIBUS UNUM`, `2019`) without a grounded denomination/metal match, and no static catalog hit exists
+- **THEN** the system MUST NOT finalize an `OCR_TEXT` bullion/medal candidate; it escalates to compact Vision AI (Gemini → Groq → OpenRouter → Ollama) using the photo(s)
 
 #### Scenario: Compact Vision AI escalation with fallback
 - **WHEN** local, OCR, and text-only tiers cannot confidently identify the item
@@ -120,7 +124,7 @@ The system SHALL minimize Gemini image token consumption and avoid redundant quo
 - **THEN** the system does not immediately issue a second ungrounded Gemini call to the same exhausted model and instead advances to the next fallback model or provider
 
 ### Requirement: Local OCR and text-only catalog fallback
-The system SHALL run local in-process OCR when multimodal vision providers are unavailable or fail, extract structured numismatic/currency hints, and perform a text-only LLM parse or deterministic catalog/cert/melt lookup so readable items return populated metadata instead of an empty form.
+The system SHALL run local in-process OCR when multimodal vision providers are unavailable or fail, extract structured numismatic/currency hints, and perform a text-only LLM parse or deterministic catalog/cert/melt lookup so readable items return populated metadata instead of an empty form. Text-only results SHALL remain consistent with OCR evidence: the system SHALL NOT invent precious-metal bullion or medal identities from motto-only OCR that equally fits circulating coinage.
 
 #### Scenario: Extract slab or banknote text via local OCR and text-only lookup
 - **WHEN** all multimodal vision providers fail or are unconfigured and the uploaded image contains readable slab, banknote, or coin text
@@ -129,6 +133,25 @@ The system SHALL run local in-process OCR when multimodal vision providers are u
 #### Scenario: Send OCR text without images to text-only fallback
 - **WHEN** local OCR extracts text and a lightweight text-only AI provider (such as Gemini Flash-Lite text, Groq, OpenRouter, or Ollama) is available
 - **THEN** the system sends only the extracted text prompt with no image payload to structure the candidate metadata
+
+#### Scenario: Reject motto-only silver medal hallucination
+- **WHEN** OCR text from a Lincoln cent (or similar circulating US coin) contains year and mottos such as `LIBERTY` / `E PLURIBUS UNUM` / `UNITED STATES` but denomination cues like `ONE CENT` are missing or ignored by the text-only model, which returns a silver medal/bullion title
+- **THEN** the system discards or refuses to accept that candidate as final `OCR_TEXT`, does not cache it as an image identification hit, and continues the cascade (Vision AI when available, otherwise a low-confidence / manual-friendly candidate without fabricated fine troy ounces)
+
+### Requirement: OCR_TEXT candidate grounding before accept and cache
+Before returning `provider_used=OCR_TEXT` as a successful final identification—and before storing that candidate in the image identification cache—the system SHALL verify that critical claims are grounded in OCR text or deterministic catalog/cert data. Ungrounded candidates SHALL escalate to Vision AI when providers remain available within the identify deadline.
+
+#### Scenario: Grounded slab OCR_TEXT may short-circuit
+- **WHEN** OCR includes a grading service and cert number (or other strong slab identifiers) and the text-only candidate preserves those fields
+- **THEN** the system may accept and cache the `OCR_TEXT` result without Vision escalation
+
+#### Scenario: Grounded ONE CENT OCR prefers circulating cent identity
+- **WHEN** OCR text includes `ONE CENT` or equivalent cent denomination cues with a readable year
+- **THEN** the system MUST NOT accept a silver/gold medal or multi-ounce bullion `OCR_TEXT` title; it resolves toward a US cent / Lincoln cent candidate via catalog or Vision rather than a precious-metal medal
+
+#### Scenario: Ungrounded OCR_TEXT is not cached
+- **WHEN** a text-only LLM returns a titled candidate that fails grounding checks
+- **THEN** the system does not write that candidate into `ImageIdentificationCache` for the uploaded image hash
 
 ### Requirement: Hardware still capture with continuous autofocus
 When the browser supports the MediaStream Image Capture capability, the guided camera SHALL request continuous autofocus on the active video track (when supported by hardware capabilities) and trigger a full-resolution hardware still capture (`takePhoto`) on shutter press rather than grabbing a lower-resolution video preview frame.
