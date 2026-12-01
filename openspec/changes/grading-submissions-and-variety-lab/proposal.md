@@ -24,4 +24,4 @@ Stackers Stash already estimates raw-to-slab **Grading ROI**, but once a collect
 
 - **Backend**: `GradingSubmissionBatch` & `GradingSubmissionLine` models; fee roll-up service updating `CollectionItem` (`grading_service`, `grade`, `cert_number`, `purchase_price` / `AcquisitionLot.fees`); `NumismaticSpecs` & `BanknoteSpecs` schema extensions; fancy serial classifier integrated into Vision OCR pipeline.
 - **Frontend (PWA) & Native**: **Submissions** page (batch builder, status pipeline, return-grade entry modal), Variety Attribution section on Item Detail, Fancy Serial badges on Banknote intake, and NFC tap reader button.
-- **Billing**: Free/Plus (1 active batch), Unlimited/Dealer Pro (unlimited bulk batches + fee roll-up).
+- **Billing**: Free/Plus (1 active batch); `UNLIMITED`, `DEALER_PRO`, and `DEDICATED` (canonical tiers from `dealer-buy-desk-consignment-and-crm`) get unlimited bulk batches + fee roll-up. Available on `PERSONAL` or `SHOP` workspaces.

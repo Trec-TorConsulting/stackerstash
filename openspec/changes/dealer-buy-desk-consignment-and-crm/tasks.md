@@ -1,19 +1,24 @@
 # Tasks
 
-## 1. Billing Tier & Annual Plan Expansion
-- [ ] 1.1 Add `DEALER_PRO` tier and `billing_interval` (`monthly`/`annual`) to `UserSubscription`, Stripe Price ID settings, `/api/v1/billing/plans`, and `/api/v1/billing/checkout`.
-- [ ] 1.2 Add `DEALER_PRO` feature-gate helper (`require_tier("DEALER_PRO")`) respecting `BILLING_ENFORCE_TIERS`.
-- [ ] 1.3 Update Marketing `#tiers` and Settings Billing UI with 5-tier grid and Monthly/Annual (`Save 2 months`) toggle.
+## 1. Billing: DEALER_PRO + Annual Interval
+- [ ] 1.1 Add `PlanTier.DEALER_PRO` and `AccountSubscription.billing_interval` (`monthly`/`annual`); extend `PLAN_CATALOG` with monthly/annual cents and `dealer_suite` feature flag; map Stripe Price IDs via settings.
+- [ ] 1.2 Update `/api/v1/billing/plans` and `/api/v1/billing/checkout` to accept `billing_interval` and `DEALER_PRO`; webhook persists tier + interval; `DEDICATED` inherits dealer entitlements.
+- [ ] 1.3 Add `require_dealer_tier` helper (respects `BILLING_ENFORCE_TIERS`) and Marketing `#tiers` + Settings Billing 5-tier Monthly/Annual (`Save 2 months`) UI.
 
-## 2. Dealer Buy Desk & Police Hold Compliance
-- [ ] 2.1 Implement `BuyTicket` model, live-spot scrap/junk/slab payout calculator service, and atomic vault item ingestion.
-- [ ] 2.2 Implement seller ID photo/barcode metadata capture, signature upload, and `hold_until` enforcement blocking premature sales (`HTTP 409`).
+## 2. Shop vs Personal Workspaces
+- [ ] 2.1 Add `Workspace.workspace_kind` (`PERSONAL` | `SHOP`), migrate existing workspaces to `PERSONAL`, keep signup default `PERSONAL`.
+- [ ] 2.2 Gate `POST /api/v1/auth/workspaces` with `workspace_kind=SHOP` to `DEALER_PRO`/`DEDICATED` (HTTP 402 otherwise); expose kind on workspace list/me payloads.
+- [ ] 2.3 Frontend: vault create kind picker; hide Dealer Desk nav/routes unless active workspace is `SHOP` and tier allows.
 
-## 3. Consignment-In & Memo-Out Ledgers
-- [ ] 3.1 Implement `ConsignmentAgreement` and `MemoOutRecord` models, item `ownership_type` separation, and overdue memo alerts.
-- [ ] 3.2 Build Consignor Settlement Statement PDF/CSV generator and settle-payout action.
+## 3. Buy Desk & Police Hold
+- [ ] 3.1 Implement `BuyTicket` (+ lines), live-spot scrap/junk/slab payout calculator, and atomic commit → catalog items with payout cost basis in the active `SHOP` workspace.
+- [ ] 3.2 Capture seller ID photo + `dl_number_last4` + signature; set `hold_until` from workspace default hold days; enforce `HOLD_PERIOD_ACTIVE` (HTTP 409) on sell/export with audited OWNER override.
 
-## 4. Customer CRM & Want-List Auto-Match
-- [ ] 4.1 Implement `CustomerProfile`, `ResaleCertificate` (with 30-day expiry alerts), and `CustomerWantListItem` CRUD APIs.
-- [ ] 4.2 Implement `WantListMatcherService` hook on item intake/buy-desk and frontend Dealer Desk UI + toast notifications.
-- [ ] 4.3 Add unit/API tests for annual/Dealer Pro billing, buy-desk math, police hold locks, consignments, and want-list matching.
+## 4. Consignment-In & Memo-Out
+- [ ] 4.1 Add item `ownership_type` (`OWNED` | `CONSIGNED_IN` | `MEMO_OUT`); implement `ConsignmentAgreement` and `MemoOutRecord` APIs; separate consigned liability from owned equity in shop rollups.
+- [ ] 4.2 Build consignor settlement statement PDF/CSV and settle-payout action with overdue memo alerts.
+
+## 5. Customer CRM, Want-List & Verification
+- [ ] 5.1 Implement `CustomerProfile`, `ResaleCertificate` (30-day expiry alerts), and `CustomerWantListItem` CRUD under `/api/v1/dealer/` (SHOP + dealer tier only).
+- [ ] 5.2 Implement `WantListMatcherService` on buy-desk/import intake with frontend Dealer Desk UI + match toasts.
+- [ ] 5.3 Add API/unit tests: annual/Dealer Pro checkout, shop workspace gating, buy-desk math, hold locks, consignments, want-list match, personal-workspace dealer API rejection.

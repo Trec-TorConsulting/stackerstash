@@ -1,30 +1,42 @@
-# Proposal
+# Change: Dealer Mode v1 — Billing, Shop Workspaces, Buy Desk, Consignment & CRM
 
 ## Why
 
-Local Coin Shops (LCS) and full-time numismatic dealers currently pay `$69/mo` to `$399/mo` for legacy desktop/cloud POS tools (SpotPro, CoinDealerPro, CoinManagerPro) to run over-the-counter buy desks, comply with local police holding laws, manage consignments/memos, and track customer want lists. Introducing a commercial `Dealer / Shop Pro` tier (`$59.99/mo`, `$599/yr`) alongside Annual Billing across all paid tiers unlocks high-ARPU B2B revenue while pairing Stackers Stash's superior Vision AI intake with full buy-desk, consignment, and CRM workflows.
+Local Coin Shops (LCS) and full-time numismatic dealers pay `$69/mo`–`$399/mo` for legacy POS tools that lack Stackers Stash's Vision AI intake and vault model. Collectors who also run a shop need a **dedicated shop workspace** separate from personal holdings, plus buy-desk intake, police-hold compliance, consignment/memo ledgers, and customer CRM. This change is the **canonical Dealer Mode foundation** (v1): billing ladder + shop tenancy + buy-desk suite. POS/labels (v1.5) and syndication/API (v2) depend on it and must not redefine tiers.
 
 ## What Changes
 
-- **Tier & Billing Expansion (`tiered-access-and-billing`):**
-  - Introduce **`DEALER_PRO`** (`$59.99/mo` or `$599/yr`, unlimited owned vaults & active items) between `UNLIMITED` (`$19.99/mo`) and `DEDICATED` (`$99.99/mo`).
-  - Add **Annual Billing** (2 months free: `$99/yr` Plus, `$199/yr` Unlimited, `$599/yr` Dealer Pro, `$999/yr` Dedicated) with Monthly/Annual toggle in Stripe Checkout, Marketing `#tiers`, and Settings Billing.
+- **Tier & Billing (`tiered-access-and-billing`):**
+  - Add **`DEALER_PRO`** to `PlanTier`: `$59.99/mo` or `$599/yr`, unlimited owned vaults & active items, unlocks commercial dealer suite.
+  - Ladder: `FREE` → `PLUS` (`$9.99/mo` / `$99/yr`) → `UNLIMITED` (`$19.99/mo` / `$199/yr`) → `DEALER_PRO` (`$59.99/mo` / `$599/yr`) → `DEDICATED` (`$99.99/mo` / `$999/yr`, includes all Dealer Pro features + dedicated host).
+  - Add **`billing_interval`** (`monthly` | `annual`) on `AccountSubscription` with Stripe Price ID map `(tier, interval)` (annual = 2 months free).
+  - Marketing `#tiers` and Settings Billing: 5-tier grid + Monthly/Annual toggle.
+- **Shop vs Personal Workspaces (`identity-tenancy`):**
+  - Add `workspace_kind`: `PERSONAL` | `SHOP` on `Workspace`.
+  - Signup default vault remains `PERSONAL`. Creating a `SHOP` workspace requires effective tier `DEALER_PRO` or `DEDICATED`.
+  - All dealer APIs and UI (Buy Desk, CRM, consignments, memos) operate **only** on `SHOP` workspaces. Personal vaults never expose dealer surfaces.
 - **Dealer Buy Desk, Consignment & CRM (`dealer-buy-desk-and-crm`):**
-  - **Live-Spot Buy-Desk Calculator:** Configurable payout % of live spot for 10k/14k/18k/24k scrap gold, `.925` sterling, 90%/40%/35% junk silver, generic bullion, and % back of Greysheet/market bid for slabs, with trade-in offset support.
-  - **Compliance Intake & Police Hold Lock:** Capture seller ID photo / 2D driver's license barcode metadata, digital signature, and configurable **Secondhand Holding Period Lock** (e.g., 14–30 days) blocking sale/export until hold expiry.
-  - **Consignment-In & Dealer Memo-Out Ledgers:** Track consignor ownership, % split or flat fee, memo due dates, and 1-click **Consignor Settlement Statements** (PDF/CSV).
-  - **Customer CRM & Want-List Auto-Match:** Manage buyers, sellers, consignors, and wholesale counterparties with **Resale Tax-Exempt Certificate** uploads/expiry alerts and **Want Lists** that trigger instant match alerts when matching items are scanned or imported.
+  - Live-spot Buy-Desk calculator → atomic vault intake with payout cost basis.
+  - Seller ID capture + configurable police-hold lock (`hold_until`) blocking sale/export until expiry.
+  - Consignment-In & Memo-Out ownership (`ownership_type`) with settlement statements.
+  - Customer CRM, resale tax certificates, want-list auto-match on intake.
+- **Staff model (v1):** Shop staff are **real invited workspace members** (`OWNER` / `EDITOR` / `VIEWER`) via existing vault sharing. PIN-based POS drawer switching is **out of scope** (v1.5).
 
 ## Capabilities
 
 ### New Capabilities
-- `dealer-buy-desk-and-crm`: Live-spot Buy-Desk intake calculator, ID/police-hold compliance, Consignment-In & Memo-Out ledgers, Customer CRM, resale certificates, and automated Want-List matching.
+- `dealer-buy-desk-and-crm`: Buy-Desk calculator & intake, police-hold lock, consignment/memo ledgers, customer CRM, resale certificates, want-list matching (SHOP workspaces only).
 
 ### Modified Capabilities
-- `tiered-access-and-billing`: Add `DEALER_PRO` (`$59.99/mo`, `$599/yr`) tier and Annual Billing (`monthly` / `annual`) across all paid tiers.
+- `tiered-access-and-billing`: Add `DEALER_PRO`, annual billing interval, and dealer-suite feature gates (`DEALER_PRO`+ / `DEDICATED`).
+- `identity-tenancy`: Add `workspace_kind` (`PERSONAL` | `SHOP`) and tier-gated shop workspace creation.
+
+## Out of Scope (later phases)
+- **v1.5** (`thermal-label-studio-and-offline-pos`): Thermal labels, offline POS, state bullion tax, staff PIN bound to members, TV board.
+- **v2** (`omnichannel-listing-syndication`, `public-api-webhooks-and-accounting-sync`): Channel syndication, public API/webhooks, QuickBooks/Xero.
 
 ## Impact
 
-- Backend: `billing` tier enum & Stripe price-ID mapping (`monthly` + `annual` + `DEALER_PRO`); new `dealer_desk` app (`CustomerProfile`, `ResaleCertificate`, `BuyTicket`, `ConsignmentAgreement`, `MemoOutRecord`, `CustomerWantListItem`).
-- Frontend: Marketing `#tiers` 5-tier + annual toggle, Settings Billing annual/monthly switch, Dealer Desk workspace (Buy Desk, Consignments, Memos, CRM).
-- Security & Compliance: Seller ID images stored in private encrypted/signed media storage with strict RBAC; police hold lock enforced at API & POS checkout layers.
+- Backend: `PlanTier` / `AccountSubscription` / Stripe price map; `Workspace.workspace_kind`; `dealer_desk` app models & `/api/v1/dealer/*` routes; hold enforcement on sale/export paths.
+- Frontend: Marketing/Settings billing; vault create kind picker; Dealer Desk UI visible only when active workspace is `SHOP`.
+- Security: Seller ID media private/encrypted with retention & purge; hold lock enforced server-side; dealer routes require `DEALER_PRO`+ and `workspace_kind=SHOP`.
