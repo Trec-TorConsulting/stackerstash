@@ -173,6 +173,7 @@ class ItemIn(Schema):
     tags: list[str] = []
     attributes: dict[str, Any] = {}
     notes: str = ""
+    taxonomy_path: str | None = None
 
 
 class ItemPatch(Schema):
