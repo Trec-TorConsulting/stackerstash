@@ -33,3 +33,18 @@ The system SHALL identify and display collectible fancy serial number classifica
 #### Scenario: Identifying a star note serial number
 - **WHEN** a user views or imports a paper currency item with a serial number ending in a star (e.g., "B01234567*")
 - **THEN** the banknote specifications UI displays a visible "Star Note" badge indicating a replacement print run
+
+### Requirement: Goldback and Silverback under Paper Currency
+The system SHALL classify Goldbacks and Silverbacks as Paper Currency taxonomy branches (`Paper Currency / Goldback` and `Paper Currency / Silverback`), distinct from fiat World banknotes, while reusing note-oriented capture reticles and cutouts.
+
+#### Scenario: Goldback path
+- **WHEN** an item is identified as a Goldback
+- **THEN** the suggested taxonomy path is under `Paper Currency / Goldback`
+
+#### Scenario: Silverback path
+- **WHEN** an item is identified as a Silverback (silver-backed note-style product)
+- **THEN** the suggested taxonomy path is under `Paper Currency / Silverback`
+
+#### Scenario: World note under Paper / World / country
+- **WHEN** a fiat or world banknote has a resolved issuing country
+- **THEN** the suggested path is under `Paper Currency / World / <country>` (with further denomination/series nodes when known)

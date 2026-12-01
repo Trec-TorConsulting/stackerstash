@@ -47,7 +47,7 @@
 
 - [x] 7.1 Run focused backend pytest suites for taxonomy, auto_sort, image_processing, vision identify merge; verify green
 - [x] 7.2 Run native/PWA scan-related tests; verify green
-- [ ] 7.3 Open PR via branch → push → PR → merge workflow; deploy backend when ready; verify prod image tag and smoke soft-assist + one cutout type
+- [x] 7.3 Open PR via branch → push → PR → merge workflow; deploy backend when ready; verify prod image tag and smoke soft-assist + one cutout type
 
 ## Workflow follow-up
 
