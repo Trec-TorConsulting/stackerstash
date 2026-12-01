@@ -26,3 +26,6 @@ frontend/.certs/
 .DS_Store
 *.log
 
+# Local scratch / cutout comparison dumps
+.tmp-coinsnap-cmp/
+
