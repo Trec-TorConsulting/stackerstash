@@ -2274,37 +2274,75 @@ def extract_coin_and_slab_images(
     *,
     enhance: bool = True,
     max_dimension: int = MAX_IMAGE_DIMENSION,
-) -> tuple[tuple[bytes, int, int, str], tuple[bytes, int, int, str] | None]:
+) -> tuple[tuple[bytes, int, int, str] | None, tuple[bytes, int, int, str] | None]:
     """
-    Remove background cleanly and check if the image is a coin inside a rectangular grading slab.
-    If a slabbed coin is detected, returns ((coin_bytes, cw, ch, 'png'), (slab_bytes, sw, sh, 'png')).
-    Otherwise, falls back to direct circular coin detection on the original image (for raw coins/rounds
-    with mirror fields or underexposure) before returning ((cleaned_bytes, w, h, 'png'), None).
+    Dual-layer graded-slab extraction.
+
+    Returns ``(coin_encoded, slab_encoded)`` where each encoded value is
+    ``(bytes, width, height, ext)`` or ``None`` when that layer could not be isolated.
+
+    - Full holder: CoinSnap-style rectangular cutout via ``shape_hint=slab``.
+    - Inner coin: circular cutout from the holder (square canvas) when a coin is detected.
+    - Raw coins (no holder): circular cutout only → ``(coin, None)``.
     """
     with Image.open(io.BytesIO(raw_bytes)) as opened:
         img = ImageOps.exif_transpose(opened)
         if max(img.size) > max_dimension:
             img.thumbnail((max_dimension, max_dimension), Image.Resampling.LANCZOS)
+        work_buf = io.BytesIO()
+        img.save(work_buf, format="PNG")
+        work_bytes = work_buf.getvalue()
 
+    slab_encoded: tuple[bytes, int, int, str] | None = None
+    try:
+        slab_bytes, sw, sh, sext = process_item_image(
+            work_bytes,
+            clean_cutout=True,
+            enhance=enhance,
+            max_dimension=max_dimension,
+            shape_hint="slab",
+            auto_crop=False,
+        )
+        slab_encoded = (slab_bytes, sw, sh, sext)
+    except Exception:
+        logger.warning("Slab holder cutout failed; trying GrabCut fallback", exc_info=True)
+        with Image.open(io.BytesIO(work_bytes)) as opened:
+            img = ImageOps.exif_transpose(opened).convert("RGB")
         slab_rgba = _crop_to_subject(_remove_background_grabcut(img))
-        circle = detect_coin_in_slab(slab_rgba)
+        if enhance:
+            slab_rgba = _enhance_detail(slab_rgba)
+        slab_encoded = _encode_processed_image(slab_rgba, force_png=True)
 
-        if circle:
-            slab_final = _enhance_detail(slab_rgba) if enhance else slab_rgba
-            slab_encoded = _encode_processed_image(slab_final, force_png=True)
-            coin_rgba = extract_coin_cutout(slab_rgba, *circle)
-            coin_final = _enhance_detail(coin_rgba) if enhance else coin_rgba
-            coin_encoded = _encode_processed_image(coin_final, force_png=True)
+    coin_encoded: tuple[bytes, int, int, str] | None = None
+    if slab_encoded is not None:
+        with Image.open(io.BytesIO(slab_encoded[0])) as slab_img:
+            slab_rgba = slab_img.convert("RGBA")
+        circle = detect_coin_in_slab(slab_rgba)
+        if circle is not None:
+            coin_rgba = extract_coin_cutout(slab_rgba, *circle, square_canvas=True)
+            if enhance:
+                coin_rgba = _enhance_detail(coin_rgba)
+            coin_encoded = _encode_processed_image(coin_rgba, force_png=True)
             return coin_encoded, slab_encoded
 
-        raw_circle = detect_circular_coin(img)
-        if raw_circle:
-            coin_rgba = extract_coin_cutout(img.convert("RGBA"), *raw_circle)
-            coin_final = _enhance_detail(coin_rgba) if enhance else coin_rgba
-            return _encode_processed_image(coin_final, force_png=True), None
+    # Circular coin on the original frame (raw coins, or slab when in-slab Hough missed).
+    with Image.open(io.BytesIO(work_bytes)) as opened:
+        img = ImageOps.exif_transpose(opened)
+    raw_circle = detect_circular_coin(img)
+    if raw_circle is not None:
+        coin_rgba = extract_coin_cutout(img.convert("RGBA"), *raw_circle, square_canvas=True)
+        if enhance:
+            coin_rgba = _enhance_detail(coin_rgba)
+        coin_encoded = _encode_processed_image(coin_rgba, force_png=True)
+        # Keep a portrait holder companion when the slab cutout looks like a grading holder.
+        if slab_encoded is not None:
+            _sb, sw, sh, _se = slab_encoded
+            if sh >= sw * 1.1:
+                return coin_encoded, slab_encoded
+        return coin_encoded, None
 
-        slab_final = _enhance_detail(slab_rgba) if enhance else slab_rgba
-        return _encode_processed_image(slab_final, force_png=True), None
+    # Holder cutout only (coin not found inside slab).
+    return None, slab_encoded
 
 
 def rotate_item_image(raw_bytes: bytes, *, degrees: int = 90) -> tuple[bytes, int, int, str]:

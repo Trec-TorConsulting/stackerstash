@@ -407,6 +407,8 @@ class ItemPhoto(models.Model):
     class Label(models.TextChoices):
         OBVERSE = "OBVERSE", "Obverse / Front"
         REVERSE = "REVERSE", "Reverse / Back"
+        SLAB_FRONT = "SLAB_FRONT", "Full Slab Front"
+        SLAB_BACK = "SLAB_BACK", "Full Slab Back"
         SLAB_LABEL = "SLAB_LABEL", "Slab Label"
         ASSAY = "ASSAY", "Assay / Packaging"
         RECEIPT = "RECEIPT", "Receipt"

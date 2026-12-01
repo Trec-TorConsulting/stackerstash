@@ -357,7 +357,7 @@ def test_patterned_background_removal_and_slab_coin_extraction(api_client, user_
     assert (cw, ch) == img.size
     assert cleaned_img.size == img.size
 
-    # 2. Uploading OBVERSE & REVERSE on a SLAB item preserves the full slab photos without coin-only cropping
+    # 2. Graded slab upload splits each side into coin-only + full-holder companions (4 photos total)
     _, _, token_a = user_a
     headers_a = {"HTTP_AUTHORIZATION": f"Bearer {token_a}"}
     item = api_client.post(
@@ -380,9 +380,10 @@ def test_patterned_background_removal_and_slab_coin_extraction(api_client, user_
     )
     assert obv_resp.status_code == 201
     obv_data = obv_resp.json()
-    # Auto-crop keeps the WHOLE slab (280x460 body + padding), never just the coin.
-    assert 280 <= obv_data["width"] < img.size[0]
-    assert 460 <= obv_data["height"] < img.size[1]
+    # Response is the coin cutout (near-square), not the tall holder.
+    assert obv_data["label"] == "OBVERSE"
+    assert abs(obv_data["width"] - obv_data["height"]) < 40
+    assert obv_data["width"] < 280
 
     rev_upload = SimpleUploadedFile("slab_back.jpg", buf.getvalue(), content_type="image/jpeg")
     rev_resp = api_client.post(
@@ -392,12 +393,39 @@ def test_patterned_background_removal_and_slab_coin_extraction(api_client, user_
     )
     assert rev_resp.status_code == 201
     rev_data = rev_resp.json()
-    assert (rev_data["width"], rev_data["height"]) == (obv_data["width"], obv_data["height"])
+    assert rev_data["label"] == "REVERSE"
+    assert abs(rev_data["width"] - rev_data["height"]) < 40
 
-    # Item should have the 2 uploaded photos (OBVERSE & REVERSE) without auto-extracted SLAB_LABEL
     detail = api_client.get(f"/api/v1/catalog/items/{item['id']}", **headers_a).json()
-    labels = [p["label"] for p in detail["photos"]]
-    assert labels == ["OBVERSE", "REVERSE"]
+    by_label = {p["label"]: p for p in detail["photos"]}
+    assert set(by_label) == {"OBVERSE", "REVERSE", "SLAB_FRONT", "SLAB_BACK"}
+    assert by_label["OBVERSE"]["is_primary"] is True
+    # Full holders stay portrait / taller than coin crops
+    assert by_label["SLAB_FRONT"]["height"] > by_label["SLAB_FRONT"]["width"]
+    assert by_label["SLAB_FRONT"]["height"] > by_label["OBVERSE"]["height"]
+    assert by_label["SLAB_BACK"]["height"] > by_label["SLAB_BACK"]["width"]
+
+    # PMG banknote slabs must NOT dual-split into coin cutouts
+    pmg_item = api_client.post(
+        "/api/v1/catalog/items",
+        data=json.dumps({
+            "title": "$1 Silver Certificate",
+            "category": "PAPER",
+            "grading_service": "PMG",
+            "grade": "65 EPQ",
+        }),
+        content_type="application/json",
+        **headers_a,
+    ).json()
+    pmg_upload = SimpleUploadedFile("note.jpg", buf.getvalue(), content_type="image/jpeg")
+    pmg_resp = api_client.post(
+        f"/api/v1/catalog/items/{pmg_item['id']}/photos",
+        data={"file": pmg_upload, "label": "OBVERSE", "is_primary": "true", "remove_background": "true"},
+        **headers_a,
+    )
+    assert pmg_resp.status_code == 201
+    pmg_detail = api_client.get(f"/api/v1/catalog/items/{pmg_item['id']}", **headers_a).json()
+    assert [p["label"] for p in pmg_detail["photos"]] == ["OBVERSE"]
 
 
 @pytest.mark.django_db

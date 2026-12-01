@@ -117,14 +117,40 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
   const rawMeltVal = item.melt_value || (item.total_melt_value != null ? String(item.total_melt_value) : null);
   const meltValDisplay = rawMeltVal ? (rawMeltVal.startsWith('$') ? rawMeltVal : `$${rawMeltVal}`) : null;
 
-  const validPhotos = (item.photos || []).filter((p) => p && (p.url || p.image_url || p.thumbnail_url));
+  const PHOTO_LABEL_DISPLAY: Record<string, string> = {
+    OBVERSE: 'Front Coin',
+    REVERSE: 'Back Coin',
+    SLAB_FRONT: 'Full Slab Front',
+    SLAB_BACK: 'Full Slab Back',
+    SLAB_LABEL: 'Slab Label',
+    ASSAY: 'Assay',
+    RECEIPT: 'Receipt',
+    OTHER: 'Other',
+  };
+  const PHOTO_LABEL_ORDER = [
+    'OBVERSE',
+    'REVERSE',
+    'SLAB_FRONT',
+    'SLAB_BACK',
+    'SLAB_LABEL',
+    'ASSAY',
+    'RECEIPT',
+    'OTHER',
+  ];
+  const validPhotos = [...(item.photos || [])]
+    .filter((p) => p && (p.url || p.image_url || p.thumbnail_url))
+    .sort((a, b) => {
+      const ai = PHOTO_LABEL_ORDER.indexOf(a.label || 'OTHER');
+      const bi = PHOTO_LABEL_ORDER.indexOf(b.label || 'OTHER');
+      return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
+    });
   const fallbackPhoto = resolveMediaUrl(item.primary_photo_url || item.primary_thumbnail_url);
 
   const allPhotos: Array<{ id: string; uri: string; label?: string }> = validPhotos.length > 0
     ? validPhotos.map((p, idx) => ({
         id: p.id || `p_${idx}`,
         uri: resolveMediaUrl(p.url || p.image_url || p.thumbnail_url) || '',
-        label: p.label,
+        label: PHOTO_LABEL_DISPLAY[p.label || ''] || p.label,
       }))
     : fallbackPhoto
     ? [{ id: 'fallback', uri: fallbackPhoto, label: 'PRIMARY' }]
@@ -155,7 +181,9 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
                 ) : null}
                 {p.label ? (
                   <View style={styles.labelBadge}>
-                    <Text style={styles.labelBadgeText}>{p.label}</Text>
+                    <Text style={styles.labelBadgeText}>
+                      {PHOTO_LABEL_DISPLAY[p.label] || p.label}
+                    </Text>
                   </View>
                 ) : null}
               </TouchableOpacity>

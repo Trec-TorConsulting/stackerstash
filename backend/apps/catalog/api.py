@@ -25,7 +25,12 @@ from apps.accounts.models import (
 )
 from config.media_signing import build_signed_media_url
 
-from .image_processing import generate_image_thumbnail, process_item_image, rotate_item_image
+from .image_processing import (
+    extract_coin_and_slab_images,
+    generate_image_thumbnail,
+    process_item_image,
+    rotate_item_image,
+)
 from .importer import (
     TARGET_FIELDS,
     import_mapped_csv,
@@ -1188,32 +1193,98 @@ def delete_item(request, item_id: UUID):
 # ---------------------------------------------------------------------------
 
 
-def _should_extract_coin_from_slab(item: CollectionItem, label: str) -> bool:
-    """Return True when an OBVERSE/REVERSE/OTHER upload may contain a circular coin inside a grading slab."""
-    if label in (ItemPhoto.Label.RECEIPT, ItemPhoto.Label.SLAB_LABEL, ItemPhoto.Label.ASSAY):
-        return False
-    if item.is_card_item:
-        return False
-    if item.category in (CollectionItem.Category.PAPER, CollectionItem.Category.BAR):
-        return False
-    if item.grading_service in (
-        CollectionItem.GradingService.PMG,
-        CollectionItem.GradingService.PCGS_BANKNOTE,
-    ):
-        return False
-    return True
-
-
-_RECTANGULAR_DOCUMENT_LABELS = frozenset(
-    {ItemPhoto.Label.RECEIPT, ItemPhoto.Label.SLAB_LABEL, ItemPhoto.Label.ASSAY}
-)
-
 _PAPER_GRADING_SERVICES = frozenset(
     {
         CollectionItem.GradingService.PMG,
         CollectionItem.GradingService.PCGS_BANKNOTE,
     }
 )
+
+_RECTANGULAR_DOCUMENT_LABELS = frozenset(
+    {
+        ItemPhoto.Label.RECEIPT,
+        ItemPhoto.Label.SLAB_LABEL,
+        ItemPhoto.Label.SLAB_FRONT,
+        ItemPhoto.Label.SLAB_BACK,
+        ItemPhoto.Label.ASSAY,
+    }
+)
+
+_FACE_TO_SLAB_LABEL = {
+    ItemPhoto.Label.OBVERSE: ItemPhoto.Label.SLAB_FRONT,
+    ItemPhoto.Label.REVERSE: ItemPhoto.Label.SLAB_BACK,
+}
+
+
+def _should_extract_coin_from_slab(item: CollectionItem, label: str) -> bool:
+    """Return True when an OBVERSE/REVERSE/OTHER upload may contain a circular coin inside a grading slab."""
+    if label in _RECTANGULAR_DOCUMENT_LABELS:
+        return False
+    if item.is_card_item:
+        return False
+    if item.category in (CollectionItem.Category.PAPER, CollectionItem.Category.BAR):
+        return False
+    if item.grading_service in _PAPER_GRADING_SERVICES:
+        return False
+    return True
+
+
+def _should_split_graded_slab_photos(
+    item: CollectionItem, label: str, *, do_clean_cutout: bool
+) -> bool:
+    """True when OBVERSE/REVERSE upload should produce coin + full-slab companion photos."""
+    if not do_clean_cutout:
+        return False
+    if label not in (ItemPhoto.Label.OBVERSE, ItemPhoto.Label.REVERSE):
+        return False
+    if item.is_card_item:
+        return False
+    if item.grading_service in _PAPER_GRADING_SERVICES:
+        return False
+    return (
+        item.category == CollectionItem.Category.SLAB
+        or item.grading_service not in ("", CollectionItem.GradingService.NONE)
+    )
+
+
+def _upsert_item_photo(
+    *,
+    item: CollectionItem,
+    workspace,
+    label: str,
+    processed_bytes: bytes,
+    width: int,
+    height: int,
+    ext: str,
+    is_primary: bool,
+) -> ItemPhoto:
+    """Replace any existing photo with the same label, then create a new one."""
+    for old in list(item.photos.filter(label=label)):
+        was_primary = old.is_primary
+        _delete_photo_files(old)
+        old.delete()
+        if was_primary and not is_primary:
+            is_primary = True
+    if is_primary:
+        item.photos.update(is_primary=False)
+    thumb_content: ContentFile | None = None
+    try:
+        thumb_bytes, _, _, thumb_ext = generate_image_thumbnail(processed_bytes)
+        thumb_content = ContentFile(thumb_bytes, name=f"thumb-{label.lower()}.{thumb_ext}")
+    except Exception:
+        thumb_content = None
+    next_order = item.photos.count() + 1
+    return ItemPhoto.objects.create(
+        workspace=workspace,
+        item=item,
+        image=ContentFile(processed_bytes, name=f"photo-{label.lower()}.{ext}"),
+        thumbnail=thumb_content,
+        label=label,
+        is_primary=is_primary,
+        sort_order=next_order,
+        width=width,
+        height=height,
+    )
 
 
 def _item_shape_hint(item: CollectionItem, label: str) -> str | None:
@@ -1291,6 +1362,57 @@ def upload_item_photo(
     try:
         with Image.open(io.BytesIO(raw_bytes)) as img:
             img.verify()
+    except Exception as exc:
+        raise HttpError(400, f"Invalid or unsupported image file: {exc}") from exc
+
+    do_clean_cutout = bool(remove_background or clean_cutout)
+    has_existing = item.photos.exists()
+    make_primary = is_primary or not has_existing
+
+    # Graded coin slabs: one Front/Back capture → coin cutout + full-holder companion.
+    if _should_split_graded_slab_photos(item, label, do_clean_cutout=do_clean_cutout):
+        try:
+            coin_res, slab_res = extract_coin_and_slab_images(raw_bytes, enhance=True)
+        except Exception as exc:
+            raise HttpError(400, f"Invalid or unsupported image file: {exc}") from exc
+
+        slab_label = _FACE_TO_SLAB_LABEL[label]
+        photo: ItemPhoto | None = None
+
+        if coin_res is not None:
+            coin_bytes, cw, ch, cext = coin_res
+            photo = _upsert_item_photo(
+                item=item,
+                workspace=request.workspace,
+                label=label,
+                processed_bytes=coin_bytes,
+                width=cw,
+                height=ch,
+                ext=cext,
+                is_primary=make_primary and label == ItemPhoto.Label.OBVERSE,
+            )
+            make_primary = False
+
+        if slab_res is not None:
+            slab_bytes, sw, sh, sext = slab_res
+            slab_photo = _upsert_item_photo(
+                item=item,
+                workspace=request.workspace,
+                label=slab_label,
+                processed_bytes=slab_bytes,
+                width=sw,
+                height=sh,
+                ext=sext,
+                is_primary=make_primary and photo is None,
+            )
+            if photo is None:
+                photo = slab_photo
+
+        if photo is None:
+            raise HttpError(400, "Could not extract coin or slab cutout from the uploaded photo.")
+        return Status(201, _photo_to_out(photo))
+
+    try:
         effective_shape_hint = shape_hint or _item_shape_hint(item, label)
         if effective_shape_hint is None and label in _RECTANGULAR_DOCUMENT_LABELS:
             # Receipts, slab labels and assay cards are flat documents: crop to the
@@ -1309,7 +1431,6 @@ def upload_item_photo(
             )
             if sibling and sibling.width and sibling.height:
                 target_size = (sibling.width, sibling.height)
-        do_clean_cutout = bool(remove_background or clean_cutout)
         processed_bytes, width, height, ext = process_item_image(
             raw_bytes,
             clean_cutout=do_clean_cutout,
@@ -1318,7 +1439,6 @@ def upload_item_photo(
             auto_crop=auto_crop,
             target_size=target_size,
         )
-        upload_content = ContentFile(processed_bytes, name=f"photo-{label.lower()}.{ext}")
     except Exception as exc:
         raise HttpError(400, f"Invalid or unsupported image file: {exc}") from exc
 
@@ -1329,8 +1449,6 @@ def upload_item_photo(
     except Exception:
         thumb_content = None
 
-    has_existing = item.photos.exists()
-    make_primary = is_primary or not has_existing
     if make_primary:
         item.photos.update(is_primary=False)
 
@@ -1338,7 +1456,7 @@ def upload_item_photo(
     photo = ItemPhoto.objects.create(
         workspace=request.workspace,
         item=item,
-        image=upload_content,
+        image=ContentFile(processed_bytes, name=f"photo-{label.lower()}.{ext}"),
         thumbnail=thumb_content,
         label=label,
         is_primary=make_primary,

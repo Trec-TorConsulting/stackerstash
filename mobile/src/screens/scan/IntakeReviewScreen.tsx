@@ -279,16 +279,24 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
         shapeHint = 'bar';
       }
 
-      // 2. Upload Obverse photo
+      const dualSlab =
+        shapeHint === 'slab' && (isGraded || resolvedCategory === 'SLAB');
+
+      // 2. Upload Obverse photo (graded slabs also derive full-holder SLAB_FRONT server-side)
       if (obverseUri) {
         setUploadStatus('uploading_obverse');
         await api.uploadPhoto(itemId, obverseUri, 'OBVERSE', true, shapeHint, true);
       }
 
-      // 3. Upload Reverse photo
+      // 3. Upload Reverse photo (graded slabs also derive full-holder SLAB_BACK server-side)
       if (reverseUri) {
         setUploadStatus('uploading_reverse');
         await api.uploadPhoto(itemId, reverseUri, 'REVERSE', false, shapeHint, true);
+      }
+
+      if (dualSlab) {
+        // Ensure vault detail sees coin + full-slab companions from the dual extract.
+        queryClient.invalidateQueries({ queryKey: ['item', itemId] });
       }
 
       // 4. Trigger auto-appraisal so pricing guides, melt, and vision comps run with uploaded photos
@@ -643,8 +651,12 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
                 {uploadStatus === 'creating_item'
                   ? 'Creating Item...'
                   : uploadStatus === 'uploading_obverse'
-                  ? 'Uploading Front Photo...'
-                  : 'Uploading Back Photo...'}
+                  ? isGraded || category === 'SLAB'
+                    ? 'Saving coin + full slab (Front)...'
+                    : 'Uploading Front Photo...'
+                  : isGraded || category === 'SLAB'
+                    ? 'Saving coin + full slab (Back)...'
+                    : 'Uploading Back Photo...'}
               </Text>
             </View>
           ) : (
