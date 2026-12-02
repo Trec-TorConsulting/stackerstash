@@ -182,7 +182,7 @@ export function AdminPortalPage({ currentUser }: AdminPortalPageProps) {
         <a
           href="/super-admin/"
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-xs font-medium text-slate-300 transition self-start"
         >
           Django DB Admin <ExternalLink className="h-3.5 w-3.5" />
@@ -333,7 +333,6 @@ export function AdminPortalPage({ currentUser }: AdminPortalPageProps) {
           const tabs = Array.from(
             e.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')
           );
-          if (tabs.length === 0) return;
           const idx = tabs.indexOf(document.activeElement as HTMLButtonElement);
           if (idx === -1) return;
           e.preventDefault();

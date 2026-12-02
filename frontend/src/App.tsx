@@ -19,6 +19,7 @@ import {
 import { clearOfflineCache, setActiveOfflineUserId } from "./lib/offlineCache";
 import { ComingSoonPage } from "./pages/ComingSoonPage";
 import { MarketingPage } from "./pages/MarketingPage";
+import { NotFoundPage } from "./pages/NotFoundPage";
 
 const AdminPortalPage = lazy(() =>
   import("./pages/AdminPortalPage").then((m) => ({ default: m.AdminPortalPage }))
@@ -206,7 +207,10 @@ export function AppRoutes() {
               path="/invite/:token"
               element={<InviteAcceptPage currentUser={null} />}
             />
-            <Route path="*" element={<Navigate to="/login" replace />} />
+            {["/collection", "/scan", "/containers", "/items/*", "/settings", "/admin"].map((privatePath) => (
+              <Route key={privatePath} path={privatePath} element={<Navigate to="/login" replace />} />
+            ))}
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>
       </>

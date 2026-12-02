@@ -1,5 +1,5 @@
 import React from 'react';
-import { Alert, TouchableOpacity } from 'react-native';
+import { Alert, Image, TouchableOpacity } from 'react-native';
 import { render, screen, fireEvent, waitFor, act } from '@testing-library/react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { IntakeReviewScreen } from '../screens/scan/IntakeReviewScreen';
@@ -8,8 +8,29 @@ import { api } from '../services/api';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { manipulateAsync } from 'expo-image-manipulator';
 import * as ImagePicker from 'expo-image-picker';
+import { enqueueScan } from '../services/offlineQueue';
+import { isDeviceOffline } from '../hooks/useNetworkStatus';
 
 jest.mock('../services/api');
+
+let mockRole: string | undefined = 'OWNER';
+jest.mock('../context/AuthContext', () => ({
+  useAuth: () => ({
+    user: { id: 'user_1', email: 'collector@example.com' },
+    currentWorkspace: mockRole ? { id: 'ws_1', name: 'Vault', role: mockRole } : null,
+    workspaces: [],
+  }),
+}));
+
+jest.mock('../services/offlineQueue', () => ({
+  enqueueScan: jest.fn(async () => ({ id: 'scan_1' })),
+}));
+
+jest.mock('../hooks/useNetworkStatus', () => ({
+  isDeviceOffline: jest.fn(async () => false),
+  useNetworkStatus: () => ({ isOffline: false }),
+  useOfflineQueueCount: () => 0,
+}));
 jest.mock('expo-haptics', () => ({
   impactAsync: jest.fn(),
   notificationAsync: jest.fn(),
@@ -25,6 +46,8 @@ describe('Scan Section Tests', () => {
       defaultOptions: { queries: { retry: false } },
     });
     jest.clearAllMocks();
+    mockRole = 'OWNER';
+    (isDeviceOffline as jest.Mock).mockResolvedValue(false);
     (api.appraiseItem as jest.Mock)?.mockResolvedValue({ id: 'job_123', status: 'PENDING' });
     // Auto-identify on mount must not leak category/shape hints between tests
     (api.identifyImages as jest.Mock)?.mockResolvedValue({ confidence: 0, candidates: [] });
@@ -397,9 +420,89 @@ describe('Scan Section Tests', () => {
         expect.objectContaining({ resetToken: expect.any(Number) })
       );
     });
+
+    it('queues the scan for later when the device is offline', async () => {
+      (isDeviceOffline as jest.Mock).mockResolvedValue(true);
+      jest.spyOn(Alert, 'alert').mockImplementation(() => undefined);
+
+      await render(
+        <QueryClientProvider client={queryClient}>
+          <IntakeReviewScreen {...defaultProps} />
+        </QueryClientProvider>
+      );
+
+      await act(async () => {
+        fireEvent.changeText(screen.getByTestId('item-name-input'), 'Offline Eagle');
+      });
+      await act(async () => {
+        fireEvent.press(screen.getByTestId('save-to-vault-btn'));
+      });
+
+      await waitFor(() => {
+        expect(enqueueScan).toHaveBeenCalledTimes(1);
+      });
+      const queued = (enqueueScan as jest.Mock).mock.calls[0][0];
+      expect(queued.userId).toBe('user_1');
+      expect(queued.workspaceId).toBe('ws_1');
+      expect(queued.item.name).toBe('Offline Eagle');
+      expect(queued.photos).toHaveLength(2);
+      expect(api.createItem).not.toHaveBeenCalled();
+    });
+
+    it('opens the crop tool for a captured photo', async () => {
+      jest
+        .spyOn(Image, 'getSize')
+        .mockImplementation(((_uri: string, success: (w: number, h: number) => void) =>
+          success(1000, 800)) as any);
+      await render(
+        <QueryClientProvider client={queryClient}>
+          <IntakeReviewScreen {...defaultProps} />
+        </QueryClientProvider>
+      );
+      await waitFor(() => {
+        expect(screen.getByTestId('crop-obverse-btn')).toBeTruthy();
+      });
+      await act(async () => {
+        fireEvent.press(screen.getByTestId('crop-obverse-btn'));
+      });
+      await waitFor(() => {
+        expect(screen.getByText('Crop front photo')).toBeTruthy();
+      });
+    });
+
+    it('fails closed for Viewer role (no save form)', async () => {
+      mockRole = 'VIEWER';
+      await render(
+        <QueryClientProvider client={queryClient}>
+          <IntakeReviewScreen {...defaultProps} />
+        </QueryClientProvider>
+      );
+      expect(screen.getByTestId('view-only-notice')).toBeTruthy();
+      expect(screen.queryByTestId('save-to-vault-btn')).toBeNull();
+    });
+
+    it('fails closed when the workspace role is missing', async () => {
+      mockRole = undefined;
+      await render(
+        <QueryClientProvider client={queryClient}>
+          <IntakeReviewScreen {...defaultProps} />
+        </QueryClientProvider>
+      );
+      expect(screen.getByTestId('view-only-notice')).toBeTruthy();
+    });
   });
 
   describe('GuidedScanScreen', () => {
+    it('shows the view-only notice instead of the camera for Viewers', async () => {
+      mockRole = 'VIEWER';
+      await render(
+        <NavigationContainer>
+          <GuidedScanScreen navigation={mockNavigation} />
+        </NavigationContainer>
+      );
+      expect(screen.getByTestId('view-only-notice')).toBeTruthy();
+      expect(screen.queryByTestId('camera-shutter-btn')).toBeNull();
+    });
     it('renders viewfinder with hardware zoom controls and updates zoom state', async () => {
       render(
         <NavigationContainer>

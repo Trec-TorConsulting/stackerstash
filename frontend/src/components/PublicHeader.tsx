@@ -1,5 +1,5 @@
 import { ArrowRight, Check, Menu, Share2, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { SITE_ORIGIN } from "../data/marketingCatalog";
 import { BrandLogo } from "./BrandLogo";
@@ -15,6 +15,19 @@ export function PublicHeader() {
   const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [shareFeedback, setShareFeedback] = useState<string>("");
+  const feedbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (feedbackTimerRef.current) clearTimeout(feedbackTimerRef.current);
+    };
+  }, []);
+
+  function showShareFeedback(message: string) {
+    setShareFeedback(message);
+    if (feedbackTimerRef.current) clearTimeout(feedbackTimerRef.current);
+    feedbackTimerRef.current = setTimeout(() => setShareFeedback(""), 2500);
+  }
 
   useEffect(() => {
     setMobileOpen(false);
@@ -41,16 +54,22 @@ export function PublicHeader() {
           text: "Track coins, paper currency, Goldbacks, bullion bars, and graded slabs in Stacker Stash.",
           url: shareUrl,
         });
-        setShareFeedback("Shared");
+        showShareFeedback("Shared");
         return;
       } catch {
         // Fall through to clipboard copy when native share is dismissed/unavailable
       }
     }
     if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(shareUrl);
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        showShareFeedback("Link copied");
+        return;
+      } catch {
+        // Clipboard can be blocked (permissions / insecure context)
+      }
     }
-    setShareFeedback("Link copied");
+    showShareFeedback("Copy failed");
   }
 
   return (

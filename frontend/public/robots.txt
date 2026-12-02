@@ -5,6 +5,8 @@ Disallow: /api/
 Disallow: /super-admin/
 Disallow: /media/
 Disallow: /invite/
+Disallow: /login
+Disallow: /register
 Disallow: /settings
 Disallow: /admin
 Disallow: /collection

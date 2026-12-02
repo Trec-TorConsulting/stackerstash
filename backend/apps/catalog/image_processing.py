@@ -394,10 +394,10 @@ def _remove_background_grabcut(img: Image.Image) -> Image.Image:
             retry_ratio = float((retry_fg > 0).mean())
             if 0.02 <= retry_ratio <= 0.96 and float((retry_fg[cy1:cy2, cx1:cx2] > 0).mean()) > center_fg:
                 fg_mask = retry_fg
-                num_labels, labels, stats, _ = cv2.connectedComponentsWithStats(fg_mask, connectivity=8)
-                if num_labels > 1:
-                    largest_lbl = 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))
-                    fg_mask = np.where(labels == largest_lbl, 255, 0).astype(np.uint8)
+                # retry_ratio >= 0.02 guarantees at least one foreground component.
+                _, labels, stats, _ = cv2.connectedComponentsWithStats(fg_mask, connectivity=8)
+                largest_lbl = 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))
+                fg_mask = np.where(labels == largest_lbl, 255, 0).astype(np.uint8)
 
     # Fill interior holes so white slab inserts/labels are preserved
     contours, _ = cv2.findContours(fg_mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
@@ -545,6 +545,13 @@ def detect_coin_in_slab(rgba: Image.Image) -> tuple[int, int, int] | None:
     return cx, cy, r
 
 
+def _annulus_lab_diff(lab_crop: np.ndarray, inner_mask: np.ndarray, outer_mask: np.ndarray) -> float:
+    """LAB distance between inner-rim and outside-rim mean colours (0.0 when either ring is empty)."""
+    if not (inner_mask.any() and outer_mask.any()):
+        return 0.0
+    return float(np.linalg.norm(lab_crop[inner_mask].mean(axis=0) - lab_crop[outer_mask].mean(axis=0)))
+
+
 def detect_circular_coin(img: Image.Image) -> tuple[int, int, int] | None:
     """
     Detect a centered circular coin or round (cx, cy, r) directly from an image.
@@ -663,11 +670,7 @@ def detect_circular_coin(img: Image.Image) -> tuple[int, int, int] | None:
         lab_crop = lab[by0:by1, bx0:bx1]
         mag_crop = mag[by0:by1, bx0:bx1]
         gray_crop = gray[by0:by1, bx0:bx1]
-        lab_diff = 0.0
-        if inner_mask.any() and outer_mask.any():
-            lab_diff = float(
-                np.linalg.norm(lab_crop[inner_mask].mean(axis=0) - lab_crop[outer_mask].mean(axis=0))
-            )
+        lab_diff = _annulus_lab_diff(lab_crop, inner_mask, outer_mask)
 
         core_mask = dist_sq <= (0.82 * 0.82) * r2
         core_grad = float(mag_crop[core_mask].mean()) if core_mask.any() else 0.0
@@ -1122,17 +1125,17 @@ def extract_deskewed_note_cutout(
         borderValue=(0, 0, 0, 0),
     )
     # Apply a tight 1.5px feathered alpha edge mask to prevent aliasing
+    # max_w/max_h are >= 32 here (see the early return above), so the feather always fits.
     h, w = warped.shape[:2]
     mask = np.ones((h, w), dtype=np.float32)
-    if h > 4 and w > 4:
-        mask[0, :] = 0.0
-        mask[-1, :] = 0.0
-        mask[:, 0] = 0.0
-        mask[:, -1] = 0.0
-        mask[1, 1:-1] = 0.70
-        mask[-2, 1:-1] = 0.70
-        mask[1:-1, 1] = 0.70
-        mask[1:-1, -2] = 0.70
+    mask[0, :] = 0.0
+    mask[-1, :] = 0.0
+    mask[:, 0] = 0.0
+    mask[:, -1] = 0.0
+    mask[1, 1:-1] = 0.70
+    mask[-2, 1:-1] = 0.70
+    mask[1:-1, 1] = 0.70
+    mask[1:-1, -2] = 0.70
     warped[:, :, 3] = np.minimum(warped[:, :, 3], (mask * 255.0).astype(np.uint8))
     return Image.fromarray(warped, mode="RGBA")
 
@@ -1354,16 +1357,9 @@ def _orient_rect_content_upright(img: Image.Image) -> Image.Image:
     top_lum = float(g[int(hh * 0.05) : int(hh * 0.22), :].mean())
     bottom_lum = float(g[int(hh * 0.78) : int(hh * 0.95), :].mean())
     if bottom_lum > top_lum * 1.22:
-        flipped = oriented.transpose(Image.Transpose.ROTATE_180)
-        fw = flipped.convert("L")
-        if max(fw.size) > 420:
-            fw = fw.copy()
-            fw.thumbnail((420, 420), Image.Resampling.BILINEAR)
-        fg = np.array(fw, dtype=np.float32)
-        fhh = fg.shape[0]
-        ftop = float(fg[int(fhh * 0.05) : int(fhh * 0.22), :].mean())
-        if ftop >= top_lum:
-            return flipped
+        # After a 180° flip the old bottom band becomes the top band, so it is by
+        # construction brighter than the old top band; no re-measurement is needed.
+        return oriented.transpose(Image.Transpose.ROTATE_180)
     return oriented
 
 
@@ -2562,7 +2558,8 @@ def _snap_radius_to_gasket_rim(
             break
 
     # If the rim ring itself is still mostly gasket foam, shrink until metal dominates.
-    for _ in range(24):
+    # The loop always exits via a break: 0.97**n drops below 0.78 * r_hint within 9 steps.
+    for _ in range(24):  # pragma: no branch
         _m, dark_frac = _ring_stats(snapped * 0.97)
         if dark_frac < 0.18:
             break

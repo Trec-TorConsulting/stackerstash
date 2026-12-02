@@ -39,6 +39,11 @@ GOLDBACK_STATE_MATRIX: dict[str, dict[str, Any]] = {
 # ---------------------------------------------------------------------------
 # Deterministic Fancy Serial Number Detector & Scorer
 # ---------------------------------------------------------------------------
+def _bump_common(rarity: str, to: str) -> str:
+    """Upgrade only COMMON rarity; any rarer tier assigned earlier is preserved."""
+    return to if rarity == "COMMON" else rarity
+
+
 def _is_date_serial(digits: str) -> bool:
     """Check if 8 digits match MMDDYYYY or YYYYMMDD date format."""
     if len(digits) != 8:
@@ -123,8 +128,8 @@ def analyze_us_serial(serial_number: str) -> dict[str, Any]:
             rarity = "GRAIL"
         elif numeric_val <= 100 and rarity != "GRAIL":
             rarity = "ULTRA_RARE"
-        elif rarity == "COMMON":
-            rarity = "RARE"
+        else:
+            rarity = _bump_common(rarity, "RARE")
     # 4. High Serial (> 99999000)
     elif numeric_val > 99999000:
         patterns.append("HIGH_SERIAL")
@@ -135,16 +140,16 @@ def analyze_us_serial(serial_number: str) -> dict[str, Any]:
         if num_unique == 2:
             patterns.append("SUPER_RADAR")
             rarity = "ULTRA_RARE"
-        elif rarity == "COMMON":
-            rarity = "RARE"
+        else:
+            rarity = _bump_common(rarity, "RARE")
     # 6. Repeater (e.g. 12341234 or 12121212)
     if digits[:4] == digits[4:] and num_unique > 1:
         patterns.append("REPEATER")
         if digits[:2] * 4 == digits:
             patterns.append("SUPER_REPEATER")
             rarity = "ULTRA_RARE"
-        elif rarity == "COMMON":
-            rarity = "RARE"
+        else:
+            rarity = _bump_common(rarity, "RARE")
     # 7. Binary (exactly 2 unique digits)
     if num_unique == 2:
         patterns.append("BINARY")
@@ -174,8 +179,7 @@ def analyze_us_serial(serial_number: str) -> dict[str, Any]:
     # 11. Birthday / Date Serial
     if _is_date_serial(digits) and num_unique >= 4:
         patterns.append("BIRTHDAY")
-        if rarity == "COMMON":
-            rarity = "SCARCE"
+        rarity = _bump_common(rarity, "SCARCE")
     # 12. Star note
     if is_star:
         patterns.append("STAR_NOTE")

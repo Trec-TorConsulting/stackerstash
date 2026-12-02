@@ -43,6 +43,6 @@ class Command(BaseCommand):
         elif tier == "daily":
             res = run_daily_reference_sync(offline=offline)
             self.stdout.write(self.style.SUCCESS(f"Daily baselines sync complete: {res}"))
-        elif tier == "hourly":
+        else:  # "hourly" - argparse `choices` guarantees no other value reaches here
             res = run_hourly_market_sync()
             self.stdout.write(self.style.SUCCESS(f"Hourly benchmark complete: {res}"))

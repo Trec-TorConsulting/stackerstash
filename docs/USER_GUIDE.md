@@ -1,6 +1,6 @@
-# Stacker Stash User Guide & How-Tos
+# Stackers Stash User Guide & How-Tos
 
-Welcome to **Stacker Stash** — your self-hosted or SaaS vault for tracking coins, paper currency, bullion bars, rounds, and graded slabs.
+Welcome to **Stackers Stash** — your self-hosted or SaaS vault for tracking coins, paper currency, bullion bars, rounds, and graded slabs.
 
 ---
 
@@ -11,14 +11,15 @@ Welcome to **Stacker Stash** — your self-hosted or SaaS vault for tracking coi
 4. [Migrating from CoinSnap, Numista, PCGS/NGC, or Spreadsheets](#4-migrating-from-coinsnap-numista-pcgsngc-or-spreadsheets)
 5. [Organizing Storage Containers](#5-organizing-storage-containers)
 6. [Appraisals, Cert Verification & Insurance Reports](#6-appraisals-cert-verification--insurance-reports)
-7. [Multi-Vault Management, Shared Vaults & BYOK API Keys (Settings)](#7-multi-vault-management-account-security--byok-api-keys-settings)
-8. [Django Operator Admin Portal](#8-django-operator-admin-portal)
+7. [Multi-Vault Management, Shared Vaults & BYOK API Keys (Settings)](#7-multi-vault-management-shared-vaults--byok-api-keys-settings)
+8. [Operator Admin (`/super-admin/`) & Global Admin Portal (`/admin`)](#8-operator-admin-super-admin--global-admin-portal-admin)
 9. [Subscription Tiers, Billing & Dedicated Hosting](#9-subscription-tiers-billing--dedicated-hosting)
+10. [Stackers Stash Mobile App](#10-stackers-stash-mobile-app)
 
 ---
 
 ## 1. Quick Start: Creating Your Vault
-1. Open the Stacker Stash web app (`http://localhost:5173` in local dev, or `http://localhost:8080` via Docker Compose).
+1. Open the Stackers Stash web app (`http://localhost:5173` in local dev, or `http://localhost:8080` via Docker Compose).
 2. Click **Create Vault**, enter your email, password (8+ characters), and a workspace/vault name (e.g., `"Personal Stack"`).
 3. You are automatically signed into your isolated workspace.
 
@@ -29,7 +30,7 @@ Welcome to **Stacker Stash** — your self-hosted or SaaS vault for tracking coi
 - **Automatic & Manual Refresh**:
   - The Dashboard automatically refreshes live spot prices when opened and every **5 minutes** while open.
   - Click the **refresh icon** next to the **Live Spot** header at any time to fetch fresh quotes immediately and recalculate melt values across all bullion items.
-- **Note on Copper (`HG`)**: COMEX copper futures are quoted in USD/lb; Stacker Stash automatically converts them to USD/troy oz (`÷ 14.583333`) so 1 kg copper bars and 1 avdp oz copper rounds calculate accurate melt values.
+- **Note on Copper (`HG`)**: COMEX copper futures are quoted in USD/lb; Stackers Stash automatically converts them to USD/troy oz (`÷ 14.583333`) so 1 kg copper bars and 1 avdp oz copper rounds calculate accurate melt values.
 
 ---
 
@@ -43,6 +44,9 @@ Welcome to **Stacker Stash** — your self-hosted or SaaS vault for tracking coi
 4. **Option C — Upload Photos**: Click **Upload Obverse / Reverse** to upload existing images.
    - **Coins & Paper Notes** require both **Front (Obverse)** and **Back (Reverse)** photos before AI identification; Bars and Slabs accept a single photo.
    - Uploaded photos undergo deeper quality and authenticity checks (resolution, blur, exposure, EXIF software/AI/screenshot markers, and screen-moiré detection). If a photo is flagged, you can review the warning and either replace the photo or click **Proceed Anyway** (which records an `OVERRIDDEN` verification badge on the item).
+   - **Trading Cards**: Pick the **Trading Card** category to capture game, set, card number, and PSA/BGS/CGC/SGC grades; card prices come from PriceCharting, Pokémon TCG API, TCGplayer, or Collectr when you add those BYOK keys.
+   - **Goldbacks & Silverbacks**: Choose the **Goldback** currency type to select a denomination (`1/4`, `1/2`, `1`, `2`, `5`, `10`, `25`, `50`, or `100`) and state; weight and `.9999` purity are filled automatically so melt is computed from live gold spot (1 Goldback = 1/1000 ozt).
+   - **Local-First OCR**: Slab labels, cert numbers, and printed text are read with on-server RapidOCR first, so cert numbers and grades can be pre-filled before (or even without) a cloud Vision AI call. OCR results are cached per photo, and slow AI enrichment is deferred to a background queue for fast bulk intake.
 5. Click **Identify with AI** to auto-fill specs, metal, estimated raw grade, and market value, then click **Save Item to Vault**.
    - The **Item Details** section below photo capture starts collapsed by default and opens automatically once **Identify with AI** returns item details (you can also click **Item Details** anytime to expand it for manual entry).
    - Titles are automatically normalized for uniformity across your vault, and a background appraisal job starts immediately upon saving (you will see live appraisal progress on the item's detail page).
@@ -50,20 +54,20 @@ Welcome to **Stacker Stash** — your self-hosted or SaaS vault for tracking coi
 ---
 
 ## 4. Migrating from CoinSnap, Numista, PCGS/NGC, or Spreadsheets
-Stacker Stash includes an **Import / Migrate** wizard on the **Collection** page so you can bring existing collections over in seconds:
+Stackers Stash includes an **Import / Migrate** wizard on the **Collection** page so you can bring existing collections over in seconds:
 
 1. Export your collection as a **CSV** from your current platform:
    - **CoinSnap**: Use CoinSnap's *Export Collection (CSV via email)* feature.
    - **Numista**: Go to *My Coins -> Export -> CSV*.
    - **PCGS / NGC Set Registry**: Export inventory table to CSV.
    - **Excel / Google Sheets**: Save or download as `.csv`.
-2. In Stacker Stash, open **Collection** and click **Import / Migrate CSV**.
+2. In Stackers Stash, open **Collection** and click **Import / Migrate CSV**.
 3. Select your `.csv` file:
-   - Stacker Stash **auto-detects** the source format (`CoinSnap Export`, `Numista Export`, `PCGS / NGC Registry`, `Stacker Stash Native`, or `Custom Spreadsheet`).
+   - Stackers Stash **auto-detects** the source format (`CoinSnap Export`, `Numista Export`, `PCGS / NGC Registry`, `Stackers Stash Native`, or `Custom Spreadsheet`).
    - Review or adjust any **Column Mapping** dropdowns (or set columns to `— Skip —`).
    - Check the **Sample Preview** table to verify synthesized titles, metals, grades, and values.
    - *(Optional)* If your CSV contains image URLs (such as CoinSnap's `Obverse Image` / `Reverse Image`), keep **Download and attach photos** checked to import them best-effort.
-4. Click **Import Items**. Stacker Stash strips currency formatting (`$1,250.00`), normalizes metal/composition strings (`"90% Silver"` → `SILVER`, `"Copper-Nickel Clad"` → `NONE`), cleans up item titles for vault uniformity, and automatically queues throttled background appraisals for newly imported items.
+4. Click **Import Items**. Stackers Stash strips currency formatting (`$1,250.00`), normalizes metal/composition strings (`"90% Silver"` → `SILVER`, `"Copper-Nickel Clad"` → `NONE`), cleans up item titles for vault uniformity, and automatically queues throttled background appraisals for newly imported items.
 
 ---
 
@@ -74,7 +78,7 @@ Stacker Stash includes an **Import / Migrate** wizard on the **Collection** page
 
 ---
 
-## 6. Appraisals, Editing, Duplication & Offline Coin-Show Mode
+## 6. Appraisals, Cert Verification & Insurance Reports
 - **Item Editing, Duplication & Photo Management**: On any item's detail page, click **Edit Details** to update cost basis (`purchase_price`), sold tracking (`sold_price`/`sold_date`), bullion weight/purity, tags, or trading card specs; use **Duplicate Item** to clone specs (clearing `cert_number` and sold fields); upload labeled photos (`Obverse`, `Reverse`, `Slab Label`, `Assay`, `Receipt`) and remove individual photos after confirmation.
 - **Multi-Source Appraise Now**: On any item's detail page, click **Appraise Now** to run a non-blocking, concurrent appraisal pipeline:
   1. **Live Spot Melt Floor**: Immediately updates precious-metal melt value and ensures market value never drops below melt.
@@ -89,7 +93,7 @@ Stacker Stash includes an **Import / Migrate** wizard on the **Collection** page
 
 ---
 
-## 7. Multi-Vault Management, Account Security & BYOK API Keys (Settings)
+## 7. Multi-Vault Management, Shared Vaults & BYOK API Keys (Settings)
 - **Managing Multiple Vaults**: Use the **Vault Switcher** in the sidebar/header (or **My Vaults** in **Settings**) to create isolated vaults (e.g., *Personal Stack*, *IRA Bullion*, *Trading Cards*), switch active vaults, edit vault names/descriptions/currencies, set a **Default** vault, or delete non-final vaults safely. Each vault keeps its own items, containers, dashboard totals, exports, and slab cert uniqueness.
 - **Shared Vaults & Role-Based Collaboration**:
   - **Invite Collaborators**: As a vault **Owner**, open **Settings → Vault Sharing & Members** while your vault is active, enter the collaborator's email, pick a role, and click **Send Invite** (or copy/revoke pending invite links).
@@ -102,17 +106,23 @@ Stacker Stash includes an **Import / Migrate** wizard on the **Collection** page
 - **BYOK Inheritance & Per-Vault Overrides**: Configure Bring-Your-Own-Key API credentials encrypted at rest in **Settings**:
   - Keys saved on your **Default** vault are automatically inherited across secondary vaults (Vision AI, appraisals, deferred AI enrichment, and Ollama auto-sort).
   - Saving a key while a secondary vault is active creates a **Vault Override**; removing that override cleanly restores inheritance from your Default vault.
-- **Gemini API Key**: Enables Gemini Vision coin/banknote identification & AI valuation.
-- **Ollama URL / Model**: Self-hosted vision fallback (e.g., `http://localhost:11434`).
-- **PCGS Public API Token**: Enables automated PCGS Price Guide lookups by cert number.
-- **Greysheet API Key / Token**: Enables Greysheet CDN pricing lookups.
+- **Supported BYOK providers (all 18)**, each encrypted at rest and shown only as a masked hint:
+  - **Vision AI**: `GEMINI` (Gemini Vision, primary), `GROQ_API_KEY` (Groq free tier), `OPENROUTER_API_KEY` (OpenRouter free models), `OLLAMA_URL` + `OLLAMA_MODEL` (self-hosted Ollama vision fallback, e.g., `http://localhost:11434` — URLs are SSRF-validated).
+  - **Coin & paper pricing / specs**: `PCGS` (PCGS Public API token), `GREYSHEET_KEY` + `GREYSHEET_TOKEN` (Greysheet CDN), `NUMISTA_KEY`, `NUMISMEDIA_KEY` (NumisMedia FMV).
+  - **Marketplace comps**: `EBAY_CLIENT_ID` + `EBAY_CLIENT_SECRET` (eBay sold/active listings).
+  - **Trading cards**: `PRICECHARTING_API_KEY`, `PSA_API_TOKEN` (PSA cert lookups), `POKEMON_TCG_API_KEY`, `TCGPLAYER_CLIENT_ID` + `TCGPLAYER_CLIENT_SECRET`, `COLLECTR_API_KEY`.
 
 ---
 
-## 8. Django Operator Admin Portal
-The Django Admin portal is available at `/admin/` on the backend (`http://localhost:8000/admin/`).
+## 8. Operator Admin (`/super-admin/`) & Global Admin Portal (`/admin`)
+Stackers Stash has two distinct admin surfaces:
 
-There is no default admin password. To create an operator superuser:
+| Surface | URL | Who | Purpose |
+| :--- | :--- | :--- | :--- |
+| **Django Admin (operator)** | `/super-admin/` on the backend (`http://localhost:8000/super-admin/`) | Operator superusers | Raw database administration |
+| **Global Admin Portal (in-app)** | `/admin` in the web app (`http://localhost:8080/admin`) | Staff / superuser accounts (Global Admins) | Platform overview, users, and **Dedicated Servers** |
+
+There is no default admin password. To create an operator superuser for `/super-admin/`:
 ```bash
 cd backend
 .venv/bin/python manage.py createsuperuser
@@ -122,7 +132,7 @@ cd backend
 
 ## 9. Subscription Tiers, Billing & Dedicated Hosting
 
-Stacker Stash offers four transparent access plans while keeping **CSV import/export, BYOK AI, and Shared Vaults** enabled on every tier:
+Stackers Stash offers four transparent access plans while keeping **CSV import/export, BYOK AI, and Shared Vaults** enabled on every tier:
 
 | Plan | Monthly Price | Owned Vaults | Active Items | Hosting |
 | :--- | :--- | :--- | :--- | :--- |
@@ -139,4 +149,12 @@ Stacker Stash offers four transparent access plans while keeping **CSV import/ex
 - **Dedicated Server Provisioning (`$99.99/mo`)**: Subscribing to **Dedicated Server** automatically creates a tracking request (`REQUESTED` → `PROVISIONING` → `ACTIVE`). Once provisioned by a Global Admin in **Admin → Dedicated Servers**, an **Open Dedicated Server** link appears in your **Plan & Billing** panel.
 - **Self-Hosted Instances (`BILLING_ENFORCE_TIERS`)**: Self-hosted operators can set `BILLING_ENFORCE_TIERS=false` in `.env` to bypass plan paywalls (displayed in Settings as **Self-Hosted Mode (Unmetered)**).
 
+---
 
+## 10. Stackers Stash Mobile App
+The native **iOS & Android** app (`mobile/`, Expo SDK 58 / React Native) is a full collection client for the same backend and vaults:
+- **Sign in / register / accept invites**, with sessions stored in iOS Keychain / Android Keystore and automatic `X-Workspace-Id` vault switching.
+- **Guided camera** with coin, banknote/Goldback, slab/bar, trading-card, and flip reticles, soft-assist haptics, and two-sided Front/Back intake that merges identification results before anything is saved.
+- **Vault parity**: search/filter (Coins, Bullion, Currency, Cards), item detail with photo galleries and valuation breakdown, CSV import, containers, vault management (create, edit, default, delete), shared-vault roles, and Settings for BYOK keys and billing status.
+- **Offline-friendly**: an offline queue and cached queries keep the app usable at coin shows.
+- **Production API**: `https://stackerstash.com` (set under **Settings → Backend Server**). For local development use your Mac's LAN address, e.g. `http://192.168.1.xxx:8000`. See [`mobile/README.md`](../mobile/README.md) for build and test instructions.

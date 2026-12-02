@@ -191,7 +191,6 @@ export function SettingsPage({
           const tabs = Array.from(
             e.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')
           );
-          if (tabs.length === 0) return;
           const idx = tabs.indexOf(document.activeElement as HTMLButtonElement);
           if (idx === -1) return;
           e.preventDefault();

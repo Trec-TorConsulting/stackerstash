@@ -1,0 +1,67 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { ToastProvider } from "../components/ToastProvider";
+import * as apiModule from "../lib/api";
+import { CollectionPage } from "../pages/CollectionPage";
+import { makeItem } from "./collectionFixtures";
+
+// jsdom has no layout, so expose every row to exercise the virtualised render paths.
+vi.mock("@tanstack/react-virtual", () => ({
+  useVirtualizer: ({
+    count,
+    getScrollElement,
+    estimateSize,
+  }: {
+    count: number;
+    getScrollElement: () => unknown;
+    estimateSize: () => number;
+  }) => {
+    getScrollElement();
+    const rowSize = estimateSize();
+    return {
+    getTotalSize: () => count * rowSize,
+    getVirtualItems: () =>
+      Array.from({ length: count }, (_, index) => ({ index, key: index, start: index * 100, size: 100 })),
+    };
+  },
+}));
+
+afterEach(() => vi.restoreAllMocks());
+
+describe("CollectionPage virtualised views", () => {
+  it("renders large grids and tables through the virtualiser, wiring URL refresh on image errors", async () => {
+    const items = Array.from({ length: 45 }, (_, i) =>
+      makeItem(`v${i}`, { title: `Vitem ${i}`, primary_photo_url: i === 0 ? "https://cdn.example/v0.jpg" : null }),
+    );
+    const pageSpy = vi.spyOn(apiModule.api, "getItemsPage").mockResolvedValue({
+      items,
+      total_count: 45,
+      limit: 100,
+      offset: 0,
+      next_offset: null,
+      has_more: false,
+    });
+    vi.spyOn(apiModule.api, "getContainers").mockResolvedValue([]);
+    render(
+      <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+        <ToastProvider>
+          <MemoryRouter>
+            <CollectionPage
+              activeWorkspace={{ id: "ws", name: "W", slug: "w", default_currency: "USD", role: "OWNER" }}
+            />
+          </MemoryRouter>
+        </ToastProvider>
+      </QueryClientProvider>,
+    );
+    expect(await screen.findByText("Vitem 44")).toBeInTheDocument();
+    const calls = pageSpy.mock.calls.length;
+    fireEvent.error(screen.getByAltText("Vitem 0"));
+    await vi.waitFor(() => expect(pageSpy.mock.calls.length).toBeGreaterThan(calls));
+
+    fireEvent.click(screen.getByRole("button", { name: "Table view" }));
+    expect(await screen.findByText("Vitem 44")).toBeInTheDocument();
+    expect(screen.getAllByRole("row").length).toBeGreaterThan(40);
+  });
+});

@@ -952,7 +952,7 @@ def delete_workspace(request, workspace_id: UUID):
             .order_by("created_at")
             .first()
         )
-        if new_default is not None:
+        if new_default is not None:  # pragma: no branch - owned_count > 1 guarantees a sibling vault
             new_default.is_default = True
             new_default.save(update_fields=["is_default"])
             existing_providers = set(

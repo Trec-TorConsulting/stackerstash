@@ -9,7 +9,8 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { Link } from "react-router-dom";
-import { BrandLogo } from "../components/BrandLogo";
+import { GITHUB_RELEASES_URL, GITHUB_REPO_URL } from "../data/marketingCatalog";
+import { PublicHeader } from "../components/PublicHeader";
 import { SeoHead } from "../components/SeoHead";
 import { SiteFooter } from "../components/SiteFooter";
 
@@ -48,42 +49,33 @@ const TEASER_FEATURES = [
     icon: Coins,
     title: "Coins, Currency & Bullion",
     desc: "One unified vault for Morgan dollars, paper banknotes, 1 kg copper bars, Geiger silver slabs, rounds, and flips.",
-    badge: "Installable PWA",
+    badge: "iOS + Android + PWA",
   },
 ];
 
 const ROADMAP = [
-  { phase: "Phase 1", label: "Core Vault, Containers & Live Spot Engine", status: "Built in Dev" },
-  { phase: "Phase 2", label: "Vision AI Scanner & Multi-Platform CSV Wizard", status: "Built in Dev" },
-  { phase: "Phase 3", label: "Global Admin Portal, PWA & Public Launch", status: "In Progress" },
+  {
+    phase: "Shipped",
+    label: "Core Vault, Hierarchical Containers & Live 5-Metal Spot Engine",
+    status: "Live",
+  },
+  {
+    phase: "Shipped",
+    label: "Vision AI Scanner, RapidOCR Pre-Fill & Multi-Platform CSV Migration Wizard",
+    status: "Live",
+  },
+  {
+    phase: "Shipped",
+    label: "Shared RBAC Vaults, Global Admin Portal, Offline PWA & Native iOS / Android Apps",
+    status: "Live",
+  },
 ];
 
 export function ComingSoonPage() {
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
       <SeoHead pathname="/coming-soon" />
-      {/* Top Bar */}
-      <header className="border-b border-slate-800/80 bg-slate-950/80 backdrop-blur sticky top-0 z-30">
-        <div className="max-w-7xl mx-auto px-4 md:px-8 h-16 flex items-center justify-between">
-          <Link to="/">
-            <BrandLogo size="md" subtitle="Vault Platform" />
-          </Link>
-          <div className="flex items-center gap-3">
-            <Link
-              to="/marketing"
-              className="hidden sm:inline-flex text-xs font-medium text-slate-400 hover:text-slate-100 transition"
-            >
-              Preview Landing Page
-            </Link>
-            <Link
-              to="/login"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25 text-xs font-semibold transition"
-            >
-              Operator / Early Access <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          </div>
-        </div>
-      </header>
+      <PublicHeader />
 
       <main id="main-content" className="flex-1">
         {/* Hero */}
@@ -92,7 +84,7 @@ export function ComingSoonPage() {
           <div className="max-w-5xl mx-auto px-4 md:px-8 py-16 md:py-24 text-center relative">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-semibold mb-6">
               <Sparkles className="h-3.5 w-3.5" />
-              In Active Development — Launching Soon on stackerstash.com
+              Live on stackerstash.com — Roadmap &amp; Changelog
             </div>
             <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-slate-50 leading-tight">
               Your Entire Stack,{" "}
@@ -122,12 +114,12 @@ export function ComingSoonPage() {
               </Link>
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-xs text-slate-500">
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-xs text-slate-400">
               <span>Zero ads</span>
               <span>•</span>
               <span>Encrypted BYOK API keys</span>
               <span>•</span>
-              <span>Desktop &amp; Mobile PWA</span>
+              <span>Native iOS &amp; Android + Web PWA</span>
             </div>
           </div>
         </section>
@@ -136,10 +128,10 @@ export function ComingSoonPage() {
         <section className="max-w-7xl mx-auto px-4 md:px-8 py-14 md:py-20">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-slate-100">
-              What&apos;s Coming to Your Vault
+              What&apos;s Live in Your Vault
             </h2>
             <p className="mt-2 text-sm text-slate-400">
-              Built from the ground up to replace messy spreadsheets and fragmented grading apps.
+              Shipped and available today to replace messy spreadsheets and fragmented grading apps.
             </p>
           </div>
 
@@ -168,7 +160,7 @@ export function ComingSoonPage() {
         <section className="border-t border-slate-800/80 bg-slate-900/40">
           <div className="max-w-5xl mx-auto px-4 md:px-8 py-12">
             <h3 className="text-sm font-semibold uppercase tracking-wider text-amber-400 mb-6 text-center">
-              Launch Roadmap
+              Roadmap &amp; Changelog
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {ROADMAP.map((item) => (
@@ -183,6 +175,33 @@ export function ComingSoonPage() {
                   <div className="mt-3 text-xs text-slate-400">{item.status}</div>
                 </div>
               ))}
+            </div>
+
+            <div className="mt-8 rounded-xl bg-slate-900 border border-slate-800 p-5">
+              <div className="text-xs font-bold uppercase tracking-wider text-amber-400">
+                What&apos;s next
+              </div>
+              <p className="mt-2 text-sm text-slate-300">
+                Upcoming work and every shipped release are tracked publicly on GitHub.
+              </p>
+              <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold">
+                <a
+                  href={GITHUB_RELEASES_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-amber-400 hover:text-amber-300"
+                >
+                  Full changelog on GitHub releases →
+                </a>
+                <a
+                  href={GITHUB_REPO_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-amber-400 hover:text-amber-300"
+                >
+                  Follow development on GitHub →
+                </a>
+              </div>
             </div>
           </div>
         </section>

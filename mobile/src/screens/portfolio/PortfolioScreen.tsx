@@ -93,6 +93,9 @@ export const PortfolioScreen: React.FC = () => {
           style={styles.refreshButton}
           onPress={() => refreshSpotsMutation.mutate()}
           disabled={refreshSpotsMutation.isPending}
+          accessibilityRole="button"
+          accessibilityLabel="Refresh spot prices"
+          accessibilityState={{ disabled: refreshSpotsMutation.isPending, busy: refreshSpotsMutation.isPending }}
         >
           <RefreshCw
             color="#F59E0B"
@@ -216,7 +219,7 @@ const styles = StyleSheet.create({
     borderTopColor: '#1E293B',
   },
   heroSubLabel: {
-    color: '#64748B',
+    color: '#94A3B8',
     fontSize: 12,
     marginBottom: 2,
   },
@@ -238,7 +241,10 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
   },
   refreshButton: {
-    padding: 6,
+    minWidth: 44,
+    minHeight: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   spotsGrid: {
     flexDirection: 'row',
@@ -295,7 +301,7 @@ const styles = StyleSheet.create({
     marginBottom: 2,
   },
   breakdownCount: {
-    color: '#64748B',
+    color: '#94A3B8',
     fontSize: 12,
   },
   breakdownValues: {

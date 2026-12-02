@@ -32,13 +32,14 @@ export function medianByteHistogram(values: ArrayLike<number>): number {
 
   const target = len >> 1;
   let count = 0;
-  for (let bin = 0; bin < 256; bin++) {
+  // The cumulative count reaches `len > target` by the last bin, so 255 is the fallback.
+  for (let bin = 0; bin < 255; bin++) {
     count += hist[bin];
     if (count > target) {
       return bin;
     }
   }
-  return 0;
+  return 255;
 }
 
 export function dilateMask(

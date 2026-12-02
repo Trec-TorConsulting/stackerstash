@@ -41,9 +41,9 @@ describe("Public pages & Global Admin Portal", () => {
         <ComingSoonPage />
       </MemoryRouter>
     );
-    expect(screen.getByText(/Launching Soon on stackerstash.com/i)).toBeInTheDocument();
+    expect(screen.getByText(/Live on stackerstash.com/i)).toBeInTheDocument();
     expect(screen.getByText("AI Vision Identification")).toBeInTheDocument();
-    expect(screen.getByText(/Operator \/ Early Access/i)).toBeInTheDocument();
+    expect(screen.getAllByRole("link", { name: /Vault Sign In/i }).length).toBeGreaterThanOrEqual(1);
   });
 
   it("renders MarketingPage with hero and vault tiers", () => {

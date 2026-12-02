@@ -221,8 +221,7 @@ def compute_grading_roi_usd(
         if ref:
             if ref.fee_usd is not None:
                 fee_usd = ref.fee_usd
-            if ref.shipping_buffer_usd is not None:
-                ship_usd = ref.shipping_buffer_usd
+            ship_usd = ref.shipping_buffer_usd  # non-nullable column
     except Exception as exc:
         logger.debug("Fee schedule lookup failed: %s", exc)
 

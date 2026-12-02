@@ -18,14 +18,14 @@ describe("Specifications Page & Stub Resolution", () => {
 
     expect(screen.getByText("Technical Specifications")).toBeInTheDocument();
     expect(screen.getByPlaceholderText(/Search Sheldon grades/i)).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /13 Grading Services & Slabs/i })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Numismatics & Strikes/i })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Banknotes & Goldbacks/i })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Bullion & Spot Math/i })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Trading Cards \(1–10\)/i })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Valuation & AI Pipeline/i })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Interactive Calculators & FAQ/i })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /All Specifications/i })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: /13 Grading Services & Slabs/i })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: /Numismatics & Strikes/i })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: /Banknotes & Goldbacks/i })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: /Bullion & Spot Math/i })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: /Trading Cards \(1–10\)/i })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: /Valuation & AI Pipeline/i })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: /Interactive Calculators & FAQ/i })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: /All Specifications/i })).toBeInTheDocument();
 
     // Verify services table present on default tab
     expect(screen.getByText("Professional Coin Grading Service")).toBeInTheDocument();
@@ -41,7 +41,7 @@ describe("Specifications Page & Stub Resolution", () => {
     );
 
     // Switch to numismatics tab
-    fireEvent.click(screen.getByRole("button", { name: /Numismatics & Strikes/i }));
+    fireEvent.click(screen.getByRole("tab", { name: /Numismatics & Strikes/i }));
 
     const searchInput = screen.getByPlaceholderText(/Search Sheldon grades/i);
     fireEvent.change(searchInput, { target: { value: "DMPL" } });
@@ -66,35 +66,35 @@ describe("Specifications Page & Stub Resolution", () => {
     );
 
     // Switch to Bullion tab
-    fireEvent.click(screen.getByRole("button", { name: /Bullion & Spot Math/i }));
+    fireEvent.click(screen.getByRole("tab", { name: /Bullion & Spot Math/i }));
     expect(screen.getByText("Authoritative Mass Conversion Constants (NIST Standard)")).toBeInTheDocument();
     expect(screen.getByText("31.1034768 grams")).toBeInTheDocument();
     expect(screen.getByText("Live Scrap Melt Floor Calculator")).toBeInTheDocument();
 
     // Switch to Banknotes tab
-    fireEvent.click(screen.getByRole("button", { name: /Banknotes & Goldbacks/i }));
+    fireEvent.click(screen.getByRole("tab", { name: /Banknotes & Goldbacks/i }));
     expect(screen.getByText("Fancy Serial Number Recognition Patterns")).toBeInTheDocument();
     expect(screen.getByText("Goldback Fractional Aurum Standard")).toBeInTheDocument();
     expect(screen.getByText("1 Goldback")).toBeInTheDocument();
 
     // Switch to Cards tab
-    fireEvent.click(screen.getByRole("button", { name: /Trading Cards \(1–10\)/i }));
+    fireEvent.click(screen.getByRole("tab", { name: /Trading Cards \(1–10\)/i }));
     expect(screen.getByText(/Trading & Sports Card 1–10 Grading Scale/i)).toBeInTheDocument();
     expect(screen.getByText("55/45 to 60/40 front, 75/25 back")).toBeInTheDocument();
 
     // Switch to Architecture tab
-    fireEvent.click(screen.getByRole("button", { name: /Valuation & AI Pipeline/i }));
+    fireEvent.click(screen.getByRole("tab", { name: /Valuation & AI Pipeline/i }));
     expect(screen.getByText("Multi-Source Valuation Pillars")).toBeInTheDocument();
     expect(screen.getByText("Tiered Cascading Comps")).toBeInTheDocument();
     expect(screen.getByText("Camera Reticle & Intake Pipeline")).toBeInTheDocument();
 
     // Switch to Tools tab
-    fireEvent.click(screen.getByRole("button", { name: /Interactive Calculators & FAQ/i }));
+    fireEvent.click(screen.getByRole("tab", { name: /Interactive Calculators & FAQ/i }));
     expect(screen.getByText("Grading ROI & Break-Even Simulator")).toBeInTheDocument();
     expect(screen.getByText("Specifications & Standards Knowledge Base")).toBeInTheDocument();
 
     // Switch to All Specifications tab
-    fireEvent.click(screen.getByRole("button", { name: /All Specifications/i }));
+    fireEvent.click(screen.getByRole("tab", { name: /All Specifications/i }));
     expect(screen.getByText("13 Supported Third-Party Grading Authorities")).toBeInTheDocument();
   });
 
@@ -105,7 +105,7 @@ describe("Specifications Page & Stub Resolution", () => {
       </MemoryRouter>
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /Numismatics & Strikes/i }));
+    fireEvent.click(screen.getByRole("tab", { name: /Numismatics & Strikes/i }));
 
     // Mint State is expanded by default (grade MS-70 is visible)
     expect(screen.getByText("Mint State 70 (Perfect)")).toBeInTheDocument();

@@ -19,16 +19,29 @@ export const GRADING_TIERS: GradingServiceTier[] = [
   { id: "cgc-cards", name: "CGC Cards Bulk ($15 fee + $8 ins/ship)", fee: 23, estimatedTurnaround: "15 business days" },
 ];
 
+export const CUSTOM_FEE_TIER_ID = "custom";
+
 export function GradingRoiCard() {
   const [rawCost, setRawCost] = useState<string>("120");
   const [selectedTierId, setSelectedTierId] = useState<string>("pcgs-economy");
   const [projectedSlabValue, setProjectedSlabValue] = useState<string>("240");
+  const [customFee, setCustomFee] = useState<string>("50");
 
   const rawCostId = useId();
   const tierSelectId = useId();
   const slabValueId = useId();
+  const customFeeId = useId();
 
-  const tier = GRADING_TIERS.find((t) => t.id === selectedTierId) ?? GRADING_TIERS[0];
+  const isCustomFee = selectedTierId === CUSTOM_FEE_TIER_ID;
+  const presetTier = GRADING_TIERS.find((t) => t.id === selectedTierId) ?? GRADING_TIERS[0];
+  const tier: GradingServiceTier = isCustomFee
+    ? {
+        id: CUSTOM_FEE_TIER_ID,
+        name: "Custom Fee",
+        fee: Math.max(0, Number.parseFloat(customFee) || 0),
+        estimatedTurnaround: "Varies by service",
+      }
+    : presetTier;
 
   const parsedRawCost = Math.max(0, Number.parseFloat(rawCost) || 0);
   const parsedSlabValue = Math.max(0, Number.parseFloat(projectedSlabValue) || 0);
@@ -55,7 +68,7 @@ export function GradingRoiCard() {
         </div>
 
         <div className="flex items-center gap-2 self-start sm:self-auto px-3 py-1 rounded-lg bg-slate-950 border border-slate-800 text-xs font-mono">
-          <span className="text-slate-500">Break-Even Value:</span>
+          <span className="text-slate-400">Break-Even Value:</span>
           <span className="text-sky-300 font-semibold">${totalCostBasis.toFixed(2)}</span>
         </div>
       </div>
@@ -93,7 +106,24 @@ export function GradingRoiCard() {
                 {t.name}
               </option>
             ))}
+            <option value={CUSTOM_FEE_TIER_ID}>Custom Fee (enter your own)</option>
           </select>
+          {isCustomFee && (
+            <div className="mt-2">
+              <label htmlFor={customFeeId} className="block text-xs font-medium text-slate-400 mb-1.5">
+                Custom Total Grading Fee ($)
+              </label>
+              <input
+                id={customFeeId}
+                type="number"
+                min="0"
+                step="any"
+                value={customFee}
+                onChange={(e) => setCustomFee(e.target.value)}
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm font-mono text-slate-200 focus:outline-none focus:border-sky-500/60"
+              />
+            </div>
+          )}
         </div>
 
         {/* Projected Slab Value */}
@@ -116,15 +146,15 @@ export function GradingRoiCard() {
       {/* Simulator Metrics Dashboard */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
         <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
-          <span className="text-[11px] text-slate-500 block uppercase font-medium">Total Cost Basis</span>
+          <span className="text-[11px] text-slate-400 block uppercase font-medium">Total Cost Basis</span>
           <span className="text-base font-bold text-slate-200 font-mono">${totalCostBasis.toFixed(2)}</span>
-          <div className="text-[10px] text-slate-500">Raw ${parsedRawCost.toFixed(2)} + Fee ${tier.fee}</div>
+          <div className="text-[10px] text-slate-400">Raw ${parsedRawCost.toFixed(2)} + Fee ${tier.fee.toFixed(2)}</div>
         </div>
 
         <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
-          <span className="text-[11px] text-slate-500 block uppercase font-medium">Estimated Turnaround</span>
+          <span className="text-[11px] text-slate-400 block uppercase font-medium">Estimated Turnaround</span>
           <span className="text-base font-bold text-slate-200">{tier.estimatedTurnaround}</span>
-          <div className="text-[10px] text-slate-500">Business days queue</div>
+          <div className="text-[10px] text-slate-400">Business days queue</div>
         </div>
 
         <div

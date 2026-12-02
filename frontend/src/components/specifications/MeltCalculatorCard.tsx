@@ -1,4 +1,4 @@
-import { useState, useId } from "react";
+import { useEffect, useId, useState } from "react";
 import { Flame, Calculator } from "lucide-react";
 
 export interface MeltMetalOption {
@@ -73,6 +73,28 @@ export const MELT_METALS: MeltMetalOption[] = [
 ];
 
 const GRAMS_PER_TROY_OZ = 31.1034768;
+/** 1 lb avoirdupois = 453.59237 g exactly (≈ 14.583333 oz t). */
+const GRAMS_PER_AVDP_POUND = 453.59237;
+
+type MassUnit = "ozt" | "grams" | "lb";
+
+const UNIT_OPTIONS: { id: MassUnit; label: string }[] = [
+  { id: "ozt", label: "Troy Ounce (oz t)" },
+  { id: "grams", label: "Grams (g)" },
+  { id: "lb", label: "Pound (lb avdp)" },
+];
+
+function gramsPerUnit(unit: MassUnit): number {
+  if (unit === "ozt") return GRAMS_PER_TROY_OZ;
+  if (unit === "lb") return GRAMS_PER_AVDP_POUND;
+  return 1;
+}
+
+/** Sub-$10 rates (e.g. copper at $0.288/oz t) need 3 decimals to avoid collapsing to $0.29. */
+export function formatSpotRate(rate: number): string {
+  const digits = rate < 10 ? 3 : 2;
+  return rate.toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+}
 
 interface MeltCalculatorCardProps {
   initialMetal?: string;
@@ -82,26 +104,33 @@ interface MeltCalculatorCardProps {
 export function MeltCalculatorCard({ initialMetal = "GOLD", spotPrices }: MeltCalculatorCardProps) {
   const [selectedMetalKey, setSelectedMetalKey] = useState<string>(initialMetal);
   const [quantity, setQuantity] = useState<string>("1");
-  const [unit, setUnit] = useState<"ozt" | "grams">("ozt");
+  const [unit, setUnit] = useState<MassUnit>("ozt");
 
   const metal = MELT_METALS.find((m) => m.key === selectedMetalKey || m.symbol === selectedMetalKey) ?? MELT_METALS[0];
   const [purityFactor, setPurityFactor] = useState<number>(metal.purities[0].factor);
 
+  // Keep the calculator in sync when the parent changes the requested metal.
+  useEffect(() => {
+    const next = MELT_METALS.find((m) => m.key === initialMetal || m.symbol === initialMetal) ?? MELT_METALS[0];
+    setSelectedMetalKey(initialMetal);
+    setPurityFactor(next.purities[0].factor);
+  }, [initialMetal]);
+
   const metalSelectId = useId();
   const puritySelectId = useId();
   const quantityInputId = useId();
-  const unitSelectId = useId();
+  const unitLabelId = useId();
 
   // Active spot price from props or defaults
-  const resolvedSpotRate =
-    spotPrices && spotPrices[metal.key] && !Number.isNaN(Number(spotPrices[metal.key]))
-      ? Number(spotPrices[metal.key])
-      : metal.defaultSpotPerOz;
+  const hasLiveSpot = Boolean(
+    spotPrices && spotPrices[metal.key] && !Number.isNaN(Number(spotPrices[metal.key])),
+  );
+  const resolvedSpotRate = hasLiveSpot ? Number(spotPrices?.[metal.key]) : metal.defaultSpotPerOz;
 
   const numQuantity = Math.max(0, Number.parseFloat(quantity) || 0);
 
   // Convert to troy ounces
-  const grossTroyOz = unit === "ozt" ? numQuantity : numQuantity / GRAMS_PER_TROY_OZ;
+  const grossTroyOz = (numQuantity * gramsPerUnit(unit)) / GRAMS_PER_TROY_OZ;
   const fineTroyOz = grossTroyOz * purityFactor;
   const fineGrams = fineTroyOz * GRAMS_PER_TROY_OZ;
   const totalMeltValue = fineTroyOz * resolvedSpotRate;
@@ -124,16 +153,22 @@ export function MeltCalculatorCard({ initialMetal = "GOLD", spotPrices }: MeltCa
               Live Scrap Melt Floor Calculator
             </h3>
             <p className="text-xs text-slate-400">
-              Compute exact precious metal scrap value based on physical purity and live spot markets.
+              Compute exact scrap value from physical purity and spot rates (supplied live quotes, or the labeled benchmark reference rate).
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-2 self-start sm:self-auto px-3 py-1 rounded-lg bg-slate-950 border border-slate-800 text-xs font-mono">
-          <span className="text-slate-500">Benchmark Spot:</span>
-          <span className="text-amber-300 font-semibold">
-            ${resolvedSpotRate.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}/oz t
+          <span
+            className={`px-1.5 py-0.5 rounded text-[10px] font-sans font-semibold uppercase tracking-wide border ${
+              hasLiveSpot
+                ? "bg-emerald-500/10 text-emerald-300 border-emerald-500/30"
+                : "bg-slate-800 text-slate-300 border-slate-700"
+            }`}
+          >
+            {hasLiveSpot ? "Live Spot" : "Benchmark Reference Rate"}
           </span>
+          <span className="text-amber-300 font-semibold">${formatSpotRate(resolvedSpotRate)}/oz t</span>
         </div>
       </div>
 
@@ -194,32 +229,25 @@ export function MeltCalculatorCard({ initialMetal = "GOLD", spotPrices }: MeltCa
 
         {/* Unit Selector */}
         <div>
-          <label htmlFor={unitSelectId} className="block text-xs font-medium text-slate-400 mb-1.5">
+          <span id={unitLabelId} className="block text-xs font-medium text-slate-400 mb-1.5">
             Unit of Measure
-          </label>
-          <div className="flex gap-2">
-            <button
-              type="button"
-              onClick={() => setUnit("ozt")}
-              className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-semibold border transition ${
-                unit === "ozt"
-                  ? "bg-amber-500 text-slate-950 border-amber-400"
-                  : "bg-slate-950 text-slate-400 border-slate-800 hover:border-slate-700"
-              }`}
-            >
-              Troy Ounce (oz t)
-            </button>
-            <button
-              type="button"
-              onClick={() => setUnit("grams")}
-              className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-semibold border transition ${
-                unit === "grams"
-                  ? "bg-amber-500 text-slate-950 border-amber-400"
-                  : "bg-slate-950 text-slate-400 border-slate-800 hover:border-slate-700"
-              }`}
-            >
-              Grams (g)
-            </button>
+          </span>
+          <div role="group" aria-labelledby={unitLabelId} className="flex gap-2">
+            {UNIT_OPTIONS.map((option) => (
+              <button
+                key={option.id}
+                type="button"
+                aria-pressed={unit === option.id}
+                onClick={() => setUnit(option.id)}
+                className={`flex-1 py-2.5 px-2 rounded-xl text-xs font-semibold border transition ${
+                  unit === option.id
+                    ? "bg-amber-500 text-slate-950 border-amber-400"
+                    : "bg-slate-950 text-slate-400 border-slate-800 hover:border-slate-700"
+                }`}
+              >
+                {option.label}
+              </button>
+            ))}
           </div>
         </div>
       </div>

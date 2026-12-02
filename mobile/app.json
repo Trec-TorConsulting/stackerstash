@@ -48,7 +48,9 @@
           "photosPermission": "Allow Stackers Stash to select collectible images from your library.",
           "microphonePermission": false
         }
-      ]
+      ],
+      "@sentry/react-native",
+      "expo-sharing"
     ]
   }
 }

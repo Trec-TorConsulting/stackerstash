@@ -1,11 +1,22 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { View, ActivityIndicator, StyleSheet } from 'react-native';
-import { NavigationContainer } from '@react-navigation/native';
+import {
+  NavigationContainer,
+  createNavigationContainerRef,
+  type LinkingOptions,
+} from '@react-navigation/native';
+import { SafeAreaInsetsContext, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { useAuth } from '../context/AuthContext';
 import { LoginScreen } from '../screens/auth/LoginScreen';
 import { RegisterScreen } from '../screens/auth/RegisterScreen';
+import { InviteAcceptScreen } from '../screens/auth/InviteAcceptScreen';
+import { ContainersScreen } from '../screens/vault/ContainersScreen';
+import { ErrorBoundary } from '../components/ErrorBoundary';
+import { OfflineBanner, useOfflineBannerVisible } from '../components/OfflineBanner';
+import { OfflineSyncManager } from '../components/OfflineSyncManager';
+import { getPendingInviteToken, setPendingInviteToken } from '../services/storage';
 import { VaultHomeScreen } from '../screens/vault/VaultHomeScreen';
 import { ItemDetailScreen } from '../screens/vault/ItemDetailScreen';
 import { ImportCsvScreen } from '../screens/vault/ImportCsvScreen';
@@ -16,6 +27,17 @@ import { SettingsScreen } from '../screens/settings/SettingsScreen';
 import { Shield, Camera, PieChart, Settings } from 'lucide-react-native';
 
 const Stack = createNativeStackNavigator();
+export const navigationRef = createNavigationContainerRef<any>();
+
+/** `stackerstash://invite/:token` (and https://stackerstash.com/invite/:token) -> InviteAcceptScreen */
+export const linking: LinkingOptions<any> = {
+  prefixes: ['stackerstash://', 'https://stackerstash.com'],
+  config: {
+    screens: {
+      InviteAccept: 'invite/:token',
+    },
+  },
+};
 const Tab = createBottomTabNavigator();
 const VaultStackNav = createNativeStackNavigator();
 const ScanStackNav = createNativeStackNavigator();
@@ -38,6 +60,11 @@ function VaultStack() {
         name="ItemDetail"
         component={ItemDetailScreen}
         options={{ title: 'Collectible Details' }}
+      />
+      <VaultStackNav.Screen
+        name="Containers"
+        component={ContainersScreen}
+        options={{ title: 'Storage Containers' }}
       />
       <VaultStackNav.Screen
         name="ImportCsv"
@@ -72,18 +99,19 @@ function ScanStack() {
 }
 
 function MainTabs() {
+  const insets = useSafeAreaInsets();
   return (
     <Tab.Navigator
       screenOptions={{
         tabBarStyle: {
           backgroundColor: '#0B0F19',
           borderTopColor: '#1E293B',
-          height: 60,
-          paddingBottom: 8,
+          minHeight: 60,
+          paddingBottom: Math.max(insets.bottom, 8),
           paddingTop: 6,
         },
         tabBarActiveTintColor: '#F59E0B',
-        tabBarInactiveTintColor: '#64748B',
+        tabBarInactiveTintColor: '#94A3B8',
         headerStyle: { backgroundColor: '#0B0F19' },
         headerTintColor: '#F8FAFC',
         headerTitleStyle: { fontWeight: '700' },
@@ -137,8 +165,20 @@ function MainTabs() {
   );
 }
 
-export const RootNavigator: React.FC = () => {
+const RootNavigatorInner: React.FC = () => {
   const { user, isLoading } = useAuth();
+  const bannerVisible = useOfflineBannerVisible();
+  const insets = useSafeAreaInsets();
+
+  // After signing in from an invite deep link, return to the pending invitation.
+  useEffect(() => {
+    if (!user) return;
+    const pending = getPendingInviteToken();
+    if (pending && navigationRef.isReady()) {
+      setPendingInviteToken(null);
+      navigationRef.navigate('InviteAccept', { token: pending });
+    }
+  }, [user]);
 
   if (isLoading) {
     return (
@@ -149,22 +189,51 @@ export const RootNavigator: React.FC = () => {
   }
 
   return (
-    <NavigationContainer>
-      <Stack.Navigator screenOptions={{ headerShown: false }}>
-        {user ? (
-          <Stack.Screen name="Main" component={MainTabs} />
-        ) : (
-          <>
-            <Stack.Screen name="Login" component={LoginScreen} />
-            <Stack.Screen name="Register" component={RegisterScreen} />
-          </>
-        )}
-      </Stack.Navigator>
-    </NavigationContainer>
+    <View style={styles.root}>
+      {user ? <OfflineSyncManager /> : null}
+      <OfflineBanner />
+      <SafeAreaInsetsContext.Provider
+        value={bannerVisible ? { ...insets, top: 0 } : insets}
+      >
+        <NavigationContainer ref={navigationRef} linking={linking}>
+          <Stack.Navigator screenOptions={{ headerShown: false }}>
+            {user ? (
+              <Stack.Screen name="Main" component={MainTabs} />
+            ) : (
+              <>
+                <Stack.Screen name="Login" component={LoginScreen} />
+                <Stack.Screen name="Register" component={RegisterScreen} />
+              </>
+            )}
+            <Stack.Screen
+              name="InviteAccept"
+              component={InviteAcceptScreen}
+              options={{
+                headerShown: true,
+                title: 'Vault Invitation',
+                headerStyle: { backgroundColor: '#0B0F19' },
+                headerTintColor: '#F8FAFC',
+                headerTitleStyle: { fontWeight: '700' },
+              }}
+            />
+          </Stack.Navigator>
+        </NavigationContainer>
+      </SafeAreaInsetsContext.Provider>
+    </View>
   );
 };
 
+export const RootNavigator: React.FC = () => (
+  <ErrorBoundary>
+    <RootNavigatorInner />
+  </ErrorBoundary>
+);
+
 const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+    backgroundColor: '#0B0F19',
+  },
   loadingContainer: {
     flex: 1,
     backgroundColor: '#0B0F19',

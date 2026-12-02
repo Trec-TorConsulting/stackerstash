@@ -7,6 +7,7 @@ import {
   setOnUnauthorizedHandler,
 } from '../services/api';
 import { queryClient } from '../services/queryClient';
+import { clearPersistedQueryCache } from '../services/cachePersistence';
 import {
   initStorage,
   getAuthToken,
@@ -62,6 +63,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setOnUnauthorizedHandler(() => {
       queryClient.cancelQueries();
       queryClient.clear();
+      void clearPersistedQueryCache();
       setUser(null);
       setCurrentWorkspace(null);
       setWorkspaces([]);
@@ -111,6 +113,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const logout = async () => {
     queryClient.cancelQueries();
     queryClient.clear();
+    await clearPersistedQueryCache();
     await cleanupAllTempFiles();
     await setAuthToken(null);
     await setActiveWorkspaceId(null);

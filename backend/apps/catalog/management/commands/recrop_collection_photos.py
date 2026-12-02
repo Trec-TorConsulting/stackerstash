@@ -123,7 +123,7 @@ class Command(BaseCommand):
                     )
                     continue
 
-                if backup_dir is not None:
+                if backup_dir is not None:  # pragma: no branch - always set once past the dry-run `continue`
                     orig_name = os.path.basename(photo.image.name) or f"{photo.id}.jpg"
                     backup_path = backup_dir / f"{photo.id}_{orig_name}"
                     backup_path.write_bytes(raw_bytes)

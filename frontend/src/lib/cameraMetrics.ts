@@ -60,15 +60,6 @@ const GLARE_LUMA_THRESHOLD = 246;
 const GLARE_RATIO_THRESHOLD = 0.30;
 const DEFAULT_VIEWFINDER_ASPECT = 4 / 3;
 
-function sortedPercentile(values: number[], q: number): number {
-  if (q === 0.5 && values.length > 0) {
-    return medianByteHistogram(values);
-  }
-  const sorted = [...values].sort((a, b) => a - b);
-  const idx = Math.min(sorted.length - 1, Math.max(0, Math.floor(sorted.length * q)));
-  return sorted[idx];
-}
-
 const fillHoles2D = fillMaskHoles;
 const labelComponents2D = extractComponents2D;
 
@@ -124,9 +115,9 @@ export function detectSubjectBox(
     }
   }
 
-  const bgLuma = sortedPercentile(borderLumas, 0.5);
+  const bgLuma = medianByteHistogram(borderLumas);
   const lumaDevs = borderLumas.map((v) => Math.abs(v - bgLuma));
-  const bgLumaSpread = sortedPercentile(lumaDevs, 0.5);
+  const bgLumaSpread = medianByteHistogram(lumaDevs);
   const lumaThreshold = Math.min(48, Math.max(12, bgLumaSpread * 2.2 + 8));
 
   let bgR = bgLuma;
@@ -134,13 +125,13 @@ export function detectSubjectBox(
   let bgB = bgLuma;
   let colorThreshold = 42;
   if (hasRgba) {
-    bgR = sortedPercentile(borderRs, 0.5);
-    bgG = sortedPercentile(borderGs, 0.5);
-    bgB = sortedPercentile(borderBs, 0.5);
+    bgR = medianByteHistogram(borderRs);
+    bgG = medianByteHistogram(borderGs);
+    bgB = medianByteHistogram(borderBs);
     const colorDevs = borderRs.map(
       (r, i) => Math.abs(r - bgR) + Math.abs(borderGs[i] - bgG) + Math.abs(borderBs[i] - bgB),
     );
-    const bgColorSpread = sortedPercentile(colorDevs, 0.5);
+    const bgColorSpread = medianByteHistogram(colorDevs);
     colorThreshold = Math.min(110, Math.max(34, bgColorSpread * 2.2 + 16));
   }
 

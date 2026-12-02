@@ -111,7 +111,6 @@ export function VaultSwitcher({
               const options = Array.from(
                 containerRef.current?.querySelectorAll<HTMLButtonElement>('[role="option"]') ?? []
               );
-              if (options.length === 0) return;
               const idx = options.indexOf(document.activeElement as HTMLButtonElement);
               if (idx === -1 && creating) return;
               e.preventDefault();

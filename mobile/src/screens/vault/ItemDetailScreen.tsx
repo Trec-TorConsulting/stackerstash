@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   View,
   Text,
@@ -9,14 +9,66 @@ import {
   TouchableOpacity,
   Alert,
   Modal,
-  Dimensions,
+  useWindowDimensions,
+  NativeSyntheticEvent,
+  NativeScrollEvent,
 } from 'react-native';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { api, CollectionItem, resolveMediaUrl, ItemPhoto } from '../../services/api';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import * as ImagePicker from 'expo-image-picker';
+import { manipulateAsync, SaveFormat } from 'expo-image-manipulator';
+import {
+  api,
+  CollectionItem,
+  ContainerNode,
+  ValuationHistoryEntry,
+  resolveMediaUrl,
+  openSafeExternalUrl,
+} from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
-import { Trash2, ShieldCheck, Sparkles, Calendar, DollarSign, X } from 'lucide-react-native';
+import { useWorkspacePermissions } from '../../hooks/useWorkspacePermissions';
+import { useNetworkStatus } from '../../hooks/useNetworkStatus';
+import { ZoomableImage } from '../../components/ZoomableImage';
+import { PhotoCropModal } from '../../components/PhotoCropModal';
+import { ValuationBreakdownCard } from '../../components/ValuationBreakdownCard';
+import { ItemFormModal } from './ItemFormModal';
+import { buildSpecCards } from '../../utils/itemSpecs';
+import {
+  Trash2,
+  Sparkles,
+  X,
+  Pencil,
+  Copy,
+  ShieldCheck,
+  Star,
+  RotateCw,
+  Crop,
+  ImagePlus,
+  Lock,
+  WifiOff,
+} from 'lucide-react-native';
 
-const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
+const PHOTO_LABEL_DISPLAY: Record<string, string> = {
+  OBVERSE: 'Front Coin',
+  REVERSE: 'Back Coin',
+  SLAB_FRONT: 'Full Slab Front',
+  SLAB_BACK: 'Full Slab Back',
+  SLAB_LABEL: 'Slab Label',
+  ASSAY: 'Assay',
+  RECEIPT: 'Receipt',
+  OTHER: 'Other',
+};
+const PHOTO_LABEL_ORDER = [
+  'OBVERSE',
+  'REVERSE',
+  'SLAB_FRONT',
+  'SLAB_BACK',
+  'SLAB_LABEL',
+  'ASSAY',
+  'RECEIPT',
+  'OTHER',
+];
+const NEW_PHOTO_LABELS = ['OBVERSE', 'REVERSE', 'SLAB_LABEL', 'ASSAY', 'RECEIPT', 'OTHER'] as const;
 
 export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
   route,
@@ -24,28 +76,96 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
 }) => {
   const { id } = route.params;
   const { currentWorkspace } = useAuth();
+  const { canEdit } = useWorkspacePermissions();
+  const { isOffline } = useNetworkStatus();
   const queryClient = useQueryClient();
+  const insets = useSafeAreaInsets();
+  const { width: windowWidth, height: windowHeight } = useWindowDimensions();
 
   const [lightboxVisible, setLightboxVisible] = useState(false);
   const [activePhotoIndex, setActivePhotoIndex] = useState(0);
   const [isAppraising, setIsAppraising] = useState(false);
   const [appraisalStep, setAppraisalStep] = useState<string | null>(null);
+  const [editVisible, setEditVisible] = useState(false);
+  const [cropUri, setCropUri] = useState<string | null>(null);
+  const [cropPhotoId, setCropPhotoId] = useState<string | null>(null);
+  const [newPhotoLabel, setNewPhotoLabel] = useState<string>('OTHER');
+  const [photoBusy, setPhotoBusy] = useState(false);
+  const [actionError, setActionError] = useState<string | null>(null);
+  const [editError, setEditError] = useState<string | null>(null);
+  const carouselRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
 
-  const { data: item, isLoading } = useQuery<CollectionItem>({
-    queryKey: ['item', currentWorkspace?.id, id],
+  const itemKey = ['item', currentWorkspace?.id, id];
+
+  const {
+    data: item,
+    isLoading,
+    isError,
+    error,
+    refetch,
+    isRefetching,
+    fetchStatus,
+  } = useQuery<CollectionItem>({
+    queryKey: itemKey,
     queryFn: () => api.getItem(id),
   });
+
+  const { data: valuations = [] } = useQuery<ValuationHistoryEntry[]>({
+    queryKey: ['item-valuations', currentWorkspace?.id, id],
+    queryFn: async () => {
+      if (typeof api.getItemValuations !== 'function') return [];
+      return (await api.getItemValuations(id)) || [];
+    },
+    enabled: Boolean(item),
+  });
+
+  const { data: containers = [] } = useQuery<ContainerNode[]>({
+    queryKey: ['containers', currentWorkspace?.id],
+    queryFn: async () => {
+      if (typeof api.getContainers !== 'function') return [];
+      return (await api.getContainers()) || [];
+    },
+    enabled: canEdit && Boolean(item),
+  });
+
+  const refreshItem = () => {
+    queryClient.invalidateQueries({ queryKey: itemKey });
+    queryClient.invalidateQueries({ queryKey: ['item-valuations', currentWorkspace?.id, id] });
+    queryClient.invalidateQueries({ queryKey: ['items'] });
+    queryClient.invalidateQueries({ queryKey: ['summary'] });
+    queryClient.invalidateQueries({ queryKey: ['containers'] });
+  };
 
   const deleteMutation = useMutation({
     mutationFn: () => api.deleteItem(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['items'] });
       queryClient.invalidateQueries({ queryKey: ['summary'] });
+      queryClient.invalidateQueries({ queryKey: ['containers'] });
       navigation.goBack();
     },
+    onError: (err: any) => setActionError(err?.message || 'Failed to delete item.'),
+  });
+
+  const updateMutation = useMutation({
+    mutationFn: (payload: Partial<CollectionItem>) => api.updateItem(id, payload),
+    onSuccess: () => {
+      setEditVisible(false);
+      setEditError(null);
+      refreshItem();
+    },
+    onError: (err: any) => setEditError(err?.message || 'Failed to save changes.'),
+  });
+
+  const lockMutation = useMutation({
+    mutationFn: (locked: boolean) =>
+      api.updateItem(id, { lock_market_value: locked } as Partial<CollectionItem>),
+    onSuccess: refreshItem,
+    onError: (err: any) => setActionError(err?.message || 'Failed to update value lock.'),
   });
 
   const handleDelete = () => {
+    if (!canEdit) return;
     Alert.alert('Delete Item', 'Are you sure you want to remove this item from your vault?', [
       { text: 'Cancel', style: 'cancel' },
       {
@@ -56,8 +176,47 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
     ]);
   };
 
+  const handleDuplicate = () => {
+    if (!canEdit) return;
+    Alert.alert('Duplicate Item', 'Create a copy of this item in your vault?', [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: 'Duplicate',
+        onPress: async () => {
+          setActionError(null);
+          try {
+            const copy = await api.duplicateItem(id);
+            queryClient.invalidateQueries({ queryKey: ['items'] });
+            queryClient.invalidateQueries({ queryKey: ['summary'] });
+            const go = navigation.push || navigation.navigate;
+            go?.call(navigation, 'ItemDetail', { id: copy.id });
+          } catch (err: any) {
+            setActionError(err?.message || 'Failed to duplicate item.');
+          }
+        },
+      },
+    ]);
+  };
+
+  const handleVerifyCert = async () => {
+    setActionError(null);
+    try {
+      const res = await api.getCertUrl(id);
+      if (!res?.url) {
+        Alert.alert('Verification Unavailable', 'No verification link is available for this grading service.');
+        return;
+      }
+      const opened = await openSafeExternalUrl(res.url);
+      if (!opened) {
+        Alert.alert('Could Not Open Link', 'The verification link could not be opened safely.');
+      }
+    } catch (err: any) {
+      setActionError(err?.message || 'Failed to look up certificate.');
+    }
+  };
+
   const handleAppraise = async () => {
-    if (isAppraising) return;
+    if (isAppraising || !canEdit) return;
     setIsAppraising(true);
     setAppraisalStep('Requesting valuation...');
     try {
@@ -74,9 +233,7 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
         pollCount++;
         currentJob = await api.getAppraisalJob(job.id);
         if (currentJob.steps) {
-          const activeStep = Object.entries(currentJob.steps).find(
-            ([, s]) => s === 'RUNNING'
-          );
+          const activeStep = Object.entries(currentJob.steps).find(([, s]) => s === 'RUNNING');
           if (activeStep) {
             setAppraisalStep(`Evaluating: ${activeStep[0].replace(/_/g, ' ').toLowerCase()}...`);
           }
@@ -84,9 +241,7 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
       }
       if (currentJob.status === 'COMPLETED') {
         setAppraisalStep('Appraisal completed!');
-        queryClient.invalidateQueries({ queryKey: ['item', id] });
-        queryClient.invalidateQueries({ queryKey: ['items'] });
-        queryClient.invalidateQueries({ queryKey: ['summary'] });
+        refreshItem();
         setTimeout(() => {
           setAppraisalStep(null);
           setIsAppraising(false);
@@ -107,7 +262,120 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
     }
   };
 
-  if (isLoading || !item) {
+  const runPhotoOp = async (op: () => Promise<unknown>, failMessage: string) => {
+    if (!canEdit) return;
+    setPhotoBusy(true);
+    setActionError(null);
+    try {
+      await op();
+      refreshItem();
+    } catch (err: any) {
+      setActionError(err?.message || failMessage);
+    } finally {
+      setPhotoBusy(false);
+    }
+  };
+
+  const handleAddPhoto = async () => {
+    if (!canEdit) return;
+    try {
+      const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
+      if (!perm.granted) {
+        setActionError('Photo library permission is needed to add photos.');
+        return;
+      }
+      const picked = await ImagePicker.launchImageLibraryAsync({
+        mediaTypes: ['images'],
+        allowsMultipleSelection: false,
+        quality: 0.9,
+      });
+      if (picked.canceled || !picked.assets?.length) return;
+      const asset = picked.assets[0];
+      await runPhotoOp(async () => {
+        const jpeg = await manipulateAsync(asset.uri, [], {
+          compress: 0.84,
+          format: SaveFormat.JPEG,
+        });
+        await api.uploadPhoto(id, jpeg.uri, newPhotoLabel as any, !(item?.photos?.length));
+      }, 'Failed to upload photo.');
+    } catch (err: any) {
+      setActionError(err?.message || 'Could not open photo library.');
+    }
+  };
+
+  const handleDeletePhoto = (photoId: string) => {
+    Alert.alert('Delete Photo', 'Remove this photo from the item?', [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: 'Delete',
+        style: 'destructive',
+        onPress: () => {
+          setActivePhotoIndex(0);
+          void runPhotoOp(() => api.deletePhoto(id, photoId), 'Failed to delete photo.');
+        },
+      },
+    ]);
+  };
+
+  const handleCropApplied = async (uri: string) => {
+    const photo = (item?.photos || []).find((p) => p.id === cropPhotoId);
+    setCropUri(null);
+    setCropPhotoId(null);
+    if (!photo) return;
+    await runPhotoOp(
+      () =>
+        // Same label replaces the old photo server-side; primary flag is preserved.
+        api.uploadPhoto(id, uri, (photo.label as any) || 'OTHER', photo.is_primary, undefined, false, {
+          autoCrop: false,
+        }),
+      'Failed to save cropped photo.'
+    );
+  };
+
+  if (isLoading || (!item && fetchStatus === 'paused' && !isError)) {
+    return (
+      <View style={styles.center} testID="item-loading">
+        {isOffline ? (
+          <>
+            <WifiOff color="#94A3B8" size={28} />
+            <Text style={styles.centerText}>You're offline and this item isn't saved on your device yet.</Text>
+          </>
+        ) : (
+          <ActivityIndicator size="large" color="#F59E0B" />
+        )}
+      </View>
+    );
+  }
+
+  if (isError && !item) {
+    return (
+      <View style={styles.center} testID="item-error">
+        <Text style={styles.errorTitle} accessibilityRole="header">
+          Failed to load item
+        </Text>
+        <Text style={styles.centerText} accessibilityLiveRegion="polite">
+          {error instanceof Error ? error.message : 'Please check your connection and try again.'}
+        </Text>
+        <TouchableOpacity
+          style={styles.retryButton}
+          onPress={() => refetch()}
+          disabled={isRefetching}
+          accessibilityRole="button"
+          accessibilityLabel="Retry loading item"
+          accessibilityState={{ disabled: isRefetching, busy: isRefetching }}
+          testID="item-retry-button"
+        >
+          {isRefetching ? (
+            <ActivityIndicator color="#0B0F19" />
+          ) : (
+            <Text style={styles.retryButtonText}>Retry</Text>
+          )}
+        </TouchableOpacity>
+      </View>
+    );
+  }
+
+  if (!item) {
     return (
       <View style={styles.center}>
         <ActivityIndicator size="large" color="#F59E0B" />
@@ -116,9 +384,15 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
   }
 
   const itemName = item.name || item.title || 'Untitled Item';
-  const rawMarketVal = item.market_value || (item.total_market_value != null ? String(item.total_market_value) : null);
-  const marketValDisplay = rawMarketVal ? (rawMarketVal.startsWith('$') ? rawMarketVal : `$${rawMarketVal}`) : 'Unvalued';
-  const rawMeltVal = item.melt_value || (item.total_melt_value != null ? String(item.total_melt_value) : null);
+  const rawMarketVal =
+    item.market_value || (item.total_market_value != null ? String(item.total_market_value) : null);
+  const marketValDisplay = rawMarketVal
+    ? rawMarketVal.startsWith('$')
+      ? rawMarketVal
+      : `$${rawMarketVal}`
+    : 'Unvalued';
+  const rawMeltVal =
+    item.melt_value || (item.total_melt_value != null ? String(item.total_melt_value) : null);
   const showMelt = Boolean(
     item.metal_type &&
       item.metal_type !== 'NONE' &&
@@ -131,26 +405,6 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
       : `$${rawMeltVal}`
     : null;
 
-  const PHOTO_LABEL_DISPLAY: Record<string, string> = {
-    OBVERSE: 'Front Coin',
-    REVERSE: 'Back Coin',
-    SLAB_FRONT: 'Full Slab Front',
-    SLAB_BACK: 'Full Slab Back',
-    SLAB_LABEL: 'Slab Label',
-    ASSAY: 'Assay',
-    RECEIPT: 'Receipt',
-    OTHER: 'Other',
-  };
-  const PHOTO_LABEL_ORDER = [
-    'OBVERSE',
-    'REVERSE',
-    'SLAB_FRONT',
-    'SLAB_BACK',
-    'SLAB_LABEL',
-    'ASSAY',
-    'RECEIPT',
-    'OTHER',
-  ];
   const validPhotos = [...(item.photos || [])]
     .filter((p) => p && (p.url || p.image_url || p.thumbnail_url))
     .sort((a, b) => {
@@ -160,34 +414,69 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
     });
   const fallbackPhoto = resolveMediaUrl(item.primary_photo_url || item.primary_thumbnail_url);
 
-  const allPhotos: Array<{ id: string; uri: string; label?: string }> = validPhotos.length > 0
-    ? validPhotos.map((p, idx) => ({
-        id: p.id || `p_${idx}`,
-        uri: resolveMediaUrl(p.url || p.image_url || p.thumbnail_url) || '',
-        label: PHOTO_LABEL_DISPLAY[p.label || ''] || p.label,
-      }))
-    : fallbackPhoto
-    ? [{ id: 'fallback', uri: fallbackPhoto, label: 'PRIMARY' }]
-    : [];
+  const allPhotos: Array<{ id: string; uri: string; label?: string }> =
+    validPhotos.length > 0
+      ? validPhotos.map((p, idx) => ({
+          id: p.id || `p_${idx}`,
+          uri: resolveMediaUrl(p.url || p.image_url || p.thumbnail_url) || '',
+          label: PHOTO_LABEL_DISPLAY[p.label || ''] || p.label,
+        }))
+      : fallbackPhoto
+      ? [{ id: 'fallback', uri: fallbackPhoto, label: 'PRIMARY' }]
+      : [];
 
   const currentLightboxPhoto = allPhotos[activePhotoIndex] || allPhotos[0];
+  const activePhoto = validPhotos[Math.min(activePhotoIndex, Math.max(validPhotos.length - 1, 0))];
+  const slideWidth = windowWidth;
+  const hasCert =
+    item.grading_service && item.grading_service !== 'NONE' && Boolean(item.cert_number);
+  const specCards = buildSpecCards(item);
+
+  const onCarouselScrollEnd = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const idx = Math.round(e.nativeEvent.contentOffset.x / Math.max(slideWidth, 1));
+    if (!Number.isNaN(idx)) setActivePhotoIndex(idx);
+  };
+
+  const lightboxImageWidth = windowWidth;
+  const lightboxImageHeight = Math.max(200, (windowHeight - insets.top - insets.bottom) * 0.75);
 
   return (
-    <ScrollView style={styles.container}>
+    <ScrollView style={styles.container} testID="item-detail-scroll">
+      {!canEdit ? (
+        <View
+          style={styles.viewOnlyBanner}
+          testID="view-only-banner"
+          accessibilityRole="alert"
+          accessibilityLabel="View-only access. You cannot edit this item."
+        >
+          <Lock color="#94A3B8" size={14} />
+          <Text style={styles.viewOnlyText}>View-only access</Text>
+        </View>
+      ) : null}
+
       {/* Photos Carousel */}
       {validPhotos.length > 0 ? (
-        <ScrollView horizontal pagingEnabled style={styles.photoCarousel}>
+        <ScrollView
+          ref={carouselRef}
+          horizontal
+          pagingEnabled
+          showsHorizontalScrollIndicator={false}
+          style={styles.photoCarousel}
+          onMomentumScrollEnd={onCarouselScrollEnd}
+        >
           {validPhotos.map((p, idx) => {
             const photoUri = resolveMediaUrl(p.url || p.image_url || p.thumbnail_url);
             return (
               <TouchableOpacity
                 key={p.id || idx}
-                style={styles.carouselSlide}
+                style={[styles.carouselSlide, { width: slideWidth }]}
                 activeOpacity={0.9}
                 onPress={() => {
                   setActivePhotoIndex(idx);
                   setLightboxVisible(true);
                 }}
+                accessibilityRole="imagebutton"
+                accessibilityLabel={`${PHOTO_LABEL_DISPLAY[p.label] || p.label || 'Item'} photo ${idx + 1} of ${validPhotos.length}${p.is_primary ? ', primary' : ''}. Double tap to enlarge.`}
                 testID={`photo-slide-${idx}`}
               >
                 {photoUri ? (
@@ -197,6 +486,7 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
                   <View style={styles.labelBadge}>
                     <Text style={styles.labelBadgeText}>
                       {PHOTO_LABEL_DISPLAY[p.label] || p.label}
+                      {p.is_primary ? '  ★' : ''}
                     </Text>
                   </View>
                 ) : null}
@@ -207,12 +497,14 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
       ) : fallbackPhoto ? (
         <View style={styles.photoCarousel}>
           <TouchableOpacity
-            style={styles.carouselSlide}
+            style={[styles.carouselSlide, { width: slideWidth }]}
             activeOpacity={0.9}
             onPress={() => {
               setActivePhotoIndex(0);
               setLightboxVisible(true);
             }}
+            accessibilityRole="imagebutton"
+            accessibilityLabel="Item photo. Double tap to enlarge."
             testID="photo-slide-fallback"
           >
             <Image source={{ uri: fallbackPhoto }} style={styles.heroImage} resizeMode="cover" />
@@ -224,16 +516,157 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
         </View>
       )}
 
+      {/* Photo management (OWNER / EDITOR only) */}
+      {canEdit ? (
+        <View style={styles.photoTools} testID="photo-tools">
+          {activePhoto ? (
+            <View style={styles.photoToolRow}>
+              <TouchableOpacity
+                style={[styles.toolBtn, photoBusy && styles.disabled]}
+                disabled={photoBusy || activePhoto.is_primary}
+                onPress={() =>
+                  void runPhotoOp(() => api.setPrimaryPhoto(id, activePhoto.id), 'Failed to set primary photo.')
+                }
+                accessibilityRole="button"
+                accessibilityLabel="Set as primary photo"
+                accessibilityState={{ disabled: photoBusy || activePhoto.is_primary, selected: activePhoto.is_primary }}
+                testID="photo-set-primary-btn"
+              >
+                <Star color={activePhoto.is_primary ? '#F59E0B' : '#94A3B8'} size={18} />
+                <Text style={styles.toolBtnText}>{activePhoto.is_primary ? 'Primary' : 'Set Primary'}</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={[styles.toolBtn, photoBusy && styles.disabled]}
+                disabled={photoBusy}
+                onPress={() =>
+                  void runPhotoOp(() => api.rotatePhoto(id, activePhoto.id, 90), 'Failed to rotate photo.')
+                }
+                accessibilityRole="button"
+                accessibilityLabel="Rotate photo 90 degrees"
+                accessibilityState={{ disabled: photoBusy }}
+                testID="photo-rotate-btn"
+              >
+                <RotateCw color="#94A3B8" size={18} />
+                <Text style={styles.toolBtnText}>Rotate</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={[styles.toolBtn, photoBusy && styles.disabled]}
+                disabled={photoBusy}
+                onPress={() => {
+                  const uri = resolveMediaUrl(activePhoto.url || activePhoto.image_url || activePhoto.thumbnail_url);
+                  if (uri) {
+                    setCropPhotoId(activePhoto.id);
+                    setCropUri(uri);
+                  }
+                }}
+                accessibilityRole="button"
+                accessibilityLabel="Crop photo"
+                accessibilityState={{ disabled: photoBusy }}
+                testID="photo-crop-btn"
+              >
+                <Crop color="#94A3B8" size={18} />
+                <Text style={styles.toolBtnText}>Crop</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={[styles.toolBtn, styles.toolBtnDanger, photoBusy && styles.disabled]}
+                disabled={photoBusy}
+                onPress={() => handleDeletePhoto(activePhoto.id)}
+                accessibilityRole="button"
+                accessibilityLabel="Delete photo"
+                accessibilityState={{ disabled: photoBusy }}
+                testID="photo-delete-btn"
+              >
+                <Trash2 color="#EF4444" size={18} />
+                <Text style={[styles.toolBtnText, { color: '#FCA5A5' }]}>Delete</Text>
+              </TouchableOpacity>
+            </View>
+          ) : null}
+
+          <Text style={styles.toolLabel}>New photo label</Text>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled">
+            {NEW_PHOTO_LABELS.map((l) => (
+              <TouchableOpacity
+                key={l}
+                style={[styles.labelPill, newPhotoLabel === l && styles.labelPillActive]}
+                onPress={() => setNewPhotoLabel(l)}
+                accessibilityRole="button"
+                accessibilityLabel={`Label new photo as ${PHOTO_LABEL_DISPLAY[l]}`}
+                accessibilityState={{ selected: newPhotoLabel === l }}
+                testID={`new-photo-label-${l}`}
+              >
+                <Text style={[styles.labelPillText, newPhotoLabel === l && styles.labelPillTextActive]}>
+                  {PHOTO_LABEL_DISPLAY[l]}
+                </Text>
+              </TouchableOpacity>
+            ))}
+          </ScrollView>
+          <TouchableOpacity
+            style={[styles.addPhotoBtn, photoBusy && styles.disabled]}
+            disabled={photoBusy}
+            onPress={handleAddPhoto}
+            accessibilityRole="button"
+            accessibilityLabel="Add photo from library"
+            accessibilityState={{ disabled: photoBusy, busy: photoBusy }}
+            testID="photo-add-btn"
+          >
+            {photoBusy ? <ActivityIndicator size="small" color="#0B0F19" /> : <ImagePlus color="#0B0F19" size={18} />}
+            <Text style={styles.addPhotoText}>{photoBusy ? 'Working…' : 'Add Photo'}</Text>
+          </TouchableOpacity>
+        </View>
+      ) : null}
+
       {/* Main Details */}
       <View style={styles.body}>
+        {actionError ? (
+          <View style={styles.errorBanner} accessibilityRole="alert" accessibilityLiveRegion="polite" testID="item-action-error">
+            <Text style={styles.errorBannerText}>{actionError}</Text>
+          </View>
+        ) : null}
+
         <View style={styles.titleRow}>
           <View style={{ flex: 1 }}>
-            <Text style={styles.name}>{itemName}</Text>
+            <Text style={styles.name} accessibilityRole="header">
+              {itemName}
+            </Text>
             <Text style={styles.category}>{item.category}</Text>
+            {item.container_name ? (
+              <Text style={styles.containerText}>In: {item.container_name}</Text>
+            ) : null}
           </View>
-          <TouchableOpacity style={styles.deleteButton} onPress={handleDelete}>
-            <Trash2 color="#EF4444" size={20} />
-          </TouchableOpacity>
+          {canEdit ? (
+            <View style={styles.titleActions}>
+              <TouchableOpacity
+                style={styles.iconAction}
+                onPress={() => {
+                  setEditError(null);
+                  setEditVisible(true);
+                }}
+                accessibilityRole="button"
+                accessibilityLabel="Edit item"
+                testID="edit-item-button"
+              >
+                <Pencil color="#F8FAFC" size={20} />
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={styles.iconAction}
+                onPress={handleDuplicate}
+                accessibilityRole="button"
+                accessibilityLabel="Duplicate item"
+                testID="duplicate-item-button"
+              >
+                <Copy color="#F8FAFC" size={20} />
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={[styles.iconAction, styles.deleteButton]}
+                onPress={handleDelete}
+                accessibilityRole="button"
+                accessibilityLabel="Delete item"
+                testID="delete-item-button"
+              >
+                <Trash2 color="#EF4444" size={20} />
+              </TouchableOpacity>
+            </View>
+          ) : null}
         </View>
 
         {/* Valuation Card with Appraise Trigger */}
@@ -249,100 +682,131 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
             </View>
           )}
 
-          <TouchableOpacity
-            style={[styles.appraiseButton, isAppraising && styles.appraiseButtonDisabled]}
-            onPress={handleAppraise}
-            disabled={isAppraising}
-            testID="appraise-button"
-          >
-            {isAppraising ? (
-              <ActivityIndicator size="small" color="#F59E0B" />
-            ) : (
-              <Sparkles color="#F59E0B" size={16} />
-            )}
-            <Text style={styles.appraiseButtonText}>
-              {isAppraising ? 'Appraising...' : 'Appraise Value'}
-            </Text>
-          </TouchableOpacity>
+          {canEdit ? (
+            <TouchableOpacity
+              style={[styles.appraiseButton, isAppraising && styles.appraiseButtonDisabled]}
+              onPress={handleAppraise}
+              disabled={isAppraising}
+              accessibilityRole="button"
+              accessibilityLabel={isAppraising ? 'Appraising' : 'Appraise value'}
+              accessibilityState={{ disabled: isAppraising, busy: isAppraising }}
+              testID="appraise-button"
+            >
+              {isAppraising ? (
+                <ActivityIndicator size="small" color="#F59E0B" />
+              ) : (
+                <Sparkles color="#F59E0B" size={16} />
+              )}
+              <Text style={styles.appraiseButtonText}>
+                {isAppraising ? 'Appraising...' : 'Appraise Value'}
+              </Text>
+            </TouchableOpacity>
+          ) : null}
         </View>
 
         {/* Live Appraisal Progress Banner */}
         {appraisalStep && (
-          <View style={styles.appraisalBanner} testID="appraisal-progress-banner">
+          <View
+            style={styles.appraisalBanner}
+            testID="appraisal-progress-banner"
+            accessibilityLiveRegion="polite"
+            accessibilityRole="alert"
+          >
             <ActivityIndicator size="small" color="#F59E0B" style={{ marginRight: 8 }} />
             <Text style={styles.appraisalBannerText}>{appraisalStep}</Text>
           </View>
         )}
 
-        {/* Specifications Table */}
-        <Text style={styles.sectionHeader}>SPECIFICATIONS</Text>
-        <View style={styles.specsCard}>
-          {item.year && (
-            <View style={styles.specRow}>
-              <Text style={styles.specLabel}>Year</Text>
-              <Text style={styles.specValue}>{item.year}</Text>
+        {/* Valuation Breakdown + History */}
+        <ValuationBreakdownCard
+          item={item}
+          history={valuations}
+          canEdit={canEdit}
+          onReappraise={handleAppraise}
+          reappraising={isAppraising}
+          onToggleLock={(locked) => lockMutation.mutate(locked)}
+          lockBusy={lockMutation.isPending}
+        />
+
+        {/* Cert Verification */}
+        {hasCert ? (
+          <TouchableOpacity
+            style={styles.certButton}
+            onPress={handleVerifyCert}
+            accessibilityRole="link"
+            accessibilityLabel={`Verify ${item.grading_service} certificate ${item.cert_number}`}
+            testID="verify-cert-button"
+          >
+            <ShieldCheck color="#38BDF8" size={18} />
+            <Text style={styles.certButtonText}>
+              Verify {item.grading_service} Cert #{item.cert_number}
+            </Text>
+          </TouchableOpacity>
+        ) : null}
+
+        {/* Category specification cards */}
+        {specCards.map((card) => (
+          <View key={card.key} testID={`spec-card-${card.key}`}>
+            <Text style={styles.sectionHeader} accessibilityRole="header">
+              {card.title}
+            </Text>
+            <View style={styles.specsCard}>
+              {card.rows.map((row) => (
+                <View
+                  style={styles.specRow}
+                  key={`${card.key}_${row.label}`}
+                  accessible
+                  accessibilityLabel={`${row.label}: ${row.value}`}
+                >
+                  <Text style={styles.specLabel}>{row.label}</Text>
+                  <Text
+                    style={row.label === 'Grade' ? styles.specGrade : styles.specValue}
+                  >
+                    {row.value}
+                  </Text>
+                </View>
+              ))}
             </View>
-          )}
-          {item.mint_mark && (
-            <View style={styles.specRow}>
-              <Text style={styles.specLabel}>Mint Mark</Text>
-              <Text style={styles.specValue}>{item.mint_mark}</Text>
-            </View>
-          )}
-          {item.denomination && (
-            <View style={styles.specRow}>
-              <Text style={styles.specLabel}>Denomination</Text>
-              <Text style={styles.specValue}>{item.denomination}</Text>
-            </View>
-          )}
-          {item.metal_type && (
-            <View style={styles.specRow}>
-              <Text style={styles.specLabel}>Composition</Text>
-              <Text style={styles.specValue}>{item.metal_type}</Text>
-            </View>
-          )}
-          {item.grading_service && item.grading_service !== 'NONE' && (
-            <View style={styles.specRow}>
-              <Text style={styles.specLabel}>Grading Service</Text>
-              <Text style={styles.specValue}>{item.grading_service}</Text>
-            </View>
-          )}
-          {item.grade && (
-            <View style={styles.specRow}>
-              <Text style={styles.specLabel}>Grade</Text>
-              <Text style={styles.specGrade}>{item.grade}</Text>
-            </View>
-          )}
-          {item.cert_number && (
-            <View style={styles.specRow}>
-              <Text style={styles.specLabel}>Cert Number</Text>
-              <Text style={styles.specValue}>{item.cert_number}</Text>
-            </View>
-          )}
-          {item.purchase_price != null && (
-            <View style={styles.specRow}>
-              <Text style={styles.specLabel}>Purchase Price</Text>
-              <Text style={styles.specValue}>${item.purchase_price}</Text>
-            </View>
-          )}
-          {item.estimated_grade && !item.grade && (
-            <View style={styles.specRow}>
-              <Text style={styles.specLabel}>Estimated Grade</Text>
-              <Text style={styles.specGrade}>{item.estimated_grade}</Text>
-            </View>
-          )}
-        </View>
+          </View>
+        ))}
 
         {/* Notes */}
-        {item.notes && (
+        {item.notes ? (
           <>
-            <Text style={styles.sectionHeader}>COLLECTOR NOTES</Text>
+            <Text style={styles.sectionHeader} accessibilityRole="header">
+              COLLECTOR NOTES
+            </Text>
             <View style={styles.specsCard}>
               <Text style={styles.notesText}>{item.notes}</Text>
             </View>
           </>
-        )}
+        ) : null}
       </View>
+
+      {/* Edit Item Modal */}
+      {canEdit ? (
+        <ItemFormModal
+          visible={editVisible}
+          mode="edit"
+          item={item}
+          containers={containers}
+          submitting={updateMutation.isPending}
+          errorMessage={editError}
+          onClose={() => setEditVisible(false)}
+          onSubmit={(payload) => updateMutation.mutate(payload)}
+        />
+      ) : null}
+
+      {/* Crop / Rotate tool for existing photos */}
+      <PhotoCropModal
+        visible={Boolean(cropUri)}
+        uri={cropUri}
+        onCancel={() => {
+          setCropUri(null);
+          setCropPhotoId(null);
+        }}
+        onApply={handleCropApplied}
+      />
 
       {/* Full-Screen Interactive Lightbox Modal */}
       <Modal
@@ -353,43 +817,37 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
         testID="photo-lightbox-modal"
       >
         <View style={styles.lightboxContainer}>
-          {/* Header with counter and close button */}
-          <View style={styles.lightboxHeader}>
-            <Text style={styles.lightboxCounter}>
+          <View style={[styles.lightboxHeader, { top: insets.top + 8 }]}>
+            <Text style={styles.lightboxCounter} accessibilityLiveRegion="polite">
               {allPhotos.length > 1 ? `${activePhotoIndex + 1} / ${allPhotos.length}` : ''}
             </Text>
             <TouchableOpacity
               style={styles.lightboxCloseButton}
               onPress={() => setLightboxVisible(false)}
+              hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+              accessibilityRole="button"
+              accessibilityLabel="Close photo viewer"
               testID="lightbox-close-button"
             >
               <X color="#F8FAFC" size={24} />
             </TouchableOpacity>
           </View>
 
-          {/* Native UIScrollView Zoom Container */}
-          <ScrollView
-            style={styles.lightboxScroll}
-            contentContainerStyle={styles.lightboxScrollContent}
-            maximumZoomScale={4}
-            minimumZoomScale={1}
-            showsHorizontalScrollIndicator={false}
-            showsVerticalScrollIndicator={false}
-            centerContent
-          >
+          <View style={styles.lightboxScrollContent}>
             {currentLightboxPhoto?.uri ? (
-              <Image
-                source={{ uri: currentLightboxPhoto.uri }}
-                style={styles.lightboxImage}
-                resizeMode="contain"
+              <ZoomableImage
+                key={currentLightboxPhoto.id}
+                uri={currentLightboxPhoto.uri}
+                width={lightboxImageWidth}
+                height={lightboxImageHeight}
                 testID="lightbox-active-image"
+                accessibilityLabel={`${currentLightboxPhoto.label || 'Item'} photo. Pinch or double tap to zoom.`}
               />
             ) : null}
-          </ScrollView>
+          </View>
 
-          {/* Photo label / thumb switch pills */}
           {allPhotos.length > 1 && (
-            <View style={styles.lightboxThumbRow}>
+            <View style={[styles.lightboxThumbRow, { bottom: insets.bottom + 24 }]}>
               {allPhotos.map((p, idx) => (
                 <TouchableOpacity
                   key={p.id || idx}
@@ -398,6 +856,9 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
                     activePhotoIndex === idx && styles.lightboxThumbPillActive,
                   ]}
                   onPress={() => setActivePhotoIndex(idx)}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Show ${p.label || `photo ${idx + 1}`}`}
+                  accessibilityState={{ selected: activePhotoIndex === idx }}
                   testID={`lightbox-pill-${idx}`}
                 >
                   <Text
@@ -428,12 +889,36 @@ const styles = StyleSheet.create({
     backgroundColor: '#0B0F19',
     justifyContent: 'center',
     alignItems: 'center',
+    padding: 24,
+    gap: 10,
   },
+  centerText: { color: '#94A3B8', fontSize: 14, textAlign: 'center' },
+  errorTitle: { color: '#F8FAFC', fontSize: 18, fontWeight: '700' },
+  retryButton: {
+    minHeight: 48,
+    minWidth: 120,
+    paddingHorizontal: 20,
+    borderRadius: 10,
+    backgroundColor: '#F59E0B',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 6,
+  },
+  retryButtonText: { color: '#0B0F19', fontWeight: '700', fontSize: 15 },
+  viewOnlyBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    minHeight: 36,
+    paddingHorizontal: 16,
+    backgroundColor: '#1E293B',
+  },
+  viewOnlyText: { color: '#CBD5E1', fontSize: 12, fontWeight: '700' },
   photoCarousel: {
-    height: 300,
+    minHeight: 300,
   },
   carouselSlide: {
-    width: 380,
+    minHeight: 300,
     height: 300,
     position: 'relative',
   },
@@ -457,24 +942,81 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   noPhotoBox: {
-    height: 180,
+    minHeight: 180,
     backgroundColor: '#131B2E',
     justifyContent: 'center',
     alignItems: 'center',
   },
   noPhotoText: {
-    color: '#64748B',
+    color: '#94A3B8',
     fontSize: 14,
   },
+  photoTools: {
+    padding: 12,
+    backgroundColor: '#0F172A',
+    borderBottomWidth: 1,
+    borderBottomColor: '#1E293B',
+    gap: 8,
+  },
+  photoToolRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  toolBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    minHeight: 44,
+    paddingHorizontal: 12,
+    borderRadius: 10,
+    backgroundColor: '#131B2E',
+    borderWidth: 1,
+    borderColor: '#334155',
+  },
+  toolBtnDanger: { borderColor: '#7F1D1D' },
+  toolBtnText: { color: '#E2E8F0', fontSize: 13, fontWeight: '600' },
+  toolLabel: { color: '#94A3B8', fontSize: 11, fontWeight: '700', letterSpacing: 0.8 },
+  labelPill: {
+    minHeight: 44,
+    paddingHorizontal: 12,
+    borderRadius: 8,
+    backgroundColor: '#131B2E',
+    borderWidth: 1,
+    borderColor: '#334155',
+    marginRight: 8,
+    justifyContent: 'center',
+  },
+  labelPillActive: { borderColor: '#F59E0B', backgroundColor: '#F59E0B20' },
+  labelPillText: { color: '#94A3B8', fontSize: 12, fontWeight: '700' },
+  labelPillTextActive: { color: '#F59E0B' },
+  addPhotoBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    minHeight: 48,
+    borderRadius: 10,
+    backgroundColor: '#F59E0B',
+  },
+  addPhotoText: { color: '#0B0F19', fontWeight: '800', fontSize: 14 },
+  disabled: { opacity: 0.55 },
   body: {
     padding: 16,
   },
+  errorBanner: {
+    backgroundColor: '#450A0AE0',
+    borderWidth: 1,
+    borderColor: '#EF4444',
+    padding: 10,
+    borderRadius: 8,
+    marginBottom: 12,
+  },
+  errorBannerText: { color: '#FEE2E2', fontSize: 13 },
   titleRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'flex-start',
     marginBottom: 16,
+    gap: 8,
   },
+  titleActions: { flexDirection: 'row', gap: 8 },
   name: {
     color: '#F8FAFC',
     fontSize: 22,
@@ -486,9 +1028,16 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     marginTop: 2,
   },
+  containerText: { color: '#94A3B8', fontSize: 12, marginTop: 2 },
+  iconAction: {
+    minWidth: 44,
+    minHeight: 44,
+    borderRadius: 10,
+    backgroundColor: '#1E293B',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   deleteButton: {
-    padding: 8,
-    borderRadius: 8,
     backgroundColor: '#7F1D1D20',
   },
   valuationCard: {
@@ -525,6 +1074,8 @@ const styles = StyleSheet.create({
   appraiseButton: {
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'center',
+    minHeight: 44,
     backgroundColor: '#F59E0B20',
     borderColor: '#F59E0B40',
     borderWidth: 1,
@@ -557,6 +1108,19 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: '500',
   },
+  certButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    minHeight: 48,
+    paddingHorizontal: 14,
+    borderRadius: 10,
+    backgroundColor: '#38BDF815',
+    borderWidth: 1,
+    borderColor: '#38BDF840',
+    marginBottom: 20,
+  },
+  certButtonText: { color: '#38BDF8', fontSize: 14, fontWeight: '700', flex: 1 },
   sectionHeader: {
     color: '#94A3B8',
     fontSize: 12,
@@ -578,6 +1142,7 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     borderBottomWidth: 1,
     borderBottomColor: '#1E293B',
+    gap: 12,
   },
   specLabel: {
     color: '#94A3B8',
@@ -587,11 +1152,15 @@ const styles = StyleSheet.create({
     color: '#F8FAFC',
     fontSize: 14,
     fontWeight: '600',
+    flexShrink: 1,
+    textAlign: 'right',
   },
   specGrade: {
     color: '#10B981',
     fontSize: 14,
     fontWeight: '700',
+    flexShrink: 1,
+    textAlign: 'right',
   },
   notesText: {
     color: '#E2E8F0',
@@ -605,7 +1174,6 @@ const styles = StyleSheet.create({
   },
   lightboxHeader: {
     position: 'absolute',
-    top: 50,
     left: 16,
     right: 16,
     zIndex: 10,
@@ -619,43 +1187,40 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   lightboxCloseButton: {
-    padding: 8,
-    borderRadius: 20,
+    minWidth: 44,
+    minHeight: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 22,
     backgroundColor: '#1E293B80',
-  },
-  lightboxScroll: {
-    flex: 1,
   },
   lightboxScrollContent: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
   },
-  lightboxImage: {
-    width: SCREEN_WIDTH,
-    height: SCREEN_HEIGHT * 0.75,
-  },
   lightboxThumbRow: {
     position: 'absolute',
-    bottom: 40,
     left: 0,
     right: 0,
     flexDirection: 'row',
+    flexWrap: 'wrap',
     justifyContent: 'center',
     gap: 10,
     zIndex: 10,
   },
   lightboxThumbPill: {
     backgroundColor: '#1E293B90',
+    minHeight: 44,
     paddingHorizontal: 14,
-    paddingVertical: 6,
-    borderRadius: 20,
+    justifyContent: 'center',
+    borderRadius: 22,
   },
   lightboxThumbPillActive: {
     backgroundColor: '#F59E0B',
   },
   lightboxThumbText: {
-    color: '#94A3B8',
+    color: '#CBD5E1',
     fontSize: 12,
     fontWeight: '600',
   },

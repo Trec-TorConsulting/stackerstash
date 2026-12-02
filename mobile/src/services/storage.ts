@@ -103,6 +103,37 @@ export function xorEncryptString(plainText: string, hexKey: string): string {
   return out.map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
+/** Encrypt an arbitrary (unicode-safe) string payload to hex for at-rest cache storage. */
+export function encryptCachePayload(plainText: string, hexKey: string): string {
+  const utf8 = unescape(encodeURIComponent(plainText));
+  if (!hexKey) return utf8.split('').map((c) => c.charCodeAt(0).toString(16).padStart(2, '0')).join('');
+  const out: string[] = [];
+  for (let i = 0; i < utf8.length; i++) {
+    const offset = (i * 2) % hexKey.length;
+    const keyByte = parseInt(hexKey.slice(offset, offset + 2) || '5a', 16) || 0x5a;
+    out.push(((utf8.charCodeAt(i) ^ keyByte) & 0xff).toString(16).padStart(2, '0'));
+  }
+  return out.join('');
+}
+
+/** Inverse of `encryptCachePayload`. Throws on malformed input. */
+export function decryptCachePayload(hexText: string, hexKey: string): string {
+  if (hexText.length % 2 !== 0 || /[^0-9a-fA-F]/.test(hexText)) {
+    throw new Error('Invalid cache payload');
+  }
+  let utf8 = '';
+  for (let i = 0; i < hexText.length / 2; i++) {
+    const byte = parseInt(hexText.slice(i * 2, i * 2 + 2), 16);
+    let keyByte = 0;
+    if (hexKey) {
+      const offset = (i * 2) % hexKey.length;
+      keyByte = parseInt(hexKey.slice(offset, offset + 2) || '5a', 16) || 0x5a;
+    }
+    utf8 += String.fromCharCode((byte ^ keyByte) & 0xff);
+  }
+  return decodeURIComponent(escape(utf8));
+}
+
 const registeredTempFiles = new Set<string>();
 
 export function registerTempFile(uri?: string | null): void {
@@ -147,6 +178,17 @@ export async function purgeTemporaryCacheFiles(): Promise<void> {
   } catch {
     // Ignore on web/test
   }
+}
+
+let pendingInviteToken: string | null = null;
+
+/** Deep-link invite token captured while signed out; consumed after sign-in. */
+export function setPendingInviteToken(token: string | null): void {
+  pendingInviteToken = token;
+}
+
+export function getPendingInviteToken(): string | null {
+  return pendingInviteToken;
 }
 
 export function getBaseApiUrl(): string {
