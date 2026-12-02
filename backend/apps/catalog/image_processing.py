@@ -23,6 +23,9 @@ logger = logging.getLogger(__name__)
 
 MAX_IMAGE_DIMENSION = 1600
 CROP_PADDING_RATIO = 0.015
+# Paper notes need more margin than coins/slabs — US bills have high-contrast
+# inner portrait/treasury frames that otherwise eat the outer border/serials.
+NOTE_CROP_PADDING_RATIO = 0.05
 
 
 def _color_distance_sq(c1: tuple[int, int, int], c2: tuple[int, int, int]) -> int:
@@ -954,11 +957,13 @@ def extract_rectangular_cutout(
     rect: tuple[float, float, float, float, float],
     *,
     corner_ratio: float = 0.04,
+    padding_ratio: float | None = None,
 ) -> Image.Image:
     """Apply a clean anti-aliased rounded-rectangle alpha mask and crop tightly around the subject."""
     cx, cy, rw, rh, angle = rect
     arr = np.array(rgba.convert("RGBA"))
     h, w = arr.shape[:2]
+    pad_ratio = CROP_PADDING_RATIO if padding_ratio is None else float(padding_ratio)
 
     yy, xx = np.ogrid[:h, :w]
     dx = (xx - cx).astype(np.float32)
@@ -967,7 +972,7 @@ def extract_rectangular_cutout(
     rx = dx * np.cos(rad) - dy * np.sin(rad)
     ry = dx * np.sin(rad) + dy * np.cos(rad)
 
-    pad = max(2.0, min(rw, rh) * CROP_PADDING_RATIO)
+    pad = max(2.0, min(rw, rh) * pad_ratio)
     hw = (rw / 2.0) + pad
     hh = (rh / 2.0) + pad
     cr = max(1.0, min(hw, hh) * corner_ratio * 2.0)
@@ -981,10 +986,14 @@ def extract_rectangular_cutout(
     )
     mask = np.clip((0.75 - sdf) / 1.5, 0.0, 1.0) * 255.0
     arr[:, :, 3] = np.minimum(arr[:, :, 3], mask.astype(np.uint8))
-    return _crop_to_subject(Image.fromarray(arr, mode="RGBA"))
+    return _crop_to_subject(Image.fromarray(arr, mode="RGBA"), padding_ratio=pad_ratio)
 
 
-def _crop_to_subject(rgba: Image.Image) -> Image.Image:
+def _crop_to_subject(
+    rgba: Image.Image,
+    *,
+    padding_ratio: float | None = None,
+) -> Image.Image:
     """Crop tightly around non-transparent subject with minimal padding."""
     alpha = rgba.getchannel("A")
     # Threshold faint feathering noise when computing bounding box
@@ -999,8 +1008,9 @@ def _crop_to_subject(rgba: Image.Image) -> Image.Image:
     if subj_w < 8 or subj_h < 8:
         return rgba
 
-    pad_x = max(2, int(round(subj_w * CROP_PADDING_RATIO)))
-    pad_y = max(2, int(round(subj_h * CROP_PADDING_RATIO)))
+    pad_ratio = CROP_PADDING_RATIO if padding_ratio is None else float(padding_ratio)
+    pad_x = max(2, int(round(subj_w * pad_ratio)))
+    pad_y = max(2, int(round(subj_h * pad_ratio)))
 
     w, h = rgba.size
     crop_box = (
@@ -1088,9 +1098,18 @@ def extract_deskewed_note_cutout(
         card_rect = detect_card_rectangle(rgba)
         if card_rect is not None:
             return extract_rectangular_cutout(
-                rgba, card_rect, corner_ratio=_RECT_CORNER_RATIOS.get("note", 0.015)
+                rgba,
+                card_rect,
+                corner_ratio=_RECT_CORNER_RATIOS.get("note", 0.015),
+                padding_ratio=NOTE_CROP_PADDING_RATIO,
             )
         return rgba
+
+    # Expand corners slightly outward from the quad centroid so soft paper edges
+    # and serial strips are not clipped when Canny locked onto the ink border.
+    center = corners.mean(axis=0)
+    expand = 1.0 + NOTE_CROP_PADDING_RATIO
+    corners = center + (corners.astype(np.float32) - center) * expand
 
     tl, tr, br, bl = corners
     width_top = np.linalg.norm(tr - tl)
@@ -1124,18 +1143,18 @@ def extract_deskewed_note_cutout(
         borderMode=cv2.BORDER_CONSTANT,
         borderValue=(0, 0, 0, 0),
     )
-    # Apply a tight 1.5px feathered alpha edge mask to prevent aliasing
-    # max_w/max_h are >= 32 here (see the early return above), so the feather always fits.
+    # 1px transparent edge for anti-aliasing against the mat. Keep the inner ring
+    # mostly opaque so serial strips on US notes are not eaten.
     h, w = warped.shape[:2]
     mask = np.ones((h, w), dtype=np.float32)
     mask[0, :] = 0.0
     mask[-1, :] = 0.0
     mask[:, 0] = 0.0
     mask[:, -1] = 0.0
-    mask[1, 1:-1] = 0.70
-    mask[-2, 1:-1] = 0.70
-    mask[1:-1, 1] = 0.70
-    mask[1:-1, -2] = 0.70
+    mask[1, 1:-1] = 0.85
+    mask[-2, 1:-1] = 0.85
+    mask[1:-1, 1] = 0.85
+    mask[1:-1, -2] = 0.85
     warped[:, :, 3] = np.minimum(warped[:, :, 3], (mask * 255.0).astype(np.uint8))
     return Image.fromarray(warped, mode="RGBA")
 
@@ -1250,13 +1269,92 @@ _TRANSPOSE_BY_DEG = {
 }
 
 
+def _union_shield_banner_peak_frac(gray: np.ndarray) -> float | None:
+    """Return fractional Y of the strongest horizontal banner, or None if weak."""
+    h, w = gray.shape
+    if min(h, w) < 64:
+        return None
+    x0, x1 = int(w * 0.22), int(w * 0.78)
+    strip = gray[:, x0:x1].astype(np.float32)
+    gy = np.abs(cv2.Sobel(strip, cv2.CV_32F, 0, 1, ksize=3)).mean(axis=1)
+    gx = np.abs(cv2.Sobel(strip, cv2.CV_32F, 1, 0, ksize=3)).mean(axis=1)
+    y0, y1 = int(h * 0.25), int(h * 0.75)
+    score_row = gy[y0:y1] / (gx[y0:y1] + 1.0)
+    if len(score_row) < 10:
+        return None
+    smooth = np.convolve(score_row, np.ones(7, dtype=np.float64) / 7.0, mode="same")
+    peak_val = float(smooth.max())
+    if peak_val < 0.95:
+        return None
+    peak_y = float(y0 + int(np.argmax(smooth)))
+    return peak_y / float(h)
+
+
+def _looks_like_union_shield(gray: np.ndarray) -> bool:
+    """True when the central field has periodic vertical stripes + a mid-height banner."""
+    h, w = gray.shape
+    if min(h, w) < 64:
+        return False
+    mid = gray[int(h * 0.32) : int(h * 0.72), int(w * 0.30) : int(w * 0.70)]
+    if mid.size < 200:
+        return False
+    gx = np.abs(cv2.Sobel(mid.astype(np.float32), cv2.CV_32F, 1, 0, ksize=3))
+    gy = np.abs(cv2.Sobel(mid.astype(np.float32), cv2.CV_32F, 0, 1, ksize=3))
+    stripe_ratio = float(gx.mean() / max(1.0, float(gy.mean())))
+    if stripe_ratio < 1.12:
+        return False
+    col = gx.mean(axis=0)
+    col = col - float(col.mean())
+    thr = float(col.mean() + 0.55 * col.std())
+    peaks = np.where(
+        (col[1:-1] > col[:-2]) & (col[1:-1] > col[2:]) & (col[1:-1] > thr)
+    )[0]
+    # Union Shield has many vertical pales; require a clear periodic set.
+    if len(peaks) < 5:
+        return False
+    # ONE CENT sits near mid-height when upright; reject peaks stuck on the
+    # shield chief / inverted denomination which false-trigger diagonal flips.
+    peak_frac = _union_shield_banner_peak_frac(gray)
+    return peak_frac is not None and 0.42 <= float(peak_frac) <= 0.65
+
+
+def _shield_banner_order_score(gray: np.ndarray) -> float:
+    """
+    Positive when text-like energy sits above a strong horizontal banner
+    (E PLURIBUS UNUM above ONE CENT on an upright Shield Cent).
+    """
+    h, w = gray.shape
+    x0, x1 = int(w * 0.22), int(w * 0.78)
+    strip = gray[:, x0:x1].astype(np.float32)
+    gy = np.abs(cv2.Sobel(strip, cv2.CV_32F, 0, 1, ksize=3)).mean(axis=1)
+    gx = np.abs(cv2.Sobel(strip, cv2.CV_32F, 1, 0, ksize=3)).mean(axis=1)
+    y0, y1 = int(h * 0.25), int(h * 0.75)
+    region = np.arange(y0, y1)
+    score_row = gy[y0:y1] / (gx[y0:y1] + 1.0)
+    if len(score_row) < 10:
+        return 0.0
+    smooth = np.convolve(score_row, np.ones(7, dtype=np.float64) / 7.0, mode="same")
+    peak_i = int(np.argmax(smooth))
+    peak_y = int(region[peak_i])
+    peak_val = float(smooth[peak_i])
+    if peak_val < 0.85:
+        return 0.0
+    win = max(4, int(h * 0.12))
+    above = float(gx[max(0, peak_y - win) : peak_y].mean()) if peak_y > 5 else 0.0
+    below = float(gx[peak_y : min(h, peak_y + win)].mean()) if peak_y < h - 5 else 0.0
+    return (above - below) / max(1.0, (above + below) / 2.0) * peak_val
+
+
 def _score_coin_content_upright(gray: np.ndarray) -> float:
     """Higher score = more likely reading-upright for a circular coin face."""
     h, w = gray.shape
     if h < 24 or w < 24 or float(gray.std()) < 8.0:
         return 0.0
-    gx = np.abs(cv2.Sobel(gray, cv2.CV_32F, 1, 0, ksize=3))
-    gy = np.abs(cv2.Sobel(gray, cv2.CV_32F, 0, 1, ksize=3))
+    # Mild local contrast helps washed-out copper scans without inventing edges.
+    work = np.clip(gray, 0, 255).astype(np.uint8)
+    work = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8)).apply(work)
+    gx = np.abs(cv2.Sobel(work, cv2.CV_32F, 1, 0, ksize=3))
+    gy = np.abs(cv2.Sobel(work, cv2.CV_32F, 0, 1, ksize=3))
     # Upright Latin legends: vertical stems (gx) dominate horizontal bars (gy)
     stem = float(np.clip(gx - 0.55 * gy, 0.0, None).mean())
     bar = float(np.clip(gy - 0.55 * gx, 0.0, None).mean())
@@ -1268,17 +1366,98 @@ def _score_coin_content_upright(gray: np.ndarray) -> float:
     band = row_energy[y0:y1]
     band_peak = float(band.max() / max(1.0, float(band.mean())))
 
-    # Denomination / scroll text usually sits in the lower half on modern reverses;
-    # bust mass / LIBERTY often leave stronger mid-lower detail than the extreme top.
+    # Prefer motto / UNITED STATES along the top rim (strong 180° cue).
+    top = float(gx[int(h * 0.04) : int(h * 0.18), int(w * 0.15) : int(w * 0.85)].mean())
+    bot = float(gx[int(h * 0.82) : int(h * 0.96), int(w * 0.15) : int(w * 0.85)].mean())
+    top_bias = top / max(1.0, bot)
+
+    # LIBERTY tends to sit on the left; date mass lower-right.
+    left = float(gx[int(h * 0.35) : int(h * 0.68), int(w * 0.05) : int(w * 0.28)].mean())
+    right = float(gx[int(h * 0.35) : int(h * 0.68), int(w * 0.72) : int(w * 0.95)].mean())
+    left_bias = left / max(1.0, right)
+    date = float(gx[int(h * 0.58) : int(h * 0.88), int(w * 0.58) : int(w * 0.92)].mean())
+    date_bias = date / max(1.0, float(gx.mean()))
+
+    # Mild lower-half bias for denomination bands (kept weak so it cannot
+    # overpower the shield banner-order term on inverted reverses).
     lower = float(row_energy[int(h * 0.55) : int(h * 0.92)].mean())
     upper = float(row_energy[int(h * 0.08) : int(h * 0.42)].mean())
     lower_bias = lower / max(1.0, upper)
 
-    return anisotropy * 1.35 + band_peak * 0.85 + lower_bias * 0.55
+    score = (
+        anisotropy * 1.20
+        + band_peak * 0.70
+        + top_bias * 1.35
+        + left_bias * 0.50
+        + date_bias * 0.35
+        + lower_bias * 0.25
+    )
+
+    # Geometry extras for real US cents (shield point-down + portrait mass).
+    cy, cx = (h - 1) / 2.0, (w - 1) / 2.0
+    yy, xx = np.mgrid[0:h, 0:w]
+    rad = np.sqrt((yy - cy) ** 2 + (xx - cx) ** 2)
+    r_max = min(h, w) * 0.48
+    core = (rad <= r_max * 0.55) & (rad >= r_max * 0.05)
+    if int(core.sum()) >= 48:
+        thr = float(np.percentile(work[core], 42))
+        dark = core & (work <= thr)
+        if int(dark.sum()) >= 24:
+            mx = float(xx[dark].mean())
+            my = float(yy[dark].mean())
+            # US portraits face right; neck/date mass sits slightly low.
+            score += float(np.clip((mx - cx) / r_max, -0.4, 0.5)) * 0.35
+            score += float(np.clip((my - cy) / r_max, -0.4, 0.5)) * 0.30
+
+            y0t = int(max(0, cy - 0.32 * r_max))
+            y1t = int(min(h, cy + 0.48 * r_max))
+            widths: list[float] = []
+            y_pos: list[float] = []
+            step = max(1, (y1t - y0t) // 14)
+            for y in range(y0t, y1t, step):
+                row = dark[y]
+                if not bool(row.any()):
+                    continue
+                xs_row = np.flatnonzero(row)
+                widths.append(float(xs_row[-1] - xs_row[0] + 1))
+                y_pos.append(float(y))
+            if len(widths) >= 5:
+                corr = float(np.corrcoef(np.asarray(y_pos), np.asarray(widths))[0, 1])
+                if np.isfinite(corr):
+                    # Negative corr => tapers downward (Union Shield / chin).
+                    score += float(np.clip(-corr, -0.6, 0.6)) * 0.55
+
+    # Shield Cent 180°: E PLURIBUS UNUM must sit above the ONE CENT banner.
+    if _looks_like_union_shield(work.astype(np.float32)):
+        score += _shield_banner_order_score(work.astype(np.float32)) * 2.5
+
+    return score
+
+
+def _rotate_image_keep_canvas(img: Image.Image, degrees: float) -> Image.Image:
+    """Rotate about center; keep original canvas size (transparent fill for RGBA)."""
+    d = float(degrees) % 360.0
+    if abs(d) < 0.01 or abs(d - 360.0) < 0.01:
+        return img
+    # Exact cardinal flips avoid interpolation/fill artifacts on square cutouts.
+    if abs(d - 90.0) < 0.01:
+        return img.transpose(Image.Transpose.ROTATE_90)
+    if abs(d - 180.0) < 0.01:
+        return img.transpose(Image.Transpose.ROTATE_180)
+    if abs(d - 270.0) < 0.01:
+        return img.transpose(Image.Transpose.ROTATE_270)
+    fill = (0, 0, 0, 0) if img.mode == "RGBA" else (0, 0, 0)
+    return img.rotate(d, resample=Image.Resampling.BICUBIC, expand=False, fillcolor=fill)
 
 
 def _orient_coin_content_upright(img: Image.Image) -> Image.Image:
-    """Pick 0/90/180/270° for a coin cutout using legend/portrait heuristics + confidence gate."""
+    """
+    Rotate a coin cutout to reading-upright orientation.
+
+    1) Pick the best 90° bucket (legend/portrait heuristics).
+    2) Refine ±45° in 15° steps so ~30–60° scans still straighten.
+    Softened confidence gate — the old 8%-of-score margin refused most real cents.
+    """
     w, h = img.size
     if w < 64 or h < 64:
         return img
@@ -1289,21 +1468,75 @@ def _orient_coin_content_upright(img: Image.Image) -> Image.Image:
         work.thumbnail((360, 360), Image.Resampling.BILINEAR)
 
     base = np.array(work, dtype=np.float32)
-    scores: list[tuple[int, float]] = []
-    for deg in (0, 90, 180, 270):
-        rotated = np.rot90(base, k=deg // 90) if deg else base
-        scores.append((deg, _score_coin_content_upright(rotated)))
 
-    scores.sort(key=lambda t: t[1], reverse=True)
-    best_deg, best_score = scores[0]
-    second = scores[1][1] if len(scores) > 1 else 0.0
-    if best_deg == 0:
+    def _score_deg(deg: float) -> float:
+        d = int(round(deg)) % 360
+        if d == 0:
+            rotated = base
+        elif d % 90 == 0:
+            rotated = np.rot90(base, k=d // 90)
+        else:
+            rot_mat = cv2.getRotationMatrix2D(
+                (base.shape[1] / 2.0, base.shape[0] / 2.0), float(d), 1.0
+            )
+            rotated = cv2.warpAffine(
+                base,
+                rot_mat,
+                (base.shape[1], base.shape[0]),
+                flags=cv2.INTER_LINEAR,
+                borderMode=cv2.BORDER_REPLICATE,
+            )
+        return _score_coin_content_upright(rotated)
+
+    quadrant_scores = [(float(d), _score_deg(d)) for d in (0, 90, 180, 270)]
+    quadrant_scores.sort(key=lambda t: t[1], reverse=True)
+    q_best_deg, q_best_score = quadrant_scores[0]
+    q_second = quadrant_scores[1][1]
+    upright_score = next(s for d, s in quadrant_scores if d == 0.0)
+
+    # Soft gate on the 90° decision.
+    q_margin = q_best_score - q_second
+    beat_upright = q_best_score - upright_score
+    if q_best_deg == 0.0:
+        coarse_deg = 0.0
+    elif q_best_score < 1.20:
         return img
-    # Require a clear winner so ambiguous faces are not randomly flipped
-    if best_score < 1.35 or (best_score - second) < max(0.12, 0.08 * best_score):
+    elif q_best_deg in (90.0, 270.0) and beat_upright >= 0.04 and q_margin >= 0.025:
+        coarse_deg = q_best_deg
+    elif q_best_deg == 180.0 and beat_upright >= 0.025 and q_margin >= 0.02:
+        # Softened 180° gate — inverted Shield Cents were losing to glare-biased upright.
+        coarse_deg = q_best_deg
+    elif q_margin >= 0.08 and beat_upright >= 0.03:
+        coarse_deg = q_best_deg
+    else:
+        coarse_deg = 0.0
+
+    # Weak / nearly-tied quadrants (common on ~30–60° diagonal scans): the
+    # true upright often sits between buckets, so search the full circle at 15°.
+    weak_quadrants = q_best_score < 6.0 or q_margin < 0.12
+    if weak_quadrants:
+        candidates = {float(d) for d in range(0, 360, 15)}
+    else:
+        # Decisive cardinal flips: skip fine tilt. Downscaled scoring can prefer
+        # ±15° drift (e.g. 165° instead of 180°) which leaves coins crooked.
+        if coarse_deg in (90.0, 180.0, 270.0) and beat_upright >= 0.08 and q_margin >= 0.12:
+            return _rotate_image_keep_canvas(img, coarse_deg)
+        candidates = {0.0, coarse_deg}
+        for delta in range(-45, 46, 15):
+            candidates.add(float((coarse_deg + delta) % 360))
+    fine = [(d, _score_deg(d)) for d in sorted(candidates)]
+    fine.sort(key=lambda t: t[1], reverse=True)
+    best_deg, best_score = fine[0]
+    # Prefer exact cardinal when fine only drifted a little with tiny gain.
+    if coarse_deg in (90.0, 180.0, 270.0) and not weak_quadrants:
+        drift = min(abs(best_deg - coarse_deg) % 360.0, 360.0 - abs(best_deg - coarse_deg) % 360.0)
+        coarse_score = _score_deg(coarse_deg)
+        if drift <= 20.0 and (best_score - coarse_score) < max(0.35, 0.08 * abs(coarse_score)):
+            best_deg, best_score = coarse_deg, coarse_score
+    # Require a clearer win than noise on near-blank / ambiguous faces.
+    if best_deg == 0.0 or (best_score - upright_score) < 0.05:
         return img
-    op = _TRANSPOSE_BY_DEG.get(best_deg)
-    return img.transpose(op) if op is not None else img
+    return _rotate_image_keep_canvas(img, best_deg)
 
 
 def _looks_like_sideways_text_landscape(img: Image.Image) -> bool:
@@ -1334,11 +1567,46 @@ def _looks_like_sideways_text_landscape(img: Image.Image) -> bool:
     return True
 
 
-def _orient_rect_content_upright(img: Image.Image) -> Image.Image:
-    """Upright rectangular subjects (cards/notes/slabs), including 180° when needed."""
+def _orient_note_content_upright(img: Image.Image) -> Image.Image:
+    """
+    Banknotes are inherently landscape. Never rotate them to portrait — engraved
+    horizontal lines frequently fool the sideways-text heuristic used for cards.
+    Only allow a 180° flip while staying landscape, or landscape recovery when the
+    cutout arrived as portrait.
+    """
     w, h = img.size
     oriented = img
-    # Only landscape→portrait when sideways-text confidence is high (protects landscape notes/cards).
+    if h > w * 1.15:
+        # Portrait capture of a note: prefer a landscape orientation.
+        candidate = auto_orient_upright(img)
+        cw, ch = candidate.size
+        if cw > ch * 1.05:
+            oriented = candidate
+        else:
+            oriented = img.transpose(Image.Transpose.ROTATE_90)
+        w, h = oriented.size
+
+    if w <= h * 1.05 or min(w, h) < 64:
+        return oriented
+
+    work = oriented.convert("L")
+    if max(work.size) > 420:
+        work = work.copy()
+        work.thumbnail((420, 420), Image.Resampling.BILINEAR)
+    g = np.array(work, dtype=np.float32)
+    hh = g.shape[0]
+    top_lum = float(g[int(hh * 0.05) : int(hh * 0.22), :].mean())
+    bottom_lum = float(g[int(hh * 0.78) : int(hh * 0.95), :].mean())
+    if bottom_lum > top_lum * 1.22:
+        return oriented.transpose(Image.Transpose.ROTATE_180)
+    return oriented
+
+
+def _orient_rect_content_upright(img: Image.Image) -> Image.Image:
+    """Upright rectangular subjects (cards/slabs), including 180° when needed."""
+    w, h = img.size
+    oriented = img
+    # Only landscape→portrait when sideways-text confidence is high (protects landscape cards).
     if w > h * 1.15 and _looks_like_sideways_text_landscape(img):
         oriented = auto_orient_upright(img)
 
@@ -1372,7 +1640,9 @@ def ensure_content_upright(img: Image.Image, *, shape_hint: str | None = None) -
     hint = (shape_hint or "").lower() or None
     if hint == "coin":
         return _orient_coin_content_upright(img)
-    if hint in ("rect", "slab", "note", "bar", None):
+    if hint == "note":
+        return _orient_note_content_upright(img)
+    if hint in ("rect", "slab", "bar", None):
         return _orient_rect_content_upright(img)
     return auto_orient_upright(img)
 
@@ -1515,14 +1785,27 @@ def _oriented_rect_wh(rw: float, rh: float, angle: float) -> tuple[float, float]
 
 
 def _card_aspect_prior(rw: float, rh: float, angle: float, shape_hint: str | None) -> float:
-    """Boost TCG/slab-like aspects; demote skinny landscape insets for card cutouts."""
-    if shape_hint not in ("rect", "slab"):
+    """Boost TCG/slab/note-like aspects; demote inner printed panels."""
+    if shape_hint not in ("rect", "slab", "note"):
         return 1.0
     eff_w, eff_h = _oriented_rect_wh(rw, rh, angle)
     short = min(eff_w, eff_h)
     long = max(eff_w, eff_h)
     ratio = short / max(1.0, long)
     portrait = eff_h >= eff_w * 0.98
+    if shape_hint == "note":
+        # US / world notes are landscape ~2.0–2.6:1. Demote portrait frames and
+        # near-square inner panels that Canny prefers on engraved currency.
+        landscape = eff_w > eff_h * 1.05
+        if landscape and 0.32 <= ratio <= 0.55:
+            return 1.75
+        if landscape and 0.55 < ratio <= 0.72:
+            return 1.25
+        if portrait:
+            return 0.40
+        if ratio > 0.85:
+            return 0.45
+        return 1.0
     if shape_hint == "slab":
         # Prefer full coin-holder outline over the near-square inner coin window.
         if portrait and 0.40 <= ratio <= 0.72:
@@ -1550,30 +1833,47 @@ def _select_card_rect_candidate(
     *,
     shape_hint: str | None = None,
 ) -> tuple[tuple[float, float, float, float, float] | None, float]:
-    """Pick the best rectangle, applying outer-card priors for rect/slab hints."""
+    """Pick the best rectangle, applying outer-card/note priors for rect/slab/note hints."""
     if not candidates:
         return None, -1.0
 
-    if shape_hint not in ("rect", "slab"):
+    if shape_hint not in ("rect", "slab", "note"):
         best = max(candidates, key=lambda c: float(c["base_score"]))
         return best["rect"], float(best["base_score"])
 
     max_area = max(float(c["work_area"]) for c in candidates)
     # Slab holders: accept slightly smaller outer candidates so faint clear-plastic
     # borders still beat the high-contrast inner coin window.
-    outer_area_floor = 0.35 if shape_hint == "slab" else 0.50
+    # Notes: accept even smaller outers — physical paper edge is often softer than
+    # the engraved portrait / treasury frame.
+    if shape_hint == "slab":
+        outer_area_floor = 0.35
+    elif shape_hint == "note":
+        outer_area_floor = 0.30
+    else:
+        outer_area_floor = 0.50
     portrait_outers: list[dict[str, Any]] = []
+    landscape_note_outers: list[dict[str, Any]] = []
     for c in candidates:
         _cx, _cy, rw, rh, ang = c["rect"]
         eff_w, eff_h = _oriented_rect_wh(rw, rh, ang)
         ratio = min(eff_w, eff_h) / max(1.0, max(eff_w, eff_h))
+        area = float(c["work_area"])
         if (
             eff_h >= eff_w * 0.98
             and 0.40 <= ratio <= 0.85
-            and float(c["work_area"]) >= max_area * outer_area_floor
+            and area >= max_area * outer_area_floor
         ):
             portrait_outers.append(c)
+        if (
+            shape_hint == "note"
+            and eff_w > eff_h * 1.05
+            and 0.30 <= ratio <= 0.72
+            and area >= max_area * outer_area_floor
+        ):
+            landscape_note_outers.append(c)
     has_portrait_outer = bool(portrait_outers)
+    has_note_outer = bool(landscape_note_outers)
 
     best_rect: tuple[float, float, float, float, float] | None = None
     best_score = -1.0
@@ -1589,7 +1889,9 @@ def _select_card_rect_candidate(
         eff_w, eff_h = _oriented_rect_wh(rw, rh, angle)
         is_landscape = eff_w > eff_h * 1.05
         ratio = min(eff_w, eff_h) / max(1.0, max(eff_w, eff_h))
-        if has_portrait_outer and is_landscape and area < max_area * 0.55:
+        if has_note_outer and (not is_landscape or ratio > 0.78) and area < max_area * 0.70:
+            score *= 0.22  # demote portrait / near-square inner currency panels
+        elif has_portrait_outer and is_landscape and area < max_area * 0.55:
             score *= 0.2
         elif has_portrait_outer and shape_hint == "slab" and ratio > 0.85 and area < max_area * 0.70:
             score *= 0.25  # demote near-square coin windows when a tall outer exists
@@ -1601,7 +1903,20 @@ def _select_card_rect_candidate(
             best_rect = (cx, cy, rw, rh, angle)
             best_area = area
 
-    # Reject a remaining small landscape inset when a portrait outer exists
+    # Reject a remaining small inset when a preferred outer silhouette exists
+    if best_rect is not None and has_note_outer:
+        _cx, _cy, rw, rh, ang = best_rect
+        eff_w, eff_h = _oriented_rect_wh(rw, rh, ang)
+        ratio = min(eff_w, eff_h) / max(1.0, max(eff_w, eff_h))
+        if (eff_h >= eff_w * 0.98 and best_area < max_area * 0.70) or (
+            ratio > 0.78 and best_area < max_area * 0.70
+        ):
+            outer = max(landscape_note_outers, key=lambda c: float(c["work_area"]))
+            return (
+                outer["rect"],
+                float(outer["base_score"]) * (float(outer["work_area"]) ** 0.25) * 1.75,
+            )
+
     if best_rect is not None and has_portrait_outer:
         _cx, _cy, rw, rh, ang = best_rect
         eff_w, eff_h = _oriented_rect_wh(rw, rh, ang)
@@ -1763,6 +2078,59 @@ def _rotated_rect_bounds(
     cx, cy, rw, rh, angle = rect
     pts = cv2.boxPoints(((float(cx), float(cy)), (float(rw), float(rh)), float(angle)))
     return float(pts[:, 0].min()), float(pts[:, 1].min()), float(pts[:, 0].max()), float(pts[:, 1].max())
+
+
+def _axis_aligned_rect_from_bounds(
+    bounds: tuple[float, float, float, float],
+) -> tuple[float, float, float, float, float]:
+    """Convert (left, top, right, bottom) into an oriented-rect tuple with angle 0."""
+    left, top, right, bottom = bounds
+    return (
+        (left + right) / 2.0,
+        (top + bottom) / 2.0,
+        max(1.0, right - left),
+        max(1.0, bottom - top),
+        0.0,
+    )
+
+
+def _prefer_outer_note_rect(
+    img: Image.Image,
+    card_rect: tuple[float, float, float, float, float] | None,
+) -> tuple[float, float, float, float, float] | None:
+    """
+    Prefer the full paper note outline over an inner engraved frame.
+
+    Banknotes (especially US $1/$2) have high-contrast portrait panels that
+    outscore the softer physical paper edge. When a salient subject substantially
+    encloses the detected card rect, expand to the salient outer bounds.
+    """
+    if card_rect is None:
+        return None
+    card_bounds = _rotated_rect_bounds(card_rect)
+    salient = _detect_salient_subject_bounds(img)
+    if salient is None:
+        return card_rect
+
+    c_area = max(1.0, (card_bounds[2] - card_bounds[0]) * (card_bounds[3] - card_bounds[1]))
+    s_area = max(1.0, (salient[2] - salient[0]) * (salient[3] - salient[1]))
+    ix = max(0.0, min(card_bounds[2], salient[2]) - max(card_bounds[0], salient[0]))
+    iy = max(0.0, min(card_bounds[3], salient[3]) - max(card_bounds[1], salient[1]))
+    enclosed = (ix * iy) >= 0.80 * c_area and c_area < 0.70 * s_area
+
+    eff_w, eff_h = _oriented_rect_wh(card_rect[2], card_rect[3], card_rect[4])
+    card_ratio = min(eff_w, eff_h) / max(1.0, max(eff_w, eff_h))
+    card_landscape = eff_w > eff_h * 1.05
+    s_w = max(1.0, salient[2] - salient[0])
+    s_h = max(1.0, salient[3] - salient[1])
+    s_ratio = min(s_w, s_h) / max(s_w, s_h)
+    salient_note_like = s_w > s_h * 1.05 and 0.30 <= s_ratio <= 0.72
+
+    # Expand when the detected rect is an enclosed inner panel, or when it is not
+    # note-shaped but the salient outer region is.
+    if enclosed or (salient_note_like and (not card_landscape or card_ratio > 0.78)):
+        return _axis_aligned_rect_from_bounds(salient)
+    return card_rect
 
 
 def _detect_salient_subject_bounds(img: Image.Image) -> tuple[float, float, float, float] | None:
@@ -2188,23 +2556,52 @@ def process_item_image(
             card_rect = detect_card_rectangle(img, shape_hint=shape_hint)
             if shape_hint == "note":
                 corners = detect_quadrilateral_corners(img)
+                # Prefer the physical paper outer edge over an engraved inner frame.
+                note_rect = _prefer_outer_note_rect(img, card_rect)
                 if corners is not None:
-                    img = extract_deskewed_note_cutout(img.convert("RGBA"), corners)
-                elif card_rect is not None:
+                    # If a larger outer note rect encloses the quad, prefer that cutout
+                    # so portrait/treasury frames do not become the crop.
+                    use_outer = False
+                    if note_rect is not None:
+                        nb = _rotated_rect_bounds(note_rect)
+                        qs = corners.astype(np.float32)
+                        qx0, qy0 = float(qs[:, 0].min()), float(qs[:, 1].min())
+                        qx1, qy1 = float(qs[:, 0].max()), float(qs[:, 1].max())
+                        q_area = max(1.0, (qx1 - qx0) * (qy1 - qy0))
+                        n_area = max(1.0, (nb[2] - nb[0]) * (nb[3] - nb[1]))
+                        if q_area < 0.70 * n_area and n_area > q_area * 1.15:
+                            use_outer = True
+                    if use_outer and note_rect is not None:
+                        img = extract_rectangular_cutout(
+                            img.convert("RGBA"),
+                            note_rect,
+                            corner_ratio=_RECT_CORNER_RATIOS.get("note", 0.015),
+                            padding_ratio=NOTE_CROP_PADDING_RATIO,
+                        )
+                    else:
+                        img = extract_deskewed_note_cutout(img.convert("RGBA"), corners)
+                elif note_rect is not None:
                     img = extract_rectangular_cutout(
-                        img.convert("RGBA"), card_rect, corner_ratio=_RECT_CORNER_RATIOS.get("note", 0.015)
+                        img.convert("RGBA"),
+                        note_rect,
+                        corner_ratio=_RECT_CORNER_RATIOS.get("note", 0.015),
+                        padding_ratio=NOTE_CROP_PADDING_RATIO,
                     )
                 else:
                     rgba, used_gc = _remove_background_grabcut_guarded(img)
-                    img = _crop_to_subject(rgba) if used_gc else rgba
+                    img = (
+                        _crop_to_subject(rgba, padding_ratio=NOTE_CROP_PADDING_RATIO)
+                        if used_gc
+                        else rgba
+                    )
             elif shape_hint == "coin":
                 circle = detect_circular_coin(img)
-                if card_rect is not None and (
-                    circle is None or (np.pi * (circle[2] ** 2)) < 0.25 * (card_rect[2] * card_rect[3])
-                ):
-                    img = extract_rectangular_cutout(img.convert("RGBA"), card_rect, corner_ratio=0.03)
-                elif circle is not None and not _is_embedded_coin_in_card(img, circle):
+                # Loose coins on large mats: prefer the circle. The old area test treated
+                # the whole desk as a "card" and skipped circular cutout (tall mat crops).
+                if circle is not None and not _is_embedded_coin_in_card(img, circle):
                     img = extract_coin_cutout(img.convert("RGBA"), *circle, square_canvas=True)
+                elif card_rect is not None:
+                    img = extract_rectangular_cutout(img.convert("RGBA"), card_rect, corner_ratio=0.03)
                 else:
                     rgba, used_gc = _remove_background_grabcut_guarded(img)
                     img = _crop_to_subject(rgba) if used_gc else rgba
@@ -2259,16 +2656,16 @@ def process_item_image(
                 else:
                     img = img.crop(box)
 
-        if enhance:
-            img = _enhance_detail(img)
-
-        # Content-upright after subject isolation (clean cutout and/or auto-crop).
-        # Coins included — EXIF alone does not fix upside-down / sideways faces.
+        # Content-upright after subject isolation, BEFORE enhance — enhancement
+        # washout/glare destroys the legend and shield cues used for orientation.
         if clean_cutout or auto_crop:
             try:
                 img = ensure_content_upright(img, shape_hint=shape_hint)
             except Exception:  # pragma: no cover - orientation must never block upload
                 logger.warning("Content upright orientation failed; keeping prior framing", exc_info=True)
+
+        if enhance:
+            img = _enhance_detail(img)
 
         return _encode_processed_image(img, orig_format=orig_format, force_png=clean_cutout)
 

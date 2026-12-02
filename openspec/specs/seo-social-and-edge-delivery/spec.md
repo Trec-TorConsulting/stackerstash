@@ -17,21 +17,29 @@ The frontend SHALL define complete baseline metadata in `index.html` and dynamic
 - **THEN** the document head updates with title "Technical Specifications — Stacker Stash", canonical URL `https://stackerstash.com/specifications`, and structured data schemas
 
 ### Requirement: Private and authenticated routes emit noindex directive
-Authentication, invitation, and authenticated vault application routes (`/login`, `/register`, `/invite/*`, `/collection`, `/scan`, `/containers`, `/items/*`, `/settings`, `/admin`) SHALL set `<meta name="robots" content="noindex, nofollow">` so search engines do not index private app workflows.
+The system SHALL render a `noindex, nofollow` `NotFoundPage` for unknown routes (`*`) instead of soft-redirecting to `/login`, and disallow `/login` and `/register` in `robots.txt`.
 
 #### Scenario: Visitor opens sign-in or invite route
 - **WHEN** the router renders `/login`, `/register`, or `/invite/:token`
 - **THEN** the document head includes `<meta name="robots" content="noindex, nofollow">`
 
+#### Scenario: Unknown public route returns 404 view with noindex
+- **WHEN** a visitor or crawler navigates to an unknown path such as `/nonexistent-page`
+- **THEN** the app renders `NotFoundPage` with `noindex, nofollow` meta tags instead of redirecting to `/login`
+
 ### Requirement: Structured data JSON-LD schemas on public pages
-Public marketing routes SHALL embed valid `<script type="application/ld+json">` structured data covering `SoftwareApplication` (with feature highlights and pricing offers), `Organization` (`Stacker Stash`), `WebSite`, and `FAQPage` (on pages presenting FAQs).
+The system SHALL escape `<` as `\u003c` inside serialized JSON-LD `<script>` tags and use safe function replacers during static HTML prerendering.
 
 #### Scenario: Crawler inspects JSON-LD structured data on home page
 - **WHEN** the `/` page HTML or rendered DOM is inspected
 - **THEN** valid JSON-LD graphs parse cleanly without syntax errors and declare `Stacker Stash`, `https://stackerstash.com/`, and the tier `Offer` pricing catalog
 
+#### Scenario: JSON-LD script breakout prevented during SSR
+- **WHEN** `buildHeadTagsHtml` serializes JSON-LD containing `</script>` or `prerender.mjs` injects HTML containing `$` sequences
+- **THEN** `<` is escaped as `\u003c` and `String.prototype.replace` uses replacer functions so no script breakout or `$` corruption occurs
+
 ### Requirement: Build-time static HTML prerendering for public routes
-The production frontend build SHALL generate static prerendered HTML files with full semantic markup and route-specific SEO, Open Graph, Twitter Card, and JSON-LD `<head>` tags for `/`, `/marketing`, `/features`, `/pricing`, `/security`, `/privacy`, `/terms`, `/coming-soon`, and `/specifications`.
+The system SHALL respect `VITE_SITE_MODE` when prerendering `/`, use `hydrateRoot` for prerendered DOM, omit the redirected `/specs` route from `PRERENDER_ROUTES`, and include `<lastmod>` in `sitemap.xml`.
 
 #### Scenario: Zero-JS crawler requests public sub-route HTML
 - **WHEN** an automated crawler or social unfurler fetches static HTML for `/`, `/features`, `/pricing`, `/security`, `/privacy`, or `/terms` from the built `dist/` output
@@ -40,6 +48,10 @@ The production frontend build SHALL generate static prerendered HTML files with 
 #### Scenario: Build system executes prerender script for specifications
 - **WHEN** the production build prerender script executes
 - **THEN** it outputs a prerendered `dist/specifications/index.html` file containing complete semantic HTML and meta tags
+
+#### Scenario: Prerender matches site mode and hydrates cleanly
+- **WHEN** `prerender.mjs` builds static HTML and `main.tsx` mounts in the browser
+- **THEN** `/` prerenders according to `VITE_SITE_MODE`, `sitemap.xml` includes `<lastmod>`, and `main.tsx` hydrates prerendered markup via `hydrateRoot`
 
 ### Requirement: Robots directives and XML sitemap generation
 The frontend build SHALL serve `/robots.txt` allowing indexing of public marketing routes while disallowing private and backend paths (`/api/`, `/super-admin/`, `/media/`, `/invite/`, `/settings`, `/admin`, `/collection`, `/scan`, `/containers`, `/items/`), and serve `/sitemap.xml` listing all canonical public URLs including `/specifications`.
@@ -67,7 +79,7 @@ Public marketing pages SHALL provide an accessible share button that invokes the
 - **THEN** the canonical URL is copied via clipboard fallback and the UI confirms the copy action accessibly
 
 ### Requirement: Nginx security headers, compression, and cache isolation
-The system SHALL emit `Strict-Transport-Security: max-age=31536000; includeSubDomains`, `Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Resource-Policy: same-origin`, `Content-Security-Policy` (without `unsafe-inline` script/style bypasses where nonce/hash or compiled CSS allows), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, and `Referrer-Policy` in `frontend/nginx-security-headers.conf` and Gateway `ResponseHeaderModifier`, and forward `Host`, `X-Real-IP`, `X-Forwarded-For`, and `X-Forwarded-Proto` consistently across `/api/`, `/super-admin/`, `/static/`, and `/media/` proxy blocks in `frontend/nginx.conf`.
+The system SHALL emit `Strict-Transport-Security: max-age=31536000; includeSubDomains`, `Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Resource-Policy: same-origin`, `Content-Security-Policy` (without `unsafe-inline` script/style bypasses where nonce/hash or compiled CSS allows), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, and `X-Permitted-Cross-Domain-Policies` in `frontend/nginx-security-headers.conf` and Gateway `ResponseHeaderModifier`, forward `Host`, `X-Real-IP`, `X-Forwarded-For`, and `X-Forwarded-Proto` consistently across `/api/`, `/super-admin/`, `/static/`, and `/media/` proxy blocks in `frontend/nginx.conf`, set `style-src 'self'; style-src-attr 'unsafe-inline'` in CSP, and enable `gzip_proxied any;`.
 
 #### Scenario: Static HTML and SPA responses include HSTS, COOP, and CORP headers
 - **WHEN** a browser requests `/` or any prerendered marketing route through Nginx or the Kubernetes Gateway
@@ -80,6 +92,10 @@ The system SHALL emit `Strict-Transport-Security: max-age=31536000; includeSubDo
 #### Scenario: Edge server serves static crawler file vs. hashed asset
 - **WHEN** Nginx serves `/sitemap.xml` or `/index.html` versus `/assets/index-*.js`
 - **THEN** `/sitemap.xml` and `/index.html` carry `no-cache` revalidation headers and security headers, while `/assets/*` carries long-lived immutable cache headers alongside the same security headers
+
+#### Scenario: Security headers enforce HSTS and cross-origin isolation
+- **WHEN** Nginx serves public HTML or static assets
+- **THEN** responses include HSTS, `COOP: same-origin`, `CORP: same-origin` (`cross-origin` on `/og-image.png`), and block inline `<style>` tags in CSP
 
 ### Requirement: PWA service-worker exclusion for crawlers and backend routes
 The PWA service-worker configuration SHALL exclude `/robots.txt`, `/sitemap.xml`, `/api/`, `/super-admin/`, and `/media/` from navigation fallback interception.
