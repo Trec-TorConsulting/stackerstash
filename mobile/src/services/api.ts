@@ -1,4 +1,4 @@
-import { Platform } from 'react-native';
+import { Linking, Platform } from 'react-native';
 import {
   getAuthToken,
   setAuthToken,
@@ -15,13 +15,30 @@ export function resolveMediaUrl(url?: string | null): string | undefined {
     return trimmed;
   }
   if (trimmed.startsWith('http://')) {
-    return typeof __DEV__ !== 'undefined' && __DEV__
-      ? trimmed
-      : trimmed.replace(/^http:\/\//i, 'https://');
+    return typeof __DEV__ !== 'undefined' && __DEV__ ? trimmed : undefined;
+  }
+  if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed)) {
+    return undefined;
   }
   const base = PRODUCTION_API_URL.replace(/\/+$/, '');
   const path = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
   return `${base}${path}`;
+}
+
+export async function openSafeExternalUrl(url?: string | null): Promise<boolean> {
+  if (!url || typeof url !== 'string') return false;
+  const trimmed = url.trim();
+  const isHttps = trimmed.startsWith('https://');
+  const isDevHttp = typeof __DEV__ !== 'undefined' && __DEV__ && trimmed.startsWith('http://');
+  if (!isHttps && !isDevHttp) return false;
+  try {
+    const supported = await Linking.canOpenURL(trimmed);
+    if (!supported) return false;
+    await Linking.openURL(trimmed);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 export async function createFormDataFilePart(
@@ -205,7 +222,8 @@ export interface CollectionItem {
   id: string;
   name?: string;
   title?: string;
-  category: 'COIN' | 'BULLION' | 'CURRENCY' | 'CARD' | string;
+  category: 'COIN' | 'PAPER' | 'BAR' | 'ROUND' | 'CARD' | 'SLAB' | 'FLIPPER' | 'OTHER' | string;
+  is_graded?: boolean;
   year?: number | string | null;
   mint_mark?: string | null;
   mint_or_refiner?: string | null;
@@ -255,18 +273,23 @@ export interface PortfolioSummary {
   total_market_value: string;
   total_melt_value: string;
   total_cost_basis: string;
-  total_gain_loss: string;
-  total_gain_loss_pct: string;
+  unrealized_pnl?: string;
+  realized_pnl?: string;
+  total_gain_loss?: string;
+  total_gain_loss_pct?: string;
+  gold_silver_ratio?: string | null;
   total_items: number;
-  currency: string;
-  spot_prices: {
-    gold?: string;
-    silver?: string;
-    platinum?: string;
-    palladium?: string;
-    last_updated?: string;
-  };
-  asset_breakdown: Array<{
+  unique_entries?: number;
+  currency?: string;
+  spot_prices: Record<string, string | undefined>;
+  category_breakdown?: Array<{
+    category: string;
+    count: number;
+    market_value: string;
+    value?: string;
+    percentage?: number;
+  }>;
+  asset_breakdown?: Array<{
     category: string;
     count: number;
     value: string;
@@ -432,11 +455,37 @@ export const api = {
     }),
 
   // Catalog / Items
-  getItems: (params: Record<string, string> = {}) => {
+  getItems: (params: Record<string, string> = {}, signal?: AbortSignal) => {
     const qs = new URLSearchParams(
       Object.entries(params).filter(([, v]) => v !== '' && v !== undefined)
     ).toString();
-    return apiFetch<CollectionItem[]>(`/catalog/items${qs ? `?${qs}` : ''}`);
+    return apiFetch<CollectionItem[]>(`/catalog/items${qs ? `?${qs}` : ''}`, { signal });
+  },
+
+  getItemsPage: (
+    params: {
+      page?: number;
+      page_size?: number;
+      q?: string;
+      category?: string;
+      sort?: string;
+    } = {},
+    signal?: AbortSignal
+  ) => {
+    const qs = new URLSearchParams();
+    qs.set('paginated', 'true');
+    if (params.page) qs.set('page', String(params.page));
+    if (params.page_size) qs.set('page_size', String(params.page_size));
+    if (params.q) qs.set('q', params.q);
+    if (params.category) qs.set('category', params.category);
+    if (params.sort) qs.set('sort', params.sort);
+    return apiFetch<{
+      items: CollectionItem[];
+      total: number;
+      page: number;
+      page_size: number;
+      has_next: boolean;
+    }>(`/catalog/items?${qs.toString()}`, { signal });
   },
 
   getItem: (id: string) => apiFetch<CollectionItem>(`/catalog/items/${id}`),

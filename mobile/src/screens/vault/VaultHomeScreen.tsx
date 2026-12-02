@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import {
   View,
   Text,
@@ -10,7 +10,7 @@ import {
   ActivityIndicator,
   RefreshControl,
 } from 'react-native';
-import { useQuery } from '@tanstack/react-query';
+import { useInfiniteQuery } from '@tanstack/react-query';
 import { api, CollectionItem, resolveMediaUrl } from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
 import {
@@ -29,6 +29,7 @@ import { FilterModal, FilterCriteria } from './FilterModal';
 export const VaultHomeScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
   const { currentWorkspace } = useAuth();
   const [search, setSearch] = useState('');
+  const [debouncedQ, setDebouncedQ] = useState('');
   const [category, setCategory] = useState<string>('');
   const [vaultModalVisible, setVaultModalVisible] = useState(false);
   const [filterModalVisible, setFilterModalVisible] = useState(false);
@@ -42,17 +43,56 @@ export const VaultHomeScreen: React.FC<{ navigation: any }> = ({ navigation }) =
     sortBy: '-created_at',
   });
 
-  const { data: rawItems, isLoading, refetch, isRefetching } = useQuery<CollectionItem[]>({
-    queryKey: ['items', currentWorkspace?.id, category, search],
-    queryFn: () => api.getItems({ category, search }),
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedQ(search.trim());
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [search]);
+
+  const activeCategory = filters.category || category;
+
+  const {
+    data: pagesData,
+    isLoading,
+    isError,
+    error,
+    refetch,
+    isRefetching,
+    hasNextPage,
+    fetchNextPage,
+    isFetchingNextPage,
+  } = useInfiniteQuery({
+    queryKey: ['items', currentWorkspace?.id, activeCategory, debouncedQ],
+    initialPageParam: 1,
+    queryFn: async ({ pageParam, signal }) => {
+      if (typeof api.getItemsPage === 'function') {
+        return api.getItemsPage(
+          { page: pageParam, page_size: 40, category: activeCategory, q: debouncedQ },
+          signal
+        );
+      }
+      const list = await api.getItems({ category: activeCategory, q: debouncedQ }, signal);
+      return { items: list, total: list.length, page: 1, page_size: list.length, has_next: false };
+    },
+    getNextPageParam: (lastPage) => (lastPage.has_next ? lastPage.page + 1 : undefined),
   });
+
+  const rawItems = useMemo(
+    () => pagesData?.pages.flatMap((p) => p.items) ?? [],
+    [pagesData]
+  );
 
   const categories = [
     { label: 'All', value: '' },
     { label: 'Coins', value: 'COIN' },
-    { label: 'Bullion', value: 'BULLION' },
-    { label: 'Currency', value: 'CURRENCY' },
+    { label: 'Paper', value: 'PAPER' },
+    { label: 'Bars', value: 'BAR' },
+    { label: 'Rounds', value: 'ROUND' },
     { label: 'Cards', value: 'CARD' },
+    { label: 'Slabs', value: 'SLAB' },
+    { label: 'Flippers', value: 'FLIPPER' },
+    { label: 'Other', value: 'OTHER' },
   ];
 
   // Active filter count
@@ -72,44 +112,66 @@ export const VaultHomeScreen: React.FC<{ navigation: any }> = ({ navigation }) =
     if (!rawItems) return [];
     let list = [...rawItems];
 
-    if (filters.category) {
-      list = list.filter((i) => (i.category || '').toUpperCase() === filters.category!.toUpperCase());
+    if (activeCategory) {
+      list = list.filter((i) => (i.category || '').toUpperCase() === activeCategory.toUpperCase());
     }
     if (filters.metalType) {
       list = list.filter((i) => (i.metal_type || '').toUpperCase() === filters.metalType!.toUpperCase());
     }
+    const isItemGraded = (i: CollectionItem) =>
+      Boolean(
+        i.is_graded ||
+          (i.grading_service && i.grading_service !== 'NONE') ||
+          i.cert_number ||
+          (i.grade && !i.estimated_grade)
+      );
     if (filters.gradedStatus === 'graded') {
-      list = list.filter((i) => Boolean(i.grading_service || i.cert_number || (i.grade && !i.estimated_grade)));
+      list = list.filter(isItemGraded);
     } else if (filters.gradedStatus === 'raw') {
-      list = list.filter((i) => !i.grading_service && !i.cert_number);
+      list = list.filter((i) => !isItemGraded(i));
     }
     if (filters.gradingService) {
       list = list.filter((i) => (i.grading_service || '').toUpperCase() === filters.gradingService!.toUpperCase());
     }
+    const parseItemYear = (yr: string | number | null | undefined): number | null => {
+      if (yr == null) return null;
+      const digits = String(yr).replace(/[^0-9]/g, '').slice(0, 4);
+      if (!digits) return null;
+      const parsed = parseInt(digits, 10);
+      return Number.isNaN(parsed) ? null : parsed;
+    };
     if (filters.minYear) {
       const min = parseInt(filters.minYear, 10);
       if (!isNaN(min)) {
-        list = list.filter((i) => (i.year ? Number(i.year) >= min : true));
+        list = list.filter((i) => {
+          const y = parseItemYear(i.year);
+          return y == null ? true : y >= min;
+        });
       }
     }
     if (filters.maxYear) {
       const max = parseInt(filters.maxYear, 10);
       if (!isNaN(max)) {
-        list = list.filter((i) => (i.year ? Number(i.year) <= max : true));
+        list = list.filter((i) => {
+          const y = parseItemYear(i.year);
+          return y == null ? true : y <= max;
+        });
       }
     }
 
     // Sorting
+    const getMarketNum = (i: CollectionItem) =>
+      Number(i.total_market_value ?? i.market_value ?? 0) || 0;
     if (filters.sortBy === '-market_value_total') {
-      list.sort((a, b) => (Number(b.total_market_value || b.market_value || 0) - Number(a.total_market_value || a.market_value || 0)));
+      list.sort((a, b) => getMarketNum(b) - getMarketNum(a));
     } else if (filters.sortBy === 'market_value_total') {
-      list.sort((a, b) => (Number(a.total_market_value || a.market_value || 0) - Number(b.total_market_value || b.market_value || 0)));
+      list.sort((a, b) => getMarketNum(a) - getMarketNum(b));
     } else if (filters.sortBy === 'title') {
       list.sort((a, b) => (a.title || a.name || '').localeCompare(b.title || b.name || ''));
     }
 
     return list;
-  }, [rawItems, filters]);
+  }, [rawItems, filters, activeCategory]);
 
   const renderItem = ({ item }: { item: CollectionItem }) => {
     const rawPhoto =
@@ -143,7 +205,7 @@ export const VaultHomeScreen: React.FC<{ navigation: any }> = ({ navigation }) =
           <View style={styles.metaRow}>
             {item.year && <Text style={styles.metaBadge}>{String(item.year)}</Text>}
             <Text style={styles.metaBadge}>{item.category}</Text>
-            {item.grading_service && (
+            {item.grading_service && item.grading_service !== 'NONE' && (
               <Text style={styles.slabBadge}>{item.grading_service}</Text>
             )}
             {item.estimated_grade && (
@@ -246,12 +308,37 @@ export const VaultHomeScreen: React.FC<{ navigation: any }> = ({ navigation }) =
         <View style={styles.centerContainer}>
           <ActivityIndicator size="large" color="#F59E0B" />
         </View>
+      ) : isError ? (
+        <View style={styles.emptyContainer}>
+          <Text style={styles.emptyTitle}>Failed to load vault</Text>
+          <Text style={styles.emptySubtitle}>
+            {error instanceof Error ? error.message : 'Please check your connection and try again.'}
+          </Text>
+          <TouchableOpacity
+            onPress={() => refetch()}
+            style={{
+              marginTop: 12,
+              paddingHorizontal: 16,
+              paddingVertical: 10,
+              borderRadius: 10,
+              backgroundColor: '#F59E0B',
+            }}
+          >
+            <Text style={{ color: '#0B0F19', fontWeight: '700' }}>Retry</Text>
+          </TouchableOpacity>
+        </View>
       ) : (
         <FlatList
           data={items}
           keyExtractor={(i) => i.id}
           renderItem={renderItem}
           contentContainerStyle={styles.listContent}
+          onEndReachedThreshold={0.4}
+          onEndReached={() => {
+            if (hasNextPage && !isFetchingNextPage) {
+              fetchNextPage();
+            }
+          }}
           refreshControl={
             <RefreshControl
               refreshing={isRefetching}

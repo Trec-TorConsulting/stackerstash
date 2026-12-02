@@ -147,7 +147,7 @@ describe("AdminPortalPage full coverage", () => {
     await waitFor(() => expect(apiModule.api.adminUpdateUser).toHaveBeenCalledTimes(3));
 
     // 5. Workspaces tab -> Retry error -> search -> shows GEMINI badge -> back to Users tab -> Dedicated tab
-    fireEvent.click(screen.getByRole("button", { name: "Workspaces" }));
+    fireEvent.click(screen.getByRole("tab", { name: "Workspaces" }));
     expect(await screen.findByText("Workspaces fail")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Retry" }));
     expect(await screen.findByText("GEMINI")).toBeInTheDocument();
@@ -156,8 +156,8 @@ describe("AdminPortalPage full coverage", () => {
       { target: { value: "home" } },
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /Users & Accounts/i }));
-    fireEvent.click(screen.getByRole("button", { name: /Dedicated Servers/i }));
+    fireEvent.click(screen.getByRole("tab", { name: /Users & Accounts/i }));
+    fireEvent.click(screen.getByRole("tab", { name: /Dedicated Servers/i }));
 
     // 6. Dedicated instance notes input + Save Instance error
     const notesInput = await screen.findByLabelText("Admin notes for collector@example.com");

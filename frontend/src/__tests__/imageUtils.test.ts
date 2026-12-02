@@ -21,6 +21,7 @@ function makeFakeCanvas(opts: {
   jpegBlob?: Blob | null;
 } = {}) {
   const defaultCtx = {
+    scale: vi.fn(),
     translate: vi.fn(),
     rotate: vi.fn(),
     drawImage: vi.fn(),
@@ -135,10 +136,17 @@ describe("imageUtils", () => {
     expect(await canvasToOptimizedBlob(nullCanvas)).toBeNull();
   });
 
-  it("passes through small <= 350 KB standard images unchanged in normalizeImageFileForUpload", async () => {
+  it("re-encodes small <= 350 KB standard images in normalizeImageFileForUpload to strip EXIF", async () => {
     const small = new File([new Uint8Array(100_000)], "small.jpg", { type: "image/jpeg" });
+    const origCreateElement = document.createElement.bind(document);
+    vi.stubGlobal(
+      "createImageBitmap",
+      vi.fn().mockResolvedValue({ width: 400, height: 400, close: vi.fn() }),
+    );
+    vi.spyOn(document, "createElement").mockImplementation(((tag: string) =>
+      tag === "canvas" ? makeFakeCanvas() : origCreateElement(tag)) as typeof document.createElement);
     const out = await normalizeImageFileForUpload(small);
-    expect(out).toBe(small);
+    expect(out.name).toBe("small.webp");
   });
 
   it("covers renderCroppedRotatedImage across bitmap, URL, Image fallback, null guards, and errors", async () => {
@@ -219,13 +227,9 @@ describe("imageUtils", () => {
       tag === "canvas" ? makeFakeCanvas({ ctx: null }) : origCreateElement(tag)) as typeof document.createElement);
     expect(await renderCroppedRotatedImage(blob, crop, 0, "norot.jpg")).toBeNull();
 
-    // 8. Missing outCtx -> null
-    let calls = 0;
-    vi.spyOn(document, "createElement").mockImplementation(((tag: string) => {
-      if (tag !== "canvas") return origCreateElement(tag);
-      calls += 1;
-      return makeFakeCanvas({ ctx: calls === 1 ? undefined : null });
-    }) as typeof document.createElement);
+    // 8. Single-canvas direct transform -> no intermediate rotCanvas needed
+    vi.spyOn(document, "createElement").mockImplementation(((tag: string) =>
+      tag === "canvas" ? makeFakeCanvas({ ctx: null }) : origCreateElement(tag)) as typeof document.createElement);
     expect(await renderCroppedRotatedImage(blob, crop, 0, "noout.jpg")).toBeNull();
 
     // 9. Encoding returns null -> null
@@ -339,7 +343,9 @@ describe("imageUtils", () => {
     expect(isSupportedImageFile(new File(["a"], "test.HEIC", { type: "application/octet-stream" }))).toBe(true);
     expect(isSupportedImageFile(new File(["a"], "scan.tiff", { type: "application/octet-stream" }))).toBe(true);
     expect(isSupportedImageFile(new File(["a"], "photo.bmp", { type: "" }))).toBe(true);
-    expect(isSupportedImageFile(new Blob(["raw"]))).toBe(true);
+    expect(isSupportedImageFile(new Blob(["raw"]))).toBe(false);
+    expect(isSupportedImageFile(new File(["<svg/>"], "evil.svg", { type: "image/svg+xml" }))).toBe(false);
+    expect(isSupportedImageFile(new File([], "empty.jpg", { type: "image/jpeg" }))).toBe(false);
     expect(isSupportedImageFile(new File(["a"], "doc.pdf", { type: "application/pdf" }))).toBe(false);
     expect(isSupportedImageFile(new File(["a"], "script.exe", { type: "application/x-msdownload" }))).toBe(false);
   });
@@ -385,12 +391,19 @@ describe("imageUtils", () => {
     expect(ssrBlob.name).toBe("converted.jpg");
     vi.stubGlobal("window", origWindow);
 
-    // 5. normalizeImageFileForUpload with HEIC file exercises line 315
+    // 5. normalizeImageFileForUpload with HEIC file exercises server conversion
+    vi.stubGlobal(
+      "createImageBitmap",
+      vi.fn().mockResolvedValue({ width: 400, height: 400, close: vi.fn() }),
+    );
+    const origCreateElement = document.createElement.bind(document);
+    vi.spyOn(document, "createElement").mockImplementation(((tag: string) =>
+      tag === "canvas" ? makeFakeCanvas() : origCreateElement(tag)) as typeof document.createElement);
     const normSpy = vi.spyOn(api, "convertImageToJpeg").mockResolvedValue(
       new File([new Uint8Array(200_000)], "coin.jpg", { type: "image/jpeg" })
     );
     const normalizedHeic = await normalizeImageFileForUpload(heicFile);
-    expect(normalizedHeic.type).toBe("image/jpeg");
+    expect(normalizedHeic.name).toBe("coin.webp");
     normSpy.mockRestore();
   });
 });

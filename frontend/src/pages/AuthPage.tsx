@@ -1,29 +1,32 @@
 import { Eye, EyeOff } from "lucide-react";
-import { useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { BrandLogo } from "../components/BrandLogo";
 import { SiteFooter } from "../components/SiteFooter";
 import { api, setAuthToken, type AuthUser } from "../lib/api";
+import { getSafeNextPath } from "../lib/urlSafety";
 
 interface AuthPageProps {
   onAuth: (user: AuthUser) => void;
   initialMode?: "login" | "register";
 }
 
-function getSafeNextPath(rawNext: string | null): string | null {
-  if (!rawNext || !rawNext.startsWith("/") || rawNext.startsWith("//")) {
-    return null;
-  }
-  return rawNext;
-}
-
 export function AuthPage({ onAuth, initialMode = "login" }: AuthPageProps) {
   const [searchParams] = useSearchParams();
+  const location = useLocation();
   const navigate = useNavigate();
-  const prefilledEmail = searchParams.get("email") || "";
+  const stateEmail =
+    typeof (location.state as { email?: unknown } | null)?.email === "string"
+      ? (location.state as { email: string }).email
+      : "";
+  const prefilledEmail = stateEmail || searchParams.get("email") || "";
   const safeNext = getSafeNextPath(searchParams.get("next"));
 
   const [mode, setMode] = useState<"login" | "register">(initialMode);
+  useEffect(() => {
+    setMode(initialMode);
+    setError(null);
+  }, [initialMode]);
   const [email, setEmail] = useState(prefilledEmail);
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -101,7 +104,10 @@ export function AuthPage({ onAuth, initialMode = "login" }: AuthPageProps) {
         </div>
 
         {error && (
-          <div className="mb-4 p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm">
+          <div
+            role="alert"
+            className="mb-4 p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm"
+          >
             {error}
           </div>
         )}
@@ -147,7 +153,7 @@ export function AuthPage({ onAuth, initialMode = "login" }: AuthPageProps) {
                 id="auth-password"
                 type={showPassword ? "text" : "password"}
                 required
-                minLength={8}
+                minLength={mode === "register" ? 8 : undefined}
                 autoComplete={mode === "login" ? "current-password" : "new-password"}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}

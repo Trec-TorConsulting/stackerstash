@@ -1,5 +1,12 @@
 import { isSupportedImageFile } from "./imageUtils";
 
+import {
+  extractComponents2D,
+  fillMaskHoles,
+  medianByteHistogram,
+  type Component2D,
+} from "./vision/morphology";
+
 export interface FrameQuality {
   label: string;
   tone: 'good' | 'warn';
@@ -54,107 +61,16 @@ const GLARE_RATIO_THRESHOLD = 0.30;
 const DEFAULT_VIEWFINDER_ASPECT = 4 / 3;
 
 function sortedPercentile(values: number[], q: number): number {
+  if (q === 0.5 && values.length > 0) {
+    return medianByteHistogram(values);
+  }
   const sorted = [...values].sort((a, b) => a - b);
   const idx = Math.min(sorted.length - 1, Math.max(0, Math.floor(sorted.length * q)));
   return sorted[idx];
 }
 
-/** Fill enclosed background holes (e.g. the flat field of a coin). */
-function fillHoles2D(mask: Uint8Array, w: number, h: number): Uint8Array {
-  const reach = new Uint8Array(w * h);
-  const queue = new Int32Array(w * h);
-  let head = 0;
-  let tail = 0;
-  const push = (p: number) => {
-    if (!mask[p] && !reach[p]) {
-      reach[p] = 1;
-      queue[tail++] = p;
-    }
-  };
-  for (let x = 0; x < w; x++) {
-    push(x);
-    push((h - 1) * w + x);
-  }
-  for (let y = 0; y < h; y++) {
-    push(y * w);
-    push(y * w + w - 1);
-  }
-  while (head < tail) {
-    const p = queue[head++];
-    const x = p % w;
-    const y = (p - x) / w;
-    if (x > 0) push(p - 1);
-    if (x < w - 1) push(p + 1);
-    if (y > 0) push(p - w);
-    if (y < h - 1) push(p + w);
-  }
-  const out = new Uint8Array(w * h);
-  for (let i = 0; i < out.length; i++) out[i] = reach[i] ? 0 : 1;
-  return out;
-}
-
-interface Component2D {
-  area: number;
-  minX: number;
-  minY: number;
-  maxX: number;
-  maxY: number;
-  sumX: number;
-  sumY: number;
-  touchesBorder: boolean;
-}
-
-function labelComponents2D(mask: Uint8Array, w: number, h: number, borderMargin: number): Component2D[] {
-  const seen = new Uint8Array(w * h);
-  const queue = new Int32Array(w * h);
-  const comps: Component2D[] = [];
-  for (let start = 0; start < mask.length; start++) {
-    if (!mask[start] || seen[start]) continue;
-    let head = 0;
-    let tail = 0;
-    queue[tail++] = start;
-    seen[start] = 1;
-    const c: Component2D = {
-      area: 0,
-      minX: w,
-      minY: h,
-      maxX: -1,
-      maxY: -1,
-      sumX: 0,
-      sumY: 0,
-      touchesBorder: false,
-    };
-    while (head < tail) {
-      const p = queue[head++];
-      const x = p % w;
-      const y = (p - x) / w;
-      c.area++;
-      c.sumX += x;
-      c.sumY += y;
-      if (x < c.minX) c.minX = x;
-      if (x > c.maxX) c.maxX = x;
-      if (y < c.minY) c.minY = y;
-      if (y > c.maxY) c.maxY = y;
-      if (x <= borderMargin || x >= w - 1 - borderMargin || y <= borderMargin || y >= h - 1 - borderMargin) {
-        c.touchesBorder = true;
-      }
-      const nbrs = [
-        x > 0 ? p - 1 : -1,
-        x < w - 1 ? p + 1 : -1,
-        y > 0 ? p - w : -1,
-        y < h - 1 ? p + w : -1,
-      ];
-      for (const n of nbrs) {
-        if (n >= 0 && mask[n] && !seen[n]) {
-          seen[n] = 1;
-          queue[tail++] = n;
-        }
-      }
-    }
-    comps.push(c);
-  }
-  return comps;
-}
+const fillHoles2D = fillMaskHoles;
+const labelComponents2D = extractComponents2D;
 
 /**
  * Detect the primary foreground subject bounding box and classify its geometry
@@ -517,6 +433,7 @@ export function evaluateFrameMetrics(
   currentZoom: number,
   rgbaData?: Uint8ClampedArray | null,
   prevSubjectBox?: SubjectBox | null,
+  containerAspect = DEFAULT_VIEWFINDER_ASPECT,
 ): FrameMetricsResult {
   const totalPixels = width * height;
   let sumLuma = 0;
@@ -535,7 +452,7 @@ export function evaluateFrameMetrics(
       ? sumDiff / totalPixels
       : Number.POSITIVE_INFINITY;
 
-  const rawSubjectBox = detectSubjectBox(luma, width, height, rgbaData);
+  const rawSubjectBox = detectSubjectBox(luma, width, height, rgbaData, containerAspect);
   const subjectBox = smoothSubjectBox(prevSubjectBox ?? null, rawSubjectBox);
   const hasSubject = subjectBox !== null;
   const framingState = evaluateFramingState(subjectBox);

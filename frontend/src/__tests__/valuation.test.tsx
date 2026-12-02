@@ -327,7 +327,23 @@ describe("Valuation & Specs UI Components", () => {
     render(
       <QueryClientProvider client={qc}>
         <MemoryRouter>
-          <SettingsPage />
+          <SettingsPage
+            currentUser={{
+              id: "u1",
+              email: "owner@example.com",
+              display_name: "Owner",
+              is_staff: false,
+              is_superuser: false,
+              workspace: {
+                id: "ws-1",
+                name: "Primary Safe",
+                slug: "primary",
+                default_currency: "USD",
+                role: "OWNER",
+              },
+              workspaces: [],
+            }}
+          />
         </MemoryRouter>
       </QueryClientProvider>
     );

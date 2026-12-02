@@ -5,6 +5,7 @@ import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { ErrorBoundary } from "../components/ErrorBoundary";
 import { ToastProvider, useToast } from "../components/ToastProvider";
 import { api, type CollectionItem, type ContainerNode } from "../lib/api";
+import { WorkspaceProvider } from "../lib/workspaceContext";
 import { AdminPortalPage } from "../pages/AdminPortalPage";
 import { AuthPage } from "../pages/AuthPage";
 import { CollectionPage } from "../pages/CollectionPage";
@@ -37,7 +38,11 @@ function withProviders(ui: React.ReactNode, initialEntries: string[] = ["/"]) {
     <ErrorBoundary>
       <ToastProvider>
         <QueryClientProvider client={qc}>
-          <MemoryRouter initialEntries={initialEntries}>{ui}</MemoryRouter>
+          <WorkspaceProvider
+            value={{ id: "ws-1", name: "Test Vault", slug: "test", default_currency: "USD", role: "OWNER" }}
+          >
+            <MemoryRouter initialEntries={initialEntries}>{ui}</MemoryRouter>
+          </WorkspaceProvider>
         </QueryClientProvider>
       </ToastProvider>
     </ErrorBoundary>
@@ -200,7 +205,10 @@ describe("Enterprise Polish & Full CRUD", () => {
     withProviders(<CollectionPage />, ["/collection?container_id=ctr-99"]);
 
     await waitFor(() =>
-      expect(getItemsSpy).toHaveBeenCalledWith(expect.objectContaining({ container_id: "ctr-99" }))
+      expect(getItemsSpy).toHaveBeenCalledWith(
+        expect.objectContaining({ container_id: "ctr-99" }),
+        expect.anything()
+      )
     );
 
     await screen.findByRole("option", { name: /Slab Binder/i });

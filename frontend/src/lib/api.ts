@@ -1,5 +1,34 @@
-const TOKEN_KEY = "stackerstash_token";
-const WORKSPACE_ID_KEY = "stackerstash_workspace_id";
+export const TOKEN_KEY = "stackerstash_token";
+export const WORKSPACE_ID_KEY = "stackerstash_workspace_id";
+
+export type AuthEventType = "unauthorized" | "workspace_revoked";
+type AuthEventListener = (event: AuthEventType) => void;
+const authEventListeners = new Set<AuthEventListener>();
+
+export const authEvents = {
+  subscribe(listener: AuthEventListener): () => void {
+    authEventListeners.add(listener);
+    return () => {
+      authEventListeners.delete(listener);
+    };
+  },
+  emit(event: AuthEventType): void {
+    for (const listener of authEventListeners) {
+      try {
+        listener(event);
+      } catch {
+        // ignore listener errors
+      }
+    }
+  },
+};
+
+export function encodePathSegment(seg: string): string {
+  if (typeof seg !== "string" || !seg || seg === "." || seg === "..") {
+    throw new Error("Invalid path segment");
+  }
+  return encodeURIComponent(seg);
+}
 
 export function getAuthToken(): string | null {
   return localStorage.getItem(TOKEN_KEY);
@@ -157,7 +186,7 @@ export function getWorkspaceRole(
   if (ws?.role === "OWNER" || ws?.role === "EDITOR" || ws?.role === "VIEWER") {
     return ws.role;
   }
-  return ws?.is_shared ? "VIEWER" : "OWNER";
+  return "VIEWER";
 }
 
 export function canEditWorkspace(
@@ -548,43 +577,54 @@ export interface VisionIdentifyResponse {
   quota_deferred?: boolean;
 }
 
+export interface ApiFetchOptions extends RequestInit {
+  auth?: boolean;
+  workspace?: boolean;
+  timeoutMs?: number;
+}
+
+function composeFetchSignal(
+  callerSignal: AbortSignal | null | undefined,
+  timeoutMs: number
+): AbortSignal | undefined {
+  const timeoutSignal =
+    typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function"
+      ? AbortSignal.timeout(timeoutMs)
+      : undefined;
+  if (callerSignal && timeoutSignal) {
+    if (typeof AbortSignal.any === "function") {
+      return AbortSignal.any([callerSignal, timeoutSignal]);
+    }
+    return callerSignal;
+  }
+  return callerSignal ?? timeoutSignal;
+}
+
 async function _authorizedFetch(
   path: string,
-  init: RequestInit = {},
+  init: ApiFetchOptions = {},
   allowStaleWorkspaceRetry = true
 ): Promise<Response> {
-  const token = getAuthToken();
-  const activeWorkspaceId = getActiveWorkspaceId();
-  const headers = new Headers(init.headers);
+  const { auth = true, workspace = true, timeoutMs, signal: callerSignal, ...fetchInit } = init;
+  const effectiveTimeoutMs =
+    timeoutMs ?? (fetchInit.body instanceof FormData ? 120_000 : 30_000);
+  const signal = composeFetchSignal(callerSignal, effectiveTimeoutMs);
+
+  const token = auth ? getAuthToken() : null;
+  const activeWorkspaceId = workspace ? getActiveWorkspaceId() : null;
+  const headers = new Headers(fetchInit.headers);
   if (token) {
     headers.set("Authorization", `Bearer ${token}`);
   }
   if (activeWorkspaceId && !headers.has("X-Workspace-Id")) {
     headers.set("X-Workspace-Id", activeWorkspaceId);
   }
-  if (!(init.body instanceof FormData) && !headers.has("Content-Type")) {
+  if (!(fetchInit.body instanceof FormData) && !headers.has("Content-Type")) {
     headers.set("Content-Type", "application/json");
   }
 
-  const resp = await fetch(`/api/v1${path}`, { ...init, headers });
-  if (resp.status === 403 && activeWorkspaceId) {
-    setActiveWorkspaceId(null);
-    if (allowStaleWorkspaceRetry && path.startsWith("/auth/me")) {
-      const retryHeaders = new Headers(init.headers);
-      if (token) retryHeaders.set("Authorization", `Bearer ${token}`);
-      if (!(init.body instanceof FormData) && !retryHeaders.has("Content-Type")) {
-        retryHeaders.set("Content-Type", "application/json");
-      }
-      const retryResp = await fetch(`/api/v1${path}`, { ...init, headers: retryHeaders });
-      if (retryResp.ok) {
-        return retryResp;
-      }
-    }
-  }
+  const resp = await fetch(`/api/v1${path}`, { ...fetchInit, headers, signal });
   if (!resp.ok) {
-    if (resp.status === 401) {
-      setAuthToken(null);
-    }
     let detail = `Request failed (${resp.status})`;
     let code: string | undefined;
     let limit_type: string | undefined;
@@ -602,6 +642,37 @@ async function _authorizedFetch(
     } catch {
       // ignore non-json
     }
+
+    if (
+      resp.status === 403 &&
+      activeWorkspaceId &&
+      (code === "WORKSPACE_ACCESS_REVOKED" || code === "WORKSPACE_NOT_FOUND")
+    ) {
+      setActiveWorkspaceId(null);
+      if (allowStaleWorkspaceRetry && path.startsWith("/auth/me")) {
+        const retryHeaders = new Headers(fetchInit.headers);
+        if (token) retryHeaders.set("Authorization", `Bearer ${token}`);
+        if (!(fetchInit.body instanceof FormData) && !retryHeaders.has("Content-Type")) {
+          retryHeaders.set("Content-Type", "application/json");
+        }
+        const retryResp = await fetch(`/api/v1${path}`, {
+          ...fetchInit,
+          headers: retryHeaders,
+          signal: composeFetchSignal(callerSignal, effectiveTimeoutMs),
+        });
+        if (retryResp.ok) {
+          return retryResp;
+        }
+      }
+      authEvents.emit("workspace_revoked");
+    }
+
+    if (resp.status === 401 && auth) {
+      setAuthToken(null);
+      setActiveWorkspaceId(null);
+      authEvents.emit("unauthorized");
+    }
+
     throw new ApiError(detail, {
       status: resp.status,
       code,
@@ -614,15 +685,26 @@ async function _authorizedFetch(
   return resp;
 }
 
-export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
+export async function apiFetch<T>(path: string, init: ApiFetchOptions = {}): Promise<T> {
   const resp = await _authorizedFetch(path, init);
-  if (resp.status === 204) {
+  if (resp.status === 204 || resp.headers?.get("content-length") === "0") {
     return undefined as T;
+  }
+  if (typeof resp.text === "function") {
+    const text = await resp.text();
+    if (!text || !text.trim()) {
+      return undefined as T;
+    }
+    try {
+      return JSON.parse(text) as T;
+    } catch {
+      throw new ApiError("Invalid JSON response from server", { status: resp.status });
+    }
   }
   return resp.json() as Promise<T>;
 }
 
-export async function apiFetchBlob(path: string, init: RequestInit = {}): Promise<Blob> {
+export async function apiFetchBlob(path: string, init: ApiFetchOptions = {}): Promise<Blob> {
   const resp = await _authorizedFetch(path, init);
   return resp.blob();
 }
@@ -632,11 +714,15 @@ export const api = {
     apiFetch<{ access_token: string; user: AuthUser }>("/auth/register", {
       method: "POST",
       body: JSON.stringify(payload),
+      auth: false,
+      workspace: false,
     }),
   login: (payload: { email: string; password: string }) =>
     apiFetch<{ access_token: string; user: AuthUser }>("/auth/login", {
       method: "POST",
       body: JSON.stringify(payload),
+      auth: false,
+      workspace: false,
     }),
   me: () => apiFetch<AuthUser>("/auth/me"),
   getWorkspaces: () => apiFetch<UserWorkspace[]>("/auth/workspaces"),
@@ -659,62 +745,71 @@ export const api = {
       auto_sort_enabled?: boolean;
     }
   ) =>
-    apiFetch<UserWorkspace>(`/auth/workspaces/${workspaceId}`, {
+    apiFetch<UserWorkspace>(`/auth/workspaces/${encodePathSegment(workspaceId)}`, {
       method: "PATCH",
       body: JSON.stringify(payload),
     }),
   setDefaultWorkspace: (workspaceId: string) =>
-    apiFetch<UserWorkspace>(`/auth/workspaces/${workspaceId}/set-default`, {
+    apiFetch<UserWorkspace>(`/auth/workspaces/${encodePathSegment(workspaceId)}/set-default`, {
       method: "POST",
     }),
   deleteWorkspace: (workspaceId: string) =>
-    apiFetch<void>(`/auth/workspaces/${workspaceId}`, { method: "DELETE" }),
+    apiFetch<void>(`/auth/workspaces/${encodePathSegment(workspaceId)}`, { method: "DELETE" }),
   listWorkspaceInvites: (workspaceId: string) =>
-    apiFetch<WorkspaceInvitation[]>(`/auth/workspaces/${workspaceId}/invites`),
+    apiFetch<WorkspaceInvitation[]>(`/auth/workspaces/${encodePathSegment(workspaceId)}/invites`),
   createWorkspaceInvite: (
     workspaceId: string,
     payload: { email: string; role: "EDITOR" | "VIEWER" }
   ) =>
-    apiFetch<WorkspaceInvitation>(`/auth/workspaces/${workspaceId}/invites`, {
+    apiFetch<WorkspaceInvitation>(`/auth/workspaces/${encodePathSegment(workspaceId)}/invites`, {
       method: "POST",
       body: JSON.stringify(payload),
     }),
   revokeWorkspaceInvite: (workspaceId: string, inviteId: string) =>
-    apiFetch<void>(`/auth/workspaces/${workspaceId}/invites/${inviteId}`, {
-      method: "DELETE",
-    }),
+    apiFetch<void>(
+      `/auth/workspaces/${encodePathSegment(workspaceId)}/invites/${encodePathSegment(inviteId)}`,
+      {
+        method: "DELETE",
+      }
+    ),
   listWorkspaceMembers: (workspaceId: string) =>
-    apiFetch<WorkspaceMember[]>(`/auth/workspaces/${workspaceId}/members`),
+    apiFetch<WorkspaceMember[]>(`/auth/workspaces/${encodePathSegment(workspaceId)}/members`),
   updateWorkspaceMember: (
     workspaceId: string,
     membershipId: string,
     role: "EDITOR" | "VIEWER"
   ) =>
     apiFetch<WorkspaceMember>(
-      `/auth/workspaces/${workspaceId}/members/${membershipId}`,
+      `/auth/workspaces/${encodePathSegment(workspaceId)}/members/${encodePathSegment(membershipId)}`,
       {
         method: "PATCH",
         body: JSON.stringify({ role }),
       }
     ),
   removeWorkspaceMember: (workspaceId: string, membershipId: string) =>
-    apiFetch<void>(`/auth/workspaces/${workspaceId}/members/${membershipId}`, {
-      method: "DELETE",
-    }),
+    apiFetch<void>(
+      `/auth/workspaces/${encodePathSegment(workspaceId)}/members/${encodePathSegment(membershipId)}`,
+      {
+        method: "DELETE",
+      }
+    ),
   leaveWorkspace: (workspaceId: string) =>
-    apiFetch<void>(`/auth/workspaces/${workspaceId}/leave`, {
+    apiFetch<void>(`/auth/workspaces/${encodePathSegment(workspaceId)}/leave`, {
       method: "POST",
     }),
   listPendingInvites: () =>
     apiFetch<WorkspaceInvitation[]>("/auth/invites/pending"),
   previewInvite: (token: string) =>
-    apiFetch<InvitePreview>(`/auth/invites/${encodeURIComponent(token)}`),
+    apiFetch<InvitePreview>(`/auth/invites/${encodePathSegment(token)}`, {
+      auth: false,
+      workspace: false,
+    }),
   acceptInvite: (token: string) =>
-    apiFetch<UserWorkspace>(`/auth/invites/${encodeURIComponent(token)}/accept`, {
+    apiFetch<UserWorkspace>(`/auth/invites/${encodePathSegment(token)}/accept`, {
       method: "POST",
     }),
   declineInvite: (token: string) =>
-    apiFetch<void>(`/auth/invites/${encodeURIComponent(token)}/decline`, {
+    apiFetch<void>(`/auth/invites/${encodePathSegment(token)}/decline`, {
       method: "POST",
     }),
   updateProfile: (payload: { display_name: string }) =>
@@ -736,25 +831,40 @@ export const api = {
   getSummary: () => apiFetch<PortfolioSummary>("/analytics/summary"),
   refreshSpots: () => apiFetch<Record<string, string>>("/valuation/spots/refresh", { method: "POST" }),
 
-  getItems: (params: Record<string, string> = {}) => {
+  getItems: (params: Record<string, string> = {}, signal?: AbortSignal) => {
     const qs = new URLSearchParams(
       Object.entries(params).filter(([, v]) => v !== "" && v !== undefined)
     ).toString();
-    return apiFetch<CollectionItem[]>(`/catalog/items${qs ? `?${qs}` : ""}`);
+    return apiFetch<CollectionItem[]>(`/catalog/items${qs ? `?${qs}` : ""}`, { signal });
+  },
+  getItemsPage: (params: Record<string, string> = {}, signal?: AbortSignal) => {
+    const qs = new URLSearchParams(
+      Object.entries({ ...params, paginated: "true" }).filter(
+        ([, v]) => v !== "" && v !== undefined
+      )
+    ).toString();
+    return apiFetch<{
+      items: CollectionItem[];
+      total_count: number;
+      limit: number;
+      offset: number;
+      next_offset: number | null;
+      has_more: boolean;
+    }>(`/catalog/items${qs ? `?${qs}` : ""}`, { signal });
   },
   getPresets: () => apiFetch<Array<Record<string, unknown>>>("/catalog/items/presets"),
-  getItem: (id: string) => apiFetch<CollectionItem>(`/catalog/items/${id}`),
+  getItem: (id: string) => apiFetch<CollectionItem>(`/catalog/items/${encodePathSegment(id)}`),
   createItem: (payload: Record<string, unknown>) =>
     apiFetch<CollectionItem>("/catalog/items", { method: "POST", body: JSON.stringify(payload) }),
   updateItem: (id: string, payload: Record<string, unknown>) =>
-    apiFetch<CollectionItem>(`/catalog/items/${id}`, {
+    apiFetch<CollectionItem>(`/catalog/items/${encodePathSegment(id)}`, {
       method: "PATCH",
       body: JSON.stringify(payload),
     }),
   duplicateItem: (id: string) =>
-    apiFetch<CollectionItem>(`/catalog/items/${id}/duplicate`, { method: "POST" }),
+    apiFetch<CollectionItem>(`/catalog/items/${encodePathSegment(id)}/duplicate`, { method: "POST" }),
   deleteItem: (id: string) =>
-    apiFetch<void>(`/catalog/items/${id}`, { method: "DELETE" }),
+    apiFetch<void>(`/catalog/items/${encodePathSegment(id)}`, { method: "DELETE" }),
   exportCsv: () => apiFetchBlob("/catalog/items/export/csv"),
   exportJson: () => apiFetchBlob("/catalog/items/export/json"),
   exportInsuranceReport: () => apiFetchBlob("/catalog/items/export/insurance-report"),
@@ -810,27 +920,36 @@ export const api = {
     if (options.shapeHint) {
       form.append("shape_hint", options.shapeHint);
     }
-    return apiFetch<ItemPhoto>(`/catalog/items/${itemId}/photos`, { method: "POST", body: form });
+    return apiFetch<ItemPhoto>(`/catalog/items/${encodePathSegment(itemId)}/photos`, { method: "POST", body: form });
   },
   rotatePhoto: (itemId: string, photoId: string, degrees: number = 90) =>
-    apiFetch<ItemPhoto>(`/catalog/items/${itemId}/photos/${photoId}/rotate`, {
-      method: "POST",
-      body: JSON.stringify({ degrees }),
-    }),
+    apiFetch<ItemPhoto>(
+      `/catalog/items/${encodePathSegment(itemId)}/photos/${encodePathSegment(photoId)}/rotate`,
+      {
+        method: "POST",
+        body: JSON.stringify({ degrees }),
+      }
+    ),
   setPrimaryPhoto: (itemId: string, photoId: string) =>
-    apiFetch<ItemPhoto>(`/catalog/items/${itemId}/photos/${photoId}/primary`, { method: "PATCH" }),
+    apiFetch<ItemPhoto>(
+      `/catalog/items/${encodePathSegment(itemId)}/photos/${encodePathSegment(photoId)}/primary`,
+      { method: "PATCH" }
+    ),
   deletePhoto: (itemId: string, photoId: string) =>
-    apiFetch<void>(`/catalog/items/${itemId}/photos/${photoId}`, { method: "DELETE" }),
+    apiFetch<void>(
+      `/catalog/items/${encodePathSegment(itemId)}/photos/${encodePathSegment(photoId)}`,
+      { method: "DELETE" }
+    ),
 
   appraiseItem: (id: string) =>
-    apiFetch<AppraisalJob>(`/valuation/items/${id}/appraise`, { method: "POST" }),
+    apiFetch<AppraisalJob>(`/valuation/items/${encodePathSegment(id)}/appraise`, { method: "POST" }),
   getAppraisalJob: (jobId: string) =>
-    apiFetch<AppraisalJob>(`/valuation/jobs/${jobId}`),
+    apiFetch<AppraisalJob>(`/valuation/jobs/${encodePathSegment(jobId)}`),
   getItemValuations: (itemId: string) =>
-    apiFetch<ValuationHistoryEntry[]>(`/valuation/items/${itemId}/valuations`),
+    apiFetch<ValuationHistoryEntry[]>(`/valuation/items/${encodePathSegment(itemId)}/valuations`),
   getCertUrl: (id: string) =>
     apiFetch<{ grading_service: string; cert_number: string; url: string | null }>(
-      `/valuation/items/${id}/cert-url`
+      `/valuation/items/${encodePathSegment(id)}/cert-url`
     ),
 
   getContainers: () => apiFetch<ContainerNode[]>("/catalog/containers"),
@@ -853,12 +972,12 @@ export const api = {
       location_notes?: string;
     }
   ) =>
-    apiFetch<ContainerNode>(`/catalog/containers/${id}`, {
+    apiFetch<ContainerNode>(`/catalog/containers/${encodePathSegment(id)}`, {
       method: "PATCH",
       body: JSON.stringify(payload),
     }),
   deleteContainer: (id: string) =>
-    apiFetch<void>(`/catalog/containers/${id}`, { method: "DELETE" }),
+    apiFetch<void>(`/catalog/containers/${encodePathSegment(id)}`, { method: "DELETE" }),
 
   convertImageToJpeg: async (file: File | Blob, filename = "photo.jpg"): Promise<File> => {
     const form = new FormData();
@@ -934,12 +1053,12 @@ export const api = {
 
   getCredentials: () => apiFetch<CredentialStatus[]>("/settings/credentials"),
   upsertCredential: (provider: string, value: string) =>
-    apiFetch<CredentialStatus>(`/settings/credentials/${provider}`, {
+    apiFetch<CredentialStatus>(`/settings/credentials/${encodePathSegment(provider)}`, {
       method: "PUT",
       body: JSON.stringify({ value }),
     }),
   deleteCredential: (provider: string) =>
-    apiFetch<void>(`/settings/credentials/${provider}`, { method: "DELETE" }),
+    apiFetch<void>(`/settings/credentials/${encodePathSegment(provider)}`, { method: "DELETE" }),
 
   adminOverview: () => apiFetch<AdminOverview>("/admin/overview"),
   adminUsers: (params?: { q?: string; status?: string }) => {
@@ -953,7 +1072,7 @@ export const api = {
     userId: string,
     payload: { is_active?: boolean; is_staff?: boolean; display_name?: string }
   ) =>
-    apiFetch<AdminUserRecord>(`/admin/users/${userId}`, {
+    apiFetch<AdminUserRecord>(`/admin/users/${encodePathSegment(userId)}`, {
       method: "PATCH",
       body: JSON.stringify(payload),
     }),
@@ -984,7 +1103,7 @@ export const api = {
       requested_subdomain?: string;
     }
   ) =>
-    apiFetch<AdminUserRecord>(`/admin/users/${userId}/subscription`, {
+    apiFetch<AdminUserRecord>(`/admin/users/${encodePathSegment(userId)}/subscription`, {
       method: "PATCH",
       body: JSON.stringify(payload),
     }),
@@ -999,7 +1118,7 @@ export const api = {
     }
   ) =>
     apiFetch<AdminDedicatedInstanceRecord>(
-      `/admin/dedicated-instances/${instanceId}`,
+      `/admin/dedicated-instances/${encodePathSegment(instanceId)}`,
       {
         method: "PATCH",
         body: JSON.stringify(payload),

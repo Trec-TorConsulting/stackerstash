@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import { Suspense, lazy, useEffect, useState } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { Layout } from "./components/Layout";
@@ -7,25 +7,49 @@ import { SeoHead } from "./components/SeoHead";
 import { ToastProvider } from "./components/ToastProvider";
 import {
   api,
+  authEvents,
   getActiveWorkspaceId,
   getAuthToken,
   setActiveWorkspaceId,
   setAuthToken,
+  TOKEN_KEY,
+  WORKSPACE_ID_KEY,
   type AuthUser,
 } from "./lib/api";
-import { clearOfflineCache } from "./lib/offlineCache";
-import { AdminPortalPage } from "./pages/AdminPortalPage";
-import { AuthPage } from "./pages/AuthPage";
-import { CollectionPage } from "./pages/CollectionPage";
+import { clearOfflineCache, setActiveOfflineUserId } from "./lib/offlineCache";
 import { ComingSoonPage } from "./pages/ComingSoonPage";
-import { ContainersPage } from "./pages/ContainersPage";
-import { DashboardPage } from "./pages/DashboardPage";
-import { InviteAcceptPage } from "./pages/InviteAcceptPage";
-import { ItemDetailPage } from "./pages/ItemDetailPage";
 import { MarketingPage } from "./pages/MarketingPage";
-import { ScanAddPage } from "./pages/ScanAddPage";
-import { SettingsPage } from "./pages/SettingsPage";
-import { SpecificationsPage } from "./pages/SpecificationsPage";
+
+const AdminPortalPage = lazy(() =>
+  import("./pages/AdminPortalPage").then((m) => ({ default: m.AdminPortalPage }))
+);
+const AuthPage = lazy(() =>
+  import("./pages/AuthPage").then((m) => ({ default: m.AuthPage }))
+);
+const CollectionPage = lazy(() =>
+  import("./pages/CollectionPage").then((m) => ({ default: m.CollectionPage }))
+);
+const ContainersPage = lazy(() =>
+  import("./pages/ContainersPage").then((m) => ({ default: m.ContainersPage }))
+);
+const DashboardPage = lazy(() =>
+  import("./pages/DashboardPage").then((m) => ({ default: m.DashboardPage }))
+);
+const InviteAcceptPage = lazy(() =>
+  import("./pages/InviteAcceptPage").then((m) => ({ default: m.InviteAcceptPage }))
+);
+const ItemDetailPage = lazy(() =>
+  import("./pages/ItemDetailPage").then((m) => ({ default: m.ItemDetailPage }))
+);
+const ScanAddPage = lazy(() =>
+  import("./pages/ScanAddPage").then((m) => ({ default: m.ScanAddPage }))
+);
+const SettingsPage = lazy(() =>
+  import("./pages/SettingsPage").then((m) => ({ default: m.SettingsPage }))
+);
+const SpecificationsPage = lazy(() =>
+  import("./pages/SpecificationsPage").then((m) => ({ default: m.SpecificationsPage }))
+);
 
 const SITE_MODE = import.meta.env.VITE_SITE_MODE || "marketing";
 
@@ -46,14 +70,28 @@ export function AppRoutes() {
 
   useEffect(() => {
     if (!getAuthToken()) return;
+    let active = true;
     api
       .me()
       .then((u) => {
+        if (!active) return;
+        setActiveOfflineUserId(u.id);
         setActiveWorkspaceId(u.workspace.id);
         setUser(u);
       })
-      .catch(() => setAuthToken(null))
-      .finally(() => setChecking(false));
+      .catch(async () => {
+        setAuthToken(null);
+        setActiveWorkspaceId(null);
+        setActiveOfflineUserId(null);
+        queryClient.clear();
+        await purgeClientVaultCaches();
+      })
+      .finally(() => {
+        if (active) setChecking(false);
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
   async function purgeClientVaultCaches() {
@@ -76,6 +114,7 @@ export function AppRoutes() {
     queryClient.clear();
     await purgeClientVaultCaches();
     const updatedUser = await api.me();
+    setActiveOfflineUserId(updatedUser.id);
     setActiveWorkspaceId(updatedUser.workspace.id);
     setUser(updatedUser);
     if (nextWorkspaceId && location.pathname.startsWith("/items/")) {
@@ -84,17 +123,45 @@ export function AppRoutes() {
   }
 
   function handleAuthenticated(u: AuthUser) {
+    setActiveOfflineUserId(u.id);
     setActiveWorkspaceId(u.workspace.id);
     setUser(u);
   }
 
-  function handleLogout() {
+  async function handleLogout() {
     setAuthToken(null);
     setActiveWorkspaceId(null);
+    setActiveOfflineUserId(null);
     queryClient.clear();
-    void purgeClientVaultCaches();
+    await purgeClientVaultCaches();
     setUser(null);
   }
+
+  useEffect(() => {
+    const unsubscribe = authEvents.subscribe((event) => {
+      if (event === "unauthorized") {
+        handleLogout();
+      } else if (event === "workspace_revoked") {
+        void refreshUserSession().catch(() => handleLogout());
+      }
+    });
+
+    function handleStorageSync(e: StorageEvent) {
+      if (e.key === TOKEN_KEY && !e.newValue) {
+        handleLogout();
+      } else if (e.key === TOKEN_KEY && e.newValue && e.newValue !== e.oldValue) {
+        void refreshUserSession().catch(() => handleLogout());
+      } else if (e.key === WORKSPACE_ID_KEY && e.newValue !== e.oldValue) {
+        void refreshUserSession(e.newValue || undefined).catch(() => {});
+      }
+    }
+
+    window.addEventListener("storage", handleStorageSync);
+    return () => {
+      unsubscribe();
+      window.removeEventListener("storage", handleStorageSync);
+    };
+  }, []);
 
   if (checking) {
     return (
@@ -109,31 +176,39 @@ export function AppRoutes() {
     return (
       <>
         <SeoHead />
-        <Routes>
-          <Route path="/" element={publicHome} />
-          <Route path="/coming-soon" element={<ComingSoonPage />} />
-          <Route path="/marketing" element={<MarketingPage />} />
-          <Route path="/features" element={<MarketingPage section="features" />} />
-          <Route path="/pricing" element={<MarketingPage section="pricing" />} />
-          <Route path="/security" element={<MarketingPage section="security" />} />
-          <Route path="/privacy" element={<MarketingPage section="privacy" />} />
-          <Route path="/terms" element={<MarketingPage section="terms" />} />
-          <Route path="/specifications" element={<SpecificationsPage />} />
-          <Route path="/specs" element={<SpecificationsPage />} />
-          <Route
-            path="/login"
-            element={<AuthPage onAuth={handleAuthenticated} initialMode="login" />}
-          />
-          <Route
-            path="/register"
-            element={<AuthPage onAuth={handleAuthenticated} initialMode="register" />}
-          />
-          <Route
-            path="/invite/:token"
-            element={<InviteAcceptPage currentUser={null} />}
-          />
-          <Route path="*" element={<Navigate to="/login" replace />} />
-        </Routes>
+        <Suspense
+          fallback={
+            <div className="min-h-screen min-h-dvh bg-slate-950 flex items-center justify-center text-slate-400 text-sm">
+              Loading...
+            </div>
+          }
+        >
+          <Routes>
+            <Route path="/" element={publicHome} />
+            <Route path="/coming-soon" element={<ComingSoonPage />} />
+            <Route path="/marketing" element={<MarketingPage />} />
+            <Route path="/features" element={<MarketingPage section="features" />} />
+            <Route path="/pricing" element={<MarketingPage section="pricing" />} />
+            <Route path="/security" element={<MarketingPage section="security" />} />
+            <Route path="/privacy" element={<MarketingPage section="privacy" />} />
+            <Route path="/terms" element={<MarketingPage section="terms" />} />
+            <Route path="/specifications" element={<SpecificationsPage />} />
+            <Route path="/specs" element={<SpecificationsPage />} />
+            <Route
+              path="/login"
+              element={<AuthPage onAuth={handleAuthenticated} initialMode="login" />}
+            />
+            <Route
+              path="/register"
+              element={<AuthPage onAuth={handleAuthenticated} initialMode="register" />}
+            />
+            <Route
+              path="/invite/:token"
+              element={<InviteAcceptPage currentUser={null} />}
+            />
+            <Route path="*" element={<Navigate to="/login" replace />} />
+          </Routes>
+        </Suspense>
       </>
     );
   }
@@ -141,7 +216,14 @@ export function AppRoutes() {
   return (
     <>
       <SeoHead />
-      <Routes>
+      <Suspense
+        fallback={
+          <div className="min-h-screen min-h-dvh bg-slate-950 flex items-center justify-center text-slate-400 text-sm">
+            Loading...
+          </div>
+        }
+      >
+        <Routes>
         <Route path="/coming-soon" element={<ComingSoonPage />} />
         <Route path="/marketing" element={<MarketingPage />} />
         <Route path="/features" element={<MarketingPage section="features" />} />
@@ -191,6 +273,7 @@ export function AppRoutes() {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
+      </Suspense>
     </>
   );
 }

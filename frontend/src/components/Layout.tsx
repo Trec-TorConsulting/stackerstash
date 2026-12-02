@@ -87,8 +87,14 @@ export function Layout({ user, onLogout, onSwitchWorkspace }: LayoutProps) {
 
   return (
     <div className="min-h-screen min-h-dvh bg-slate-950 text-slate-100 flex flex-col md:flex-row">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-amber-500 focus:text-slate-950 focus:font-semibold focus:text-sm"
+      >
+        Skip to main content
+      </a>
       {/* Desktop Sidebar */}
-      <aside className="no-print hidden md:flex md:w-64 md:flex-col md:border-r md:border-slate-800/80 md:bg-slate-900/60 p-4 justify-between">
+      <aside className="no-print hidden md:flex md:w-64 md:sticky md:top-0 md:h-screen md:overflow-y-auto md:flex-col md:border-r md:border-slate-800/80 md:bg-slate-900/60 p-4 justify-between">
         <div>
           <div className="px-2 py-3 mb-3">
             <BrandLogo size="md" subtitle={user.workspace.name} />
@@ -101,14 +107,14 @@ export function Layout({ user, onLogout, onSwitchWorkspace }: LayoutProps) {
                   Shared ({activeRole === "EDITOR" ? "Editor" : "Viewer"})
                 </span>
                 {user.workspace.owner_email && (
-                  <span className="text-slate-500 truncate max-w-[115px]">
+                  <span className="text-slate-400 truncate max-w-[115px]">
                     {user.workspace.owner_email}
                   </span>
                 )}
               </div>
             )}
           </div>
-          <nav className="space-y-1">
+          <nav aria-label="Primary navigation" className="space-y-1">
             {navItems.map(({ to, label, icon: Icon }) => (
               <NavLink
                 key={to}
@@ -215,7 +221,9 @@ export function Layout({ user, onLogout, onSwitchWorkspace }: LayoutProps) {
             </section>
           )}
           <WorkspaceProvider value={user.workspace}>
-            <Outlet />
+            <div id="main-content" tabIndex={-1} className="outline-none">
+              <Outlet />
+            </div>
           </WorkspaceProvider>
         </main>
         <div className="pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))] md:pb-0">
@@ -223,12 +231,13 @@ export function Layout({ user, onLogout, onSwitchWorkspace }: LayoutProps) {
         </div>
       </div>
 
-      {/* Mobile Bottom Nav */}
+      {/* Mobile Bottom Nav (capped at <= 5 items) */}
       <nav
-        className="no-print md:hidden fixed bottom-0 inset-x-0 bg-slate-900/95 backdrop-blur border-t border-slate-800 flex justify-around pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))] px-[env(safe-area-inset-left,0px)] z-40 transform translate-z-0 will-change-transform"
+        aria-label="Mobile navigation"
+        className="no-print md:hidden fixed bottom-0 inset-x-0 bg-slate-900/95 backdrop-blur border-t border-slate-800 flex justify-around pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))] pl-[env(safe-area-inset-left,0px)] pr-[env(safe-area-inset-right,0px)] z-40 transform translate-z-0 will-change-transform"
         style={{ WebkitTransform: "translateZ(0)" }}
       >
-        {navItems.map(({ to, label, icon: Icon }) => (
+        {navItems.slice(0, 5).map(({ to, label, icon: Icon }) => (
           <NavLink
             key={to}
             to={to}

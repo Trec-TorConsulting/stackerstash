@@ -52,14 +52,29 @@ export default defineConfig({
                 maxAgeSeconds: 60 * 60 * 24 * 7,
               },
               cacheableResponse: {
-                statuses: [0, 200],
+                statuses: [200],
               },
               plugins: [
                 {
                   cacheKeyWillBeUsed: async ({ request }: { request: Request }) => {
                     const ws = request.headers.get("X-Workspace-Id") || "default";
+                    const auth = request.headers.get("Authorization") || "";
+                    let userKey = "anon";
+                    if (auth) {
+                      if (typeof crypto !== "undefined" && crypto.subtle) {
+                        const digest = await crypto.subtle.digest(
+                          "SHA-256",
+                          new TextEncoder().encode(auth)
+                        );
+                        userKey = Array.from(new Uint8Array(digest.slice(0, 8)))
+                          .map((b) => b.toString(16).padStart(2, "0"))
+                          .join("");
+                      } else {
+                        userKey = `tok_${auth.slice(-12)}`;
+                      }
+                    }
                     const sep = request.url.includes("?") ? "&" : "?";
-                    return `${request.url}${sep}__ws=${encodeURIComponent(ws)}`;
+                    return `${request.url}${sep}__uk=${encodeURIComponent(userKey)}&__ws=${encodeURIComponent(ws)}`;
                   },
                 },
               ],

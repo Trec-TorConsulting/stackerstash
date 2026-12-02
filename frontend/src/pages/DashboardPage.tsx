@@ -1,19 +1,18 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { AlertCircle, ArrowUpRight, Camera, RefreshCw, TrendingUp } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { AlertCircle, ArrowUpRight, Camera, RefreshCw, TrendingDown, TrendingUp } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useToast } from "../components/ToastProvider";
-import { api, type UserWorkspace } from "../lib/api";
+import { api, getActiveWorkspaceId, type UserWorkspace } from "../lib/api";
 import { CATEGORY_LABELS, METAL_LABELS, formatOz, formatUsd } from "../lib/format";
 import { useWorkspacePermissions } from "../lib/workspaceContext";
 
 const SPOT_AUTO_REFRESH_MS = 5 * 60 * 1000;
 
 export function DashboardPage({ activeWorkspace }: { activeWorkspace?: UserWorkspace } = {}) {
-  const { canEdit } = useWorkspacePermissions(activeWorkspace);
+  const { workspace, canEdit } = useWorkspacePermissions(activeWorkspace);
+  const activeWorkspaceId = workspace?.id ?? getActiveWorkspaceId() ?? "default";
   const qc = useQueryClient();
   const toast = useToast();
-  const didAutoRefreshRef = useRef(false);
 
   const {
     data: summary,
@@ -22,33 +21,22 @@ export function DashboardPage({ activeWorkspace }: { activeWorkspace?: UserWorks
     error,
     refetch,
   } = useQuery({
-    queryKey: ["portfolio-summary"],
+    queryKey: ["portfolio-summary", activeWorkspaceId],
     queryFn: api.getSummary,
     refetchInterval: SPOT_AUTO_REFRESH_MS,
+    refetchIntervalInBackground: false,
   });
 
   const refreshSpots = useMutation({
     mutationFn: api.refreshSpots,
     onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ["portfolio-summary"] });
+      qc.invalidateQueries({ queryKey: ["portfolio-summary", activeWorkspaceId] });
       qc.invalidateQueries({ queryKey: ["items"] });
     },
     onError: (err: Error) => {
       toast.error(err.message || "Failed to refresh live spot prices.");
     },
   });
-
-  useEffect(() => {
-    if (!didAutoRefreshRef.current) {
-      didAutoRefreshRef.current = true;
-      refreshSpots.mutate();
-    }
-    const timer = window.setInterval(() => {
-      refreshSpots.mutate();
-    }, SPOT_AUTO_REFRESH_MS);
-    return () => window.clearInterval(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   if (isError && !summary) {
     return (
@@ -86,7 +74,18 @@ export function DashboardPage({ activeWorkspace }: { activeWorkspace?: UserWorks
     );
   }
 
-  const pnlNum = Number(summary.unrealized_pnl);
+  const hasUnrealizedPnl =
+    summary.unrealized_pnl !== "" &&
+    summary.unrealized_pnl !== null &&
+    summary.unrealized_pnl !== undefined &&
+    Number(summary.total_cost_basis || 0) > 0;
+  const pnlNum = hasUnrealizedPnl ? Number(summary.unrealized_pnl) : 0;
+  const hasRealizedPnl =
+    summary.realized_pnl !== "" &&
+    summary.realized_pnl !== null &&
+    summary.realized_pnl !== undefined &&
+    Number(summary.realized_pnl) !== 0;
+  const realizedPnlNum = hasRealizedPnl ? Number(summary.realized_pnl) : 0;
 
   return (
     <div className="space-y-6">
@@ -168,7 +167,7 @@ export function DashboardPage({ activeWorkspace }: { activeWorkspace?: UserWorks
         </div>
         <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800">
           <div className="text-xs text-slate-400 mb-1">Unrealized P&amp;L</div>
-          {Number(summary.total_cost_basis || 0) <= 0 ? (
+          {!hasUnrealizedPnl ? (
             <div className="text-2xl font-bold font-mono text-slate-400">—</div>
           ) : (
             <div
@@ -176,9 +175,23 @@ export function DashboardPage({ activeWorkspace }: { activeWorkspace?: UserWorks
                 pnlNum >= 0 ? "text-emerald-400" : "text-rose-400"
               }`}
             >
-              <TrendingUp className="h-5 w-5" />
+              {pnlNum >= 0 ? (
+                <TrendingUp className="h-5 w-5" />
+              ) : (
+                <TrendingDown className="h-5 w-5" />
+              )}
               {pnlNum >= 0 ? "+" : ""}
               {formatUsd(summary.unrealized_pnl)}
+            </div>
+          )}
+          {hasRealizedPnl && (
+            <div
+              className={`text-xs font-mono mt-1 ${
+                realizedPnlNum >= 0 ? "text-emerald-400/90" : "text-rose-400/90"
+              }`}
+            >
+              Realized: {realizedPnlNum >= 0 ? "+" : ""}
+              {formatUsd(summary.realized_pnl)}
             </div>
           )}
         </div>

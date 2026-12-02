@@ -4,6 +4,8 @@ import { MemoryRouter } from "react-router-dom";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { GuidedCameraModal } from "../components/GuidedCameraModal";
 import { api } from "../lib/api";
+import * as imageUtils from "../lib/imageUtils";
+import { WorkspaceProvider } from "../lib/workspaceContext";
 import { evaluateFrameMetrics } from "../lib/cameraMetrics";
 import { ScanAddPage, hasIdentifiedCandidateInfo } from "../pages/ScanAddPage";
 
@@ -14,15 +16,20 @@ beforeAll(() => {
   if (!URL.revokeObjectURL) {
     URL.revokeObjectURL = vi.fn();
   }
+  vi.spyOn(imageUtils, "normalizeImageFileForUpload").mockImplementation(async (f) => f);
 });
 
 function renderScanAdd() {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
     <QueryClientProvider client={qc}>
-      <MemoryRouter>
-        <ScanAddPage />
-      </MemoryRouter>
+      <WorkspaceProvider
+        value={{ id: "ws-1", name: "Test Vault", slug: "test", default_currency: "USD", role: "OWNER" }}
+      >
+        <MemoryRouter>
+          <ScanAddPage />
+        </MemoryRouter>
+      </WorkspaceProvider>
     </QueryClientProvider>
   );
 }

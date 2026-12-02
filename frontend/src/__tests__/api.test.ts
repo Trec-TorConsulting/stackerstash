@@ -38,8 +38,9 @@ describe("api helpers and client methods", () => {
     setActiveWorkspaceId(null);
     expect(getActiveWorkspaceId()).toBeNull();
 
-    expect(getWorkspaceRole(null)).toBe("OWNER");
+    expect(getWorkspaceRole(null)).toBe("VIEWER");
     expect(getWorkspaceRole({ is_shared: true })).toBe("VIEWER");
+    expect(getWorkspaceRole({ role: "OWNER" })).toBe("OWNER");
     expect(getWorkspaceRole({ role: "EDITOR" })).toBe("EDITOR");
     expect(canEditWorkspace({ role: "OWNER" })).toBe(true);
     expect(canEditWorkspace({ role: "EDITOR" })).toBe(true);
@@ -65,8 +66,12 @@ describe("api helpers and client methods", () => {
 
     const fetchMock = vi
       .fn()
-      // 1. /auth/me 403 -> retries without stale X-Workspace-Id -> 200
-      .mockResolvedValueOnce(new Response(JSON.stringify({ detail: "forbidden" }), { status: 403 }))
+      // 1. /auth/me 403 with WORKSPACE_ACCESS_REVOKED -> retries without stale X-Workspace-Id -> 200
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ detail: "forbidden", code: "WORKSPACE_ACCESS_REVOKED" }), {
+          status: 403,
+        }),
+      )
       .mockResolvedValueOnce(new Response(JSON.stringify({ id: "u1" }), { status: 200 }))
       // 2. 204 No Content
       .mockResolvedValueOnce(new Response(null, { status: 204 }))

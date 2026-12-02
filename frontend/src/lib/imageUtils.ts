@@ -7,6 +7,10 @@ export interface PixelCropRect {
   height: number;
 }
 
+export const MAX_UPLOAD_FILE_BYTES = 10 * 1024 * 1024;
+export const MAX_VISION_FILES = 4;
+export const MAX_CANVAS_AREA = 16_000_000;
+
 export const SUPPORTED_IMAGE_EXTENSIONS = [
   "heic",
   "heif",
@@ -25,19 +29,85 @@ export const SUPPORTED_IMAGE_EXTENSIONS = [
   "gif",
 ] as const;
 
+export const ALLOWED_RASTER_MIME_TYPES = new Set([
+  "image/jpeg",
+  "image/jpg",
+  "image/png",
+  "image/webp",
+  "image/heic",
+  "image/heif",
+  "image/heic-sequence",
+  "image/heif-sequence",
+  "image/avif",
+  "image/bmp",
+  "image/x-ms-bmp",
+  "image/tiff",
+  "image/gif",
+]);
+
 export const SUPPORTED_IMAGE_ACCEPT =
-  "image/*,.heic,.heif,.hif,.avif,.webp,.png,.jpg,.jpeg,.jfif,.bmp,.tiff,.tif,.gif,image/heic,image/heif,image/avif";
+  ".jpg,.jpeg,.jfif,.jpe,.png,.webp,.heic,.heif,.hif,.avif,.bmp,.dib,.tiff,.tif,.gif,image/jpeg,image/png,image/webp,image/heic,image/heif,image/avif,image/bmp,image/tiff,image/gif";
 
 export function isSupportedImageFile(file: File | Blob): boolean {
-  if (file.type && file.type.startsWith("image/")) {
-    return true;
+  if ("size" in file && file.size === 0) {
+    return false;
+  }
+  const mime = (file.type || "").toLowerCase().trim();
+  if (mime === "image/svg+xml" || mime.includes("svg")) {
+    return false;
+  }
+  if (mime && mime !== "application/octet-stream") {
+    return ALLOWED_RASTER_MIME_TYPES.has(mime);
   }
   const name = "name" in file && typeof file.name === "string" ? file.name : "";
   if (!name) {
-    return !file.type;
+    return false;
   }
   const ext = name.split(".").pop()?.toLowerCase() || "";
   return SUPPORTED_IMAGE_EXTENSIONS.includes(ext as (typeof SUPPORTED_IMAGE_EXTENSIONS)[number]);
+}
+
+/**
+ * Validates raster image magic bytes for files >= 12 bytes, rejecting SVG/XML payloads
+ * disguised with a raster MIME type or extension.
+ */
+export async function validateImageMagicBytes(file: Blob): Promise<boolean> {
+  if (file.size === 0 || file.size > MAX_UPLOAD_FILE_BYTES) {
+    return false;
+  }
+  if (typeof file.slice !== "function" || file.size < 12) {
+    return isSupportedImageFile(file);
+  }
+  try {
+    const buf = await file.slice(0, 12).arrayBuffer();
+    const bytes = new Uint8Array(buf);
+    const headAscii = String.fromCharCode(...bytes).toLowerCase();
+    if (headAscii.includes("<svg") || headAscii.includes("<?xml")) {
+      return false;
+    }
+    // JPEG: FF D8 FF
+    if (bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return true;
+    // PNG: 89 50 4E 47
+    if (bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47) return true;
+    // GIF: GIF8
+    if (headAscii.startsWith("gif8")) return true;
+    // BMP: BM
+    if (bytes[0] === 0x42 && bytes[1] === 0x4d) return true;
+    // TIFF: II*\0 or MM\0*
+    if (
+      (bytes[0] === 0x49 && bytes[1] === 0x49 && bytes[2] === 0x2a && bytes[3] === 0x00) ||
+      (bytes[0] === 0x4d && bytes[1] === 0x4d && bytes[2] === 0x00 && bytes[3] === 0x2a)
+    ) {
+      return true;
+    }
+    // WebP: RIFF....WEBP
+    if (headAscii.startsWith("riff") && headAscii.slice(8, 12) === "webp") return true;
+    // ISO-BMFF (HEIC/HEIF/AVIF): ....ftyp
+    if (headAscii.slice(4, 8) === "ftyp") return true;
+    return false;
+  } catch {
+    return false;
+  }
 }
 
 export function isHeicFile(file: File | Blob): boolean {
@@ -61,25 +131,56 @@ export function isHeicFile(file: File | Blob): boolean {
  * Convert a HEIC/HEIF File or Blob to a standard JPEG File for universal browser rendering
  * and downstream image processing.
  */
-export async function convertHeicToJpeg(file: File | Blob, _quality = 0.92): Promise<File> {
+export async function convertHeicToJpegResult(
+  file: File | Blob,
+  _quality = 0.92
+): Promise<{ file: File; converted: boolean; error?: string }> {
+  if (file.size > MAX_UPLOAD_FILE_BYTES) {
+    const fallback =
+      file instanceof File ? file : new File([file], "photo.heic", { type: "image/heic" });
+    return {
+      file: fallback,
+      converted: false,
+      error: "HEIC image exceeds the 10 MB upload limit.",
+    };
+  }
   if (typeof window === "undefined") {
-    return file instanceof File ? file : new File([file], "converted.jpg", { type: "image/jpeg" });
+    return {
+      file: file instanceof File ? file : new File([file], "converted.jpg", { type: "image/jpeg" }),
+      converted: true,
+    };
   }
 
-  // Authoritative server-side conversion via backend pillow-heif:
-  // Decodes any HEIC/HEIF format (including 24MP-48MP iPhone 14/15/16 ProRAW/HDR photos),
-  // applies upright EXIF orientation, and returns an optimized JPEG without browser Wasm memory limits or CSP EvalErrors.
   try {
     const rawName = "name" in file && typeof file.name === "string" ? file.name : "photo.heic";
     const converted = await api.convertImageToJpeg(file, rawName);
     if (converted && converted.size > 0) {
-      return converted;
+      return { file: converted, converted: true };
     }
   } catch (serverErr) {
     console.warn("Server-side HEIC conversion failed:", serverErr);
+    const fallback =
+      file instanceof File ? file : new File([file], "photo.heic", { type: "image/heic" });
+    return {
+      file: fallback,
+      converted: false,
+      error:
+        serverErr instanceof Error
+          ? serverErr.message
+          : "HEIC conversion failed on the server.",
+    };
   }
 
-  return file instanceof File ? file : new File([file], "photo.heic", { type: "image/heic" });
+  return {
+    file: file instanceof File ? file : new File([file], "photo.heic", { type: "image/heic" }),
+    converted: false,
+    error: "HEIC conversion returned an empty image.",
+  };
+}
+
+export async function convertHeicToJpeg(file: File | Blob, quality = 0.92): Promise<File> {
+  const res = await convertHeicToJpegResult(file, quality);
+  return res.file;
 }
 
 export interface SourceCropRect {
@@ -256,24 +357,20 @@ export async function renderCroppedRotatedImage(
     const rotW = Math.max(1, Math.round(srcW * cos + srcH * sin));
     const rotH = Math.max(1, Math.round(srcW * sin + srcH * cos));
 
-    const rotCanvas = document.createElement("canvas");
-    rotCanvas.width = rotW;
-    rotCanvas.height = rotH;
-    const rotCtx = rotCanvas.getContext("2d");
-    if (!rotCtx) return null;
-
-    rotCtx.translate(rotW / 2, rotH / 2);
-    rotCtx.rotate(rad);
-    rotCtx.drawImage(drawSource, -srcW / 2, -srcH / 2);
-
     const cropX = Math.max(0, Math.min(rotW - 1, Math.round(cropAreaPixels.x)));
     const cropY = Math.max(0, Math.min(rotH - 1, Math.round(cropAreaPixels.y)));
     const cropW = Math.max(1, Math.min(rotW - cropX, Math.round(cropAreaPixels.width)));
     const cropH = Math.max(1, Math.min(rotH - cropY, Math.round(cropAreaPixels.height)));
 
-    const scale = Math.min(1, maxDimension / Math.max(cropW, cropH));
-    const outW = Math.max(1, Math.round(cropW * scale));
-    const outH = Math.max(1, Math.round(cropH * scale));
+    let scale = Math.min(1, maxDimension / Math.max(cropW, cropH));
+    let outW = Math.max(1, Math.round(cropW * scale));
+    let outH = Math.max(1, Math.round(cropH * scale));
+    if (outW * outH > MAX_CANVAS_AREA) {
+      const areaScale = Math.sqrt(MAX_CANVAS_AREA / (outW * outH));
+      outW = Math.max(1, Math.round(outW * areaScale));
+      outH = Math.max(1, Math.round(outH * areaScale));
+      scale *= areaScale;
+    }
 
     const outCanvas = document.createElement("canvas");
     outCanvas.width = outW;
@@ -281,14 +378,25 @@ export async function renderCroppedRotatedImage(
     const outCtx = outCanvas.getContext("2d");
     if (!outCtx) return null;
 
-    outCtx.imageSmoothingEnabled = true;
-    outCtx.imageSmoothingQuality = "high";
-    outCtx.drawImage(rotCanvas, cropX, cropY, cropW, cropH, 0, 0, outW, outH);
+    try {
+      outCtx.imageSmoothingEnabled = true;
+      outCtx.imageSmoothingQuality = "high";
+      if (typeof outCtx.scale === "function") {
+        outCtx.scale(outW / cropW, outH / cropH);
+      }
+      outCtx.translate(-cropX, -cropY);
+      outCtx.translate(rotW / 2, rotH / 2);
+      outCtx.rotate(rad);
+      outCtx.drawImage(drawSource, -srcW / 2, -srcH / 2);
 
-    const encoded = await canvasToOptimizedBlob(outCanvas, quality);
-    if (!encoded) return null;
-    const baseName = filename.replace(/\.[^.]+$/, "") || "cropped";
-    return new File([encoded.blob], `${baseName}.${encoded.ext}`, { type: encoded.mimeType });
+      const encoded = await canvasToOptimizedBlob(outCanvas, quality);
+      if (!encoded) return null;
+      const baseName = filename.replace(/\.[^.]+$/, "") || "cropped";
+      return new File([encoded.blob], `${baseName}.${encoded.ext}`, { type: encoded.mimeType });
+    } finally {
+      outCanvas.width = 0;
+      outCanvas.height = 0;
+    }
   } catch {
     return null;
   } finally {
@@ -298,8 +406,8 @@ export async function renderCroppedRotatedImage(
 
 /**
  * Normalize a captured or picked image file (e.g., iPhone HEIC/HEIF or 12MP+ JPEG)
- * into a compact upright JPEG suitable for Vision AI APIs and upload, while
- * gracefully falling back to the original file if browser canvas decoding is unavailable.
+ * into a compact upright JPEG suitable for Vision AI APIs and upload, stripping EXIF/GPS
+ * metadata on every upload while gracefully falling back if canvas decoding is unavailable.
  */
 export async function normalizeImageFileForUpload(
   file: File,
@@ -309,26 +417,23 @@ export async function normalizeImageFileForUpload(
   if (typeof document === "undefined" || typeof URL === "undefined" || !URL.createObjectURL) {
     return file;
   }
+  const probeCanvas = document.createElement("canvas");
+  if (!probeCanvas.getContext?.("2d")) {
+    return file;
+  }
 
   let sourceFile = file;
   if (isHeicFile(file)) {
     sourceFile = await convertHeicToJpeg(file, quality);
   }
 
-  const isStandardSmallImage =
-    (sourceFile.type === "image/jpeg" || sourceFile.type === "image/png" || sourceFile.type === "image/webp") &&
-    sourceFile.size > 0 &&
-    sourceFile.size <= 350_000;
-  if (isStandardSmallImage) {
-    return sourceFile;
-  }
-
   let objectUrl: string | null = null;
+  let canvas: HTMLCanvasElement | null = null;
+  let bitmap: ImageBitmap | null = null;
   try {
     let width = 0;
     let height = 0;
     let drawSource: CanvasImageSource;
-    let bitmap: ImageBitmap | null = null;
 
     if (typeof createImageBitmap === "function") {
       bitmap = await decodeImageBitmapUpright(sourceFile);
@@ -339,8 +444,15 @@ export async function normalizeImageFileForUpload(
       objectUrl = URL.createObjectURL(sourceFile);
       const img = await new Promise<HTMLImageElement>((resolve, reject) => {
         const el = new Image();
-        el.onload = () => resolve(el);
-        el.onerror = () => reject(new Error("Image decode failed"));
+        const timer = window.setTimeout(() => reject(new Error("Image decode timeout")), 3000);
+        el.onload = () => {
+          window.clearTimeout(timer);
+          resolve(el);
+        };
+        el.onerror = () => {
+          window.clearTimeout(timer);
+          reject(new Error("Image decode failed"));
+        };
         el.src = objectUrl!;
       });
       width = img.naturalWidth || img.width;
@@ -349,24 +461,26 @@ export async function normalizeImageFileForUpload(
     }
 
     if (!width || !height) {
-      bitmap?.close();
       return sourceFile;
     }
 
-    const scale = Math.min(1, maxDimension / Math.max(width, height));
-    const targetW = Math.max(1, Math.round(width * scale));
-    const targetH = Math.max(1, Math.round(height * scale));
+    const dimScale = Math.min(1, maxDimension / Math.max(width, height));
+    let targetW = Math.max(1, Math.round(width * dimScale));
+    let targetH = Math.max(1, Math.round(height * dimScale));
+    if (targetW * targetH > MAX_CANVAS_AREA) {
+      const areaScale = Math.sqrt(MAX_CANVAS_AREA / (targetW * targetH));
+      targetW = Math.max(1, Math.round(targetW * areaScale));
+      targetH = Math.max(1, Math.round(targetH * areaScale));
+    }
 
-    const canvas = document.createElement("canvas");
+    canvas = document.createElement("canvas");
     canvas.width = targetW;
     canvas.height = targetH;
     const ctx = canvas.getContext("2d");
     if (!ctx) {
-      bitmap?.close();
       return sourceFile;
     }
     ctx.drawImage(drawSource, 0, 0, targetW, targetH);
-    bitmap?.close();
 
     const encoded = await canvasToOptimizedBlob(canvas, quality);
     if (!encoded) {
@@ -378,6 +492,11 @@ export async function normalizeImageFileForUpload(
   } catch {
     return sourceFile;
   } finally {
+    bitmap?.close();
+    if (canvas) {
+      canvas.width = 0;
+      canvas.height = 0;
+    }
     if (objectUrl) {
       URL.revokeObjectURL(objectUrl);
     }
@@ -385,7 +504,8 @@ export async function normalizeImageFileForUpload(
 }
 
 /**
- * Rotate an image File 90 degrees clockwise and return a new JPEG File.
+ * Rotate an image File 90 degrees clockwise and return a new JPEG File,
+ * enforcing the 16MP iOS Safari canvas pixel cap.
  */
 export async function rotateImageFile90(file: File, quality = 0.82): Promise<File> {
   if (typeof document === "undefined") return file;
@@ -393,6 +513,7 @@ export async function rotateImageFile90(file: File, quality = 0.82): Promise<Fil
   let bitmap: ImageBitmap | null = null;
   let imgEl: HTMLImageElement | null = null;
   let objectUrl: string | null = null;
+  let canvas: HTMLCanvasElement | null = null;
 
   try {
     let srcW = 0;
@@ -419,15 +540,26 @@ export async function rotateImageFile90(file: File, quality = 0.82): Promise<Fil
 
     if (!srcW || !srcH) return file;
 
-    const canvas = document.createElement("canvas");
-    canvas.width = srcH;
-    canvas.height = srcW;
+    const areaScale =
+      srcW * srcH > MAX_CANVAS_AREA ? Math.sqrt(MAX_CANVAS_AREA / (srcW * srcH)) : 1;
+    const outW = Math.max(1, Math.round(srcH * areaScale));
+    const outH = Math.max(1, Math.round(srcW * areaScale));
+
+    canvas = document.createElement("canvas");
+    canvas.width = outW;
+    canvas.height = outH;
     const ctx = canvas.getContext("2d");
     if (!ctx) return file;
 
-    ctx.translate(srcH / 2, srcW / 2);
+    ctx.translate(outW / 2, outH / 2);
     ctx.rotate(Math.PI / 2);
-    ctx.drawImage(drawSource, -srcW / 2, -srcH / 2);
+    ctx.drawImage(
+      drawSource,
+      -(srcW * areaScale) / 2,
+      -(srcH * areaScale) / 2,
+      srcW * areaScale,
+      srcH * areaScale
+    );
 
     const encoded = await canvasToOptimizedBlob(canvas, quality);
     if (!encoded) return file;
@@ -438,6 +570,10 @@ export async function rotateImageFile90(file: File, quality = 0.82): Promise<Fil
     return file;
   } finally {
     bitmap?.close();
+    if (canvas) {
+      canvas.width = 0;
+      canvas.height = 0;
+    }
     if (objectUrl) URL.revokeObjectURL(objectUrl);
   }
 }

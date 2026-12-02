@@ -10,20 +10,22 @@ import {
 } from 'react-native';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { api, PortfolioSummary } from '../../services/api';
+import { useAuth } from '../../context/AuthContext';
 import { TrendingUp, RefreshCw, Layers } from 'lucide-react-native';
 
 export const PortfolioScreen: React.FC = () => {
+  const { currentWorkspace } = useAuth();
   const queryClient = useQueryClient();
 
   const { data: summary, isLoading, refetch, isRefetching } = useQuery<PortfolioSummary>({
-    queryKey: ['summary'],
+    queryKey: ['summary', currentWorkspace?.id],
     queryFn: () => api.getSummary(),
   });
 
   const refreshSpotsMutation = useMutation({
     mutationFn: () => api.refreshSpots(),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['summary'] });
+      queryClient.invalidateQueries({ queryKey: ['summary', currentWorkspace?.id] });
     },
   });
 
@@ -40,8 +42,13 @@ export const PortfolioScreen: React.FC = () => {
   const silverSpot = spots.SILVER ?? spots.silver;
   const platinumSpot = spots.PLATINUM ?? spots.platinum;
   const palladiumSpot = spots.PALLADIUM ?? spots.palladium;
-  const unrealizedPnl = (summary as any)?.unrealized_pnl ?? summary?.total_gain_loss ?? '0.00';
-  const breakdown = (summary as any)?.category_breakdown ?? summary?.asset_breakdown ?? [];
+  const unrealizedPnl = summary?.unrealized_pnl ?? summary?.total_gain_loss ?? '0.00';
+  const costBasisNum = parseFloat(summary?.total_cost_basis || '0');
+  const gainPct =
+    summary?.total_gain_loss_pct ??
+    (costBasisNum > 0 ? ((parseFloat(unrealizedPnl) / costBasisNum) * 100).toFixed(1) : '0.0');
+  const totalMarketNum = parseFloat(summary?.total_market_value || '0');
+  const breakdown = summary?.category_breakdown ?? summary?.asset_breakdown ?? [];
 
   return (
     <ScrollView
@@ -63,7 +70,7 @@ export const PortfolioScreen: React.FC = () => {
         <View style={styles.gainRow}>
           <TrendingUp color="#10B981" size={16} />
           <Text style={styles.gainText}>
-            Gain: ${unrealizedPnl} ({summary?.total_gain_loss_pct || '0'}%)
+            Gain: ${unrealizedPnl} ({gainPct}%)
           </Text>
         </View>
 
@@ -130,18 +137,26 @@ export const PortfolioScreen: React.FC = () => {
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>ASSET ALLOCATION</Text>
           <View style={styles.breakdownCard}>
-            {breakdown.map((item: any) => (
-              <View key={item.category} style={styles.breakdownRow}>
-                <View style={styles.breakdownInfo}>
-                  <Text style={styles.breakdownCategory}>{item.category}</Text>
-                  <Text style={styles.breakdownCount}>{item.count} items</Text>
+            {breakdown.map((item: any) => {
+              const catVal = item.market_value ?? item.value ?? '0.00';
+              const pct =
+                item.percentage ??
+                (totalMarketNum > 0
+                  ? Math.round((parseFloat(catVal) / totalMarketNum) * 100)
+                  : 0);
+              return (
+                <View key={item.category} style={styles.breakdownRow}>
+                  <View style={styles.breakdownInfo}>
+                    <Text style={styles.breakdownCategory}>{item.category}</Text>
+                    <Text style={styles.breakdownCount}>{item.count} items</Text>
+                  </View>
+                  <View style={styles.breakdownValues}>
+                    <Text style={styles.breakdownVal}>${catVal}</Text>
+                    <Text style={styles.breakdownPct}>{pct}%</Text>
+                  </View>
                 </View>
-                <View style={styles.breakdownValues}>
-                  <Text style={styles.breakdownVal}>${item.value}</Text>
-                  <Text style={styles.breakdownPct}>{item.percentage}%</Text>
-                </View>
-              </View>
-            ))}
+              );
+            })}
           </View>
         </View>
       )}

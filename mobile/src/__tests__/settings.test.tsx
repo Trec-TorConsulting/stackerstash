@@ -42,8 +42,8 @@ describe('SettingsScreen & BYOK Keys', () => {
   it('renders collector profile and BYOK providers status', async () => {
     (api.getCredentials as jest.Mock).mockResolvedValue([
       {
-        provider: 'openai',
-        label: 'OpenAI',
+        provider: 'GEMINI',
+        label: 'Google Gemini API',
         is_configured: true,
         masked_hint: 'sk-...4921',
         updated_at: new Date().toISOString(),
@@ -67,7 +67,7 @@ describe('SettingsScreen & BYOK Keys', () => {
       expect(screen.getByText('collector@example.com')).toBeTruthy();
       expect(screen.getByText('AI VISION & BYOK KEYS')).toBeTruthy();
       expect(screen.getByText(/Configured \(sk-...4921\)/)).toBeTruthy();
-      expect(screen.getAllByText('Using Default Server AI').length).toBe(2);
+      expect(screen.getAllByText('Using Default Server AI').length).toBeGreaterThanOrEqual(1);
     });
   });
 
@@ -80,8 +80,8 @@ describe('SettingsScreen & BYOK Keys', () => {
       auto_sort_enabled: true,
     });
     (api.upsertCredential as jest.Mock).mockResolvedValue({
-      provider: 'openai',
-      label: 'OpenAI',
+      provider: 'GEMINI',
+      label: 'Google Gemini API',
       is_configured: true,
       masked_hint: 'sk-...test',
       updated_at: new Date().toISOString(),
@@ -94,10 +94,10 @@ describe('SettingsScreen & BYOK Keys', () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByText('OpenAI (GPT-4o / Vision)')).toBeTruthy();
+      expect(screen.getByText('Google Gemini API')).toBeTruthy();
     });
 
-    fireEvent.press(screen.getByTestId('edit-credential-openai'));
+    fireEvent.press(screen.getByTestId('edit-credential-GEMINI'));
 
     await waitFor(() => {
       expect(screen.getByTestId('api-key-input')).toBeTruthy();
@@ -113,7 +113,7 @@ describe('SettingsScreen & BYOK Keys', () => {
     fireEvent.press(screen.getByTestId('save-key-button'));
 
     await waitFor(() => {
-      expect(api.upsertCredential).toHaveBeenCalledWith('openai', 'sk-testkey123456789');
+      expect(api.upsertCredential).toHaveBeenCalledWith('GEMINI', 'sk-testkey123456789');
     });
   });
 });

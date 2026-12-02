@@ -18,6 +18,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { PhotoCropRotateView } from "../components/PhotoCropRotateView";
 import { GuidedCameraModal } from "../components/GuidedCameraModal";
+import { Modal } from "../components/Modal";
 import {
   api,
   isPlanLimitError,
@@ -38,12 +39,15 @@ import { evaluateImageFileGlare } from "../lib/cameraMetrics";
 import { mergeIdentifyFaces } from "../lib/identifyMerge";
 import { CATEGORY_LABELS, GRADING_SERVICE_OPTIONS, METAL_LABELS } from "../lib/format";
 import {
+  MAX_UPLOAD_FILE_BYTES,
+  MAX_VISION_FILES,
   SUPPORTED_IMAGE_ACCEPT,
-  convertHeicToJpeg,
+  convertHeicToJpegResult,
   isHeicFile,
   isSupportedImageFile,
   normalizeImageFileForUpload,
 } from "../lib/imageUtils";
+import { clearScanDraft, saveScanDraft } from "../lib/offlineCache";
 
 const IDENTIFIED_TEXT_FIELDS: (keyof VisionCandidate)[] = [
   "title",
@@ -209,14 +213,24 @@ function flattenContainers(nodes: ContainerNode[], depth = 0): Array<{ id: strin
 }
 
 export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspace } = {}) {
-  const { canEdit } = useWorkspacePermissions(activeWorkspace);
+  const { workspace, canEdit } = useWorkspacePermissions(activeWorkspace);
+  const activeWorkspaceId = workspace?.id ?? "default";
   const navigate = useNavigate();
   const qc = useQueryClient();
 
   const { data: containers = [] } = useQuery({
-    queryKey: ["containers"],
+    queryKey: ["containers", activeWorkspaceId],
     queryFn: api.getContainers,
+    enabled: canEdit,
   });
+
+  const savingRef = useRef(false);
+  const createdItemIdRef = useRef<string | null>(null);
+  const createdJobIdRef = useRef<string | null>(null);
+  const uploadedPhotoKeysRef = useRef<Set<string>>(new Set());
+  const batchCreatedItemsRef = useRef<Map<string, { itemId: string; category: string; gradingService: string }>>(new Map());
+  const identifySeqRef = useRef(0);
+  const identifyAbortRef = useRef<AbortController | null>(null);
 
   const [files, setFilesState] = useState<StagedPhoto[]>([]);
   // Mirror of `files` that is always current, so async intake (auto-crop) merges
@@ -390,7 +404,13 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
   }
 
   function ingestFiles(picked: File[], defaultLabel: string, source: "CAMERA" | "UPLOAD" = "UPLOAD") {
-    const rawCandidates = picked.filter(isSupportedImageFile);
+    const supported = picked.filter(isSupportedImageFile);
+    if (!supported.length) return;
+    const oversized = supported.filter((f) => f.size > MAX_UPLOAD_FILE_BYTES);
+    const rawCandidates = supported.filter((f) => f.size <= MAX_UPLOAD_FILE_BYTES);
+    if (oversized.length > 0) {
+      setError(`${oversized.length} image(s) exceeded the 10 MB upload limit and were skipped.`);
+    }
     if (!rawCandidates.length) return;
     setIntakeSource(source);
     setVerificationStatus("NONE");
@@ -399,9 +419,20 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
 
     if (rawCandidates.some(isHeicFile)) {
       void Promise.all(
-        rawCandidates.map(async (file) => (isHeicFile(file) ? await convertHeicToJpeg(file) : file))
-      ).then((imageFiles) => {
-        processIngestFiles(imageFiles, defaultLabel, source);
+        rawCandidates.map(async (file) =>
+          isHeicFile(file) ? await convertHeicToJpegResult(file) : { file, converted: true }
+        )
+      ).then((results) => {
+        if (!mountedRef.current) return;
+        const firstErr = results.find((r) => r.error)?.error;
+        if (firstErr) {
+          setError(firstErr);
+        }
+        processIngestFiles(
+          results.map((r) => r.file),
+          defaultLabel,
+          source
+        );
       });
       return;
     }
@@ -419,18 +450,28 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
       return;
     }
 
-    // Detect item edges and crop in the browser before staging, so the AI
-    // identification and the thumbnails both use the tightly framed photo.
+    // Detect item edges and crop in the browser before staging, bounded to <= 2 concurrent decodes.
     setAutoCropPending((n) => n + imageFiles.length);
-    void Promise.all(
-      imageFiles.map(async (file) => {
-        const [crop, glare] = await Promise.all([
-          autoCropImageFile(file),
-          evaluateImageFileGlare(file),
-        ]);
-        return { crop, glare };
-      })
-    )
+    void (async () => {
+      const outcomes: Array<{ crop: AutoCropResult; glare: Awaited<ReturnType<typeof evaluateImageFileGlare>> }> =
+        new Array(imageFiles.length);
+      let cursor = 0;
+      const concurrency = Math.min(2, imageFiles.length);
+      await Promise.all(
+        Array.from({ length: concurrency }, async () => {
+          while (cursor < imageFiles.length) {
+            const idx = cursor++;
+            const file = imageFiles[idx];
+            const [crop, glare] = await Promise.all([
+              autoCropImageFile(file),
+              evaluateImageFileGlare(file),
+            ]);
+            outcomes[idx] = { crop, glare };
+          }
+        })
+      );
+      return outcomes;
+    })()
       .then(async (outcomes) => {
         if (!mountedRef.current) return;
         const results = outcomes.map((o) => o.crop);
@@ -636,6 +677,7 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
   ingestFilesRef.current = ingestFiles;
 
   useEffect(() => {
+    if (!canEdit) return;
     const onPaste = (e: ClipboardEvent) => {
       const target = e.target as HTMLElement | null;
       if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA")) return;
@@ -651,7 +693,25 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
     };
     window.addEventListener("paste", onPaste);
     return () => window.removeEventListener("paste", onPaste);
-  }, []);
+  }, [canEdit]);
+
+  useEffect(() => {
+    if (!canEdit || (files.length === 0 && !form.title.trim())) return;
+    const timer = window.setTimeout(() => {
+      void saveScanDraft(activeWorkspaceId, { form, barcodeHint });
+    }, 500);
+    return () => window.clearTimeout(timer);
+  }, [activeWorkspaceId, barcodeHint, canEdit, files.length, form]);
+
+  useEffect(() => {
+    if (!canEdit || (files.length === 0 && !form.title.trim())) return;
+    const onBeforeUnload = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = "";
+    };
+    window.addEventListener("beforeunload", onBeforeUnload);
+    return () => window.removeEventListener("beforeunload", onBeforeUnload);
+  }, [canEdit, files.length, form.title]);
 
   const needsFrontBack =
     intakeSource === "UPLOAD" && (form.category === "COIN" || form.category === "PAPER");
@@ -663,19 +723,28 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
     targetFiles: StagedPhoto[] = files,
     source: "CAMERA" | "UPLOAD" | "MANUAL" = intakeSource,
   ) {
+    identifyAbortRef.current?.abort();
+    const controller = new AbortController();
+    identifyAbortRef.current = controller;
+    const seq = ++identifySeqRef.current;
+
     setIdentifying(true);
     setAiNotice(null);
     setQuotaDeferred(false);
     setError(null);
     try {
+      const cappedFiles = targetFiles.slice(0, MAX_VISION_FILES);
       const normalizedFiles = await Promise.all(
-        targetFiles.map((f) => normalizeImageFileForUpload(f.file))
+        cappedFiles.map((f) => normalizeImageFileForUpload(f.file))
       );
+      if (controller.signal.aborted || seq !== identifySeqRef.current) return;
+      const sanitizedHint = barcodeHint.trim().slice(0, 64) || undefined;
       const res = await api.identifyImages(
         normalizedFiles,
-        barcodeHint || undefined,
+        sanitizedHint,
         source === "CAMERA" ? "camera" : "upload"
       );
+      if (controller.signal.aborted || seq !== identifySeqRef.current || !mountedRef.current) return;
       const status = res.verification_status === "FLAGGED" ? "FLAGGED" : "VERIFIED";
       setVerificationStatus(status);
       setVerificationWarnings(res.verification_warnings || []);
@@ -738,6 +807,7 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
 
   async function handleSave(e: React.FormEvent) {
     e.preventDefault();
+    if (savingRef.current) return;
     if (missingRequiredSides) {
       setError("Upload requires both Front (Obverse) and Back (Reverse) photos for Coins and Paper Notes.");
       return;
@@ -746,35 +816,46 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
       setError("Please review the photo verification warning and click 'Proceed Anyway' or replace the photos.");
       return;
     }
+    savingRef.current = true;
     setSaving(true);
     setError(null);
     try {
-      const tags = form.tagsText
-        .split(",")
-        .map((t) => t.trim())
-        .filter(Boolean);
-      const { slab_designation, tagsText, ...restForm } = form;
-      const effectiveVerificationStatus =
-        verificationStatus === "FLAGGED" && overrideConfirmed ? "OVERRIDDEN" : verificationStatus;
-      const created = await api.createItem({
-        ...restForm,
-        container_id: form.container_id || null,
-        purchase_price: form.purchase_price || null,
-        purchase_date: form.purchase_date || null,
-        attributes: slab_designation.trim() ? { slab_designation: slab_designation.trim() } : {},
-        tags,
-        intake_source: files.length > 0 ? intakeSource : "MANUAL",
-        photo_verification_status: effectiveVerificationStatus,
-        photo_verification_notes: verificationWarnings,
-        ai_enrichment_pending: quotaDeferred,
-        auto_appraise: true,
-      });
+      let itemId = createdItemIdRef.current;
+      let jobId = createdJobIdRef.current;
+      if (!itemId) {
+        const tags = form.tagsText
+          .split(",")
+          .map((t) => t.trim())
+          .filter(Boolean);
+        const { slab_designation, tagsText, ...restForm } = form;
+        const effectiveVerificationStatus =
+          verificationStatus === "FLAGGED" && overrideConfirmed ? "OVERRIDDEN" : verificationStatus;
+        const created = await api.createItem({
+          ...restForm,
+          container_id: form.container_id || null,
+          purchase_price: form.purchase_price || null,
+          purchase_date: form.purchase_date || null,
+          attributes: slab_designation.trim() ? { slab_designation: slab_designation.trim() } : {},
+          tags,
+          intake_source: files.length > 0 ? intakeSource : "MANUAL",
+          photo_verification_status: effectiveVerificationStatus,
+          photo_verification_notes: verificationWarnings,
+          ai_enrichment_pending: quotaDeferred,
+          auto_appraise: true,
+        });
+        itemId = created.id;
+        jobId = created.appraisal_job_id || null;
+        createdItemIdRef.current = itemId;
+        createdJobIdRef.current = jobId;
+      }
 
       for (let i = 0; i < files.length; i++) {
+        const photoKey = `${files[i].preview}:${files[i].label}:${i}`;
+        if (uploadedPhotoKeysRef.current.has(photoKey)) continue;
         const sourceFile = files[i].originalFile ?? files[i].file;
         const uploadFile = await normalizeImageFileForUpload(sourceFile, 2048, 0.92);
         await api.uploadPhoto(
-          created.id,
+          itemId,
           uploadFile,
           files[i].label,
           i === 0,
@@ -785,23 +866,31 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
             files[i].serverAutoCrop
           )
         );
+        uploadedPhotoKeysRef.current.add(photoKey);
       }
+      await clearScanDraft(activeWorkspaceId);
+      createdItemIdRef.current = null;
+      createdJobIdRef.current = null;
+      uploadedPhotoKeysRef.current.clear();
       qc.invalidateQueries({ queryKey: ["items"] });
       qc.invalidateQueries({ queryKey: ["portfolio-summary"] });
       navigate(
-        created.appraisal_job_id
-          ? `/items/${created.id}?job=${encodeURIComponent(created.appraisal_job_id)}`
-          : `/items/${created.id}`
+        jobId
+          ? `/items/${itemId}?job=${encodeURIComponent(jobId)}`
+          : `/items/${itemId}`
       );
     } catch (err) {
       setPlanLimitError(isPlanLimitError(err));
       setError(err instanceof Error ? err.message : "Failed to save item");
     } finally {
+      savingRef.current = false;
       setSaving(false);
     }
   }
 
   async function handleBatchCatalogAll() {
+    if (!canEdit || savingRef.current) return;
+    savingRef.current = true;
     setSaving(true);
     setError(null);
     const pairs: StagedPhoto[][] = [];
@@ -812,71 +901,88 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
       for (let p = 0; p < pairs.length; p++) {
         setBatchProgress(`Cataloging item ${p + 1} of ${pairs.length}…`);
         const pair = pairs[p];
-        const normalized = await Promise.all(
-          pair.map((item) => normalizeImageFileForUpload(item.file, 2048, 0.92)),
-        );
-        let candidate: Partial<Awaited<ReturnType<typeof api.identifyImages>>["candidate"]> = {};
-        let quotaDeferredItem = false;
-        try {
-          const res = await api.identifyImages(
-            normalized,
-            undefined,
-            "upload",
-            fastBulkMode ? "fast_local" : "full"
+        const pairKey = pair.map((item) => item.preview).join("|");
+        let createdMeta = batchCreatedItemsRef.current.get(pairKey);
+
+        if (!createdMeta) {
+          const normalized = await Promise.all(
+            pair.map((item) => normalizeImageFileForUpload(item.file, 2048, 0.92)),
           );
-          candidate = res.candidate;
-          quotaDeferredItem = Boolean(res.quota_deferred);
-        } catch {
-          // Still create item with photos if identification times out or hits quota
+          let candidate: Partial<Awaited<ReturnType<typeof api.identifyImages>>["candidate"]> = {};
+          let quotaDeferredItem = false;
+          try {
+            const res = await api.identifyImages(
+              normalized,
+              undefined,
+              "upload",
+              fastBulkMode ? "fast_local" : "full"
+            );
+            candidate = res.candidate;
+            quotaDeferredItem = Boolean(res.quota_deferred);
+          } catch {
+            // Still create item with photos if identification times out or hits quota
+          }
+
+          const created = await api.createItem({
+            category: candidate.category || "COIN",
+            title: candidate.title || `Cataloged Item #${p + 1}`,
+            country: candidate.country || "",
+            year: candidate.year || "",
+            mint_or_refiner: candidate.mint_or_refiner || "",
+            denomination: candidate.denomination || "",
+            series: candidate.series || "",
+            quantity: 1,
+            metal_type: candidate.metal_type || "NONE",
+            weight_value: candidate.weight_value ? String(candidate.weight_value) : "0",
+            weight_unit: candidate.weight_unit || "OZ_T",
+            purity: candidate.purity ? String(Number(Number(candidate.purity).toFixed(4))) : "0.999000",
+            grading_service: candidate.grading_service || "NONE",
+            cert_number: candidate.cert_number || "",
+            grade: candidate.grade || "",
+            estimated_grade: candidate.estimated_grade || "",
+            ai_confidence: candidate.ai_confidence ?? null,
+            serial_number: candidate.serial_number || "",
+            container_id: form.container_id || null,
+            market_value_unit: candidate.estimated_value_usd ? String(candidate.estimated_value_usd) : "0.00",
+            valuation_source: candidate.estimated_value_usd ? "AI_ESTIMATE" : "MANUAL",
+            is_estimate: Boolean(candidate.estimated_value_usd),
+            notes: candidate.notes || "",
+            intake_source: "UPLOAD",
+            ai_enrichment_pending: fastBulkMode ? (!candidate.title || quotaDeferredItem) : quotaDeferredItem,
+            auto_appraise: !fastBulkMode,
+          });
+          createdMeta = {
+            itemId: created.id,
+            category: candidate.category || "COIN",
+            gradingService: candidate.grading_service || "NONE",
+          };
+          batchCreatedItemsRef.current.set(pairKey, createdMeta);
         }
 
-        const created = await api.createItem({
-          category: candidate.category || "COIN",
-          title: candidate.title || `Cataloged Item #${p + 1}`,
-          country: candidate.country || "",
-          year: candidate.year || "",
-          mint_or_refiner: candidate.mint_or_refiner || "",
-          denomination: candidate.denomination || "",
-          series: candidate.series || "",
-          quantity: 1,
-          metal_type: candidate.metal_type || "NONE",
-          weight_value: candidate.weight_value ? String(candidate.weight_value) : "0",
-          weight_unit: candidate.weight_unit || "OZ_T",
-          purity: candidate.purity ? String(Number(Number(candidate.purity).toFixed(4))) : "0.999000",
-          grading_service: candidate.grading_service || "NONE",
-          cert_number: candidate.cert_number || "",
-          grade: candidate.grade || "",
-          estimated_grade: candidate.estimated_grade || "",
-          ai_confidence: candidate.ai_confidence ?? null,
-          serial_number: candidate.serial_number || "",
-          container_id: form.container_id || null,
-          market_value_unit: candidate.estimated_value_usd ? String(candidate.estimated_value_usd) : "0.00",
-          valuation_source: candidate.estimated_value_usd ? "AI_ESTIMATE" : "MANUAL",
-          is_estimate: Boolean(candidate.estimated_value_usd),
-          notes: candidate.notes || "",
-          intake_source: "UPLOAD",
-          ai_enrichment_pending: fastBulkMode ? (!candidate.title || quotaDeferredItem) : quotaDeferredItem,
-          auto_appraise: !fastBulkMode,
-        });
-
         for (let i = 0; i < pair.length; i++) {
+          const photoKey = `batch:${pairKey}:${i}`;
+          if (uploadedPhotoKeysRef.current.has(photoKey)) continue;
           const uploadSource = pair[i].originalFile ?? pair[i].file;
           const uploadFile = await normalizeImageFileForUpload(uploadSource, 2048, 0.92);
           const faceLabel = i === 0 ? "OBVERSE" : "REVERSE";
           await api.uploadPhoto(
-            created.id,
+            createdMeta.itemId,
             uploadFile,
             faceLabel,
             i === 0,
             gradedSlabUploadOptions(
-              candidate.category || "COIN",
-              candidate.grading_service || "NONE",
+              createdMeta.category,
+              createdMeta.gradingService,
               faceLabel,
               pair[i].serverAutoCrop
             )
           );
+          uploadedPhotoKeysRef.current.add(photoKey);
         }
       }
+      batchCreatedItemsRef.current.clear();
+      uploadedPhotoKeysRef.current.clear();
+      await clearScanDraft(activeWorkspaceId);
       qc.invalidateQueries({ queryKey: ["items"] });
       qc.invalidateQueries({ queryKey: ["portfolio-summary"] });
       navigate("/collection");
@@ -884,6 +990,7 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
       setPlanLimitError(isPlanLimitError(err));
       setError(err instanceof Error ? err.message : "Batch catalog failed");
     } finally {
+      savingRef.current = false;
       setBatchProgress(null);
       setSaving(false);
     }
@@ -1032,14 +1139,14 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
               )}
             </>
           )}
-          <label className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 hover:border-slate-500 text-slate-200 font-medium text-sm cursor-pointer transition">
+          <label className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 hover:border-slate-500 text-slate-200 font-medium text-sm cursor-pointer transition focus-within:ring-2 focus-within:ring-amber-400">
             <Camera className="h-4 w-4" />
             {hasObverse && !hasReverse ? "Snap Back Photo" : "Take Photo"}
             <input
               type="file"
               accept={SUPPORTED_IMAGE_ACCEPT}
               capture="environment"
-              className="hidden"
+              className="sr-only"
               onChange={(e) => {
                 const picked = Array.from(e.target.files || []);
                 e.target.value = "";
@@ -1047,14 +1154,14 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
               }}
             />
           </label>
-          <label className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 hover:border-slate-500 text-slate-200 text-sm font-medium cursor-pointer transition">
+          <label className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 hover:border-slate-500 text-slate-200 text-sm font-medium cursor-pointer transition focus-within:ring-2 focus-within:ring-amber-400">
             <Upload className="h-4 w-4" />
             Upload Obverse / Reverse
             <input
               type="file"
               accept={SUPPORTED_IMAGE_ACCEPT}
               multiple
-              className="hidden"
+              className="sr-only"
               onChange={(e) => handleFilePick(e, "OBVERSE")}
             />
           </label>
@@ -1235,14 +1342,14 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
                 </div>
               ))}
               {hasObverse && !hasReverse && (
-                <label className="flex h-24 w-24 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-amber-500/60 bg-amber-500/10 text-center text-[11px] font-medium text-amber-300 hover:bg-amber-500/15">
+                <label className="flex h-24 w-24 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-amber-500/60 bg-amber-500/10 text-center text-[11px] font-medium text-amber-300 hover:bg-amber-500/15 focus-within:ring-2 focus-within:ring-amber-400">
                   <Camera className="h-4 w-4" />
                   <span>Snap Back</span>
                   <input
                     type="file"
                     accept={SUPPORTED_IMAGE_ACCEPT}
                     capture="environment"
-                    className="hidden"
+                    className="sr-only"
                     onChange={(e) => {
                       const picked = Array.from(e.target.files || []);
                       e.target.value = "";
@@ -1280,8 +1387,9 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
             <div className="flex flex-wrap items-center gap-2">
               <input
                 type="text"
+                maxLength={64}
                 value={barcodeHint}
-                onChange={(e) => setBarcodeHint(e.target.value)}
+                onChange={(e) => setBarcodeHint(e.target.value.slice(0, 64))}
                 placeholder="Optional slab cert / barcode hint"
                 className="flex-1 min-w-[200px] px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm"
               />
@@ -1335,14 +1443,15 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
         )}
       </div>
 
-      {editingPhotoIndex !== null && files[editingPhotoIndex] && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/90 p-4 backdrop-blur-sm"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Edit Draft Photo"
-        >
-          <div className="flex w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 shadow-2xl">
+      <Modal
+        open={editingPhotoIndex !== null && Boolean(files[editingPhotoIndex])}
+        onClose={() => setEditingPhotoIndex(null)}
+        ariaLabel="Edit Draft Photo"
+        backdropClassName="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/90 p-4 backdrop-blur-sm"
+        panelClassName="flex w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 shadow-2xl"
+      >
+        {editingPhotoIndex !== null && files[editingPhotoIndex] && (
+          <>
             <div className="flex items-center justify-between border-b border-slate-800 px-5 py-3">
               <span className="text-sm font-semibold text-white">
                 Edit {files[editingPhotoIndex].label} Photo
@@ -1390,9 +1499,9 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
               }}
               onCancel={() => setEditingPhotoIndex(null)}
             />
-          </div>
-        </div>
-      )}
+          </>
+        )}
+      </Modal>
 
       {error && (
         <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm flex flex-wrap items-center justify-between gap-2">
@@ -1968,8 +2077,9 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
           </div>
 
           <div className="sm:col-span-2">
-            <label className="block text-xs text-slate-400 mb-1">Tags (comma-separated)</label>
+            <label htmlFor="scan-tags-input" className="block text-xs text-slate-400 mb-1">Tags (comma-separated)</label>
             <input
+              id="scan-tags-input"
               value={form.tagsText}
               onChange={(e) => setForm({ ...form, tagsText: e.target.value })}
               placeholder="geiger, star-note, key-date"

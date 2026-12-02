@@ -3,6 +3,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { api, ApiError, type CollectionItem } from "../lib/api";
+import { WorkspaceProvider } from "../lib/workspaceContext";
 import { cacheItemSnapshot } from "../lib/offlineCache";
 import { ItemDetailPage } from "../pages/ItemDetailPage";
 
@@ -78,11 +79,15 @@ function renderItemDetail(item: CollectionItem) {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
     <QueryClientProvider client={qc}>
-      <MemoryRouter initialEntries={[`/items/${item.id}`]}>
-        <Routes>
-          <Route path="/items/:id" element={<ItemDetailPage />} />
-        </Routes>
-      </MemoryRouter>
+      <WorkspaceProvider
+        value={{ id: "ws-1", name: "Test Vault", slug: "test", default_currency: "USD", role: "OWNER" }}
+      >
+        <MemoryRouter initialEntries={[`/items/${item.id}`]}>
+          <Routes>
+            <Route path="/items/:id" element={<ItemDetailPage />} />
+          </Routes>
+        </MemoryRouter>
+      </WorkspaceProvider>
     </QueryClientProvider>
   );
 }

@@ -11,6 +11,7 @@ import {
   Alert,
 } from 'react-native';
 import { api, VisionIdentifyCandidate } from '../../services/api';
+import { cleanupTempFile } from '../../services/storage';
 import { useQueryClient } from '@tanstack/react-query';
 import { manipulateAsync, SaveFormat } from 'expo-image-manipulator';
 import * as Haptics from 'expo-haptics';
@@ -27,10 +28,25 @@ import {
 } from 'lucide-react-native';
 import { mergeIdentifyFaces, type FieldConflict } from '../../scan/identifyMerge';
 
-const GRADING_SERVICES = ['PCGS', 'NGC', 'PMG', 'ANACS', 'CACG', 'ICG', 'PSA', 'BGS', 'CGC', 'OTHER'];
+const GRADING_SERVICES = [
+  'PCGS',
+  'NGC',
+  'ANACS',
+  'CACG',
+  'ICG',
+  'PMG',
+  'PCGS_BANKNOTE',
+  'PSA',
+  'BGS',
+  'CGC',
+  'SGC',
+  'TAG',
+  'OTHER',
+];
 const CARD_GRADING_SERVICES = new Set(['PSA', 'BGS', 'CGC', 'SGC', 'TAG']);
 const PAPER_GRADING_SERVICES = new Set(['PMG', 'PCGS_BANKNOTE']);
-const INTAKE_CATEGORIES = ['COIN', 'SLAB', 'PAPER', 'CARD', 'BAR'] as const;
+const INTAKE_CATEGORIES = ['COIN', 'PAPER', 'BAR', 'ROUND', 'CARD', 'SLAB', 'FLIPPER', 'OTHER'] as const;
+const METAL_TYPES = ['NONE', 'GOLD', 'SILVER', 'PLATINUM', 'PALLADIUM', 'COPPER'] as const;
 
 function normalizeIntakeCategory(raw: string | undefined | null, fallback = 'COIN'): string {
   const cat = (raw || fallback).toUpperCase().trim();
@@ -61,7 +77,9 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
   const [name, setName] = useState('');
   const [year, setYear] = useState('');
   const [denomination, setDenomination] = useState('');
-  const [metalType, setMetalType] = useState('SILVER');
+  const [metalType, setMetalType] = useState('NONE');
+  const [obverseUploaded, setObverseUploaded] = useState(false);
+  const [reverseUploaded, setReverseUploaded] = useState(false);
   const [country, setCountry] = useState('');
   const [mintOrRefiner, setMintOrRefiner] = useState('');
   const [series, setSeries] = useState('');
@@ -307,7 +325,7 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
           notes: notes.trim() || undefined,
           taxonomy_path: taxonomyPath.trim() || undefined,
           intake_source: 'CAMERA',
-          auto_appraise: true,
+          auto_appraise: false,
         });
         itemId = createdItem.id;
         setCreatedItemId(itemId);
@@ -335,15 +353,19 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
         shapeHint === 'slab' && (isGraded || resolvedCategory === 'SLAB');
 
       // 2. Upload Obverse photo (graded slabs also derive full-holder SLAB_FRONT server-side)
-      if (obverseUri) {
+      if (obverseUri && !obverseUploaded) {
         setUploadStatus('uploading_obverse');
         await api.uploadPhoto(itemId, obverseUri, 'OBVERSE', true, shapeHint, true);
+        setObverseUploaded(true);
+        void cleanupTempFile(obverseUri);
       }
 
       // 3. Upload Reverse photo (graded slabs also derive full-holder SLAB_BACK server-side)
-      if (reverseUri) {
+      if (reverseUri && !reverseUploaded) {
         setUploadStatus('uploading_reverse');
         await api.uploadPhoto(itemId, reverseUri, 'REVERSE', false, shapeHint, true);
+        setReverseUploaded(true);
+        void cleanupTempFile(reverseUri);
       }
 
       if (dualSlab) {
@@ -368,10 +390,12 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
       Alert.alert('Success', 'Item successfully cataloged into your vault!', [
         {
           text: 'Scan Next',
-          onPress: () =>
+          onPress: () => {
+            navigation.popToTop?.();
             navigation.navigate('GuidedScan', {
               resetToken: Date.now(),
-            }),
+            });
+          },
         },
         {
           text: 'View in Vault',
@@ -655,6 +679,33 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
                 />
               </View>
             </View>
+          </View>
+        )}
+
+        {(category === 'COIN' || category === 'BAR' || category === 'ROUND') && (
+          <View style={{ marginBottom: 14 }}>
+            <Text style={styles.subLabel}>Metal Type</Text>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginTop: 4 }}>
+              {METAL_TYPES.map((m) => (
+                <TouchableOpacity
+                  key={m}
+                  onPress={() => setMetalType(m)}
+                  style={[
+                    styles.servicePill,
+                    metalType === m && styles.servicePillActive,
+                  ]}
+                >
+                  <Text
+                    style={[
+                      styles.servicePillText,
+                      metalType === m && styles.servicePillTextActive,
+                    ]}
+                  >
+                    {m}
+                  </Text>
+                </TouchableOpacity>
+              ))}
+            </ScrollView>
           </View>
         )}
 

@@ -47,18 +47,22 @@ export function NumismaticSpecsCard({ item, onSaveSpecs, isSaving }: NumismaticS
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    await onSaveSpecs!({
-      mint_mark: form.mint_mark.trim(),
-      mintage: form.mintage ? Number(form.mintage) : null,
-      variety: form.variety.trim(),
-      composition: form.composition.trim(),
-      gross_weight_grams: form.gross_weight_grams || null,
-      diameter_mm: form.diameter_mm || null,
-      thickness_mm: form.thickness_mm || null,
-      edge_type: form.edge_type.trim(),
-      designer: form.designer.trim(),
-    });
-    setEditing(false);
+    try {
+      await onSaveSpecs!({
+        mint_mark: form.mint_mark.trim(),
+        mintage: form.mintage ? Number(form.mintage) : null,
+        variety: form.variety.trim(),
+        composition: form.composition.trim(),
+        gross_weight_grams: form.gross_weight_grams || null,
+        diameter_mm: form.diameter_mm || null,
+        thickness_mm: form.thickness_mm || null,
+        edge_type: form.edge_type.trim(),
+        designer: form.designer.trim(),
+      });
+      setEditing(false);
+    } catch {
+      // Keep edit mode open so user can retry or adjust inputs
+    }
   }
 
   const prov = item.specs_provenance || {};
@@ -220,7 +224,7 @@ export function NumismaticSpecsCard({ item, onSaveSpecs, isSaving }: NumismaticS
                   ★ Star Note {serialAnalysis.frb_bank ? `(${serialAnalysis.frb_bank})` : ""}
                 </span>
               )}
-              {serialAnalysis?.patterns?.length > 0 && (
+              {Array.isArray(serialAnalysis?.patterns) && serialAnalysis.patterns.length > 0 && (
                 <span className="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-[11px] font-mono text-emerald-300">
                   Fancy: {serialAnalysis.patterns.join(", ")}
                 </span>

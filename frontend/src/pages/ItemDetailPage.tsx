@@ -22,14 +22,18 @@ import {
   ZoomIn,
   ZoomOut,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
+import { Modal } from "../components/Modal";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { ConfirmDialog } from "../components/ConfirmDialog";
+import { SignedImage } from "../components/SignedImage";
 import { useToast } from "../components/ToastProvider";
+import { useAppraisalJob } from "../hooks/useAppraisalJob";
+import { sanitizeExternalUrl } from "../lib/urlSafety";
 import {
   api,
   ApiError,
-  type AppraisalJob,
+  getActiveWorkspaceId,
   type CollectionItem,
   type ContainerNode,
   type ItemPhoto,
@@ -91,14 +95,26 @@ export function getItemPhotoAspectClass(item: CollectionItem): string {
 }
 
 export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWorkspace } = {}) {
-  const { canEdit } = useWorkspacePermissions(activeWorkspace);
   const { id } = useParams<{ id: string }>();
+  return <ItemDetailContent key={id || "none"} id={id} activeWorkspace={activeWorkspace} />;
+}
+
+function ItemDetailContent({
+  id,
+  activeWorkspace,
+}: {
+  id: string | undefined;
+  activeWorkspace?: UserWorkspace;
+}) {
+  const { workspace, canEdit } = useWorkspacePermissions(activeWorkspace);
+  const activeWorkspaceId = workspace?.id ?? getActiveWorkspaceId() ?? "default";
   const [searchParams] = useSearchParams();
   const initialJobId = searchParams.get("job");
   const navigate = useNavigate();
   const qc = useQueryClient();
   const toast = useToast();
-  const [activePhotoUrl, setActivePhotoUrl] = useState<string | null>(null);
+  const idPrefix = useId();
+  const [activePhotoId, setActivePhotoId] = useState<string | null>(null);
   const [uploadLabel, setUploadLabel] = useState("AUTO");
   const [confirmDeleteItem, setConfirmDeleteItem] = useState(false);
   const [pendingDeletePhoto, setPendingDeletePhoto] = useState<ItemPhoto | null>(null);
@@ -115,21 +131,13 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
     valuations: ValuationHistoryEntry[];
     cachedAt: string;
   } | null>(null);
-  const [activeJob, setActiveJob] = useState<AppraisalJob | null>(null);
+  const [initialEditForm, setInitialEditForm] = useState<Record<string, unknown> | null>(null);
 
-  useEffect(() => {
-    if (!initialJobId) return;
-    let cancelled = false;
-    api
-      .getAppraisalJob(initialJobId)
-      .then((job) => {
-        if (!cancelled) setActiveJob(job);
-      })
-      .catch(() => {});
-    return () => {
-      cancelled = true;
-    };
-  }, [initialJobId]);
+  const { activeJob, timedOut, isPolling: isJobPolling, startJob, dismissJob } = useAppraisalJob({
+    itemId: id,
+    workspaceId: activeWorkspaceId,
+    initialJobId,
+  });
   const [editForm, setEditForm] = useState({
     title: "",
     category: "COIN",
@@ -184,24 +192,26 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
   }, []);
 
   const {
-    data: fetchedItem,
+    data: fetchedResult,
     isLoading,
     isError,
     error,
     refetch,
   } = useQuery({
-    queryKey: ["item", id],
+    queryKey: ["item", activeWorkspaceId, id],
     queryFn: async () => {
       try {
-        return await api.getItem(id!);
+        const live = await api.getItem(id!);
+        setOfflineFallback(null);
+        return { item: live, fromCache: false as const };
       } catch (err) {
         if (err instanceof ApiError && (err.status === 401 || err.status === 403 || err.status === 404)) {
           throw err;
         }
-        const cached = await getCachedItemSnapshot(id!);
+        const cached = await getCachedItemSnapshot(id!, { workspaceId: activeWorkspaceId });
         if (cached) {
           setOfflineFallback(cached);
-          return cached.item;
+          return { item: cached.item, fromCache: true as const };
         }
         throw err;
       }
@@ -210,19 +220,20 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
   });
 
   const { data: valuations = [] } = useQuery({
-    queryKey: ["item-valuations", id],
+    queryKey: ["item-valuations", activeWorkspaceId, id],
     queryFn: () => api.getItemValuations(id!),
     enabled: Boolean(id) && isOnline,
   });
 
+  const fetchedItem = fetchedResult?.item;
   const item = fetchedItem || offlineFallback?.item;
   const effectiveValuations = valuations.length > 0 ? valuations : offlineFallback?.valuations || [];
 
   useEffect(() => {
-    if (fetchedItem && isOnline) {
-      void cacheItemSnapshot(fetchedItem, valuations);
+    if (fetchedResult && !fetchedResult.fromCache && isOnline) {
+      void cacheItemSnapshot(fetchedResult.item, valuations, { workspaceId: activeWorkspaceId });
     }
-  }, [fetchedItem, valuations, isOnline]);
+  }, [fetchedResult, valuations, isOnline, activeWorkspaceId]);
 
   useEffect(() => {
     if (!isLightboxOpen) return;
@@ -241,33 +252,13 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isLightboxOpen, item?.photos?.length]);
 
-  useEffect(() => {
-    if (!activeJob || activeJob.status === "COMPLETED" || activeJob.status === "FAILED") {
-      return;
-    }
-    const timer = window.setInterval(async () => {
-      try {
-        const latest = await api.getAppraisalJob(activeJob.id);
-        setActiveJob(latest);
-        if (latest.status === "COMPLETED") {
-          qc.invalidateQueries({ queryKey: ["item", id] });
-          qc.invalidateQueries({ queryKey: ["item-valuations", id] });
-          qc.invalidateQueries({ queryKey: ["portfolio-summary"] });
-        }
-      } catch {
-        // Keep polling until next tick
-      }
-    }, 1200);
-    return () => window.clearInterval(timer);
-  }, [activeJob, id, qc]);
-
   const { data: containers = [] } = useQuery({
-    queryKey: ["containers"],
+    queryKey: ["containers", activeWorkspaceId],
     queryFn: api.getContainers,
   });
 
   const { data: certInfo } = useQuery({
-    queryKey: ["cert-url", id],
+    queryKey: ["cert-url", activeWorkspaceId, id],
     queryFn: () => api.getCertUrl(id!),
     enabled: Boolean(id),
   });
@@ -277,11 +268,11 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
     onSuccess: () => {
       setIsEditing(false);
       toast.success("Item updated.");
-      qc.invalidateQueries({ queryKey: ["item", id] });
+      qc.invalidateQueries({ queryKey: ["item", activeWorkspaceId, id] });
       qc.invalidateQueries({ queryKey: ["items"] });
-      qc.invalidateQueries({ queryKey: ["cert-url", id] });
+      qc.invalidateQueries({ queryKey: ["cert-url", activeWorkspaceId, id] });
       qc.invalidateQueries({ queryKey: ["portfolio-summary"] });
-      qc.invalidateQueries({ queryKey: ["containers"] });
+      qc.invalidateQueries({ queryKey: ["containers", activeWorkspaceId] });
     },
     onError: (err: Error) => {
       toast.error(err.message || "Failed to update item.");
@@ -291,10 +282,10 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
   const appraiseMut = useMutation({
     mutationFn: () => api.appraiseItem(id!),
     onSuccess: (job) => {
-      setActiveJob(job);
+      startJob(job);
       toast.info("Appraisal started.");
-      qc.invalidateQueries({ queryKey: ["item", id] });
-      qc.invalidateQueries({ queryKey: ["item-valuations", id] });
+      qc.invalidateQueries({ queryKey: ["item", activeWorkspaceId, id] });
+      qc.invalidateQueries({ queryKey: ["item-valuations", activeWorkspaceId, id] });
       qc.invalidateQueries({ queryKey: ["portfolio-summary"] });
     },
     onError: (err: Error) => {
@@ -333,12 +324,12 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
   const deletePhotoMut = useMutation({
     mutationFn: (photoId: string) => api.deletePhoto(id!, photoId),
     onSuccess: (_, deletedId) => {
-      if (pendingDeletePhoto?.url === activePhotoUrl || item?.photos.find((p) => p.id === deletedId)?.url === activePhotoUrl) {
-        setActivePhotoUrl(null);
+      if (pendingDeletePhoto?.id === activePhotoId || deletedId === activePhotoId) {
+        setActivePhotoId(null);
       }
       setPendingDeletePhoto(null);
       toast.success("Photo removed.");
-      qc.invalidateQueries({ queryKey: ["item", id] });
+      qc.invalidateQueries({ queryKey: ["item", activeWorkspaceId, id] });
       qc.invalidateQueries({ queryKey: ["items"] });
     },
     onError: (err: Error) => {
@@ -378,9 +369,9 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
           ? { removeBackground: true, cleanCutout: true, shapeHint: "slab" }
           : {}),
       });
-      setActivePhotoUrl(uploaded.url);
+      setActivePhotoId(uploaded.id);
       toast.success("Photo uploaded.");
-      qc.invalidateQueries({ queryKey: ["item", id] });
+      qc.invalidateQueries({ queryKey: ["item", activeWorkspaceId, id] });
       qc.invalidateQueries({ queryKey: ["items"] });
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Failed to upload photo.");
@@ -390,7 +381,7 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
   }
 
   function startEditing() {
-    setEditForm({
+    const nextForm = {
       title: item!.title,
       category: item!.category,
       quantity: item!.quantity || 1,
@@ -430,7 +421,9 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
       card_edition: String(item!.card_edition || item!.attributes?.card_edition || ""),
       language: String(item!.language || item!.attributes?.language || ""),
       raw_condition: String(item!.raw_condition || item!.attributes?.raw_condition || ""),
-    });
+    };
+    setEditForm(nextForm);
+    setInitialEditForm(nextForm);
     setIsEditing(true);
   }
 
@@ -513,7 +506,72 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
       payload.sort_category = editForm.sort_category;
       payload.sort_subcategory = editForm.sort_subcategory.trim() || "Uncategorized";
     }
-    updateMut.mutate(payload);
+
+    let finalPayload: Record<string, unknown> = payload;
+    if (initialEditForm) {
+      const initIsRaw = initialEditForm.grading_service === "NONE";
+      const initAttrs = { ...(item!.attributes || {}) };
+      if (!initIsRaw && String(initialEditForm.slab_designation || "").trim()) {
+        initAttrs.slab_designation = String(initialEditForm.slab_designation).trim();
+      } else {
+        delete initAttrs.slab_designation;
+      }
+      const initialNormalized: Record<string, unknown> = {
+        title: initialEditForm.title,
+        category: initialEditForm.category,
+        quantity: Math.max(1, Math.floor(Number(initialEditForm.quantity) || 1)),
+        year: String(initialEditForm.year || "").trim(),
+        country: String(initialEditForm.country || "").trim(),
+        denomination: String(initialEditForm.denomination || "").trim(),
+        series: String(initialEditForm.series || "").trim(),
+        mint_or_refiner: String(initialEditForm.mint_or_refiner || "").trim(),
+        status: initialEditForm.status,
+        container_id: initialEditForm.container_id || null,
+        metal_type: initialEditForm.metal_type,
+        weight_value: initialEditForm.weight_value || "0",
+        weight_unit: initialEditForm.weight_unit,
+        purity: initialEditForm.purity || "0.999000",
+        grading_service: initialEditForm.grading_service,
+        grade: initIsRaw ? "" : initialEditForm.grade,
+        cert_number: initIsRaw ? "" : initialEditForm.cert_number,
+        estimated_grade: initialEditForm.estimated_grade,
+        serial_number: initialEditForm.serial_number,
+        purchase_price: initialEditForm.purchase_price || null,
+        purchase_date: initialEditForm.purchase_date || null,
+        sold_price: initialEditForm.sold_price || null,
+        sold_date: initialEditForm.sold_date || null,
+        vendor: String(initialEditForm.vendor || "").trim(),
+        market_value_unit: initialEditForm.market_value_unit || "0.00",
+        tags: String(initialEditForm.tagsText || "")
+          .split(",")
+          .map((t) => t.trim())
+          .filter(Boolean),
+        attributes: initAttrs,
+        notes: initialEditForm.notes,
+        card_game: String(initialEditForm.card_game || "").trim(),
+        set_name: String(initialEditForm.set_name || "").trim(),
+        set_code: String(initialEditForm.set_code || "").trim(),
+        card_number: String(initialEditForm.card_number || "").trim(),
+        rarity: String(initialEditForm.rarity || "").trim(),
+        card_finish: String(initialEditForm.card_finish || "").trim(),
+        card_edition: String(initialEditForm.card_edition || "").trim(),
+        language: String(initialEditForm.language || "").trim(),
+        raw_condition: String(initialEditForm.raw_condition || "").trim(),
+      };
+      const diff: Record<string, unknown> = {};
+      for (const [k, v] of Object.entries(payload)) {
+        if (JSON.stringify(v) !== JSON.stringify(initialNormalized[k])) {
+          diff[k] = v;
+        }
+      }
+      finalPayload = diff;
+    }
+
+    if (Object.keys(finalPayload).length === 0) {
+      setIsEditing(false);
+      return;
+    }
+    updateMut.mutate(finalPayload);
   }
 
   if (isError && !item) {
@@ -538,7 +596,12 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
     return <div className="text-sm text-slate-400">Loading item...</div>;
   }
 
-  const displayUrl = activePhotoUrl || item.primary_photo_url;
+  const activePhoto =
+    (activePhotoId ? item.photos.find((p) => p.id === activePhotoId) : null) ||
+    item.photos.find((p) => p.is_primary) ||
+    item.photos[0] ||
+    null;
+  const displayUrl = activePhoto?.url || item.primary_photo_url;
   const slabDesignation = String(item.attributes?.slab_designation || "");
   const flatContainers = flattenContainers(containers);
 
@@ -604,12 +667,12 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
             <>
               <button
                 onClick={() => appraiseMut.mutate()}
-                disabled={!isOnline || appraiseMut.isPending || activeJob?.status === "PENDING" || activeJob?.status === "RUNNING"}
+                disabled={!isOnline || appraiseMut.isPending || isJobPolling}
                 title={!isOnline ? "Unavailable while offline" : "Run multi-source appraisal"}
                 className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-sm font-medium transition disabled:opacity-50"
               >
                 <Sparkles className="h-4 w-4" />
-                {appraiseMut.isPending || activeJob?.status === "PENDING" || activeJob?.status === "RUNNING"
+                {appraiseMut.isPending || isJobPolling
                   ? "Appraising..."
                   : "Appraise Now"}
               </button>
@@ -645,7 +708,12 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
         </div>
       )}
 
-      <AppraisalProgressBanner job={activeJob} />
+      <AppraisalProgressBanner
+        job={activeJob}
+        timedOut={timedOut}
+        onDismiss={dismissJob}
+        onRetry={canEdit ? () => appraiseMut.mutate() : undefined}
+      />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Photo Gallery */}
@@ -668,8 +736,10 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
                 title="Click to view full screen"
                 aria-label="Open high-resolution photo in full screen lightbox"
               >
-                <img
+                <SignedImage
                   src={displayUrl}
+                  cacheKey={`item:${item.id}:${activePhoto?.id || "primary"}`}
+                  onRefreshUrl={() => void refetch()}
                   alt={item.title}
                   className="h-full w-full object-contain p-3.5 transition-transform duration-200 group-hover/photo:scale-[1.02]"
                 />
@@ -681,10 +751,7 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
             ) : (
               <span className="text-sm text-slate-500">No photos attached</span>
             )}
-            {canEdit && displayUrl && isOnline && (() => {
-              const activePhoto = item.photos.find((p) => p.url === displayUrl) || item.photos[0];
-              if (!activePhoto) return null;
-              return (
+            {canEdit && displayUrl && isOnline && activePhoto && (
                 <div className="absolute top-3 right-3 flex items-center gap-1.5 z-10">
                   <button
                     type="button"
@@ -695,9 +762,9 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
                       setIsRotating(true);
                       try {
                         const updated = await api.rotatePhoto(item.id, activePhoto.id, 90);
-                        setActivePhotoUrl(updated.url);
+                        setActivePhotoId(updated.id);
                         toast.success("Photo rotated.");
-                        qc.invalidateQueries({ queryKey: ["item", id] });
+                        qc.invalidateQueries({ queryKey: ["item", activeWorkspaceId, id] });
                         qc.invalidateQueries({ queryKey: ["items"] });
                       } catch (err) {
                         toast.error(err instanceof Error ? err.message : "Failed to rotate photo.");
@@ -711,21 +778,22 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
                     Rotate 90°
                   </button>
                 </div>
-              );
-            })()}
+              )}
           </div>
           <div className="flex flex-wrap items-center gap-2">
             {item.photos.map((p) => (
               <div key={p.id} className="relative group">
                 <button
                   type="button"
-                  onClick={() => setActivePhotoUrl(p.url)}
+                  onClick={() => setActivePhotoId(p.id)}
                   className={`h-16 w-16 rounded-xl overflow-hidden border relative ${
-                    displayUrl === p.url ? "border-amber-400" : "border-slate-800"
+                    activePhoto?.id === p.id ? "border-amber-400" : "border-slate-800"
                   }`}
                 >
-                  <img
+                  <SignedImage
                     src={p.thumbnail_url || p.url}
+                    cacheKey={`thumb:${item.id}:${p.id}`}
+                    onRefreshUrl={() => void refetch()}
                     alt={p.label}
                     className="h-full w-full object-cover"
                   />
@@ -768,15 +836,15 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
             ))}
             {canEdit && (
               <>
-                <label className="h-16 w-16 rounded-xl border border-dashed border-amber-500/60 hover:border-amber-400 bg-amber-500/10 flex flex-col items-center justify-center text-amber-300 cursor-pointer text-[10px]">
+                <label className="h-16 w-16 rounded-xl border border-dashed border-amber-500/60 hover:border-amber-400 bg-amber-500/10 flex flex-col items-center justify-center text-amber-300 cursor-pointer text-[10px] focus-within:ring-2 focus-within:ring-amber-400">
                   <Camera className="h-4 w-4 mb-0.5" />
                   Camera
-                  <input type="file" accept={SUPPORTED_IMAGE_ACCEPT} capture="environment" className="hidden" onChange={handleAddPhoto} />
+                  <input type="file" accept={SUPPORTED_IMAGE_ACCEPT} capture="environment" className="sr-only" onChange={handleAddPhoto} />
                 </label>
-                <label className="h-16 w-16 rounded-xl border border-dashed border-slate-700 hover:border-amber-500/50 flex flex-col items-center justify-center text-slate-400 cursor-pointer text-[10px]">
+                <label className="h-16 w-16 rounded-xl border border-dashed border-slate-700 hover:border-amber-500/50 flex flex-col items-center justify-center text-slate-400 cursor-pointer text-[10px] focus-within:ring-2 focus-within:ring-amber-400">
                   <Upload className="h-4 w-4 mb-0.5" />
                   Upload
-                  <input type="file" accept={SUPPORTED_IMAGE_ACCEPT} className="hidden" onChange={handleAddPhoto} />
+                  <input type="file" accept={SUPPORTED_IMAGE_ACCEPT} className="sr-only" onChange={handleAddPhoto} />
                 </label>
                 <select
                   aria-label="Upload photo label"
@@ -812,13 +880,8 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
                     <button
                       type="button"
                       onClick={() => {
-                        const nextProv = { ...(item.specs_provenance || {}) };
-                        if (nextProv.market_value_unit === "USER") {
-                          delete nextProv.market_value_unit;
-                        } else {
-                          nextProv.market_value_unit = "USER";
-                        }
-                        updateMut.mutate({ specs_provenance: nextProv });
+                        const isLocked = item.specs_provenance?.market_value_unit === "USER";
+                        updateMut.mutate({ lock_market_value: !isLocked });
                       }}
                       disabled={!isOnline || updateMut.isPending}
                       title={
@@ -1058,18 +1121,21 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
                 {item.cert_number && (
                   <div className="flex justify-between items-center">
                     <span className="text-slate-400">Slab Cert #</span>
-                    {certInfo?.url ? (
-                      <a
-                        href={certInfo.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-amber-400 hover:text-amber-300 flex items-center gap-1 font-mono text-xs"
-                      >
-                        #{item.cert_number} <ExternalLink className="h-3.5 w-3.5" />
-                      </a>
-                    ) : (
-                      <span className="font-mono text-xs">#{item.cert_number}</span>
-                    )}
+                    {(() => {
+                      const safeCertUrl = sanitizeExternalUrl(certInfo?.url);
+                      return safeCertUrl ? (
+                        <a
+                          href={safeCertUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-amber-400 hover:text-amber-300 flex items-center gap-1 font-mono text-xs"
+                        >
+                          #{item.cert_number} <ExternalLink className="h-3.5 w-3.5" />
+                        </a>
+                      ) : (
+                        <span className="font-mono text-xs">#{item.cert_number}</span>
+                      );
+                    })()}
                   </div>
                 )}
               </div>
@@ -1104,8 +1170,9 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="sm:col-span-2">
-                  <label className="block text-xs text-slate-400 mb-1">Title</label>
+                  <label htmlFor={`${idPrefix}-title`} className="block text-xs text-slate-400 mb-1">Title</label>
                   <input
+                    id={`${idPrefix}-title`}
                     required
                     value={editForm.title}
                     onChange={(e) => setEditForm({ ...editForm, title: e.target.value })}
@@ -1113,8 +1180,9 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
                   />
                 </div>
                 <div>
-                  <label className="block text-xs text-slate-400 mb-1">Category</label>
+                  <label htmlFor={`${idPrefix}-category`} className="block text-xs text-slate-400 mb-1">Category</label>
                   <select
+                    id={`${idPrefix}-category`}
                     value={editForm.category}
                     onChange={(e) => setEditForm({ ...editForm, category: e.target.value })}
                     className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm"
@@ -1142,8 +1210,9 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
                   />
                 </div>
                 <div>
-                  <label className="block text-xs text-slate-400 mb-1">Status</label>
+                  <label htmlFor={`${idPrefix}-status`} className="block text-xs text-slate-400 mb-1">Status</label>
                   <select
+                    id={`${idPrefix}-status`}
                     value={editForm.status}
                     onChange={(e) => setEditForm({ ...editForm, status: e.target.value })}
                     className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm"
@@ -1156,8 +1225,9 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs text-slate-400 mb-1">Container</label>
+                  <label htmlFor={`${idPrefix}-container`} className="block text-xs text-slate-400 mb-1">Container</label>
                   <select
+                    id={`${idPrefix}-container`}
                     value={editForm.container_id}
                     onChange={(e) => setEditForm({ ...editForm, container_id: e.target.value })}
                     className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm"
@@ -1171,10 +1241,11 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs text-slate-400 mb-1">
+                  <label htmlFor={`${idPrefix}-sort-category`} className="block text-xs text-slate-400 mb-1">
                     Primary Sort Group (Override)
                   </label>
                   <select
+                    id={`${idPrefix}-sort-category`}
                     aria-label="Primary Sort Group"
                     value={editForm.sort_category}
                     onChange={(e) => setEditForm({ ...editForm, sort_category: e.target.value })}
@@ -1189,11 +1260,12 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs text-slate-400 mb-1">
+                  <label htmlFor={`${idPrefix}-sort-subcategory`} className="block text-xs text-slate-400 mb-1">
                     Sub-Category (Country / Ancient / Mint)
                   </label>
                   <div className="flex items-center gap-2">
                     <input
+                      id={`${idPrefix}-sort-subcategory`}
                       aria-label="Sub-Category"
                       type="text"
                       value={editForm.sort_subcategory}
@@ -1274,8 +1346,9 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
                 {editForm.grading_service !== "NONE" ? (
                   <>
                     <div>
-                      <label className="block text-xs text-slate-400 mb-1">Certified Grade</label>
+                      <label htmlFor={`${idPrefix}-grade`} className="block text-xs text-slate-400 mb-1">Certified Grade</label>
                       <input
+                        id={`${idPrefix}-grade`}
                         value={editForm.grade}
                         onChange={(e) => setEditForm({ ...editForm, grade: e.target.value })}
                         placeholder="MS65, PF70 UC"
@@ -1283,16 +1356,18 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
                       />
                     </div>
                     <div>
-                      <label className="block text-xs text-slate-400 mb-1">Slab Cert #</label>
+                      <label htmlFor={`${idPrefix}-cert-number`} className="block text-xs text-slate-400 mb-1">Slab Cert #</label>
                       <input
+                        id={`${idPrefix}-cert-number`}
                         value={editForm.cert_number}
                         onChange={(e) => setEditForm({ ...editForm, cert_number: e.target.value })}
                         className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm font-mono"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs text-slate-400 mb-1">Slab Designation</label>
+                      <label htmlFor={`${idPrefix}-slab-designation`} className="block text-xs text-slate-400 mb-1">Slab Designation</label>
                       <input
+                        id={`${idPrefix}-slab-designation`}
                         value={editForm.slab_designation}
                         onChange={(e) =>
                           setEditForm({ ...editForm, slab_designation: e.target.value })
@@ -1304,8 +1379,9 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
                   </>
                 ) : (
                   <div>
-                    <label className="block text-xs text-slate-400 mb-1">Estimated Grade</label>
+                    <label htmlFor={`${idPrefix}-est-grade`} className="block text-xs text-slate-400 mb-1">Estimated Grade</label>
                     <input
+                      id={`${idPrefix}-est-grade`}
                       value={editForm.estimated_grade}
                       onChange={(e) =>
                         setEditForm({ ...editForm, estimated_grade: e.target.value })
@@ -1315,15 +1391,16 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
                   </div>
                 )}
                 <div>
-                  <label className="block text-xs text-slate-400 mb-1">Serial #</label>
+                  <label htmlFor={`${idPrefix}-serial-number`} className="block text-xs text-slate-400 mb-1">Serial #</label>
                   <input
+                    id={`${idPrefix}-serial-number`}
                     value={editForm.serial_number}
                     onChange={(e) => setEditForm({ ...editForm, serial_number: e.target.value })}
                     className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm font-mono"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs text-slate-400 mb-1">
+                  <label htmlFor={`${idPrefix}-year`} className="block text-xs text-slate-400 mb-1">
                     {editForm.category === "CARD"
                       ? "Release Year"
                       : editForm.category === "PAPER"
@@ -1333,6 +1410,7 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
                           : "Year / Mint Date"}
                   </label>
                   <input
+                    id={`${idPrefix}-year`}
                     value={editForm.year}
                     onChange={(e) => setEditForm({ ...editForm, year: e.target.value })}
                     placeholder={
@@ -1346,8 +1424,9 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
                   />
                 </div>
                 <div>
-                  <label className="block text-xs text-slate-400 mb-1">Country</label>
+                  <label htmlFor={`${idPrefix}-country`} className="block text-xs text-slate-400 mb-1">Country</label>
                   <input
+                    id={`${idPrefix}-country`}
                     value={editForm.country}
                     onChange={(e) => setEditForm({ ...editForm, country: e.target.value })}
                     placeholder="e.g. United States"
@@ -1358,8 +1437,9 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
                   editForm.category !== "BAR" &&
                   editForm.category !== "ROUND" && (
                     <div>
-                      <label className="block text-xs text-slate-400 mb-1">Denomination</label>
+                      <label htmlFor={`${idPrefix}-denomination`} className="block text-xs text-slate-400 mb-1">Denomination</label>
                       <input
+                        id={`${idPrefix}-denomination`}
                         value={editForm.denomination}
                         onChange={(e) => setEditForm({ ...editForm, denomination: e.target.value })}
                         placeholder="e.g. $100, $1"
@@ -1369,8 +1449,9 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
                   )}
                 {editForm.category !== "BAR" && editForm.category !== "ROUND" && (
                   <div>
-                    <label className="block text-xs text-slate-400 mb-1">Series</label>
+                    <label htmlFor={`${idPrefix}-series`} className="block text-xs text-slate-400 mb-1">Series</label>
                     <input
+                      id={`${idPrefix}-series`}
                       value={editForm.series}
                       onChange={(e) => setEditForm({ ...editForm, series: e.target.value })}
                       placeholder={
@@ -1383,7 +1464,7 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
                   </div>
                 )}
                 <div>
-                  <label className="block text-xs text-slate-400 mb-1">
+                  <label htmlFor={`${idPrefix}-mint`} className="block text-xs text-slate-400 mb-1">
                     {editForm.category === "CARD"
                       ? "Manufacturer / Publisher"
                       : editForm.category === "PAPER"
@@ -1391,6 +1472,7 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
                         : "Mint / Refiner"}
                   </label>
                   <input
+                    id={`${idPrefix}-mint`}
                     value={editForm.mint_or_refiner}
                     onChange={(e) => setEditForm({ ...editForm, mint_or_refiner: e.target.value })}
                     placeholder={
@@ -1405,7 +1487,7 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
                 </div>
                 <div>
                   <label htmlFor="edit-purchase-price" className="block text-xs text-slate-400 mb-1">
-                    Purchase Price / Unit ($)
+                    Purchase Price / Total Cost Basis ($)
                   </label>
                   <input
                     id="edit-purchase-price"
@@ -1415,6 +1497,12 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
                     onChange={(e) => setEditForm({ ...editForm, purchase_price: e.target.value })}
                     className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm"
                   />
+                  {Math.max(1, Math.floor(Number(editForm.quantity) || 1)) > 1 &&
+                    Number(editForm.purchase_price) > 0 && (
+                      <p className="text-[11px] text-slate-400 mt-1">
+                        ~{formatUsd(Number(editForm.purchase_price) / Math.max(1, Math.floor(Number(editForm.quantity) || 1)))} per unit across {Math.max(1, Math.floor(Number(editForm.quantity) || 1))} units
+                      </p>
+                    )}
                 </div>
                 <div>
                   <label htmlFor="edit-purchase-date" className="block text-xs text-slate-400 mb-1">
@@ -1539,8 +1627,9 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
                   </div>
                 )}
                 <div>
-                  <label className="block text-xs text-slate-400 mb-1">Vendor</label>
+                  <label htmlFor={`${idPrefix}-vendor`} className="block text-xs text-slate-400 mb-1">Vendor</label>
                   <input
+                    id={`${idPrefix}-vendor`}
                     value={editForm.vendor}
                     onChange={(e) => setEditForm({ ...editForm, vendor: e.target.value })}
                     placeholder="e.g. LCS, APMEX"
@@ -1548,8 +1637,9 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
                   />
                 </div>
                 <div>
-                  <label className="block text-xs text-slate-400 mb-1">Market Value / Unit ($)</label>
+                  <label htmlFor={`${idPrefix}-market-value`} className="block text-xs text-slate-400 mb-1">Market Value / Unit ($)</label>
                   <input
+                    id={`${idPrefix}-market-value`}
                     type="number"
                     step="0.01"
                     value={editForm.market_value_unit}
@@ -1675,8 +1765,9 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
                   </div>
                 )}
                 <div className="sm:col-span-2">
-                  <label className="block text-xs text-slate-400 mb-1">Notes</label>
+                  <label htmlFor={`${idPrefix}-notes`} className="block text-xs text-slate-400 mb-1">Notes</label>
                   <textarea
+                    id={`${idPrefix}-notes`}
                     rows={2}
                     value={editForm.notes}
                     onChange={(e) => setEditForm({ ...editForm, notes: e.target.value })}
@@ -1710,13 +1801,15 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="space-y-6">
           <ValuationBreakdownCard
+            key={`val-${item.id}`}
             item={item}
             latestHistory={effectiveValuations[0] || null}
             onReappraise={canEdit ? () => appraiseMut.mutate() : undefined}
-            reappraising={appraiseMut.isPending || activeJob?.status === "PENDING" || activeJob?.status === "RUNNING"}
+            reappraising={appraiseMut.isPending || isJobPolling}
           />
-          <CollectibilityThesisCard item={item} />
+          <CollectibilityThesisCard key={`thesis-${item.id}`} item={item} />
           <EstimatedGradeCard
+            key={`grade-${item.id}`}
             item={item}
             isSaving={updateMut.isPending}
             onSaveGrade={
@@ -1730,6 +1823,7 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
         </div>
         {isCardItem(item) ? (
           <CardSpecsCard
+            key={`card-specs-${item.id}`}
             item={item}
             isSaving={updateMut.isPending}
             onSaveSpecs={
@@ -1742,6 +1836,7 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
           />
         ) : isBanknoteItem(item) ? (
           <BanknoteSpecsCard
+            key={`banknote-specs-${item.id}`}
             item={item}
             isSaving={updateMut.isPending}
             onSaveSpecs={
@@ -1754,6 +1849,7 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
           />
         ) : (
           <NumismaticSpecsCard
+            key={`numismatic-specs-${item.id}`}
             item={item}
             isSaving={updateMut.isPending}
             onSaveSpecs={
@@ -1795,12 +1891,12 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
         const currentPhoto = item.photos[lightboxIndex] || item.photos[0];
         const photoUrl = currentPhoto?.url || displayUrl;
         return (
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Photo Lightbox"
-            className="fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex flex-col justify-between p-4 select-none animate-in fade-in duration-200"
-            onClick={() => setIsLightboxOpen(false)}
+          <Modal
+            open={isLightboxOpen}
+            onClose={() => setIsLightboxOpen(false)}
+            ariaLabel="Photo Lightbox"
+            backdropClassName="fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex flex-col justify-between p-4 select-none"
+            panelClassName="flex flex-col justify-between w-full h-full"
           >
             {/* Top controls */}
             <div
@@ -1859,18 +1955,25 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
 
             {/* Center image container */}
             <div
-              className="flex-1 overflow-auto flex items-center justify-center p-4 relative"
+              className={`flex-1 overflow-auto flex p-4 relative ${
+                lightboxZoom > 1 ? "items-start justify-start" : "items-center justify-center"
+              }`}
               onClick={() => setIsLightboxOpen(false)}
             >
               {photoUrl && (
                 <img
                   src={photoUrl}
                   alt={item.title}
-                  style={{
-                    transform: `scale(${lightboxZoom})`,
-                    transition: "transform 0.15s ease-out",
-                  }}
-                  className="max-h-[85vh] max-w-[90vw] object-contain rounded-lg shadow-2xl cursor-default"
+                  style={
+                    lightboxZoom > 1
+                      ? { width: `${lightboxZoom * 100}%`, maxWidth: "none", maxHeight: "none" }
+                      : undefined
+                  }
+                  className={
+                    lightboxZoom > 1
+                      ? "h-auto rounded-lg shadow-2xl cursor-zoom-out"
+                      : "max-h-[85vh] max-w-[90vw] object-contain rounded-lg shadow-2xl cursor-zoom-in"
+                  }
                   onClick={(e) => {
                     e.stopPropagation();
                     setLightboxZoom((z) => (z > 1 ? 1 : 2));
@@ -1916,12 +2019,12 @@ export function ItemDetailPage({ activeWorkspace }: { activeWorkspace?: UserWork
 
             {/* Bottom hint */}
             <div
-              className="text-center text-xs text-slate-500 pb-2 z-10"
+              className="text-center text-xs text-slate-400 pb-2 z-10"
               onClick={(e) => e.stopPropagation()}
             >
               Click image to toggle 2x zoom • Arrow keys to switch photos • Esc to close
             </div>
-          </div>
+          </Modal>
         );
       })()}
     </div>

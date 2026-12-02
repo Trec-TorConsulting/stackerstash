@@ -3,6 +3,7 @@ import { ChevronDown, ChevronUp, ShieldCheck, Info, Sparkles, ExternalLink, Sear
 import type { CollectionItem, ValuationHistoryEntry } from "../../lib/api";
 import { buildCompLinks } from "../../lib/compLinks";
 import { formatUsd } from "../../lib/format";
+import { sanitizeExternalUrl } from "../../lib/urlSafety";
 
 const CONFIDENCE_STYLES: Record<string, { label: string; cls: string }> = {
   HIGH: {
@@ -33,6 +34,7 @@ const SOURCE_LABELS: Record<string, string> = {
   EBAY_UNCONFIGURED: "eBay Market Comps",
   BULLION_BENCHMARK: "Dealer Bullion Benchmark",
   GOLDBACK_BENCHMARK: "Goldback Exchange Rate",
+  GOLDBACK_EXCHANGE: "Goldback Exchange Rate",
   AI_ESTIMATE: "Multimodal AI Appraisal",
   NGC: "NGC Cert Lookup",
   PMG: "PMG Cert Lookup",
@@ -207,7 +209,7 @@ export function ValuationBreakdownCard({
               <strong className="text-amber-300 font-mono">
                 {formatUsd(item.collector_premium_total)}
                 {item.collector_premium_pct !== null && item.collector_premium_pct !== undefined
-                  ? ` (+${item.collector_premium_pct.toFixed(1)}%)`
+                  ? ` (${item.collector_premium_pct >= 0 ? "+" : ""}${item.collector_premium_pct.toFixed(1)}%)`
                   : ""}
               </strong>
             </span>
@@ -262,7 +264,7 @@ export function ValuationBreakdownCard({
               Dual-Stream Comps Breakdown
             </span>
             <span className="px-2 py-0.5 rounded-full text-[11px] font-medium border bg-amber-500/20 text-amber-300 border-amber-500/40">
-              Blended Value: {compsQuote.value ? formatUsd(compsQuote.value) : "—"}
+              Blended Value: {compsQuote.value != null ? formatUsd(compsQuote.value) : "—"}
             </span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
@@ -274,7 +276,7 @@ export function ValuationBreakdownCard({
                 <div className="text-slate-200 font-mono">
                   Median: <strong className="text-emerald-300">{formatUsd(compsQuote.sold.median)}</strong>
                 </div>
-                {compsQuote.sold.low && compsQuote.sold.high && (
+                {compsQuote.sold.low != null && compsQuote.sold.high != null && (
                   <div className="text-slate-500 text-[11px] font-mono">
                     Range: {formatUsd(compsQuote.sold.low)}–{formatUsd(compsQuote.sold.high)}
                   </div>
@@ -289,7 +291,7 @@ export function ValuationBreakdownCard({
                 <div className="text-slate-200 font-mono">
                   Mean: <strong className="text-sky-300">{formatUsd(compsQuote.active_ask.mean)}</strong>
                 </div>
-                {compsQuote.active_ask.low && compsQuote.active_ask.high && (
+                {compsQuote.active_ask.low != null && compsQuote.active_ask.high != null && (
                   <div className="text-slate-500 text-[11px] font-mono">
                     Range: {formatUsd(compsQuote.active_ask.low)}–{formatUsd(compsQuote.active_ask.high)}
                   </div>
@@ -315,7 +317,7 @@ export function ValuationBreakdownCard({
             ))}
           </ul>
         ) : (
-          <p className="text-xs text-slate-500 flex items-center gap-1.5">
+          <p className="text-xs text-slate-400 flex items-center gap-1.5">
             <Info className="h-3.5 w-3.5" />
             Click <strong className="text-slate-300">Appraise Now</strong> to generate a multi-source valuation breakdown.
           </p>
@@ -327,6 +329,7 @@ export function ValuationBreakdownCard({
         <div className="pt-2 border-t border-slate-800">
           <button
             type="button"
+            aria-expanded={showSources}
             onClick={() => setShowSources((prev) => !prev)}
             className="w-full flex items-center justify-between text-xs font-medium text-slate-300 hover:text-amber-300 transition py-1"
           >
@@ -335,7 +338,7 @@ export function ValuationBreakdownCard({
           </button>
 
           {showSources && (
-            <div className="mt-2 overflow-hidden rounded-xl border border-slate-800 bg-slate-950/50">
+            <div className="mt-2 overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/50">
               <table className="w-full text-xs">
                 <thead>
                   <tr className="border-b border-slate-800 text-slate-400 text-left">
@@ -363,26 +366,29 @@ export function ValuationBreakdownCard({
                         )}
                       </td>
                       <td className="py-2 px-3 font-mono">
-                        {quote.value ? formatUsd(quote.value) : "—"}
-                        {quote.low && quote.high ? (
+                        {quote.value != null ? formatUsd(quote.value) : "—"}
+                        {quote.low != null && quote.high != null ? (
                           <span className="text-slate-500 ml-1.5">
                             ({formatUsd(quote.low)}–{formatUsd(quote.high)})
                           </span>
                         ) : null}
                       </td>
                       <td className="py-2 px-3 text-right">
-                        {quote.verification_url ? (
-                          <a
-                            href={quote.verification_url}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex items-center gap-1 text-amber-400 hover:text-amber-300"
-                          >
-                            Verify <ExternalLink className="h-3 w-3" />
-                          </a>
-                        ) : (
-                          renderSourceStatusBadge(quote.status)
-                        )}
+                        {(() => {
+                          const safeVerifyUrl = sanitizeExternalUrl(quote.verification_url);
+                          return safeVerifyUrl ? (
+                            <a
+                              href={safeVerifyUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 text-amber-400 hover:text-amber-300"
+                            >
+                              Verify <ExternalLink className="h-3 w-3" />
+                            </a>
+                          ) : (
+                            renderSourceStatusBadge(quote.status)
+                          );
+                        })()}
                       </td>
                     </tr>
                   ))}
@@ -400,18 +406,24 @@ export function ValuationBreakdownCard({
             Live Market Citations
           </div>
           <div className="flex flex-wrap gap-2">
-            {groundedSources.map((src, idx) => (
-              <a
-                key={idx}
-                href={src.uri}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 hover:border-amber-500/40 text-xs text-slate-300 hover:text-amber-300 transition"
-              >
-                <span className="truncate max-w-[180px]">{src.title}</span>
-                <ExternalLink className="h-3 w-3 shrink-0" />
-              </a>
-            ))}
+            {groundedSources
+              .map((src) => ({
+                ...src,
+                safeUri: sanitizeExternalUrl(src.uri),
+              }))
+              .filter((src): src is { title: string; uri: string; safeUri: string } => Boolean(src.safeUri))
+              .map((src, idx) => (
+                <a
+                  key={idx}
+                  href={src.safeUri}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 hover:border-amber-500/40 text-xs text-slate-300 hover:text-amber-300 transition"
+                >
+                  <span className="truncate max-w-[180px]">{src.title}</span>
+                  <ExternalLink className="h-3 w-3 shrink-0" />
+                </a>
+              ))}
           </div>
         </div>
       )}

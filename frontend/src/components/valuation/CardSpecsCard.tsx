@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Edit3, ExternalLink, Layers, Save, X } from "lucide-react";
 import type { CollectionItem } from "../../lib/api";
 import { RAW_CARD_CONDITIONS } from "../../lib/format";
+import { sanitizeExternalUrl } from "../../lib/urlSafety";
 
 interface CardSpecsCardProps {
   item: CollectionItem;
@@ -41,6 +42,7 @@ export function CardSpecsCard({ item, onSaveSpecs, isSaving }: CardSpecsCardProp
     raw_condition: readCardField(item, "raw_condition"),
   });
 
+  const idPrefix = useId();
   function startEdit() {
     setForm({
       card_game: readCardField(item, "card_game"),
@@ -58,18 +60,22 @@ export function CardSpecsCard({ item, onSaveSpecs, isSaving }: CardSpecsCardProp
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    await onSaveSpecs!({
-      card_game: form.card_game.trim(),
-      set_name: form.set_name.trim(),
-      set_code: form.set_code.trim(),
-      card_number: form.card_number.trim(),
-      rarity: form.rarity.trim(),
-      card_finish: form.card_finish.trim(),
-      card_edition: form.card_edition.trim(),
-      language: form.language.trim(),
-      raw_condition: form.raw_condition.trim(),
-    });
-    setEditing(false);
+    try {
+      await onSaveSpecs!({
+        card_game: form.card_game.trim(),
+        set_name: form.set_name.trim(),
+        set_code: form.set_code.trim(),
+        card_number: form.card_number.trim(),
+        rarity: form.rarity.trim(),
+        card_finish: form.card_finish.trim(),
+        card_edition: form.card_edition.trim(),
+        language: form.language.trim(),
+        raw_condition: form.raw_condition.trim(),
+      });
+      setEditing(false);
+    } catch {
+      // Keep edit mode open so user can retry or adjust inputs
+    }
   }
 
   const prov = item.specs_provenance || {};
@@ -119,11 +125,17 @@ export function CardSpecsCard({ item, onSaveSpecs, isSaving }: CardSpecsCardProp
     }
   }
   if (item.grading_service === "TAG" && item.cert_number) {
-    rows.push({
-      key: "tag_dig_report",
-      label: "TAG DIG Report",
-      value: `https://my.taggrading.com/card/${item.cert_number.trim()}`,
-    });
+    const tagUrl = sanitizeExternalUrl(
+      `https://my.taggrading.com/card/${encodeURIComponent(item.cert_number.trim())}`,
+      ["my.taggrading.com"],
+    );
+    if (tagUrl) {
+      rows.push({
+        key: "tag_dig_report",
+        label: "TAG DIG Report",
+        value: tagUrl,
+      });
+    }
   }
   const fit = (attrs.storage_fit || (attrs.specs as Record<string, unknown> | undefined)?.storage_fit) as Record<string, any> | undefined;
   const pt = attrs.thickness_pt || fit?.card_point_size || 35;
@@ -141,7 +153,7 @@ export function CardSpecsCard({ item, onSaveSpecs, isSaving }: CardSpecsCardProp
   }
 
   function externalCatalogHref(key: string, val: string): string | null {
-    if (key === "tcgplayer_url" && val.startsWith("http")) return val;
+    if (key === "tcgplayer_url") return sanitizeExternalUrl(val, ["tcgplayer.com"]);
     if (key === "tcgplayer_id") return `https://www.tcgplayer.com/product/${encodeURIComponent(val)}`;
     if (key === "pokemon_tcg_id") return `https://pokemontcg.io/cards/${encodeURIComponent(val)}`;
     if (key === "scryfall_id") return `https://scryfall.com/card/${encodeURIComponent(val)}`;
@@ -181,8 +193,9 @@ export function CardSpecsCard({ item, onSaveSpecs, isSaving }: CardSpecsCardProp
         <form onSubmit={handleSubmit} className="space-y-3">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div>
-              <label className="block text-slate-400 mb-1">Game / Franchise</label>
+              <label htmlFor={`${idPrefix}-card_game`} className="block text-slate-400 mb-1">Game / Franchise</label>
               <input
+                id={`${idPrefix}-card_game`}
                 value={form.card_game}
                 onChange={(e) => setForm({ ...form, card_game: e.target.value })}
                 placeholder="Pokémon, Magic: The Gathering, Sports — Baseball"
@@ -190,8 +203,9 @@ export function CardSpecsCard({ item, onSaveSpecs, isSaving }: CardSpecsCardProp
               />
             </div>
             <div>
-              <label className="block text-slate-400 mb-1">Set Name</label>
+              <label htmlFor={`${idPrefix}-set_name`} className="block text-slate-400 mb-1">Set Name</label>
               <input
+                id={`${idPrefix}-set_name`}
                 value={form.set_name}
                 onChange={(e) => setForm({ ...form, set_name: e.target.value })}
                 placeholder="Base Set, Scarlet & Violet 151"
@@ -199,8 +213,9 @@ export function CardSpecsCard({ item, onSaveSpecs, isSaving }: CardSpecsCardProp
               />
             </div>
             <div>
-              <label className="block text-slate-400 mb-1">Set Code</label>
+              <label htmlFor={`${idPrefix}-set_code`} className="block text-slate-400 mb-1">Set Code</label>
               <input
+                id={`${idPrefix}-set_code`}
                 value={form.set_code}
                 onChange={(e) => setForm({ ...form, set_code: e.target.value })}
                 placeholder="BS, SV2a, LEA"
@@ -208,8 +223,9 @@ export function CardSpecsCard({ item, onSaveSpecs, isSaving }: CardSpecsCardProp
               />
             </div>
             <div>
-              <label className="block text-slate-400 mb-1">Card Number</label>
+              <label htmlFor={`${idPrefix}-card_number`} className="block text-slate-400 mb-1">Card Number</label>
               <input
+                id={`${idPrefix}-card_number`}
                 value={form.card_number}
                 onChange={(e) => setForm({ ...form, card_number: e.target.value })}
                 placeholder="4/102"
@@ -217,8 +233,9 @@ export function CardSpecsCard({ item, onSaveSpecs, isSaving }: CardSpecsCardProp
               />
             </div>
             <div>
-              <label className="block text-slate-400 mb-1">Rarity</label>
+              <label htmlFor={`${idPrefix}-rarity`} className="block text-slate-400 mb-1">Rarity</label>
               <input
+                id={`${idPrefix}-rarity`}
                 value={form.rarity}
                 onChange={(e) => setForm({ ...form, rarity: e.target.value })}
                 placeholder="Holo Rare, Special Illustration Rare"
@@ -226,8 +243,9 @@ export function CardSpecsCard({ item, onSaveSpecs, isSaving }: CardSpecsCardProp
               />
             </div>
             <div>
-              <label className="block text-slate-400 mb-1">Finish / Parallel</label>
+              <label htmlFor={`${idPrefix}-card_finish`} className="block text-slate-400 mb-1">Finish / Parallel</label>
               <input
+                id={`${idPrefix}-card_finish`}
                 value={form.card_finish}
                 onChange={(e) => setForm({ ...form, card_finish: e.target.value })}
                 placeholder="Holo, Reverse Holo, Foil, Refractor"
@@ -235,8 +253,9 @@ export function CardSpecsCard({ item, onSaveSpecs, isSaving }: CardSpecsCardProp
               />
             </div>
             <div>
-              <label className="block text-slate-400 mb-1">Edition</label>
+              <label htmlFor={`${idPrefix}-card_edition`} className="block text-slate-400 mb-1">Edition</label>
               <input
+                id={`${idPrefix}-card_edition`}
                 value={form.card_edition}
                 onChange={(e) => setForm({ ...form, card_edition: e.target.value })}
                 placeholder="1st Edition, Shadowless, Unlimited"
@@ -244,8 +263,9 @@ export function CardSpecsCard({ item, onSaveSpecs, isSaving }: CardSpecsCardProp
               />
             </div>
             <div>
-              <label className="block text-slate-400 mb-1">Language</label>
+              <label htmlFor={`${idPrefix}-language`} className="block text-slate-400 mb-1">Language</label>
               <input
+                id={`${idPrefix}-language`}
                 value={form.language}
                 onChange={(e) => setForm({ ...form, language: e.target.value })}
                 placeholder="English, Japanese"
@@ -253,8 +273,9 @@ export function CardSpecsCard({ item, onSaveSpecs, isSaving }: CardSpecsCardProp
               />
             </div>
             <div className="sm:col-span-2">
-              <label className="block text-slate-400 mb-1">Raw Condition</label>
+              <label htmlFor={`${idPrefix}-raw_condition`} className="block text-slate-400 mb-1">Raw Condition</label>
               <select
+                id={`${idPrefix}-raw_condition`}
                 value={form.raw_condition}
                 onChange={(e) => setForm({ ...form, raw_condition: e.target.value })}
                 className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-100"

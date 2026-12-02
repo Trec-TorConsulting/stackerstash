@@ -7,9 +7,9 @@ export type CropPresetKey = "coin" | "slab" | "card" | "note";
 
 const ASPECT_PRESETS: Array<{ key: CropPresetKey; label: string; aspect: number; round?: boolean }> = [
   { key: "coin", label: "Coin (1:1)", aspect: 1, round: true },
-  { key: "slab", label: "Slab (4:3)", aspect: 4 / 3 },
+  { key: "slab", label: "Slab (3:4)", aspect: 3 / 4 },
   { key: "card", label: "Trading Card (3:4)", aspect: 3 / 4 },
-  { key: "note", label: "Note / Bar (2:1)", aspect: 2 },
+  { key: "note", label: "Note / Bar (16:9)", aspect: 16 / 9 },
 ];
 
 interface PhotoCropRotateViewProps {
@@ -86,7 +86,27 @@ export function PhotoCropRotateView({
       </div>
 
       {/* Explicit relative sized container required by react-easy-crop */}
-      <div className="relative h-[320px] w-full overflow-hidden bg-black sm:h-[400px]">
+      <div
+        tabIndex={0}
+        aria-label="Crop area. Use arrow keys to pan, plus or minus to zoom."
+        onKeyDown={(e) => {
+          const step = e.shiftKey ? 24 : 8;
+          if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            setCrop((c) => ({ ...c, x: c.x - step }));
+          } else if (e.key === "ArrowRight") {
+            e.preventDefault();
+            setCrop((c) => ({ ...c, x: c.x + step }));
+          } else if (e.key === "ArrowUp") {
+            e.preventDefault();
+            setCrop((c) => ({ ...c, y: c.y - step }));
+          } else if (e.key === "ArrowDown") {
+            e.preventDefault();
+            setCrop((c) => ({ ...c, y: c.y + step }));
+          }
+        }}
+        className="relative h-[320px] w-full overflow-hidden bg-black sm:h-[400px] focus:outline-none focus:ring-2 focus:ring-amber-400"
+      >
         {imageUrl && (
           <Cropper
             image={imageUrl}
@@ -138,6 +158,9 @@ export function PhotoCropRotateView({
             >
               <RotateCw className="h-3.5 w-3.5" /> 90°
             </button>
+            <span className="sr-only" aria-live="polite">
+              Rotation {rotation} degrees
+            </span>
           </div>
         </div>
 

@@ -13,6 +13,7 @@ import {
 } from 'react-native';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { api, CollectionItem, resolveMediaUrl, ItemPhoto } from '../../services/api';
+import { useAuth } from '../../context/AuthContext';
 import { Trash2, ShieldCheck, Sparkles, Calendar, DollarSign, X } from 'lucide-react-native';
 
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
@@ -22,6 +23,7 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
   navigation,
 }) => {
   const { id } = route.params;
+  const { currentWorkspace } = useAuth();
   const queryClient = useQueryClient();
 
   const [lightboxVisible, setLightboxVisible] = useState(false);
@@ -30,7 +32,7 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
   const [appraisalStep, setAppraisalStep] = useState<string | null>(null);
 
   const { data: item, isLoading } = useQuery<CollectionItem>({
-    queryKey: ['item', id],
+    queryKey: ['item', currentWorkspace?.id, id],
     queryFn: () => api.getItem(id),
   });
 
@@ -117,7 +119,17 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
   const rawMarketVal = item.market_value || (item.total_market_value != null ? String(item.total_market_value) : null);
   const marketValDisplay = rawMarketVal ? (rawMarketVal.startsWith('$') ? rawMarketVal : `$${rawMarketVal}`) : 'Unvalued';
   const rawMeltVal = item.melt_value || (item.total_melt_value != null ? String(item.total_melt_value) : null);
-  const meltValDisplay = rawMeltVal ? (rawMeltVal.startsWith('$') ? rawMeltVal : `$${rawMeltVal}`) : null;
+  const showMelt = Boolean(
+    item.metal_type &&
+      item.metal_type !== 'NONE' &&
+      rawMeltVal != null &&
+      Number(rawMeltVal) > 0
+  );
+  const meltValDisplay = showMelt
+    ? rawMeltVal!.startsWith('$')
+      ? rawMeltVal!
+      : `$${rawMeltVal}`
+    : null;
 
   const PHOTO_LABEL_DISPLAY: Record<string, string> = {
     OBVERSE: 'Front Coin',

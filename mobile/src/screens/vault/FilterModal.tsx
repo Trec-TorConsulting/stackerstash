@@ -31,9 +31,13 @@ interface FilterModalProps {
 const CATEGORIES = [
   { label: 'All', value: '' },
   { label: 'Coins', value: 'COIN' },
-  { label: 'Bullion', value: 'BULLION' },
-  { label: 'Currency', value: 'CURRENCY' },
+  { label: 'Paper / Notes', value: 'PAPER' },
+  { label: 'Bars', value: 'BAR' },
+  { label: 'Rounds', value: 'ROUND' },
   { label: 'Cards', value: 'CARD' },
+  { label: 'Slabs', value: 'SLAB' },
+  { label: 'Flippers', value: 'FLIPPER' },
+  { label: 'Other', value: 'OTHER' },
 ];
 
 const METALS = [
@@ -49,11 +53,17 @@ const GRADING_SERVICES = [
   { label: 'All', value: '' },
   { label: 'PCGS', value: 'PCGS' },
   { label: 'NGC', value: 'NGC' },
-  { label: 'PMG', value: 'PMG' },
   { label: 'ANACS', value: 'ANACS' },
+  { label: 'CACG', value: 'CACG' },
+  { label: 'ICG', value: 'ICG' },
+  { label: 'PMG', value: 'PMG' },
+  { label: 'PCGS Banknote', value: 'PCGS_BANKNOTE' },
   { label: 'PSA', value: 'PSA' },
+  { label: 'BGS', value: 'BGS' },
   { label: 'CGC', value: 'CGC' },
   { label: 'SGC', value: 'SGC' },
+  { label: 'TAG', value: 'TAG' },
+  { label: 'Other', value: 'OTHER' },
 ];
 
 const SORT_OPTIONS = [

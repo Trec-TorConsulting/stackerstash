@@ -173,7 +173,7 @@ describe("Shared Vaults & RBAC UI", () => {
     expect(await screen.findByText("Alice's Rare Gold")).toBeInTheDocument();
     const signInLink = screen.getByRole("link", { name: /Sign In to Accept/i });
     expect(signInLink.getAttribute("href")).toContain("next=%2Finvite%2Ftok-xyz");
-    expect(signInLink.getAttribute("href")).toContain("email=bob%40example.com");
+    expect(signInLink.getAttribute("href")).not.toContain("email=");
     first.unmount();
 
     // Email mismatch while logged in as Alice

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Banknote, Edit3, Save, ShieldCheck, Sparkles, X } from "lucide-react";
 import type { CollectionItem } from "../../lib/api";
 import { detectFancySerial } from "../../lib/format";
@@ -52,6 +52,7 @@ export function BanknoteSpecsCard({ item, onSaveSpecs, isSaving }: BanknoteSpecs
     (typeof item.attributes?.slab_designation === "string" ? item.attributes.slab_designation : "") ||
     (item.grade?.includes("EPQ") ? "EPQ" : item.grade?.includes("PPQ") ? "PPQ" : "");
 
+  const idPrefix = useId();
   const [form, setForm] = useState({
     country: item.country ?? "",
     denomination: item.denomination ?? "",
@@ -87,12 +88,14 @@ export function BanknoteSpecsCard({ item, onSaveSpecs, isSaving }: BanknoteSpecs
     const nextCatalog: Record<string, string> = { ...(item.catalog_numbers || {}) };
     if (form.friedberg.trim()) {
       nextCatalog.Fr = form.friedberg.trim();
+      delete nextCatalog.friedberg;
     } else {
       delete nextCatalog.Fr;
       delete nextCatalog.friedberg;
     }
     if (form.pick.trim()) {
       nextCatalog.Pick = form.pick.trim();
+      delete nextCatalog.pick;
     } else {
       delete nextCatalog.Pick;
       delete nextCatalog.pick;
@@ -110,17 +113,21 @@ export function BanknoteSpecsCard({ item, onSaveSpecs, isSaving }: BanknoteSpecs
       delete nextAttrs.paper_quality;
     }
 
-    await onSaveSpecs!({
-      country: form.country.trim(),
-      denomination: form.denomination.trim(),
-      year: form.year.trim(),
-      series: form.series.trim(),
-      mint_or_refiner: form.mint_or_refiner.trim(),
-      serial_number: form.serial_number.trim(),
-      catalog_numbers: nextCatalog,
-      attributes: nextAttrs,
-    });
-    setEditing(false);
+    try {
+      await onSaveSpecs!({
+        country: form.country.trim(),
+        denomination: form.denomination.trim(),
+        year: form.year.trim(),
+        series: form.series.trim(),
+        mint_or_refiner: form.mint_or_refiner.trim(),
+        serial_number: form.serial_number.trim(),
+        catalog_numbers: nextCatalog,
+        attributes: nextAttrs,
+      });
+      setEditing(false);
+    } catch {
+      // Keep edit mode open so user can retry or adjust inputs
+    }
   }
 
   const prov = item.specs_provenance || {};
@@ -205,8 +212,9 @@ export function BanknoteSpecsCard({ item, onSaveSpecs, isSaving }: BanknoteSpecs
         <form onSubmit={handleSubmit} className="space-y-3">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div>
-              <label className="block text-slate-400 mb-1">Country / Authority</label>
+              <label htmlFor={`${idPrefix}-country`} className="block text-slate-400 mb-1">Country / Authority</label>
               <input
+                id={`${idPrefix}-country`}
                 value={form.country}
                 onChange={(e) => setForm({ ...form, country: e.target.value })}
                 placeholder="e.g. United States"
@@ -214,8 +222,9 @@ export function BanknoteSpecsCard({ item, onSaveSpecs, isSaving }: BanknoteSpecs
               />
             </div>
             <div>
-              <label className="block text-slate-400 mb-1">Face Denomination</label>
+              <label htmlFor={`${idPrefix}-denomination`} className="block text-slate-400 mb-1">Face Denomination</label>
               <input
+                id={`${idPrefix}-denomination`}
                 value={form.denomination}
                 onChange={(e) => setForm({ ...form, denomination: e.target.value })}
                 placeholder="e.g. $20, $100"
@@ -223,8 +232,9 @@ export function BanknoteSpecsCard({ item, onSaveSpecs, isSaving }: BanknoteSpecs
               />
             </div>
             <div>
-              <label className="block text-slate-400 mb-1">Series / Year Date</label>
+              <label htmlFor={`${idPrefix}-year`} className="block text-slate-400 mb-1">Series / Year Date</label>
               <input
+                id={`${idPrefix}-year`}
                 value={form.year}
                 onChange={(e) => setForm({ ...form, year: e.target.value })}
                 placeholder="e.g. 1934, 2017A"
@@ -232,8 +242,9 @@ export function BanknoteSpecsCard({ item, onSaveSpecs, isSaving }: BanknoteSpecs
               />
             </div>
             <div>
-              <label className="block text-slate-400 mb-1">Series / Note Type</label>
+              <label htmlFor={`${idPrefix}-series`} className="block text-slate-400 mb-1">Series / Note Type</label>
               <input
+                id={`${idPrefix}-series`}
                 value={form.series}
                 onChange={(e) => setForm({ ...form, series: e.target.value })}
                 placeholder="e.g. Federal Reserve Note, Silver Certificate"
@@ -241,8 +252,9 @@ export function BanknoteSpecsCard({ item, onSaveSpecs, isSaving }: BanknoteSpecs
               />
             </div>
             <div>
-              <label className="block text-slate-400 mb-1">Issuing Bank / District</label>
+              <label htmlFor={`${idPrefix}-mint_or_refiner`} className="block text-slate-400 mb-1">Issuing Bank / District</label>
               <input
+                id={`${idPrefix}-mint_or_refiner`}
                 value={form.mint_or_refiner}
                 onChange={(e) => setForm({ ...form, mint_or_refiner: e.target.value })}
                 placeholder="e.g. New York (B2), Chicago (G7)"
@@ -250,8 +262,9 @@ export function BanknoteSpecsCard({ item, onSaveSpecs, isSaving }: BanknoteSpecs
               />
             </div>
             <div>
-              <label className="block text-slate-400 mb-1">Serial Number</label>
+              <label htmlFor={`${idPrefix}-serial_number`} className="block text-slate-400 mb-1">Serial Number</label>
               <input
+                id={`${idPrefix}-serial_number`}
                 value={form.serial_number}
                 onChange={(e) => setForm({ ...form, serial_number: e.target.value })}
                 placeholder="e.g. B12345678*, B12344321A"
@@ -259,8 +272,9 @@ export function BanknoteSpecsCard({ item, onSaveSpecs, isSaving }: BanknoteSpecs
               />
             </div>
             <div>
-              <label className="block text-slate-400 mb-1">Friedberg Catalog # (Fr.)</label>
+              <label htmlFor={`${idPrefix}-friedberg`} className="block text-slate-400 mb-1">Friedberg Catalog # (Fr.)</label>
               <input
+                id={`${idPrefix}-friedberg`}
                 value={form.friedberg}
                 onChange={(e) => setForm({ ...form, friedberg: e.target.value })}
                 placeholder="e.g. Fr. 2054-B"
@@ -268,8 +282,9 @@ export function BanknoteSpecsCard({ item, onSaveSpecs, isSaving }: BanknoteSpecs
               />
             </div>
             <div>
-              <label className="block text-slate-400 mb-1">Pick Catalog # (P.)</label>
+              <label htmlFor={`${idPrefix}-pick`} className="block text-slate-400 mb-1">Pick Catalog # (P.)</label>
               <input
+                id={`${idPrefix}-pick`}
                 value={form.pick}
                 onChange={(e) => setForm({ ...form, pick: e.target.value })}
                 placeholder="e.g. P-415"
@@ -277,8 +292,9 @@ export function BanknoteSpecsCard({ item, onSaveSpecs, isSaving }: BanknoteSpecs
               />
             </div>
             <div>
-              <label className="block text-slate-400 mb-1">Signatures</label>
+              <label htmlFor={`${idPrefix}-signatures`} className="block text-slate-400 mb-1">Signatures</label>
               <input
+                id={`${idPrefix}-signatures`}
                 value={form.signatures}
                 onChange={(e) => setForm({ ...form, signatures: e.target.value })}
                 placeholder="e.g. Julian / Morgenthau"
@@ -286,8 +302,9 @@ export function BanknoteSpecsCard({ item, onSaveSpecs, isSaving }: BanknoteSpecs
               />
             </div>
             <div>
-              <label className="block text-slate-400 mb-1">Paper Quality (EPQ / PPQ)</label>
+              <label htmlFor={`${idPrefix}-paper_quality`} className="block text-slate-400 mb-1">Paper Quality (EPQ / PPQ)</label>
               <input
+                id={`${idPrefix}-paper_quality`}
                 value={form.paper_quality}
                 onChange={(e) => setForm({ ...form, paper_quality: e.target.value })}
                 placeholder="e.g. EPQ, PPQ, Standard"
