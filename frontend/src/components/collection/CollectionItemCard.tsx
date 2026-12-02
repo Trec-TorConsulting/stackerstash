@@ -2,6 +2,7 @@ import { CheckSquare, Square } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { CollectionItem } from "../../lib/api";
 import { CATEGORY_LABELS, METAL_BADGE_COLORS, formatUsd } from "../../lib/format";
+import { usePrivacyBlur } from "../../lib/privacyBlur";
 import { SignedImage } from "../SignedImage";
 import { getValuationFreshness } from "../valuation/ValuationBreakdownCard";
 
@@ -22,6 +23,7 @@ export function CollectionItemCard({
   onToggleSelect,
   onRefreshUrl,
 }: CollectionItemCardProps) {
+  const { maskMoney, maskLocation } = usePrivacyBlur();
   const isGraded =
     item.is_graded ??
     (item.category === "SLAB" || (item.grading_service && item.grading_service !== "NONE"));
@@ -113,7 +115,7 @@ export function CollectionItemCard({
               </span>
             )}
             {item.container_name && (
-              <span className="text-slate-400">• {item.container_name}</span>
+              <span className="text-slate-400">• {maskLocation(item.container_name)}</span>
             )}
           </div>
         </div>
@@ -121,7 +123,7 @@ export function CollectionItemCard({
           <div>
             <span className="text-slate-400 block text-[10px]">Market Value</span>
             <span className="font-mono font-semibold text-amber-300 text-sm">
-              {formatUsd(item.total_market_value)}
+              {maskMoney(formatUsd(item.total_market_value))}
             </span>
           </div>
           <div className="text-right">
@@ -132,7 +134,7 @@ export function CollectionItemCard({
             >
               {freshness.isStale ? freshness.label : "Melt Value"}
             </span>
-            <span className="font-mono text-slate-300">{formatUsd(item.total_melt_value)}</span>
+            <span className="font-mono text-slate-300">{maskMoney(formatUsd(item.total_melt_value))}</span>
           </div>
         </div>
       </div>

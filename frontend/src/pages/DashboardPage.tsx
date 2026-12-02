@@ -25,6 +25,7 @@ import {
   type ValuationMode,
   type ValuationViewPrefs,
 } from "../lib/valuationView";
+import { usePrivacyBlur } from "../lib/privacyBlur";
 import { useWorkspacePermissions } from "../lib/workspaceContext";
 
 const SPOT_AUTO_REFRESH_MS = 5 * 60 * 1000;
@@ -49,7 +50,10 @@ export function DashboardPage({ activeWorkspace }: { activeWorkspace?: UserWorks
     saveValuationView(activeWorkspaceId, next);
     setStoredView({ workspaceId: activeWorkspaceId, prefs: next });
   };
+  const { enabled: blurOn, maskMoney } = usePrivacyBlur();
+  // `money` is for public data (live spot); `pmoney` masks portfolio-private dollar figures.
   const money = (value: string | number | null | undefined) => formatMoney(value, view.currency);
+  const pmoney = (value: string | number | null | undefined) => maskMoney(money(value));
   const liquidation = view.mode === "LIQUIDATION";
 
   const {
@@ -254,19 +258,19 @@ export function DashboardPage({ activeWorkspace }: { activeWorkspace?: UserWorks
             {liquidation ? "Total Liquidation Bid" : "Total Market Value"}
           </div>
           <div className="text-2xl font-bold text-amber-300 font-mono">
-            {money(summary.total_market_value)}
+            {pmoney(summary.total_market_value)}
           </div>
         </div>
         <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800">
           <div className="text-xs text-slate-400 mb-1">Total Melt Value</div>
           <div className="text-2xl font-bold text-slate-100 font-mono">
-            {money(summary.total_melt_value)}
+            {pmoney(summary.total_melt_value)}
           </div>
         </div>
         <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800">
           <div className="text-xs text-slate-400 mb-1">Total Cost Basis</div>
           <div className="text-2xl font-bold text-slate-200 font-mono">
-            {money(summary.total_cost_basis)}
+            {pmoney(summary.total_cost_basis)}
           </div>
         </div>
         <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800">
@@ -284,8 +288,8 @@ export function DashboardPage({ activeWorkspace }: { activeWorkspace?: UserWorks
               ) : (
                 <TrendingDown className="h-5 w-5" />
               )}
-              {pnlNum >= 0 ? "+" : ""}
-              {money(summary.unrealized_pnl)}
+              {pnlNum >= 0 && !blurOn ? "+" : ""}
+              {pmoney(summary.unrealized_pnl)}
             </div>
           )}
           {hasRealizedPnl && (
@@ -294,8 +298,8 @@ export function DashboardPage({ activeWorkspace }: { activeWorkspace?: UserWorks
                 realizedPnlNum >= 0 ? "text-emerald-400/90" : "text-rose-400/90"
               }`}
             >
-              Realized: {realizedPnlNum >= 0 ? "+" : ""}
-              {money(summary.realized_pnl)}
+              Realized: {realizedPnlNum >= 0 && !blurOn ? "+" : ""}
+              {pmoney(summary.realized_pnl)}
             </div>
           )}
         </div>
@@ -322,15 +326,15 @@ export function DashboardPage({ activeWorkspace }: { activeWorkspace?: UserWorks
                     </div>
                     <div className="text-xs text-slate-400">
                       {formatOz(m.fine_troy_oz)} • Avg Cost:{" "}
-                      {m.avg_cost_per_troy_oz ? `${money(m.avg_cost_per_troy_oz)}/ozt` : "—"}
+                      {m.avg_cost_per_troy_oz ? `${pmoney(m.avg_cost_per_troy_oz)}/ozt` : "—"}
                     </div>
                   </div>
                   <div className="text-right">
                     <div className="text-sm font-mono font-semibold text-slate-100">
-                      {money(m.market_value)}
+                      {pmoney(m.market_value)}
                     </div>
                     <div className="text-xs font-mono text-slate-400">
-                      Melt {money(m.melt_value)}
+                      Melt {pmoney(m.melt_value)}
                     </div>
                   </div>
                 </div>
@@ -359,7 +363,7 @@ export function DashboardPage({ activeWorkspace }: { activeWorkspace?: UserWorks
                     </span>
                   </div>
                   <span className="text-sm font-mono font-semibold text-amber-300">
-                    {money(c.market_value)}
+                    {pmoney(c.market_value)}
                   </span>
                 </div>
               ))}
@@ -419,7 +423,7 @@ export function DashboardPage({ activeWorkspace }: { activeWorkspace?: UserWorks
                 </div>
                 <div className="text-right shrink-0">
                   <div className="text-sm font-mono font-bold text-amber-300">
-                    {money(item.total_market_value)}
+                    {pmoney(item.total_market_value)}
                   </div>
                   {item.is_estimate && (
                     <span className="text-[10px] text-slate-500 uppercase">Est.</span>

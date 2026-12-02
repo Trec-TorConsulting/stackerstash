@@ -9,6 +9,7 @@ from apps.accounts.billing_api import billing_router
 from apps.accounts.models import PlanLimitExceeded
 from apps.alerts.api import alerts_router
 from apps.catalog.api import catalog_router
+from apps.catalog.showcase_api import public_showcase_router
 from apps.valuation.api import analytics_router, valuation_router
 from apps.vision.api import vision_router
 
@@ -27,6 +28,8 @@ def api_security_headers_middleware(get_response):
         response.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
         response.setdefault("X-Frame-Options", "DENY")
         response.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
+        if request.path.startswith("/api/v1/public/"):
+            response["X-Robots-Tag"] = "noindex, nofollow"
         if request.path.startswith("/api/"):
             response["Cache-Control"] = "no-store"
             if settings.DEBUG and request.path.rstrip("/") == "/api/v1/docs":
@@ -83,4 +86,5 @@ api.add_router("/valuation", valuation_router)
 api.add_router("/analytics", analytics_router)
 api.add_router("/alerts", alerts_router)
 api.add_router("/vision", vision_router)
+api.add_router("/public", public_showcase_router)
 
