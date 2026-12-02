@@ -24,7 +24,7 @@ The frontend test suite SHALL include dedicated unit and component tests coverin
 - **THEN** all UI branches (including `401` token clearing, `403`/network errors, offline fallbacks, and responsive navigation) are asserted and pass
 
 ### Requirement: SSRF protection for remote CSV photo imports
-When importing photos from remote URLs during CSV migration, the system SHALL block non-HTTP(S) schemes, disallow URLs resolving to loopback, private, link-local, or cloud-metadata IP addresses (including across HTTP redirects), and abort downloads exceeding `5 MB` before buffering unbounded bodies.
+When importing photos from remote URLs during CSV migration, the system SHALL block non-HTTP(S) schemes, connect via a DNS-pinned transport that validates every resolved IP (`ip.is_global` after unpacking `ipv4_mapped`), re-validate every redirect hop, pre-check `Content-Type: image/*` (excluding SVG), and abort downloads exceeding `5 MB`.
 
 #### Scenario: Internal or cloud-metadata URL blocked during CSV photo import
 - **WHEN** a CSV import row specifies a photo URL targeting `http://127.0.0.1/...`, `http://169.254.169.254/latest/meta-data/`, `http://10.0.0.5/...`, or `file:///etc/passwd`
@@ -33,6 +33,14 @@ When importing photos from remote URLs during CSV migration, the system SHALL bl
 #### Scenario: Oversized remote response rejected during streaming
 - **WHEN** a remote image URL responds with more than `5 MB` of data
 - **THEN** the importer aborts reading the stream without buffering the oversized payload and logs a warning
+
+#### Scenario: DNS rebinding and CGNAT/IPv6 targets blocked during CSV photo import
+- **WHEN** a CSV import row specifies a photo URL resolving to `100.64.0.1` (CGNAT), `fd00:ec2::254`, `[::ffff:169.254.169.254]`, or a domain attempting TTL=0 DNS rebinding
+- **THEN** the DNS-pinned transport rejects the non-global IP or pins the validated public IP at socket connection time, skips attaching any photo, and records a non-fatal warning
+
+#### Scenario: Non-image Content-Type or oversized response rejected before buffering
+- **WHEN** a remote photo URL responds with `Content-Type: text/html` or `image/svg+xml`, or streams more than `5 MB`
+- **THEN** the importer aborts the stream before buffering the body and records a warning
 
 ### Requirement: CSV formula injection neutralization on export
 When exporting collection items as CSV, the system SHALL neutralize string cell values beginning with spreadsheet formula trigger characters (`=`, `+`, `-`, `@`, tab, or carriage return) while preserving numeric and empty values intact.
@@ -67,7 +75,7 @@ The project SHALL provide automated static security analysis, dependency vulnera
 - **THEN** static Python SAST checks, Python/Node dependency audits, Django deployment checks, and both `100%` coverage test suites execute and fail on any unaddressed violation or vulnerability
 
 ### Requirement: SSRF protection and response sanitization for Ollama BYOK URLs
-The system SHALL validate `OLLAMA_URL` credentials on save and before outbound requests in Vision AI and auto-sort, blocking non-HTTP(S) schemes, cloud metadata (`169.254.169.254`), link-local addresses, and internal cluster service domains (`*.svc`, `*.cluster.local`) unless explicitly allowlisted, and SHALL never echo raw upstream response bodies in error messages.
+The system SHALL normalize `OLLAMA_URL` (stripping trailing dots, rejecting paths/queries/fragments, and restricting ports), default `OLLAMA_ALLOWED_HOSTS` to empty when `DEBUG=False`, execute requests over a DNS-pinned transport with `follow_redirects=False` and `trust_env=False`, cap responses at `2 MB`, and return opaque error messages.
 
 #### Scenario: Cloud metadata or cluster service URL rejected on Ollama credential save and execution
 - **WHEN** a vault owner attempts to save `http://169.254.169.254/latest/meta-data` or `http://postgresql.postgresql.svc.cluster.local:5432` as `OLLAMA_URL` (or triggers identification with a disallowed host)
@@ -76,6 +84,14 @@ The system SHALL validate `OLLAMA_URL` credentials on save and before outbound r
 #### Scenario: Non-JSON or error responses from Ollama do not leak raw upstream bodies
 - **WHEN** a configured Ollama endpoint returns an HTTP error or non-JSON body during Vision AI identification
 - **THEN** the recorded provider error reports only the sanitized status/reason without echoing raw upstream response content to the client
+
+#### Scenario: Trailing-dot, alternate IP, CGNAT, or query-fragment injection rejected for OLLAMA_URL
+- **WHEN** a user saves or invokes `OLLAMA_URL` with `http://metadata.google.internal.`, `http://2852039166`, `http://100.64.0.1:11434`, `http://127.0.0.1:6379` (in production), or `https://ollama.example.com/?#`
+- **THEN** `validate_ollama_url` or the DNS-pinned transport rejects the request and no outbound connection is made to internal or non-allowlisted hosts/ports
+
+#### Scenario: Unbounded Ollama response capped and raw socket errors suppressed
+- **WHEN** an Ollama endpoint returns a body exceeding `2 MB` or raises a connection/TLS error
+- **THEN** the client aborts streaming at `2 MB` and returns an opaque `"Ollama provider unavailable"` error without leaking internal hostnames, ports, or upstream bodies
 
 ### Requirement: Vision and CSV import payload bounds and row error safety
 The system SHALL enforce maximum file count and per-file byte limits on `/api/v1/vision/identify` and CSV import endpoints (`/import/csv`, `/import/preview`, `/import/mapped`), validate choice fields on `/import/csv`, and catch duplicate `cert_number` constraint conflicts as structured row errors instead of HTTP 500.
@@ -96,8 +112,44 @@ The system SHALL enforce cache-backed rate limiting on authentication (`/auth/lo
 - **THEN** the server rejects subsequent attempts during the cooldown window with HTTP 429
 
 ### Requirement: In-flight security headers, PostgreSQL TLS options, and production OpenAPI gating
-The backend SHALL apply defensive security headers (`Cache-Control: no-store` on `/api/`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Content-Type-Options: nosniff`) directly on backend responses, honor `sslmode` in `DATABASE_URL` / `DB_SSLMODE`, and disable unauthenticated `/api/v1/docs` and `/api/v1/openapi.json` when `DEBUG` is false.
+The system SHALL default `DJANGO_DEBUG` to `false`, fail startup when production secrets, `ALLOWED_HOSTS` (without `*`), `https://` CORS/CSRF/APP_BASE_URL, or PostgreSQL TLS (`DB_SSLMODE=require`, `CONN_HEALTH_CHECKS=True`) are missing, apply defensive security headers (`CSP`, `Permissions-Policy`, `Cache-Control: no-store`) early in middleware, and harden session/CSRF cookies.
 
 #### Scenario: Authenticated API responses include no-store cache headers and production hides OpenAPI docs
 - **WHEN** `DJANGO_DEBUG` is `false` and a client requests `/api/v1/catalog/items` or `/api/v1/docs`
 - **THEN** API responses include `Cache-Control: no-store` and `Referrer-Policy: strict-origin-when-cross-origin`, and unauthenticated requests to `/api/v1/docs` or `/api/v1/openapi.json` return HTTP 404
+
+#### Scenario: Missing production secrets or wildcard ALLOWED_HOSTS fails startup
+- **WHEN** `DJANGO_DEBUG` is `false` and `DJANGO_SECRET_KEY` is weak/missing, `DJANGO_ALLOWED_HOSTS` contains `*`, or `CORS_ALLOWED_ORIGINS`/`DATABASE_URL` is unset
+- **THEN** Django raises `RuntimeError` during settings initialization and refuses to boot in an insecure state
+
+#### Scenario: Early middleware responses include security headers and hardened cookie flags
+- **WHEN** any request hits `/api/*` or `/super-admin/` (including early `4xx`/`5xx` middleware short-circuits)
+- **THEN** responses include `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Cache-Control: no-store` on `/api/*`, and `HttpOnly`/`SameSite=Strict` session cookies
+
+### Requirement: Strict cert_number validation and URL encoding for grading APIs
+The system SHALL validate `cert_number` against `^[A-Za-z0-9.-]{3,32}$` and percent-encode path segments with `urllib.parse.quote(..., safe="")` before calling PCGS/PSA APIs or constructing cert verification URLs.
+
+#### Scenario: Path traversal or query injection in cert_number rejected before external request
+- **WHEN** a user or OCR/LLM candidate supplies `cert_number` containing `../`, `?`, `#`, or whitespace for a PCGS or PSA lookup
+- **THEN** the system rejects the malformed `cert_number` before issuing any authenticated HTTP request to `api.pcgs.com` or `api.psacard.com`
+
+### Requirement: MultiFernet credential key rotation and startup validation
+The system SHALL support `FIELD_ENCRYPTION_KEYS` via `cryptography.fernet.MultiFernet`, validate all configured keys at startup, and provide a `rotate_provider_credentials` management command to re-encrypt stored BYOK secrets without downtime.
+
+#### Scenario: Retired encryption key continues decrypting until rotated
+- **WHEN** an operator prepends a new primary key to `FIELD_ENCRYPTION_KEYS` and runs `manage.py rotate_provider_credentials`
+- **THEN** existing credentials decrypt seamlessly via `MultiFernet` and are re-encrypted under the new primary key before the old key is retired
+
+### Requirement: Log and header secret redaction for external provider keys
+The system SHALL transmit Gemini keys via `x-goog-api-key` headers rather than URL query strings, set `httpx`/`httpcore` loggers to `WARNING`, and apply a global logging filter and error sanitizer that redacts API keys (`?key=`, `?t=`, `x-goog-api-key`, `Authorization`, `AIza`, `gsk_`, `sk-`).
+
+#### Scenario: Gemini and PriceCharting errors never log plaintext BYOK keys
+- **WHEN** an outbound Gemini or PriceCharting HTTP call succeeds or raises `httpx.HTTPStatusError`
+- **THEN** no plaintext API key appears in `INFO`/`WARNING`/`ERROR` logs or sanitized error messages
+
+### Requirement: Hardened /readyz readiness endpoint and signed media bounds
+The system SHALL log `/readyz` DB/Redis errors server-side while returning generic `"service unavailable"` responses, use a pooled Redis client with short-TTL memoization and `Cache-Control: no-store`, bound signed media `exp` to `\d{1,12}`, and support independent `MEDIA_SIGNING_KEYS`.
+
+#### Scenario: Unauthenticated /readyz failure hides internal exception details
+- **WHEN** PostgreSQL or Redis is unreachable and an unauthenticated client requests `GET /readyz`
+- **THEN** the endpoint returns HTTP `503` with `{"status": "error", "detail": "service unavailable"}` and `Cache-Control: no-store` without exposing hostnames, IPs, or driver exceptions

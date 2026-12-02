@@ -6,7 +6,15 @@ Processes captured and uploaded item photos with background removal, quality sco
 ## Requirements
 
 ### Requirement: Automatic background removal and detail enhancement
-The system SHALL process every newly captured or uploaded item image through EXIF normalization, automatic deskew (for tilted rectangular subjects), consistent padded subject cropping (~5–8% breathing room around the detected subject perimeter), **content-upright orientation** (0/90/180/270° when cues are confident), and detail enhancement before persistence, while preserving `object-contain` display in collection grid cards so subjects are never clipped by the UI.
+The system SHALL decode all uploaded and stored images through a centralized `safe_open_image()` helper enforcing `Image.MAX_IMAGE_PIXELS = 25_000_000`, promoting `DecompressionBombWarning` to an error, restricting Pillow `formats` to `["JPEG", "PNG", "WEBP", "HEIF"]`, checking header dimensions and aspect ratios (`<= 12.0`) before pixel decoding or `exif_transpose()`, hardening `pillow_heif.options` (`AUX_IMAGES=False`, `DEPTH_IMAGES=False`, `THUMBNAILS=False`, `DECODE_THREADS=1`), preserving `LA`/`P` transparency, and enforcing `max_dimension` caps on `rotate_item_image()`.
+
+#### Scenario: Decompression bomb rejected before pixel allocation
+- **WHEN** a compressed 200 KB PNG or HEIF with dimensions exceeding `25_000_000` pixels or extreme aspect ratio (`> 12:1`) is submitted
+- **THEN** `safe_open_image()` inspects header metadata before decoding pixels or calling `exif_transpose()` and rejects the image with HTTP 400
+
+#### Scenario: Preserve transparency on LA and palette PNG images
+- **WHEN** a grayscale-alpha (`LA`) or indexed-transparency (`P`) PNG is processed or rotated
+- **THEN** the pipeline normalizes it to `RGBA` before detail enhancement and WebP/PNG encoding without filling transparent regions with black
 
 #### Scenario: Processing a coin photo on neutral surface
 - **WHEN** a user captures or uploads a coin photo
@@ -32,7 +40,11 @@ The system SHALL evaluate captured and uploaded images using heuristic and AI vi
 - **THEN** the verification gate flags `PIC_OF_PIC` with a clear warning explaining that a physical item was not confirmed
 
 ### Requirement: Deeper forensic checks for uploaded images
-The system SHALL run extended verification on uploaded files—checking resolution, blur, localized specular glare over the subject, clipped subject edges, EXIF/software-edit indicators, synthetic/AI-generated artifacts, and Front/Back consistency, while avoiding false-positive clipping flags when the subject is confirmed safely within frame borders.
+The system SHALL execute `analyze_image_quality_and_forensics()` on a single downscaled copy of the image using lightweight border-strip checks (without running full `detect_subject_crop_box()` per photo on `/vision/identify`), bound `detect_coin_in_slab()` scaling (`scale <= 1.0`, aspect ratio `<= 3.5`), and restrict `detect_circular_coin()` interior distance scoring to the top-25 edge-aligned candidates on cropped float32 bounding boxes.
+
+#### Scenario: Crafted high-edge or thin-aspect images do not cause CPU DoS
+- **WHEN** an attacker uploads 4 high-frequency noise images or a `60x1600` thin image to `/vision/identify`
+- **THEN** `detect_coin_in_slab()` never upscales the image, `detect_circular_coin()` evaluates interior squared distances only on top-25 cropped candidates, and forensics completes within bounded CPU time
 
 #### Scenario: Uploading an edited or low-resolution screenshot
 - **WHEN** a user uploads a low-resolution or software-edited screenshot of an auction listing

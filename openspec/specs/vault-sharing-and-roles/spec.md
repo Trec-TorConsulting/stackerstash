@@ -71,10 +71,10 @@ The system SHALL allow any vault member to list current members (`GET /api/v1/au
 - **THEN** the system rejects the request with HTTP 403
 
 ### Requirement: Role-based API permission enforcement
-The system SHALL enforce `OWNER`, `EDITOR`, and `VIEWER` access controls on the active vault across all catalog, container, photo, import/export, vision, appraisal, analytics, settings, and workspace management endpoints.
+The system SHALL enforce `OWNER`, `EDITOR`, and `VIEWER` access controls on the active vault across all catalog, container, photo, import/export, vision, appraisal, analytics, settings, workspace management, and `POST /api/v1/valuation/spots/refresh` endpoints.
 
 #### Scenario: Viewer can read collection, analytics, and exports
-- **WHEN** an authenticated `VIEWER` accesses Dashboard summary, collection items, containers, valuation history, cert verification URLs, CSV/JSON/insurance exports, or triggers a global spot price refresh
+- **WHEN** an authenticated `VIEWER` accesses Dashboard summary, collection items, containers, valuation history, cert verification URLs, or CSV/JSON/insurance exports
 - **THEN** the system returns HTTP 200 with the active shared vault's read-only data
 
 #### Scenario: Viewer blocked from mutating items, containers, photos, vision, or appraisals
@@ -88,6 +88,10 @@ The system SHALL enforce `OWNER`, `EDITOR`, and `VIEWER` access controls on the 
 #### Scenario: Editor and Viewer blocked from vault settings, deletion, and BYOK management
 - **WHEN** an `EDITOR` or `VIEWER` attempts to update vault settings (`PATCH /settings/workspace` or `PATCH /auth/workspaces/{id}`), set default, delete the vault, or read/write/delete BYOK credentials
 - **THEN** the system rejects the request with HTTP 403
+
+#### Scenario: Viewer blocked from triggering spot price refresh
+- **WHEN** an authenticated `VIEWER` invokes `POST /api/v1/valuation/spots/refresh`
+- **THEN** the system rejects the request with HTTP 403 via `require_editor(request)` without calling external spot APIs or mutating `SpotPriceSnapshot` or `CollectionItem` records
 
 ### Requirement: Owner-backed BYOK credential execution without key exposure
 When an `EDITOR` invokes Vision AI identification, background auto-sort, or item appraisals in a shared vault, the system SHALL resolve provider credentials from the shared vault (or fall back to the vault `OWNER`'s default vault keys) while preventing non-owners from viewing masked key hints, configuration status, or raw upstream exception strings containing secret tokens.

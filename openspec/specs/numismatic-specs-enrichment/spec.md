@@ -13,7 +13,7 @@ The system SHALL persist structured numismatic specification attributes on `Coll
 - **THEN** the system validates and persists those fields and returns them in `ItemOut`
 
 ### Requirement: Automatic spec enrichment during appraisal
-The system SHALL query configured numismatic catalog sources (Numista, PCGS cert metadata, and AI fallback) during appraisal to populate missing specification fields without overwriting user-verified values.
+The system SHALL return matched `StaticNumismaticSpec` database records from `match_static_reference` without raising `AttributeError` on `varieties`, preserve `VINTAGE_BAR` as `"BAR"`, and search beyond the first 200 database rows.
 
 #### Scenario: Auto-populating specs for a coin missing mintage and diameter
 - **WHEN** an appraisal runs for a coin whose `mintage` and `diameter_mm` are empty and Numista or PCGS returns matching catalog specs
@@ -23,9 +23,29 @@ The system SHALL query configured numismatic catalog sources (Numista, PCGS cert
 - **WHEN** a user has manually entered a `variety` (e.g., `VAM-14A`) or `mintage` on an item and runs an appraisal
 - **THEN** the system preserves the user's manually entered value instead of overwriting it with external catalog data
 
+#### Scenario: Seeded Mercury Dime DB record matched
+- **WHEN** `match_static_reference` is called for `"1916-D Mercury Dime"`
+- **THEN** it reads `varieties` safely from `extra_specs`, returns the `StaticNumismaticSpec` record with `diameter_mm` and `composition`, and does not swallow `AttributeError`
+
+#### Scenario: Vintage bullion bar item kind preserved
+- **WHEN** `match_static_reference` matches a `StaticNumismaticSpec` with `item_kind == "VINTAGE_BAR"`
+- **THEN** the returned category is `"BAR"` rather than `"COIN"`
+
 ### Requirement: Physical verification context for collectors
-The system SHALL display gross weight, diameter, thickness, and composition alongside fine precious-metal weight to assist collectors in authenticity and ping/caliper checks.
+The system SHALL apply word-boundary country matching, exact fractional-dollar denomination precedence, denomination-gated Canadian silver rules, complete Air-Tite capsule tiers, and all mint security feature mappings.
 
 #### Scenario: Inspecting physical specs on an item detail page
 - **WHEN** a collector opens an item with populated physical specifications
 - **THEN** the Numismatic Specs section displays gross weight (g), diameter (mm), thickness (mm), edge type, and alloy composition
+
+#### Scenario: Australian coin not misclassified as US
+- **WHEN** deterministic enrichment runs for a coin with country `"Australia"` or `"Austria"`
+- **THEN** the country matcher does not match `"us"` as a substring and does not apply US composition rules
+
+#### Scenario: 10 Cents coin not misclassified as copper cent
+- **WHEN** deterministic enrichment runs for a US coin with denomination `"10 Cents"` or `"25 Cents"`
+- **THEN** it matches dime/quarter silver rules rather than falling through to `"cent"` (95% copper)
+
+#### Scenario: Krugerrand capsule and mint security matching
+- **WHEN** `recommend_storage_fit` is called for a `32.77 mm` Krugerrand or `MINT_SECURITY_FEATURES` is queried for `ROYAL_MINT_UK`
+- **THEN** `H32.7` matches `32.77 mm` and all 5 mint security entries are reachable

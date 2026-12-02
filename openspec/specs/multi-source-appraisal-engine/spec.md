@@ -6,7 +6,15 @@ Replaces the early-exit valuation waterfall with a concurrent multi-source appra
 ## Requirements
 
 ### Requirement: Non-short-circuiting multi-source appraisal
-The system SHALL evaluate all applicable valuation sources for an item during an appraisal without stopping at melt value when numismatic, comp, or AI sources are available.
+The system SHALL dispatch `AppraisalJob` and CSV batch appraisal execution exclusively to hardened Celery tasks (never spawning in-process `threading.Thread(..., daemon=True)` workers), remove `?sync=true` from the public `POST /items/{item_id}/appraise` endpoint, enforce per-workspace rate limits and active-job concurrency caps, validate/URL-encode `cert_number` in PCGS/PSA calls, redact query-string API keys from `httpx` exception logs, and enforce `require_editor(request)` on `POST /spots/refresh`.
+
+#### Scenario: Appraisal requests dispatch to Celery without sync DoS or daemon threads
+- **WHEN** an editor triggers `POST /items/{item_id}/appraise` or imports a CSV batch
+- **THEN** the endpoint creates an `AppraisalJob` atomically and enqueues a Celery task without spawning a daemon thread or honoring `?sync=true` in production
+
+#### Scenario: Viewer cannot trigger spot price refresh
+- **WHEN** a workspace `VIEWER` calls `POST /spots/refresh`
+- **THEN** `require_editor(request)` rejects the request with HTTP 403
 
 #### Scenario: Bullion-weighted numismatic coin without BYOK price guides
 - **WHEN** an appraisal runs for a silver coin with non-zero melt value and no PCGS or Greysheet credentials configured
@@ -28,7 +36,7 @@ The system SHALL support workspace BYOK or public lookups for NGC/PMG/CACG/ANACS
 - **THEN** the system retrieves recent sold listings matching the item title, year, mint mark, and grade, filters statistical outliers, and records Low, Median, and High realized prices
 
 ### Requirement: Reconciled market valuation and confidence scoring
-The system SHALL reconcile all collected source quotes into a primary `market_value_unit`, a `market_value_low` and `market_value_high` range, a `valuation_source`, and a `valuation_confidence` level (`HIGH`, `MEDIUM`, `LOW`).
+The system SHALL reconcile collected source quotes into `market_value_unit`, `market_value_low`, `market_value_high`, `valuation_source`, and `valuation_confidence` using strict `Decimal` arithmetic, `statistics.median` on `Decimal` values, and `ROUND_HALF_UP` penny quantization.
 
 #### Scenario: Verified cert and sold comps agree
 - **WHEN** a third-party price guide (PCGS or Greysheet) and realized sold comps both return values within normal market spread
@@ -38,6 +46,14 @@ The system SHALL reconcile all collected source quotes into a primary `market_va
 - **WHEN** no verified price guide or sold comps return a match and only multimodal AI produces an appraisal
 - **THEN** the system sets `valuation_source` to `AI_ESTIMATE`, marks `is_estimate` as `true`, and sets `valuation_confidence` to `LOW` or `MEDIUM` based on photo availability
 
+#### Scenario: Odd-cent and fractional Decimal median calculation
+- **WHEN** trimmed comp quotes contain `Decimal` values whose median is an average of two middle values
+- **THEN** the system computes the median directly on `Decimal` without converting to `float` and quantizes to `0.01` with `ROUND_HALF_UP`
+
+#### Scenario: Copper spot price unit normalization
+- **WHEN** `gold-api.com` returns a copper (`HG`) quote with unit `lb`, `kg`, `g`, `oz`, or `ozt`
+- **THEN** the system converts using the exact factor for that explicit unit and skips/logs any unrecognized unit
+
 ### Requirement: Full multi-source valuation audit trail
 The system SHALL persist every source quote, reconciled range, confidence score, and itemized rationale in `ValuationHistory.raw_payload` for each completed appraisal.
 
@@ -46,11 +62,19 @@ The system SHALL persist every source quote, reconciled range, confidence score,
 - **THEN** a new `ValuationHistory` record is created containing the normalized per-source quotes, timestamps, errors/skips, and final reconciliation metadata
 
 ### Requirement: Graceful per-provider fault isolation
-The system SHALL isolate external provider timeouts, rate limits, and HTTP errors per source so one failing provider never aborts the entire appraisal.
+The system SHALL isolate external provider failures using bounded retries with exponential backoff on transient `429`/`5xx`/transport errors, per-provider Redis circuit breakers, an overall thread-pool timeout, and sanitized exception logging.
 
 #### Scenario: External price guide times out
 - **WHEN** Greysheet or NumisMedia times out or returns a 5xx error during an appraisal
 - **THEN** the system logs the provider failure in the appraisal metadata and continues reconciling the remaining sources (e.g., melt floor, comps, AI)
+
+#### Scenario: Circuit breaker opens after repeated provider failures
+- **WHEN** an external valuation provider fails consecutively beyond the configured threshold
+- **THEN** the circuit breaker opens for the cooldown window, subsequent appraisals skip that provider immediately without blocking worker threads, and other sources still complete
+
+#### Scenario: Query-string API key redaction on HTTP error
+- **WHEN** a provider such as PriceCharting returns an HTTP `4xx`/`5xx` error on a request containing a query-string credential
+- **THEN** the system redacts secret query parameters before logging or persisting any error message
 
 ### Requirement: Goldback Exchange Rate valuation benchmark
 The system SHALL compute a Goldback Exchange Rate benchmark (`~1.95x–2.10x` live 24K gold melt value, reflecting Aurum manufacturing and official Goldback currency exchange parity) for recognized Goldback items, expose it in appraisal source breakdowns and drivers, and ground unverified AI estimates against the Goldback benchmark band when realized comps are absent.
@@ -126,11 +150,23 @@ The appraisal engine SHALL weight and prioritize pricing sources based on proven
 - **THEN** the engine SHALL prioritize the blended real-world comps value over the AI estimate as the primary market valuation
 
 ### Requirement: Scheduled Background Re-Appraisal
-The system SHALL support a periodic background task that identifies stale items (`valued_at` older than a configurable TTL, or precious-metal items whose spot price has drifted beyond a configurable percentage threshold) and re-appraises them in batches.
+The system SHALL execute `AppraisalJob` and `reappraise_stale_items_task` via Celery workers with explicit timeouts, stale-job expiration, and `update_fields` persistence, keeping external spot-price HTTP calls outside `@transaction.atomic`.
+
+#### Scenario: Transient provider outage retries safely without duplicate work
+- **WHEN** a Celery valuation task encounters a transient `httpx.TransportError` or worker SIGTERM
+- **THEN** `acks_late=True` and `autoretry_for` re-queue the task with exponential backoff up to `max_retries=3` using JSON serialization
 
 #### Scenario: Manual user value override is preserved
 - **WHEN** an item has a user-locked or `USER`-provenance `market_value_unit`
 - **THEN** the scheduled re-appraisal task SHALL skip overwriting `market_value_unit` while still updating `melt_value_unit` and reference metadata.
+
+#### Scenario: Spot refresh decouples HTTP from database transaction
+- **WHEN** `refresh_spot_prices` fetches live spot quotes from `gold-api.com`
+- **THEN** it acquires the cooldown lock atomically via `cache.add`, completes HTTP fetches before opening `@transaction.atomic`, and updates bullion items via `bulk_update`
+
+#### Scenario: Concurrent user edit during background appraisal
+- **WHEN** a user edits `title`, `quantity`, or `notes` while an `AppraisalJob` is running
+- **THEN** `appraise_item` persists only explicit valuation/spec `update_fields` and does not overwrite the user's concurrent edits
 
 ### Requirement: Multi-source consensus pricing across 2 to 3 independent sources
 The appraisal engine SHALL aggregate and synthesize market pricing from at least 2 to 3 independent sources when available (combining realized sold comps, active asking supply, spot melt floor, official cert/guide pricing, and search-grounded estimates) to produce an accurate, balanced real-world market value.
@@ -142,3 +178,21 @@ The appraisal engine SHALL aggregate and synthesize market pricing from at least
 #### Scenario: Fallback when only 1 or 2 sources exist
 - **WHEN** an item lacks price guide coverage and only has live spot melt plus marketplace comps
 - **THEN** the engine blends the available sources, enforces the melt floor invariant ($P_{\text{market}} \ge P_{\text{melt}}$), and assigns confidence as `MEDIUM`
+
+### Requirement: Orphaned AppraisalJob recovery and concurrency lock
+The system SHALL enforce a partial unique constraint on `AppraisalJob(item)` for `status IN ('PENDING', 'RUNNING')` using `transaction.atomic()` and `select_for_update()`, automatically expire stale `PENDING`/`RUNNING` jobs older than 5 minutes as `FAILED` both on new appraisal requests and via a periodic Celery Beat sweep, and apply `update_fields` on `CollectionItem.save()` to avoid clobbering concurrent user edits.
+
+#### Scenario: Stale orphaned job is recovered so item can be re-appraised
+- **WHEN** an `AppraisalJob` remains `PENDING` or `RUNNING` beyond the 5-minute staleness threshold
+- **THEN** the recovery check marks it `FAILED` with a timeout reason and allows a new `AppraisalJob` to be created and enqueued
+
+### Requirement: Hardened spot refresh and cert URL construction
+The system SHALL require `EDITOR` or higher workspace role on `POST /spots/refresh` and validate/percent-encode `cert_number` before interpolating into PCGS or PSA API URLs.
+
+#### Scenario: Viewer blocked from refreshing spot prices
+- **WHEN** a workspace member with `VIEWER` role sends `POST /api/v1/valuation/spots/refresh`
+- **THEN** the system rejects the request with HTTP `403`
+
+#### Scenario: Path traversal characters rejected in cert lookup
+- **WHEN** a `cert_number` contains `/`, `..`, `?`, or `#`
+- **THEN** `lookup_pcgs_cert` and `lookup_psa_cert` reject it before issuing any outbound HTTP request

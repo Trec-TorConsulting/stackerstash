@@ -33,6 +33,10 @@ The system SHALL validate all `ItemIn` and `ItemPatch` payloads against model `T
 - **WHEN** a user creates or updates an item with a non-empty `cert_number` that already exists in the same workspace (case-insensitive, trimmed)
 - **THEN** the system rejects the request with `409 Conflict` and enforces uniqueness at the database level via `uniq_workspace_cert_number` (while allowing empty `cert_number` values and identical `cert_number` values across different workspaces)
 
+#### Scenario: System-managed fields and invalid enums rejected on item create or update
+- **WHEN** a caller sends `POST /api/v1/catalog/items` or `PATCH /api/v1/catalog/items/{item_id}` with `ai_confidence`, `photo_verification_status`, an invalid `category` enum, or `purity > 1`
+- **THEN** the system rejects invalid enums/bounds with HTTP 400/422 and ignores or rejects system-managed fields instead of applying raw `setattr`
+
 ### Requirement: Hierarchical containers and storage locations
 The system SHALL detect container parent cycles in `_assert_no_container_cycle()` by loading `(id, parent_id)` for the workspace in a single query rather than traversing `current.parent` in an N+1 loop.
 

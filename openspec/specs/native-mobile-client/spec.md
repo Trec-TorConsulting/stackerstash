@@ -63,7 +63,15 @@ The mobile client intake flow SHALL prompt sequentially for obverse (front) foll
 - **THEN** the review screen displays an interactive candidate selector sheet allowing the user to tap and apply their preferred candidate without modal alert blocking.
 
 ### Requirement: Secure API Authentication and Workspace Management
-The mobile client SHALL authenticate against the backend `/auth/` endpoints, securely persist the access token in hardware-backed device storage (iOS Keychain / Android Keystore), and support switching active workspaces.
+The system SHALL store auth tokens and active workspace IDs in `expo-secure-store` with `keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY`, purge orphaned iOS Keychain entries on fresh install via a non-Keychain sentinel, clear `queryClient` and auth state on logout or global `401` expiry, invalidate queries on `switchWorkspace()`, encode all dynamic URL path parameters with `encodeURIComponent()`, enforce HTTPS-only remote URLs in `resolveMediaUrl()` in production, and provide password-verified in-app account deletion (`DELETE /api/v1/auth/me`) plus Privacy Policy and Terms of Service links in `SettingsScreen`.
+
+#### Scenario: In-app account deletion purges local and server state
+- **WHEN** an authenticated mobile user opens Settings, selects Delete Account, confirms the impact warning, and enters their current password
+- **THEN** the app calls `DELETE /api/v1/auth/me`, clears `SecureStore` and `queryClient`, and resets navigation to `LoginScreen`
+
+#### Scenario: Logout and 401 expiry prevent cross-user cache leakage
+- **WHEN** a user logs out, switches workspaces, or receives an HTTP 401 response
+- **THEN** `queryClient.cancelQueries()` and `queryClient.clear()` (or `invalidateQueries()` on workspace switch) execute immediately and any 401 transitions the UI back to `LoginScreen`
 
 #### Scenario: User logs in on mobile
 - **WHEN** the user enters valid credentials and submits the login form
@@ -81,7 +89,11 @@ The mobile client SHALL present the user's complete collection inventory with re
 - **THEN** the collection list immediately updates to display only matching items with their thumbnail, denomination, and estimated valuation.
 
 ### Requirement: Portfolio Valuation and Spot Price Dashboard
-The mobile client SHALL display total vault valuation, historical net worth charts, asset allocation breakdowns, and live precious metal spot prices synced from the backend valuation endpoints.
+The system SHALL bind `PortfolioScreen` to the backend `compute_portfolio_summary` contract—reading uppercase spot keys (`GOLD`, `SILVER`, `PLATINUM`, `PALLADIUM`), `unrealized_pnl`, `realized_pnl`, `category_breakdown`, and `metal_breakdown`, scoping the TanStack `queryKey` by `[user?.id, currentWorkspace?.id]`, formatting amounts in `currentWorkspace.default_currency`, and rendering dynamic BYOK provider codes from `GET /settings/credentials` gated by `OWNER` role in `SettingsScreen`.
+
+#### Scenario: PortfolioScreen renders live spot prices, P&L, and allocation
+- **WHEN** an authenticated mobile user opens the Portfolio tab
+- **THEN** all four precious metal spot prices, unrealized P&L, and category/metal allocation render accurately from backend fields with workspace-scoped caching
 
 #### Scenario: Viewing spot prices and portfolio value
 - **WHEN** the user navigates to the Portfolio tab
@@ -132,7 +144,15 @@ The mobile client SHALL allow users to trigger valuation appraisal requests dire
 - **THEN** the client refreshes the item valuation details, updates the market value and confidence display, and dismisses the progress banner with a success toast.
 
 ### Requirement: Complete Web/PWA Feature Parity on Native Mobile
-The native iOS and Android mobile clients SHALL provide complete functional parity with the Web/PWA platform, including CSV collection import, multi-vault administration, collaborator role management, advanced multi-facet search/filtering, and user settings/BYOK keys.
+The system SHALL ship production-compliant iOS and Android binaries by signing Android Release builds with an external upload keystore (failing if `RELEASE_STORE_FILE`/credentials are absent rather than using `debug.keystore`), removing pre-built `main.jsbundle` from `Resources` and `AppDelegate.swift` debug overrides, populating `PrivacyInfo.xcprivacy` `NSPrivacyCollectedDataTypes`, setting `ITSAppUsesNonExemptEncryption: false` and `dwarf-with-dsym`, enabling `FLAG_SECURE` (Android) and a `SceneDelegate` blur curtain (iOS), encrypting local photo/CSV caches with `android:allowBackup="false"`, configuring `network_security_config.xml` and `NSPinnedDomains` (removing `NSAllowsLocalNetworking` in Release), and stripping unused permissions (`SYSTEM_ALERT_WINDOW`, `RECORD_AUDIO`, `NSMicrophoneUsageDescription`, `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE`).
+
+#### Scenario: Release builds enforce store signing, privacy manifest, and screen-capture protection
+- **WHEN** an Android or iOS Release build is archived and launched on a device
+- **THEN** Android fails if release keystore secrets are missing, iOS loads JS from the Release bundle with populated `PrivacyInfo.xcprivacy` and dSYMs, `FLAG_SECURE` / iOS blur curtain hide sensitive vault balances on backgrounding, and no unused microphone, overlay, or legacy storage permissions are requested
+
+#### Scenario: Local photo and CSV caches are encrypted and excluded from device backups
+- **WHEN** the mobile app caches captured photos or exported CSVs locally
+- **THEN** files are encrypted at rest inside app-private storage and excluded from iCloud/Google Drive backups (`android:allowBackup="false"`)
 
 #### Scenario: User imports collection CSV on mobile
 - **WHEN** a user accesses the Import screen on the mobile app and selects a CSV file (e.g. CoinSnap export) via the system document picker

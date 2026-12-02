@@ -21,7 +21,7 @@ The system SHALL define four plan tiers—`FREE` (`$0/mo`, `1` owned vault, `100
 - **THEN** the system allows those actions provided vault and item quotas are not exceeded
 
 ### Requirement: Owned-vault quota enforcement
-When tier enforcement is active, the system SHALL cap the number of vaults owned by a user according to their active tier (`1` on `FREE`, `10` on `PLUS`, unlimited on `UNLIMITED` and `DEDICATED`), returning HTTP `402` with structured quota details on overflow while excluding collaborator memberships on other users' vaults.
+When tier enforcement is active, the system SHALL acquire an owner row lock (`select_for_update`) inside `@transaction.atomic` before counting owned vaults, capping vaults by active tier (`1` on `FREE`, `10` on `PLUS`, unlimited on `UNLIMITED`/`DEDICATED`) and returning HTTP `402` on overflow while excluding collaborator memberships on other users' vaults.
 
 #### Scenario: Free user blocked from creating a second owned vault
 - **WHEN** a `FREE` user who already owns `1` vault calls `POST /api/v1/auth/workspaces`
@@ -35,8 +35,12 @@ When tier enforcement is active, the system SHALL cap the number of vaults owned
 - **WHEN** a `FREE` user owns `1` personal vault and accepts invitations to `3` shared vaults as `EDITOR` or `VIEWER`
 - **THEN** all `3` shared vault acceptances succeed without hitting the `1`-vault ownership limit
 
+#### Scenario: Concurrent vault creation requests cannot bypass Free tier cap
+- **WHEN** a `FREE` user with `0` vaults sends two concurrent `POST /api/v1/auth/workspaces` requests
+- **THEN** the `select_for_update` owner lock serializes the checks so one request succeeds (HTTP 201) and the second is rejected with HTTP 402
+
 ### Requirement: Active catalog-entry item quota enforcement
-When tier enforcement is active, the system SHALL count non-`SOLD` catalog entries (`1` database entry = `1` item regardless of `quantity`) across all vaults owned by the vault owner and enforce the `100`-item cap on `FREE` accounts across item creation, CSV import, and reactivating `SOLD` items, preserving existing records without deletion on downgrade.
+When tier enforcement is active, the system SHALL acquire an owner row lock (`select_for_update`) inside `@transaction.atomic` before counting non-`SOLD` entries across item creation, reactivation, duplication, and CSV imports, enforcing the `100`-item `FREE` cap and preserving existing records on downgrade.
 
 #### Scenario: Free vault allows 100 active entries including multi-unit lots
 - **WHEN** a `FREE` user catalogs `100` active entries (including a quantity-`20` coin tube counted as `1` entry) and attempts to create a `101`st non-`SOLD` item
@@ -58,8 +62,12 @@ When tier enforcement is active, the system SHALL count non-`SOLD` catalog entri
 - **WHEN** a `PLUS` (`$9.99/mo`) owner shares a vault with a `FREE`-tier `EDITOR` who adds item `#105` to that shared vault
 - **THEN** the item creation succeeds because the quota is evaluated against the vault owner's `PLUS` entitlement
 
+#### Scenario: Concurrent item creations or CSV imports cannot bypass Free item cap
+- **WHEN** a `FREE` user at `99` active items sends concurrent `POST /api/v1/catalog/items` or CSV import requests
+- **THEN** the owner row lock serializes quota evaluation so at most `1` active item is added and excess requests return HTTP 402
+
 ### Requirement: Stripe subscription checkout, portal, and webhook lifecycle
-The system SHALL integrate Stripe Checkout (`POST /api/v1/billing/checkout`), Stripe Customer Billing Portal (`POST /api/v1/billing/portal`), and signature-verified webhooks (`POST /api/v1/billing/webhook`) to activate, upgrade, renew, and cancel paid tiers.
+The system SHALL enforce `event.id` idempotency, monotonic `event.created` ordering, `select_for_update` locks, `payment_status` verification, fail-closed status mapping (`paused` -> `PAUSED`), duplicate-subscription guards on `/checkout`, live Stripe sync on `clear_override`, and Stripe cancellation on `DELETE /auth/me`.
 
 #### Scenario: User initiates Checkout and webhook activates paid tier
 - **WHEN** an authenticated user creates a Checkout session for `PLUS`, `UNLIMITED`, or `DEDICATED` and Stripe delivers a valid `checkout.session.completed` webhook event
@@ -73,6 +81,18 @@ The system SHALL integrate Stripe Checkout (`POST /api/v1/billing/checkout`), St
 - **WHEN** `POST /api/v1/billing/webhook` receives a payload with a missing or invalid `Stripe-Signature` header
 - **THEN** the system rejects the request with HTTP 400 without modifying any subscription state
 
+#### Scenario: Duplicate, out-of-order, unpaid, or paused Stripe webhooks cannot grant free access
+- **WHEN** Stripe delivers a duplicate `event.id`, an older `event.created` after cancellation, an unpaid async `checkout.session.completed`, or a `paused` subscription status
+- **THEN** the webhook handler deduplicates/ignores stale events, withholds activation until `async_payment_succeeded`, and maps `paused`/unknown statuses fail-closed without granting `ACTIVE` entitlement
+
+#### Scenario: Account deletion cancels active Stripe subscriptions before cascade
+- **WHEN** an authenticated user with an active Stripe subscription calls `DELETE /api/v1/auth/me`
+- **THEN** the system cancels the active Stripe subscription via `StripeClient` (returning HTTP 503 if cancellation fails) before deleting the user and schedules media cleanup `on_commit`
+
+#### Scenario: Clearing admin override re-syncs authoritative Stripe subscription state
+- **WHEN** a Global Admin sets `clear_override=true` on a user whose `ADMIN_OVERRIDE` masked an underlying canceled or `PLUS` Stripe subscription
+- **THEN** the system queries `StripeClient` (or stored shadow state) to restore the true Stripe tier/status (or `FREE`) rather than leaving `DEDICATED` active
+
 ### Requirement: Self-hosted tier enforcement toggle and Global Admin overrides
 The system SHALL provide a configuration flag (`BILLING_ENFORCE_TIERS`) to bypass quota paywalls on self-hosted instances and allow Global Admins to inspect user usage/tiers and assign or clear manual tier overrides.
 
@@ -85,7 +105,7 @@ The system SHALL provide a configuration flag (`BILLING_ENFORCE_TIERS`) to bypas
 - **THEN** the system applies the override immediately (`source = ADMIN_OVERRIDE`) and preserves it across unrelated webhook events until cleared
 
 ### Requirement: Dedicated server plan tracking and provisioning workflow
-When a user activates the `$99.99` `DEDICATED` tier (via Stripe Checkout or Global Admin override), the system SHALL immediately grant unlimited vaults and items, create or update a dedicated instance provisioning record (`REQUESTED`, `PROVISIONING`, `ACTIVE`, `SUSPENDED`), and allow Global Admins to publish the assigned dedicated server URL.
+The system SHALL create `DedicatedServerInstance` only after verified paid `DEDICATED` webhook confirmation (or Global Admin override), validate `requested_subdomain` (RFC 1035 label, reserved denylist, unique) and `dedicated_url` (`https://`, allowed base domain), and auto-suspend instances on cancellation or downgrade.
 
 #### Scenario: Subscribing to Dedicated tier creates provisioning record
 - **WHEN** a user completes checkout or receives a `DEDICATED` tier assignment
@@ -95,8 +115,24 @@ When a user activates the `$99.99` `DEDICATED` tier (via Stripe Checkout or Glob
 - **WHEN** a Global Admin updates a dedicated instance to `ACTIVE` with `dedicated_url = "https://acme.stackerstash.com"` via `PATCH /api/v1/admin/dedicated-instances/{instance_id}`
 - **THEN** the user's Billing view displays the `Active` status badge and an **Open Dedicated Server** link to that URL
 
+#### Scenario: Unpaid checkout does not inject a DedicatedServerInstance into admin queue
+- **WHEN** a user initiates `POST /api/v1/billing/checkout` for `DEDICATED` without completing payment
+- **THEN** no `DedicatedServerInstance` record is created until a verified paid webhook confirms the `DEDICATED` subscription
+
+#### Scenario: Canceled or downgraded Dedicated subscription suspends instance
+- **WHEN** a `DEDICATED` user's subscription is deleted, disputed, or downgraded below `DEDICATED`
+- **THEN** the associated `DedicatedServerInstance.status` transitions to `SUSPENDED`
+
 ### Requirement: Tiered pricing, billing dashboard, and quota-limit UX
-The frontend SHALL display all four access tiers on the Marketing page, render current tier, usage progress, dedicated instance status, and Stripe upgrade/manage controls in Settings, and surface an upgrade prompt when an API action returns HTTP `402`.
+The system SHALL display the user's live subscription tier (`user.plan.plan_name`) and real vault/item quota counters in the mobile app (removing the hardcoded `COLLECTOR PRO` badge), integrate native Apple StoreKit 2 (iOS) and Google Play Billing (Android) in-app subscriptions for digital tier upgrades alongside a mandatory **Restore Purchases** action in `SettingsScreen`, and synchronize subscription entitlements with Django's `AccountSubscription` via signed App Store Server Notifications v2 and Google Play Real-Time Developer Notifications.
+
+#### Scenario: Free user sees accurate tier and can upgrade via native IAP
+- **WHEN** a `FREE`-tier user opens `SettingsScreen` on iOS or Android
+- **THEN** the badge displays `Free` with live quota usage, and tapping Upgrade initiates StoreKit 2 or Google Play Billing instead of external Stripe checkout
+
+#### Scenario: Native IAP purchase or renewal updates backend entitlement
+- **WHEN** Apple App Store Server Notifications v2 or Google Play RTDN delivers a signed subscription event
+- **THEN** the backend verifies the cryptographic signature and updates `AccountSubscription` tier and `max_vaults`/`max_items` entitlements
 
 #### Scenario: Marketing page displays four-tier pricing grid
 - **WHEN** a visitor views the `#tiers` section of the Marketing page
