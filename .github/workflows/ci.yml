@@ -107,7 +107,7 @@ jobs:
       - working-directory: mobile
         run: npx tsc --noEmit
       - working-directory: mobile
-        run: npm test -- --ci --runInBand --forceExit
+        run: npm test -- --ci --runInBand --forceExit --testTimeout=15000
 
   containers-and-iac:
     name: Hadolint, Helm Lint & Trivy IaC

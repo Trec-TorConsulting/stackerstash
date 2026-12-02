@@ -15,7 +15,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PATH="/app/.venv/bin:$PATH"
 
-RUN groupadd -r app && useradd -r -g app -d /app app
+RUN groupadd -r -g 10001 app && useradd -r -u 10001 -g app -d /app app
 WORKDIR /app
 
 COPY --from=builder /app/.venv /app/.venv
@@ -23,9 +23,9 @@ COPY . .
 
 RUN mkdir -p /app/media /app/staticfiles \
     && .venv/bin/python manage.py collectstatic --noinput \
-    && chown -R app:app /app
+    && chown -R 10001:10001 /app
 
-USER app
+USER 10001
 EXPOSE 8000
 
 CMD ["gunicorn", "config.wsgi:application", "--bind", "0.0.0.0:8000", "--workers", "4", "--timeout", "120", "--max-requests", "500", "--max-requests-jitter", "50"]
