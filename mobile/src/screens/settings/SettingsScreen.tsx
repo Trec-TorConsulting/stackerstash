@@ -12,8 +12,13 @@ import {
   Switch,
   Linking,
   Platform,
+  KeyboardAvoidingView,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAuth } from '../../context/AuthContext';
+import { useWorkspacePermissions } from '../../hooks/useWorkspacePermissions';
+import { exportInsuranceReport } from '../../services/insuranceReport';
+import { clearOfflineQueue } from '../../services/offlineQueue';
 import { api, BillingStatus, CredentialStatus, WorkspaceSettings } from '../../services/api';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import {
@@ -28,6 +33,7 @@ import {
   LogOut,
   ChevronRight,
   Plus,
+  FileText,
 } from 'lucide-react-native';
 import { VaultManagementModal } from '../vault/VaultManagementModal';
 
@@ -85,6 +91,8 @@ const PROVIDER_NAMES: Record<string, { name: string; desc: string }> = {
 export const SettingsScreen: React.FC = () => {
   const { user, currentWorkspace, logout, refreshProfile } = useAuth();
   const queryClient = useQueryClient();
+  const { isOwner } = useWorkspacePermissions();
+  const insets = useSafeAreaInsets();
 
   const [vaultModalVisible, setVaultModalVisible] = useState(false);
   const [credentialModalVisible, setCredentialModalVisible] = useState(false);
@@ -96,13 +104,59 @@ export const SettingsScreen: React.FC = () => {
   const [isDeletingAccount, setIsDeletingAccount] = useState(false);
   const [isRestoringIap, setIsRestoringIap] = useState(false);
 
-  const isOwner = (currentWorkspace?.role || 'OWNER') === 'OWNER';
+  const [isExportingReport, setIsExportingReport] = useState(false);
 
-  // Fetch live Billing / Entitlement status
-  const { data: billingStatus, refetch: refetchBilling } = useQuery<BillingStatus | null>({
+  // Fetch live Billing / Entitlement status (real subscription tier — no fake fallbacks)
+  const {
+    data: billingStatus,
+    isLoading: isLoadingBilling,
+    isError: isBillingError,
+    refetch: refetchBilling,
+  } = useQuery<BillingStatus>({
     queryKey: ['billing-status', currentWorkspace?.id],
-    queryFn: () => (api.getBillingStatus ? api.getBillingStatus().catch(() => null) : Promise.resolve(null)),
+    queryFn: () => api.getBillingStatus(),
   });
+
+  const tierLabel = billingStatus
+    ? (billingStatus.plan_name || billingStatus.tier || 'Free').toUpperCase()
+    : null;
+  const subscriptionStatusText = billingStatus
+    ? `${billingStatus.status ? billingStatus.status.replace(/_/g, ' ') : 'active'}${
+        billingStatus.cancel_at_period_end ? ' • cancels at period end' : ''
+      }${billingStatus.source && billingStatus.source !== 'NONE' ? ` • via ${billingStatus.source}` : ''}`
+    : null;
+
+  const handleExportInsuranceReport = async () => {
+    setIsExportingReport(true);
+    try {
+      const result = await exportInsuranceReport();
+      if (result.kind === 'empty') {
+        Alert.alert('No Items', 'Add items to this vault before generating an insurance report.');
+      }
+    } catch (err: any) {
+      Alert.alert('Report Failed', err?.message || 'Unable to generate the insurance report.');
+    } finally {
+      setIsExportingReport(false);
+    }
+  };
+
+  const handleDeleteAccount = async () => {
+    if (!deletePassword.trim()) {
+      Alert.alert('Password Required', 'Please enter your current password.');
+      return;
+    }
+    setIsDeletingAccount(true);
+    try {
+      await api.deleteAccount(deletePassword);
+      setDeleteModalVisible(false);
+      await clearOfflineQueue().catch(() => undefined);
+      await logout();
+    } catch (err: any) {
+      Alert.alert('Deletion Failed', err?.message || 'Unable to delete account.');
+    } finally {
+      setIsDeletingAccount(false);
+    }
+  };
 
   // Fetch BYOK credentials
   const { data: credentials = [], isLoading: isLoadingCreds, refetch: refetchCreds } = useQuery<CredentialStatus[]>({
@@ -189,7 +243,11 @@ export const SettingsScreen: React.FC = () => {
   const credMap = new Map(credentials.map((c) => [c.provider.toUpperCase(), c]));
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+    <ScrollView
+      style={styles.container}
+      contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 40 }]}
+      keyboardShouldPersistTaps="handled"
+    >
       {/* 1. Collector Profile */}
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>COLLECTOR PROFILE</Text>
@@ -197,16 +255,35 @@ export const SettingsScreen: React.FC = () => {
           <Text style={styles.userName}>{user?.display_name || user?.email}</Text>
           <Text style={styles.userEmail}>{user?.email}</Text>
           <View style={styles.tierRow}>
-            <View style={styles.tierBadge}>
-              <Text style={styles.tierText}>
-                {(billingStatus?.plan_name || user?.plan?.name || 'Collector Vault (Free)').toUpperCase()}
-              </Text>
-            </View>
+            {isLoadingBilling ? (
+              <ActivityIndicator color="#F59E0B" size="small" testID="tier-loading" />
+            ) : tierLabel ? (
+              <View style={styles.tierBadge} testID="tier-badge" accessible accessibilityLabel={`Subscription tier ${tierLabel}`}>
+                <Text style={styles.tierText}>{tierLabel}</Text>
+              </View>
+            ) : (
+              <TouchableOpacity
+                onPress={() => refetchBilling()}
+                style={styles.inlineLinkBtn}
+                accessibilityRole="button"
+                accessibilityLabel="Subscription status unavailable. Retry."
+                testID="tier-retry-btn"
+              >
+                <Text style={styles.manageLink}>
+                  {isBillingError ? 'Subscription status unavailable — Retry' : 'Retry'}
+                </Text>
+              </TouchableOpacity>
+            )}
           </View>
           {billingStatus && (
-            <Text style={styles.wsSub}>
-              Vaults: {billingStatus.owned_vaults_used}/{billingStatus.owned_vaults_limit ?? 'Unlimited'} • Items: {billingStatus.active_items_used}/{billingStatus.active_items_limit ?? 'Unlimited'}
-            </Text>
+            <>
+              <Text style={styles.wsSub} testID="subscription-status">
+                Status: {subscriptionStatusText}
+              </Text>
+              <Text style={styles.wsSub}>
+                Vaults: {billingStatus.owned_vaults_used}/{billingStatus.owned_vaults_limit ?? 'Unlimited'} • Items: {billingStatus.active_items_used}/{billingStatus.active_items_limit ?? 'Unlimited'}
+              </Text>
+            </>
           )}
           <View style={{ flexDirection: 'row', gap: 12, marginTop: 12 }}>
             <TouchableOpacity
@@ -224,6 +301,10 @@ export const SettingsScreen: React.FC = () => {
                 }
               }}
               disabled={isRestoringIap}
+              style={styles.inlineLinkBtn}
+              accessibilityRole="button"
+              accessibilityLabel="Restore purchases"
+              accessibilityState={{ disabled: isRestoringIap, busy: isRestoringIap }}
             >
               <Text style={styles.manageLink}>
                 {isRestoringIap ? 'Restoring...' : Platform.OS === 'ios' ? 'Restore App Store Purchases' : 'Restore Play Purchases'}
@@ -237,11 +318,21 @@ export const SettingsScreen: React.FC = () => {
       <View style={styles.section}>
         <View style={styles.sectionHeaderRow}>
           <Text style={styles.sectionTitle}>ACTIVE VAULT</Text>
-          <TouchableOpacity onPress={() => setVaultModalVisible(true)}>
+          <TouchableOpacity
+            onPress={() => setVaultModalVisible(true)}
+            style={styles.inlineLinkBtn}
+            accessibilityRole="button"
+            accessibilityLabel="Manage vaults"
+          >
             <Text style={styles.manageLink}>Manage Vaults</Text>
           </TouchableOpacity>
         </View>
-        <TouchableOpacity style={styles.card} onPress={() => setVaultModalVisible(true)}>
+        <TouchableOpacity
+          style={styles.card}
+          onPress={() => setVaultModalVisible(true)}
+          accessibilityRole="button"
+          accessibilityLabel={`Active vault ${currentWorkspace?.name || 'Default Vault'}, role ${currentWorkspace?.role || 'unknown'}`}
+        >
           <View style={styles.row}>
             <View style={{ flex: 1 }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
@@ -249,11 +340,40 @@ export const SettingsScreen: React.FC = () => {
                 <Text style={styles.wsName}>{currentWorkspace?.name || 'Default Vault'}</Text>
               </View>
               <Text style={styles.wsSub}>
-                Role: {currentWorkspace?.role || 'OWNER'} • {wsSettings?.default_currency || currentWorkspace?.default_currency || 'USD'}
+                Role: {currentWorkspace?.role || 'UNKNOWN'} • {wsSettings?.default_currency || currentWorkspace?.default_currency || 'USD'}
               </Text>
             </View>
-            <ChevronRight color="#64748B" size={20} />
+            <ChevronRight color="#94A3B8" size={20} />
           </View>
+        </TouchableOpacity>
+      </View>
+
+      {/* Vault Tools: insurance replacement report */}
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle} accessibilityRole="header">VAULT REPORTS</Text>
+        <TouchableOpacity
+          testID="insurance-report-btn"
+          style={[styles.card, styles.row, isExportingReport && { opacity: 0.6 }]}
+          onPress={handleExportInsuranceReport}
+          disabled={isExportingReport}
+          accessibilityRole="button"
+          accessibilityLabel="Export insurance replacement report"
+          accessibilityState={{ disabled: isExportingReport, busy: isExportingReport }}
+        >
+          <View style={{ flex: 1, marginRight: 12 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+              <FileText color="#F59E0B" size={18} />
+              <Text style={styles.wsName}>Insurance Replacement Report</Text>
+            </View>
+            <Text style={styles.wsSub}>
+              Generate a PDF of every item with replacement values to share with your insurer.
+            </Text>
+          </View>
+          {isExportingReport ? (
+            <ActivityIndicator color="#F59E0B" />
+          ) : (
+            <ChevronRight color="#94A3B8" size={20} />
+          )}
         </TouchableOpacity>
       </View>
 
@@ -292,30 +412,36 @@ export const SettingsScreen: React.FC = () => {
                       </>
                     ) : (
                       <>
-                        <CircleAlert color="#64748B" size={14} />
+                        <CircleAlert color="#94A3B8" size={14} />
                         <Text style={styles.credNotConfigured}>Using Default Server AI</Text>
                       </>
                     )}
                   </View>
                 </View>
 
-                <View style={styles.credActions}>
-                  <TouchableOpacity
-                    style={styles.credEditBtn}
-                    testID={`edit-credential-${pKey}`}
-                    onPress={() => handleOpenEditKey(pKey)}
-                  >
-                    <Edit2 color="#94A3B8" size={16} />
-                  </TouchableOpacity>
-                  {isConfigured && (
+                {isOwner && (
+                  <View style={styles.credActions}>
                     <TouchableOpacity
-                      style={styles.credDeleteBtn}
-                      onPress={() => handleDeleteCredential(pKey)}
+                      style={styles.credEditBtn}
+                      testID={`edit-credential-${pKey}`}
+                      onPress={() => handleOpenEditKey(pKey)}
+                      accessibilityRole="button"
+                      accessibilityLabel={`Edit ${meta.name}`}
                     >
-                      <Trash2 color="#EF4444" size={16} />
+                      <Edit2 color="#94A3B8" size={16} />
                     </TouchableOpacity>
-                  )}
-                </View>
+                    {isConfigured && (
+                      <TouchableOpacity
+                        style={styles.credDeleteBtn}
+                        onPress={() => handleDeleteCredential(pKey)}
+                        accessibilityRole="button"
+                        accessibilityLabel={`Remove ${meta.name}`}
+                      >
+                        <Trash2 color="#EF4444" size={16} />
+                      </TouchableOpacity>
+                    )}
+                  </View>
+                )}
               </View>
             );
           })
@@ -327,6 +453,11 @@ export const SettingsScreen: React.FC = () => {
         <Text style={styles.sectionTitle}>VAULT PREFERENCES</Text>
         <View style={styles.card}>
           <Text style={styles.prefLabel}>Default Portfolio Currency</Text>
+          {!isOwner && (
+            <Text style={styles.prefDesc} testID="owner-only-note">
+              Only the vault owner can change vault preferences and AI keys.
+            </Text>
+          )}
           <View style={styles.currencyRow}>
             {['USD', 'EUR', 'GBP', 'CAD', 'AUD'].map((cur) => {
               const active = (wsSettings?.default_currency || currentWorkspace?.default_currency || 'USD') === cur;
@@ -335,6 +466,10 @@ export const SettingsScreen: React.FC = () => {
                   key={cur}
                   style={[styles.currencyPill, active && styles.currencyPillActive]}
                   onPress={() => handleUpdateCurrency(cur)}
+                  disabled={!isOwner}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Currency ${cur}`}
+                  accessibilityState={{ selected: active, disabled: !isOwner }}
                 >
                   <Text style={[styles.currencyText, active && styles.currencyTextActive]}>
                     {cur}
@@ -356,6 +491,10 @@ export const SettingsScreen: React.FC = () => {
             <Switch
               value={wsSettings?.auto_sort_enabled ?? true}
               onValueChange={handleToggleAutoSort}
+              disabled={!isOwner}
+              accessibilityRole="switch"
+              accessibilityLabel="Auto-sort collection"
+              accessibilityState={{ checked: wsSettings?.auto_sort_enabled ?? true, disabled: !isOwner }}
               trackColor={{ false: '#334155', true: '#F59E0B' }}
               thumbColor="#FFFFFF"
             />
@@ -368,50 +507,74 @@ export const SettingsScreen: React.FC = () => {
         <Text style={styles.sectionTitle}>LEGAL & PRIVACY</Text>
         <View style={styles.card}>
           <TouchableOpacity
-            style={styles.row}
+            style={[styles.row, styles.minTarget]}
             onPress={() => Linking.openURL('https://stackerstash.com/privacy')}
+            accessibilityRole="link"
+            accessibilityLabel="Privacy Policy"
           >
             <Text style={styles.wsName}>Privacy Policy</Text>
-            <ChevronRight color="#64748B" size={18} />
+            <ChevronRight color="#94A3B8" size={18} />
           </TouchableOpacity>
           <View style={styles.divider} />
           <TouchableOpacity
-            style={styles.row}
+            style={[styles.row, styles.minTarget]}
             onPress={() => Linking.openURL('https://stackerstash.com/terms')}
+            accessibilityRole="link"
+            accessibilityLabel="Terms of Service"
           >
             <Text style={styles.wsName}>Terms of Service</Text>
-            <ChevronRight color="#64748B" size={18} />
+            <ChevronRight color="#94A3B8" size={18} />
           </TouchableOpacity>
         </View>
       </View>
 
       {/* 6. Sign Out & Account Deletion */}
       <View style={styles.section}>
-        <TouchableOpacity style={styles.logoutButton} onPress={logout}>
+        <TouchableOpacity
+          style={styles.logoutButton}
+          onPress={logout}
+          accessibilityRole="button"
+          accessibilityLabel="Sign out"
+          testID="sign-out-btn"
+        >
           <LogOut color="#EF4444" size={18} style={{ marginRight: 8 }} />
           <Text style={styles.logoutText}>Sign Out</Text>
         </TouchableOpacity>
 
-        {isOwner && (
-          <TouchableOpacity
-            testID="open-delete-account-btn"
-            style={[styles.logoutButton, { marginTop: 10, borderColor: '#7F1D1D' }]}
-            onPress={() => {
-              setDeletePassword('');
-              setDeleteModalVisible(true);
-            }}
-          >
-            <Trash2 color="#EF4444" size={18} style={{ marginRight: 8 }} />
-            <Text style={styles.logoutText}>Delete Account Permanently</Text>
-          </TouchableOpacity>
-        )}
+        {/* Account deletion is a per-user action available to every role. */}
+        <TouchableOpacity
+          testID="open-delete-account-btn"
+          style={[styles.logoutButton, { marginTop: 10, borderColor: '#7F1D1D' }]}
+          onPress={() => {
+            setDeletePassword('');
+            setDeleteModalVisible(true);
+          }}
+          accessibilityRole="button"
+          accessibilityLabel="Delete account permanently"
+        >
+          <Trash2 color="#EF4444" size={18} style={{ marginRight: 8 }} />
+          <Text style={styles.logoutText}>Delete Account Permanently</Text>
+        </TouchableOpacity>
       </View>
 
       {/* Delete Account Modal */}
-      <Modal visible={deleteModalVisible} transparent animationType="slide">
-        <View style={styles.modalOverlay}>
-          <View style={styles.modalSheet}>
-            <Text style={[styles.modalTitle, { color: '#EF4444', marginBottom: 8 }]}>
+      <Modal
+        visible={deleteModalVisible}
+        transparent
+        animationType="slide"
+        onRequestClose={() => {
+          if (!isDeletingAccount) setDeleteModalVisible(false);
+        }}
+      >
+        <KeyboardAvoidingView
+          style={styles.modalOverlay}
+          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        >
+          <View style={[styles.modalSheet, { paddingBottom: Math.max(insets.bottom, 16) + 8 }]}>
+            <Text
+              style={[styles.modalTitle, { color: '#EF4444', marginBottom: 8 }]}
+              accessibilityRole="header"
+            >
               Delete Account Permanently
             </Text>
             <Text style={styles.modalSubtitle}>
@@ -421,32 +584,21 @@ export const SettingsScreen: React.FC = () => {
               testID="delete-account-password-input"
               style={styles.keyInput}
               placeholder="Current password"
-              placeholderTextColor="#64748B"
+              placeholderTextColor="#94A3B8"
               secureTextEntry
               value={deletePassword}
               onChangeText={setDeletePassword}
+              accessibilityLabel="Current password"
             />
             <View style={styles.modalBtnRow}>
               <TouchableOpacity
                 testID="confirm-delete-account-btn"
                 style={[styles.saveKeyBtn, { backgroundColor: '#EF4444' }]}
                 disabled={isDeletingAccount}
-                onPress={async () => {
-                  if (!deletePassword.trim()) {
-                    Alert.alert('Password Required', 'Please enter your current password.');
-                    return;
-                  }
-                  setIsDeletingAccount(true);
-                  try {
-                    await api.deleteAccount(deletePassword);
-                    setDeleteModalVisible(false);
-                    await logout();
-                  } catch (err: any) {
-                    Alert.alert('Deletion Failed', err?.message || 'Unable to delete account.');
-                  } finally {
-                    setIsDeletingAccount(false);
-                  }
-                }}
+                onPress={handleDeleteAccount}
+                accessibilityRole="button"
+                accessibilityLabel="Confirm account deletion"
+                accessibilityState={{ disabled: isDeletingAccount, busy: isDeletingAccount }}
               >
                 {isDeletingAccount ? (
                   <ActivityIndicator color="#FFFFFF" />
@@ -458,12 +610,14 @@ export const SettingsScreen: React.FC = () => {
                 style={styles.cancelKeyBtn}
                 onPress={() => setDeleteModalVisible(false)}
                 disabled={isDeletingAccount}
+                accessibilityRole="button"
+                accessibilityLabel="Cancel account deletion"
               >
                 <Text style={styles.cancelKeyText}>Cancel</Text>
               </TouchableOpacity>
             </View>
           </View>
-        </View>
+        </KeyboardAvoidingView>
       </Modal>
 
       {/* Vault Management Modal */}
@@ -473,9 +627,19 @@ export const SettingsScreen: React.FC = () => {
       />
 
       {/* API Key Entry Modal */}
-      <Modal visible={credentialModalVisible} transparent animationType="slide">
-        <View style={styles.modalOverlay}>
-          <View style={styles.modalSheet}>
+      <Modal
+        visible={credentialModalVisible}
+        transparent
+        animationType="slide"
+        onRequestClose={() => {
+          if (!isSavingKey) setCredentialModalVisible(false);
+        }}
+      >
+        <KeyboardAvoidingView
+          style={styles.modalOverlay}
+          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        >
+          <View style={[styles.modalSheet, { paddingBottom: Math.max(insets.bottom, 16) + 8 }]}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 8 }}>
               <Key color="#F59E0B" size={20} />
               <Text style={styles.modalTitle}>
@@ -490,7 +654,8 @@ export const SettingsScreen: React.FC = () => {
               testID="api-key-input"
               style={styles.keyInput}
               placeholder="Paste API key (e.g. sk-...)"
-              placeholderTextColor="#64748B"
+              placeholderTextColor="#94A3B8"
+              accessibilityLabel="API key"
               autoCapitalize="none"
               autoCorrect={false}
               secureTextEntry
@@ -504,6 +669,9 @@ export const SettingsScreen: React.FC = () => {
                 style={styles.saveKeyBtn}
                 onPress={handleSaveCredential}
                 disabled={isSavingKey}
+                accessibilityRole="button"
+                accessibilityLabel="Save API key"
+                accessibilityState={{ disabled: isSavingKey, busy: isSavingKey }}
               >
                 {isSavingKey ? (
                   <ActivityIndicator color="#0B0F19" />
@@ -515,12 +683,14 @@ export const SettingsScreen: React.FC = () => {
                 style={styles.cancelKeyBtn}
                 onPress={() => setCredentialModalVisible(false)}
                 disabled={isSavingKey}
+                accessibilityRole="button"
+                accessibilityLabel="Cancel API key entry"
               >
                 <Text style={styles.cancelKeyText}>Cancel</Text>
               </TouchableOpacity>
             </View>
           </View>
-        </View>
+        </KeyboardAvoidingView>
       </Modal>
     </ScrollView>
   );
@@ -551,13 +721,20 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 6,
   },
+  inlineLinkBtn: {
+    minHeight: 44,
+    justifyContent: 'center',
+  },
+  minTarget: {
+    minHeight: 44,
+  },
   manageLink: {
     color: '#F59E0B',
     fontSize: 12,
     fontWeight: '700',
   },
   sectionDesc: {
-    color: '#64748B',
+    color: '#94A3B8',
     fontSize: 12,
     lineHeight: 16,
     marginBottom: 12,
@@ -630,7 +807,7 @@ const styles = StyleSheet.create({
     marginBottom: 2,
   },
   credDesc: {
-    color: '#64748B',
+    color: '#94A3B8',
     fontSize: 11,
     lineHeight: 15,
     marginBottom: 6,
@@ -646,7 +823,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   credNotConfigured: {
-    color: '#64748B',
+    color: '#94A3B8',
     fontSize: 12,
   },
   credActions: {
@@ -655,12 +832,18 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   credEditBtn: {
-    padding: 8,
+    minWidth: 44,
+    minHeight: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
     backgroundColor: '#1E293B',
     borderRadius: 8,
   },
   credDeleteBtn: {
-    padding: 8,
+    minWidth: 44,
+    minHeight: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
     backgroundColor: '#7F1D1D30',
     borderRadius: 8,
   },
@@ -671,7 +854,7 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   prefDesc: {
-    color: '#64748B',
+    color: '#94A3B8',
     fontSize: 11,
     lineHeight: 15,
   },
@@ -682,7 +865,8 @@ const styles = StyleSheet.create({
   currencyPill: {
     backgroundColor: '#0B0F19',
     paddingHorizontal: 12,
-    paddingVertical: 6,
+    minHeight: 44,
+    justifyContent: 'center',
     borderRadius: 6,
     borderWidth: 1,
     borderColor: '#334155',
@@ -716,6 +900,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: 10,
     padding: 14,
+    minHeight: 48,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -766,7 +951,8 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#F59E0B',
     borderRadius: 8,
-    paddingVertical: 12,
+    minHeight: 48,
+    justifyContent: 'center',
     alignItems: 'center',
   },
   saveKeyText: {
@@ -778,7 +964,8 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#1E293B',
     borderRadius: 8,
-    paddingVertical: 12,
+    minHeight: 48,
+    justifyContent: 'center',
     alignItems: 'center',
   },
   cancelKeyText: {

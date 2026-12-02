@@ -9,10 +9,13 @@ import {
   Image,
   ActivityIndicator,
   RefreshControl,
+  Alert,
 } from 'react-native';
-import { useInfiniteQuery } from '@tanstack/react-query';
-import { api, CollectionItem, resolveMediaUrl } from '../../services/api';
+import { useInfiniteQuery, useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { api, CollectionItem, ContainerNode, resolveMediaUrl } from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
+import { useWorkspacePermissions } from '../../hooks/useWorkspacePermissions';
+import { ItemFormModal } from './ItemFormModal';
 import {
   Search,
   Plus,
@@ -22,12 +25,17 @@ import {
   Filter,
   FileSpreadsheet,
   Layers,
+  Archive,
 } from 'lucide-react-native';
 import { VaultManagementModal } from './VaultManagementModal';
 import { FilterModal, FilterCriteria } from './FilterModal';
 
 export const VaultHomeScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
   const { currentWorkspace } = useAuth();
+  const { canEdit } = useWorkspacePermissions();
+  const queryClient = useQueryClient();
+  const [createVisible, setCreateVisible] = useState(false);
+  const [createError, setCreateError] = useState<string | null>(null);
   const [search, setSearch] = useState('');
   const [debouncedQ, setDebouncedQ] = useState('');
   const [category, setCategory] = useState<string>('');
@@ -76,6 +84,27 @@ export const VaultHomeScreen: React.FC<{ navigation: any }> = ({ navigation }) =
       return { items: list, total: list.length, page: 1, page_size: list.length, has_next: false };
     },
     getNextPageParam: (lastPage) => (lastPage.has_next ? lastPage.page + 1 : undefined),
+  });
+
+  const { data: containers = [] } = useQuery<ContainerNode[]>({
+    queryKey: ['containers', currentWorkspace?.id],
+    queryFn: () => api.getContainers(),
+    enabled: Boolean(currentWorkspace?.id) && createVisible,
+  });
+
+  const createMutation = useMutation({
+    mutationFn: (payload: Partial<CollectionItem>) => api.createItem(payload),
+    onSuccess: (created) => {
+      setCreateVisible(false);
+      setCreateError(null);
+      queryClient.invalidateQueries({ queryKey: ['items'] });
+      queryClient.invalidateQueries({ queryKey: ['summary'] });
+      queryClient.invalidateQueries({ queryKey: ['containers'] });
+      if (created?.id) navigation.navigate('ItemDetail', { id: created.id });
+    },
+    onError: (err: any) => {
+      setCreateError(err?.message || 'Failed to create item.');
+    },
   });
 
   const rawItems = useMemo(
@@ -189,12 +218,15 @@ export const VaultHomeScreen: React.FC<{ navigation: any }> = ({ navigation }) =
       <TouchableOpacity
         style={styles.itemCard}
         onPress={() => navigation.navigate('ItemDetail', { id: item.id })}
+        accessibilityRole="button"
+        accessibilityLabel={`${itemName}${item.year ? `, ${item.year}` : ''}${itemValue ? `, value ${itemValue}` : ''}`}
+        accessibilityHint="Opens item details"
       >
         {photoUrl ? (
           <Image source={{ uri: photoUrl }} style={styles.thumbnail} resizeMode="contain" />
         ) : (
           <View style={styles.thumbnailPlaceholder}>
-            <Coins color="#64748B" size={24} />
+            <Coins color="#94A3B8" size={24} />
           </View>
         )}
 
@@ -230,6 +262,9 @@ export const VaultHomeScreen: React.FC<{ navigation: any }> = ({ navigation }) =
         <TouchableOpacity
           style={styles.vaultSwitcherBtn}
           onPress={() => setVaultModalVisible(true)}
+          accessibilityRole="button"
+          accessibilityLabel={`Switch vault, current vault ${currentWorkspace?.name || 'My Vault'}`}
+          testID="vault-switcher-btn"
         >
           <Layers color="#F59E0B" size={16} />
           <Text style={styles.vaultSwitcherText} numberOfLines={1}>
@@ -239,16 +274,50 @@ export const VaultHomeScreen: React.FC<{ navigation: any }> = ({ navigation }) =
         </TouchableOpacity>
 
         <View style={styles.topActions}>
+          {canEdit && (
+            <TouchableOpacity
+              style={styles.actionIconBtn}
+              onPress={() => {
+                setCreateError(null);
+                setCreateVisible(true);
+              }}
+              accessibilityRole="button"
+              accessibilityLabel="Add item manually"
+              testID="add-item-btn"
+            >
+              <Plus color="#F59E0B" size={18} />
+            </TouchableOpacity>
+          )}
+
           <TouchableOpacity
             style={styles.actionIconBtn}
-            onPress={() => navigation.navigate('ImportCsv')}
+            onPress={() => navigation.navigate('Containers')}
+            accessibilityRole="button"
+            accessibilityLabel="Storage containers"
+            testID="containers-btn"
           >
-            <FileSpreadsheet color="#94A3B8" size={18} />
+            <Archive color="#94A3B8" size={18} />
           </TouchableOpacity>
+
+          {canEdit && (
+            <TouchableOpacity
+              style={styles.actionIconBtn}
+              onPress={() => navigation.navigate('ImportCsv')}
+              accessibilityRole="button"
+              accessibilityLabel="Import items from CSV"
+              testID="import-csv-btn"
+            >
+              <FileSpreadsheet color="#94A3B8" size={18} />
+            </TouchableOpacity>
+          )}
 
           <TouchableOpacity
             style={[styles.actionIconBtn, activeFilterCount > 0 && styles.actionIconBtnActive]}
             onPress={() => setFilterModalVisible(true)}
+            accessibilityRole="button"
+            accessibilityLabel={
+              activeFilterCount > 0 ? `Filters, ${activeFilterCount} active` : 'Filters'
+            }
           >
             <Filter
               color={activeFilterCount > 0 ? '#F59E0B' : '#94A3B8'}
@@ -265,13 +334,15 @@ export const VaultHomeScreen: React.FC<{ navigation: any }> = ({ navigation }) =
 
       {/* Search Bar */}
       <View style={styles.searchContainer}>
-        <Search color="#64748B" size={18} style={styles.searchIcon} />
+        <Search color="#94A3B8" size={18} style={styles.searchIcon} />
         <TextInput
           style={styles.searchInput}
           placeholder="Search items by name, mint, year..."
-          placeholderTextColor="#64748B"
+          placeholderTextColor="#94A3B8"
           value={search}
           onChangeText={setSearch}
+          accessibilityLabel="Search items"
+          returnKeyType="search"
         />
       </View>
 
@@ -289,6 +360,9 @@ export const VaultHomeScreen: React.FC<{ navigation: any }> = ({ navigation }) =
                 category === c.value && styles.categoryPillActive,
               ]}
               onPress={() => setCategory(c.value)}
+              accessibilityRole="button"
+              accessibilityLabel={`Filter by ${c.label}`}
+              accessibilityState={{ selected: category === c.value }}
             >
               <Text
                 style={[
@@ -310,25 +384,25 @@ export const VaultHomeScreen: React.FC<{ navigation: any }> = ({ navigation }) =
         </View>
       ) : isError ? (
         <View style={styles.emptyContainer}>
-          <Text style={styles.emptyTitle}>Failed to load vault</Text>
+          <Text style={styles.emptyTitle} accessibilityRole="alert" accessibilityLiveRegion="polite">
+            Failed to load vault
+          </Text>
           <Text style={styles.emptySubtitle}>
             {error instanceof Error ? error.message : 'Please check your connection and try again.'}
           </Text>
           <TouchableOpacity
             onPress={() => refetch()}
-            style={{
-              marginTop: 12,
-              paddingHorizontal: 16,
-              paddingVertical: 10,
-              borderRadius: 10,
-              backgroundColor: '#F59E0B',
-            }}
+            style={styles.retryBtn}
+            accessibilityRole="button"
+            accessibilityLabel="Retry loading vault"
+            testID="vault-retry-btn"
           >
-            <Text style={{ color: '#0B0F19', fontWeight: '700' }}>Retry</Text>
+            <Text style={styles.retryText}>Retry</Text>
           </TouchableOpacity>
         </View>
       ) : (
         <FlatList
+          testID="vault-items-list"
           data={items}
           keyExtractor={(i) => i.id}
           renderItem={renderItem}
@@ -355,7 +429,9 @@ export const VaultHomeScreen: React.FC<{ navigation: any }> = ({ navigation }) =
               <Text style={styles.emptySubtitle}>
                 {search || activeFilterCount > 0
                   ? 'No items match your active search or filters.'
-                  : 'Use the Scan tab below or tap the CSV icon above to catalog your collection!'}
+                  : canEdit
+                    ? 'Use the Scan tab below, the + button, or the CSV icon above to catalog your collection!'
+                    : 'This vault is empty. You have view-only access.'}
               </Text>
             </View>
           }
@@ -367,6 +443,24 @@ export const VaultHomeScreen: React.FC<{ navigation: any }> = ({ navigation }) =
         visible={vaultModalVisible}
         onClose={() => setVaultModalVisible(false)}
       />
+
+      {canEdit && (
+        <ItemFormModal
+          visible={createVisible}
+          mode="create"
+          containers={containers}
+          submitting={createMutation.isPending}
+          errorMessage={createError}
+          onClose={() => setCreateVisible(false)}
+          onSubmit={(payload) => {
+            if (!canEdit) {
+              Alert.alert('View Only', 'You do not have permission to add items to this vault.');
+              return;
+            }
+            createMutation.mutate(payload);
+          }}
+        />
+      )}
 
       <FilterModal
         visible={filterModalVisible}
@@ -410,9 +504,9 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#1E293B',
     paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 20,
-    maxWidth: '65%',
+    minHeight: 44,
+    borderRadius: 22,
+    maxWidth: '50%',
   },
   vaultSwitcherText: {
     color: '#F8FAFC',
@@ -425,9 +519,9 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   actionIconBtn: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     backgroundColor: '#131B2E',
     borderWidth: 1,
     borderColor: '#1E293B',
@@ -473,7 +567,7 @@ const styles = StyleSheet.create({
   },
   searchInput: {
     flex: 1,
-    height: 40,
+    minHeight: 44,
     color: '#F8FAFC',
     fontSize: 14,
   },
@@ -483,8 +577,9 @@ const styles = StyleSheet.create({
   },
   categoryPill: {
     paddingHorizontal: 14,
-    paddingVertical: 6,
-    borderRadius: 16,
+    minHeight: 44,
+    justifyContent: 'center',
+    borderRadius: 22,
     backgroundColor: '#131B2E',
     marginRight: 8,
     borderWidth: 1,
@@ -595,9 +690,18 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   emptySubtitle: {
-    color: '#64748B',
+    color: '#94A3B8',
     fontSize: 13,
     textAlign: 'center',
     lineHeight: 18,
   },
+  retryBtn: {
+    marginTop: 12,
+    paddingHorizontal: 16,
+    minHeight: 44,
+    justifyContent: 'center',
+    borderRadius: 10,
+    backgroundColor: '#F59E0B',
+  },
+  retryText: { color: '#0B0F19', fontWeight: '700' },
 });

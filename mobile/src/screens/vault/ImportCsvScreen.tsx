@@ -10,6 +10,9 @@ import {
   Alert,
   Modal,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useWorkspacePermissions } from '../../hooks/useWorkspacePermissions';
+import { ViewOnlyNotice } from '../../components/ViewOnlyNotice';
 import * as DocumentPicker from 'expo-document-picker';
 import { useQueryClient } from '@tanstack/react-query';
 import {
@@ -74,8 +77,16 @@ const TARGET_FIELD_LABELS: Record<string, string> = {
   image_url: 'Image URL',
 };
 
-export const ImportCsvScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
+/** Fail-closed RBAC gate: only OWNER / EDITOR may import. */
+export const ImportCsvScreen: React.FC<{ navigation: any }> = (props) => {
+  const { canEdit } = useWorkspacePermissions();
+  if (!canEdit) return <ViewOnlyNotice message="Your role in this vault is Viewer. Ask the vault owner for Editor access to import items." />;
+  return <ImportCsvForm {...props} />;
+};
+
+const ImportCsvForm: React.FC<{ navigation: any }> = ({ navigation }) => {
   const queryClient = useQueryClient();
+  const insets = useSafeAreaInsets();
   const [selectedFile, setSelectedFile] = useState<{ uri: string; name: string } | null>(null);
   const [preview, setPreview] = useState<CsvImportPreview | null>(null);
   const [mapping, setMapping] = useState<Record<string, string>>({});
@@ -150,11 +161,15 @@ export const ImportCsvScreen: React.FC<{ navigation: any }> = ({ navigation }) =
   };
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+    <ScrollView
+      style={styles.container}
+      contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 40 }]}
+      keyboardShouldPersistTaps="handled"
+    >
       {/* Header Info */}
       <View style={styles.headerBox}>
         <FileSpreadsheet color="#F59E0B" size={32} />
-        <Text style={styles.headerTitle}>Import Collection CSV</Text>
+        <Text style={styles.headerTitle} accessibilityRole="header">Import Collection CSV</Text>
         <Text style={styles.headerSubtitle}>
           Import from CoinSnap, Numista, PCGS/NGC, or custom spreadsheets with auto-mapping.
         </Text>
@@ -166,7 +181,7 @@ export const ImportCsvScreen: React.FC<{ navigation: any }> = ({ navigation }) =
           {isLoadingPreview ? (
             <View style={styles.loadingBox}>
               <ActivityIndicator size="large" color="#F59E0B" />
-              <Text style={styles.loadingText}>Analyzing spreadsheet columns...</Text>
+              <Text style={styles.loadingText} accessibilityLiveRegion="polite">Analyzing spreadsheet columns...</Text>
             </View>
           ) : (
             <>
@@ -175,7 +190,12 @@ export const ImportCsvScreen: React.FC<{ navigation: any }> = ({ navigation }) =
               <Text style={styles.uploadDesc}>
                 Supports CoinSnap exports, Numista CSV, PCGS Registry, or any custom sheet.
               </Text>
-              <TouchableOpacity style={styles.pickButton} onPress={handlePickDocument}>
+              <TouchableOpacity
+                style={styles.pickButton}
+                onPress={handlePickDocument}
+                accessibilityRole="button"
+                accessibilityLabel="Select CSV document"
+              >
                 <Text style={styles.pickButtonText}>Select CSV Document</Text>
               </TouchableOpacity>
             </>
@@ -209,6 +229,9 @@ export const ImportCsvScreen: React.FC<{ navigation: any }> = ({ navigation }) =
             <Switch
               value={importPhotos}
               onValueChange={setImportPhotos}
+              accessibilityRole="switch"
+              accessibilityLabel="Download and archive photos"
+              accessibilityState={{ checked: importPhotos }}
               trackColor={{ false: '#334155', true: '#F59E0B' }}
               thumbColor="#FFFFFF"
             />
@@ -224,11 +247,15 @@ export const ImportCsvScreen: React.FC<{ navigation: any }> = ({ navigation }) =
                   key={hdr}
                   style={styles.mappingRow}
                   onPress={() => setActiveMappingHeader(hdr)}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Map column ${hdr}, currently ${
+                    currentTarget ? TARGET_FIELD_LABELS[currentTarget] || currentTarget : 'skipped'
+                  }`}
                 >
                   <View style={styles.mappingCol}>
                     <Text style={styles.csvHeaderName}>{hdr}</Text>
                   </View>
-                  <ArrowRight color="#64748B" size={16} />
+                  <ArrowRight color="#94A3B8" size={16} />
                   <View style={styles.mappingTargetCol}>
                     <Text
                       style={[
@@ -238,7 +265,7 @@ export const ImportCsvScreen: React.FC<{ navigation: any }> = ({ navigation }) =
                     >
                       {currentTarget ? TARGET_FIELD_LABELS[currentTarget] || currentTarget : 'Do Not Import (Skip)'}
                     </Text>
-                    <ChevronDown color="#64748B" size={14} />
+                    <ChevronDown color="#94A3B8" size={14} />
                   </View>
                 </TouchableOpacity>
               );
@@ -251,6 +278,9 @@ export const ImportCsvScreen: React.FC<{ navigation: any }> = ({ navigation }) =
               style={styles.importButton}
               onPress={handleExecuteImport}
               disabled={isImporting}
+              accessibilityRole="button"
+              accessibilityLabel={`Import ${preview.total_rows} collectibles`}
+              accessibilityState={{ disabled: isImporting, busy: isImporting }}
             >
               {isImporting ? (
                 <ActivityIndicator color="#0B0F19" />
@@ -268,6 +298,8 @@ export const ImportCsvScreen: React.FC<{ navigation: any }> = ({ navigation }) =
                 setSelectedFile(null);
               }}
               disabled={isImporting}
+              accessibilityRole="button"
+              accessibilityLabel="Choose a different file"
             >
               <Text style={styles.cancelButtonText}>Choose Different File</Text>
             </TouchableOpacity>
@@ -279,7 +311,7 @@ export const ImportCsvScreen: React.FC<{ navigation: any }> = ({ navigation }) =
       {result && (
         <View style={styles.resultCard}>
           <CheckCircle2 color="#10B981" size={48} style={{ marginBottom: 12 }} />
-          <Text style={styles.resultTitle}>Import Complete!</Text>
+          <Text style={styles.resultTitle} accessibilityRole="header" accessibilityLiveRegion="polite">Import Complete!</Text>
           <Text style={styles.resultSubtitle}>
             Successfully added {result.created_count} items into your vault.
           </Text>
@@ -309,6 +341,8 @@ export const ImportCsvScreen: React.FC<{ navigation: any }> = ({ navigation }) =
           <TouchableOpacity
             style={styles.doneButton}
             onPress={() => navigation.navigate('VaultHome')}
+            accessibilityRole="button"
+            accessibilityLabel="Go to my vault"
           >
             <Text style={styles.doneButtonText}>Go to My Vault</Text>
           </TouchableOpacity>
@@ -316,9 +350,14 @@ export const ImportCsvScreen: React.FC<{ navigation: any }> = ({ navigation }) =
       )}
 
       {/* Field Selection Modal */}
-      <Modal visible={!!activeMappingHeader} transparent animationType="slide">
+      <Modal
+        visible={!!activeMappingHeader}
+        transparent
+        animationType="slide"
+        onRequestClose={() => setActiveMappingHeader(null)}
+      >
         <View style={styles.modalOverlay}>
-          <View style={styles.modalSheet}>
+          <View style={[styles.modalSheet, { paddingBottom: Math.max(insets.bottom, 16) + 8 }]}>
             <Text style={styles.modalSheetTitle}>
               Map "{activeMappingHeader}" to:
             </Text>
@@ -326,6 +365,8 @@ export const ImportCsvScreen: React.FC<{ navigation: any }> = ({ navigation }) =
               <TouchableOpacity
                 style={styles.fieldOption}
                 onPress={() => handleFieldSelect(activeMappingHeader!, '')}
+                accessibilityRole="button"
+                accessibilityLabel="Do not import this column"
               >
                 <Text style={styles.fieldOptionSkip}>-- Do Not Import (Skip) --</Text>
               </TouchableOpacity>
@@ -334,6 +375,8 @@ export const ImportCsvScreen: React.FC<{ navigation: any }> = ({ navigation }) =
                   key={key}
                   style={styles.fieldOption}
                   onPress={() => handleFieldSelect(activeMappingHeader!, key)}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Map to ${label}`}
                 >
                   <Text style={styles.fieldOptionText}>{label}</Text>
                   <Text style={styles.fieldOptionKey}>{key}</Text>
@@ -343,6 +386,8 @@ export const ImportCsvScreen: React.FC<{ navigation: any }> = ({ navigation }) =
             <TouchableOpacity
               style={styles.modalCloseBtn}
               onPress={() => setActiveMappingHeader(null)}
+              accessibilityRole="button"
+              accessibilityLabel="Cancel column mapping"
             >
               <Text style={styles.modalCloseText}>Cancel</Text>
             </TouchableOpacity>
@@ -404,7 +449,7 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   uploadDesc: {
-    color: '#64748B',
+    color: '#94A3B8',
     fontSize: 13,
     textAlign: 'center',
     marginBottom: 20,
@@ -412,7 +457,8 @@ const styles = StyleSheet.create({
   },
   pickButton: {
     backgroundColor: '#F59E0B',
-    paddingVertical: 12,
+    minHeight: 48,
+    justifyContent: 'center',
     paddingHorizontal: 24,
     borderRadius: 8,
   },
@@ -478,7 +524,7 @@ const styles = StyleSheet.create({
     marginBottom: 2,
   },
   toggleDesc: {
-    color: '#64748B',
+    color: '#94A3B8',
     fontSize: 11,
     lineHeight: 15,
   },
@@ -497,6 +543,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: '#0B0F19',
     padding: 10,
+    minHeight: 48,
     borderRadius: 8,
     marginBottom: 6,
     borderWidth: 1,
@@ -525,7 +572,7 @@ const styles = StyleSheet.create({
     textAlign: 'right',
   },
   targetFieldNone: {
-    color: '#64748B',
+    color: '#94A3B8',
   },
   actionRow: {
     gap: 8,
@@ -606,7 +653,8 @@ const styles = StyleSheet.create({
   },
   doneButton: {
     backgroundColor: '#F59E0B',
-    paddingVertical: 14,
+    minHeight: 48,
+    justifyContent: 'center',
     paddingHorizontal: 28,
     borderRadius: 8,
     width: '100%',
@@ -639,7 +687,8 @@ const styles = StyleSheet.create({
   fieldOption: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    paddingVertical: 12,
+    minHeight: 48,
+    alignItems: 'center',
     borderBottomWidth: 1,
     borderBottomColor: '#1E293B',
   },
@@ -654,12 +703,13 @@ const styles = StyleSheet.create({
     fontWeight: '500',
   },
   fieldOptionKey: {
-    color: '#64748B',
+    color: '#94A3B8',
     fontSize: 12,
   },
   modalCloseBtn: {
     backgroundColor: '#1E293B',
-    paddingVertical: 12,
+    minHeight: 48,
+    justifyContent: 'center',
     borderRadius: 8,
     alignItems: 'center',
     marginTop: 12,

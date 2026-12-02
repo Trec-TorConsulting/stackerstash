@@ -3,6 +3,7 @@ from __future__ import annotations
 import csv
 import io
 import json
+import secrets
 import socket
 import time
 from decimal import Decimal
@@ -308,7 +309,7 @@ def test_a07_a08_a09_auth_integrity_and_secret_non_disclosure(api_client, user_a
 
 
 @pytest.mark.django_db
-def test_a10_ssrf_url_validation_redirect_and_stream_cap(api_client, user_a, monkeypatch):
+def test_a10_ssrf_url_validation_redirect_and_stream_cap(api_client, user_a, monkeypatch, settings):
     from apps.accounts.models import validate_ollama_url
 
     _, alice_ws, alice_token = user_a
@@ -340,13 +341,11 @@ def test_a10_ssrf_url_validation_redirect_and_stream_cap(api_client, user_a, mon
             validate_ollama_url(bad_ol)
 
     assert validate_ollama_url("https://ollama.example.com:11434/") == "https://ollama.example.com:11434"
-    from django.conf import settings as dj_settings
-
-    monkeypatch.setattr(dj_settings, "OLLAMA_ALLOWED_HOSTS", [])
+    settings.OLLAMA_ALLOWED_HOSTS = []
     with pytest.raises(ValueError):
         validate_ollama_url("http://127.0.0.1.:11434")
 
-    monkeypatch.setattr(dj_settings, "OLLAMA_ALLOWED_HOSTS", ["ollama.ollama.svc.cluster.local"])
+    settings.OLLAMA_ALLOWED_HOSTS = ["ollama.ollama.svc.cluster.local"]
     assert validate_ollama_url("http://ollama.ollama.svc.cluster.local:11434") == "http://ollama.ollama.svc.cluster.local:11434"
     assert (
         api_client.put(
@@ -525,3 +524,512 @@ def test_a10_pinned_ssrf_transport_and_cert_encoding(monkeypatch):
     assert lookup_pcgs_cert("../evil", "tok") is None
     assert lookup_psa_cert("123?admin=1", "tok") is None
     assert _normalize_candidate({"cert_number": "../../etc/passwd"})["cert_number"] == ""
+
+
+# ---------------------------------------------------------------------------
+# Expanded OWASP regression coverage (A01-A10): trusted-proxy rate limiting,
+# RBAC / X-Workspace-Id isolation, signed media expiry/traversal, XSS, EXIF
+# GPS stripping, real Stripe HMAC verification, CORS/CSRF/OpenAPI gating,
+# mass assignment, DNS-rebinding/TOCTOU SSRF, and `check --deploy` at WARNING.
+# ---------------------------------------------------------------------------
+
+
+def _json_body(payload) -> str:
+    return json.dumps(payload)
+
+
+@pytest.mark.django_db
+def test_a01_rbac_viewer_editor_and_workspace_header_isolation(
+    api_client, user_a, user_b, editor_user, viewer_user, global_admin
+):
+    _, alice_ws, alice_token = user_a
+    _, bob_ws, bob_token = user_b
+    _, _, editor_token = editor_user
+    _, _, viewer_token = viewer_user
+    _, _, admin_token = global_admin
+    item = CollectionItem.objects.create(workspace=alice_ws, title="Shared Eagle")
+
+    # VIEWER: read-only. Every write verb is a 403, never a silent success.
+    viewer_hdr = _headers(viewer_token, alice_ws.id)
+    assert api_client.get(f"/api/v1/catalog/items/{item.id}", **viewer_hdr).status_code == 200
+    assert (
+        api_client.post(
+            "/api/v1/catalog/items",
+            data=_json_body({"title": "Nope"}),
+            content_type="application/json",
+            **viewer_hdr,
+        ).status_code
+        == 403
+    )
+    assert (
+        api_client.patch(
+            f"/api/v1/catalog/items/{item.id}",
+            data=_json_body({"title": "Nope"}),
+            content_type="application/json",
+            **viewer_hdr,
+        ).status_code
+        == 403
+    )
+    assert api_client.delete(f"/api/v1/catalog/items/{item.id}", **viewer_hdr).status_code == 403
+
+    # EDITOR: can write items but cannot perform owner-only vault/credential administration.
+    editor_hdr = _headers(editor_token, alice_ws.id)
+    created = api_client.post(
+        "/api/v1/catalog/items",
+        data=_json_body({"title": "Editor Added"}),
+        content_type="application/json",
+        **editor_hdr,
+    )
+    assert created.status_code == 201
+    assert (
+        api_client.put(
+            "/api/v1/settings/credentials/GEMINI",
+            data=_json_body({"value": "AIzaEditorTriesToSetKey"}),
+            content_type="application/json",
+            **editor_hdr,
+        ).status_code
+        == 403
+    )
+    assert ProviderCredential.objects.filter(workspace=alice_ws).count() == 0
+
+    # X-Workspace-Id tampering: non-members, malformed IDs, and unknown vaults never leak data.
+    assert api_client.get("/api/v1/catalog/items", **_headers(bob_token, alice_ws.id)).status_code == 403
+    assert api_client.get("/api/v1/catalog/items", **_headers(bob_token, "not-a-uuid")).status_code == 400
+    assert (
+        api_client.get(
+            "/api/v1/catalog/items",
+            **_headers(bob_token, "00000000-0000-0000-0000-000000000000"),
+        ).status_code
+        == 403
+    )
+    # Alice cannot address Bob's vault either, and Bob's default vault never lists Alice's rows.
+    assert api_client.get("/api/v1/catalog/items", **_headers(alice_token, bob_ws.id)).status_code == 403
+    assert all(row["id"] != str(item.id) for row in api_client.get("/api/v1/catalog/items", **_headers(bob_token)).json())
+
+    # A Global Admin (staff API) is not an implicit member of other users' vaults.
+    assert api_client.get("/api/v1/admin/overview", **_headers(admin_token)).status_code == 200
+    assert (
+        api_client.get(f"/api/v1/catalog/items/{item.id}", **_headers(admin_token, alice_ws.id)).status_code == 403
+    )
+    # ...and regular users never reach the admin API.
+    assert api_client.get("/api/v1/admin/users", **_headers(viewer_token)).status_code == 403
+
+
+@pytest.mark.django_db
+def test_a01_signed_media_expiry_tampering_and_traversal(api_client, user_a, settings):
+    from config.media_signing import _compute_signature, build_signed_media_url
+
+    _, alice_ws, _ = user_a
+    media_root = Path(settings.MEDIA_ROOT)
+    rel = f"workspaces/{alice_ws.id}/items/abc/coin.jpg"
+    target = media_root / rel
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(b"imgdata")
+    (media_root / "outside-secret.txt").write_bytes(b"top secret")
+
+    good = build_signed_media_url(rel)
+    assert good.startswith("/media/s/")
+    assert api_client.get(good).status_code == 200
+
+    _, _, _, exp, sig, _tail = good.split("/", 5)
+
+    # Expired signature (valid HMAC, but exp is in the past) -> 403
+    past_exp = int(time.time()) - 7200
+    expired_sig = _compute_signature(past_exp, rel, version=alice_ws.media_key_version)
+    assert api_client.get(f"/media/s/{past_exp}/{expired_sig}/{rel}").status_code == 403
+
+    # Tampered signature / path swap / signature re-used for a different file -> 403
+    assert api_client.get(f"/media/s/{exp}/{'0' * 32}/{rel}").status_code == 403
+    other_rel = f"workspaces/{alice_ws.id}/items/abc/other.jpg"
+    (media_root / other_rel).write_bytes(b"other")
+    assert api_client.get(f"/media/s/{exp}/{sig}/{other_rel}").status_code == 403
+
+    # Legacy unsigned and query-string signatures are no longer accepted.
+    assert api_client.get(f"/media/{rel}").status_code == 403
+    assert api_client.get(f"/media/{rel}?exp={exp}&sig={sig}").status_code == 403
+
+    # Path traversal (plain, encoded, backslash, absolute) never escapes MEDIA_ROOT.
+    for evil in (
+        f"/media/s/{exp}/{sig}/../outside-secret.txt",
+        f"/media/s/{exp}/{sig}/workspaces/..%2f..%2foutside-secret.txt",
+        f"/media/s/{exp}/{sig}/..%5coutside-secret.txt",
+        "/media/../outside-secret.txt",
+        f"/media/s/{exp}/{sig}//etc/passwd",
+    ):
+        resp = api_client.get(evil)
+        assert resp.status_code in {403, 404}, evil
+        assert b"top secret" not in resp.content
+
+    # Signature for a non-existent workspace id is rejected without disclosing existence.
+    ghost = "workspaces/11111111-1111-1111-1111-111111111111/items/x/a.jpg"
+    assert api_client.get(f"/media/s/{exp}/{sig}/{ghost}").status_code == 404
+
+
+@pytest.mark.django_db
+def test_a04_rate_limit_not_spoofable_via_x_forwarded_for(api_client, settings):
+    from django.test import RequestFactory
+
+    from apps.accounts.auth import get_client_ip
+
+    rf = RequestFactory()
+
+    # Direct (untrusted) peer: X-Forwarded-For is ignored entirely.
+    req = rf.get("/", REMOTE_ADDR="198.51.100.7", HTTP_X_FORWARDED_FOR="1.2.3.4")
+    assert get_client_ip(req) == "198.51.100.7"
+
+    # Trusted proxy: the right-most *untrusted* hop is the client; attacker-supplied left hops are ignored.
+    req = rf.get("/", REMOTE_ADDR="10.1.2.3", HTTP_X_FORWARDED_FOR="6.6.6.6, 203.0.113.9, 10.0.0.5")
+    assert get_client_ip(req) == "203.0.113.9"
+    req = rf.get("/", REMOTE_ADDR="10.1.2.3", HTTP_X_FORWARDED_FOR="garbage, 10.0.0.9")
+    assert get_client_ip(req) == "garbage"
+    req = rf.get("/", REMOTE_ADDR="10.1.2.3")
+    assert get_client_ip(req) == "10.1.2.3"
+    assert get_client_ip(rf.get("/", REMOTE_ADDR="")) == "unknown"
+
+    # End to end: an untrusted peer rotating XFF values cannot dodge the per-IP bucket.
+    settings.AUTH_RATE_LIMIT_MAX_ATTEMPTS = 3
+    statuses = []
+    for i in range(5):
+        statuses.append(
+            api_client.post(
+                "/api/v1/auth/login",
+                data=_json_body({"email": f"rotating{i}@example.com", "password": "WrongPassword123!"}),
+                content_type="application/json",
+                REMOTE_ADDR="198.51.100.77",
+                HTTP_X_FORWARDED_FOR=f"203.0.113.{i}",
+            ).status_code
+        )
+    assert statuses[:3] == [401, 401, 401]
+    assert statuses[3:] == [429, 429]
+
+    # A single account being hammered from many IPs is throttled by the account bucket.
+    statuses = []
+    for i in range(5):
+        statuses.append(
+            api_client.post(
+                "/api/v1/auth/login",
+                data=_json_body({"email": "victim@example.com", "password": "WrongPassword123!"}),
+                content_type="application/json",
+                REMOTE_ADDR=f"198.51.100.{100 + i}",
+            ).status_code
+        )
+    assert statuses[:3] == [401, 401, 401]
+    assert 429 in statuses[3:]
+
+
+@pytest.mark.django_db
+def test_a05_check_deploy_fail_level_warning(settings, monkeypatch):
+    from django.core import checks
+    from django.core.management.base import SystemCheckError
+
+    settings.DEBUG = False
+    settings.SECRET_KEY = secrets.token_urlsafe(50)
+    settings.ALLOWED_HOSTS = ["stackerstash.com"]
+    settings.SECURE_HSTS_SECONDS = 31536000
+    settings.SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+    settings.SECURE_HSTS_PRELOAD = True
+    settings.SECURE_SSL_REDIRECT = True
+    settings.SESSION_COOKIE_SECURE = True
+    settings.CSRF_COOKIE_SECURE = True
+    settings.SECURE_CONTENT_TYPE_NOSNIFF = True
+    settings.X_FRAME_OPTIONS = "DENY"
+    call_command("check", deploy=True, fail_level="WARNING")
+
+    # Regressions must flip the gate: weak SECRET_KEY / missing HTTPS cookies fail at WARNING level.
+    settings.SECRET_KEY = "short"
+    with pytest.raises(SystemCheckError):
+        call_command("check", deploy=True, fail_level="WARNING")
+    settings.SECRET_KEY = secrets.token_urlsafe(50)
+    settings.SESSION_COOKIE_SECURE = False
+    with pytest.raises(SystemCheckError):
+        call_command("check", deploy=True, fail_level="WARNING")
+    assert checks.WARNING == 30
+
+
+@pytest.mark.django_db
+def test_a03_xss_payloads_are_stored_inertly_and_served_as_json(api_client, user_a):
+    _, alice_ws, alice_token = user_a
+    xss = "<script>alert(1)</script>"
+    created = api_client.post(
+        "/api/v1/catalog/items",
+        data=_json_body({"title": xss, "notes": '"><img src=x onerror=alert(1)>'}),
+        content_type="application/json",
+        **_headers(alice_token, alice_ws.id),
+    )
+    assert created.status_code == 201
+    item_id = created.json()["id"]
+    resp = api_client.get(f"/api/v1/catalog/items/{item_id}", **_headers(alice_token, alice_ws.id))
+    assert resp.status_code == 200
+    # Data round-trips verbatim as a JSON string (clients render as text) and is never served as HTML.
+    assert resp["Content-Type"].startswith("application/json")
+    assert resp["X-Content-Type-Options"] == "nosniff"
+    assert resp["Content-Security-Policy"] == "default-src 'none'; frame-ancestors 'none'"
+    assert resp["Cache-Control"] == "no-store"
+    assert resp.json()["title"] == xss
+    assert "text/html" not in resp["Content-Type"]
+
+    csv_resp = api_client.get("/api/v1/catalog/items/export/csv", **_headers(alice_token, alice_ws.id))
+    assert csv_resp["Content-Type"].startswith("text/csv")
+    assert csv_resp["X-Content-Type-Options"] == "nosniff"
+
+
+@pytest.mark.django_db
+def test_a04_exif_gps_metadata_stripped_from_uploaded_photos(api_client, user_a, settings):
+    from PIL import Image
+
+    _, alice_ws, alice_token = user_a
+    item = CollectionItem.objects.create(workspace=alice_ws, title="Geo Coin", category="COIN")
+
+    exif = Image.Exif()
+    exif[0x010F] = "SecretCam"  # Make
+    exif[0x0131] = "AI Generator 1.0"  # Software (does not block upload)
+    gps = {1: "N", 2: (40.0, 26.0, 46.0), 3: "W", 4: (79.0, 58.0, 56.0)}
+    exif[0x8825] = gps
+    img = Image.new("RGB", (640, 640), (120, 90, 60))
+    for x in range(0, 640, 8):
+        for y in range(0, 640, 8):
+            img.putpixel((x, y), ((x * 3) % 255, (y * 5) % 255, ((x + y) * 7) % 255))
+    buf = io.BytesIO()
+    img.save(buf, format="JPEG", exif=exif)
+    raw = buf.getvalue()
+    assert b"Exif" in raw and Image.open(io.BytesIO(raw)).getexif().get_ifd(0x8825)
+
+    resp = api_client.post(
+        f"/api/v1/catalog/items/{item.id}/photos",
+        data={"label": "OBVERSE", "file": SimpleUploadedFile("geo.jpg", raw, content_type="image/jpeg")},
+        **_headers(alice_token, alice_ws.id),
+    )
+    assert resp.status_code == 201, resp.content
+
+    photo = ItemPhoto.objects.get(item=item)
+    for field in (photo.image, photo.thumbnail):
+        if not field:
+            continue
+        with field.storage.open(field.name, "rb") as fh:
+            stored = fh.read()
+        assert b"SecretCam" not in stored and b"Exif" not in stored and b"GPS" not in stored
+        opened = Image.open(io.BytesIO(stored))
+        assert not opened.getexif().get_ifd(0x8825)
+        assert not opened.getexif()
+        assert "exif" not in opened.info and "icc_profile" not in opened.info
+
+
+@pytest.mark.django_db
+def test_a08_stripe_webhook_real_hmac_verification(api_client, user_a, settings):
+    import hashlib
+    import hmac as _hmac
+
+    alice, _, _ = user_a
+    settings.STRIPE_WEBHOOK_SECRET = "whsec_real_hmac_secret"
+    AccountSubscription.objects.update_or_create(user=alice, defaults={"tier": PlanTier.FREE})
+
+    body = json.dumps(
+        {
+            "id": "evt_owasp_1",
+            "object": "event",
+            "type": "checkout.session.completed",
+            "created": int(time.time()),
+            "data": {
+                "object": {
+                    "id": "cs_test_1",
+                    "object": "checkout.session",
+                    "payment_status": "paid",
+                    "customer": "cus_1",
+                    "subscription": "sub_1",
+                    "metadata": {"user_id": str(alice.id), "tier": "PLUS"},
+                }
+            },
+        }
+    ).encode()
+
+    def sign(payload: bytes, secret: str, ts: int | None = None) -> str:
+        ts = int(time.time()) if ts is None else ts
+        digest = _hmac.new(secret.encode(), f"{ts}.".encode() + payload, hashlib.sha256).hexdigest()
+        return f"t={ts},v1={digest}"
+
+    def post(payload: bytes, sig: str | None):
+        extra = {"HTTP_STRIPE_SIGNATURE": sig} if sig is not None else {}
+        return api_client.post("/api/v1/billing/webhook", data=payload, content_type="application/json", **extra)
+
+    # Missing / forged / wrong-secret / tampered-body / replayed-stale signatures are all rejected.
+    assert post(body, None).status_code == 400
+    assert post(body, "t=1,v1=deadbeef").status_code == 400
+    assert post(body, sign(body, "whsec_wrong")).status_code == 400
+    assert post(body + b" ", sign(body, settings.STRIPE_WEBHOOK_SECRET)).status_code == 400
+    assert post(body, sign(body, settings.STRIPE_WEBHOOK_SECRET, ts=int(time.time()) - 3600)).status_code == 400
+    assert AccountSubscription.objects.get(user=alice).tier == PlanTier.FREE
+
+    # Valid signature is accepted exactly once (idempotent replay).
+    good_sig = sign(body, settings.STRIPE_WEBHOOK_SECRET)
+    assert post(body, good_sig).status_code == 200
+    assert AccountSubscription.objects.get(user=alice).tier == PlanTier.PLUS
+    replay = post(body, good_sig)
+    assert replay.status_code == 200 and replay.json().get("duplicate") is True
+
+    # An unconfigured secret fails closed.
+    settings.STRIPE_WEBHOOK_SECRET = ""
+    assert post(body, good_sig).status_code == 503
+
+
+def test_a05_cors_csrf_and_openapi_gating(api_client, settings):
+    from django.test import Client
+
+    # CORS: only configured origins are echoed; credentials allowed only for them.
+    allowed = settings.CORS_ALLOWED_ORIGINS[0]
+    ok = api_client.get("/healthz", HTTP_ORIGIN=allowed)
+    assert ok.get("Access-Control-Allow-Origin") == allowed
+    assert ok.get("Access-Control-Allow-Credentials") == "true"
+    evil = api_client.get("/healthz", HTTP_ORIGIN="https://evil.example")
+    assert evil.get("Access-Control-Allow-Origin") is None
+    preflight = api_client.options(
+        "/api/v1/catalog/items",
+        HTTP_ORIGIN="https://evil.example",
+        HTTP_ACCESS_CONTROL_REQUEST_METHOD="POST",
+        HTTP_ACCESS_CONTROL_REQUEST_HEADERS="authorization,x-workspace-id",
+    )
+    assert preflight.get("Access-Control-Allow-Origin") is None
+    assert "x-workspace-id" in settings.CORS_ALLOW_HEADERS
+    assert not any("*" in o for o in [*settings.CORS_ALLOWED_ORIGINS, *settings.CSRF_TRUSTED_ORIGINS])
+
+    # CSRF: session-cookie surfaces (Django admin) enforce CSRF tokens; cookies are hardened.
+    strict = Client(enforce_csrf_checks=True)
+    assert strict.post("/super-admin/login/", {"username": "x", "password": "y"}).status_code == 403
+    assert settings.CSRF_COOKIE_HTTPONLY is True
+    assert settings.SESSION_COOKIE_HTTPONLY is True
+    assert settings.SESSION_COOKIE_SAMESITE == "Strict"
+    assert settings.X_FRAME_OPTIONS == "DENY"
+
+
+
+def test_a05_openapi_docs_are_gated_in_production(api_client, settings):
+    from django.http import HttpResponse
+    from django.test import RequestFactory
+
+    from config.api import api_security_headers_middleware
+
+    rf = RequestFactory()
+    mw = api_security_headers_middleware(lambda request: HttpResponse("schema"))
+
+    # OpenAPI/Swagger are reachable in DEBUG only and 404 in production (before reaching the router).
+    settings.DEBUG = False
+    for path in ("/api/v1/openapi.json", "/api/v1/docs", "/api/v1/docs/"):
+        assert mw(rf.get(path)).status_code == 404
+        assert api_client.get(path).status_code == 404
+    prod_api = mw(rf.get("/api/v1/catalog/items"))
+    assert prod_api["Cache-Control"] == "no-store"
+    assert prod_api["Content-Security-Policy"] == "default-src 'none'; frame-ancestors 'none'"
+
+    settings.DEBUG = True
+    assert mw(rf.get("/api/v1/openapi.json")).status_code == 200
+    swagger = mw(rf.get("/api/v1/docs"))
+    assert swagger.status_code == 200 and "Content-Security-Policy" not in swagger
+
+
+@pytest.mark.django_db
+def test_a04_mass_assignment_is_ignored(api_client, user_a, user_b):
+    alice, alice_ws, alice_token = user_a
+    _, bob_ws, _ = user_b
+    hdr = _headers(alice_token, alice_ws.id)
+
+    created = api_client.post(
+        "/api/v1/catalog/items",
+        data=_json_body(
+            {
+                "title": "Mass Assign",
+                "workspace_id": str(bob_ws.id),
+                "workspace": str(bob_ws.id),
+                "id": "00000000-0000-0000-0000-000000000001",
+                "created_at": "1999-01-01T00:00:00Z",
+                "is_staff": True,
+            }
+        ),
+        content_type="application/json",
+        **hdr,
+    )
+    assert created.status_code == 201
+    item = CollectionItem.objects.get(title="Mass Assign")
+    assert item.workspace_id == alice_ws.id
+    assert str(item.id) != "00000000-0000-0000-0000-000000000001"
+    assert item.created_at.year >= 2024
+
+    patched = api_client.patch(
+        f"/api/v1/catalog/items/{item.id}",
+        data=_json_body({"workspace_id": str(bob_ws.id), "title": "Renamed", "id": "00000000-0000-0000-0000-000000000002"}),
+        content_type="application/json",
+        **hdr,
+    )
+    assert patched.status_code == 200
+    item.refresh_from_db()
+    assert item.workspace_id == alice_ws.id and item.title == "Renamed"
+
+    # Registration cannot self-grant staff/superuser/active flags or custom workspace ownership.
+    reg = api_client.post(
+        "/api/v1/auth/register",
+        data=_json_body(
+            {
+                "email": "mallory@example.com",
+                "password": "StrongPassword123!",
+                "is_staff": True,
+                "is_superuser": True,
+                "token_version": 99,
+            }
+        ),
+        content_type="application/json",
+    )
+    assert reg.status_code in {200, 201}
+    from apps.accounts.models import User
+
+    mallory = User.objects.get(email="mallory@example.com")
+    assert not mallory.is_staff and not mallory.is_superuser
+    assert api_client.get("/api/v1/admin/overview", **_headers(reg.json()["access_token"])).status_code == 403
+
+
+@pytest.mark.django_db
+def test_a10_dns_rebinding_toctou_and_ipv6_ssrf(monkeypatch):
+    import httpcore
+
+    from config.safe_http import (
+        PinnedSSRFSafeBackend,
+        SSRFBlockedError,
+        is_global_ip,
+        validate_and_resolve_host,
+    )
+
+    # IPv6 loopback / link-local / ULA / mapped-metadata / 6to4 hostnames never validate.
+    for ip in ("::1", "fe80::1", "fd00:ec2::254", "::ffff:127.0.0.1", "::ffff:169.254.169.254", "fc00::1"):
+        assert is_global_ip(ip) is False
+
+    def v6_only(host, port, *a, **kw):
+        return [(socket.AF_INET6, socket.SOCK_STREAM, 6, "", ("::1", port, 0, 0))]
+
+    monkeypatch.setattr("config.safe_http.socket.getaddrinfo", v6_only)
+    with pytest.raises(SSRFBlockedError):
+        validate_and_resolve_host("ipv6-loop.example.com", 443)
+
+    # TOCTOU: the hostname resolves to a public IP at validation time and a private IP at connect time.
+    answers = iter(
+        [
+            [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("93.184.215.14", 443))],
+            [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("169.254.169.254", 443))],
+        ]
+    )
+    monkeypatch.setattr("config.safe_http.socket.getaddrinfo", lambda *a, **kw: next(answers))
+    assert validate_and_resolve_host("rebind.example.com", 443) == "93.184.215.14"
+    connected: list[str] = []
+    monkeypatch.setattr(
+        httpcore.SyncBackend, "connect_tcp", lambda self, host, port, **kw: connected.append(host) or "stream"
+    )
+    with pytest.raises(httpcore.ConnectError):
+        PinnedSSRFSafeBackend(allowed_ports={443}).connect_tcp("rebind.example.com", 443)
+    assert connected == []  # The socket to the metadata IP was never opened.
+
+    # A mixed public+private answer set is rejected wholesale (no "pick the public one" bypass).
+    monkeypatch.setattr(
+        "config.safe_http.socket.getaddrinfo",
+        lambda host, port, *a, **kw: [
+            (socket.AF_INET, socket.SOCK_STREAM, 6, "", ("93.184.215.14", port)),
+            (socket.AF_INET, socket.SOCK_STREAM, 6, "", ("10.0.0.5", port)),
+        ],
+    )
+    with pytest.raises(SSRFBlockedError):
+        validate_and_resolve_host("mixed.example.com", 443)

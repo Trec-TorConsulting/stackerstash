@@ -3,6 +3,88 @@ export const BRAND_DOMAIN = "stackerstash.com";
 export const SITE_ORIGIN = "https://stackerstash.com";
 export const GITHUB_REPO_URL = "https://github.com/Trec-TorConsulting/stackerstash";
 export const SUPPORT_EMAIL = "support@stackerstash.com";
+export const GITHUB_RELEASES_URL = `${GITHUB_REPO_URL}/releases`;
+export const GITHUB_MOBILE_URL = `${GITHUB_REPO_URL}/tree/main/mobile`;
+export const DEDICATED_INQUIRY_MAILTO = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(
+  "Dedicated Server inquiry",
+)}&body=${encodeURIComponent(
+  "Hi Stacker Stash team,\n\nI'm interested in the Dedicated Server tier ($99.99/mo).\n\nOrganization / use case:\nExpected vaults & items:\nPreferred subdomain:\n",
+)}`;
+export const NEWSLETTER_MAILTO = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(
+  "Subscribe me to Stacker Stash product updates",
+)}&body=${encodeURIComponent(
+  "Please add this address to the Stacker Stash changelog / product updates list.",
+)}`;
+
+/** Contracting / data-controller identity for Privacy Policy & Terms of Service. */
+export const LEGAL_ENTITY_NAME = "Tor Consulting LLC";
+export const LEGAL_ENTITY_DBA = "Stacker Stash";
+export const LEGAL_EFFECTIVE_DATE = "2026-12-02";
+export const LEGAL_POLICY_VERSION = "2026.12.02";
+export const PRIVACY_EMAIL = "privacy@stackerstash.com";
+export const SECURITY_EMAIL = "security@stackerstash.com";
+export const LEGAL_GOVERNING_LAW = "State of Delaware, United States";
+export const LEGAL_VENUE = "state and federal courts located in Delaware";
+
+export interface SubProcessor {
+  id: string;
+  name: string;
+  category: "Infrastructure" | "Billing" | "Email" | "AI" | "Market Data";
+  purpose: string;
+  location: string;
+  optional: boolean;
+}
+
+export const SUBPROCESSORS: SubProcessor[] = [
+  {
+    id: "homelab-hosting",
+    name: "Stacker Stash production hosting (HomeLab K3s)",
+    category: "Infrastructure",
+    purpose: "Application hosting, PostgreSQL, Redis, object/media storage, and backups for the hosted SaaS",
+    location: "United States",
+    optional: false,
+  },
+  {
+    id: "stripe",
+    name: "Stripe, Inc.",
+    category: "Billing",
+    purpose: "Subscription checkout, invoicing, payment processing, and customer portal for paid tiers",
+    location: "United States / global",
+    optional: false,
+  },
+  {
+    id: "transactional-email",
+    name: "Transactional email provider",
+    category: "Email",
+    purpose: "Account verification, invitations, billing receipts, and operational notifications",
+    location: "United States / EU (provider-dependent)",
+    optional: false,
+  },
+  {
+    id: "google-gemini",
+    name: "Google Gemini (Generative AI)",
+    category: "AI",
+    purpose: "Optional cloud vision/identification when the vault owner enables Gemini BYOK or platform defaults",
+    location: "United States / global",
+    optional: true,
+  },
+  {
+    id: "openrouter-groq",
+    name: "OpenRouter / Groq (optional LLM gateways)",
+    category: "AI",
+    purpose: "Optional text/vision inference when configured via BYOK",
+    location: "United States / global",
+    optional: true,
+  },
+  {
+    id: "market-apis",
+    name: "Market & grading APIs (PCGS, Greysheet, Numista, PriceCharting, PSA, TCGplayer, Collectr, etc.)",
+    category: "Market Data",
+    purpose: "Optional appraisal comps, population, and spot/market lookups via owner BYOK credentials",
+    location: "United States / global",
+    optional: true,
+  },
+];
 
 export interface AssetCategory {
   id: string;
@@ -55,17 +137,52 @@ export interface SecurityHighlight {
 }
 
 export const GRADING_SERVICES = {
-  numismatic: ["PCGS", "NGC", "PMG", "PCGS Banknote", "CACG", "ANACS"],
+  numismatic: ["PCGS", "NGC", "PMG", "PCGS Banknote", "CACG", "CAC", "ANACS", "ICG"],
   cards: ["PSA", "BGS", "CGC", "SGC", "TAG"],
 };
 
+export const GRADING_SERVICES_COUNT = GRADING_SERVICES.numismatic.length + GRADING_SERVICES.cards.length;
+
+export interface NativeAppPlatform {
+  id: "ios" | "android" | "pwa";
+  label: string;
+  badge: string;
+  detail: string;
+}
+
+/** Native React Native / Expo clients (`mobile/`) shipped alongside the installable Web PWA. */
+export const NATIVE_APP_PLATFORMS: NativeAppPlatform[] = [
+  {
+    id: "ios",
+    label: "Native iOS App",
+    badge: "React Native / Expo",
+    detail:
+      "Native camera viewfinder with haptics, Keychain-backed sessions, guided front/back intake, and full vault & portfolio dashboard.",
+  },
+  {
+    id: "android",
+    label: "Native Android App",
+    badge: "React Native / Expo",
+    detail:
+      "Same codebase and API as iOS with Keystore-backed sessions, torch controls, multi-vault switching, and live spot prices.",
+  },
+  {
+    id: "pwa",
+    label: "Installable Web PWA",
+    badge: "Offline Coin-Show Mode",
+    detail:
+      "Install from any browser with Workbox caching and IndexedDB snapshots for low-signal convention halls.",
+  },
+];
+
 export const ASSET_PILLS = [
+  "Native iOS & Android Apps + Web PWA",
   "US & World Coins (incl. Ancient)",
   "Paper Banknotes",
   "Goldbacks (1/4–100)",
   "Gold, Silver, Platinum, Palladium & Copper Bars/Rounds",
   "Trading & Collectible Cards",
-  "PCGS / NGC / PMG / CACG / ANACS Slabs",
+  "PCGS / NGC / PMG / CACG / CAC / ANACS / ICG Slabs",
   "PSA / BGS / CGC / SGC / TAG Card Slabs",
 ];
 
@@ -183,11 +300,12 @@ export const FEATURE_PILLARS: FeaturePillar[] = [
   },
   {
     id: "offline-security-ops",
-    title: "Offline Coin-Show PWA, Exports & Ops",
+    title: "Native Apps, Offline PWA, Exports & Ops",
     badge: "Enterprise Ready",
     summary:
-      "Take your vault to coin shows offline with PWA caching, print insurance reports, export clean CSV/JSON, and manage via Global Admin.",
+      "Take your vault to coin shows with native iOS & Android apps or the offline PWA, print insurance reports, export clean CSV/JSON, and manage via Global Admin.",
     bullets: [
+      "Native iOS & Android apps (React Native / Expo) alongside the installable Web PWA",
       "IndexedDB offline item & valuation snapshots for low-signal halls",
       "CSV formula-injection protection and print-ready insurance sheets",
       "Global Operator Admin portal for user tiers and dedicated hosting",
@@ -209,7 +327,7 @@ export const SHOWCASE_TABS: ShowcaseTab[] = [
     ],
     metrics: [
       { label: "Identification Stages", value: "OCR -> Catalog -> Vision" },
-      { label: "Grading Services", value: "11 Numismatic + Card" },
+      { label: "Grading Services", value: `${GRADING_SERVICES_COUNT} Numismatic + Card` },
       { label: "Bulk Workflow", value: "Fast Bulk Pairing" },
     ],
   },
@@ -244,7 +362,7 @@ export const SHOWCASE_TABS: ShowcaseTab[] = [
     metrics: [
       { label: "RBAC Roles", value: "Owner / Editor / Viewer" },
       { label: "Key Storage", value: "Fernet Encrypted BYOK" },
-      { label: "Offline Support", value: "Installable PWA Cache" },
+      { label: "Platforms", value: "iOS + Android + Web PWA" },
     ],
   },
 ];
@@ -340,6 +458,12 @@ export const FAQ_ITEMS: FaqItem[] = [
     question: "Can I use Stacker Stash offline at coin shows or card conventions?",
     answer:
       "Yes. Stacker Stash is an installable Progressive Web App (PWA) backed by Workbox caching and IndexedDB snapshots so you can inspect your holdings, valuations, and photos even in low-signal convention halls.",
+  },
+  {
+    id: "mobile-apps",
+    question: "Is there a native iOS or Android app?",
+    answer:
+      "Yes. A native React Native / Expo client for iOS and Android (source in the mobile/ directory on GitHub) shares the same API, multi-vault switching, and BYOK settings as the web app, with a native camera viewfinder, haptics, and Keychain/Keystore-backed sessions. The installable Web PWA remains available on every device.",
   },
   {
     id: "migration",

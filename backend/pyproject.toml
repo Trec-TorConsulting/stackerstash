@@ -38,6 +38,7 @@ python_files = ["tests.py", "test_*.py", "*_tests.py"]
 addopts = "-q --tb=short"
 
 [tool.coverage.run]
+branch = true
 source = ["apps", "config"]
 omit = [
     "*/migrations/*",

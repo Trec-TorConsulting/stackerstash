@@ -41,6 +41,7 @@ jest.mock('expo-image-manipulator', () => ({
     width: 1600,
     height: 1600,
   })),
+  FlipType: { Horizontal: 'horizontal', Vertical: 'vertical' },
   SaveFormat: {
     JPEG: 'jpeg',
     PNG: 'png',
@@ -78,3 +79,99 @@ jest.mock('expo-document-picker', () => ({
     ],
   })),
 }));
+
+jest.mock('react-native-safe-area-context', () =>
+  require('react-native-safe-area-context/jest/mock').default
+);
+
+jest.mock('@react-native-async-storage/async-storage', () =>
+  require('@react-native-async-storage/async-storage/jest/async-storage-mock')
+);
+
+jest.mock('@react-native-community/netinfo', () => {
+  const state = { isConnected: true, isInternetReachable: true, type: 'wifi' };
+  return {
+    __esModule: true,
+    default: {
+      fetch: jest.fn(async () => state),
+      addEventListener: jest.fn((cb) => {
+        if (typeof cb === 'function') cb(state);
+        return jest.fn();
+      }),
+    },
+    useNetInfo: jest.fn(() => state),
+    addEventListener: jest.fn(() => jest.fn()),
+    fetch: jest.fn(async () => state),
+  };
+});
+
+jest.mock('@sentry/react-native', () => ({
+  init: jest.fn(),
+  captureException: jest.fn(),
+  wrap: (component) => component,
+}));
+
+jest.mock('expo-clipboard', () => ({
+  setStringAsync: jest.fn(async () => true),
+}));
+
+jest.mock('expo-print', () => ({
+  printToFileAsync: jest.fn(async () => ({ uri: 'file:///mock_report.pdf' })),
+}));
+
+jest.mock('expo-sharing', () => ({
+  isAvailableAsync: jest.fn(async () => true),
+  shareAsync: jest.fn(async () => undefined),
+}));
+
+jest.mock('expo-file-system/legacy', () => ({
+  documentDirectory: 'file:///docs/',
+  copyAsync: jest.fn(async () => undefined),
+  makeDirectoryAsync: jest.fn(async () => undefined),
+  deleteAsync: jest.fn(async () => undefined),
+}));
+
+jest.mock('react-native-gesture-handler', () => {
+  const React = require('react');
+  const { View } = require('react-native');
+  const chain = () => {
+    const g = new Proxy(
+      {},
+      {
+        get: (_t, prop) => (prop === 'then' ? undefined : () => g),
+      }
+    );
+    return g;
+  };
+  return {
+    GestureHandlerRootView: ({ children, ...props }) =>
+      React.createElement(View, props, children),
+    GestureDetector: ({ children }) => children,
+    Gesture: {
+      Pinch: chain,
+      Pan: chain,
+      Tap: chain,
+      Simultaneous: chain,
+      Exclusive: chain,
+      Race: chain,
+    },
+  };
+});
+
+jest.mock('react-native-reanimated', () => {
+  const React = require('react');
+  const { View, Image } = require('react-native');
+  const noopAnim = (v) => v;
+  return {
+    __esModule: true,
+    default: {
+      View: React.forwardRef((props, ref) => React.createElement(View, { ...props, ref })),
+      Image: React.forwardRef((props, ref) => React.createElement(Image, { ...props, ref })),
+    },
+    useSharedValue: (v) => ({ value: v }),
+    useAnimatedStyle: (fn) => fn(),
+    withTiming: noopAnim,
+    withSpring: noopAnim,
+    runOnJS: (fn) => fn,
+  };
+});

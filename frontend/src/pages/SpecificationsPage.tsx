@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type KeyboardEvent } from "react";
 import {
   ExternalLink,
   Search,
@@ -44,6 +44,17 @@ export type SpecTab =
   | "tools"
   | "all";
 
+const SPEC_TAB_ORDER: SpecTab[] = [
+  "services",
+  "numismatics",
+  "banknotes",
+  "bullion",
+  "cards",
+  "architecture",
+  "tools",
+  "all",
+];
+
 export function SpecificationsPage() {
   const [activeTab, setActiveTab] = useState<SpecTab>("services");
   const [searchQuery, setSearchQuery] = useState("");
@@ -57,6 +68,19 @@ export function SpecificationsPage() {
   });
 
   const q = searchQuery.toLowerCase().trim();
+
+  const handleTabKeyDown = (e: KeyboardEvent<HTMLButtonElement>, current: SpecTab) => {
+    const idx = SPEC_TAB_ORDER.indexOf(current);
+    let next = -1;
+    if (e.key === "ArrowRight") next = (idx + 1) % SPEC_TAB_ORDER.length;
+    else if (e.key === "ArrowLeft") next = (idx - 1 + SPEC_TAB_ORDER.length) % SPEC_TAB_ORDER.length;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = SPEC_TAB_ORDER.length - 1;
+    if (next < 0) return;
+    e.preventDefault();
+    setActiveTab(SPEC_TAB_ORDER[next]);
+    document.getElementById(`spec-tab-${SPEC_TAB_ORDER[next]}`)?.focus();
+  };
 
   const toggleTier = (tier: string) => {
     setExpandedTiers((prev) => ({ ...prev, [tier]: !prev[tier] }));
@@ -138,14 +162,14 @@ export function SpecificationsPage() {
 
             {/* Interactive Search Bar */}
             <div className="mt-6 max-w-xl relative">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search Sheldon grades, cert URLs, strike codes, metal formulas..."
                 aria-label="Search specifications"
-                className="w-full pl-11 pr-4 py-3 rounded-xl bg-slate-900/90 border border-slate-800 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-amber-500/60 transition"
+                className="w-full pl-11 pr-4 py-3 rounded-xl bg-slate-900/90 border border-slate-800 text-sm text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-amber-500/60 transition"
               />
               {searchQuery && (
                 <button
@@ -159,7 +183,7 @@ export function SpecificationsPage() {
             </div>
 
             {/* Category Tabs */}
-            <div className="mt-6 flex flex-wrap gap-2">
+            <div role="tablist" aria-label="Specification categories" className="mt-6 flex flex-wrap gap-2">
               {[
                 { id: "services", label: "13 Grading Services & Slabs", icon: ShieldCheck },
                 { id: "numismatics", label: "Numismatics & Strikes", icon: Coins },
@@ -173,7 +197,13 @@ export function SpecificationsPage() {
                 <button
                   key={id}
                   type="button"
+                  role="tab"
+                  id={`spec-tab-${id}`}
+                  aria-selected={activeTab === id}
+                  aria-controls="spec-tabpanel"
+                  tabIndex={activeTab === id ? 0 : -1}
                   onClick={() => setActiveTab(id as SpecTab)}
+                  onKeyDown={(e) => handleTabKeyDown(e, id as SpecTab)}
                   className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-medium transition ${
                     activeTab === id
                       ? "bg-amber-500 text-slate-950 font-semibold shadow-md shadow-amber-500/20"
@@ -188,7 +218,12 @@ export function SpecificationsPage() {
           </div>
         </section>
 
-        <div className="max-w-7xl mx-auto px-4 md:px-8 py-10 space-y-14">
+        <div
+          role="tabpanel"
+          id="spec-tabpanel"
+          aria-labelledby={`spec-tab-${activeTab}`}
+          className="max-w-7xl mx-auto px-4 md:px-8 py-10 space-y-14"
+        >
           {/* Interactive Slab Cert Verification Deep-Link Generator */}
           {(activeTab === "services" || activeTab === "tools" || activeTab === "all") && (
             <section className="rounded-2xl border border-amber-500/30 bg-slate-900/50 p-6 space-y-6">
@@ -246,7 +281,7 @@ export function SpecificationsPage() {
                     <a
                       href={generatedCertUrl}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm transition"
                     >
                       Verify on {activeServiceSpec.id} <ExternalLink className="h-4 w-4" />
@@ -255,7 +290,7 @@ export function SpecificationsPage() {
                     <button
                       type="button"
                       disabled
-                      className="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-500 font-medium text-sm cursor-not-allowed"
+                      className="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-400 font-medium text-sm cursor-not-allowed"
                     >
                       Enter Cert # to Verify
                     </button>
@@ -266,7 +301,7 @@ export function SpecificationsPage() {
               {generatedCertUrl && (
                 <div className="rounded-xl bg-slate-950/80 border border-slate-800 p-3 text-xs flex items-center justify-between gap-2 overflow-x-auto">
                   <span className="font-mono text-amber-300/90">{generatedCertUrl}</span>
-                  <span className="text-slate-500 shrink-0 font-medium">{activeServiceSpec.barcodeFormat}</span>
+                  <span className="text-slate-400 shrink-0 font-medium">{activeServiceSpec.barcodeFormat}</span>
                 </div>
               )}
             </section>
@@ -285,7 +320,7 @@ export function SpecificationsPage() {
                     Stacker Stash maintains deterministic barcode regex and URL routing for all major numismatic, currency, and card certification entities.
                   </p>
                 </div>
-                <span className="text-xs text-slate-500 font-mono">
+                <span className="text-xs text-slate-400 font-mono">
                   {filteredServices.length} of {GRADING_SERVICES_CATALOG.length} services
                 </span>
               </div>
@@ -309,7 +344,7 @@ export function SpecificationsPage() {
                         </td>
                         <td className="py-3 px-4 font-medium text-slate-100">
                           {service.name}
-                          <div className="text-[11px] text-slate-500 mt-0.5">{service.description}</div>
+                          <div className="text-[11px] text-slate-400 mt-0.5">{service.description}</div>
                         </td>
                         <td className="py-3 px-4">
                           <span className="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-800 border border-slate-700 text-slate-300">
@@ -342,7 +377,7 @@ export function SpecificationsPage() {
                       Standardized 70-point numerical system grouped into collapsible tiers for fast lookup.
                     </p>
                   </div>
-                  <span className="text-xs text-slate-500 font-mono">
+                  <span className="text-xs text-slate-400 font-mono">
                     {filteredSheldon.length} scale definitions
                   </span>
                 </div>
@@ -363,26 +398,30 @@ export function SpecificationsPage() {
                           type="button"
                           onClick={() => toggleTier(tier.category)}
                           aria-expanded={isExpanded}
+                          aria-controls={`sheldon-tier-panel-${tier.category.replace(/\s+/g, "-").toLowerCase()}`}
                           className="w-full px-5 py-3.5 flex items-center justify-between bg-slate-950/70 hover:bg-slate-900/90 transition text-left"
                         >
                           <div className="flex items-center gap-3">
                             {isExpanded ? (
                               <ChevronDown className="h-4 w-4 text-amber-400 shrink-0" />
                             ) : (
-                              <ChevronRight className="h-4 w-4 text-slate-500 shrink-0" />
+                              <ChevronRight className="h-4 w-4 text-slate-400 shrink-0" />
                             )}
                             <span className="font-semibold text-sm text-slate-200">{tier.title}</span>
                             <span className={`px-2 py-0.5 rounded text-[11px] font-medium border ${tier.badgeClass}`}>
                               {tierGrades.length} Grades
                             </span>
                           </div>
-                          <span className="text-xs text-slate-500 font-medium">
+                          <span className="text-xs text-slate-400 font-medium">
                             {isExpanded ? "Collapse" : "Expand"}
                           </span>
                         </button>
 
                         {isExpanded && (
-                          <div className="overflow-x-auto border-t border-slate-800/80">
+                          <div
+                            id={`sheldon-tier-panel-${tier.category.replace(/\s+/g, "-").toLowerCase()}`}
+                            className="overflow-x-auto border-t border-slate-800/80"
+                          >
                             <table className="w-full text-left text-xs">
                               <thead className="bg-slate-950/40 border-b border-slate-800/60 text-slate-400">
                                 <tr>
@@ -448,7 +487,7 @@ export function SpecificationsPage() {
                         <span className="font-mono font-extrabold text-sm text-amber-300 px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/20">
                           {s.code}
                         </span>
-                        <span className="text-[11px] text-slate-500 font-medium">{s.service}</span>
+                        <span className="text-[11px] text-slate-400 font-medium">{s.service}</span>
                       </div>
                       <div className="text-sm font-semibold text-slate-200">{s.name}</div>
                       <p className="text-xs text-slate-400 leading-relaxed">{s.description}</p>
@@ -524,7 +563,7 @@ export function SpecificationsPage() {
                   </p>
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-xs">
-                      <thead className="text-slate-500 border-b border-slate-800">
+                      <thead className="text-slate-400 border-b border-slate-800">
                         <tr>
                           <th className="py-1.5 font-medium">Denom</th>
                           <th className="py-1.5 font-medium">Fine Troy Oz</th>
@@ -560,7 +599,7 @@ export function SpecificationsPage() {
                 </p>
               </div>
 
-              {/* Embedded Live Melt Calculator */}
+              {/* Embedded Melt Calculator (benchmark reference rates are badged in the card) */}
               <MeltCalculatorCard />
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -577,7 +616,7 @@ export function SpecificationsPage() {
                     </div>
                     <p className="text-xs text-slate-400 leading-relaxed">{metal.description}</p>
                     <div className="space-y-1 text-xs">
-                      <div className="text-slate-500 font-medium">Standard Purities:</div>
+                      <div className="text-slate-400 font-medium">Standard Purities:</div>
                       <div className="flex flex-wrap gap-1.5">
                         {metal.standardPurity.map((p, i) => (
                           <span
@@ -589,8 +628,15 @@ export function SpecificationsPage() {
                         ))}
                       </div>
                     </div>
-                    <div className="pt-2 border-t border-slate-800/80 text-[11px] font-mono text-slate-500">
-                      1 {metal.unit} = {metal.conversionToGrams} g
+                    <div className="pt-2 border-t border-slate-800/80 text-[11px] font-mono text-slate-400">
+                      <div>
+                        1 {metal.unit} = {metal.conversionToGrams} g
+                      </div>
+                      {metal.secondaryUnit && metal.secondaryConversionToGrams && (
+                        <div>
+                          1 {metal.secondaryUnit} = {metal.secondaryConversionToGrams} g
+                        </div>
+                      )}
                     </div>
                   </div>
                 ))}
@@ -603,19 +649,19 @@ export function SpecificationsPage() {
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-xs font-mono">
                   <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
-                    <span className="text-slate-500 block">1 Troy Ounce (oz t)</span>
+                    <span className="text-slate-400 block">1 Troy Ounce (oz t)</span>
                     <span className="text-amber-300 font-bold">31.1034768 grams</span>
                   </div>
                   <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
-                    <span className="text-slate-500 block">1 Avoirdupois Ounce (oz)</span>
+                    <span className="text-slate-400 block">1 Avoirdupois Ounce (oz)</span>
                     <span className="text-slate-200 font-bold">28.349523125 grams</span>
                   </div>
                   <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
-                    <span className="text-slate-500 block">1 Troy Pound (lb t)</span>
+                    <span className="text-slate-400 block">1 Troy Pound (lb t)</span>
                     <span className="text-slate-200 font-bold">12 oz t (373.242 g)</span>
                   </div>
                   <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
-                    <span className="text-slate-500 block">1 Avoirdupois Pound (lb)</span>
+                    <span className="text-slate-400 block">1 Avoirdupois Pound (lb)</span>
                     <span className="text-slate-200 font-bold">16 oz (453.59237 g)</span>
                   </div>
                 </div>
@@ -636,7 +682,7 @@ export function SpecificationsPage() {
                     Standardized subgrades (Centering, Corners, Edges, Surface) and front/back centering ratios for PSA, BGS, CGC, SGC, and TAG.
                   </p>
                 </div>
-                <span className="text-xs text-slate-500 font-mono">
+                <span className="text-xs text-slate-400 font-mono">
                   {filteredCards.length} grades
                 </span>
               </div>
@@ -679,7 +725,7 @@ export function SpecificationsPage() {
                   Valuation Algorithms &amp; Vision Capture Pipeline
                 </h2>
                 <p className="text-xs text-slate-400 mt-1">
-                  How Stacker Stash reconciles market comps, cleans outliers, computes break-even grading ROI, and parses photos on-device.
+                  How Stacker Stash reconciles market comps, cleans outliers, computes break-even grading ROI, and parses photos with server-side RapidOCR.
                 </p>
               </div>
 
@@ -722,8 +768,13 @@ export function SpecificationsPage() {
           {/* Interactive Tools & FAQ Section */}
           {(activeTab === "tools" || activeTab === "all") && (
             <section className="space-y-8">
-              <MeltCalculatorCard />
-              <GradingRoiCard />
+              {/* "All Specifications" already embeds each calculator in its own domain section */}
+              {activeTab === "tools" && (
+                <>
+                  <MeltCalculatorCard />
+                  <GradingRoiCard />
+                </>
+              )}
               <SpecificationsFaqCard />
             </section>
           )}

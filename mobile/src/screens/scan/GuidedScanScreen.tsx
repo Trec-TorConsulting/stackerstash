@@ -4,7 +4,7 @@ import {
   Text,
   StyleSheet,
   TouchableOpacity,
-  Dimensions,
+  useWindowDimensions,
   Animated,
   StatusBar,
   Linking,
@@ -12,7 +12,7 @@ import {
   ScrollView,
   Image,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import { useIsFocused } from '@react-navigation/native';
 import * as Haptics from 'expo-haptics';
@@ -45,8 +45,8 @@ import {
 import { softAssistRisingEdge } from '../../scan/softAssistReadiness';
 import { api, type VisionIdentifyCandidate } from '../../services/api';
 import { registerTempFile } from '../../services/storage';
-
-const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
+import { useWorkspacePermissions } from '../../hooks/useWorkspacePermissions';
+import { ViewOnlyNotice } from '../../components/ViewOnlyNotice';
 
 export type ScanShapeMode = 'coin' | 'note' | 'slab' | 'card';
 
@@ -83,12 +83,27 @@ export async function normalizeImage(uri: string): Promise<string> {
   return probe.uri;
 }
 
-export const GuidedScanScreen: React.FC<{
+type GuidedScanScreenProps = {
   navigation: any;
   route?: any;
   /** Optional analyzer override for tests / native Vision bridge. */
   analyzer?: GuidedAnalyzer;
-}> = ({ navigation, route, analyzer: analyzerOverride }) => {
+};
+
+/** Fail-closed RBAC gate: only OWNER / EDITOR may capture items. */
+export const GuidedScanScreen: React.FC<GuidedScanScreenProps> = (props) => {
+  const { canEdit } = useWorkspacePermissions();
+  if (!canEdit) return <ViewOnlyNotice />;
+  return <GuidedScanCapture {...props} />;
+};
+
+const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
+  navigation,
+  route,
+  analyzer: analyzerOverride,
+}) => {
+  const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
   const isFocused = useIsFocused();
   const [permission, requestPermission] = useCameraPermissions();
   const [torch, setTorch] = useState(false);
@@ -550,7 +565,9 @@ export const GuidedScanScreen: React.FC<{
     return (
       <View style={[styles.darkBackground, styles.center]}>
         <ActivityIndicator size="large" color="#F59E0B" />
-        <Text style={styles.loadingText}>Initializing camera...</Text>
+        <Text style={styles.loadingText} accessibilityLiveRegion="polite">
+          Initializing camera...
+        </Text>
       </View>
     );
   }
@@ -559,11 +576,18 @@ export const GuidedScanScreen: React.FC<{
     const canPromptDirectly = permission.canAskAgain !== false;
 
     return (
-      <View style={styles.permissionContainer}>
+      <View
+        style={[
+          styles.permissionContainer,
+          { paddingTop: insets.top + 32, paddingBottom: insets.bottom + 32 },
+        ]}
+      >
         <View style={styles.permissionIconCircle}>
           <CameraIcon color="#F59E0B" size={40} />
         </View>
-        <Text style={styles.permissionTitle}>Camera Access Required</Text>
+        <Text style={styles.permissionTitle} accessibilityRole="header">
+          Camera Access Required
+        </Text>
         <Text style={styles.permissionSubtitle}>
           Stackers Stash uses your camera to capture high-detail photos of coins, currency, and slabs for your vault.
         </Text>
@@ -673,6 +697,7 @@ export const GuidedScanScreen: React.FC<{
             onPress={() => setAutoSnapEnabled(!autoSnapEnabled)}
             accessibilityRole="button"
             accessibilityLabel={autoSnapEnabled ? 'Disable auto snap' : 'Enable auto snap'}
+            accessibilityState={{ selected: autoSnapEnabled }}
             testID="toggle-autosnap-btn"
           >
             <Sparkles color={autoSnapEnabled ? '#10B981' : '#94A3B8'} size={22} />
@@ -690,6 +715,7 @@ export const GuidedScanScreen: React.FC<{
               style={[styles.shapePill, shapeMode === 'coin' && styles.shapePillActive]}
               onPress={() => setShapeMode('coin')}
               accessibilityRole="button"
+              accessibilityState={{ selected: shapeMode === 'coin' }}
               accessibilityLabel="Select coin shape mode"
             >
               <Circle color={shapeMode === 'coin' ? '#F59E0B' : '#94A3B8'} size={14} />
@@ -702,6 +728,7 @@ export const GuidedScanScreen: React.FC<{
               style={[styles.shapePill, shapeMode === 'note' && styles.shapePillActive]}
               onPress={() => setShapeMode('note')}
               accessibilityRole="button"
+              accessibilityState={{ selected: shapeMode === 'note' }}
               accessibilityLabel="Select banknote shape mode"
             >
               <FileText color={shapeMode === 'note' ? '#F59E0B' : '#94A3B8'} size={14} />
@@ -714,6 +741,7 @@ export const GuidedScanScreen: React.FC<{
               style={[styles.shapePill, shapeMode === 'slab' && styles.shapePillActive]}
               onPress={() => setShapeMode('slab')}
               accessibilityRole="button"
+              accessibilityState={{ selected: shapeMode === 'slab' }}
               accessibilityLabel="Select graded slab shape mode"
             >
               <Square color={shapeMode === 'slab' ? '#F59E0B' : '#94A3B8'} size={14} />
@@ -726,6 +754,7 @@ export const GuidedScanScreen: React.FC<{
               style={[styles.shapePill, shapeMode === 'card' && styles.shapePillActive]}
               onPress={() => setShapeMode('card')}
               accessibilityRole="button"
+              accessibilityState={{ selected: shapeMode === 'card' }}
               accessibilityLabel="Select trading card shape mode"
             >
               <CreditCard color={shapeMode === 'card' ? '#F59E0B' : '#94A3B8'} size={14} />
@@ -738,7 +767,12 @@ export const GuidedScanScreen: React.FC<{
 
         {/* Error Notification Toast */}
         {errorMessage && (
-          <View style={styles.errorBanner} testID="scan-error-banner">
+          <View
+            style={styles.errorBanner}
+            testID="scan-error-banner"
+            accessibilityRole="alert"
+            accessibilityLiveRegion="assertive"
+          >
             <AlertCircle color="#EF4444" size={16} />
             <Text style={styles.errorBannerText}>{errorMessage}</Text>
           </View>
@@ -822,6 +856,7 @@ export const GuidedScanScreen: React.FC<{
                 onPress={() => setZoomFactor(z.val)}
                 accessibilityRole="button"
                 accessibilityLabel={`Zoom ${z.label}`}
+                accessibilityState={{ selected: zoomFactor === z.val }}
                 testID={`zoom-btn-${z.label}`}
               >
                 <Text style={[styles.zoomPillText, zoomFactor === z.val && styles.zoomPillTextActive]}>
@@ -833,7 +868,9 @@ export const GuidedScanScreen: React.FC<{
 
           {/* Stability Guidance Pill — countdown copy only while lock-ready */}
           <View style={styles.guidanceBox} testID="guided-guidance-pill">
-            <Text style={styles.guidanceText}>{guidanceText}</Text>
+            <Text style={styles.guidanceText} accessibilityLiveRegion="polite">
+              {guidanceText}
+            </Text>
           </View>
           {autoSnapEnabled && suggestTorch && !torch ? (
             <TouchableOpacity
@@ -879,6 +916,7 @@ export const GuidedScanScreen: React.FC<{
             disabled={isCapturing}
             accessibilityRole="button"
             accessibilityLabel="Capture photo"
+            accessibilityState={{ disabled: isCapturing, busy: isCapturing }}
             testID="camera-shutter-btn"
           >
             <View style={styles.shutterInner}>
@@ -948,6 +986,7 @@ const styles = StyleSheet.create({
   },
   permissionButton: {
     width: '100%',
+    minHeight: 48,
     paddingVertical: 14,
     borderRadius: 10,
     alignItems: 'center',
@@ -1020,7 +1059,7 @@ const styles = StyleSheet.create({
     letterSpacing: 0.5,
   },
   shapeSelectorWrapper: {
-    height: 48,
+    minHeight: 48,
     marginTop: 8,
   },
   shapeSelector: {
@@ -1035,8 +1074,8 @@ const styles = StyleSheet.create({
     gap: 6,
     backgroundColor: '#00000090',
     paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 14,
+    minHeight: 44,
+    borderRadius: 22,
     borderWidth: 1,
     borderColor: '#334155',
   },
@@ -1172,8 +1211,11 @@ const styles = StyleSheet.create({
   },
   zoomPill: {
     paddingHorizontal: 12,
-    paddingVertical: 4,
-    borderRadius: 12,
+    minHeight: 44,
+    minWidth: 44,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: 22,
   },
   zoomPillActive: {
     backgroundColor: '#F59E0B',
@@ -1199,7 +1241,7 @@ const styles = StyleSheet.create({
     gap: 6,
     backgroundColor: '#F59E0B',
     paddingHorizontal: 12,
-    paddingVertical: 8,
+    minHeight: 44,
     borderRadius: 8,
   },
   torchHintText: {
@@ -1239,6 +1281,10 @@ const styles = StyleSheet.create({
   skipButton: {
     backgroundColor: '#1E293B',
     paddingHorizontal: 14,
+    minHeight: 44,
+    minWidth: 60,
+    justifyContent: 'center',
+    alignItems: 'center',
     paddingVertical: 10,
     borderRadius: 16,
     borderWidth: 1,

@@ -9,8 +9,17 @@ import {
   TextInput,
   ActivityIndicator,
   Alert,
+  KeyboardAvoidingView,
+  Platform,
 } from 'react-native';
-import { api, VisionIdentifyCandidate } from '../../services/api';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { api, ApiError, VisionIdentifyCandidate } from '../../services/api';
+import { useAuth } from '../../context/AuthContext';
+import { useWorkspacePermissions } from '../../hooks/useWorkspacePermissions';
+import { ViewOnlyNotice } from '../../components/ViewOnlyNotice';
+import { PhotoCropModal } from '../../components/PhotoCropModal';
+import { enqueueScan } from '../../services/offlineQueue';
+import { isDeviceOffline } from '../../hooks/useNetworkStatus';
 import { cleanupTempFile } from '../../services/storage';
 import { useQueryClient } from '@tanstack/react-query';
 import { manipulateAsync, SaveFormat } from 'expo-image-manipulator';
@@ -19,6 +28,7 @@ import {
   Sparkles,
   CheckCircle2,
   RotateCw,
+  Crop,
   ArrowLeftRight,
   Award,
   AlertCircle,
@@ -63,12 +73,21 @@ function initialCategoryForShapeMode(shapeMode: string | undefined): string {
   return 'COIN';
 }
 
-export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
-  route,
-  navigation,
-}) => {
+type IntakeReviewProps = { route: any; navigation: any };
+
+/** Fail-closed RBAC gate: only OWNER / EDITOR may save scanned items. */
+export const IntakeReviewScreen: React.FC<IntakeReviewProps> = (props) => {
+  const { canEdit } = useWorkspacePermissions();
+  if (!canEdit) return <ViewOnlyNotice />;
+  return <IntakeReviewForm {...props} />;
+};
+
+const IntakeReviewForm: React.FC<IntakeReviewProps> = ({ route, navigation }) => {
   const { captures, shapeMode, identifySession } = route.params || {};
   const queryClient = useQueryClient();
+  const insets = useSafeAreaInsets();
+  const { user, currentWorkspace } = useAuth();
+  const [cropTarget, setCropTarget] = useState<'obverse' | 'reverse' | null>(null);
 
   const [obverseUri, setObverseUri] = useState<string | null>(captures?.obverseUri || null);
   const [reverseUri, setReverseUri] = useState<string | null>(captures?.reverseUri || null);
@@ -133,6 +152,12 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
     } catch (err) {
       console.warn('Rotation failed:', err);
     }
+  };
+
+  const handleCropApplied = (uri: string) => {
+    if (cropTarget === 'obverse') setObverseUri(uri);
+    else if (cropTarget === 'reverse') setReverseUri(uri);
+    setCropTarget(null);
   };
 
   // Swap front & back photos
@@ -283,6 +308,101 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
     }
   };
 
+  const computeShapeHint = (): string => {
+    const resolvedCategory = normalizeIntakeCategory(category);
+    let shapeHint: string = 'coin';
+    if (isGraded || resolvedCategory === 'SLAB') {
+      if (resolvedCategory === 'CARD' || CARD_GRADING_SERVICES.has(gradingService)) {
+        shapeHint = 'rect';
+      } else if (resolvedCategory === 'PAPER' || PAPER_GRADING_SERVICES.has(gradingService)) {
+        shapeHint = 'note';
+      } else {
+        shapeHint = 'slab';
+      }
+    } else if (resolvedCategory === 'CARD') {
+      shapeHint = 'rect';
+    } else if (resolvedCategory === 'PAPER') {
+      shapeHint = 'note';
+    } else if (resolvedCategory === 'BAR') {
+      shapeHint = 'bar';
+    }
+    return shapeHint;
+  };
+
+  const buildCreatePayload = () => {
+    const resolvedCategory = normalizeIntakeCategory(category);
+    return {
+      title: name.trim(),
+      name: name.trim(),
+      category: resolvedCategory,
+      year: year.trim() || undefined,
+      country: country.trim() || undefined,
+      mint_or_refiner: mintOrRefiner.trim() || undefined,
+      series: series.trim() || undefined,
+      denomination: denomination.trim() || undefined,
+      metal_type:
+        resolvedCategory === 'COIN' || resolvedCategory === 'BAR' || resolvedCategory === 'ROUND'
+          ? metalType
+          : 'NONE',
+      weight_value: weightValue,
+      weight_unit: weightUnit,
+      purity,
+      grading_service: isGraded ? gradingService : 'NONE',
+      grade: isGraded ? grade.trim() || undefined : undefined,
+      estimated_grade: estimatedGrade.trim() || undefined,
+      ai_confidence: aiConfidence,
+      cert_number: isGraded ? certNumber.trim() || undefined : undefined,
+      purchase_price: purchasePrice.trim() || undefined,
+      market_value_unit: valuation.trim() || undefined,
+      notes: notes.trim() || undefined,
+      taxonomy_path: taxonomyPath.trim() || undefined,
+      intake_source: 'CAMERA',
+      auto_appraise: false,
+    };
+  };
+
+  const queueForLater = async (): Promise<boolean> => {
+    if (!user?.id || !currentWorkspace?.id) return false;
+    try {
+      const photos = [
+        obverseUri && !obverseUploaded
+          ? { uri: obverseUri, label: 'OBVERSE' as const, isPrimary: true }
+          : null,
+        reverseUri && !reverseUploaded
+          ? { uri: reverseUri, label: 'REVERSE' as const, isPrimary: false }
+          : null,
+      ].filter(Boolean) as { uri: string; label: 'OBVERSE' | 'REVERSE'; isPrimary: boolean }[];
+      await enqueueScan({
+        userId: String(user.id),
+        workspaceId: String(currentWorkspace.id),
+        item: buildCreatePayload() as any,
+        photos,
+        shapeHint: computeShapeHint(),
+      });
+      setUploadStatus('idle');
+      setUploadError(null);
+      await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+      Alert.alert(
+        'Saved Offline',
+        'You are offline. This item was queued and will upload automatically when your connection returns.',
+        [
+          {
+            text: 'Scan Next',
+            onPress: () => {
+              navigation.popToTop?.();
+              navigation.navigate('GuidedScan', { resetToken: Date.now() });
+            },
+          },
+          { text: 'View in Vault', onPress: () => navigation.navigate('VaultTab') },
+        ]
+      );
+      return true;
+    } catch (queueErr) {
+      console.warn('Offline queue failed:', queueErr);
+      return false;
+    }
+  };
+
   // Resilient multi-step upload
   const handleSaveToVault = async () => {
     if (!name.trim()) {
@@ -292,62 +412,24 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
 
     setUploadError(null);
 
-    try {
-      let itemId = createdItemId;
+    // Offline: queue the whole scan (item + photos) for replay on reconnect.
+    if (!createdItemId && (await isDeviceOffline())) {
+      if (await queueForLater()) return;
+    }
 
+    // Tracked outside the try block so the catch can tell whether the item already exists server-side.
+    let itemId = createdItemId;
+    try {
       // 1. Create Item if not already created
       if (!itemId) {
         setUploadStatus('creating_item');
-        const resolvedCategory = normalizeIntakeCategory(category);
-        const createdItem = await api.createItem({
-          title: name.trim(),
-          name: name.trim(),
-          category: resolvedCategory,
-          year: year.trim() || undefined,
-          country: country.trim() || undefined,
-          mint_or_refiner: mintOrRefiner.trim() || undefined,
-          series: series.trim() || undefined,
-          denomination: denomination.trim() || undefined,
-          metal_type:
-            resolvedCategory === 'COIN' || resolvedCategory === 'BAR' || resolvedCategory === 'ROUND'
-              ? metalType
-              : 'NONE',
-          weight_value: weightValue,
-          weight_unit: weightUnit,
-          purity,
-          grading_service: isGraded ? gradingService : 'NONE',
-          grade: isGraded ? grade.trim() || undefined : undefined,
-          estimated_grade: estimatedGrade.trim() || undefined,
-          ai_confidence: aiConfidence,
-          cert_number: isGraded ? certNumber.trim() || undefined : undefined,
-          purchase_price: purchasePrice.trim() || undefined,
-          market_value_unit: valuation.trim() || undefined,
-          notes: notes.trim() || undefined,
-          taxonomy_path: taxonomyPath.trim() || undefined,
-          intake_source: 'CAMERA',
-          auto_appraise: false,
-        });
+        const createdItem = await api.createItem(buildCreatePayload() as any);
         itemId = createdItem.id;
         setCreatedItemId(itemId);
       }
 
       const resolvedCategory = normalizeIntakeCategory(category);
-      let shapeHint: string = 'coin';
-      if (isGraded || resolvedCategory === 'SLAB') {
-        if (resolvedCategory === 'CARD' || CARD_GRADING_SERVICES.has(gradingService)) {
-          shapeHint = 'rect';
-        } else if (resolvedCategory === 'PAPER' || PAPER_GRADING_SERVICES.has(gradingService)) {
-          shapeHint = 'note';
-        } else {
-          shapeHint = 'slab';
-        }
-      } else if (resolvedCategory === 'CARD') {
-        shapeHint = 'rect';
-      } else if (resolvedCategory === 'PAPER') {
-        shapeHint = 'note';
-      } else if (resolvedCategory === 'BAR') {
-        shapeHint = 'bar';
-      }
+      const shapeHint = computeShapeHint();
 
       const dualSlab =
         shapeHint === 'slab' && (isGraded || resolvedCategory === 'SLAB');
@@ -404,6 +486,10 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
       ]);
     } catch (err: any) {
       console.warn('Save or upload failed:', err);
+      // Network-level failure before the item existed server-side: queue it.
+      if (!itemId && !(err instanceof ApiError) && (await queueForLater())) {
+        return;
+      }
       setUploadStatus('error');
       setUploadError(
         err?.message ||
@@ -416,7 +502,16 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
   const isSaving = uploadStatus !== 'idle' && uploadStatus !== 'error' && uploadStatus !== 'success';
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.contentContainer}>
+    <KeyboardAvoidingView
+      style={styles.container}
+      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      keyboardVerticalOffset={Platform.OS === 'ios' ? 90 : 0}
+    >
+    <ScrollView
+      style={styles.container}
+      contentContainerStyle={[styles.contentContainer, { paddingBottom: insets.bottom + 40 }]}
+      keyboardShouldPersistTaps="handled"
+    >
       {/* Captured Photos Preview with Rotation and Swap Controls */}
       <View style={styles.photosRow}>
         {/* Obverse Box */}
@@ -424,15 +519,26 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
           <View style={styles.photoBoxHeader}>
             <Text style={styles.photoLabel}>Front (Obverse)</Text>
             {obverseUri && (
-              <TouchableOpacity
-                onPress={() => handleRotate('obverse')}
-                style={styles.rotateBtn}
-                accessibilityRole="button"
-                accessibilityLabel="Rotate front photo"
-                testID="rotate-obverse-btn"
-              >
-                <RotateCw color="#94A3B8" size={14} />
-              </TouchableOpacity>
+              <View style={{ flexDirection: 'row', gap: 4 }}>
+                <TouchableOpacity
+                  onPress={() => setCropTarget('obverse')}
+                  style={styles.rotateBtn}
+                  accessibilityRole="button"
+                  accessibilityLabel="Crop front photo"
+                  testID="crop-obverse-btn"
+                >
+                  <Crop color="#94A3B8" size={16} />
+                </TouchableOpacity>
+                <TouchableOpacity
+                  onPress={() => handleRotate('obverse')}
+                  style={styles.rotateBtn}
+                  accessibilityRole="button"
+                  accessibilityLabel="Rotate front photo"
+                  testID="rotate-obverse-btn"
+                >
+                  <RotateCw color="#94A3B8" size={16} />
+                </TouchableOpacity>
+              </View>
             )}
           </View>
           {obverseUri ? (
@@ -460,15 +566,26 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
           <View style={styles.photoBoxHeader}>
             <Text style={styles.photoLabel}>Back (Reverse)</Text>
             {reverseUri && (
-              <TouchableOpacity
-                onPress={() => handleRotate('reverse')}
-                style={styles.rotateBtn}
-                accessibilityRole="button"
-                accessibilityLabel="Rotate back photo"
-                testID="rotate-reverse-btn"
-              >
-                <RotateCw color="#94A3B8" size={14} />
-              </TouchableOpacity>
+              <View style={{ flexDirection: 'row', gap: 4 }}>
+                <TouchableOpacity
+                  onPress={() => setCropTarget('reverse')}
+                  style={styles.rotateBtn}
+                  accessibilityRole="button"
+                  accessibilityLabel="Crop back photo"
+                  testID="crop-reverse-btn"
+                >
+                  <Crop color="#94A3B8" size={16} />
+                </TouchableOpacity>
+                <TouchableOpacity
+                  onPress={() => handleRotate('reverse')}
+                  style={styles.rotateBtn}
+                  accessibilityRole="button"
+                  accessibilityLabel="Rotate back photo"
+                  testID="rotate-reverse-btn"
+                >
+                  <RotateCw color="#94A3B8" size={16} />
+                </TouchableOpacity>
+              </View>
             )}
           </View>
           {reverseUri ? (
@@ -487,6 +604,7 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
         disabled={isIdentifying || isSaving}
         accessibilityRole="button"
         accessibilityLabel="AI Smart Identify Item"
+        accessibilityState={{ disabled: isIdentifying || isSaving, busy: isIdentifying }}
       >
         {isIdentifying ? (
           <ActivityIndicator color="#0B0F19" />
@@ -500,7 +618,7 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
 
       {/* AI Feedback Notice */}
       {aiNotice && (
-        <View style={styles.noticeBox} testID="ai-notice-box">
+        <View style={styles.noticeBox} testID="ai-notice-box" accessibilityLiveRegion="polite">
           <AlertCircle color="#F59E0B" size={14} />
           <Text style={styles.noticeText}>{aiNotice}</Text>
         </View>
@@ -546,7 +664,7 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
           value={name}
           onChangeText={setName}
           placeholder="e.g. 1921 Morgan Silver Dollar"
-          placeholderTextColor="#64748B"
+          placeholderTextColor="#94A3B8"
         />
 
         <Text style={styles.label}>Taxonomy path</Text>
@@ -556,7 +674,7 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
           value={taxonomyPath}
           onChangeText={setTaxonomyPath}
           placeholder="e.g. Coins/United States"
-          placeholderTextColor="#64748B"
+          placeholderTextColor="#94A3B8"
           autoCapitalize="none"
         />
         {identifyConflicts.length > 0 && (
@@ -576,7 +694,7 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
               value={year}
               onChangeText={setYear}
               placeholder="1921"
-              placeholderTextColor="#64748B"
+              placeholderTextColor="#94A3B8"
               keyboardType="numeric"
             />
           </View>
@@ -587,7 +705,7 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
               value={denomination}
               onChangeText={setDenomination}
               placeholder="$1"
-              placeholderTextColor="#64748B"
+              placeholderTextColor="#94A3B8"
             />
           </View>
         </View>
@@ -602,6 +720,9 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
                 setCategory(cat);
                 if (cat === 'SLAB') setIsGraded(true);
               }}
+              accessibilityRole="button"
+              accessibilityLabel={`Category ${cat}`}
+              accessibilityState={{ selected: category === cat }}
             >
               <Text
                 style={[
@@ -621,6 +742,7 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
           onPress={() => setIsGraded(!isGraded)}
           accessibilityRole="button"
           accessibilityLabel="Toggle graded slab attributes"
+          accessibilityState={{ expanded: isGraded }}
           testID="toggle-slab-section-btn"
         >
           <View style={styles.slabToggleLeft}>
@@ -642,6 +764,9 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
                   style={[styles.servicePill, gradingService === srv && styles.servicePillActive]}
                   onPress={() => setGradingService(srv)}
                   testID={`grading-service-${srv}`}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Grading service ${srv}`}
+                  accessibilityState={{ selected: gradingService === srv }}
                 >
                   <Text
                     style={[
@@ -664,7 +789,7 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
                   value={grade}
                   onChangeText={setGrade}
                   placeholder="e.g. MS 65"
-                  placeholderTextColor="#64748B"
+                  placeholderTextColor="#94A3B8"
                 />
               </View>
               <View style={{ flex: 1 }}>
@@ -675,7 +800,7 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
                   value={certNumber}
                   onChangeText={setCertNumber}
                   placeholder="e.g. 4829104"
-                  placeholderTextColor="#64748B"
+                  placeholderTextColor="#94A3B8"
                 />
               </View>
             </View>
@@ -690,6 +815,9 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
                 <TouchableOpacity
                   key={m}
                   onPress={() => setMetalType(m)}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Metal ${m}`}
+                  accessibilityState={{ selected: metalType === m }}
                   style={[
                     styles.servicePill,
                     metalType === m && styles.servicePillActive,
@@ -719,7 +847,7 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
               value={purchasePrice}
               onChangeText={setPurchasePrice}
               placeholder="0.00"
-              placeholderTextColor="#64748B"
+              placeholderTextColor="#94A3B8"
               keyboardType="decimal-pad"
             />
           </View>
@@ -731,7 +859,7 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
               value={valuation}
               onChangeText={setValuation}
               placeholder="0.00"
-              placeholderTextColor="#64748B"
+              placeholderTextColor="#94A3B8"
               keyboardType="decimal-pad"
             />
           </View>
@@ -739,17 +867,22 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
 
         <Text style={styles.label}>Notes</Text>
         <TextInput
-          style={[styles.input, { height: 60 }]}
+          style={[styles.input, { minHeight: 60 }]}
           value={notes}
           onChangeText={setNotes}
           placeholder="Condition, luster, or provenance..."
-          placeholderTextColor="#64748B"
+          placeholderTextColor="#94A3B8"
           multiline
         />
 
         {/* Upload Error & Resilient Retry Banner */}
         {uploadError && (
-          <View style={styles.errorBox} testID="upload-retry-banner">
+          <View
+            style={styles.errorBox}
+            testID="upload-retry-banner"
+            accessibilityRole="alert"
+            accessibilityLiveRegion="polite"
+          >
             <AlertCircle color="#EF4444" size={18} />
             <View style={{ flex: 1 }}>
               <Text style={styles.errorBoxText}>{uploadError}</Text>
@@ -765,6 +898,7 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
           disabled={isSaving}
           accessibilityRole="button"
           accessibilityLabel={uploadError ? 'Retry Photo Upload' : 'Add to Vault'}
+          accessibilityState={{ disabled: isSaving, busy: isSaving }}
         >
           {isSaving ? (
             <View style={styles.loadingRow}>
@@ -792,6 +926,15 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
         </TouchableOpacity>
       </View>
     </ScrollView>
+
+    <PhotoCropModal
+      visible={cropTarget !== null}
+      uri={cropTarget === 'obverse' ? obverseUri : cropTarget === 'reverse' ? reverseUri : null}
+      title={cropTarget === 'obverse' ? 'Crop front photo' : 'Crop back photo'}
+      onCancel={() => setCropTarget(null)}
+      onApply={handleCropApplied}
+    />
+    </KeyboardAvoidingView>
   );
 };
 
@@ -832,14 +975,17 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   rotateBtn: {
-    padding: 4,
+    minWidth: 44,
+    minHeight: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
     backgroundColor: '#1E293B',
-    borderRadius: 6,
+    borderRadius: 8,
   },
   swapBtn: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     backgroundColor: '#1E293B',
     borderWidth: 1,
     borderColor: '#334155',
@@ -854,19 +1000,20 @@ const styles = StyleSheet.create({
   },
   emptyPhoto: {
     width: '100%',
-    height: 130,
+    minHeight: 130,
     borderRadius: 8,
     backgroundColor: '#0B0F19',
     justifyContent: 'center',
     alignItems: 'center',
   },
   emptyText: {
-    color: '#64748B',
+    color: '#94A3B8',
     fontSize: 12,
   },
   aiButton: {
     backgroundColor: '#38BDF8',
     borderRadius: 8,
+    minHeight: 48,
     padding: 14,
     flexDirection: 'row',
     justifyContent: 'center',
@@ -913,6 +1060,7 @@ const styles = StyleSheet.create({
   candidateRow: {
     flexDirection: 'row',
     alignItems: 'center',
+    minHeight: 44,
     paddingVertical: 8,
     borderBottomWidth: 1,
     borderBottomColor: '#1E293B',
@@ -987,7 +1135,8 @@ const styles = StyleSheet.create({
   },
   categoryPill: {
     paddingHorizontal: 12,
-    paddingVertical: 6,
+    minHeight: 44,
+    justifyContent: 'center',
     borderRadius: 8,
     backgroundColor: '#0B0F19',
     borderWidth: 1,
@@ -1009,7 +1158,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingVertical: 10,
+    minHeight: 44,
     paddingHorizontal: 12,
     backgroundColor: '#0B0F19',
     borderRadius: 8,
@@ -1043,8 +1192,9 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   servicePill: {
-    paddingHorizontal: 10,
-    paddingVertical: 5,
+    paddingHorizontal: 12,
+    minHeight: 44,
+    justifyContent: 'center',
     borderRadius: 6,
     backgroundColor: '#1E293B',
     marginRight: 6,
@@ -1081,6 +1231,7 @@ const styles = StyleSheet.create({
   saveButton: {
     backgroundColor: '#F59E0B',
     borderRadius: 8,
+    minHeight: 48,
     padding: 14,
     flexDirection: 'row',
     justifyContent: 'center',

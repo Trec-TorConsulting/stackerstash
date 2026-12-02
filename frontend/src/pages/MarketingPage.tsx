@@ -9,12 +9,13 @@ import {
   Lock,
   Mail,
   Server,
+  Smartphone,
   ShieldCheck,
   Sparkles,
   TrendingUp,
   Users,
 } from "lucide-react";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { BrandLogo } from "../components/BrandLogo";
 import { PublicHeader } from "../components/PublicHeader";
@@ -24,14 +25,29 @@ import {
   ASSET_CATEGORIES,
   ASSET_PILLS,
   BRAND_NAME,
+  DEDICATED_INQUIRY_MAILTO,
   FAQ_ITEMS,
   FEATURE_PILLARS,
+  GITHUB_MOBILE_URL,
+  GITHUB_RELEASES_URL,
   GITHUB_REPO_URL,
   GRADING_SERVICES,
+  LEGAL_EFFECTIVE_DATE,
+  LEGAL_ENTITY_DBA,
+  LEGAL_ENTITY_NAME,
+  LEGAL_GOVERNING_LAW,
+  LEGAL_POLICY_VERSION,
+  LEGAL_VENUE,
+  NATIVE_APP_PLATFORMS,
+  NEWSLETTER_MAILTO,
   PRICING_TIERS,
+  PRIVACY_EMAIL,
+  SECURITY_EMAIL,
   SECURITY_HIGHLIGHTS,
   SELF_HOSTED_OPTION,
   SHOWCASE_TABS,
+  SITE_ORIGIN,
+  SUBPROCESSORS,
   SUPPORT_EMAIL,
   type PricingTier,
 } from "../data/marketingCatalog";
@@ -89,6 +105,125 @@ function tierCardStyles(accent: PricingTier["accent"]) {
         cta: "bg-slate-800 hover:bg-slate-700 text-slate-100",
       };
   }
+}
+
+function NativeAppsSection() {
+  return (
+    <section
+      id="native-apps"
+      aria-labelledby="native-apps-heading"
+      className="max-w-7xl mx-auto px-4 md:px-8 py-14 border-b border-slate-800/70"
+    >
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <h2 id="native-apps-heading" className="text-2xl md:text-3xl font-bold tracking-tight text-slate-50">
+            Native iOS &amp; Android Apps, Plus the Web PWA
+          </h2>
+          <p className="mt-1.5 text-sm text-slate-400 max-w-2xl">
+            Scan at the bench, price at the show, and review at home—every client shares the same
+            vaults, BYOK keys, and live spot engine.
+          </p>
+        </div>
+        <a
+          href={GITHUB_MOBILE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-xs font-semibold text-amber-400 hover:text-amber-300 shrink-0"
+        >
+          View the mobile app source →
+        </a>
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        {NATIVE_APP_PLATFORMS.map((platform) => (
+          <div key={platform.id} className="rounded-2xl bg-slate-900/70 border border-slate-800 p-5">
+            <div className="flex items-center justify-between mb-3">
+              <div className="h-9 w-9 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                <Smartphone className="h-5 w-5" />
+              </div>
+              <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+                {platform.badge}
+              </span>
+            </div>
+            <h3 className="text-base font-semibold text-slate-100">{platform.label}</h3>
+            <p className="mt-2 text-xs text-slate-400 leading-relaxed">{platform.detail}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function CommunityAndUpdatesSection() {
+  return (
+    <section
+      id="community"
+      aria-labelledby="community-heading"
+      className="max-w-7xl mx-auto px-4 md:px-8 py-14 border-b border-slate-800/70"
+    >
+      <h2 id="community-heading" className="sr-only">
+        Community, interactive demo and product updates
+      </h2>
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div className="rounded-2xl bg-slate-900/70 border border-slate-800 p-6 space-y-3">
+          <div className="text-xs font-semibold uppercase tracking-wider text-amber-400">
+            Try It Without Signing Up
+          </div>
+          <p className="text-sm text-slate-300 leading-relaxed">
+            Run the read-only melt calculator and grading ROI simulator with real catalog math—no
+            account required.
+          </p>
+          <Link
+            to="/specifications"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-400 hover:text-amber-300"
+          >
+            Open interactive calculators <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+        <div className="rounded-2xl bg-slate-900/70 border border-slate-800 p-6 space-y-3">
+          <div className="text-xs font-semibold uppercase tracking-wider text-amber-400">
+            Open &amp; Community Verified
+          </div>
+          <p className="text-sm text-slate-300 leading-relaxed">
+            Stacker Stash is open source: audit the code, file issues, or self-host. Collectors,
+            stackers, and card hobbyists shape the roadmap in public.
+          </p>
+          <a
+            href={GITHUB_REPO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-400 hover:text-amber-300"
+          >
+            Star &amp; review on GitHub <ArrowRight className="h-3.5 w-3.5" />
+          </a>
+        </div>
+        <div className="rounded-2xl bg-slate-900/70 border border-slate-800 p-6 space-y-3">
+          <div className="text-xs font-semibold uppercase tracking-wider text-amber-400">
+            Changelog &amp; Product Updates
+          </div>
+          <p className="text-sm text-slate-300 leading-relaxed">
+            Follow every release on GitHub, or ask to be added to the occasional product update
+            email.
+          </p>
+          <div className="flex flex-wrap gap-x-5 gap-y-2">
+            <a
+              href={GITHUB_RELEASES_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-400 hover:text-amber-300"
+            >
+              GitHub releases <ArrowRight className="h-3.5 w-3.5" />
+            </a>
+            <a
+              href={NEWSLETTER_MAILTO}
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-400 hover:text-amber-300"
+            >
+              <Mail className="h-3.5 w-3.5" /> Email me updates
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }
 
 function AssetsAndFeaturesSection() {
@@ -315,12 +450,21 @@ function PricingAndFaqSection() {
                       ))}
                     </ul>
                   </div>
-                  <Link
-                    to="/register"
-                    className={`mt-6 block text-center py-2.5 rounded-xl text-sm font-semibold transition ${styles.cta}`}
-                  >
-                    {tier.ctaLabel}
-                  </Link>
+                  {tier.id === "dedicated" ? (
+                    <a
+                      href={DEDICATED_INQUIRY_MAILTO}
+                      className={`mt-6 block text-center py-2.5 rounded-xl text-sm font-semibold transition ${styles.cta}`}
+                    >
+                      {tier.ctaLabel}
+                    </a>
+                  ) : (
+                    <Link
+                      to={`/register?plan=${tier.id}`}
+                      className={`mt-6 block text-center py-2.5 rounded-xl text-sm font-semibold transition ${styles.cta}`}
+                    >
+                      {tier.ctaLabel}
+                    </Link>
+                  )}
                 </div>
               );
             })}
@@ -345,7 +489,7 @@ function PricingAndFaqSection() {
             <a
               href={GITHUB_REPO_URL}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 text-sm font-semibold transition shrink-0"
             >
               View Self-Hosting on GitHub <ArrowRight className="h-4 w-4" />
@@ -393,6 +537,15 @@ function PricingAndFaqSection() {
   );
 }
 
+function LegalCard({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div className="rounded-2xl bg-slate-900/70 border border-slate-800 p-6 space-y-3">
+      <h2 className="text-lg font-semibold text-slate-100">{title}</h2>
+      <div className="space-y-3 text-sm text-slate-300 leading-relaxed">{children}</div>
+    </div>
+  );
+}
+
 function SecurityTrustSection() {
   return (
     <section className="max-w-5xl mx-auto px-4 md:px-8 py-14 space-y-8">
@@ -407,19 +560,74 @@ function SecurityTrustSection() {
           </div>
         ))}
       </div>
+
+      <LegalCard title="Transport, Session &amp; Backup Posture">
+        <p>
+          Hosted traffic is served over HTTPS/TLS. Session authentication uses short-lived JWTs with
+          workspace-scoped API access (`X-Workspace-Id`). Application and media backups are retained
+          for disaster recovery and are not used for advertising. Media objects are served through
+          HMAC-signed URLs after Pillow sanitization.
+        </p>
+      </LegalCard>
+
+      <LegalCard title="Coordinated Vulnerability Disclosure (CVD)">
+        <p>
+          We welcome good-faith security research against the hosted {BRAND_NAME} service and the
+          public open-source repository. Please report suspected vulnerabilities exclusively to{" "}
+          <a href={`mailto:${SECURITY_EMAIL}`} className="text-amber-400 hover:underline">
+            {SECURITY_EMAIL}
+          </a>
+          . Do not exfiltrate personal data, disrupt production availability, or access accounts you
+          do not own.
+        </p>
+        <ul className="list-disc pl-5 space-y-1.5">
+          <li>
+            <strong className="text-slate-100">Acknowledgement SLA:</strong> we aim to acknowledge
+            valid reports within <strong className="text-slate-100">3 business days</strong>.
+          </li>
+          <li>
+            <strong className="text-slate-100">Triage SLA:</strong> we aim to provide an initial
+            severity assessment within <strong className="text-slate-100">7 business days</strong>.
+          </li>
+          <li>
+            Preferred languages: English. Include steps to reproduce, affected URLs/versions, and
+            impact.
+          </li>
+          <li>
+            Machine-readable disclosure:{" "}
+            <a
+              href={`${SITE_ORIGIN}/.well-known/security.txt`}
+              className="text-amber-400 hover:underline"
+            >
+              /.well-known/security.txt
+            </a>{" "}
+            (RFC 9116).
+          </li>
+        </ul>
+      </LegalCard>
+
       <div className="rounded-2xl bg-slate-900 border border-slate-800 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-base font-semibold text-slate-100">Security Contact &amp; Verification</h2>
           <p className="text-xs text-slate-400 mt-1">
-            Inspect our full security test suite on GitHub or report a security question directly.
+            Report vulnerabilities to {SECURITY_EMAIL}, or inspect our security tests on GitHub.
+            General product questions remain at {SUPPORT_EMAIL}.
           </p>
         </div>
         <div className="flex flex-wrap gap-2.5">
           <a
-            href={`mailto:${SUPPORT_EMAIL}`}
+            href={`mailto:${SECURITY_EMAIL}`}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-100"
           >
-            <Mail className="h-3.5 w-3.5" /> {SUPPORT_EMAIL}
+            <Mail className="h-3.5 w-3.5" /> {SECURITY_EMAIL}
+          </a>
+          <a
+            href={GITHUB_REPO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-100"
+          >
+            GitHub
           </a>
           <Link
             to="/register"
@@ -433,70 +641,279 @@ function SecurityTrustSection() {
   );
 }
 
-function LegalDocumentSection({ kind }: { kind: "privacy" | "terms" }) {
-  if (kind === "privacy") {
-    return (
-      <section className="max-w-4xl mx-auto px-4 md:px-8 py-14 space-y-6 text-sm text-slate-300 leading-relaxed">
-        <div className="rounded-2xl bg-slate-900/70 border border-slate-800 p-6 space-y-3">
-          <h2 className="text-lg font-semibold text-slate-100">Data Ownership &amp; Zero Ad Tracking</h2>
-          <p>
-            {BRAND_NAME} stores only the catalog items, container hierarchies, vault memberships, and
-            photos you choose to save. We never run third-party advertising trackers or sell collector
-            holdings data.
-          </p>
-        </div>
-        <div className="rounded-2xl bg-slate-900/70 border border-slate-800 p-6 space-y-3">
-          <h2 className="text-lg font-semibold text-slate-100">Encrypted BYOK Credentials</h2>
-          <p>
-            Provider API keys (Gemini, Ollama URL, PCGS, Greysheet, Numista, PriceCharting, PSA,
-            TCGplayer, Collectr) are encrypted with Fernet at rest. Shared vault collaborators never
-            gain read access to another owner&apos;s raw API secrets.
-          </p>
-        </div>
-        <div className="rounded-2xl bg-slate-900/70 border border-slate-800 p-6 space-y-3">
-          <h2 className="text-lg font-semibold text-slate-100">Export &amp; Account Deletion</h2>
-          <p>
-            Export your complete vault as CSV or JSON anytime from the Collection page, or permanently
-            delete your account and owned vault data from Settings. Questions:{" "}
-            <a href={`mailto:${SUPPORT_EMAIL}`} className="text-amber-400 hover:underline">
-              {SUPPORT_EMAIL}
-            </a>
-            .
-          </p>
-        </div>
-      </section>
-    );
-  }
-
+function PrivacyPolicySection() {
   return (
     <section className="max-w-4xl mx-auto px-4 md:px-8 py-14 space-y-6 text-sm text-slate-300 leading-relaxed">
-      <div className="rounded-2xl bg-slate-900/70 border border-slate-800 p-6 space-y-3">
-        <h2 className="text-lg font-semibold text-slate-100">Plans, Quotas &amp; Self-Hosting</h2>
+      <LegalCard title="Effective Date, Version &amp; Data Controller">
         <p>
-          Hosted plans on stackerstash.com provide Free (1 Vault / 100 active items), Plus ($9.99/mo),
-          Unlimited ($19.99/mo), and Dedicated Server ($99.99/mo) tiers. Self-hosted deployments run
-          under your own infrastructure and configuration.
+          <strong className="text-slate-100">Effective date:</strong> {LEGAL_EFFECTIVE_DATE} ·{" "}
+          <strong className="text-slate-100">Version:</strong> {LEGAL_POLICY_VERSION}
         </p>
-      </div>
-      <div className="rounded-2xl bg-slate-900/70 border border-slate-800 p-6 space-y-3">
-        <h2 className="text-lg font-semibold text-slate-100">Appraisal &amp; Grading Estimate Notice</h2>
         <p>
-          Spot melt floors, estimated raw grades, grading ROI projections, and marketplace comp
-          valuations are informational portfolio tools and do not constitute formal insurance
-          underwriting, financial advice, or certified grading guarantees.
+          The data controller for the hosted {BRAND_NAME} service at {SITE_ORIGIN} is{" "}
+          <strong className="text-slate-100">
+            {LEGAL_ENTITY_NAME} d/b/a {LEGAL_ENTITY_DBA}
+          </strong>
+          . Privacy inquiries and GDPR/CCPA requests:{" "}
+          <a href={`mailto:${PRIVACY_EMAIL}`} className="text-amber-400 hover:underline">
+            {PRIVACY_EMAIL}
+          </a>
+          .
         </p>
-      </div>
-      <div className="rounded-2xl bg-slate-900/70 border border-slate-800 p-6 flex items-center justify-between gap-4">
-        <span>Need help with an account or subscription?</span>
-        <a
-          href={`mailto:${SUPPORT_EMAIL}`}
-          className="text-amber-400 hover:text-amber-300 font-semibold shrink-0"
-        >
-          {SUPPORT_EMAIL}
-        </a>
-      </div>
+        <p>
+          We do not sell personal information or run third-party advertising trackers on the product
+          or marketing site.
+        </p>
+      </LegalCard>
+
+      <LegalCard title="Information Collected &amp; GDPR Lawful Bases (Art. 6)">
+        <p>Depending on how you use {BRAND_NAME}, we may process:</p>
+        <ul className="list-disc pl-5 space-y-1.5">
+          <li>
+            <strong className="text-slate-100">Account data</strong> — email, password hash, profile
+            fields, workspace memberships (contract / Art. 6(1)(b)).
+          </li>
+          <li>
+            <strong className="text-slate-100">Vault content</strong> — catalog items, photos,
+            containers, notes, and valuations you save (contract / Art. 6(1)(b)).
+          </li>
+          <li>
+            <strong className="text-slate-100">Billing data</strong> — Stripe customer/subscription
+            identifiers and plan status; card details are handled by Stripe (contract / Art. 6(1)(b);
+            legal obligation for tax records where applicable).
+          </li>
+          <li>
+            <strong className="text-slate-100">Security &amp; diagnostic logs</strong> — IP address,
+            user agent, request metadata, and error telemetry for abuse prevention and reliability
+            (legitimate interests / Art. 6(1)(f)).
+          </li>
+          <li>
+            <strong className="text-slate-100">Optional BYOK credentials</strong> — API keys you
+            store for AI/market providers, encrypted at rest with Fernet (consent / contract for the
+            features you enable).
+          </li>
+        </ul>
+      </LegalCard>
+
+      <LegalCard title="AI Vision &amp; BYOK Data Processing">
+        <p>
+          <strong className="text-slate-100">Local-first path:</strong> RapidOCR and optional
+          self-hosted Ollama process images on infrastructure you control (or our workers configured
+          for local inference) and do not require sending photos to Google Gemini.
+        </p>
+        <p>
+          <strong className="text-slate-100">Cloud AI path:</strong> when Gemini, OpenRouter, Groq,
+          or similar providers are enabled (platform default or your BYOK), selected capture images
+          and/or extracted text may be transmitted to that provider solely to identify or describe
+          collectibles. Shared-vault collaborators may trigger owner-backed BYOK inference without
+          seeing plaintext keys.
+        </p>
+        <p>
+          Market/grading APIs (PCGS, Greysheet, Numista, PriceCharting, PSA, TCGplayer, Collectr,
+          etc.) receive only the query parameters needed for comps or verification—not your full
+          vault dump.
+        </p>
+      </LegalCard>
+
+      <LegalCard title="Sub-Processor Directory">
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr className="border-b border-slate-700 text-slate-200">
+                <th className="py-2 pr-3 font-semibold">Provider</th>
+                <th className="py-2 pr-3 font-semibold">Category</th>
+                <th className="py-2 pr-3 font-semibold">Purpose</th>
+                <th className="py-2 pr-3 font-semibold">Location</th>
+                <th className="py-2 font-semibold">Optional</th>
+              </tr>
+            </thead>
+            <tbody>
+              {SUBPROCESSORS.map((sp) => (
+                <tr key={sp.id} className="border-b border-slate-800/80 align-top">
+                  <td className="py-2 pr-3 text-slate-100">{sp.name}</td>
+                  <td className="py-2 pr-3">{sp.category}</td>
+                  <td className="py-2 pr-3">{sp.purpose}</td>
+                  <td className="py-2 pr-3">{sp.location}</td>
+                  <td className="py-2">{sp.optional ? "Yes" : "No"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </LegalCard>
+
+      <LegalCard title="Client-Side Storage &amp; Offline Caches">
+        <p>
+          The Progressive Web App stores operational state in browser storage—not advertising
+          cookies:
+        </p>
+        <ul className="list-disc pl-5 space-y-1.5">
+          <li>
+            <strong className="text-slate-100">localStorage</strong> — JWT/session tokens and
+            workspace selection for signed-in sessions.
+          </li>
+          <li>
+            <strong className="text-slate-100">IndexedDB</strong> (e.g.{" "}
+            <code className="text-amber-300/90">stackerstash-offline</code>) — offline drafts and
+            cached vault snapshots for low-signal venues.
+          </li>
+          <li>
+            <strong className="text-slate-100">Workbox Cache Storage</strong> — static assets and
+            NetworkFirst API caches scoped per user/workspace where applicable.
+          </li>
+        </ul>
+        <p>You can clear these stores via browser settings or by signing out / uninstalling the PWA.</p>
+      </LegalCard>
+
+      <LegalCard title="Retention, Backups, Export &amp; Account Deletion">
+        <p>
+          Account and vault data are retained while your account remains active. Backups supporting
+          disaster recovery are retained on a rolling schedule and purged according to operational
+          retention windows. Application/security logs are retained only as long as needed for
+          reliability, abuse investigation, and legal compliance.
+        </p>
+        <p>
+          Export your vault as CSV or JSON from the Collection page at any time. Permanently delete
+          your account and owned vault data from Settings; Stripe subscriptions are canceled as part
+          of hosted account deletion workflows. Contact{" "}
+          <a href={`mailto:${PRIVACY_EMAIL}`} className="text-amber-400 hover:underline">
+            {PRIVACY_EMAIL}
+          </a>{" "}
+          if you need assistance.
+        </p>
+      </LegalCard>
+
+      <LegalCard title="GDPR &amp; CCPA/CPRA Rights">
+        <p>
+          Subject to applicable law, you may request access, correction, deletion, portability,
+          restriction, or objection to certain processing. California residents may request to know,
+          delete, or correct personal information and to opt out of “sale” or “sharing” as those
+          terms are defined under CCPA/CPRA—we do not sell personal information and do not share it
+          for cross-context behavioral advertising.
+        </p>
+        <p>
+          Submit requests to{" "}
+          <a href={`mailto:${PRIVACY_EMAIL}`} className="text-amber-400 hover:underline">
+            {PRIVACY_EMAIL}
+          </a>
+          . We will verify identity reasonably and respond within the statutory timeframe. You may
+          also contact{" "}
+          <a href={`mailto:${SUPPORT_EMAIL}`} className="text-amber-400 hover:underline">
+            {SUPPORT_EMAIL}
+          </a>{" "}
+          for product help.
+        </p>
+      </LegalCard>
     </section>
   );
+}
+
+function TermsOfServiceSection() {
+  return (
+    <section className="max-w-4xl mx-auto px-4 md:px-8 py-14 space-y-6 text-sm text-slate-300 leading-relaxed">
+      <LegalCard title="Contracting Entity, Effective Date &amp; Eligibility">
+        <p>
+          <strong className="text-slate-100">Effective date:</strong> {LEGAL_EFFECTIVE_DATE} ·{" "}
+          <strong className="text-slate-100">Version:</strong> {LEGAL_POLICY_VERSION}
+        </p>
+        <p>
+          These Terms of Service form a binding agreement between you and{" "}
+          <strong className="text-slate-100">
+            {LEGAL_ENTITY_NAME} d/b/a {LEGAL_ENTITY_DBA}
+          </strong>{" "}
+          for use of the hosted {BRAND_NAME} service at {SITE_ORIGIN}. You must be at least 18 years
+          old (or the age of majority in your jurisdiction) and able to form a binding contract.
+        </p>
+      </LegalCard>
+
+      <LegalCard title="Hosted Plans, Recurring Billing, Cancellation &amp; Refunds">
+        <p>
+          Hosted tiers include Collector Vault (Free), Plus ($9.99/mo), Unlimited ($19.99/mo), and
+          Dedicated Server ($99.99/mo). Paid subscriptions renew automatically via Stripe until
+          canceled. Cancel anytime through the billing portal or Settings; access continues through
+          the end of the current paid period unless otherwise stated at checkout.
+        </p>
+        <p>
+          Fees are generally non-refundable except where required by law or explicitly offered in
+          writing. Failed payments may suspend paid features until resolved. Dedicated Server
+          provisioning is subject to availability and acceptable-use review.
+        </p>
+      </LegalCard>
+
+      <LegalCard title="Self-Hosted Deployment License Boundary">
+        <p>
+          Self-hosted / open-source deployments run on infrastructure you control under the project
+          license published on GitHub. These Terms govern the hosted SaaS only; self-hosted operators
+          are responsible for their own compliance, backups, secrets, and end-user privacy notices.
+          Setting <code className="text-amber-300/90">BILLING_ENFORCE_TIERS=false</code> does not
+          grant rights to resell the hosted service as {BRAND_NAME} without a separate agreement.
+        </p>
+      </LegalCard>
+
+      <LegalCard title="Acceptable Use &amp; Appraisal Disclaimers">
+        <p>
+          You may not abuse the service: no unauthorized scanning of others&apos; systems, no malware
+          uploads, no attempts to bypass quotas/RBAC/tenant isolation, and no unlawful content. Spot
+          melt floors, estimated raw grades, grading ROI, and marketplace comps are informational
+          portfolio tools—not insurance underwriting, investment advice, certified grading, or a
+          guarantee of sale price.
+        </p>
+      </LegalCard>
+
+      <LegalCard title="Intellectual Property, Warranties, Liability &amp; Indemnification">
+        <p>
+          {LEGAL_ENTITY_NAME} and its licensors retain all rights in the hosted software, branding,
+          and documentation. You retain rights in your vault content and grant us a limited license
+          to host, process, and display that content solely to operate the service.
+        </p>
+        <p>
+          THE SERVICE IS PROVIDED &quot;AS IS&quot; WITHOUT WARRANTIES OF MERCHANTABILITY, FITNESS
+          FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT, TO THE MAXIMUM EXTENT PERMITTED BY LAW. TO
+          THE MAXIMUM EXTENT PERMITTED BY LAW, {LEGAL_ENTITY_NAME.toUpperCase()}&apos;S TOTAL
+          LIABILITY ARISING FROM THESE TERMS OR THE SERVICE SHALL NOT EXCEED THE AMOUNTS YOU PAID TO
+          US FOR THE SERVICE IN THE TWELVE (12) MONTHS PRECEDING THE CLAIM (OR USD $100 IF YOU ARE ON
+          THE FREE TIER).
+        </p>
+        <p>
+          You agree to indemnify and hold harmless {LEGAL_ENTITY_NAME} from claims arising out of
+          your vault content, misuse of the service, or violation of these Terms, except to the
+          extent caused by our willful misconduct.
+        </p>
+      </LegalCard>
+
+      <LegalCard title="Governing Law &amp; Contact">
+        <p>
+          These Terms are governed by the laws of the {LEGAL_GOVERNING_LAW}, without regard to
+          conflict-of-law rules. Exclusive venue for disputes lies in the {LEGAL_VENUE}, except where
+          prohibited by consumer-protection law.
+        </p>
+        <p>
+          Questions:{" "}
+          <a href={`mailto:${SUPPORT_EMAIL}`} className="text-amber-400 hover:underline">
+            {SUPPORT_EMAIL}
+          </a>
+          . Privacy:{" "}
+          <a href={`mailto:${PRIVACY_EMAIL}`} className="text-amber-400 hover:underline">
+            {PRIVACY_EMAIL}
+          </a>
+          . Security:{" "}
+          <a href={`mailto:${SECURITY_EMAIL}`} className="text-amber-400 hover:underline">
+            {SECURITY_EMAIL}
+          </a>
+          .
+        </p>
+        <div className="pt-2">
+          <Link to="/register" className="text-amber-400 hover:text-amber-300 font-semibold">
+            Create a free vault →
+          </Link>
+        </div>
+      </LegalCard>
+    </section>
+  );
+}
+
+function LegalDocumentSection({ kind }: { kind: "privacy" | "terms" }) {
+  return kind === "privacy" ? <PrivacyPolicySection /> : <TermsOfServiceSection />;
 }
 
 export function MarketingPage({ section = "home" }: MarketingPageProps) {
@@ -523,9 +940,9 @@ export function MarketingPage({ section = "home" }: MarketingPageProps) {
                     <span className="text-amber-400">Live Melt &amp; Market</span> Precision.
                   </h1>
                   <p className="mt-5 text-base md:text-lg text-slate-400 leading-relaxed">
-                    Replace spreadsheets with a unified, installable PWA vault for coins, paper
-                    banknotes, Goldbacks, bullion bars, trading cards, and certified slabs—backed by
-                    local-first AI vision and shared RBAC vaults.
+                    Replace spreadsheets with a unified vault—native iOS &amp; Android apps plus an
+                    installable PWA—for coins, paper banknotes, Goldbacks, bullion bars, trading cards,
+                    and certified slabs, backed by local-first AI vision and shared RBAC vaults.
                   </p>
                   <div className="mt-8 flex flex-wrap gap-3">
                     <Link
@@ -583,7 +1000,9 @@ export function MarketingPage({ section = "home" }: MarketingPageProps) {
             </section>
 
             <AssetsAndFeaturesSection />
+            <NativeAppsSection />
             <PricingAndFaqSection />
+            <CommunityAndUpdatesSection />
           </>
         ) : (
           <>
@@ -602,8 +1021,18 @@ export function MarketingPage({ section = "home" }: MarketingPageProps) {
               </div>
             </section>
 
-            {section === "features" && <AssetsAndFeaturesSection />}
-            {section === "pricing" && <PricingAndFaqSection />}
+            {section === "features" && (
+              <>
+                <AssetsAndFeaturesSection />
+                <NativeAppsSection />
+              </>
+            )}
+            {section === "pricing" && (
+              <>
+                <PricingAndFaqSection />
+                <CommunityAndUpdatesSection />
+              </>
+            )}
             {section === "security" && <SecurityTrustSection />}
             {(section === "privacy" || section === "terms") && (
               <LegalDocumentSection kind={section} />

@@ -1,6 +1,11 @@
 import { Download } from "lucide-react";
 import { Link } from "react-router-dom";
-import { BRAND_NAME, GITHUB_REPO_URL } from "../data/marketingCatalog";
+import {
+  BRAND_NAME,
+  GITHUB_RELEASES_URL,
+  GITHUB_REPO_URL,
+  LEGAL_ENTITY_NAME,
+} from "../data/marketingCatalog";
 import { usePwaInstall } from "../hooks/usePwaInstall";
 import { getAuthToken } from "../lib/api";
 import { BrandLogo } from "./BrandLogo";
@@ -22,8 +27,11 @@ export function SiteFooter({ compact = false }: SiteFooterProps) {
       >
         <div className="space-y-1.5">
           <BrandLogo size="sm" />
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-400">
             Vault-grade tracking for coins, paper currency, Goldbacks, bullion bars &amp; graded slabs.
+          </p>
+          <p className="text-xs text-slate-400">
+            Native iOS &amp; Android apps · Installable Web PWA
           </p>
         </div>
 
@@ -47,12 +55,20 @@ export function SiteFooter({ compact = false }: SiteFooterProps) {
             Terms
           </Link>
           <Link to="/coming-soon" className="hover:text-amber-400 transition">
-            Coming Soon
+            Roadmap
           </Link>
+          <a
+            href={GITHUB_RELEASES_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-amber-400 transition"
+          >
+            Changelog
+          </a>
           <a
             href={GITHUB_REPO_URL}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="hover:text-amber-400 transition"
           >
             GitHub
@@ -70,7 +86,9 @@ export function SiteFooter({ compact = false }: SiteFooterProps) {
               Install PWA
             </button>
           )}
-          <span className="text-slate-600">© {new Date().getFullYear()} {BRAND_NAME}</span>
+          <span className="text-slate-400">
+            © {new Date().getFullYear()} {LEGAL_ENTITY_NAME} d/b/a {BRAND_NAME}
+          </span>
         </div>
       </div>
     </footer>

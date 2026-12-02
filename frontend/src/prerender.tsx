@@ -15,14 +15,15 @@ export const PRERENDER_ROUTES = [
   "/terms",
   "/coming-soon",
   "/specifications",
-  "/specs",
 ] as const;
+
+const SITE_MODE = import.meta.env.VITE_SITE_MODE || "marketing";
 
 export function renderRouteHtml(url: string): { appHtml: string; headHtml: string } {
   const appHtml = renderToString(
     <StaticRouter location={url}>
       <Routes>
-        <Route path="/" element={<MarketingPage />} />
+        <Route path="/" element={SITE_MODE === "marketing" ? <MarketingPage /> : <ComingSoonPage />} />
         <Route path="/marketing" element={<MarketingPage />} />
         <Route path="/features" element={<MarketingPage section="features" />} />
         <Route path="/pricing" element={<MarketingPage section="pricing" />} />

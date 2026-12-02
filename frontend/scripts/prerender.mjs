@@ -24,8 +24,8 @@ async function main() {
   for (const route of PRERENDER_ROUTES) {
     const { appHtml, headHtml } = renderRouteHtml(route);
     let pageHtml = stripBaselineSeoTags(template);
-    pageHtml = pageHtml.replace("</head>", `    ${headHtml}\n  </head>`);
-    pageHtml = pageHtml.replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`);
+    pageHtml = pageHtml.replace("</head>", () => `    ${headHtml}\n  </head>`);
+    pageHtml = pageHtml.replace('<div id="root"></div>', () => `<div id="root">${appHtml}</div>`);
 
     const outPath =
       route === "/"

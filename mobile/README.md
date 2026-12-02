@@ -75,8 +75,9 @@ When running on your iPhone, `localhost:8000` refers to the phone itself. To con
    ```
 4. For production, point to:
    ```text
-   https://api.stackerstash.com
+   https://stackerstash.com
    ```
+   (The app appends `/api/v1`; `https://` is required for non-local hosts.)
 
 ---
 
@@ -103,8 +104,9 @@ To run the Jest test suite across secure storage, API integration, auth flows, c
 cd mobile
 npm test
 ```
-To run TypeScript type checks:
+To run TypeScript type checks and the Jest coverage gate (`coverageThreshold` is enforced in `package.json`):
 ```bash
 cd mobile
 npx tsc --noEmit
+npm run test:coverage
 ```

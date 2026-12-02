@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { BrandLogo } from "../components/BrandLogo";
 import { SiteFooter } from "../components/SiteFooter";
+import { PRICING_TIERS } from "../data/marketingCatalog";
 import { api, setAuthToken, type AuthUser } from "../lib/api";
 import { getSafeNextPath } from "../lib/urlSafety";
 
@@ -21,6 +22,7 @@ export function AuthPage({ onAuth, initialMode = "login" }: AuthPageProps) {
       : "";
   const prefilledEmail = stateEmail || searchParams.get("email") || "";
   const safeNext = getSafeNextPath(searchParams.get("next"));
+  const selectedPlan = PRICING_TIERS.find((tier) => tier.id === searchParams.get("plan"));
 
   const [mode, setMode] = useState<"login" | "register">(initialMode);
   useEffect(() => {
@@ -102,6 +104,13 @@ export function AuthPage({ onAuth, initialMode = "login" }: AuthPageProps) {
             Create Vault
           </button>
         </div>
+
+        {mode === "register" && selectedPlan && selectedPlan.id !== "free" && (
+          <div className="mb-4 p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs leading-relaxed">
+            Selected plan: <strong>{selectedPlan.name}</strong> ({selectedPlan.price}
+            {selectedPlan.cadence}). Create your vault now, then upgrade from Settings → Billing.
+          </div>
+        )}
 
         {error && (
           <div

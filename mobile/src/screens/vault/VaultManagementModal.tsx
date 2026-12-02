@@ -9,8 +9,15 @@ import {
   TextInput,
   ActivityIndicator,
   Alert,
+  Share,
+  KeyboardAvoidingView,
+  Platform,
 } from 'react-native';
+import * as Clipboard from 'expo-clipboard';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAuth } from '../../context/AuthContext';
+import { useWorkspacePermissions } from '../../hooks/useWorkspacePermissions';
+import { buildInviteLinks, buildInviteMessage } from '../../utils/invites';
 import {
   api,
   UserWorkspace,
@@ -27,8 +34,8 @@ import {
   UserPlus,
   Trash2,
   X,
-  Mail,
-  ShieldAlert,
+  Copy,
+  Share2,
 } from 'lucide-react-native';
 
 interface VaultManagementModalProps {
@@ -41,7 +48,9 @@ export const VaultManagementModal: React.FC<VaultManagementModalProps> = ({
   onClose,
 }) => {
   const { currentWorkspace, workspaces, switchWorkspace, refreshProfile } = useAuth();
+  const { isOwner } = useWorkspacePermissions();
   const queryClient = useQueryClient();
+  const insets = useSafeAreaInsets();
 
   const [activeTab, setActiveTab] = useState<'vaults' | 'collaborators'>('vaults');
   const [isCreating, setIsCreating] = useState(false);
@@ -57,7 +66,8 @@ export const VaultManagementModal: React.FC<VaultManagementModalProps> = ({
   const [inviteEmail, setInviteEmail] = useState('');
   const [inviteRole, setInviteRole] = useState<'EDITOR' | 'VIEWER'>('EDITOR');
 
-  const isOwner = currentWorkspace?.role === 'OWNER' || !currentWorkspace?.is_shared;
+  const [createdInvite, setCreatedInvite] = useState<WorkspaceInvitation | null>(null);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
 
   useEffect(() => {
     if (visible && currentWorkspace?.id) {
@@ -116,6 +126,7 @@ export const VaultManagementModal: React.FC<VaultManagementModalProps> = ({
   };
 
   const handleSendInvite = async () => {
+    if (!isOwner) return;
     if (!inviteEmail.trim() || !inviteEmail.includes('@')) {
       Alert.alert('Validation Error', 'Please enter a valid email address.');
       return;
@@ -123,10 +134,14 @@ export const VaultManagementModal: React.FC<VaultManagementModalProps> = ({
     if (!currentWorkspace?.id) return;
     setIsSubmitting(true);
     try {
-      await api.createWorkspaceInvite(currentWorkspace.id, inviteEmail.trim(), inviteRole);
+      const invite = await api.createWorkspaceInvite(
+        currentWorkspace.id,
+        inviteEmail.trim(),
+        inviteRole
+      );
       setInviteEmail('');
       setIsInviting(false);
-      Alert.alert('Success', `Invitation sent to ${inviteEmail.trim()}`);
+      setCreatedInvite(invite || null);
       loadCollaborators();
     } catch (err: any) {
       Alert.alert('Invite Error', err?.message || 'Failed to send invitation.');
@@ -135,13 +150,62 @@ export const VaultManagementModal: React.FC<VaultManagementModalProps> = ({
     }
   };
 
-  const handleRevokeInvite = async (inviteId: string) => {
-    if (!currentWorkspace?.id) return;
+  const performRevokeInvite = async (inviteId: string) => {
+    if (!currentWorkspace?.id || !isOwner) return;
     try {
       await api.deleteWorkspaceInvite(currentWorkspace.id, inviteId);
+      setCreatedInvite((cur) => (cur?.id === inviteId ? null : cur));
       loadCollaborators();
     } catch (err: any) {
       Alert.alert('Error', err?.message || 'Failed to revoke invite.');
+    }
+  };
+
+  const handleRevokeInvite = (inv: WorkspaceInvitation) => {
+    if (!isOwner) return;
+    Alert.alert(
+      'Revoke Invitation',
+      `Revoke the pending invitation for ${inv.email}? The invite link will stop working.`,
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Revoke',
+          style: 'destructive',
+          onPress: () => {
+            void performRevokeInvite(inv.id);
+          },
+        },
+      ]
+    );
+  };
+
+  const handleShareInvite = async (inv: WorkspaceInvitation) => {
+    try {
+      await Share.share({
+        title: `Join ${inv.workspace_name || currentWorkspace?.name || 'my vault'} on Stackers Stash`,
+        message: buildInviteMessage({
+          ...inv,
+          workspace_name: inv.workspace_name || currentWorkspace?.name || 'Vault',
+        }),
+      });
+    } catch (err: any) {
+      Alert.alert('Share Failed', err?.message || 'Unable to open the share sheet.');
+    }
+  };
+
+  const handleCopyInvite = async (inv: WorkspaceInvitation) => {
+    const { webUrl, deepLink } = buildInviteLinks(inv);
+    const value = webUrl || deepLink;
+    if (!value) {
+      Alert.alert('No Link', 'This invitation does not have a shareable link.');
+      return;
+    }
+    try {
+      await Clipboard.setStringAsync(value);
+      setCopiedId(inv.id);
+      setTimeout(() => setCopiedId((cur) => (cur === inv.id ? null : cur)), 2500);
+    } catch (err: any) {
+      Alert.alert('Copy Failed', err?.message || 'Unable to copy the invite link.');
     }
   };
 
@@ -169,25 +233,39 @@ export const VaultManagementModal: React.FC<VaultManagementModalProps> = ({
   };
 
   return (
-    <Modal visible={visible} animationType="slide" transparent>
-      <View style={styles.modalOverlay}>
-        <View style={styles.modalContainer}>
+    <Modal visible={visible} animationType="slide" transparent onRequestClose={onClose}>
+      <KeyboardAvoidingView
+        style={styles.modalOverlay}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      >
+        <View style={[styles.modalContainer, { paddingBottom: Math.max(insets.bottom, 16) + 16 }]}>
           {/* Header */}
           <View style={styles.header}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
               <Shield color="#F59E0B" size={20} />
-              <Text style={styles.title}>Vaults & Collaboration</Text>
+              <Text style={styles.title} accessibilityRole="header">
+                Vaults & Collaboration
+              </Text>
             </View>
-            <TouchableOpacity onPress={onClose} style={styles.closeBtn}>
+            <TouchableOpacity
+              onPress={onClose}
+              style={styles.closeBtn}
+              accessibilityRole="button"
+              accessibilityLabel="Close vault management"
+              testID="vault-mgmt-close"
+            >
               <X color="#94A3B8" size={20} />
             </TouchableOpacity>
           </View>
 
           {/* Tabs */}
-          <View style={styles.tabBar}>
+          <View style={styles.tabBar} accessibilityRole="tablist">
             <TouchableOpacity
               style={[styles.tab, activeTab === 'vaults' && styles.tabActive]}
               onPress={() => setActiveTab('vaults')}
+              accessibilityRole="tab"
+              accessibilityLabel={`My vaults, ${workspaces.length}`}
+              accessibilityState={{ selected: activeTab === 'vaults' }}
             >
               <Text style={[styles.tabText, activeTab === 'vaults' && styles.tabTextActive]}>
                 My Vaults ({workspaces.length})
@@ -196,6 +274,9 @@ export const VaultManagementModal: React.FC<VaultManagementModalProps> = ({
             <TouchableOpacity
               style={[styles.tab, activeTab === 'collaborators' && styles.tabActive]}
               onPress={() => setActiveTab('collaborators')}
+              accessibilityRole="tab"
+              accessibilityLabel={`Collaborators, ${members.length}`}
+              accessibilityState={{ selected: activeTab === 'collaborators' }}
             >
               <Text style={[styles.tabText, activeTab === 'collaborators' && styles.tabTextActive]}>
                 Collaborators ({members.length})
@@ -205,12 +286,14 @@ export const VaultManagementModal: React.FC<VaultManagementModalProps> = ({
 
           {/* TAB 1: VAULTS */}
           {activeTab === 'vaults' && (
-            <ScrollView style={styles.content}>
+            <ScrollView style={styles.content} keyboardShouldPersistTaps="handled">
               <View style={styles.sectionHeader}>
                 <Text style={styles.sectionLabel}>SWITCH ACTIVE VAULT</Text>
                 <TouchableOpacity
                   style={styles.newVaultPill}
                   onPress={() => setIsCreating(true)}
+                  accessibilityRole="button"
+                  accessibilityLabel="Create new vault"
                 >
                   <Plus color="#F59E0B" size={14} />
                   <Text style={styles.newVaultPillText}>New Vault</Text>
@@ -224,6 +307,9 @@ export const VaultManagementModal: React.FC<VaultManagementModalProps> = ({
                     key={ws.id}
                     style={[styles.vaultCard, isActive && styles.vaultCardActive]}
                     onPress={() => handleSwitchVault(ws.id)}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Switch to vault ${ws.name}`}
+                    accessibilityState={{ selected: isActive }}
                   >
                     <View style={{ flex: 1 }}>
                       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
@@ -238,7 +324,7 @@ export const VaultManagementModal: React.FC<VaultManagementModalProps> = ({
                       </View>
                       <Text style={styles.vaultMeta}>
                         {ws.item_count ?? 0} items • {ws.default_currency || 'USD'} • Role:{' '}
-                        {ws.role || 'OWNER'}
+                        {ws.role || 'UNKNOWN'}
                       </Text>
                     </View>
                     {isActive && <Check color="#F59E0B" size={20} />}
@@ -253,9 +339,10 @@ export const VaultManagementModal: React.FC<VaultManagementModalProps> = ({
                   <TextInput
                     style={styles.input}
                     placeholder="Vault Name (e.g. Silver Stash)"
-                    placeholderTextColor="#64748B"
+                    placeholderTextColor="#94A3B8"
                     value={newVaultName}
                     onChangeText={setNewVaultName}
+                    accessibilityLabel="Vault name"
                   />
                   <View style={styles.currencyRow}>
                     {['USD', 'EUR', 'GBP', 'CAD', 'AUD'].map((cur) => (
@@ -266,6 +353,9 @@ export const VaultManagementModal: React.FC<VaultManagementModalProps> = ({
                           newVaultCurrency === cur && styles.currencyPillActive,
                         ]}
                         onPress={() => setNewVaultCurrency(cur)}
+                        accessibilityRole="button"
+                        accessibilityLabel={`Currency ${cur}`}
+                        accessibilityState={{ selected: newVaultCurrency === cur }}
                       >
                         <Text
                           style={[
@@ -283,6 +373,9 @@ export const VaultManagementModal: React.FC<VaultManagementModalProps> = ({
                       style={styles.submitBtn}
                       onPress={handleCreateVault}
                       disabled={isSubmitting}
+                      accessibilityRole="button"
+                      accessibilityLabel="Create vault"
+                      accessibilityState={{ disabled: isSubmitting, busy: isSubmitting }}
                     >
                       {isSubmitting ? (
                         <ActivityIndicator color="#0B0F19" />
@@ -293,6 +386,8 @@ export const VaultManagementModal: React.FC<VaultManagementModalProps> = ({
                     <TouchableOpacity
                       style={styles.cancelBtn}
                       onPress={() => setIsCreating(false)}
+                      accessibilityRole="button"
+                      accessibilityLabel="Cancel creating vault"
                     >
                       <Text style={styles.cancelBtnText}>Cancel</Text>
                     </TouchableOpacity>
@@ -304,7 +399,7 @@ export const VaultManagementModal: React.FC<VaultManagementModalProps> = ({
 
           {/* TAB 2: COLLABORATORS */}
           {activeTab === 'collaborators' && (
-            <ScrollView style={styles.content}>
+            <ScrollView style={styles.content} keyboardShouldPersistTaps="handled">
               <View style={styles.sectionHeader}>
                 <Text style={styles.sectionLabel}>
                   {currentWorkspace?.name?.toUpperCase()} MEMBERS
@@ -313,6 +408,9 @@ export const VaultManagementModal: React.FC<VaultManagementModalProps> = ({
                   <TouchableOpacity
                     style={styles.newVaultPill}
                     onPress={() => setIsInviting(true)}
+                    accessibilityRole="button"
+                    accessibilityLabel="Invite a collaborator"
+                    testID="invite-open-btn"
                   >
                     <UserPlus color="#F59E0B" size={14} />
                     <Text style={styles.newVaultPillText}>Invite</Text>
@@ -320,28 +418,74 @@ export const VaultManagementModal: React.FC<VaultManagementModalProps> = ({
                 )}
               </View>
 
+              {/* Freshly created invite: shareable link */}
+              {isOwner && createdInvite && (
+                <View style={styles.createCard} testID="invite-created-card">
+                  <Text style={styles.createTitle} accessibilityLiveRegion="polite">
+                    Invitation created for {createdInvite.email}
+                  </Text>
+                  <Text style={styles.linkText} selectable testID="invite-created-link">
+                    {buildInviteLinks(createdInvite).webUrl || buildInviteLinks(createdInvite).deepLink}
+                  </Text>
+                  <View style={styles.formBtnRow}>
+                    <TouchableOpacity
+                      style={[styles.submitBtn, styles.rowBtn]}
+                      onPress={() => handleShareInvite(createdInvite)}
+                      accessibilityRole="button"
+                      accessibilityLabel="Share invite link"
+                      testID="invite-share-btn"
+                    >
+                      <Share2 color="#0B0F19" size={14} />
+                      <Text style={styles.submitBtnText}>Share</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      style={[styles.cancelBtn, styles.rowBtn]}
+                      onPress={() => handleCopyInvite(createdInvite)}
+                      accessibilityRole="button"
+                      accessibilityLabel="Copy invite link"
+                      testID="invite-copy-btn"
+                    >
+                      <Copy color="#E2E8F0" size={14} />
+                      <Text style={styles.cancelBtnText}>
+                        {copiedId === createdInvite.id ? 'Copied!' : 'Copy Link'}
+                      </Text>
+                    </TouchableOpacity>
+                  </View>
+                  <TouchableOpacity
+                    style={styles.dismissLink}
+                    onPress={() => setCreatedInvite(null)}
+                    accessibilityRole="button"
+                    accessibilityLabel="Dismiss invite link"
+                  >
+                    <Text style={styles.cancelBtnText}>Dismiss</Text>
+                  </TouchableOpacity>
+                </View>
+              )}
+
               {/* Invite Form */}
-              {isInviting && (
+              {isOwner && isInviting && (
                 <View style={styles.createCard}>
                   <Text style={styles.createTitle}>Invite Collaborator</Text>
                   <TextInput
                     style={styles.input}
                     placeholder="collaborator@example.com"
-                    placeholderTextColor="#64748B"
+                    placeholderTextColor="#94A3B8"
                     keyboardType="email-address"
                     autoCapitalize="none"
                     value={inviteEmail}
                     onChangeText={setInviteEmail}
+                    accessibilityLabel="Collaborator email"
+                    testID="invite-email-input"
                   />
                   <View style={{ flexDirection: 'row', gap: 8, marginBottom: 12 }}>
                     {(['EDITOR', 'VIEWER'] as const).map((r) => (
                       <TouchableOpacity
                         key={r}
-                        style={[
-                          styles.rolePill,
-                          inviteRole === r && styles.rolePillActive,
-                        ]}
+                        style={[styles.rolePill, inviteRole === r && styles.rolePillActive]}
                         onPress={() => setInviteRole(r)}
+                        accessibilityRole="button"
+                        accessibilityLabel={`Role ${r}`}
+                        accessibilityState={{ selected: inviteRole === r }}
                       >
                         <Text
                           style={[
@@ -359,6 +503,10 @@ export const VaultManagementModal: React.FC<VaultManagementModalProps> = ({
                       style={styles.submitBtn}
                       onPress={handleSendInvite}
                       disabled={isSubmitting}
+                      accessibilityRole="button"
+                      accessibilityLabel="Send invite"
+                      accessibilityState={{ disabled: isSubmitting, busy: isSubmitting }}
+                      testID="invite-send-btn"
                     >
                       {isSubmitting ? (
                         <ActivityIndicator color="#0B0F19" />
@@ -369,6 +517,8 @@ export const VaultManagementModal: React.FC<VaultManagementModalProps> = ({
                     <TouchableOpacity
                       style={styles.cancelBtn}
                       onPress={() => setIsInviting(false)}
+                      accessibilityRole="button"
+                      accessibilityLabel="Cancel invite"
                     >
                       <Text style={styles.cancelBtnText}>Cancel</Text>
                     </TouchableOpacity>
@@ -392,7 +542,11 @@ export const VaultManagementModal: React.FC<VaultManagementModalProps> = ({
                     {isOwner && !member.is_owner && (
                       <TouchableOpacity
                         style={styles.removeBtn}
-                        onPress={() => handleRemoveMember(member.id, member.display_name || member.email)}
+                        onPress={() =>
+                          handleRemoveMember(member.id, member.display_name || member.email)
+                        }
+                        accessibilityRole="button"
+                        accessibilityLabel={`Remove ${member.display_name || member.email}`}
                       >
                         <Trash2 color="#EF4444" size={16} />
                       </TouchableOpacity>
@@ -406,18 +560,55 @@ export const VaultManagementModal: React.FC<VaultManagementModalProps> = ({
                 <View style={{ marginTop: 16 }}>
                   <Text style={styles.sectionLabel}>PENDING INVITATIONS</Text>
                   {invites.map((inv) => (
-                    <View key={inv.id} style={styles.memberCard}>
+                    <View key={inv.id} style={styles.memberCard} testID={`pending-invite-${inv.id}`}>
                       <View style={{ flex: 1 }}>
                         <Text style={styles.memberName}>{inv.email}</Text>
-                        <Text style={styles.memberEmail}>Role: {inv.role} • Status: {inv.status}</Text>
+                        <Text style={styles.memberEmail}>
+                          Role: {inv.role} • Status: {inv.status}
+                        </Text>
                       </View>
                       {isOwner && (
-                        <TouchableOpacity
-                          style={styles.removeBtn}
-                          onPress={() => handleRevokeInvite(inv.id)}
-                        >
-                          <Trash2 color="#94A3B8" size={16} />
-                        </TouchableOpacity>
+                        <>
+                          {inv.invite_path ? (
+                            <>
+                              <TouchableOpacity
+                                style={styles.removeBtn}
+                                onPress={() => handleShareInvite(inv)}
+                                accessibilityRole="button"
+                                accessibilityLabel={`Share invite link for ${inv.email}`}
+                                testID={`pending-invite-share-${inv.id}`}
+                              >
+                                <Share2 color="#F59E0B" size={16} />
+                              </TouchableOpacity>
+                              <TouchableOpacity
+                                style={styles.removeBtn}
+                                onPress={() => handleCopyInvite(inv)}
+                                accessibilityRole="button"
+                                accessibilityLabel={
+                                  copiedId === inv.id
+                                    ? 'Invite link copied'
+                                    : `Copy invite link for ${inv.email}`
+                                }
+                                testID={`pending-invite-copy-${inv.id}`}
+                              >
+                                {copiedId === inv.id ? (
+                                  <Check color="#10B981" size={16} />
+                                ) : (
+                                  <Copy color="#F59E0B" size={16} />
+                                )}
+                              </TouchableOpacity>
+                            </>
+                          ) : null}
+                          <TouchableOpacity
+                            style={styles.removeBtn}
+                            onPress={() => handleRevokeInvite(inv)}
+                            accessibilityRole="button"
+                            accessibilityLabel={`Revoke invitation for ${inv.email}`}
+                            testID={`pending-invite-revoke-${inv.id}`}
+                          >
+                            <Trash2 color="#94A3B8" size={16} />
+                          </TouchableOpacity>
+                        </>
                       )}
                     </View>
                   ))}
@@ -426,7 +617,7 @@ export const VaultManagementModal: React.FC<VaultManagementModalProps> = ({
             </ScrollView>
           )}
         </View>
-      </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 };
@@ -442,7 +633,6 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
     maxHeight: '85%',
-    paddingBottom: 32,
     borderTopWidth: 1,
     borderColor: '#1E293B',
   },
@@ -461,7 +651,10 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   closeBtn: {
-    padding: 4,
+    minWidth: 44,
+    minHeight: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   tabBar: {
     flexDirection: 'row',
@@ -471,6 +664,8 @@ const styles = StyleSheet.create({
   tab: {
     flex: 1,
     paddingVertical: 12,
+    minHeight: 44,
+    justifyContent: 'center',
     alignItems: 'center',
     borderBottomWidth: 2,
     borderBottomColor: 'transparent',
@@ -479,7 +674,7 @@ const styles = StyleSheet.create({
     borderBottomColor: '#F59E0B',
   },
   tabText: {
-    color: '#64748B',
+    color: '#94A3B8',
     fontSize: 13,
     fontWeight: '600',
   },
@@ -506,8 +701,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 4,
     backgroundColor: '#F59E0B20',
-    paddingHorizontal: 8,
-    paddingVertical: 4,
+    paddingHorizontal: 10,
+    minHeight: 44,
     borderRadius: 12,
   },
   newVaultPillText: {
@@ -584,8 +779,9 @@ const styles = StyleSheet.create({
   },
   currencyPill: {
     backgroundColor: '#0B0F19',
-    paddingHorizontal: 10,
-    paddingVertical: 5,
+    paddingHorizontal: 12,
+    minHeight: 44,
+    justifyContent: 'center',
     borderRadius: 6,
     borderWidth: 1,
     borderColor: '#334155',
@@ -610,7 +806,8 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#F59E0B',
     borderRadius: 8,
-    paddingVertical: 10,
+    minHeight: 44,
+    justifyContent: 'center',
     alignItems: 'center',
   },
   submitBtnText: {
@@ -622,7 +819,8 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#1E293B',
     borderRadius: 8,
-    paddingVertical: 10,
+    minHeight: 44,
+    justifyContent: 'center',
     alignItems: 'center',
   },
   cancelBtnText: {
@@ -665,7 +863,8 @@ const styles = StyleSheet.create({
   rolePill: {
     flex: 1,
     backgroundColor: '#0B0F19',
-    paddingVertical: 8,
+    minHeight: 44,
+    justifyContent: 'center',
     borderRadius: 6,
     borderWidth: 1,
     borderColor: '#334155',
@@ -684,6 +883,24 @@ const styles = StyleSheet.create({
     color: '#F59E0B',
   },
   removeBtn: {
-    padding: 6,
+    minWidth: 44,
+    minHeight: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  rowBtn: {
+    flexDirection: 'row',
+    gap: 6,
+  },
+  linkText: {
+    color: '#F59E0B',
+    fontSize: 12,
+    marginBottom: 10,
+  },
+  dismissLink: {
+    minHeight: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 4,
   },
 });

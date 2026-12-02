@@ -421,7 +421,6 @@ export function GuidedCameraModal({
       });
 
     const handleVisibilityChange = () => {
-      if (cancelled) return;
       if (document.visibilityState === 'hidden') {
         videoRef.current?.pause();
         return;

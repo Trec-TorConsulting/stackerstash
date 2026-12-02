@@ -215,9 +215,9 @@ export function resolveSeoConfig(pathname: string): SeoConfig {
       };
     case "/coming-soon":
       return {
-        title: `Early Access Preview — ${BRAND_NAME}`,
+        title: `Roadmap & Changelog — ${BRAND_NAME}`,
         description:
-          "Preview Stacker Stash — the AI-powered coin, currency, Goldback, bullion, and graded slab vault platform.",
+          "Shipped milestones and changelog for Stacker Stash — the AI-powered coin, currency, Goldback, bullion, and graded slab vault with native iOS, Android, and Web PWA clients.",
         canonical: `${SITE_ORIGIN}/coming-soon`,
         robots: "noindex, follow",
         ogType: "website",
@@ -228,7 +228,6 @@ export function resolveSeoConfig(pathname: string): SeoConfig {
       };
     case "/marketing":
     case "/":
-    default:
       return {
         title: `${BRAND_NAME} — AI Vault for Coins, Currency, Bullion & Cards`,
         description:
@@ -246,7 +245,24 @@ export function resolveSeoConfig(pathname: string): SeoConfig {
           buildFaqSchema(),
         ],
       };
+    default:
+      return {
+        title: `Page Not Found — ${BRAND_NAME}`,
+        description: "The page you requested could not be found on Stacker Stash.",
+        canonical: `${SITE_ORIGIN}${path}`,
+        robots: "noindex, nofollow",
+        ogType: "website",
+        ogImage: DEFAULT_IMAGE,
+        ogImageAlt: DEFAULT_IMAGE_ALT,
+        twitterCard: "summary_large_image",
+        jsonLd: [],
+      };
   }
+}
+
+/** Serialize JSON-LD so `</script>` or `<!--` inside string values cannot break out of the tag. */
+export function serializeJsonLd(value: unknown): string {
+  return JSON.stringify(value).replace(/</g, "\\u003c");
 }
 
 function escapeHtmlAttr(value: string): string {
@@ -286,7 +302,7 @@ export function buildHeadTagsHtml(config: SeoConfig): string {
 
   for (const item of config.jsonLd) {
     metaLines.push(
-      `<script type="application/ld+json" data-seo-ld="true">${JSON.stringify(item)}</script>`,
+      `<script type="application/ld+json" data-seo-ld="true">${serializeJsonLd(item)}</script>`,
     );
   }
   return metaLines.join("\n    ");
@@ -350,7 +366,7 @@ export function applySeoToDocument(config: SeoConfig): void {
     const script = document.createElement("script");
     script.type = "application/ld+json";
     script.setAttribute("data-seo-ld", "true");
-    script.textContent = JSON.stringify(item);
+    script.textContent = serializeJsonLd(item);
     document.head.appendChild(script);
   }
 }

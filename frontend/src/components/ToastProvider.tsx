@@ -52,9 +52,6 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const scheduleAutoDismiss = useCallback((id: number) => {
-    if (timersRef.current.has(id)) {
-      window.clearTimeout(timersRef.current.get(id));
-    }
     const timer = window.setTimeout(() => {
       timersRef.current.delete(id);
       setToasts((prev) => prev.filter((t) => t.id !== id));

@@ -40,15 +40,15 @@ export const LoginScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
       style={styles.container}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
-      <ScrollView contentContainerStyle={styles.scroll}>
+      <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
         <View style={styles.header}>
           <Text style={styles.badge}>STACKERS STASH</Text>
-          <Text style={styles.title}>Welcome Back</Text>
+          <Text style={styles.title} accessibilityRole="header">Welcome Back</Text>
           <Text style={styles.subtitle}>Sign in to manage your vault and scans</Text>
         </View>
 
         {error && (
-          <View style={styles.errorBox}>
+          <View style={styles.errorBox} accessibilityRole="alert" accessibilityLiveRegion="polite" testID="auth-error">
             <Text style={styles.errorText}>{error}</Text>
           </View>
         )}
@@ -59,8 +59,10 @@ export const LoginScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
             style={styles.input}
             value={email}
             onChangeText={setEmail}
+            accessibilityLabel="Email address"
+            autoComplete="email"
             placeholder="collector@example.com"
-            placeholderTextColor="#64748B"
+            placeholderTextColor="#94A3B8"
             autoCapitalize="none"
             keyboardType="email-address"
           />
@@ -70,8 +72,9 @@ export const LoginScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
             style={styles.input}
             value={password}
             onChangeText={setPassword}
+            accessibilityLabel="Password"
             placeholder="••••••••"
-            placeholderTextColor="#64748B"
+            placeholderTextColor="#94A3B8"
             secureTextEntry
           />
 
@@ -79,6 +82,9 @@ export const LoginScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
             style={[styles.button, loading && styles.buttonDisabled]}
             onPress={handleLogin}
             disabled={loading}
+            accessibilityRole="button"
+            accessibilityLabel="Sign in to vault"
+            accessibilityState={{ disabled: loading, busy: loading }}
           >
             {loading ? (
               <ActivityIndicator color="#0F172A" />
@@ -89,7 +95,12 @@ export const LoginScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
 
           <View style={styles.footer}>
             <Text style={styles.footerText}>Don't have an account? </Text>
-            <TouchableOpacity onPress={() => navigation.navigate('Register')}>
+            <TouchableOpacity
+              onPress={() => navigation.navigate('Register')}
+              style={styles.linkBtn}
+              accessibilityRole="link"
+              accessibilityLabel="Create account"
+            >
               <Text style={styles.linkText}>Create Account</Text>
             </TouchableOpacity>
           </View>
@@ -182,7 +193,7 @@ const styles = StyleSheet.create({
     borderColor: '#1E293B',
   },
   helpText: {
-    color: '#64748B',
+    color: '#94A3B8',
     fontSize: 11,
     marginTop: -8,
     marginBottom: 4,
@@ -190,6 +201,8 @@ const styles = StyleSheet.create({
   button: {
     backgroundColor: '#F59E0B',
     borderRadius: 8,
+    minHeight: 48,
+    justifyContent: 'center',
     padding: 14,
     alignItems: 'center',
     marginTop: 8,
@@ -202,7 +215,12 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: '700',
   },
+  linkBtn: {
+    minHeight: 44,
+    justifyContent: 'center',
+  },
   footer: {
+    alignItems: 'center',
     flexDirection: 'row',
     justifyContent: 'center',
     marginTop: 20,

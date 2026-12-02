@@ -41,15 +41,15 @@ export const RegisterScreen: React.FC<{ navigation: any }> = ({ navigation }) =>
       style={styles.container}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
-      <ScrollView contentContainerStyle={styles.scroll}>
+      <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
         <View style={styles.header}>
           <Text style={styles.badge}>CREATE VAULT</Text>
-          <Text style={styles.title}>Join Stackers Stash</Text>
+          <Text style={styles.title} accessibilityRole="header">Join Stackers Stash</Text>
           <Text style={styles.subtitle}>Start scanning and tracking your collection</Text>
         </View>
 
         {error && (
-          <View style={styles.errorBox}>
+          <View style={styles.errorBox} accessibilityRole="alert" accessibilityLiveRegion="polite" testID="auth-error">
             <Text style={styles.errorText}>{error}</Text>
           </View>
         )}
@@ -60,8 +60,9 @@ export const RegisterScreen: React.FC<{ navigation: any }> = ({ navigation }) =>
             style={styles.input}
             value={displayName}
             onChangeText={setDisplayName}
+            accessibilityLabel="Display name (optional)"
             placeholder="SilverStacker42"
-            placeholderTextColor="#64748B"
+            placeholderTextColor="#94A3B8"
           />
 
           <Text style={styles.label}>Email Address</Text>
@@ -69,8 +70,10 @@ export const RegisterScreen: React.FC<{ navigation: any }> = ({ navigation }) =>
             style={styles.input}
             value={email}
             onChangeText={setEmail}
+            accessibilityLabel="Email address"
+            autoComplete="email"
             placeholder="collector@example.com"
-            placeholderTextColor="#64748B"
+            placeholderTextColor="#94A3B8"
             autoCapitalize="none"
             keyboardType="email-address"
           />
@@ -80,8 +83,9 @@ export const RegisterScreen: React.FC<{ navigation: any }> = ({ navigation }) =>
             style={styles.input}
             value={password}
             onChangeText={setPassword}
+            accessibilityLabel="Password"
             placeholder="••••••••"
-            placeholderTextColor="#64748B"
+            placeholderTextColor="#94A3B8"
             secureTextEntry
           />
 
@@ -89,6 +93,9 @@ export const RegisterScreen: React.FC<{ navigation: any }> = ({ navigation }) =>
             style={[styles.button, loading && styles.buttonDisabled]}
             onPress={handleRegister}
             disabled={loading}
+            accessibilityRole="button"
+            accessibilityLabel="Create free vault"
+            accessibilityState={{ disabled: loading, busy: loading }}
           >
             {loading ? (
               <ActivityIndicator color="#0F172A" />
@@ -99,7 +106,12 @@ export const RegisterScreen: React.FC<{ navigation: any }> = ({ navigation }) =>
 
           <View style={styles.footer}>
             <Text style={styles.footerText}>Already have an account? </Text>
-            <TouchableOpacity onPress={() => navigation.navigate('Login')}>
+            <TouchableOpacity
+              onPress={() => navigation.navigate('Login')}
+              style={styles.linkBtn}
+              accessibilityRole="link"
+              accessibilityLabel="Sign in"
+            >
               <Text style={styles.linkText}>Sign In</Text>
             </TouchableOpacity>
           </View>
@@ -178,6 +190,8 @@ const styles = StyleSheet.create({
   button: {
     backgroundColor: '#F59E0B',
     borderRadius: 8,
+    minHeight: 48,
+    justifyContent: 'center',
     padding: 14,
     alignItems: 'center',
     marginTop: 8,
@@ -190,7 +204,12 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: '700',
   },
+  linkBtn: {
+    minHeight: 44,
+    justifyContent: 'center',
+  },
   footer: {
+    alignItems: 'center',
     flexDirection: 'row',
     justifyContent: 'center',
     marginTop: 20,

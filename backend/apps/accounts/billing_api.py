@@ -391,6 +391,9 @@ def stripe_webhook(request):
         )
     except Exception as exc:
         raise HttpError(400, f"Invalid Stripe webhook signature: {exc}") from exc
+    # stripe>=13 returns StripeObject (no dict.get); normalise to plain dicts.
+    if hasattr(event, "to_dict"):
+        event = event.to_dict()
 
     event_id = str(event.get("id") or "").strip()
     event_type = str(event.get("type") or "")

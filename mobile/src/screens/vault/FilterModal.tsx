@@ -7,7 +7,10 @@ import {
   Modal,
   ScrollView,
   TextInput,
+  KeyboardAvoidingView,
+  Platform,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Filter, X, RotateCcw, Check } from 'lucide-react-native';
 
 export interface FilterCriteria {
@@ -80,6 +83,7 @@ export const FilterModal: React.FC<FilterModalProps> = ({
   onClose,
   onReset,
 }) => {
+  const insets = useSafeAreaInsets();
   const [draft, setDraft] = useState<FilterCriteria>(filters);
   const draftRef = React.useRef<FilterCriteria>(draft);
   draftRef.current = draft;
@@ -119,27 +123,44 @@ export const FilterModal: React.FC<FilterModalProps> = ({
   };
 
   return (
-    <Modal visible={visible} animationType="slide" transparent>
-      <View style={styles.modalOverlay}>
+    <Modal visible={visible} animationType="slide" transparent onRequestClose={onClose}>
+      <KeyboardAvoidingView
+        style={styles.modalOverlay}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      >
         <View style={styles.modalContainer}>
           {/* Header */}
           <View style={styles.header}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
               <Filter color="#F59E0B" size={20} />
-              <Text style={styles.title}>Filter & Sort Vault</Text>
+              <Text style={styles.title} accessibilityRole="header">Filter & Sort Vault</Text>
             </View>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-              <TouchableOpacity onPress={handleReset} style={styles.resetBtn}>
+              <TouchableOpacity
+                onPress={handleReset}
+                style={styles.resetBtn}
+                accessibilityRole="button"
+                accessibilityLabel="Reset filters"
+              >
                 <RotateCcw color="#94A3B8" size={16} />
                 <Text style={styles.resetText}>Reset</Text>
               </TouchableOpacity>
-              <TouchableOpacity onPress={onClose} style={styles.closeBtn}>
+              <TouchableOpacity
+                onPress={onClose}
+                style={styles.closeBtn}
+                accessibilityRole="button"
+                accessibilityLabel="Close filters"
+              >
                 <X color="#94A3B8" size={20} />
               </TouchableOpacity>
             </View>
           </View>
 
-          <ScrollView style={styles.body} contentContainerStyle={{ paddingBottom: 24 }}>
+          <ScrollView
+            style={styles.body}
+            contentContainerStyle={{ paddingBottom: 24 }}
+            keyboardShouldPersistTaps="handled"
+          >
             {/* Category */}
             <Text style={styles.sectionTitle}>COLLECTIBLE CATEGORY</Text>
             <View style={styles.pillRow}>
@@ -149,6 +170,8 @@ export const FilterModal: React.FC<FilterModalProps> = ({
                   <TouchableOpacity
                     key={cat.label}
                     style={[styles.pill, isSelected && styles.pillActive]}
+                    accessibilityRole="button"
+                    accessibilityState={{ selected: isSelected }}
                     onPress={() => updateDraft((p) => ({ ...p, category: cat.value }))}
                   >
                     <Text style={[styles.pillText, isSelected && styles.pillTextActive]}>
@@ -172,6 +195,8 @@ export const FilterModal: React.FC<FilterModalProps> = ({
                   <TouchableOpacity
                     key={st.value}
                     style={[styles.pill, isSelected && styles.pillActive]}
+                    accessibilityRole="button"
+                    accessibilityState={{ selected: isSelected }}
                     onPress={() =>
                       updateDraft((p) => ({ ...p, gradedStatus: st.value as any }))
                     }
@@ -193,6 +218,8 @@ export const FilterModal: React.FC<FilterModalProps> = ({
                   <TouchableOpacity
                     key={srv.label}
                     style={[styles.pill, isSelected && styles.pillActive]}
+                    accessibilityRole="button"
+                    accessibilityState={{ selected: isSelected }}
                     onPress={() => updateDraft((p) => ({ ...p, gradingService: srv.value }))}
                   >
                     <Text style={[styles.pillText, isSelected && styles.pillTextActive]}>
@@ -212,6 +239,8 @@ export const FilterModal: React.FC<FilterModalProps> = ({
                   <TouchableOpacity
                     key={met.label}
                     style={[styles.pill, isSelected && styles.pillActive]}
+                    accessibilityRole="button"
+                    accessibilityState={{ selected: isSelected }}
                     onPress={() => updateDraft((p) => ({ ...p, metalType: met.value }))}
                   >
                     <Text style={[styles.pillText, isSelected && styles.pillTextActive]}>
@@ -230,10 +259,11 @@ export const FilterModal: React.FC<FilterModalProps> = ({
                 <TextInput
                   style={styles.yearInput}
                   placeholder="e.g. 1800"
-                  placeholderTextColor="#64748B"
+                  placeholderTextColor="#94A3B8"
                   keyboardType="numeric"
                   value={draft.minYear || ''}
                   onChangeText={(v) => updateDraft((p) => ({ ...p, minYear: v }))}
+                  accessibilityLabel="Minimum year"
                 />
               </View>
               <View style={{ width: 16 }} />
@@ -242,10 +272,11 @@ export const FilterModal: React.FC<FilterModalProps> = ({
                 <TextInput
                   style={styles.yearInput}
                   placeholder="e.g. 2026"
-                  placeholderTextColor="#64748B"
+                  placeholderTextColor="#94A3B8"
                   keyboardType="numeric"
                   value={draft.maxYear || ''}
                   onChangeText={(v) => updateDraft((p) => ({ ...p, maxYear: v }))}
+                  accessibilityLabel="Maximum year"
                 />
               </View>
             </View>
@@ -259,6 +290,8 @@ export const FilterModal: React.FC<FilterModalProps> = ({
                   <TouchableOpacity
                     key={so.value}
                     style={[styles.pill, isSelected && styles.pillActive]}
+                    accessibilityRole="button"
+                    accessibilityState={{ selected: isSelected }}
                     onPress={() => updateDraft((p) => ({ ...p, sortBy: so.value }))}
                   >
                     <Text style={[styles.pillText, isSelected && styles.pillTextActive]}>
@@ -271,13 +304,18 @@ export const FilterModal: React.FC<FilterModalProps> = ({
           </ScrollView>
 
           {/* Footer */}
-          <View style={styles.footer}>
-            <TouchableOpacity style={styles.applyBtn} onPress={handleApply}>
+          <View style={[styles.footer, { paddingBottom: Math.max(insets.bottom, 16) }]}>
+            <TouchableOpacity
+              style={styles.applyBtn}
+              onPress={handleApply}
+              accessibilityRole="button"
+              accessibilityLabel="Apply filters"
+            >
               <Text style={styles.applyBtnText}>Apply Filters</Text>
             </TouchableOpacity>
           </View>
         </View>
-      </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 };
@@ -315,14 +353,17 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 4,
     paddingHorizontal: 8,
-    paddingVertical: 4,
+    minHeight: 44,
   },
   resetText: {
     color: '#94A3B8',
     fontSize: 13,
   },
   closeBtn: {
-    padding: 4,
+    minWidth: 44,
+    minHeight: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   body: {
     padding: 16,
@@ -346,7 +387,8 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#1E293B',
     paddingHorizontal: 14,
-    paddingVertical: 8,
+    minHeight: 44,
+    justifyContent: 'center',
     borderRadius: 8,
   },
   pillActive: {
@@ -366,7 +408,7 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   inputLabel: {
-    color: '#64748B',
+    color: '#94A3B8',
     fontSize: 12,
     marginBottom: 4,
   },
@@ -376,7 +418,7 @@ const styles = StyleSheet.create({
     borderColor: '#1E293B',
     borderRadius: 8,
     paddingHorizontal: 12,
-    paddingVertical: 8,
+    minHeight: 44,
     color: '#F8FAFC',
     fontSize: 14,
   },
@@ -387,7 +429,8 @@ const styles = StyleSheet.create({
   },
   applyBtn: {
     backgroundColor: '#F59E0B',
-    paddingVertical: 14,
+    minHeight: 48,
+    justifyContent: 'center',
     borderRadius: 8,
     alignItems: 'center',
   },

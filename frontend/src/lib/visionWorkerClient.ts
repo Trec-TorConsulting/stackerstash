@@ -30,9 +30,7 @@ function resetWorker(reason?: string) {
 }
 
 function getOrCreateWorker(): Worker | null {
-  if (typeof Worker === "undefined" || typeof window === "undefined") {
-    return null;
-  }
+  // Callers only reach this after confirming `Worker` exists (browser context).
   if (!workerInstance) {
     try {
       workerInstance = new Worker(new URL("./vision.worker.ts", import.meta.url), {

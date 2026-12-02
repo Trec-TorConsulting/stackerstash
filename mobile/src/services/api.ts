@@ -251,6 +251,50 @@ export interface CollectionItem {
   taxonomy_path?: string | null;
   intake_source?: string | null;
   auto_appraise?: boolean;
+  container_id?: string | null;
+  container_name?: string | null;
+  specs_provenance?: Record<string, string> | null;
+  lock_market_value?: boolean;
+  status?: string | null;
+  quantity?: number | null;
+  serial_number?: string | null;
+  vendor?: string | null;
+  mintage?: number | null;
+  variety?: string | null;
+  composition?: string | null;
+  gross_weight_grams?: number | string | null;
+  diameter_mm?: number | string | null;
+  thickness_mm?: number | string | null;
+  edge_type?: string | null;
+  designer?: string | null;
+  fine_troy_oz?: number | string | null;
+  market_value_low?: string | number | null;
+  market_value_high?: string | number | null;
+  melt_value_unit?: string | number | null;
+  collector_premium_total?: string | number | null;
+  collector_premium_pct?: number | null;
+  unrealized_gain_loss?: string | number | null;
+  valuation_source?: string | null;
+  valuation_confidence?: string | null;
+  collectibility_tier?: string | null;
+  hold_outlook?: string | null;
+  valuation_drivers?: string[] | null;
+  is_estimate?: boolean;
+  valued_at?: string | null;
+  estimated_grade_range?: string | null;
+  estimated_grade_rationale?: string | null;
+  grading_upside_usd?: string | number | null;
+  is_card_item?: boolean;
+  card_game?: string | null;
+  set_name?: string | null;
+  set_code?: string | null;
+  card_number?: string | null;
+  rarity?: string | null;
+  card_finish?: string | null;
+  card_edition?: string | null;
+  language?: string | null;
+  raw_condition?: string | null;
+  tags?: string[] | null;
   photos: ItemPhoto[];
   primary_photo_url?: string | null;
   primary_thumbnail_url?: string | null;
@@ -345,6 +389,94 @@ export interface VisionIdentifyResponse {
   detected_text?: string;
   detected_shape?: string;
   confidence?: number;
+}
+
+export interface ContainerNode {
+  id: string;
+  name: string;
+  container_type: string;
+  parent_id: string | null;
+  location_notes: string;
+  direct_item_count: number;
+  total_item_count: number;
+  total_market_value: string;
+  total_melt_value: string;
+  children: ContainerNode[];
+}
+
+export interface ContainerPayload {
+  name: string;
+  container_type: string;
+  parent_id?: string | null;
+  location_notes?: string;
+}
+
+export interface ValuationSourceQuote {
+  value: string | null;
+  low?: string | null;
+  high?: string | null;
+  count?: number;
+  is_ask?: boolean;
+  is_blended?: boolean;
+  photo_inspected?: boolean;
+  verification_url?: string | null;
+  status: string;
+}
+
+export interface ValuationHistoryEntry {
+  id: string;
+  melt_value_unit: string;
+  market_value_unit: string;
+  source: string;
+  is_estimate: boolean;
+  raw_payload: {
+    sources?: Record<string, ValuationSourceQuote>;
+    low_usd?: string | null;
+    high_usd?: string | null;
+    confidence?: string;
+    collectibility_tier?: string;
+    hold_outlook?: string;
+    valuation_drivers?: string[];
+    grounded_sources?: Array<{ title: string; uri: string }>;
+    errors?: Record<string, string>;
+  };
+  recorded_at: string;
+}
+
+export interface InvitePreview {
+  id: string;
+  workspace_id: string;
+  workspace_name: string;
+  owner_email: string;
+  invited_by_email: string;
+  email: string;
+  role: 'EDITOR' | 'VIEWER';
+  status: 'PENDING' | 'ACCEPTED' | 'DECLINED' | 'REVOKED';
+  expires_at: string;
+  is_expired: boolean;
+}
+
+export interface InsuranceReportItem {
+  title: string;
+  category: string;
+  quantity: number;
+  container: string;
+  metal_type: string;
+  fine_troy_oz: string;
+  grading_service: string;
+  cert_number: string;
+  serial_number: string;
+  replacement_value: string;
+  is_estimate: boolean;
+}
+
+export interface InsuranceReport {
+  generated_at: string;
+  workspace_name: string;
+  item_count: number;
+  total_market_value: string;
+  total_melt_value: string;
+  items: InsuranceReportItem[];
 }
 
 export class ApiError extends Error {
@@ -523,7 +655,8 @@ export const api = {
       | 'OTHER' = 'OBVERSE',
     isPrimary = false,
     shapeHint?: string,
-    removeBackground = true
+    removeBackground = true,
+    options: { autoCrop?: boolean } = {}
   ) => {
     const form = new FormData();
     const filename = fileUri.split('/').pop() || 'photo.jpg';
@@ -531,7 +664,7 @@ export const api = {
     form.append('file', filePart as unknown as Blob, filename);
     form.append('label', label);
     form.append('is_primary', String(isPrimary));
-    form.append('auto_crop', 'true');
+    form.append('auto_crop', String(options.autoCrop ?? true));
     form.append('remove_background', String(removeBackground));
     form.append('clean_cutout', String(removeBackground));
     if (shapeHint) {
@@ -549,7 +682,61 @@ export const api = {
       method: 'DELETE',
     }),
 
+  duplicateItem: (id: string) =>
+    apiFetch<CollectionItem>(`/catalog/items/${id}/duplicate`, { method: 'POST' }),
+
+  rotatePhoto: (itemId: string, photoId: string, degrees = 90) =>
+    apiFetch<ItemPhoto>(`/catalog/items/${itemId}/photos/${photoId}/rotate`, {
+      method: 'POST',
+      body: JSON.stringify({ degrees }),
+    }),
+
+  setPrimaryPhoto: (itemId: string, photoId: string) =>
+    apiFetch<ItemPhoto>(`/catalog/items/${itemId}/photos/${photoId}/primary`, {
+      method: 'PATCH',
+    }),
+
+  bulkUpdateItems: (payload: {
+    item_ids: string[];
+    container_id?: string | null;
+    clear_container?: boolean;
+  }) =>
+    apiFetch<{ updated_count: number }>('/catalog/items/bulk-update', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  // Containers (Safe -> Box -> Tube)
+  getContainers: () => apiFetch<ContainerNode[]>('/catalog/containers'),
+
+  createContainer: (payload: ContainerPayload) =>
+    apiFetch<ContainerNode>('/catalog/containers', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  updateContainer: (id: string, payload: ContainerPayload) =>
+    apiFetch<ContainerNode>(`/catalog/containers/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify(payload),
+    }),
+
+  deleteContainer: (id: string) =>
+    apiFetch<void>(`/catalog/containers/${id}`, { method: 'DELETE' }),
+
+  // Insurance Replacement Report (JSON from backend; rendered to PDF client-side)
+  getInsuranceReport: () =>
+    apiFetch<InsuranceReport>('/catalog/items/export/insurance-report'),
+
   // Valuation & Analytics
+  getItemValuations: (itemId: string) =>
+    apiFetch<ValuationHistoryEntry[]>(`/valuation/items/${itemId}/valuations`),
+
+  getCertUrl: (itemId: string) =>
+    apiFetch<{ grading_service: string; cert_number: string; url: string | null }>(
+      `/valuation/items/${itemId}/cert-url`
+    ),
+
   appraiseItem: (id: string) =>
     apiFetch<AppraisalJob>(`/valuation/items/${id}/appraise`, {
       method: 'POST',
@@ -610,6 +797,19 @@ export const api = {
     apiFetch<WorkspaceInvitation>(`/auth/workspaces/${workspaceId}/invites`, {
       method: 'POST',
       body: JSON.stringify({ email, role }),
+    }),
+
+  previewInvite: (token: string) =>
+    apiFetch<InvitePreview>(`/auth/invites/${encodeURIComponent(token)}`),
+
+  acceptInvite: (token: string) =>
+    apiFetch<UserWorkspace>(`/auth/invites/${encodeURIComponent(token)}/accept`, {
+      method: 'POST',
+    }),
+
+  declineInvite: (token: string) =>
+    apiFetch<void>(`/auth/invites/${encodeURIComponent(token)}/decline`, {
+      method: 'POST',
     }),
 
   deleteWorkspaceInvite: (workspaceId: string, inviteId: string) =>

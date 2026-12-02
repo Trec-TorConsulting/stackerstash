@@ -37,6 +37,7 @@ export default defineConfig({
           /^\/media\//,
           /^\/robots\.txt$/,
           /^\/sitemap\.xml$/,
+          /^\/\.well-known\//,
         ],
         runtimeCaching: [
           {
@@ -169,6 +170,7 @@ export default defineConfig({
         lines: 100,
         statements: 100,
         functions: 100,
+        branches: 90,
       },
     },
   },

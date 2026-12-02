@@ -37,6 +37,9 @@ export interface MetalSpec {
   standardPurity: string[];
   unit: string;
   conversionToGrams: number;
+  /** Optional companion unit (e.g. oz avdp for copper priced per lb). */
+  secondaryUnit?: string;
+  secondaryConversionToGrams?: number;
   description: string;
 }
 
@@ -263,9 +266,11 @@ export const METALS_CATALOG: MetalSpec[] = [
     symbol: "COPPER",
     name: "Copper",
     standardPurity: [".999 (Bullion Bars / Rounds)", ".950 (Pre-1982 US Cents)", ".900"],
-    unit: "Pound (Avoirdupois) & Troy Oz",
-    conversionToGrams: 28.349523125,
-    description: "Industrial bullion. COMEX spot quotes ($/lb) are automatically normalized into troy ounce melt values.",
+    unit: "Avoirdupois Pound (lb)",
+    conversionToGrams: 453.59237,
+    secondaryUnit: "Avoirdupois Ounce (oz avdp)",
+    secondaryConversionToGrams: 28.349523125,
+    description: "Industrial bullion. COMEX spot quotes ($/lb) are automatically normalized into troy ounce melt values (1 lb = 14.583333 oz t; 1 oz avdp = 28.349523125 g).",
   },
 ];
 
@@ -316,9 +321,9 @@ export const VISION_PIPELINE_SPECS = [
     detail: "Rejects unreadable glare or photos of computer monitors to prevent hallucination in multimodal appraisal models.",
   },
   {
-    step: "Edge OCR Pre-Fill",
-    spec: "Tesseract WASM & Deterministic Regex",
-    detail: "Instantly extracts dates, mint marks, denominations, serial numbers, and slab cert numbers locally on-device.",
+    step: "Server-Side OCR Pre-Fill",
+    spec: "RapidOCR (ONNX Runtime) + Deterministic Regex",
+    detail: "Extracts dates, mint marks, denominations, serial numbers, and slab cert numbers server-side, before any cloud vision call, with deterministic regex validation.",
   },
   {
     step: "Multimodal AI Enrichment",

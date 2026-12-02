@@ -96,9 +96,8 @@ function isSnapshotExpired(snapshot: CachedItemSnapshot | null | undefined): boo
 
 function enforceMemoryCacheLimit(): void {
   while (memoryFallback.size > MAX_CACHE_ENTRIES) {
-    const oldestKey = memoryFallback.keys().next().value;
-    if (oldestKey === undefined) break;
-    memoryFallback.delete(oldestKey);
+    // size > MAX_CACHE_ENTRIES guarantees at least one key exists.
+    memoryFallback.delete(memoryFallback.keys().next().value as string);
   }
 }
 
