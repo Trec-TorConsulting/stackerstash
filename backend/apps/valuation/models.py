@@ -26,6 +26,24 @@ class SpotPriceSnapshot(models.Model):
         return f"{self.metal_type}: ${self.price_usd_per_troy_oz}/ozt"
 
 
+class FxRateSnapshot(models.Model):
+    """Cached FX rate: 1 unit of `base` (USD) expressed in `quote` currency."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    base = models.CharField(max_length=3, default="USD")
+    quote = models.CharField(max_length=3, db_index=True)
+    rate = models.DecimalField(max_digits=18, decimal_places=8)
+    source = models.CharField(max_length=64, default="frankfurter.app")
+    fetched_at = models.DateTimeField(auto_now_add=True, db_index=True)
+
+    class Meta:
+        ordering = ["-fetched_at"]
+        indexes = [models.Index(fields=["base", "quote", "-fetched_at"])]
+
+    def __str__(self) -> str:
+        return f"{self.base}/{self.quote}: {self.rate}"
+
+
 class ValuationHistory(models.Model):
     """Audit trail of item valuations over time."""
 

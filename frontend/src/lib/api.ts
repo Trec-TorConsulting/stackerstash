@@ -173,6 +173,7 @@ export interface WorkspaceSettings {
   slug: string;
   default_currency: string;
   auto_sort_enabled: boolean;
+  buyback_spreads?: Record<string, string>;
   description?: string;
   is_default?: boolean;
   role?: WorkspaceRole;
@@ -360,6 +361,10 @@ export interface CollectionItem {
   market_value_high?: string | null;
   total_melt_value: string;
   total_market_value: string;
+  buyback_spread_pct?: string | null;
+  liquidation_value_unit?: string;
+  total_liquidation_value?: string;
+  display_currency?: string;
   collector_premium_total: string;
   collector_premium_pct?: number | null;
   unrealized_gain_loss: string | null;
@@ -470,9 +475,95 @@ export interface ContainerNode {
   children: ContainerNode[];
 }
 
+export interface PortfolioSummaryParams {
+  currency?: string;
+  valuation_mode?: "RETAIL" | "LIQUIDATION";
+}
+
+export interface FxRates {
+  base: string;
+  rates: Record<string, string>;
+  supported_currencies: string[];
+  fetched_at: string | null;
+  source: string;
+  stale: boolean;
+}
+
+export interface ConstitutionalSilverResponse {
+  silver_spot_usd: string | null;
+  factors: Record<string, string>;
+  presets: Array<{
+    key: string;
+    label: string;
+    silver_oz_per_dollar_face: string;
+    purity: string;
+    country: string;
+    title: string;
+    x_face: string | null;
+  }>;
+}
+
+export type AlertMetric =
+  | "SPOT_XAU"
+  | "SPOT_XAG"
+  | "SPOT_XPT"
+  | "SPOT_XPD"
+  | "SPOT_XCU"
+  | "GSR"
+  | "PORTFOLIO_VALUE";
+export type AlertOperator = "GT" | "LT" | "CROSSES_ABOVE" | "CROSSES_BELOW";
+export type AlertChannel = "PUSH" | "EMAIL" | "WEBHOOK";
+
+export interface AlertRule {
+  id: string;
+  workspace_id: string;
+  name: string;
+  metric: AlertMetric;
+  operator: AlertOperator;
+  threshold: string;
+  currency: string;
+  channels: AlertChannel[];
+  webhook_url: string;
+  webhook_format: "GENERIC" | "DISCORD" | "TELEGRAM";
+  cooldown_minutes: number;
+  is_active: boolean;
+  last_triggered_at: string | null;
+  created_at: string;
+}
+
+export interface AlertRuleInput {
+  name?: string;
+  metric: AlertMetric;
+  operator: AlertOperator;
+  threshold: string | number;
+  currency?: string;
+  channels: AlertChannel[];
+  webhook_url?: string;
+  webhook_format?: "GENERIC" | "DISCORD" | "TELEGRAM";
+  cooldown_minutes?: number;
+  is_active?: boolean;
+}
+
+export interface AlertDelivery {
+  id: string;
+  channel: AlertChannel;
+  status: "SENT" | "FAILED" | "SKIPPED";
+  detail: string;
+  observed_value: string | null;
+  created_at: string;
+}
+
 export interface PortfolioSummary {
   total_items: number;
   unique_entries: number;
+  currency?: string;
+  valuation_mode?: "RETAIL" | "LIQUIDATION";
+  valuation_label?: string;
+  fx_rate?: string;
+  fx_stale?: boolean;
+  fx_fetched_at?: string | null;
+  total_retail_value?: string;
+  total_liquidation_value?: string;
   total_market_value: string;
   total_melt_value: string;
   total_cost_basis: string;
@@ -849,7 +940,42 @@ export const api = {
       body: JSON.stringify({ password }),
     }),
 
-  getSummary: () => apiFetch<PortfolioSummary>("/analytics/summary"),
+  getSummary: (params?: PortfolioSummaryParams) => {
+    const qs = new URLSearchParams();
+    if (params?.currency && params.currency !== "USD") qs.set("currency", params.currency);
+    if (params?.valuation_mode && params.valuation_mode !== "RETAIL") {
+      qs.set("valuation_mode", params.valuation_mode);
+    }
+    const suffix = qs.toString();
+    return apiFetch<PortfolioSummary>(`/analytics/summary${suffix ? `?${suffix}` : ""}`);
+  },
+  getFxRates: () => apiFetch<FxRates>("/valuation/fx"),
+  getConstitutionalSilver: () =>
+    apiFetch<ConstitutionalSilverResponse>("/valuation/constitutional-silver"),
+  listAlertRules: () => apiFetch<AlertRule[]>("/alerts/rules"),
+  createAlertRule: (payload: AlertRuleInput) =>
+    apiFetch<AlertRule>("/alerts/rules", { method: "POST", body: JSON.stringify(payload) }),
+  updateAlertRule: (id: string, payload: Partial<AlertRuleInput>) =>
+    apiFetch<AlertRule>(`/alerts/rules/${encodePathSegment(id)}`, {
+      method: "PATCH",
+      body: JSON.stringify(payload),
+    }),
+  deleteAlertRule: (id: string) =>
+    apiFetch<void>(`/alerts/rules/${encodePathSegment(id)}`, { method: "DELETE" }),
+  listAlertDeliveries: (id: string) =>
+    apiFetch<AlertDelivery[]>(`/alerts/rules/${encodePathSegment(id)}/deliveries`),
+  getPushPublicKey: () =>
+    apiFetch<{ public_key: string; enabled: boolean }>("/alerts/push-public-key"),
+  pushSubscribe: (payload: { endpoint: string; p256dh: string; auth: string; user_agent?: string }) =>
+    apiFetch<{ id: string; endpoint: string }>("/alerts/push-subscribe", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+  pushUnsubscribe: (endpoint: string) =>
+    apiFetch<void>("/alerts/push-subscribe", {
+      method: "DELETE",
+      body: JSON.stringify({ endpoint }),
+    }),
   refreshSpots: () => apiFetch<Record<string, string>>("/valuation/spots/refresh", { method: "POST" }),
 
   getItems: (params: Record<string, string> = {}, signal?: AbortSignal) => {
@@ -1066,6 +1192,7 @@ export const api = {
     description?: string;
     default_currency?: string;
     auto_sort_enabled?: boolean;
+    buyback_spreads?: Record<string, string | number>;
   }) =>
     apiFetch<WorkspaceSettings>("/settings/workspace", {
       method: "PATCH",

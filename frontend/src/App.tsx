@@ -21,6 +21,9 @@ import { ComingSoonPage } from "./pages/ComingSoonPage";
 import { MarketingPage } from "./pages/MarketingPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 
+const AlertsPage = lazy(() =>
+  import("./pages/AlertsPage").then((m) => ({ default: m.AlertsPage }))
+);
 const AdminPortalPage = lazy(() =>
   import("./pages/AdminPortalPage").then((m) => ({ default: m.AdminPortalPage }))
 );
@@ -215,7 +218,7 @@ export function AppRoutes() {
             />
             <Route path="/verify-email" element={<VerifyEmailPage />} />
             <Route path="/reset-password" element={<ResetPasswordPage />} />
-            {["/collection", "/scan", "/containers", "/items/*", "/settings", "/admin"].map((privatePath) => (
+            {["/collection", "/scan", "/containers", "/alerts", "/items/*", "/settings", "/admin"].map((privatePath) => (
               <Route key={privatePath} path={privatePath} element={<Navigate to="/login" replace />} />
             ))}
             <Route path="*" element={<NotFoundPage />} />
@@ -261,6 +264,7 @@ export function AppRoutes() {
         <Route path="/scan" element={<ScanAddPage />} />
         <Route path="/items/:id" element={<ItemDetailPage />} />
         <Route path="/containers" element={<ContainersPage />} />
+        <Route path="/alerts" element={<AlertsPage />} />
         <Route
           path="/settings"
           element={

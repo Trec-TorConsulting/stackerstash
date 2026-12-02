@@ -30,6 +30,7 @@ export default defineConfig({
       workbox: {
         skipWaiting: true,
         clientsClaim: true,
+        importScripts: ["/sw-push.js"],
         cleanupOutdatedCaches: true,
         navigateFallbackDenylist: [
           /^\/api\//,

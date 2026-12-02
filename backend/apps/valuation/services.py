@@ -12,6 +12,7 @@ from django.utils import timezone
 from apps.accounts.models import ProviderCredential, Workspace, resolve_workspace_secret
 from apps.catalog.models import CollectionItem
 
+from .fx import get_fx_payload, get_fx_rate
 from .models import AppraisalJob, SpotPriceSnapshot, ValuationHistory
 from .providers import (
     fetch_spot_prices_from_gold_api,
@@ -28,6 +29,15 @@ from .providers import (
     lookup_scryfall_card,
     lookup_tcgplayer_price,
     lookup_zero_key_public_comps,
+)
+from .valuation_math import (
+    VALUATION_MODE_LIQUIDATION,
+    VALUATION_MODE_RETAIL,
+    VALUATION_MODES,
+    liquidation_value_unit,
+    normalize_currency,
+    quantize_money,
+    valuation_unit_usd,
 )
 
 logger = logging.getLogger(__name__)
@@ -1159,9 +1169,34 @@ def start_appraisal_job(
     return job
 
 
-def compute_portfolio_summary(workspace: Workspace) -> dict[str, Any]:
-    """Compute portfolio totals, GSR, DCA cost/oz, breakdowns, and top valuable items."""
+def compute_portfolio_summary(
+    workspace: Workspace,
+    currency: str = "USD",
+    valuation_mode: str = VALUATION_MODE_RETAIL,
+) -> dict[str, Any]:
+    """Compute portfolio totals, GSR, DCA cost/oz, breakdowns, and top valuable items.
+
+    Canonical prices are USD. `currency` converts all money fields at read time using the cached
+    FX rate; `valuation_mode=LIQUIDATION` replaces retail market values with the wholesale
+    buyback bid (melt/market adjusted by workspace + per-item spreads).
+    """
     from apps.catalog.api import _item_to_out
+
+    cur = normalize_currency(currency)
+    mode = valuation_mode if valuation_mode in VALUATION_MODES else VALUATION_MODE_RETAIL
+    fx_payload = get_fx_payload()
+    rate = get_fx_rate(cur)
+    spreads = workspace.buyback_spreads or {}
+    liquidation = mode == VALUATION_MODE_LIQUIDATION
+
+    def fx(amount: Decimal) -> Decimal:
+        return quantize_money(Decimal(amount) * rate)
+
+    def unit_val(i: CollectionItem) -> Decimal:
+        return valuation_unit_usd(i, mode, spreads)
+
+    def total_val(i: CollectionItem) -> Decimal:
+        return quantize_money(unit_val(i) * i.quantity)
 
     all_items = list(
         CollectionItem.objects.filter(workspace=workspace)
@@ -1175,14 +1210,19 @@ def compute_portfolio_summary(workspace: Workspace) -> dict[str, Any]:
         i for i in all_items if i.status == CollectionItem.Status.SOLD
     ]
 
-    total_market = sum((i.total_market_value for i in active_items), Decimal("0.00"))
+    total_retail = sum((i.total_market_value for i in active_items), Decimal("0.00"))
+    total_liquidation = sum(
+        (quantize_money(liquidation_value_unit(i, spreads) * i.quantity) for i in active_items),
+        Decimal("0.00"),
+    )
+    total_market = total_liquidation if liquidation else total_retail
     total_melt = sum((i.total_melt_value for i in active_items), Decimal("0.00"))
     total_cost = sum(
         (i.purchase_price for i in active_items if i.purchase_price is not None),
         Decimal("0.00"),
     )
     costed_market = sum(
-        (i.total_market_value for i in active_items if i.purchase_price is not None),
+        (total_val(i) for i in active_items if i.purchase_price is not None),
         Decimal("0.00"),
     )
     unrealized_pnl = (costed_market - total_cost).quantize(Decimal("0.01"))
@@ -1214,7 +1254,7 @@ def compute_portfolio_summary(workspace: Workspace) -> dict[str, Any]:
         lot_oz = item.fine_troy_oz * item.quantity
         bucket["fine_troy_oz"] += lot_oz
         bucket["melt_value"] += item.total_melt_value
-        bucket["market_value"] += item.total_market_value
+        bucket["market_value"] += total_val(item)
         if item.purchase_price is not None and lot_oz > 0:
             bucket["cost_basis"] += item.purchase_price
             bucket["costed_oz"] += lot_oz
@@ -1222,7 +1262,7 @@ def compute_portfolio_summary(workspace: Workspace) -> dict[str, Any]:
     metal_breakdown = []
     for metal, st in metal_stats.items():
         avg_cost_per_oz = (
-            (st["cost_basis"] / st["costed_oz"]).quantize(Decimal("0.01"))
+            fx(st["cost_basis"] / st["costed_oz"])
             if st["costed_oz"] > 0
             else None
         )
@@ -1230,8 +1270,8 @@ def compute_portfolio_summary(workspace: Workspace) -> dict[str, Any]:
             {
                 "metal_type": metal,
                 "fine_troy_oz": st["fine_troy_oz"].quantize(Decimal("0.0001")),
-                "melt_value": st["melt_value"].quantize(Decimal("0.01")),
-                "market_value": st["market_value"].quantize(Decimal("0.01")),
+                "melt_value": fx(st["melt_value"]),
+                "market_value": fx(st["market_value"]),
                 "avg_cost_per_troy_oz": avg_cost_per_oz,
             }
         )
@@ -1244,29 +1284,57 @@ def compute_portfolio_summary(workspace: Workspace) -> dict[str, Any]:
             {"category": item.category, "count": 0, "market_value": Decimal("0.00")},
         )
         c["count"] += item.quantity
-        c["market_value"] += item.total_market_value
+        c["market_value"] += total_val(item)
+    for c in cat_stats.values():
+        c["market_value"] = fx(c["market_value"])
 
     spots = get_latest_spot_map()
     gsr: Decimal | None = None
     if spots.get("GOLD") and spots.get("SILVER") and spots["SILVER"] > 0:
         gsr = (spots["GOLD"] / spots["SILVER"]).quantize(Decimal("0.01"))
+    display_spots = (
+        spots
+        if cur == "USD"
+        else {k: (v * rate).quantize(Decimal("0.0001"), rounding=ROUND_HALF_UP) for k, v in spots.items()}
+    )
 
-    top_items = sorted(
-        active_items, key=lambda i: i.total_market_value, reverse=True
-    )[:10]
+    top_items = sorted(active_items, key=total_val, reverse=True)[:10]
+    top_out = []
+    for i in top_items:
+        out = _item_to_out(i)
+        if cur != "USD" or liquidation:
+            out = out.model_copy(
+                update={
+                    "melt_value_unit": fx(i.melt_value_unit),
+                    "market_value_unit": fx(unit_val(i)),
+                    "total_melt_value": fx(i.total_melt_value),
+                    "total_market_value": fx(total_val(i)),
+                    "liquidation_value_unit": fx(out.liquidation_value_unit),
+                    "total_liquidation_value": fx(out.total_liquidation_value),
+                }
+            )
+        out = out.model_copy(update={"display_currency": cur})
+        top_out.append(out)
 
     return {
         "total_items": sum(i.quantity for i in active_items),
         "unique_entries": len(active_items),
-        "total_market_value": total_market.quantize(Decimal("0.01")),
-        "total_melt_value": total_melt.quantize(Decimal("0.01")),
-        "total_cost_basis": total_cost.quantize(Decimal("0.01")),
-        "unrealized_pnl": unrealized_pnl,
-        "realized_pnl": realized_pnl,
+        "currency": cur,
+        "valuation_mode": mode,
+        "valuation_label": "Liquidation Bid" if liquidation else "Retail Replacement Value",
+        "fx_rate": rate,
+        "fx_stale": bool(fx_payload.get("stale")),
+        "fx_fetched_at": fx_payload.get("fetched_at"),
+        "total_market_value": fx(total_market),
+        "total_retail_value": fx(total_retail),
+        "total_liquidation_value": fx(total_liquidation),
+        "total_melt_value": fx(total_melt),
+        "total_cost_basis": fx(total_cost),
+        "unrealized_pnl": fx(unrealized_pnl),
+        "realized_pnl": fx(realized_pnl),
         "gold_silver_ratio": gsr,
-        "spot_prices": spots,
+        "spot_prices": display_spots,
         "metal_breakdown": metal_breakdown,
         "category_breakdown": list(cat_stats.values()),
-        "top_valuable_items": [_item_to_out(i) for i in top_items],
+        "top_valuable_items": top_out,
     }
-

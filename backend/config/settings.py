@@ -76,6 +76,7 @@ INSTALLED_APPS = [
     "apps.catalog",
     "apps.valuation",
     "apps.vision",
+    "apps.alerts",
 ]
 
 MIDDLEWARE = [
@@ -323,6 +324,11 @@ BILLING_ENFORCE_TIERS = os.getenv("BILLING_ENFORCE_TIERS", "true").lower() in {
     "true",
     "yes",
 }
+# Web Push (VAPID) for spot/GSR alerts. Generate keys with `vapid --gen` (py-vapid).
+VAPID_PRIVATE_KEY = os.getenv("VAPID_PRIVATE_KEY", "").strip()
+VAPID_PUBLIC_KEY = os.getenv("VAPID_PUBLIC_KEY", "").strip()
+VAPID_CLAIM_EMAIL = os.getenv("VAPID_CLAIM_EMAIL", "mailto:noreply@stackerstash.com").strip()
+
 STRIPE_SECRET_KEY = os.getenv("STRIPE_SECRET_KEY", "").strip()
 STRIPE_WEBHOOK_SECRET = os.getenv("STRIPE_WEBHOOK_SECRET", "").strip()
 STRIPE_PRICE_PLUS = os.getenv("STRIPE_PRICE_PLUS", "").strip()
@@ -349,6 +355,10 @@ CELERY_BEAT_SCHEDULE = {
     "refresh-spot-prices-every-5-minutes": {
         "task": "apps.valuation.tasks.refresh_spot_prices_task",
         "schedule": 300.0,
+    },
+    "refresh-fx-rates-hourly": {
+        "task": "apps.valuation.tasks.refresh_fx_rates_task",
+        "schedule": crontab(minute=2),
     },
     "process-deferred-ai-enrichment-every-15-minutes": {
         "task": "apps.valuation.tasks.process_deferred_ai_enrichment_task",

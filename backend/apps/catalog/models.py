@@ -300,6 +300,9 @@ class CollectionItem(models.Model):
     market_value_high = models.DecimalField(
         max_digits=12, decimal_places=2, null=True, blank=True
     )
+    buyback_spread_pct = models.DecimalField(
+        max_digits=6, decimal_places=2, null=True, blank=True
+    )
     valuation_source = models.CharField(
         max_length=20, choices=ValuationSource.choices, default=ValuationSource.MANUAL
     )

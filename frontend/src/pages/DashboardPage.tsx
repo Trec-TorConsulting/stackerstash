@@ -1,9 +1,30 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { AlertCircle, ArrowUpRight, Camera, RefreshCw, TrendingDown, TrendingUp } from "lucide-react";
-import { Link } from "react-router-dom";
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  AlertCircle,
+  ArrowUpRight,
+  Bell,
+  Calculator,
+  Camera,
+  RefreshCw,
+  TrendingDown,
+  TrendingUp,
+} from "lucide-react";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { useToast } from "../components/ToastProvider";
+import { JunkSilverCalculatorModal } from "../components/valuation/JunkSilverCalculatorModal";
 import { api, getActiveWorkspaceId, type UserWorkspace } from "../lib/api";
-import { CATEGORY_LABELS, METAL_LABELS, formatOz, formatUsd } from "../lib/format";
+import { CATEGORY_LABELS, METAL_LABELS, formatOz } from "../lib/format";
+import {
+  SUPPORTED_CURRENCIES,
+  VALUATION_MODE_LABELS,
+  formatMoney,
+  isSupportedCurrency,
+  loadValuationView,
+  saveValuationView,
+  type ValuationMode,
+  type ValuationViewPrefs,
+} from "../lib/valuationView";
 import { useWorkspacePermissions } from "../lib/workspaceContext";
 
 const SPOT_AUTO_REFRESH_MS = 5 * 60 * 1000;
@@ -13,6 +34,23 @@ export function DashboardPage({ activeWorkspace }: { activeWorkspace?: UserWorks
   const activeWorkspaceId = workspace?.id ?? getActiveWorkspaceId() ?? "default";
   const qc = useQueryClient();
   const toast = useToast();
+  const navigate = useNavigate();
+  const [junkOpen, setJunkOpen] = useState(false);
+  // Currency + Retail/Liquidation preference is persisted per vault (workspace).
+  const [storedView, setStoredView] = useState<{ workspaceId: string; prefs: ValuationViewPrefs } | null>(
+    null
+  );
+  const view: ValuationViewPrefs =
+    storedView && storedView.workspaceId === activeWorkspaceId
+      ? storedView.prefs
+      : loadValuationView(activeWorkspaceId);
+  const updateView = (patch: Partial<ValuationViewPrefs>) => {
+    const next = { ...view, ...patch };
+    saveValuationView(activeWorkspaceId, next);
+    setStoredView({ workspaceId: activeWorkspaceId, prefs: next });
+  };
+  const money = (value: string | number | null | undefined) => formatMoney(value, view.currency);
+  const liquidation = view.mode === "LIQUIDATION";
 
   const {
     data: summary,
@@ -21,8 +59,9 @@ export function DashboardPage({ activeWorkspace }: { activeWorkspace?: UserWorks
     error,
     refetch,
   } = useQuery({
-    queryKey: ["portfolio-summary", activeWorkspaceId],
-    queryFn: api.getSummary,
+    queryKey: ["portfolio-summary", activeWorkspaceId, view.currency, view.mode],
+    queryFn: () => api.getSummary({ currency: view.currency, valuation_mode: view.mode }),
+    placeholderData: keepPreviousData,
     refetchInterval: SPOT_AUTO_REFRESH_MS,
     refetchIntervalInBackground: false,
   });
@@ -74,6 +113,10 @@ export function DashboardPage({ activeWorkspace }: { activeWorkspace?: UserWorks
     );
   }
 
+  const displayRate = Number(summary.fx_rate || 1) || 1;
+  const rawSilver = Number(summary.spot_prices.SILVER);
+  const silverSpotUsd = rawSilver > 0 ? rawSilver / displayRate : null;
+
   const hasUnrealizedPnl =
     summary.unrealized_pnl !== "" &&
     summary.unrealized_pnl !== null &&
@@ -96,8 +139,61 @@ export function DashboardPage({ activeWorkspace }: { activeWorkspace?: UserWorks
             {summary.total_items} items across {summary.unique_entries} catalog entries
           </p>
         </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <label className="sr-only" htmlFor="dashboard-currency">
+            Display currency
+          </label>
+          <select
+            id="dashboard-currency"
+            value={view.currency}
+            onChange={(e) => {
+              if (isSupportedCurrency(e.target.value)) updateView({ currency: e.target.value });
+            }}
+            className="rounded-xl bg-slate-900 border border-slate-800 px-3 py-2 text-xs font-semibold text-slate-100"
+          >
+            {SUPPORTED_CURRENCIES.map((c) => (
+              <option key={c} value={c}>
+                {c}
+              </option>
+            ))}
+          </select>
+          <div
+            role="group"
+            aria-label="Valuation mode"
+            className="flex rounded-xl bg-slate-900 border border-slate-800 p-0.5 text-xs font-semibold"
+          >
+            {(["RETAIL", "LIQUIDATION"] as ValuationMode[]).map((mode) => (
+              <button
+                key={mode}
+                type="button"
+                aria-pressed={view.mode === mode}
+                onClick={() => updateView({ mode })}
+                className={`px-3 py-1.5 rounded-[10px] transition cursor-pointer ${
+                  view.mode === mode
+                    ? "bg-amber-500 text-slate-950"
+                    : "text-slate-400 hover:text-slate-100"
+                }`}
+              >
+                {VALUATION_MODE_LABELS[mode]}
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={() => setJunkOpen(true)}
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-amber-500/40 text-xs font-semibold text-slate-100"
+          >
+            <Calculator className="h-3.5 w-3.5 text-amber-400" />
+            Junk Silver
+          </button>
+          <Link
+            to="/alerts"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-amber-500/40 text-xs font-semibold text-slate-100"
+          >
+            <Bell className="h-3.5 w-3.5 text-amber-400" />
+            Alerts
+          </Link>
         {canEdit && (
-          <div className="flex items-center gap-2">
             <Link
               to="/scan"
               className="flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-semibold transition"
@@ -105,9 +201,15 @@ export function DashboardPage({ activeWorkspace }: { activeWorkspace?: UserWorks
               <Camera className="h-4 w-4" />
               Scan / Add
             </Link>
-          </div>
         )}
+        </div>
       </div>
+
+      {summary.fx_stale && view.currency !== "USD" && (
+        <div role="status" className="text-xs text-amber-300/90">
+          Using last-known {view.currency} exchange rate (live FX feed unavailable).
+        </div>
+      )}
 
       {/* Live Spot Ticker */}
       <div className="flex flex-wrap items-center gap-3 p-3 rounded-2xl bg-slate-900/80 border border-slate-800 text-xs">
@@ -133,7 +235,7 @@ export function DashboardPage({ activeWorkspace }: { activeWorkspace?: UserWorks
           >
             <span className="text-slate-400">{metal}:</span>
             <span className="font-mono font-semibold text-slate-100">
-              {summary.spot_prices[metal] ? formatUsd(summary.spot_prices[metal]) : "—"}
+              {summary.spot_prices[metal] ? money(summary.spot_prices[metal]) : "—"}
             </span>
           </div>
         ))}
@@ -148,21 +250,23 @@ export function DashboardPage({ activeWorkspace }: { activeWorkspace?: UserWorks
       {/* KPI Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800">
-          <div className="text-xs text-slate-400 mb-1">Total Market Value</div>
+          <div className="text-xs text-slate-400 mb-1">
+            {liquidation ? "Total Liquidation Bid" : "Total Market Value"}
+          </div>
           <div className="text-2xl font-bold text-amber-300 font-mono">
-            {formatUsd(summary.total_market_value)}
+            {money(summary.total_market_value)}
           </div>
         </div>
         <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800">
           <div className="text-xs text-slate-400 mb-1">Total Melt Value</div>
           <div className="text-2xl font-bold text-slate-100 font-mono">
-            {formatUsd(summary.total_melt_value)}
+            {money(summary.total_melt_value)}
           </div>
         </div>
         <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800">
           <div className="text-xs text-slate-400 mb-1">Total Cost Basis</div>
           <div className="text-2xl font-bold text-slate-200 font-mono">
-            {formatUsd(summary.total_cost_basis)}
+            {money(summary.total_cost_basis)}
           </div>
         </div>
         <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800">
@@ -181,7 +285,7 @@ export function DashboardPage({ activeWorkspace }: { activeWorkspace?: UserWorks
                 <TrendingDown className="h-5 w-5" />
               )}
               {pnlNum >= 0 ? "+" : ""}
-              {formatUsd(summary.unrealized_pnl)}
+              {money(summary.unrealized_pnl)}
             </div>
           )}
           {hasRealizedPnl && (
@@ -191,7 +295,7 @@ export function DashboardPage({ activeWorkspace }: { activeWorkspace?: UserWorks
               }`}
             >
               Realized: {realizedPnlNum >= 0 ? "+" : ""}
-              {formatUsd(summary.realized_pnl)}
+              {money(summary.realized_pnl)}
             </div>
           )}
         </div>
@@ -218,15 +322,15 @@ export function DashboardPage({ activeWorkspace }: { activeWorkspace?: UserWorks
                     </div>
                     <div className="text-xs text-slate-400">
                       {formatOz(m.fine_troy_oz)} • Avg Cost:{" "}
-                      {m.avg_cost_per_troy_oz ? `${formatUsd(m.avg_cost_per_troy_oz)}/ozt` : "—"}
+                      {m.avg_cost_per_troy_oz ? `${money(m.avg_cost_per_troy_oz)}/ozt` : "—"}
                     </div>
                   </div>
                   <div className="text-right">
                     <div className="text-sm font-mono font-semibold text-slate-100">
-                      {formatUsd(m.market_value)}
+                      {money(m.market_value)}
                     </div>
                     <div className="text-xs font-mono text-slate-400">
-                      Melt {formatUsd(m.melt_value)}
+                      Melt {money(m.melt_value)}
                     </div>
                   </div>
                 </div>
@@ -255,7 +359,7 @@ export function DashboardPage({ activeWorkspace }: { activeWorkspace?: UserWorks
                     </span>
                   </div>
                   <span className="text-sm font-mono font-semibold text-amber-300">
-                    {formatUsd(c.market_value)}
+                    {money(c.market_value)}
                   </span>
                 </div>
               ))}
@@ -315,7 +419,7 @@ export function DashboardPage({ activeWorkspace }: { activeWorkspace?: UserWorks
                 </div>
                 <div className="text-right shrink-0">
                   <div className="text-sm font-mono font-bold text-amber-300">
-                    {formatUsd(item.total_market_value)}
+                    {money(item.total_market_value)}
                   </div>
                   {item.is_estimate && (
                     <span className="text-[10px] text-slate-500 uppercase">Est.</span>
@@ -326,6 +430,19 @@ export function DashboardPage({ activeWorkspace }: { activeWorkspace?: UserWorks
           </div>
         )}
       </div>
+      <JunkSilverCalculatorModal
+        open={junkOpen}
+        onClose={() => setJunkOpen(false)}
+        silverSpotUsd={silverSpotUsd}
+        onPrefillIntake={
+          canEdit
+            ? (preset) => {
+                setJunkOpen(false);
+                navigate("/scan", { state: { junkSilverPreset: preset } });
+              }
+            : undefined
+        }
+      />
     </div>
   );
 }

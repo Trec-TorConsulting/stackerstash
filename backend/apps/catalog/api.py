@@ -23,6 +23,7 @@ from apps.accounts.models import (
     assert_can_add_active_items,
     get_remaining_active_item_slots,
 )
+from apps.valuation.valuation_math import liquidation_value_unit, quantize_money
 from config.media_signing import build_signed_media_url
 
 from .image_processing import (
@@ -145,6 +146,7 @@ class ItemIn(Schema):
     sold_price: Decimal | None = None
     sold_date: date | None = None
     market_value_unit: Decimal = Decimal("0.00")
+    buyback_spread_pct: Decimal | None = None
     valuation_source: str = CollectionItem.ValuationSource.MANUAL
     is_estimate: bool = False
     mint_mark: str = ""
@@ -207,6 +209,7 @@ class ItemPatch(Schema):
     sold_price: Decimal | None = None
     sold_date: date | None = None
     market_value_unit: Decimal | None = None
+    buyback_spread_pct: Decimal | None = None
     lock_market_value: bool | None = None
     valuation_source: str | None = None
     is_estimate: bool | None = None
@@ -277,6 +280,10 @@ class ItemOut(Schema):
     market_value_high: Decimal | None
     total_melt_value: Decimal
     total_market_value: Decimal
+    buyback_spread_pct: Decimal | None = None
+    liquidation_value_unit: Decimal = Decimal("0.00")
+    total_liquidation_value: Decimal = Decimal("0.00")
+    display_currency: str = "USD"
     collector_premium_total: Decimal
     collector_premium_pct: float | None
     unrealized_gain_loss: Decimal | None
@@ -459,6 +466,12 @@ def _item_to_out(item: CollectionItem, appraisal_job_id: UUID | None = None) -> 
     )
     attrs = item.attributes if isinstance(item.attributes, dict) else {}
     is_card = item.is_card_item
+    ws_spreads = (
+        item.workspace.buyback_spreads
+        if CollectionItem.workspace.is_cached(item)
+        else None
+    )
+    liq_unit = liquidation_value_unit(item, ws_spreads)
     set_name = str(attrs.get("set_name") or (item.series if is_card else "") or "")
     return ItemOut(
         id=item.id,
@@ -499,6 +512,9 @@ def _item_to_out(item: CollectionItem, appraisal_job_id: UUID | None = None) -> 
         market_value_high=item.market_value_high,
         total_melt_value=item.total_melt_value,
         total_market_value=item.total_market_value,
+        buyback_spread_pct=item.buyback_spread_pct,
+        liquidation_value_unit=liq_unit,
+        total_liquidation_value=quantize_money(liq_unit * item.quantity),
         collector_premium_total=item.collector_premium_total,
         collector_premium_pct=item.collector_premium_pct,
         unrealized_gain_loss=item.unrealized_gain_loss,
@@ -789,7 +805,7 @@ def list_items(
 ):
     qs = (
         CollectionItem.objects.filter(workspace=request.workspace)
-        .select_related("container", "taxonomy_node")
+        .select_related("container", "taxonomy_node", "workspace")
         .prefetch_related("photos")
     )
 
@@ -936,6 +952,7 @@ _EDITABLE_ITEM_FIELDS = {
     "sold_price",
     "sold_date",
     "market_value_unit",
+    "buyback_spread_pct",
     "mint_mark",
     "mintage",
     "variety",
@@ -973,6 +990,9 @@ def _validate_item_choices_and_bounds(data: dict[str, Any]) -> None:
         raise HttpError(400, "purity must be between 0 and 1")
     if "market_value_unit" in data and data["market_value_unit"] is not None and data["market_value_unit"] < 0:
         raise HttpError(400, "market_value_unit must be >= 0")
+    spread = data.get("buyback_spread_pct")
+    if spread is not None and not (Decimal("-100") <= spread <= Decimal("100")):
+        raise HttpError(400, "buyback_spread_pct must be between -100 and 100")
 
 
 @catalog_router.post("/items", response={201: ItemOut})
@@ -1014,6 +1034,7 @@ def create_item(request, payload: ItemIn):
         sold_price=payload.sold_price,
         sold_date=payload.sold_date,
         market_value_unit=payload.market_value_unit,
+        buyback_spread_pct=payload.buyback_spread_pct,
         valuation_source=CollectionItem.ValuationSource.MANUAL,
         is_estimate=False,
         valued_at=timezone.now() if payload.market_value_unit > 0 else None,
@@ -1214,7 +1235,7 @@ def resort_workspace_items(request):
 @catalog_router.get("/items/{item_id}", response=ItemOut)
 def get_item(request, item_id: UUID):
     item = get_object_or_404(
-        CollectionItem.objects.select_related("container").prefetch_related("photos"),
+        CollectionItem.objects.select_related("container", "workspace").prefetch_related("photos"),
         id=item_id,
         workspace=request.workspace,
     )
@@ -1242,7 +1263,7 @@ SPEC_FIELDS = {
 def update_item(request, item_id: UUID, payload: ItemPatch):
     require_editor(request)
     item = get_object_or_404(
-        CollectionItem.objects.select_related("container").prefetch_related("photos"),
+        CollectionItem.objects.select_related("container", "workspace").prefetch_related("photos"),
         id=item_id,
         workspace=request.workspace,
     )
