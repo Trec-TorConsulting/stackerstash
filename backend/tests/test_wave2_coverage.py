@@ -410,34 +410,29 @@ def test_settings_providers_and_taxonomy_branches(monkeypatch, user_a):
     long_secret = "p" * 60
     saved_pytest = sys.modules.get("pytest")
     try:
-        monkeypatch.setenv("DJANGO_DEBUG", "false")
-        monkeypatch.setenv("DJANGO_SECRET_KEY", long_secret)
-        monkeypatch.setenv("DJANGO_ALLOWED_HOSTS", "stackerstash.com")
-        monkeypatch.setenv("DATABASE_URL", "postgres://u:p@localhost:5432/db")
-        monkeypatch.setenv("FIELD_ENCRYPTION_KEY", Fernet.generate_key().decode("ascii"))
-        monkeypatch.setenv("REDIS_URL", "")
-        with pytest.raises(RuntimeError, match="REDIS_URL"):
-            importlib.reload(settings_mod)
+        with monkeypatch.context() as mp:
+            mp.setenv("DJANGO_DEBUG", "false")
+            mp.setenv("DJANGO_SECRET_KEY", long_secret)
+            mp.setenv("DJANGO_ALLOWED_HOSTS", "stackerstash.com")
+            mp.setenv("DATABASE_URL", "postgres://u:p@localhost:5432/db")
+            mp.setenv("FIELD_ENCRYPTION_KEY", Fernet.generate_key().decode("ascii"))
+            mp.setenv("REDIS_URL", "")
+            with pytest.raises(RuntimeError, match="REDIS_URL"):
+                importlib.reload(settings_mod)
 
-        monkeypatch.setenv("REDIS_URL", "redis://localhost:6379/0")
-        monkeypatch.setenv("JWT_SIGNING_KEYS", "k1:secret1,secret2")
-        monkeypatch.setenv("MEDIA_STORAGE_BACKEND", "s3")
-        monkeypatch.setenv("AWS_STORAGE_BUCKET_NAME", "test-bucket")
-        sys.modules.pop("pytest", None)
-        importlib.reload(settings_mod)
-        assert settings_mod.CACHES["default"]["BACKEND"].endswith("RedisCache")
-        assert ("k1", "secret1") in settings_mod.JWT_SIGNING_KEYS
-        assert ("k2", "secret2") in settings_mod.JWT_SIGNING_KEYS
-        assert settings_mod.STORAGES["default"]["BACKEND"].endswith("S3Storage")
+            mp.setenv("REDIS_URL", "redis://localhost:6379/0")
+            mp.setenv("JWT_SIGNING_KEYS", "k1:secret1,secret2")
+            mp.setenv("MEDIA_STORAGE_BACKEND", "s3")
+            mp.setenv("AWS_STORAGE_BUCKET_NAME", "test-bucket")
+            sys.modules.pop("pytest", None)
+            importlib.reload(settings_mod)
+            assert settings_mod.CACHES["default"]["BACKEND"].endswith("RedisCache")
+            assert ("k1", "secret1") in settings_mod.JWT_SIGNING_KEYS
+            assert ("k2", "secret2") in settings_mod.JWT_SIGNING_KEYS
+            assert settings_mod.STORAGES["default"]["BACKEND"].endswith("S3Storage")
     finally:
         if saved_pytest is not None:
             sys.modules["pytest"] = saved_pytest
-        monkeypatch.setenv("DJANGO_DEBUG", "true")
-        monkeypatch.setenv("MEDIA_STORAGE_BACKEND", "local")
-        monkeypatch.delenv("JWT_SIGNING_KEYS", raising=False)
-        monkeypatch.delenv("FIELD_ENCRYPTION_KEY", raising=False)
-        monkeypatch.delenv("DATABASE_URL", raising=False)
-        monkeypatch.delenv("DJANGO_ALLOWED_HOSTS", raising=False)
         importlib.reload(settings_mod)
 
     # 2. providers.py branches

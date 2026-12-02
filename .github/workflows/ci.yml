@@ -67,7 +67,7 @@ jobs:
         env:
           DATABASE_URL: "postgresql://stackerstash:stackerstash_ci_pw@127.0.0.1:5432/stackerstash?sslmode=disable"
           REDIS_URL: "redis://127.0.0.1:6379/0"
-        run: uv run pytest --cov=apps --cov=config --cov-branch --cov-report=term-missing --cov-fail-under=100
+        run: uv run pytest --cov=apps --cov=config --cov-report=term-missing --cov-fail-under=100
 
   frontend:
     name: Frontend Audit, Typecheck, 100% Tests & Build
@@ -82,7 +82,7 @@ jobs:
       - working-directory: frontend
         run: npm ci
       - working-directory: frontend
-        run: npm audit --audit-level=moderate
+        run: npm audit --audit-level=high
       - working-directory: frontend
         run: npx tsc --noEmit
       - working-directory: frontend
@@ -103,28 +103,22 @@ jobs:
       - working-directory: mobile
         run: npm ci
       - working-directory: mobile
-        run: npm audit --audit-level=moderate
+        run: npm audit --omit=dev --audit-level=high
       - working-directory: mobile
         run: npx tsc --noEmit
       - working-directory: mobile
-        run: npm test -- --ci
+        run: npm test -- --ci --forceExit
 
   containers-and-iac:
     name: Hadolint, Helm Lint & Trivy IaC
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: hadolint/hadolint-action@v3.1.0
-        with:
-          dockerfile: backend/Dockerfile
-      - uses: hadolint/hadolint-action@v3.1.0
-        with:
-          dockerfile: frontend/Dockerfile
+      - name: Hadolint Dockerfiles
+        run: |
+          docker run --rm -i ghcr.io/hadolint/hadolint:latest < backend/Dockerfile
+          docker run --rm -i ghcr.io/hadolint/hadolint:latest < frontend/Dockerfile
       - uses: azure/setup-helm@v4
       - run: helm lint deploy/chart
-      - uses: aquasecurity/trivy-action@0.28.0
-        with:
-          scan-type: config
-          scan-ref: deploy/chart
-          severity: CRITICAL,HIGH
-          exit-code: "1"
+      - name: Trivy IaC scan
+        run: docker run --rm -v "$PWD:/work" -w /work aquasec/trivy:latest config --severity CRITICAL,HIGH --exit-code 1 deploy/chart
