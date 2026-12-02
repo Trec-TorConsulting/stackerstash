@@ -553,6 +553,122 @@ export interface AlertDelivery {
   created_at: string;
 }
 
+export type TaxMethod = "FIFO" | "LIFO" | "SPECIFIC_ID";
+export type TaxTerm = "SHORT" | "LONG" | "UNKNOWN_TERM";
+
+export interface TaxLot {
+  id: string;
+  item_id: string;
+  item_title: string;
+  quantity_acquired: number;
+  quantity_remaining: number;
+  unit_cost: string;
+  fees: string;
+  total_basis: string;
+  remaining_basis: string;
+  acquired_date: string | null;
+  receipt_reference: string;
+  serial_note: string;
+  basis_unknown: boolean;
+  created_at: string;
+}
+
+export interface TaxDisposeInput {
+  item_id: string;
+  quantity: number;
+  unit_price: number | string;
+  fees?: number | string;
+  method: TaxMethod;
+  disposed_date?: string;
+  allocations?: { lot_id: string; quantity: number }[];
+  notes?: string;
+  simulate?: boolean;
+}
+
+export interface TaxAllocation {
+  lot_id: string | null;
+  quantity: number;
+  acquired_date: string | null;
+  proceeds: string;
+  selling_fees: string;
+  cost_basis: string;
+  gain_loss: string;
+  holding_days: number | null;
+  term: TaxTerm;
+  is_collectible_28: boolean;
+}
+
+export interface TaxDisposeResult {
+  simulated: boolean;
+  disposition_id: string | null;
+  item_id: string;
+  method: TaxMethod;
+  quantity: number;
+  gross_proceeds: string;
+  selling_fees: string;
+  disposed_date: string;
+  realized_gain: string;
+  remaining_quantity: number;
+  item_status: string;
+  allocations: TaxAllocation[];
+  form_1099b_notice: string | null;
+  disclaimer: string;
+}
+
+export interface TaxBucket {
+  proceeds: string;
+  cost_basis: string;
+  gain_loss: string;
+  count: number;
+}
+
+export interface TaxSnapshotSummary {
+  id: string;
+  year: number;
+  snapshot_at: string;
+  item_count: number;
+  total_quantity: number;
+  total_cost_basis: string;
+  total_market_value: string;
+  total_melt_value: string;
+}
+
+export interface TaxDispositionRow {
+  id: string;
+  description: string;
+  method: TaxMethod;
+  quantity: number;
+  disposed_date: string;
+  gross_proceeds: string;
+  selling_fees: string;
+  realized_gain: string;
+  allocations: TaxAllocation[];
+}
+
+export interface TaxSummary {
+  year: number;
+  marginal_rate: string;
+  niit_enabled: boolean;
+  short_term: TaxBucket;
+  long_term: TaxBucket;
+  unknown_term: TaxBucket;
+  total_gain_loss: string;
+  estimated_tax: {
+    taxable_short_gain: string;
+    taxable_long_gain: string;
+    short_term_tax: string;
+    long_term_tax: string;
+    niit: string;
+    total: string;
+  };
+  basis_unknown_rows: number;
+  disclaimer: string;
+  dispositions: TaxDispositionRow[];
+  snapshots: TaxSnapshotSummary[];
+  available_years: number[];
+  export_allowed: boolean;
+}
+
 export interface PortfolioSummary {
   total_items: number;
   unique_entries: number;
@@ -1170,6 +1286,27 @@ export const api = {
       method: "DELETE",
       body: JSON.stringify({ endpoint }),
     }),
+  listTaxLots: (params: { itemId?: string; includeEmpty?: boolean } = {}) => {
+    const qs = new URLSearchParams();
+    if (params.itemId) qs.set("item_id", params.itemId);
+    if (params.includeEmpty) qs.set("include_empty", "true");
+    const suffix = qs.toString();
+    return apiFetch<TaxLot[]>(`/tax/lots${suffix ? `?${suffix}` : ""}`);
+  },
+  disposeTaxItem: (payload: TaxDisposeInput) =>
+    apiFetch<TaxDisposeResult>("/tax/dispose", { method: "POST", body: JSON.stringify(payload) }),
+  getTaxSummary: (params: { year: number; marginalRate?: number; niit?: boolean }) => {
+    const qs = new URLSearchParams({ year: String(params.year) });
+    if (params.marginalRate !== undefined) qs.set("marginal_rate", String(params.marginalRate));
+    if (params.niit) qs.set("niit", "true");
+    return apiFetch<TaxSummary>(`/tax/summary?${qs.toString()}`);
+  },
+  exportForm8949: (params: { year: number; format: "csv" | "pdf"; marginalRate?: number; niit?: boolean }) => {
+    const qs = new URLSearchParams({ year: String(params.year), format: params.format });
+    if (params.marginalRate !== undefined) qs.set("marginal_rate", String(params.marginalRate));
+    if (params.niit) qs.set("niit", "true");
+    return apiFetchBlob(`/tax/form-8949/export?${qs.toString()}`);
+  },
   refreshSpots: () => apiFetch<Record<string, string>>("/valuation/spots/refresh", { method: "POST" }),
 
   getItems: (params: Record<string, string> = {}, signal?: AbortSignal) => {

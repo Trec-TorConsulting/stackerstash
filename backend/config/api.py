@@ -10,6 +10,7 @@ from apps.accounts.models import PlanLimitExceeded
 from apps.alerts.api import alerts_router
 from apps.catalog.api import catalog_router
 from apps.catalog.showcase_api import public_showcase_router
+from apps.tax.api import tax_router
 from apps.valuation.api import analytics_router, valuation_router
 from apps.vision.api import vision_router
 
@@ -87,4 +88,5 @@ api.add_router("/analytics", analytics_router)
 api.add_router("/alerts", alerts_router)
 api.add_router("/vision", vision_router)
 api.add_router("/public", public_showcase_router)
+api.add_router("/tax", tax_router)
 
