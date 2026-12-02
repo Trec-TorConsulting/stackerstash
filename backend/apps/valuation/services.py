@@ -1061,9 +1061,12 @@ def appraise_item(
 
 
 def _run_appraisal_job_thread(job_id: Any) -> None:
+    from django.conf import settings
     from django.db import close_old_connections
 
-    close_old_connections()
+    eager = getattr(settings, "CELERY_TASK_ALWAYS_EAGER", False)
+    if not eager:
+        close_old_connections()
     try:
         job = AppraisalJob.objects.select_related("item", "workspace").get(id=job_id)
         job.status = AppraisalJob.Status.RUNNING
@@ -1083,7 +1086,8 @@ def _run_appraisal_job_thread(job_id: Any) -> None:
             completed_at=timezone.now(),
         )
     finally:
-        close_old_connections()
+        if not eager:
+            close_old_connections()
 
 
 _ACTIVE_APPRAISAL_CAP_PER_WORKSPACE = 25

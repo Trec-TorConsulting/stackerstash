@@ -134,6 +134,13 @@ def test_valuation_services_and_tasks_branches(user_a, django_capture_on_commit_
         assert "GOLD" in spots
 
     # start_appraisal_job non-eager Transaction.on_commit + cap 429 (lines 1129, 1148-1151)
+    from apps.valuation.services import _run_appraisal_job_thread
+
+    with override_settings(CELERY_TASK_ALWAYS_EAGER=False):
+        with patch("django.db.close_old_connections") as mock_close:
+            _run_appraisal_job_thread("00000000-0000-0000-0000-000000000000")
+            assert mock_close.call_count == 2
+
     item = CollectionItem.objects.create(workspace=ws, title="Test Coin", category="COIN")
     with override_settings(CELERY_TASK_ALWAYS_EAGER=False):
         with patch("apps.valuation.tasks.appraise_item_task.delay") as mock_delay:
