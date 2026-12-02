@@ -199,3 +199,16 @@ def reappraise_stale_items_task(stale_days: int | None = None, batch_size: int =
         return reappraise_stale_items(stale_days=stale_days, batch_size=batch_size)
     finally:
         cache.delete("lock:valuation:reappraise_stale")
+
+
+@shared_task(name="apps.valuation.tasks.snapshot_vault_valuations_task", **_VALUATION_TASK_KW)
+def snapshot_vault_valuations_task() -> dict[str, Any]:
+    """Daily idempotent per-vault valuation snapshot (upserts one row per vault per UTC date)."""
+    from .analytics import snapshot_all_vaults
+
+    if not cache.add("lock:valuation:snapshot_vaults", True, timeout=600):
+        return {"skipped": "locked"}
+    try:
+        return snapshot_all_vaults()
+    finally:
+        cache.delete("lock:valuation:snapshot_vaults")

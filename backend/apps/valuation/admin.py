@@ -1,6 +1,12 @@
 from django.contrib import admin
 
-from .models import FxRateSnapshot, SpotPriceSnapshot, ValuationHistory
+from .models import (
+    FxRateSnapshot,
+    SpotPriceSnapshot,
+    ValuationHistory,
+    VaultAllocationTarget,
+    VaultValuationSnapshot,
+)
 
 
 @admin.register(SpotPriceSnapshot)
@@ -20,3 +26,14 @@ class ValuationHistoryAdmin(admin.ModelAdmin):
 class FxRateSnapshotAdmin(admin.ModelAdmin):
     list_display = ("base", "quote", "rate", "source", "fetched_at")
     list_filter = ("quote", "source")
+
+
+@admin.register(VaultValuationSnapshot)
+class VaultValuationSnapshotAdmin(admin.ModelAdmin):
+    list_display = ("workspace", "snapshot_date", "total_market_value", "total_melt_value", "total_cost_basis")
+    list_filter = ("snapshot_date",)
+
+
+@admin.register(VaultAllocationTarget)
+class VaultAllocationTargetAdmin(admin.ModelAdmin):
+    list_display = ("workspace", "updated_at")

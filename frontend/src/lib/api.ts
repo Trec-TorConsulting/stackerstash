@@ -586,6 +586,96 @@ export interface PortfolioSummary {
   top_valuable_items: CollectionItem[];
 }
 
+export type HistoryRange = "1M" | "3M" | "1Y" | "ALL";
+
+export interface PortfolioHistoryPoint {
+  date: string;
+  total_market_value: string | null;
+  total_melt_value: string | null;
+  total_cost_basis: string | null;
+  numismatic_premium_value: string | null;
+  gsr: string | null;
+  /** True for synthetic cost-basis-only points that predate snapshot tracking. */
+  is_baseline: boolean;
+}
+
+export interface WeightedAvgCostRow {
+  metal_type: string;
+  fine_troy_oz: string;
+  costed_fine_troy_oz: string;
+  cost_basis: string;
+  avg_cost_per_troy_oz: string | null;
+  coverage_pct: string;
+  partial_coverage: boolean;
+  uncosted_items: number;
+}
+
+export interface PortfolioHistory {
+  range: HistoryRange;
+  points: PortfolioHistoryPoint[];
+  point_count: number;
+  raw_point_count: number;
+  tracking_started: string | null;
+  has_baseline: boolean;
+  weighted_avg_cost: WeightedAvgCostRow[];
+}
+
+export type AllocationBucket =
+  | "GOLD"
+  | "SILVER"
+  | "PLATINUM"
+  | "PALLADIUM"
+  | "COPPER"
+  | "NUMISMATIC";
+
+export interface AllocationRow {
+  bucket: AllocationBucket;
+  current_value: string;
+  current_pct: string;
+  current_fine_troy_oz: string | null;
+  target_pct: string;
+  target_value: string;
+  drift_pct: string;
+  drift_value: string;
+  drift_fine_troy_oz: string | null;
+  action: "ADD" | "REDUCE" | "HOLD";
+}
+
+export interface AllocationPlan {
+  total_value: string;
+  has_targets: boolean;
+  rows: AllocationRow[];
+  targets: Record<AllocationBucket, string>;
+  buckets: AllocationBucket[];
+}
+
+export interface GsrSwapInput {
+  from_metal: string;
+  to_metal: string;
+  oz_to_swap: string;
+  dealer_buy_spread_pct: string;
+  dealer_sell_spread_pct: string;
+}
+
+export interface GsrSwapResult {
+  from_metal: string;
+  to_metal: string;
+  oz_to_swap: string;
+  from_spot: string;
+  to_spot: string;
+  current_gsr: string | null;
+  proceeds_usd: string;
+  ideal_to_oz: string;
+  net_to_oz: string;
+  spread_loss_to_oz: string;
+  spread_loss_usd: string;
+  breakeven_price_ratio: string;
+  breakeven_gsr: string | null;
+  breakeven_gsr_direction: "AT_OR_ABOVE" | "AT_OR_BELOW" | null;
+  held_fine_troy_oz: string;
+  exceeds_holdings: boolean;
+}
+
 export interface CsvImportPreview {
   detected_preset: string;
   headers: string[];
@@ -1040,6 +1130,19 @@ export const api = {
     const suffix = qs.toString();
     return apiFetch<PortfolioSummary>(`/analytics/summary${suffix ? `?${suffix}` : ""}`);
   },
+  getValuationHistory: (range: HistoryRange = "1M") =>
+    apiFetch<PortfolioHistory>(`/valuation/history?range=${encodeURIComponent(range)}`),
+  getAllocationPlan: () => apiFetch<AllocationPlan>("/valuation/allocation-targets"),
+  saveAllocationTargets: (targets: Record<string, string>) =>
+    apiFetch<AllocationPlan>("/valuation/allocation-targets", {
+      method: "PUT",
+      body: JSON.stringify({ targets }),
+    }),
+  simulateGsrSwap: (payload: GsrSwapInput) =>
+    apiFetch<GsrSwapResult>("/valuation/gsr-swap-simulate", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
   getFxRates: () => apiFetch<FxRates>("/valuation/fx"),
   getConstitutionalSilver: () =>
     apiFetch<ConstitutionalSilverResponse>("/valuation/constitutional-silver"),

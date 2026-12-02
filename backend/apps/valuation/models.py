@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import uuid
+from decimal import Decimal
 
 from django.db import models
 
@@ -42,6 +43,53 @@ class FxRateSnapshot(models.Model):
 
     def __str__(self) -> str:
         return f"{self.base}/{self.quote}: {self.rate}"
+
+
+class VaultValuationSnapshot(models.Model):
+    """Materialized daily roll-up of a vault (workspace) valuation, unique per UTC snapshot date."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    workspace = models.ForeignKey(
+        Workspace, on_delete=models.CASCADE, related_name="valuation_snapshots"
+    )
+    snapshot_date = models.DateField(db_index=True)
+    total_market_value = models.DecimalField(max_digits=14, decimal_places=2, default=Decimal("0.00"))
+    total_melt_value = models.DecimalField(max_digits=14, decimal_places=2, default=Decimal("0.00"))
+    total_cost_basis = models.DecimalField(max_digits=14, decimal_places=2, default=Decimal("0.00"))
+    numismatic_premium_value = models.DecimalField(
+        max_digits=14, decimal_places=2, default=Decimal("0.00")
+    )
+    gsr = models.DecimalField(max_digits=8, decimal_places=2, null=True, blank=True)
+    metal_oz_json = models.JSONField(default=dict, blank=True)
+    metal_cost_json = models.JSONField(default=dict, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["snapshot_date"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["workspace", "snapshot_date"],
+                name="uniq_vault_valuation_snapshot_per_day",
+            )
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.workspace_id} @ {self.snapshot_date}: ${self.total_market_value}"
+
+
+class VaultAllocationTarget(models.Model):
+    """Per-vault target allocation percentages across metals and numismatics (sum to 100)."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    workspace = models.OneToOneField(
+        Workspace, on_delete=models.CASCADE, related_name="allocation_target"
+    )
+    targets = models.JSONField(default=dict, blank=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self) -> str:
+        return f"Allocation target for {self.workspace_id}"
 
 
 class ValuationHistory(models.Model):
