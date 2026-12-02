@@ -24,14 +24,26 @@ The system SHALL prevent duplicate concurrent appraisal jobs for the same item b
 - **THEN** the system returns the existing active job instead of spawning a duplicate run
 
 ### Requirement: Offline PWA coin-show cache
-The PWA SHALL cache item details, latest valuation breakdown, numismatic specs, and item photos in browser storage (IndexedDB + Service Worker runtime cache) for offline viewing.
+The system SHALL await cache and IndexedDB purging on logout, purge caches on expired or `401` auth failure, namespace Workbox and IndexedDB keys by `userId + workspaceId`, and never cache opaque `status: 0` responses.
 
 #### Scenario: Viewing an appraised coin offline at a coin show
 - **WHEN** the user opens a previously viewed item while the device has no network connectivity
 - **THEN** the PWA renders the cached item details, "Why It's Valued Here" breakdown, specs, and photos with an offline indicator, and disables "Appraise Now" until connectivity returns
 
+#### Scenario: Expired or 401 session purges offline vault caches
+- **WHEN** `api.me()` fails on startup due to an expired or revoked token
+- **THEN** the client clears `authToken` and `activeWorkspaceId`, awaits `purgeClientVaultCaches()`, and leaves zero cached vault items or media in IndexedDB or Workbox Cache Storage
+
+#### Scenario: Logout awaits full cache purge before completing
+- **WHEN** a user triggers `handleLogout()`
+- **THEN** `purgeClientVaultCaches()` is awaited to completion alongside `queryClient.clear()` so subsequent logins on the same device cannot read prior tenant data
+
+#### Scenario: Workbox excludes opaque responses and namespaces by user and workspace
+- **WHEN** Workbox caches an API or media response
+- **THEN** only HTTP `200` responses are cached (`statuses: [200]`) and cache keys include both user and workspace identifiers
+
 ### Requirement: iOS PWA standalone viewport lock and stationary navigation
-The system SHALL lock viewport scaling, prevent elastic document rubber-banding, adapt to device safe-area insets, and anchor mobile navigation stably during inertia scrolling when running in iOS Safari or standalone PWA mode.
+The system SHALL detect standalone PWA mode accurately in `usePwaInstall`, clear consumed `BeforeInstallPromptEvent` references, lazy-load authenticated routes with `React.lazy`, and ship with zero `cross-spawn`/`glob`/`minimatch` CVEs.
 
 #### Scenario: Standalone iOS launch with safe-area insets
 - **WHEN** a user opens the app on an iOS device in Safari or as an installed Home Screen PWA
@@ -40,3 +52,7 @@ The system SHALL lock viewport scaling, prevent elastic document rubber-banding,
 #### Scenario: Inertia scrolling without elastic window bounce or floating nav jitter
 - **WHEN** a user scrolls a catalog view or dashboard with inertial flick gestures on iOS
 - **THEN** the document does not elastic rubber-band or pan horizontally, and the mobile bottom navigation remains fixed at the bottom with hardware compositing
+
+#### Scenario: Public landing bundle excludes authenticated page chunks
+- **WHEN** an unauthenticated visitor loads `/`
+- **THEN** `AdminPortalPage`, `ScanAddPage`, `SettingsPage`, and `CollectionPage` are split into separate `React.lazy` chunks and not downloaded in the initial landing bundle

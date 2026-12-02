@@ -31,7 +31,7 @@ The marketing website SHALL showcase every asset category supported by the platf
 - **THEN** coins, paper banknotes, Goldbacks, bullion bars/rounds, trading/sports cards, and both numismatic and card grading slab services are explicitly presented
 
 ### Requirement: Complete platform offering and feature matrix
-The marketing website SHALL present all core shipped offerings across intake, valuation, organization, collaboration, offline PWA, and administration, with zero overstated or unbuilt claims.
+The system SHALL showcase the native iOS and Android mobile apps alongside the installable Web PWA, provide social proof, an interactive demo, and newsletter capture, and retire stale `"Launching Soon"` / `"Built in Dev"` copy.
 
 #### Scenario: Visitor reviews AI intake, capture, and sorting offerings
 - **WHEN** a visitor reads the feature sections on `/` or `/features`
@@ -45,6 +45,10 @@ The marketing website SHALL present all core shipped offerings across intake, va
 - **WHEN** a visitor inspects vault management and enterprise features
 - **THEN** unlimited-depth containers, multi-vault switching with Default BYOK key inheritance, shared RBAC vaults (`OWNER`/`EDITOR`/`VIEWER`), CoinSnap/Numista/PCGS/NGC CSV migration, offline coin-show PWA caching, CSV/JSON/print insurance reports, and Global Operator Admin controls are presented
 
+#### Scenario: Native mobile apps and current roadmap shown on marketing pages
+- **WHEN** a visitor views `/` or the footer roadmap link
+- **THEN** native iOS and Android support is highlighted alongside the Web PWA, and no stale `"Launching Soon"` or internal `/marketing` preview links are shown
+
 ### Requirement: Interactive capability showcase and FAQ accordion
 The marketing experience SHALL provide interactive workflow category tabs (or capability selector) and an expandable FAQ accordion so prospective collectors can inspect real platform workflows and answers without leaving the page.
 
@@ -53,14 +57,18 @@ The marketing experience SHALL provide interactive workflow category tabs (or ca
 - **THEN** the active panel updates immediately to show workflow details and the FAQ panel toggles `aria-expanded` state cleanly
 
 ### Requirement: Four-tier SaaS and self-hosted pricing matrix
-The pricing presentation on `/` and `/pricing` SHALL display all four SaaS access tiers—`Collector Vault (Free)` (`$0/mo`, `1` owned vault, `100` active items), `Plus` (`$9.99/mo`, `10` owned vaults, unlimited items), `Unlimited` (`$19.99/mo`, unlimited vaults/items), and `Dedicated Server` (`$99.99/mo`, dedicated instance)—alongside a `Self-Hosted / Open Source` deployment option (`Docker Compose` and `Kubernetes`), keeping CSV import, BYOK AI, and Shared Vaults included on every tier.
+The system SHALL pass the selected plan identifier (`/register?plan=<tier>`) from self-serve pricing CTAs and provide a dedicated inquiry flow for the Dedicated Server tier.
 
 #### Scenario: Visitor compares SaaS tiers and self-hosted option
 - **WHEN** a visitor views the pricing section on `/` or navigates to `/pricing`
 - **THEN** all four SaaS tiers with exact vault/item limits and pricing plus the `Self-Hosted / Open Source` card are rendered with clear `/register` call-to-action links
 
+#### Scenario: Clicking a paid tier CTA pre-selects the plan
+- **WHEN** a visitor clicks `"Start Plus"` or `"Choose Unlimited"` on `/pricing`
+- **THEN** the browser navigates to `/register?plan=plus` or `/register?plan=unlimited`
+
 ### Requirement: Dedicated public routes for SEO and enterprise trust
-The application SHALL provide dedicated unauthenticated public routes at `/features`, `/pricing`, `/security`, `/privacy`, `/terms`, and `/specifications` (in addition to `/` and `/marketing`), with frontend-only navigation and contact CTAs (`/register`, `/login`, `mailto:`, and GitHub) and zero fake or unpersisted lead-capture forms.
+The system SHALL serve complete, versioned `/privacy`, `/terms`, and `/security` pages plus `/.well-known/security.txt` meeting GDPR, CCPA/CPRA, SaaS billing, AI data-processing, and RFC 9116 vulnerability-disclosure requirements.
 
 #### Scenario: Visitor opens enterprise security and legal disclosure routes
 - **WHEN** a visitor navigates directly to `/security`, `/privacy`, or `/terms`
@@ -74,15 +82,31 @@ The application SHALL provide dedicated unauthenticated public routes at `/featu
 - **WHEN** a visitor visits `/coming-soon`
 - **THEN** the page displays direct sign-up and sign-in access CTAs without non-functional or unpersisted email capture forms
 
+#### Scenario: Privacy Policy discloses GDPR, CCPA, AI, sub-processors, and offline storage
+- **WHEN** a visitor views `/privacy`
+- **THEN** the page displays the legal entity, effective date, privacy contact, GDPR lawful bases, CCPA/CPRA rights, sub-processor table, Gemini/AI vs. local OCR/Ollama data-flow disclosures, and `localStorage`/IndexedDB/Workbox storage notices
+
+#### Scenario: Terms of Service includes billing, refund, liability, and governing law
+- **WHEN** a visitor views `/terms`
+- **THEN** the page displays the contracting legal entity, effective date, subscription billing/cancellation/refund terms for paid tiers, Acceptable Use Policy, liability limits, and governing law
+
+#### Scenario: Security page and security.txt provide vulnerability disclosure
+- **WHEN** a researcher visits `/security` or requests `/.well-known/security.txt`
+- **THEN** `/security` presents a Coordinated Vulnerability Disclosure policy with `security@stackerstash.com` and `/.well-known/security.txt` serves valid RFC 9116 metadata
+
 ### Requirement: Responsive navigation and accessible WCAG controls
-The public header and marketing pages SHALL provide a keyboard-accessible skip-to-content link, semantic `<header>`, `<nav>`, `<main>`, and `<footer>` landmarks, an interactive mobile navigation menu toggle on narrow viewports, accessible focus outlines, and `prefers-reduced-motion` safety.
+The system SHALL meet WCAG 2.1 Level AA contrast (`>= 4.5:1`), allow mobile pinch-to-zoom, and provide valid `role="group"`/`aria-pressed`, `role="tablist"`/`aria-selected`, and `aria-controls` semantics.
 
 #### Scenario: Mobile visitor opens navigation drawer
 - **WHEN** a visitor on a mobile viewport activates the menu toggle button
 - **THEN** navigation links to `/features`, `/pricing`, `/security`, `/login`, and `/register` become visible and can be closed via button or `Escape` key
 
+#### Scenario: Mobile viewport allows pinch-to-zoom and controls are accessible
+- **WHEN** a visitor loads any page on mobile or inspects `MeltCalculatorCard` and `SpecificationsPage` tabs
+- **THEN** the viewport meta omits `maximum-scale=1.0, user-scalable=no`, unit buttons use `role="group"` + `aria-pressed`, and category tabs use `role="tablist"` + `aria-selected`
+
 ### Requirement: Dedicated technical specifications and data reference page
-The application SHALL provide a dedicated public and authenticated route at `/specifications` (with `/specs` as an alias) presenting a compact, category-scoped technical breakdown of asset attributes, grading scales, certified slab deep-link patterns, bullion conversion formulas, and vision/valuation architectures. The specifications page SHALL default to a focused category tab with collapsible scale tiers, and SHALL embed interactive utility tools including a live spot melt floor calculator, certified slab deep-link generator, grading ROI simulator, and FAQ accordion.
+The system SHALL display accurate Copper mass conversions, accurate `RapidOCR (ONNX Runtime)` server-side OCR attribution, 13 synchronized grading services, `1/4`–`100` Goldbacks, live or clearly badged spot rates in `MeltCalculatorCard`, and non-duplicated calculators.
 
 #### Scenario: Collector visits specifications page
 - **WHEN** a visitor or authenticated collector navigates to `/specifications` or `/specs`
@@ -105,6 +129,10 @@ The application SHALL provide a dedicated public and authenticated route at `/sp
 #### Scenario: Collector uses interactive grading ROI simulator
 - **WHEN** a visitor inputs a raw purchase price, estimated slab grade, and grading tier fee in the Grading ROI simulator
 - **THEN** the tool calculates the projected slab market uplift, net profit or loss, and break-even grade threshold
+
+#### Scenario: Copper conversion and RapidOCR accuracy on specifications page
+- **WHEN** a visitor views `/specifications`
+- **THEN** Copper displays `453.59237 g` per avoirdupois pound (`28.349523125 g` per oz avdp), OCR specifies `RapidOCR (ONNX Runtime)` instead of `Tesseract WASM`, and `"All Specifications"` renders each calculator once
 
 ### Requirement: Zero circular self-referencing navigation links
 All navigation links, feature teasers, and section call-to-actions across the public website SHALL point to distinct destination URLs or semantic anchor targets, and SHALL NOT link to the exact same page path on which they are rendered.

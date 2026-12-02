@@ -677,22 +677,53 @@ def test_bar_and_card_rounded_rectangle_cutout():
         assert arr[h // 2, w // 2, 3] == 255
 
 
-def _synthetic_shield_cent_face(*, upright: bool = True) -> Image.Image:
-    """Copper coin with lower-band vertical stems simulating ONE CENT / shield scroll text."""
+def _synthetic_lincoln_obverse(*, upright: bool = True) -> Image.Image:
+    """Copper obverse: left LIBERTY stems, lower-right date stems, top motto, bust mass right."""
     img = Image.new("RGB", (400, 400), (18, 18, 18))
     draw = ImageDraw.Draw(img)
     draw.ellipse((36, 36, 364, 364), fill=(196, 120, 60), outline=(120, 70, 30), width=3)
-    draw.ellipse((110, 150, 290, 300), fill=(170, 105, 50))
-    for x in range(100, 300, 8):
-        draw.line((x, 248, x, 308), fill=(35, 22, 12), width=2)
-    draw.line((95, 310, 305, 310), fill=(35, 22, 12), width=3)
+    # Bust mass (right-facing profile silhouette)
+    draw.ellipse((150, 120, 290, 290), fill=(160, 95, 45))
+    draw.ellipse((200, 100, 270, 180), fill=(150, 88, 40))
+    # Top motto stems
+    for x in range(110, 290, 7):
+        draw.line((x, 55, x, 78), fill=(35, 22, 12), width=2)
+    # Left LIBERTY stems
+    for x in range(70, 130, 7):
+        draw.line((x, 160, x, 250), fill=(35, 22, 12), width=2)
+    # Lower-right date stems
+    for x in range(250, 330, 7):
+        draw.line((x, 270, x, 320), fill=(35, 22, 12), width=2)
+    if not upright:
+        img = img.transpose(Image.Transpose.ROTATE_180)
+    return img
+
+
+def _synthetic_shield_cent_reverse(*, upright: bool = True) -> Image.Image:
+    """Union Shield reverse: vertical pales, ONE CENT banner, E PLURIBUS above, USA on top rim."""
+    img = Image.new("RGB", (400, 400), (18, 18, 18))
+    draw = ImageDraw.Draw(img)
+    draw.ellipse((36, 36, 364, 364), fill=(196, 120, 60), outline=(120, 70, 30), width=3)
+    # Top rim UNITED STATES energy
+    for x in range(100, 300, 6):
+        draw.line((x, 48, x, 72), fill=(35, 22, 12), width=2)
+    # E PLURIBUS UNUM band above banner
+    for x in range(120, 280, 6):
+        draw.line((x, 130, x, 155), fill=(40, 25, 14), width=2)
+    # Vertical shield stripes
+    for x in range(140, 260, 10):
+        draw.line((x, 160, x, 280), fill=(50, 30, 16), width=3)
+    # ONE CENT horizontal banner
+    draw.rectangle((115, 200, 285, 230), fill=(45, 28, 14))
+    for x in range(125, 275, 6):
+        draw.line((x, 205, x, 225), fill=(30, 18, 10), width=2)
     if not upright:
         img = img.transpose(Image.Transpose.ROTATE_180)
     return img
 
 
 def test_ensure_content_upright_rotates_sideways_coin_legend():
-    upright = _synthetic_shield_cent_face(upright=True)
+    upright = _synthetic_lincoln_obverse(upright=True)
     sideways = upright.transpose(Image.Transpose.ROTATE_90)
     fixed = ensure_content_upright(sideways, shape_hint="coin")
     a = np.array(upright.convert("L"), dtype=np.float32)
@@ -701,7 +732,16 @@ def test_ensure_content_upright_rotates_sideways_coin_legend():
 
 
 def test_ensure_content_upright_rotates_upside_down_coin_obverse():
-    upright = _synthetic_shield_cent_face(upright=True)
+    upright = _synthetic_lincoln_obverse(upright=True)
+    inverted = upright.transpose(Image.Transpose.ROTATE_180)
+    fixed = ensure_content_upright(inverted, shape_hint="coin")
+    a = np.array(upright.convert("L"), dtype=np.float32)
+    b = np.array(fixed.convert("L"), dtype=np.float32)
+    assert float(np.mean((a - b) ** 2)) < 1.0
+
+
+def test_ensure_content_upright_flips_inverted_shield_cent_reverse():
+    upright = _synthetic_shield_cent_reverse(upright=True)
     inverted = upright.transpose(Image.Transpose.ROTATE_180)
     fixed = ensure_content_upright(inverted, shape_hint="coin")
     a = np.array(upright.convert("L"), dtype=np.float32)
@@ -719,7 +759,7 @@ def test_ensure_content_upright_low_confidence_leaves_ambiguous_coin():
 
 
 def test_process_item_image_orients_coin_clean_cutout_upright():
-    upright = _synthetic_shield_cent_face(upright=True)
+    upright = _synthetic_lincoln_obverse(upright=True)
     # Place upright coin on mat, then rotate whole capture 90° before upload
     mat = _carbon_fiber_mat(500, 500)
     mat.paste(upright.resize((420, 420)), (40, 40))
@@ -735,8 +775,7 @@ def test_process_item_image_orients_coin_clean_cutout_upright():
     assert ext == "png"
     with Image.open(io.BytesIO(proc_bytes)) as opened:
         gray = np.array(opened.convert("L"), dtype=np.float32)
-        # After uprighting, lower half should carry more vertical-edge energy than a
-        # sideways result (legend band near bottom when upright).
+        # After uprighting, upright score should beat a forced 90° flip.
         from apps.catalog.image_processing import _score_coin_content_upright
 
         score0 = _score_coin_content_upright(gray)
@@ -939,6 +978,28 @@ def _synthetic_goldback_on_mat() -> Image.Image:
     return img
 
 
+def _synthetic_us_two_dollar_with_inner_portrait() -> Image.Image:
+    """
+    Landscape US-style $2 note with a strong inner portrait frame.
+
+    The engraved inner panel is higher-contrast than the soft paper edge — the
+    historical failure mode that over-cropped paper currency.
+    """
+    img = _carbon_fiber_mat(1000, 620)
+    draw = ImageDraw.Draw(img)
+    # Outer paper note (~2.35:1)
+    outer = (80, 140, 920, 480)
+    draw.rounded_rectangle(outer, radius=6, fill=(210, 225, 205), outline=(70, 110, 80), width=4)
+    # Serial / border strips that must survive the crop
+    draw.rectangle((95, 155, 220, 185), fill=(40, 90, 55))
+    draw.rectangle((780, 430, 905, 465), fill=(40, 90, 55))
+    # Strong inner portrait panel (the trap)
+    draw.rectangle((310, 190, 690, 430), outline=(30, 60, 40), width=8)
+    draw.ellipse((390, 220, 610, 400), fill=(160, 185, 155), outline=(50, 80, 55), width=3)
+    draw.rectangle((420, 250, 580, 290), fill=(90, 120, 95))
+    return img
+
+
 def _synthetic_frack_with_metal_window() -> Image.Image:
     """Portrait Frack-style pack with a centered metallic insert window."""
     img = _carbon_fiber_mat(520, 780)
@@ -997,6 +1058,38 @@ def test_cutout_matrix_raw_round_coinsnap_full_rim_no_desk():
         assert float((arr[:, :, 3][rim] > 200).mean()) > 0.15
 
 
+def test_loose_coin_on_tall_mat_prefers_circular_cutout_not_desk():
+    """
+    Live failure: reverse penny on a tall carbon mat produced ~812x1239 desk crops
+    because a huge mat rectangle out-scored the coin circle. shape_hint=coin must
+    keep the circular cutout.
+    """
+    from apps.catalog.image_processing import _cutout_has_clean_transparent_margin
+
+    img = _carbon_fiber_mat(812, 1239)
+    draw = ImageDraw.Draw(img)
+    # Coin in the upper third (matches recent production reverse captures)
+    draw.ellipse((160, 120, 640, 600), fill=(196, 120, 60), outline=(120, 70, 30), width=4)
+    draw.ellipse((250, 220, 550, 500), fill=(170, 105, 50))
+    for x in range(240, 560, 10):
+        draw.line((x, 430, x, 520), fill=(40, 25, 15), width=2)
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+    proc_bytes, w, h, ext = process_item_image(
+        buf.getvalue(), clean_cutout=True, enhance=False, shape_hint="coin"
+    )
+    assert ext == "png"
+    assert w == h, f"expected square coin canvas, got {w}x{h}"
+    assert max(w, h) < 900, f"desk mat leaked into crop: {w}x{h}"
+    with Image.open(io.BytesIO(proc_bytes)) as opened:
+        assert opened.mode == "RGBA"
+        assert _cutout_has_clean_transparent_margin(opened)
+        arr = np.array(opened)
+        assert arr[0, 0, 3] == 0
+        opaque = float((arr[:, :, 3] > 200).mean())
+        assert 0.55 <= opaque <= 0.85
+
+
 def test_cutout_matrix_goldback_silverback_note_no_mat_leak():
     from apps.catalog.image_processing import _cutout_has_clean_transparent_margin
 
@@ -1029,6 +1122,38 @@ def test_cutout_matrix_goldback_silverback_note_no_mat_leak():
     with Image.open(io.BytesIO(proc_bytes)) as opened:
         assert _cutout_has_clean_transparent_margin(opened)
         assert np.array(opened)[0, 0, 3] == 0
+
+
+def test_us_two_dollar_keeps_outer_border_not_inner_portrait():
+    """Paper $2 cutout must keep outer serial strips, not collapse to the portrait frame."""
+    from apps.catalog.image_processing import _cutout_has_clean_transparent_margin
+
+    img = _synthetic_us_two_dollar_with_inner_portrait()
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+    proc_bytes, w, h, ext = process_item_image(
+        buf.getvalue(), clean_cutout=True, enhance=False, shape_hint="note"
+    )
+    assert ext == "png"
+    # Outer note is 840×340; inner portrait is 380×240. Over-crop collapses toward ~380w.
+    assert w > 560, f"crop too tight horizontally: {w}x{h}"
+    assert h > 240, f"crop too tight vertically: {w}x{h}"
+    assert w / max(1, h) >= 1.6, f"lost landscape note aspect: {w}x{h}"
+    with Image.open(io.BytesIO(proc_bytes)) as opened:
+        assert opened.mode == "RGBA"
+        assert _cutout_has_clean_transparent_margin(opened)
+        arr = np.array(opened)
+        opaque = arr[:, :, 3] > 200
+        # Serial strip greens should still be present near the left/right of the note.
+        left_band = opaque[:, : max(8, w // 8)]
+        right_band = opaque[:, -max(8, w // 8) :]
+        assert left_band.any() and right_band.any()
+        greenish = (
+            (arr[:, :, 1] > arr[:, :, 0] + 10)
+            & (arr[:, :, 1] > 80)
+            & (arr[:, :, 3] > 200)
+        )
+        assert greenish[:, : max(8, w // 6)].any() or greenish[:, -max(8, w // 6) :].any()
 
 
 def test_cutout_matrix_frack_keeps_metal_window():
