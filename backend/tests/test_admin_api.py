@@ -1,10 +1,19 @@
 import json
 from decimal import Decimal
+from uuid import uuid4
 
 import pytest
+import respx
+from httpx import Response
 
 from apps.accounts.auth import issue_access_token
-from apps.accounts.models import User, create_default_workspace_for_user
+from apps.accounts.email import RESEND_API_URL
+from apps.accounts.models import (
+    AuditLog,
+    PasswordResetToken,
+    User,
+    create_default_workspace_for_user,
+)
 from apps.catalog.models import CollectionItem
 
 
@@ -502,3 +511,72 @@ def test_rbac_privilege_separation_audit_log_and_tenant_isolation(client):
     assert created["ai_confidence"] is None
     assert created["valuation_source"] != "FORGED"
 
+
+@pytest.mark.django_db
+def test_admin_send_password_reset_email(client, settings):
+    settings.RESEND_API_KEY = "re_test_key"
+    settings.AUTH_RATE_LIMIT_MAX_ATTEMPTS = 100
+
+    admin = User.objects.create_superuser(
+        email="admin-reset@stackerstash.com",
+        password="password123",
+    )
+    member = User.objects.create_user(
+        email="needs-reset@example.com",
+        password="password123",
+        display_name="Needs Reset",
+    )
+    create_default_workspace_for_user(member)
+    headers = {"HTTP_AUTHORIZATION": f"Bearer {issue_access_token(admin)}"}
+
+    with respx.mock:
+        route = respx.post(RESEND_API_URL).mock(return_value=Response(200, json={"id": "email_reset"}))
+        resp = client.post(
+            f"/api/v1/admin/users/{member.id}/send-password-reset",
+            **headers,
+        )
+        assert resp.status_code == 200
+        assert "needs-reset@example.com" in resp.json()["detail"]
+        assert route.call_count == 1
+
+    assert PasswordResetToken.objects.filter(user=member, used_at__isnull=True).exists()
+    assert AuditLog.objects.filter(
+        action="admin.user.password_reset",
+        target_id=str(member.id),
+    ).exists()
+
+    missing = client.post(
+        f"/api/v1/admin/users/{uuid4()}/send-password-reset",
+        **headers,
+    )
+    assert missing.status_code == 404
+
+    non_admin = User.objects.create_user(email="plain@example.com", password="password123")
+    plain_headers = {"HTTP_AUTHORIZATION": f"Bearer {issue_access_token(non_admin)}"}
+    assert (
+        client.post(
+            f"/api/v1/admin/users/{member.id}/send-password-reset",
+            **plain_headers,
+        ).status_code
+        == 403
+    )
+
+
+@pytest.mark.django_db
+def test_admin_send_password_reset_reports_resend_failure(client, settings):
+    settings.RESEND_API_KEY = ""
+    admin = User.objects.create_superuser(
+        email="admin-reset-fail@stackerstash.com",
+        password="password123",
+    )
+    member = User.objects.create_user(
+        email="fail-reset@example.com",
+        password="password123",
+    )
+    headers = {"HTTP_AUTHORIZATION": f"Bearer {issue_access_token(admin)}"}
+    resp = client.post(
+        f"/api/v1/admin/users/{member.id}/send-password-reset",
+        **headers,
+    )
+    assert resp.status_code == 502
+    assert "could not be sent" in resp.json()["detail"]

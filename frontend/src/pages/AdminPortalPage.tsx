@@ -5,6 +5,7 @@ import {
   Building2,
   Coins,
   ExternalLink,
+  KeyRound,
   Search,
   Server,
   ShieldAlert,
@@ -136,6 +137,19 @@ export function AdminPortalPage({ currentUser }: AdminPortalPageProps) {
     },
   });
 
+  const sendPasswordResetMutation = useMutation({
+    mutationFn: (userId: string) => api.adminSendPasswordReset(userId),
+    onSuccess: (data) => {
+      setActionError(null);
+      toast.success(data.detail || "Password reset email sent.");
+    },
+    onError: (err: Error) => {
+      const msg = err.message || "Failed to send password reset email.";
+      setActionError(msg);
+      toast.error(msg);
+    },
+  });
+
   if (!isGlobalAdmin) {
     return (
       <div className="max-w-lg mx-auto my-12 rounded-2xl bg-slate-900 border border-rose-500/30 p-8 text-center">
@@ -162,6 +176,10 @@ export function AdminPortalPage({ currentUser }: AdminPortalPageProps) {
 
   const handleToggleStaff = (u: AdminUserRecord) => {
     updateUserMutation.mutate({ userId: u.id, payload: { is_staff: !u.is_staff } });
+  };
+
+  const handleSendPasswordReset = (u: AdminUserRecord) => {
+    sendPasswordResetMutation.mutate(u.id);
   };
 
   return (
@@ -585,6 +603,15 @@ export function AdminPortalPage({ currentUser }: AdminPortalPageProps) {
                                 Clear Override
                               </button>
                             )}
+                            <button
+                              type="button"
+                              disabled={sendPasswordResetMutation.isPending}
+                              onClick={() => handleSendPasswordReset(u)}
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 disabled:opacity-40 transition"
+                              title={`Send password reset email to ${u.email}`}
+                            >
+                              <KeyRound className="h-3.5 w-3.5" /> Reset Password
+                            </button>
                             <button
                               type="button"
                               disabled={isSelf || updateUserMutation.isPending}

@@ -1097,6 +1097,10 @@ export const api = {
       method: "PATCH",
       body: JSON.stringify(payload),
     }),
+  adminSendPasswordReset: (userId: string) =>
+    apiFetch<{ detail: string }>(`/admin/users/${encodePathSegment(userId)}/send-password-reset`, {
+      method: "POST",
+    }),
   adminWorkspaces: (q?: string) => {
     const suffix = q ? `?q=${encodeURIComponent(q)}` : "";
     return apiFetch<AdminWorkspaceRecord[]>(`/admin/workspaces${suffix}`);

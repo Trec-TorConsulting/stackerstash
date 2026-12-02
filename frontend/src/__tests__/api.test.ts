@@ -200,6 +200,7 @@ describe("api helpers and client methods", () => {
     await api.adminUsers();
     await api.adminUsers({ q: "alice", status: "active" });
     await api.adminUpdateUser("u1", { is_active: true });
+    await api.adminSendPasswordReset("u1");
     await api.adminWorkspaces();
     await api.adminWorkspaces("main");
     await api.getPlans();
@@ -212,7 +213,7 @@ describe("api helpers and client methods", () => {
     await api.convertImageToJpeg(dummyFile);
     await api.convertImageToJpeg(new Blob(["raw"]), "raw.heic");
 
-    expect(fetchMock).toHaveBeenCalledTimes(78);
+    expect(fetchMock).toHaveBeenCalledTimes(79);
   });
 });
 
