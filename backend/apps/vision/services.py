@@ -104,6 +104,8 @@ Return ONLY valid JSON with these exact keys:
 }
 
 Strict rules:
+- Read and transcribe ALL visible inscriptions/legends on both faces (including curved rim text and rotated or upside-down text) before identifying. NEVER invent a year, denomination, mint, silver purity, or historical person that contradicts or is absent from the visible text.
+- For tokens and exonumia (arcade, amusement, laundromat, car wash, transit, or merchant tokens—especially items bearing "NO CASH VALUE", "GOOD FOR...", business names, street addresses, or city/state names): set "category" to "OTHER", "denomination" to "", "metal_type" to "NONE" (unless precious metal fineness is explicitly stamped), and "weight_value" to 0. Do NOT force-fit merchant/arcade tokens into US Mint coins or political medals.
 - NEVER invent or guess a cert_number or serial_number. Only populate them if clearly legible in the image or barcode hint.
 - Check carefully whether the image shows a real physical item vs. a photo of a screen/monitor, a printed photo, a screenshot, or a synthetic/edited image. Set authenticity flags and add concise warnings if suspicious.
 - If the item is encapsulated in a third-party grading slab (PCGS, NGC, PMG, PCGS Banknote, CACG, ANACS, ICG, PSA, BGS, CGC, SGC, TAG, etc.), set "category" to "SLAB", populate "grading_service", "grade", "cert_number" (the slab certification/registry number), and "slab_designation" (e.g., First Strike, Early Releases, DCAM, UCAM, PL, DMPL, EPQ, PPQ, Star, CAC, Pedigree, Gem Mint, Pristine).
@@ -1221,7 +1223,9 @@ def identify_images(
             )
 
     # 4. Compact composite Vision AI escalation
-    compact_vision_images = _build_vision_composite(vision_images, max_side=768)
+    if ocr_text and ocr_text.strip():
+        prompt += f"\nLocal OCR text extracted from the image(s) (verify visually, may be partial):\n{ocr_text.strip()[:600]}\n"
+    compact_vision_images = _build_vision_composite(vision_images, max_side=1280)
 
     if gemini_key:
         if _is_gemini_in_cooldown(workspace):

@@ -62,6 +62,14 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
   const [year, setYear] = useState('');
   const [denomination, setDenomination] = useState('');
   const [metalType, setMetalType] = useState('SILVER');
+  const [country, setCountry] = useState('');
+  const [mintOrRefiner, setMintOrRefiner] = useState('');
+  const [series, setSeries] = useState('');
+  const [weightValue, setWeightValue] = useState<number | undefined>(undefined);
+  const [weightUnit, setWeightUnit] = useState<string | undefined>(undefined);
+  const [purity, setPurity] = useState<number | undefined>(undefined);
+  const [estimatedGrade, setEstimatedGrade] = useState('');
+  const [aiConfidence, setAiConfidence] = useState<number | undefined>(undefined);
   const [notes, setNotes] = useState('');
   const [taxonomyPath, setTaxonomyPath] = useState('');
   const [identifyConflicts, setIdentifyConflicts] = useState<FieldConflict[]>([]);
@@ -186,6 +194,21 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
     }
     if (candidate.year) setYear(String(candidate.year));
     if (candidate.denomination) setDenomination(candidate.denomination);
+    if (candidate.country) setCountry(String(candidate.country));
+    if (candidate.mint_or_refiner) setMintOrRefiner(String(candidate.mint_or_refiner));
+    if (candidate.series) setSeries(String(candidate.series));
+    if (candidate.weight_value !== undefined && candidate.weight_value !== null && Number(candidate.weight_value) > 0) {
+      setWeightValue(Number(candidate.weight_value));
+    }
+    if (candidate.weight_unit) setWeightUnit(String(candidate.weight_unit));
+    if (candidate.purity !== undefined && candidate.purity !== null && Number(candidate.purity) > 0) {
+      setPurity(Number(candidate.purity));
+    }
+    if (candidate.estimated_grade) setEstimatedGrade(String(candidate.estimated_grade));
+    const conf = candidate.ai_confidence ?? candidate.confidence;
+    if (conf !== undefined && conf !== null && Number.isFinite(Number(conf))) {
+      setAiConfidence(Number(conf));
+    }
     if (candidate.metal_type && candidate.metal_type !== 'NONE') {
       setMetalType(candidate.metal_type.toUpperCase());
     }
@@ -263,16 +286,24 @@ export const IntakeReviewScreen: React.FC<{ route: any; navigation: any }> = ({
           name: name.trim(),
           category: resolvedCategory,
           year: year.trim() || undefined,
+          country: country.trim() || undefined,
+          mint_or_refiner: mintOrRefiner.trim() || undefined,
+          series: series.trim() || undefined,
           denomination: denomination.trim() || undefined,
           metal_type:
             resolvedCategory === 'COIN' || resolvedCategory === 'BAR' || resolvedCategory === 'ROUND'
               ? metalType
               : 'NONE',
+          weight_value: weightValue,
+          weight_unit: weightUnit,
+          purity,
           grading_service: isGraded ? gradingService : 'NONE',
           grade: isGraded ? grade.trim() || undefined : undefined,
+          estimated_grade: estimatedGrade.trim() || undefined,
+          ai_confidence: aiConfidence,
           cert_number: isGraded ? certNumber.trim() || undefined : undefined,
           purchase_price: purchasePrice.trim() || undefined,
-          market_value: valuation.trim() || undefined,
+          market_value_unit: valuation.trim() || undefined,
           notes: notes.trim() || undefined,
           taxonomy_path: taxonomyPath.trim() || undefined,
           intake_source: 'CAMERA',
