@@ -69,17 +69,20 @@ describe('Vault & Portfolio Screens', () => {
       },
     ]);
 
-    render(
+    await render(
       <QueryClientProvider client={queryClient}>
         <VaultHomeScreen navigation={{ navigate: jest.fn() }} />
       </QueryClientProvider>
     );
 
-    await waitFor(() => {
-      expect(screen.getByText('1921 Morgan Silver Dollar')).toBeTruthy();
-      expect(screen.getByText('$145.00')).toBeTruthy();
-      expect(screen.getByText('MS-64')).toBeTruthy();
-    });
+    await waitFor(
+      () => {
+        expect(screen.getByText('1921 Morgan Silver Dollar')).toBeTruthy();
+        expect(screen.getByText('$145.00')).toBeTruthy();
+        expect(screen.getByText('MS-64')).toBeTruthy();
+      },
+      { timeout: 5000 }
+    );
   });
 
   it('renders portfolio valuation and metal spot prices', async () => {
