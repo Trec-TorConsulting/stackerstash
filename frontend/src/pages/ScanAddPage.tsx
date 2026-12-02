@@ -15,7 +15,7 @@ import {
   X,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { PhotoCropRotateView } from "../components/PhotoCropRotateView";
 import { GuidedCameraModal } from "../components/GuidedCameraModal";
 import { Modal } from "../components/Modal";
@@ -38,6 +38,7 @@ import {
 import { evaluateImageFileGlare } from "../lib/cameraMetrics";
 import { mergeIdentifyFaces } from "../lib/identifyMerge";
 import { CATEGORY_LABELS, GRADING_SERVICE_OPTIONS, METAL_LABELS } from "../lib/format";
+import type { JunkSilverIntakePreset } from "../lib/valuationView";
 import {
   MAX_UPLOAD_FILE_BYTES,
   MAX_VISION_FILES,
@@ -216,6 +217,7 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
   const { workspace, canEdit } = useWorkspacePermissions(activeWorkspace);
   const activeWorkspaceId = workspace?.id ?? "default";
   const navigate = useNavigate();
+  const location = useLocation();
   const qc = useQueryClient();
 
   const { data: containers = [] } = useQuery({
@@ -392,6 +394,27 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
     raw_condition: "",
     taxonomy_path: "",
   });
+
+  // Pre-fill from the Junk Silver calculator ("X × Face" intake preset) passed via router state.
+  const junkSilverPreset = (location.state as { junkSilverPreset?: JunkSilverIntakePreset } | null)
+    ?.junkSilverPreset;
+  useEffect(() => {
+    if (!junkSilverPreset) return;
+    setForm((f) => ({
+      ...f,
+      category: junkSilverPreset.category,
+      title: junkSilverPreset.title,
+      country: junkSilverPreset.country,
+      denomination: junkSilverPreset.denomination,
+      metal_type: junkSilverPreset.metal_type,
+      weight_value: junkSilverPreset.weight_value,
+      weight_unit: junkSilverPreset.weight_unit,
+      purity: junkSilverPreset.purity,
+      quantity: junkSilverPreset.quantity,
+      notes: junkSilverPreset.notes,
+    }));
+    setDetailsOpen(true);
+  }, [junkSilverPreset]);
 
   function canIdentifyFiles(targetFiles: StagedPhoto[]) {
     const needsBothSides =

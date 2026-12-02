@@ -7,6 +7,7 @@ from apps.accounts.api import auth_router, settings_router
 from apps.accounts.auth import RateLimitExceeded
 from apps.accounts.billing_api import billing_router
 from apps.accounts.models import PlanLimitExceeded
+from apps.alerts.api import alerts_router
 from apps.catalog.api import catalog_router
 from apps.valuation.api import analytics_router, valuation_router
 from apps.vision.api import vision_router
@@ -80,5 +81,6 @@ api.add_router("/settings", settings_router)
 api.add_router("/catalog", catalog_router)
 api.add_router("/valuation", valuation_router)
 api.add_router("/analytics", analytics_router)
+api.add_router("/alerts", alerts_router)
 api.add_router("/vision", vision_router)
 

@@ -1,6 +1,7 @@
 import logging
 import secrets
 from datetime import datetime, timedelta
+from decimal import Decimal
 from typing import Any
 from uuid import UUID
 
@@ -17,6 +18,8 @@ from django.utils.text import slugify
 from ninja import Router, Schema, Status
 from ninja.errors import HttpError
 
+from apps.valuation.valuation_math import DEFAULT_BUYBACK_SPREADS
+
 from .auth import (
     WorkspaceAuth,
     decode_access_token,
@@ -26,6 +29,11 @@ from .auth import (
     issue_mfa_pending_token,
     require_owner,
     resolve_user_workspace,
+)
+from .email import (
+    send_password_reset_email,
+    send_verification_email,
+    send_workspace_invite_email,
 )
 from .models import (
     EmailVerificationToken,
@@ -44,11 +52,6 @@ from .models import (
     get_user_entitlement_status,
     record_audit_event,
     validate_ollama_url,
-)
-from .email import (
-    send_password_reset_email,
-    send_verification_email,
-    send_workspace_invite_email,
 )
 from .totp import (
     build_otpauth_uri,
@@ -102,6 +105,7 @@ class WorkspaceUpdateIn(Schema):
     description: str | None = None
     default_currency: str | None = None
     auto_sort_enabled: bool | None = None
+    buyback_spreads: dict[str, Decimal] | None = None
 
 
 class WorkspaceSettingsOut(Schema):
@@ -111,6 +115,7 @@ class WorkspaceSettingsOut(Schema):
     description: str = ""
     default_currency: str
     auto_sort_enabled: bool
+    buyback_spreads: dict[str, str] = {}
     is_default: bool = False
     role: str = WorkspaceMembership.Role.OWNER
     is_shared: bool = False
@@ -122,6 +127,7 @@ class WorkspaceSettingsPatchIn(Schema):
     description: str | None = None
     default_currency: str | None = None
     auto_sort_enabled: bool | None = None
+    buyback_spreads: dict[str, Decimal] | None = None
 
 
 class PlanSummaryOut(Schema):
@@ -921,6 +927,9 @@ def update_workspace(request, workspace_id: UUID, payload: WorkspaceUpdateIn):
     if payload.auto_sort_enabled is not None:
         ws.auto_sort_enabled = payload.auto_sort_enabled
         update_fields.append("auto_sort_enabled")
+    if payload.buyback_spreads is not None:
+        ws.buyback_spreads = _merge_buyback_spreads(ws, payload.buyback_spreads)
+        update_fields.append("buyback_spreads")
     if update_fields:
         ws.save(update_fields=update_fields)
     all_ws = _list_user_workspaces(request.user)
@@ -1356,6 +1365,24 @@ def decline_invite(request, token: str):
     return _decline_invite_token(request, token)
 
 
+def _merge_buyback_spreads(ws: Workspace, incoming: dict[str, Decimal]) -> dict[str, str]:
+    merged = dict(ws.buyback_spreads or {})
+    for key, pct in incoming.items():
+        norm_key = str(key).strip().upper()
+        if norm_key not in DEFAULT_BUYBACK_SPREADS:
+            raise HttpError(400, f"Unknown buyback spread key: {key}")
+        if not (Decimal("-100") <= pct <= Decimal("100")):
+            raise HttpError(400, "Buyback spread must be between -100 and 100 percent.")
+        merged[norm_key] = str(pct)
+    return merged
+
+
+def _effective_buyback_spreads(ws: Workspace) -> dict[str, str]:
+    merged = dict(DEFAULT_BUYBACK_SPREADS)
+    merged.update({str(k).upper(): str(v) for k, v in (ws.buyback_spreads or {}).items()})
+    return merged
+
+
 @settings_router.get("/workspace", response=WorkspaceSettingsOut)
 def get_workspace_settings(request):
     ws = request.workspace
@@ -1366,6 +1393,7 @@ def get_workspace_settings(request):
         description=ws.description,
         default_currency=ws.default_currency,
         auto_sort_enabled=ws.auto_sort_enabled,
+        buyback_spreads=_effective_buyback_spreads(ws),
         is_default=ws.is_default,
         role=request.workspace_role,
         is_shared=ws.owner_id != request.user.id,
@@ -1393,6 +1421,9 @@ def update_workspace_settings(request, payload: WorkspaceSettingsPatchIn):
     if payload.auto_sort_enabled is not None:
         ws.auto_sort_enabled = payload.auto_sort_enabled
         update_fields.append("auto_sort_enabled")
+    if payload.buyback_spreads is not None:
+        ws.buyback_spreads = _merge_buyback_spreads(ws, payload.buyback_spreads)
+        update_fields.append("buyback_spreads")
     if update_fields:
         ws.save(update_fields=update_fields)
     return WorkspaceSettingsOut(
@@ -1402,6 +1433,7 @@ def update_workspace_settings(request, payload: WorkspaceSettingsPatchIn):
         description=ws.description,
         default_currency=ws.default_currency,
         auto_sort_enabled=ws.auto_sort_enabled,
+        buyback_spreads=_effective_buyback_spreads(ws),
         is_default=ws.is_default,
         role=request.workspace_role,
         is_shared=ws.owner_id != request.user.id,

@@ -17,6 +17,7 @@ from .models import AppraisalJob
 from .services import (
     _run_appraisal_job_thread,
     appraise_item,
+    get_latest_spot_map,
     refresh_item_melt_from_latest_spot,
     refresh_spot_prices,
 )
@@ -40,10 +41,37 @@ def refresh_spot_prices_task() -> dict[str, str]:
     if not cache.add("lock:valuation:refresh_spot_prices", True, timeout=120):
         return {"skipped": "locked"}
     try:
+        previous_spots = get_latest_spot_map()
         spots = refresh_spot_prices()
+        _evaluate_alerts_safely(previous_spots, spots)
         return {k: str(v) for k, v in spots.items()}
     finally:
         cache.delete("lock:valuation:refresh_spot_prices")
+
+
+def _evaluate_alerts_safely(previous_spots: dict, spots: dict) -> None:
+    """Run alert rule evaluation after a spot refresh without ever failing the refresh task."""
+    try:
+        from apps.alerts.evaluator import evaluate_alert_rules
+
+        stats = evaluate_alert_rules(previous_spots, spots)
+        if stats["triggered"] or stats["suppressed"]:
+            logger.info("Alert evaluation: %s", stats)
+    except Exception:
+        logger.exception("Alert evaluation failed after spot refresh")
+
+
+@shared_task(name="apps.valuation.tasks.refresh_fx_rates_task", **_VALUATION_TASK_KW)
+def refresh_fx_rates_task() -> dict[str, Any]:
+    """Hourly FX refresh (Frankfurter); keeps last-known rates when the provider is unavailable."""
+    from .fx import refresh_fx_rates
+
+    if not cache.add("lock:valuation:refresh_fx_rates", True, timeout=120):
+        return {"skipped": "locked"}
+    try:
+        return refresh_fx_rates()
+    finally:
+        cache.delete("lock:valuation:refresh_fx_rates")
 
 
 @shared_task(name="apps.valuation.tasks.appraise_item_task", **_VALUATION_TASK_KW)

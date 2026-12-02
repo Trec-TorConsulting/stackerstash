@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
+  Bell,
   Camera,
   Check,
   Coins,
@@ -36,6 +37,7 @@ const BASE_NAV_ITEMS = [
   { to: "/scan", label: "Scan / Add", icon: Camera, requiresEdit: true },
   { to: "/containers", label: "Containers", icon: FolderTree },
   { to: "/settings", label: "Settings", icon: Settings },
+  { to: "/alerts", label: "Alerts", icon: Bell },
 ];
 
 export function Layout({ user, onLogout, onSwitchWorkspace }: LayoutProps) {
