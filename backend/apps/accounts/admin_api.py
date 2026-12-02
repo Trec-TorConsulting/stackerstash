@@ -42,10 +42,11 @@ class GlobalAdminAuth(JWTUserAuth):
             return None
         if not (user.is_staff or user.is_superuser):
             raise HttpError(403, "Global Admin access required.")
-        has_mfa = UserMFADevice.objects.filter(user=user, is_verified=True).exists()
-        require_mfa = getattr(settings, "ADMIN_REQUIRE_MFA", False)
-        if (has_mfa or require_mfa) and "totp" not in getattr(request, "token_amr", []):
-            raise HttpError(403, "MFA verification required for Global Admin access.")
+        if getattr(settings, "MFA_ENABLED", False):
+            has_mfa = UserMFADevice.objects.filter(user=user, is_verified=True).exists()
+            require_mfa = getattr(settings, "ADMIN_REQUIRE_MFA", False)
+            if (has_mfa or require_mfa) and "totp" not in getattr(request, "token_amr", []):
+                raise HttpError(403, "MFA verification required for Global Admin access.")
         return user
 
 

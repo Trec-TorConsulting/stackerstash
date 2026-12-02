@@ -176,7 +176,8 @@ export function analyzeJpegBase64ToSoftAssist(
     framingState: metrics.framingState,
     hasGlare: metrics.hasGlare,
     meanLuma: metrics.meanLuma,
-    isSharp: Math.max(metrics.meanEdge, metrics.innerEdge * 0.75) >= 4.5,
+    // 3.0 clears typical phone stills once AF is on; 4.5 almost never green-lit copper.
+    isSharp: Math.max(metrics.meanEdge, metrics.innerEdge * 0.75) >= 3.0,
   });
   return { readiness, metrics, luma };
 }

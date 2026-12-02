@@ -226,7 +226,16 @@ READY_CHECK_REDIS = os.getenv("READY_CHECK_REDIS", "false" if DEBUG else "true")
     "yes",
 }
 READYZ_CACHE_TTL = float(os.getenv("READYZ_CACHE_TTL", "0.0" if DEBUG else "2.0"))
-ADMIN_REQUIRE_MFA = os.getenv("ADMIN_REQUIRE_MFA", "false" if DEBUG else "true").lower() in {
+# Master switch for MFA challenges/enforcement. Leave MFA routes/models in place;
+# set MFA_ENABLED=true (and optionally ADMIN_REQUIRE_MFA=true) to turn it back on.
+MFA_ENABLED = os.getenv("MFA_ENABLED", "false").lower() in {
+    "1",
+    "true",
+    "yes",
+}
+ADMIN_REQUIRE_MFA = MFA_ENABLED and os.getenv(
+    "ADMIN_REQUIRE_MFA", "false" if DEBUG else "true"
+).lower() in {
     "1",
     "true",
     "yes",
@@ -304,6 +313,11 @@ APP_BASE_URL = os.getenv(
 ).rstrip("/")
 if not DEBUG and not APP_BASE_URL.startswith("https://"):
     raise RuntimeError("APP_BASE_URL must use https:// when DJANGO_DEBUG is false.")
+
+# Transactional email (Resend). Empty API key skips sends in DEBUG; production logs errors.
+RESEND_API_KEY = os.getenv("RESEND_API_KEY", "").strip()
+EMAIL_FROM = os.getenv("EMAIL_FROM", "Stacker Stash <noreply@stackerstash.com>").strip()
+
 BILLING_ENFORCE_TIERS = os.getenv("BILLING_ENFORCE_TIERS", "true").lower() in {
     "1",
     "true",

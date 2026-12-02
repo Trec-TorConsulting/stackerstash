@@ -26,6 +26,8 @@ const PRIVATE_PREFIXES = [
   "/login",
   "/register",
   "/invite",
+  "/verify-email",
+  "/reset-password",
   "/collection",
   "/scan",
   "/containers",

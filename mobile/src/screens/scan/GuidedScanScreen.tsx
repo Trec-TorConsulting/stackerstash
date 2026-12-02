@@ -58,6 +58,8 @@ export interface StagedCapture {
 // Client-side image normalizer: bounds longest edge to max 1600px without upscaling,
 // strips EXIF via JPEG re-encode, and fails closed on error.
 export async function normalizeImage(uri: string): Promise<string> {
+  // Single pass: re-encode (strip EXIF) and optionally downscale together.
+  // Avoids a second manipulateAsync round-trip on the shutter path.
   const probe = await manipulateAsync(uri, [], {
     compress: 0.84,
     format: SaveFormat.JPEG,
@@ -67,20 +69,20 @@ export async function normalizeImage(uri: string): Promise<string> {
   }
   const w = probe.width || 0;
   const h = probe.height || 0;
-  if (Math.max(w, h) > 1600) {
-    const resizeAction = w >= h ? { resize: { width: 1600 } } : { resize: { height: 1600 } };
-    const resized = await manipulateAsync(probe.uri, [resizeAction], {
-      compress: 0.84,
-      format: SaveFormat.JPEG,
-    });
-    if (!resized?.uri) {
-      throw new Error('Failed to resize image');
-    }
-    registerTempFile(resized.uri);
-    return resized.uri;
+  if (Math.max(w, h) <= 1600) {
+    registerTempFile(probe.uri);
+    return probe.uri;
   }
-  registerTempFile(probe.uri);
-  return probe.uri;
+  const resizeAction = w >= h ? { resize: { width: 1600 } } : { resize: { height: 1600 } };
+  const resized = await manipulateAsync(uri, [resizeAction], {
+    compress: 0.84,
+    format: SaveFormat.JPEG,
+  });
+  if (!resized?.uri) {
+    throw new Error('Failed to resize image');
+  }
+  registerTempFile(resized.uri);
+  return resized.uri;
 }
 
 type GuidedScanScreenProps = {
@@ -301,7 +303,7 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
           busy = false;
         }
       })();
-    }, 400);
+      }, 550);
 
     return () => {
       cancelled = true;
@@ -427,13 +429,20 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
     setErrorMessage(null);
 
     try {
-      await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+      // Fire-and-forget — don't block the shutter on haptics (mocks may return void).
+      void Promise.resolve(
+        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium)
+      ).catch(() => undefined);
 
       let rawPhotoUri: string | null = null;
       if (cameraRef.current) {
+        // skipProcessing: true — native post-processing is the main shutter lag;
+        // backend ImageOps.exif_transpose + normalizeImage handle orientation/size.
+        // captureInFlightRef already stops new soft-assist/guided stills.
         const photo = await cameraRef.current.takePictureAsync({
-          quality: 0.9,
-          skipProcessing: false,
+          quality: 0.85,
+          skipProcessing: true,
+          shutterSound: true,
         });
         if (photo?.uri) {
           rawPhotoUri = photo.uri;
@@ -448,7 +457,9 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
       // Normalize photo dimension and compression
       const normalizedUri = await normalizeImage(rawPhotoUri);
 
-      await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+      void Promise.resolve(
+        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)
+      ).catch(() => undefined);
 
       if (step === 'obverse') {
         setStagedCaptures((prev) => ({ ...prev, obverseUri: normalizedUri }));
@@ -658,6 +669,9 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
     }
   };
 
+  const guideReady = softAssistReady || lockReady || stabilityProgress > 0.7;
+  const guideColor = guideReady ? '#10B981' : '#F59E0B';
+
   return (
     <View style={styles.container}>
       <StatusBar barStyle="light-content" />
@@ -668,7 +682,7 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
           enableTorch={torch}
           zoom={zoomFactor}
           facing="back"
-          autofocus={lockReady || stabilityProgress > 0.8 ? 'on' : 'off'}
+          autofocus="on"
           testID="camera-viewfinder"
         />
       )}
@@ -794,21 +808,18 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
               styles.reticle,
               getReticleStyle(),
               {
-                borderColor:
-                  softAssistReady || lockReady || stabilityProgress > 0.7
-                    ? '#10B981'
-                    : '#F59E0B',
+                borderColor: guideColor,
                 transform: [{ scale: pulseAnim }],
               },
             ]}
             testID="camera-reticle"
             accessibilityState={{ selected: softAssistReady || lockReady }}
           >
-            {/* High-contrast corner brackets */}
-            <View style={[styles.cornerBracket, styles.bracketTopLeft]} />
-            <View style={[styles.cornerBracket, styles.bracketTopRight]} />
-            <View style={[styles.cornerBracket, styles.bracketBottomLeft]} />
-            <View style={[styles.cornerBracket, styles.bracketBottomRight]} />
+            {/* Corner brackets match reticle amber→green so ready is obvious */}
+            <View style={[styles.cornerBracket, styles.bracketTopLeft, { borderColor: guideColor }]} />
+            <View style={[styles.cornerBracket, styles.bracketTopRight, { borderColor: guideColor }]} />
+            <View style={[styles.cornerBracket, styles.bracketBottomLeft, { borderColor: guideColor }]} />
+            <View style={[styles.cornerBracket, styles.bracketBottomRight, { borderColor: guideColor }]} />
           </Animated.View>
 
           {/* Live subject overlay (amber → green); hidden when no subject */}

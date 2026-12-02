@@ -1384,13 +1384,15 @@ def _score_coin_content_upright(gray: np.ndarray) -> float:
     upper = float(row_energy[int(h * 0.08) : int(h * 0.42)].mean())
     lower_bias = lower / max(1.0, upper)
 
+    # left_bias is the strongest 90° cue for Lincoln/liberty legends; top_bias alone
+    # misfires when LIBERTY is stacked along the top edge of a sideways capture.
     score = (
         anisotropy * 1.20
         + band_peak * 0.70
-        + top_bias * 1.35
-        + left_bias * 0.50
-        + date_bias * 0.35
-        + lower_bias * 0.25
+        + top_bias * 1.00
+        + left_bias * 1.15
+        + date_bias * 0.45
+        + lower_bias * 0.20
     )
 
     # Geometry extras for real US cents (shield point-down + portrait mass).
@@ -1494,14 +1496,14 @@ def _orient_coin_content_upright(img: Image.Image) -> Image.Image:
     q_second = quadrant_scores[1][1]
     upright_score = next(s for d, s in quadrant_scores if d == 0.0)
 
-    # Soft gate on the 90° decision.
+    # Soft gate on the 90° decision. Real copper cents often win by only ~0.03–0.08.
     q_margin = q_best_score - q_second
     beat_upright = q_best_score - upright_score
     if q_best_deg == 0.0:
         coarse_deg = 0.0
     elif q_best_score < 1.20:
         return img
-    elif q_best_deg in (90.0, 270.0) and beat_upright >= 0.04 and q_margin >= 0.025:
+    elif q_best_deg in (90.0, 270.0) and beat_upright >= 0.018 and q_margin >= 0.015:
         coarse_deg = q_best_deg
     elif q_best_deg == 180.0 and beat_upright >= 0.025 and q_margin >= 0.02:
         # Softened 180° gate — inverted Shield Cents were losing to glare-biased upright.
@@ -1528,13 +1530,21 @@ def _orient_coin_content_upright(img: Image.Image) -> Image.Image:
     fine.sort(key=lambda t: t[1], reverse=True)
     best_deg, best_score = fine[0]
     # Prefer exact cardinal when fine only drifted a little with tiny gain.
-    if coarse_deg in (90.0, 180.0, 270.0) and not weak_quadrants:
+    if coarse_deg in (90.0, 180.0, 270.0):
         drift = min(abs(best_deg - coarse_deg) % 360.0, 360.0 - abs(best_deg - coarse_deg) % 360.0)
         coarse_score = _score_deg(coarse_deg)
         if drift <= 20.0 and (best_score - coarse_score) < max(0.35, 0.08 * abs(coarse_score)):
             best_deg, best_score = coarse_deg, coarse_score
+    elif weak_quadrants:
+        # Snap near-cardinal fine winners so a 75°/105° drift does not stick.
+        for cardinal in (90.0, 180.0, 270.0):
+            drift = min(abs(best_deg - cardinal) % 360.0, 360.0 - abs(best_deg - cardinal) % 360.0)
+            if drift <= 20.0 and (_score_deg(cardinal) - upright_score) >= 0.015:
+                best_deg, best_score = cardinal, _score_deg(cardinal)
+                break
     # Require a clearer win than noise on near-blank / ambiguous faces.
-    if best_deg == 0.0 or (best_score - upright_score) < 0.05:
+    min_gain = 0.018 if best_deg in (90.0, 180.0, 270.0) else 0.05
+    if best_deg == 0.0 or (best_score - upright_score) < min_gain:
         return img
     return _rotate_image_keep_canvas(img, best_deg)
 
@@ -1567,39 +1577,174 @@ def _looks_like_sideways_text_landscape(img: Image.Image) -> bool:
     return True
 
 
+def _score_note_content_upright(img: Image.Image) -> float:
+    """
+    Higher = more likely reading-upright landscape banknote.
+
+    Cues: concentrated US-style green treasury seal on the right (face), and
+    stronger denomination letterforms along the bottom edge than the top banner
+    (ONE/TWO DOLLARS is larger than THE UNITED STATES OF AMERICA).
+    """
+    w, h = img.size
+    if w < 64 or h < 32:
+        return 0.0
+    rgb = img.convert("RGB")
+    if max(rgb.size) > 480:
+        rgb = rgb.copy()
+        rgb.thumbnail((480, 480), Image.Resampling.BILINEAR)
+    arr = np.array(rgb, dtype=np.uint8)
+    hh, ww = arr.shape[:2]
+    gray = cv2.cvtColor(arr, cv2.COLOR_RGB2GRAY).astype(np.float32)
+    hsv = cv2.cvtColor(arr, cv2.COLOR_RGB2HSV)
+
+    score = 0.0
+    # Green treasury seal is a compact right-half blob on the face — ignore
+    # reverse faces where green ink floods the whole vignette.
+    green = (
+        (hsv[:, :, 0] >= 35)
+        & (hsv[:, :, 0] <= 95)
+        & (hsv[:, :, 1] >= 40)
+        & (hsv[:, :, 2] >= 40)
+    )
+    green_frac = float(green.mean())
+    if 40 <= int(green.sum()) and green_frac <= 0.08:
+        xs = np.flatnonzero(green.any(axis=0))
+        if len(xs) >= 2:
+            gx = float(xs.mean())
+            score += float(np.clip((gx - ww / 2.0) / max(1.0, ww / 2.0), -1.0, 1.0)) * 1.45
+
+    gx = np.abs(cv2.Sobel(gray, cv2.CV_32F, 1, 0, ksize=3))
+    top = float(gx[int(hh * 0.04) : int(hh * 0.20), int(ww * 0.08) : int(ww * 0.92)].mean())
+    bot = float(gx[int(hh * 0.80) : int(hh * 0.96), int(ww * 0.08) : int(ww * 0.92)].mean())
+    # Prefer larger denomination stems at the bottom.
+    score += float(np.clip((bot - top) / max(1.0, (top + bot) / 2.0), -1.0, 1.0)) * 1.25
+    return score
+
+
 def _orient_note_content_upright(img: Image.Image) -> Image.Image:
     """
-    Banknotes are inherently landscape. Never rotate them to portrait — engraved
+    Banknotes are inherently landscape. Never leave them portrait — engraved
     horizontal lines frequently fool the sideways-text heuristic used for cards.
-    Only allow a 180° flip while staying landscape, or landscape recovery when the
-    cutout arrived as portrait.
+    Recover landscape via the better of 90°/270°, then allow a scored 180° flip.
     """
     w, h = img.size
     oriented = img
     if h > w * 1.15:
-        # Portrait capture of a note: prefer a landscape orientation.
-        candidate = auto_orient_upright(img)
-        cw, ch = candidate.size
-        if cw > ch * 1.05:
-            oriented = candidate
-        else:
-            oriented = img.transpose(Image.Transpose.ROTATE_90)
+        # Portrait capture of a note: pick the landscape rotation that reads upright.
+        cand_90 = img.transpose(Image.Transpose.ROTATE_90)
+        cand_270 = img.transpose(Image.Transpose.ROTATE_270)
+        s90 = _score_note_content_upright(cand_90)
+        s270 = _score_note_content_upright(cand_270)
+        oriented = cand_90 if s90 >= s270 else cand_270
         w, h = oriented.size
 
     if w <= h * 1.05 or min(w, h) < 64:
         return oriented
 
-    work = oriented.convert("L")
-    if max(work.size) > 420:
-        work = work.copy()
-        work.thumbnail((420, 420), Image.Resampling.BILINEAR)
-    g = np.array(work, dtype=np.float32)
-    hh = g.shape[0]
-    top_lum = float(g[int(hh * 0.05) : int(hh * 0.22), :].mean())
-    bottom_lum = float(g[int(hh * 0.78) : int(hh * 0.95), :].mean())
-    if bottom_lum > top_lum * 1.22:
-        return oriented.transpose(Image.Transpose.ROTATE_180)
+    upright = _score_note_content_upright(oriented)
+    flipped = oriented.transpose(Image.Transpose.ROTATE_180)
+    flipped_score = _score_note_content_upright(flipped)
+    if flipped_score >= upright + 0.12:
+        return flipped
     return oriented
+
+
+def _detect_note_paper_bounds(img: Image.Image) -> tuple[float, float, float, float] | None:
+    """
+    Find pale paper / sleeved-note bounds when Canny rectangle detection fails
+    (textured carbon mats, clear sleeves, portrait captures of landscape notes).
+    Returns (left, top, right, bottom) in original pixels, or None.
+    """
+    orig_w, orig_h = img.size
+    if orig_w < 64 or orig_h < 64:
+        return None
+
+    work_max = 560.0
+    scale = min(1.0, work_max / max(orig_w, orig_h))
+    sw = max(32, int(round(orig_w * scale)))
+    sh = max(32, int(round(orig_h * scale)))
+    rgb = np.array(img.convert("RGB").resize((sw, sh), Image.Resampling.BILINEAR), dtype=np.uint8)
+    hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV)
+
+    # Dark woven mats: subtract the border palette, then keep bright paper-like pixels.
+    band = max(2, int(round(min(sw, sh) * 0.03)))
+    border_mask = np.zeros((sh, sw), dtype=bool)
+    border_mask[:band, :] = True
+    border_mask[-band:, :] = True
+    border_mask[:, :band] = True
+    border_mask[:, -band:] = True
+    border_med = np.median(rgb[border_mask], axis=0).astype(np.float32)
+    dist = np.abs(rgb.astype(np.float32) - border_med).sum(axis=2)
+    # Erode after open so sleeve glare bridges do not merge the note into a
+    # near-square blob that fails the banknote aspect gate.
+    paper = ((dist >= 55.0) & (hsv[:, :, 2] >= 130) & (hsv[:, :, 1] <= 110)).astype(np.uint8) * 255
+    paper = cv2.morphologyEx(paper, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+    paper = cv2.erode(paper, np.ones((3, 3), np.uint8), iterations=1)
+    paper = cv2.morphologyEx(paper, cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8))
+
+    num_labels, _labels, stats, centroids = cv2.connectedComponentsWithStats(
+        (paper > 0).astype(np.uint8), connectivity=8
+    )
+    if num_labels <= 1:
+        return None
+
+    best_idx = -1
+    best_score = -1.0
+    img_area = float(sw * sh)
+    for idx in range(1, num_labels):
+        area = float(stats[idx, cv2.CC_STAT_AREA])
+        if area < img_area * 0.02 or area > img_area * 0.80:
+            continue
+        bw = int(stats[idx, cv2.CC_STAT_WIDTH])
+        bh = int(stats[idx, cv2.CC_STAT_HEIGHT])
+        if bw < 24 or bh < 24:
+            continue
+        ratio = min(bw, bh) / max(1.0, max(bw, bh))
+        # Accept landscape notes and portrait (sideways) captures ~2:1–2.6:1.
+        if not (0.28 <= ratio <= 0.72):
+            continue
+        fill = area / max(1.0, float(bw * bh))
+        if fill < 0.42:
+            continue
+        cx = float(centroids[idx][0]) / sw
+        cy = float(centroids[idx][1]) / sh
+        # Strong center prior — edge glare / legs / floor vents are common false hits.
+        centre = 1.0 - min(0.85, float(np.hypot(cx - 0.5, cy - 0.5)) * 1.35)
+        x0 = int(stats[idx, cv2.CC_STAT_LEFT])
+        y0 = int(stats[idx, cv2.CC_STAT_TOP])
+        touches = (
+            int(x0 <= 1)
+            + int(y0 <= 1)
+            + int(x0 + bw >= sw - 2)
+            + int(y0 + bh >= sh - 2)
+        )
+        if touches >= 3:
+            continue
+        aspect_boost = 1.55 if 0.32 <= ratio <= 0.55 else 1.05
+        score = area * (0.35 + 0.65 * centre) * aspect_boost
+        score *= 0.55 if touches == 2 else 0.8 if touches == 1 else 1.0
+        score *= 0.70 + 0.30 * min(1.0, fill / 0.70)
+        if score > best_score:
+            best_score = score
+            best_idx = idx
+
+    if best_idx < 0:
+        return None
+
+    x0 = int(stats[best_idx, cv2.CC_STAT_LEFT])
+    y0 = int(stats[best_idx, cv2.CC_STAT_TOP])
+    bw = int(stats[best_idx, cv2.CC_STAT_WIDTH])
+    bh = int(stats[best_idx, cv2.CC_STAT_HEIGHT])
+    # Small pad so sleeve edges / serials are not clipped before upright.
+    pad_x = max(2.0, bw * 0.04)
+    pad_y = max(2.0, bh * 0.04)
+    left = max(0.0, (x0 - pad_x) / scale)
+    top = max(0.0, (y0 - pad_y) / scale)
+    right = min(float(orig_w), (x0 + bw + pad_x) / scale)
+    bottom = min(float(orig_h), (y0 + bh + pad_y) / scale)
+    if (right - left) < 48 or (bottom - top) < 48:
+        return None
+    return (left, top, right, bottom)
 
 
 def _orient_rect_content_upright(img: Image.Image) -> Image.Image:
@@ -2588,12 +2733,23 @@ def process_item_image(
                         padding_ratio=NOTE_CROP_PADDING_RATIO,
                     )
                 else:
-                    rgba, used_gc = _remove_background_grabcut_guarded(img)
-                    img = (
-                        _crop_to_subject(rgba, padding_ratio=NOTE_CROP_PADDING_RATIO)
-                        if used_gc
-                        else rgba
-                    )
+                    # Sleeved notes on woven mats often defeat Canny/GrabCut; fall back
+                    # to pale-paper bounds (works for portrait/sideways captures too).
+                    paper_bounds = _detect_note_paper_bounds(img)
+                    if paper_bounds is not None:
+                        img = extract_rectangular_cutout(
+                            img.convert("RGBA"),
+                            _axis_aligned_rect_from_bounds(paper_bounds),
+                            corner_ratio=_RECT_CORNER_RATIOS.get("note", 0.015),
+                            padding_ratio=NOTE_CROP_PADDING_RATIO,
+                        )
+                    else:
+                        rgba, used_gc = _remove_background_grabcut_guarded(img)
+                        img = (
+                            _crop_to_subject(rgba, padding_ratio=NOTE_CROP_PADDING_RATIO)
+                            if used_gc
+                            else rgba
+                        )
             elif shape_hint == "coin":
                 circle = detect_circular_coin(img)
                 # Loose coins on large mats: prefer the circle. The old area test treated

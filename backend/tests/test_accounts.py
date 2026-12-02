@@ -946,50 +946,50 @@ def test_auth_hardening_mfa_refresh_reset_and_rate_limits(api_client, settings):
     u.save(update_fields=["is_staff"])
     fresh_tok = issue_access_token(u)
     fresh_hdr = {"HTTP_AUTHORIZATION": f"Bearer {fresh_tok}"}
-    with override_settings(ADMIN_REQUIRE_MFA=True):
+    with override_settings(MFA_ENABLED=True, ADMIN_REQUIRE_MFA=True):
         assert api_client.get("/api/v1/admin/overview", **fresh_hdr).status_code == 403
 
-    setup_resp = api_client.post("/api/v1/auth/mfa/setup", **fresh_hdr)
-    assert setup_resp.status_code == 200
-    secret = setup_resp.json()["secret"]
-    assert setup_resp.json()["otpauth_uri"].startswith("otpauth://totp/")
-    code_now = _totp_at(secret, int(time.time()) // 30)
-    assert verify_totp_code(secret, "bad") is False
+        setup_resp = api_client.post("/api/v1/auth/mfa/setup", **fresh_hdr)
+        assert setup_resp.status_code == 200
+        secret = setup_resp.json()["secret"]
+        assert setup_resp.json()["otpauth_uri"].startswith("otpauth://totp/")
+        code_now = _totp_at(secret, int(time.time()) // 30)
+        assert verify_totp_code(secret, "bad") is False
 
-    enable_resp = api_client.post(
-        "/api/v1/auth/mfa/enable",
-        data=json.dumps({"code": code_now}),
-        content_type="application/json",
-        **fresh_hdr,
-    )
-    assert enable_resp.status_code == 200
-    recovery_codes = enable_resp.json()["recovery_codes"]
-    assert len(recovery_codes) == 8
+        enable_resp = api_client.post(
+            "/api/v1/auth/mfa/enable",
+            data=json.dumps({"code": code_now}),
+            content_type="application/json",
+            **fresh_hdr,
+        )
+        assert enable_resp.status_code == 200
+        recovery_codes = enable_resp.json()["recovery_codes"]
+        assert len(recovery_codes) == 8
 
-    mfa_login = api_client.post(
-        "/api/v1/auth/login",
-        data=json.dumps({"email": "verifyme@example.com", "password": "NewStrongPassword999!"}),
-        content_type="application/json",
-    )
-    assert mfa_login.status_code == 200
-    assert mfa_login.json()["mfa_required"] is True
-    mfa_tok = mfa_login.json()["mfa_token"]
+        mfa_login = api_client.post(
+            "/api/v1/auth/login",
+            data=json.dumps({"email": "verifyme@example.com", "password": "NewStrongPassword999!"}),
+            content_type="application/json",
+        )
+        assert mfa_login.status_code == 200
+        assert mfa_login.json()["mfa_required"] is True
+        mfa_tok = mfa_login.json()["mfa_token"]
 
-    mfa_done = api_client.post(
-        "/api/v1/auth/mfa/verify",
-        data=json.dumps({"mfa_token": mfa_tok, "code": recovery_codes[0]}),
-        content_type="application/json",
-    )
-    assert mfa_done.status_code == 200
-    mfa_hdr = {"HTTP_AUTHORIZATION": f"Bearer {mfa_done.json()['access_token']}"}
-    assert api_client.get("/api/v1/admin/overview", **mfa_hdr).status_code == 200
+        mfa_done = api_client.post(
+            "/api/v1/auth/mfa/verify",
+            data=json.dumps({"mfa_token": mfa_tok, "code": recovery_codes[0]}),
+            content_type="application/json",
+        )
+        assert mfa_done.status_code == 200
+        mfa_hdr = {"HTTP_AUTHORIZATION": f"Bearer {mfa_done.json()['access_token']}"}
+        assert api_client.get("/api/v1/admin/overview", **mfa_hdr).status_code == 200
 
-    assert api_client.post(
-        "/api/v1/auth/mfa/disable",
-        data=json.dumps({"code": _totp_at(secret, int(time.time()) // 30)}),
-        content_type="application/json",
-        **mfa_hdr,
-    ).status_code == 200
+        assert api_client.post(
+            "/api/v1/auth/mfa/disable",
+            data=json.dumps({"code": _totp_at(secret, int(time.time()) // 30)}),
+            content_type="application/json",
+            **mfa_hdr,
+        ).status_code == 200
 
     # 6. Rate limit returns 429 with Retry-After
     with override_settings(AUTH_RATE_LIMIT_MAX_ATTEMPTS=2, AUTH_RATE_LIMIT_WINDOW_SECONDS=45):
