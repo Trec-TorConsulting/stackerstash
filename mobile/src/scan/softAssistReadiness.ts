@@ -45,14 +45,16 @@ export function evaluateSoftAssistReadiness(m: SoftAssistMetrics): SoftAssistRea
   if (m.framingState === "too_small") reasons.push("too_small");
   if (m.framingState === "edge_clipped") reasons.push("edge_clipped");
 
-  const centered = m.framingState === "locked";
+  // Accept locked or mild off-center so the guide can go green while the user fine-tunes.
+  const centered =
+    m.framingState === "locked" || m.framingState === "off_center";
 
   if (m.hasGlare) reasons.push("glare");
   if (luma < DARK_LUMA && m.meanLuma < DARK_LUMA) reasons.push("too_dark");
   if (luma > BRIGHT_LUMA || m.meanLuma > BRIGHT_LUMA) reasons.push("too_bright");
 
+  // Mild specular glare on copper is common; keep it as a reason but don't hard-block green.
   const lit =
-    !m.hasGlare &&
     !(luma < DARK_LUMA && m.meanLuma < DARK_LUMA) &&
     !(luma > BRIGHT_LUMA || m.meanLuma > BRIGHT_LUMA);
 

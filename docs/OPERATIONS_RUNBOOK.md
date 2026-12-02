@@ -22,7 +22,28 @@
   3. After verification, remove the old key from `FIELD_ENCRYPTION_KEYS`.
 - **Escrow:** Store a sealed copy of `FIELD_ENCRYPTION_KEY` in the organization password manager/KMS; losing all keys renders stored BYOK `ProviderCredential` rows unrecoverable.
 
-## 4. Incident & Probe Triage
+## 4. Transactional Email (Resend)
+
+Stacker Stash sends verification, password-reset, and vault-invite mail through [Resend](https://resend.com).
+
+### One-time domain setup
+1. Create a Resend account → **Domains → Add Domain** → `stackerstash.com`.
+2. Add the DNS records Resend displays (DKIM, SPF include, domain verification TXT). Optional while testing: DMARC `v=DMARC1; p=none; rua=mailto:you@stackerstash.com`.
+3. Wait until the domain status is **Verified**.
+4. Create an API key (**API Keys**, send permission).
+5. Store it in the cluster secret (never commit):
+
+```bash
+kubectl patch secret stackerstash-secrets -n stackerstash --type merge -p "{\"stringData\":{\"RESEND_API_KEY\":\"re_...\",\"EMAIL_FROM\":\"Stacker Stash <noreply@stackerstash.com>\"}}"
+kubectl rollout restart deployment/stackerstash-backend deployment/stackerstash-worker -n stackerstash
+```
+
+`EMAIL_FROM` must use a mailbox on the verified domain. Until the domain is verified, production sends will fail (register/forgot-password/invite still succeed; mail is logged as failed).
+
+### Local / CI
+Leave `RESEND_API_KEY` empty. Sends are skipped (info log in DEBUG).
+
+## 5. Incident & Probe Triage
 - **Liveness (`/healthz`):** Process health; restarts pod on failure.
 - **Readiness (`/readyz`):** Verifies PostgreSQL `SELECT 1` and Redis `PING` (returns generic `{"status": "error", "detail": "service unavailable"}` when `DJANGO_DEBUG=false`).
 - **Metrics (`/metrics`):** Internal-only Prometheus exposition endpoint (not exposed via public `HTTPRoute`).

@@ -29,10 +29,27 @@ describe("evaluateSoftAssistReadiness", () => {
     expect(r.reasons).toContain("no_subject");
   });
 
-  it("fails when off-center", () => {
+  it("stays ready when mildly off-center so the guide can turn green while fine-tuning", () => {
     const r = evaluateSoftAssistReadiness({ ...good, framingState: "off_center" });
+    expect(r.ready).toBe(true);
+    expect(r.reasons).toEqual([]);
+  });
+
+  it("still reports off_center as a reason when other gates fail", () => {
+    const r = evaluateSoftAssistReadiness({
+      ...good,
+      framingState: "off_center",
+      isSharp: false,
+    });
     expect(r.ready).toBe(false);
     expect(r.reasons).toContain("off_center");
+    expect(r.reasons).toContain("blurry");
+  });
+
+  it("does not hard-block ready on mild glare alone", () => {
+    const r = evaluateSoftAssistReadiness({ ...good, hasGlare: true });
+    expect(r.ready).toBe(true);
+    expect(r.reasons).toEqual([]);
   });
 
   it("fails when blurry", () => {
@@ -51,11 +68,6 @@ describe("evaluateSoftAssistReadiness", () => {
     expect(r.reasons).toContain("too_dark");
   });
 
-  it("fails on glare", () => {
-    const r = evaluateSoftAssistReadiness({ ...good, hasGlare: true });
-    expect(r.ready).toBe(false);
-    expect(r.reasons).toContain("glare");
-  });
 });
 
 describe("softAssistRisingEdge", () => {

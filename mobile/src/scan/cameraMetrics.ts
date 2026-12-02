@@ -474,7 +474,8 @@ export function evaluateFramingState(subjectBox: SubjectBox | null): FramingStat
     return 'too_small';
   }
   const centerOffset = Math.hypot(subjectBox.centerX - 0.5, subjectBox.centerY - 0.5);
-  if (centerOffset > 0.32) {
+  // Slightly looser so handheld coins still reach "locked" for soft-assist green.
+  if (centerOffset > 0.38) {
     return 'off_center';
   }
   return 'locked';

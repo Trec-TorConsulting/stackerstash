@@ -724,6 +724,27 @@ export const api = {
       auth: false,
       workspace: false,
     }),
+  forgotPassword: (payload: { email: string }) =>
+    apiFetch<{ detail: string }>("/auth/forgot-password", {
+      method: "POST",
+      body: JSON.stringify(payload),
+      auth: false,
+      workspace: false,
+    }),
+  resetPassword: (payload: { token: string; new_password: string }) =>
+    apiFetch<{ detail: string }>("/auth/reset-password", {
+      method: "POST",
+      body: JSON.stringify(payload),
+      auth: false,
+      workspace: false,
+    }),
+  verifyEmail: (token: string) =>
+    apiFetch<{ detail: string; email_verified?: boolean }>("/auth/verify-email", {
+      method: "POST",
+      body: JSON.stringify({ token }),
+      auth: false,
+      workspace: false,
+    }),
   me: () => apiFetch<AuthUser>("/auth/me"),
   getWorkspaces: () => apiFetch<UserWorkspace[]>("/auth/workspaces"),
   createWorkspace: (payload: {

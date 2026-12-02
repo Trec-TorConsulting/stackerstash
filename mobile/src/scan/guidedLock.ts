@@ -67,15 +67,15 @@ export const DEFAULT_GUIDED_LOCK_CONFIG: GuidedLockConfig = {
   lockReadyMs: 400,
   decayPerFail: 0.12,
   softFailTolerance: 2,
-  sharpnessMin: 0.28,
+  sharpnessMin: 0.22,
   lumaMin: 0.12,
   lumaMax: 0.92,
-  glareMax: 0.45,
+  glareMax: 0.55,
   fillMin: 0.18,
   fillMax: 0.92,
-  maxCenterDelta: 0.045,
-  minIoU: 0.72,
-  shapeConfidenceMin: 0.55,
+  maxCenterDelta: 0.06,
+  minIoU: 0.58,
+  shapeConfidenceMin: 0.45,
 };
 
 export type GuidedLockState = {

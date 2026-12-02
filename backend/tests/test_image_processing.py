@@ -758,6 +758,80 @@ def test_ensure_content_upright_low_confidence_leaves_ambiguous_coin():
     assert fixed.tobytes() == sideways.tobytes()
 
 
+def test_ensure_content_upright_real_lincoln_sideways_fixture():
+    """2019 Lincoln cutout that previously stayed sideways (head pointing right)."""
+    from pathlib import Path
+
+    from apps.catalog.image_processing import _score_coin_content_upright
+
+    fixture = Path(__file__).parent / "fixtures" / "lincoln-2019-sideways.png"
+    assert fixture.exists()
+    with Image.open(fixture) as opened:
+        img = opened.convert("RGBA")
+    fixed = ensure_content_upright(img, shape_hint="coin")
+    gray = np.array(fixed.convert("L"), dtype=np.float32)
+    score0 = _score_coin_content_upright(gray)
+    score90 = _score_coin_content_upright(np.rot90(gray, k=1))
+    score270 = _score_coin_content_upright(np.rot90(gray, k=3))
+    assert score0 >= score90
+    assert score0 >= score270
+    assert fixed.tobytes() != img.tobytes()
+
+
+def test_process_item_image_crops_sideways_sleeved_note_fixture():
+    """Portrait sleeved $2 on carbon mat must crop + landscape-upright."""
+    from pathlib import Path
+
+    import cv2
+
+    from apps.catalog.image_processing import _score_note_content_upright
+
+    fixture = Path(__file__).parent / "fixtures" / "us-two-dollar-sideways-sleeve.jpg"
+    assert fixture.exists()
+    raw = fixture.read_bytes()
+    proc_bytes, w, h, ext = process_item_image(
+        raw, clean_cutout=True, enhance=False, shape_hint="note"
+    )
+    assert ext == "png"
+    assert w > h * 1.15, f"expected landscape note, got {w}x{h}"
+    # Must tighten vs the wide desk capture.
+    assert w * h < 1000 * 508 * 0.55
+    with Image.open(io.BytesIO(proc_bytes)) as opened:
+        arr = np.array(opened.convert("RGB"))
+        # Paper note (not floor/vent false crop): bright subject, green ink present.
+        assert float(arr.mean()) >= 120.0
+        hsv = cv2.cvtColor(arr, cv2.COLOR_RGB2HSV)
+        green = (hsv[:, :, 0] >= 35) & (hsv[:, :, 0] <= 95) & (hsv[:, :, 1] >= 25)
+        assert float(green.mean()) >= 0.002
+        score0 = _score_note_content_upright(opened)
+        score180 = _score_note_content_upright(opened.transpose(Image.Transpose.ROTATE_180))
+        assert score0 >= score180 - 0.05
+
+
+def test_ensure_content_upright_note_picks_seal_right_landscape():
+    """Synthetic US-face note: green seal on right when upright."""
+    import cv2
+
+    # Neutral cream paper (not green-tinted) so only the seal matches green HSV.
+    note = Image.new("RGB", (480, 220), (232, 224, 210))
+    draw = ImageDraw.Draw(note)
+    draw.rectangle((40, 40, 200, 180), fill=(190, 175, 150))  # portrait panel
+    draw.ellipse((320, 60, 420, 160), fill=(20, 130, 50))  # treasury seal (right)
+    # Stronger bottom denomination stems than the top banner (US note layout).
+    for x in range(60, 420, 8):
+        draw.line((x, 18, x, 32), fill=(60, 50, 40), width=2)
+    for x in range(50, 430, 5):
+        draw.line((x, 185, x, 210), fill=(40, 35, 30), width=3)
+    inverted = note.transpose(Image.Transpose.ROTATE_180)
+    fixed = ensure_content_upright(inverted, shape_hint="note")
+    arr = np.array(fixed.convert("RGB"))
+    hsv = cv2.cvtColor(arr, cv2.COLOR_RGB2HSV)
+    green = (hsv[:, :, 0] >= 35) & (hsv[:, :, 0] <= 95) & (hsv[:, :, 1] >= 40)
+    xs = np.flatnonzero(green.any(axis=0))
+    assert len(xs) > 0
+    assert float(xs.mean()) > arr.shape[1] * 0.55
+
+
 def test_process_item_image_orients_coin_clean_cutout_upright():
     upright = _synthetic_lincoln_obverse(upright=True)
     # Place upright coin on mat, then rotate whole capture 90° before upload

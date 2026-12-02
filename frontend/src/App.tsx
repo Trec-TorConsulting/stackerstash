@@ -39,6 +39,12 @@ const DashboardPage = lazy(() =>
 const InviteAcceptPage = lazy(() =>
   import("./pages/InviteAcceptPage").then((m) => ({ default: m.InviteAcceptPage }))
 );
+const ResetPasswordPage = lazy(() =>
+  import("./pages/ResetPasswordPage").then((m) => ({ default: m.ResetPasswordPage }))
+);
+const VerifyEmailPage = lazy(() =>
+  import("./pages/VerifyEmailPage").then((m) => ({ default: m.VerifyEmailPage }))
+);
 const ItemDetailPage = lazy(() =>
   import("./pages/ItemDetailPage").then((m) => ({ default: m.ItemDetailPage }))
 );
@@ -207,6 +213,8 @@ export function AppRoutes() {
               path="/invite/:token"
               element={<InviteAcceptPage currentUser={null} />}
             />
+            <Route path="/verify-email" element={<VerifyEmailPage />} />
+            <Route path="/reset-password" element={<ResetPasswordPage />} />
             {["/collection", "/scan", "/containers", "/items/*", "/settings", "/admin"].map((privatePath) => (
               <Route key={privatePath} path={privatePath} element={<Navigate to="/login" replace />} />
             ))}
@@ -237,6 +245,8 @@ export function AppRoutes() {
         <Route path="/terms" element={<MarketingPage section="terms" />} />
         <Route path="/specifications" element={<SpecificationsPage />} />
         <Route path="/specs" element={<SpecificationsPage />} />
+        <Route path="/verify-email" element={<VerifyEmailPage />} />
+        <Route path="/reset-password" element={<ResetPasswordPage />} />
       <Route
         element={
           <Layout

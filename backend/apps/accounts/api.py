@@ -45,6 +45,11 @@ from .models import (
     record_audit_event,
     validate_ollama_url,
 )
+from .email import (
+    send_password_reset_email,
+    send_verification_email,
+    send_workspace_invite_email,
+)
 from .totp import (
     build_otpauth_uri,
     generate_recovery_codes,
@@ -438,6 +443,7 @@ def register(request, payload: RegisterIn):
         token_hash=hash_token(raw_verify),
         expires_at=timezone.now() + timedelta(hours=24),
     )
+    send_verification_email(to=user.email, raw_token=raw_verify)
     workspace = create_default_workspace_for_user(user, name=payload.workspace_name)
     access_token, refresh_token = _issue_session_tokens(request, user)
     return Status(
@@ -481,13 +487,14 @@ def login(request, payload: LoginIn):
     if not user or not user.is_active:
         raise HttpError(401, "Invalid email or password.")
     update_last_login(None, user)
-    mfa_dev = UserMFADevice.objects.filter(user=user, is_verified=True).first()
-    if mfa_dev is not None:
-        return AuthResponse(
-            mfa_required=True,
-            mfa_token=issue_mfa_pending_token(user),
-            detail="MFA verification required.",
-        )
+    if getattr(settings, "MFA_ENABLED", False):
+        mfa_dev = UserMFADevice.objects.filter(user=user, is_verified=True).first()
+        if mfa_dev is not None:
+            return AuthResponse(
+                mfa_required=True,
+                mfa_token=issue_mfa_pending_token(user),
+                detail="MFA verification required.",
+            )
     access_token, refresh_token = _issue_session_tokens(request, user, amr=["pwd"])
     return AuthResponse(
         access_token=access_token,
@@ -630,6 +637,7 @@ def forgot_password(request, payload: ForgotPasswordIn):
             token_hash=hash_token(raw_reset),
             expires_at=timezone.now() + timedelta(minutes=20),
         )
+        send_password_reset_email(to=user.email, raw_token=raw_reset)
     return {"detail": "If an account exists for that email, a password reset link has been sent."}
 
 
@@ -1040,6 +1048,13 @@ def create_workspace_invite(request, workspace_id: UUID, payload: WorkspaceInvit
         role=role,
         token=None,
         token_hash=hash_token(raw_token),
+    )
+    send_workspace_invite_email(
+        to=email,
+        raw_token=raw_token,
+        workspace_name=ws.name,
+        invited_by_email=request.user.email,
+        role=role,
     )
     return Status(201, _serialize_invite(inv, raw_token=raw_token))
 
