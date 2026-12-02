@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import secrets
 from datetime import datetime, timedelta
 from decimal import Decimal
 from uuid import UUID
@@ -15,10 +16,12 @@ from apps.valuation.models import AppraisalJob, SpotPriceSnapshot
 from apps.vision.models import IdentificationJob
 from config.health import check_db_health, check_redis_health
 
-from .auth import JWTUserAuth, resolve_user_workspace
+from .auth import JWTUserAuth, enforce_rate_limit, resolve_user_workspace
+from .email import send_password_reset_email
 from .models import (
     AccountSubscription,
     DedicatedServerInstance,
+    PasswordResetToken,
     PlanTier,
     ProviderCredential,
     User,
@@ -31,6 +34,7 @@ from .models import (
     get_user_entitlement_status,
     record_audit_event,
 )
+from .totp import hash_token
 
 
 class GlobalAdminAuth(JWTUserAuth):
@@ -319,6 +323,44 @@ def update_admin_user(request, user_id: UUID, payload: AdminUserPatchIn):
         )
 
     return _serialize_admin_user(target)
+
+
+@admin_router.post("/users/{user_id}/send-password-reset")
+def admin_send_password_reset(request, user_id: UUID):
+    """Email a password-reset link for the target user (admin-initiated)."""
+    target = User.objects.filter(id=user_id).first()
+    if target is None:
+        raise HttpError(404, "User not found.")
+
+    enforce_rate_limit(
+        request,
+        "admin_send_password_reset",
+        identifier=f"{request.user.id}:{target.id}",
+        limit=5,
+        window_seconds=300,
+    )
+
+    raw_reset = secrets.token_urlsafe(32)
+    PasswordResetToken.objects.create(
+        user=target,
+        token_hash=hash_token(raw_reset),
+        expires_at=timezone.now() + timedelta(minutes=20),
+    )
+    sent = send_password_reset_email(to=target.email, raw_token=raw_reset)
+    record_audit_event(
+        action="admin.user.password_reset",
+        actor=request.user,
+        target_model="User",
+        target_id=str(target.id),
+        diff={"email": target.email, "sent": sent},
+        request=request,
+    )
+    if not sent:
+        raise HttpError(
+            502,
+            "Password reset email could not be sent. Check Resend configuration.",
+        )
+    return {"detail": f"Password reset email sent to {target.email}."}
 
 
 @admin_router.get("/workspaces", response=list[AdminWorkspaceOut])

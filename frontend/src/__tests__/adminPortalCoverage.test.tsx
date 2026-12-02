@@ -102,6 +102,9 @@ describe("AdminPortalPage full coverage", () => {
     vi.spyOn(apiModule.api, "adminUpdateUser")
       .mockRejectedValueOnce(new Error("Toggle fail"))
       .mockResolvedValue({ ...targetUser, is_staff: true, is_active: false });
+    vi.spyOn(apiModule.api, "adminSendPasswordReset").mockResolvedValue({
+      detail: "Password reset email sent to collector@example.com.",
+    });
     vi.spyOn(apiModule.api, "adminUpdateDedicatedInstance").mockRejectedValueOnce(
       new Error("Dedicated fail"),
     );
@@ -138,7 +141,11 @@ describe("AdminPortalPage full coverage", () => {
     fireEvent.click(screen.getByRole("button", { name: "Clear Override" }));
     expect((await screen.findAllByText("Override fail")).length).toBeGreaterThan(0);
 
-    // 4. Make Staff error then success + Suspend success
+    // 4. Reset Password + Make Staff error then success + Suspend success
+    fireEvent.click(screen.getByRole("button", { name: /Reset Password/i }));
+    await waitFor(() =>
+      expect(apiModule.api.adminSendPasswordReset).toHaveBeenCalledWith("u-2"),
+    );
     fireEvent.click(screen.getByRole("button", { name: "Make Staff" }));
     expect((await screen.findAllByText("Toggle fail")).length).toBeGreaterThan(0);
     fireEvent.click(screen.getByRole("button", { name: "Make Staff" }));
