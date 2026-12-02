@@ -345,10 +345,7 @@ def parse_ocr_numismatic_hints(
     # Circulating US cent bias: ONE CENT / PENNY + year → circulating copper cent, not bullion
     if denomination == "1 Cent" and year:
         if not series or series == "Lincoln Cent":
-            try:
-                year_int = int(re.sub(r"[^0-9]", "", year)[:4] or "0")
-            except ValueError:
-                year_int = 0
+            year_int = int(re.sub(r"[^0-9]", "", year)[:4] or "0")
             if "SHIELD" in upper or year_int >= 2010:
                 series = "Lincoln Shield Cent"
             elif "WHEAT" in upper or (1909 <= year_int <= 1958):

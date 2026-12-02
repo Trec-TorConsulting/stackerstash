@@ -44,7 +44,7 @@ def test_convert_to_usd():
     assert convert_to_usd(Decimal("136.00"), "CAD") == Decimal("100.00")
 
     # 4. Unknown currency returns amount
-    assert convert_to_usd("50.00", "XYZ") == Decimal("50.00")
+    assert convert_to_usd("50.00", "XYZ") is None
 
     # 5. DB query exception path
     with patch("apps.catalog.models.StaticMarketBaseline.objects.filter", side_effect=RuntimeError("DB fail")):

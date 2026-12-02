@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import base64
 import hashlib
+import ipaddress as _ipaddress
 import os
 import sys
 from pathlib import Path
@@ -58,7 +59,7 @@ ALLOWED_HOSTS = [
     for h in os.getenv("DJANGO_ALLOWED_HOSTS", _default_allowed_hosts).split(",")
     if h.strip()
 ]
-if not DEBUG and (not ALLOWED_HOSTS or "*" in ALLOWED_HOSTS or "0.0.0.0" in ALLOWED_HOSTS):
+if not DEBUG and (not ALLOWED_HOSTS or "*" in ALLOWED_HOSTS or "0.0.0.0" in ALLOWED_HOSTS):  # noqa: S104  # nosec B104
     raise RuntimeError(
         "DJANGO_ALLOWED_HOSTS must be explicitly set without '*' or '0.0.0.0' when DJANGO_DEBUG is false."
     )
@@ -79,6 +80,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "config.correlation.RequestCorrelationMiddleware",
     "config.api.api_security_headers_middleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "corsheaders.middleware.CorsMiddleware",
@@ -185,6 +187,9 @@ CORS_ALLOWED_ORIGINS = [
 ]
 CORS_ALLOW_CREDENTIALS = True
 CORS_ALLOW_HEADERS = [*default_headers, "x-workspace-id"]
+SECURE_HSTS_PRELOAD = not DEBUG
+# TLS is terminated at Traefik/Nginx; SECURE_PROXY_SSL_HEADER handles HTTPS detection
+SILENCED_SYSTEM_CHECKS = ["security.W008", "security.W021"]
 
 _default_csrf_origins = "http://localhost:5173,http://127.0.0.1:5173,http://localhost:8000" if DEBUG else "https://stackerstash.com"
 CSRF_TRUSTED_ORIGINS = [
@@ -247,7 +252,6 @@ else:
     }
 
 # Trusted reverse-proxy CIDRs for client IP extraction
-import ipaddress as _ipaddress
 
 TRUSTED_PROXY_CIDRS = [
     _ipaddress.ip_network(cidr.strip(), strict=False)
@@ -276,7 +280,7 @@ if _raw_jwt_keys:
             JWT_SIGNING_KEYS.append((f"k{len(JWT_SIGNING_KEYS) + 1}", _entry))
 else:
     _derived_jwt = base64.urlsafe_b64encode(
-        hashlib.sha256(f"stackerstash.jwt.v1:{SECRET_KEY}".encode("utf-8")).digest()
+        hashlib.sha256(f"stackerstash.jwt.v1:{SECRET_KEY}".encode()).digest()
     ).decode("ascii")
     JWT_SIGNING_KEYS = [("v1", _derived_jwt)]
 
@@ -314,7 +318,14 @@ STRIPE_PRICE_DEDICATED = os.getenv("STRIPE_PRICE_DEDICATED", "").strip()
 # Celery / Redis
 CELERY_BROKER_URL = os.getenv("CELERY_BROKER_URL", REDIS_URL)
 CELERY_RESULT_BACKEND = os.getenv("CELERY_RESULT_BACKEND", REDIS_URL)
-CELERY_TASK_ALWAYS_EAGER = os.getenv("CELERY_TASK_ALWAYS_EAGER", "false").lower() in {
+CELERY_TASK_SERIALIZER = "json"
+CELERY_ACCEPT_CONTENT = ["json"]
+CELERY_RESULT_SERIALIZER = "json"
+CELERY_TASK_ACKS_LATE = True
+CELERY_TASK_REJECT_ON_WORKER_LOST = True
+CELERY_TASK_ALWAYS_EAGER = os.getenv(
+    "CELERY_TASK_ALWAYS_EAGER", "true" if "pytest" in sys.modules else "false"
+).lower() in {
     "1",
     "true",
     "yes",
@@ -328,6 +339,14 @@ CELERY_BEAT_SCHEDULE = {
     "process-deferred-ai-enrichment-every-15-minutes": {
         "task": "apps.valuation.tasks.process_deferred_ai_enrichment_task",
         "schedule": 900.0,
+    },
+    "recover-orphaned-appraisal-jobs-every-5-minutes": {
+        "task": "apps.valuation.tasks.recover_orphaned_appraisal_jobs_task",
+        "schedule": 300.0,
+    },
+    "reappraise-stale-items-daily": {
+        "task": "apps.valuation.tasks.reappraise_stale_items_task",
+        "schedule": crontab(minute=30, hour=2),
     },
     "sync-weekly-static-catalog": {
         "task": "apps.catalog.tasks.sync_weekly_static_catalog_task",
@@ -343,6 +362,7 @@ CELERY_BEAT_SCHEDULE = {
     },
 }
 
+_LOG_FORMAT = os.getenv("LOG_FORMAT", "standard" if DEBUG else "json").strip().lower()
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
@@ -350,17 +370,23 @@ LOGGING = {
         "secret_redaction": {
             "()": "config.logging_filters.SecretRedactionFilter",
         },
+        "correlation": {
+            "()": "config.correlation.CorrelationContextFilter",
+        },
     },
     "formatters": {
         "standard": {
-            "format": "%(asctime)s %(levelname)s [%(name)s] %(message)s",
+            "format": "%(asctime)s %(levelname)s [%(name)s] [req=%(request_id)s] %(message)s",
+        },
+        "json": {
+            "()": "config.correlation.JsonFormatter",
         },
     },
     "handlers": {
         "console": {
             "class": "logging.StreamHandler",
-            "formatter": "standard",
-            "filters": ["secret_redaction"],
+            "formatter": "json" if _LOG_FORMAT == "json" else "standard",
+            "filters": ["correlation", "secret_redaction"],
         },
     },
     "loggers": {
@@ -372,6 +398,22 @@ LOGGING = {
         "level": os.getenv("LOG_LEVEL", "INFO"),
     },
 }
+
+SENTRY_DSN = os.getenv("SENTRY_DSN", "").strip()
+OTEL_EXPORTER_OTLP_ENDPOINT = os.getenv("OTEL_EXPORTER_OTLP_ENDPOINT", "").strip()
+if SENTRY_DSN and "pytest" not in sys.modules:  # pragma: no cover
+    try:
+        import sentry_sdk
+
+        sentry_sdk.init(
+            dsn=SENTRY_DSN,
+            send_default_pii=False,
+            traces_sample_rate=float(os.getenv("SENTRY_TRACES_SAMPLE_RATE", "0.1")),
+        )
+    except Exception as exc:
+        import logging
+
+        logging.getLogger(__name__).debug("Sentry init skipped: %s", exc)
 
 MEDIA_STORAGE_BACKEND = os.getenv("MEDIA_STORAGE_BACKEND", "local").strip().lower()
 USE_X_ACCEL_REDIRECT = os.getenv("USE_X_ACCEL_REDIRECT", "false").lower() in {"1", "true", "yes"}

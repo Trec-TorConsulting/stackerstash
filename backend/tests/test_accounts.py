@@ -826,15 +826,15 @@ def test_auth_hardening_mfa_refresh_reset_and_rate_limits(api_client, settings):
     import time
     from datetime import timedelta
     from types import SimpleNamespace
+
     from django.test import override_settings
     from django.utils import timezone
+
     from apps.accounts.auth import get_client_ip, issue_access_token
     from apps.accounts.models import (
         EmailVerificationToken,
         PasswordResetToken,
         User,
-        UserSession,
-        WorkspaceInvitation,
     )
     from apps.accounts.totp import _totp_at, hash_token, verify_totp_code
 

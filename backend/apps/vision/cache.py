@@ -109,7 +109,7 @@ def lookup_image_cache(
                     continue
                 if all(
                     dhash_hamming_distance(a, b) <= _DHASH_MAX_HAMMING
-                    for a, b in zip(dhashes, entry_dhashes)
+                    for a, b in zip(dhashes, entry_dhashes, strict=True)
                 ):
                     ImageIdentificationCache.objects.filter(id=entry.id).update(
                         hit_count=F("hit_count") + 1

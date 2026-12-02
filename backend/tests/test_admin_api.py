@@ -107,8 +107,12 @@ def test_admin_overview_reports_background_job_and_dependency_health(client):
         title="Queued Eagle",
         ai_enrichment_pending=True,
     )
+    item2 = CollectionItem.objects.create(
+        workspace=ws,
+        title="Running Eagle",
+    )
     AppraisalJob.objects.create(workspace=ws, item=item, status=AppraisalJob.Status.PENDING)
-    AppraisalJob.objects.create(workspace=ws, item=item, status=AppraisalJob.Status.RUNNING)
+    AppraisalJob.objects.create(workspace=ws, item=item2, status=AppraisalJob.Status.RUNNING)
     AppraisalJob.objects.create(workspace=ws, item=item, status=AppraisalJob.Status.FAILED)
     IdentificationJob.objects.create(workspace=ws, provider_used="mock")
 

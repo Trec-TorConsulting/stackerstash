@@ -6,7 +6,7 @@ Provides multi-tenant user accounts, workspace data isolation, role-based admini
 ## Requirements
 
 ### Requirement: User registration and authentication
-The system SHALL allow users to register, authenticate, and maintain authenticated sessions across mobile PWA and desktop browsers while enforcing configured password validators and binding JWT access tokens to the user's current password hash so password changes immediately invalidate prior tokens.
+The system SHALL enforce `EmailValidator` and `AUTH_PASSWORD_VALIDATORS` on registration, require email verification before invite/billing access, issue `15`-minute access JWTs (`jti`, `iss`, `aud`, `nbf`, `token_version`) paired with rotating hashed refresh tokens, support `/auth/refresh`, `/auth/logout`, and `/auth/logout-all`, and update `last_login` on login.
 
 #### Scenario: User signs up and logs in
 - **WHEN** a new user submits valid registration credentials and logs in
@@ -23,6 +23,14 @@ The system SHALL allow users to register, authenticate, and maintain authenticat
 #### Scenario: Password change immediately revokes prior JWT access tokens
 - **WHEN** an authenticated user changes their password via `POST /api/v1/auth/change-password`
 - **THEN** any JWT access token issued before the password change fails authentication with HTTP 401 on subsequent API requests, and the password-change response (or re-login) provides a fresh valid token
+
+#### Scenario: Registration requires email verification and does not enumerate accounts
+- **WHEN** a user submits `POST /api/v1/auth/register` with a valid email and password
+- **THEN** the system creates an unverified user (`email_verified=false`) or handles an existing email without leaking existence, sends a single-use hashed verification token, and blocks `/invites/pending` and `/invites/accept` until verified
+
+#### Scenario: Short-lived access token refreshed and revoked on logout or password change
+- **WHEN** an authenticated user refreshes via `POST /api/v1/auth/refresh`, logs out via `POST /api/v1/auth/logout` or `/auth/logout-all`, or changes their password
+- **THEN** refresh tokens rotate single-use (revoking the token family on replay), logout revokes the session immediately, and rotating `token_version` invalidates prior access tokens with HTTP 401
 
 ### Requirement: Workspace tenant isolation
 The system SHALL isolate all collection items, containers, photos, valuations, and background identification or appraisal jobs strictly to the authenticated user's active vault (`Workspace`), while allowing BYOK provider credentials to resolve with primary-vault inheritance and per-vault overrides.
@@ -55,7 +63,7 @@ The system SHALL allow each vault owner to store, update, and delete personal AP
 - **THEN** the system deletes the encrypted secret from the default vault and stops using that provider for the default vault and any secondary vaults that do not define their own override
 
 ### Requirement: Operator admin portal
-The system SHALL provide a role-restricted administrative portal for operators to inspect user accounts (with cross-vault aggregated item, container, and market-value totals), workspaces, background job health, and system configuration.
+The system SHALL authenticate Global Admins via `JWTUserAuth` without requiring a `WorkspaceMembership` or failing on `X-Workspace-Id`, restrict `is_staff` changes, superuser modifications, and `ADMIN_OVERRIDE` billing overrides to `is_superuser`, and redact `admin_notes` from customer-facing billing payloads.
 
 #### Scenario: Non-staff user blocked from admin portal
 - **WHEN** a standard collector user navigates to the admin portal
@@ -64,6 +72,18 @@ The system SHALL provide a role-restricted administrative portal for operators t
 #### Scenario: User row aggregates metrics across multiple vaults
 - **WHEN** an operator views the admin users list for a collector who owns 3 vaults with items in multiple vaults
 - **THEN** the user summary reports `workspace_count` = 3, identifies their default `primary_workspace`, and aggregates `item_count`, `container_count`, and `total_market_value` across all vaults the user belongs to
+
+#### Scenario: Non-superuser staff blocked from promoting admins, demoting superusers, or granting overrides
+- **WHEN** an `is_staff=true, is_superuser=false` operator attempts to set `is_staff=true`, modify a superuser account, or assign an `ADMIN_OVERRIDE` tier
+- **THEN** the system rejects the request with HTTP 403 and records the denied attempt
+
+#### Scenario: Workspace-less superuser authenticates to admin API regardless of X-Workspace-Id
+- **WHEN** a CLI-created `is_superuser` account with zero `WorkspaceMembership` records calls `/api/v1/admin/*` (with or without a foreign `X-Workspace-Id` header)
+- **THEN** `GlobalAdminAuth` authenticates the superuser without requiring a workspace
+
+#### Scenario: Customer billing status redacts internal admin_notes
+- **WHEN** an end user requests `GET /api/v1/billing/status` for a `DedicatedServerInstance` containing internal `admin_notes`
+- **THEN** the response omits `admin_notes` completely
 
 ### Requirement: Workspace auto-sort preference
 The system SHALL store a per-workspace `auto_sort_enabled` preference (enabled by default) and allow workspace owners to toggle it in Settings.
@@ -154,3 +174,31 @@ The system SHALL sign uploaded media URLs with a domain-separated HMAC key deriv
 #### Scenario: Signed media URL invalidated when member is removed or workspace is deleted
 - **WHEN** a collaborator is removed from a shared vault (or leaves the vault, or the vault is deleted), advancing or removing the workspace media epoch
 - **THEN** any previously issued signed media URL for that workspace fails verification with HTTP 403 or HTTP 404
+
+### Requirement: Trusted-proxy atomic Redis rate limiting
+The system SHALL extract client IPs using `TRUSTED_PROXY_CIDRS` (ignoring spoofed `X-Forwarded-For` from untrusted peers), enforce atomic Redis rate limits with dual per-IP and per-account buckets returning HTTP `429` and `Retry-After`, and throttle auth, invite, billing, admin login, and vision endpoints.
+
+#### Scenario: Spoofed X-Forwarded-For ignored and distributed bursts throttled
+- **WHEN** an attacker rotates `X-Forwarded-For` headers across multiple Gunicorn workers targeting `/api/v1/auth/login` or `/api/v1/vision/identify`
+- **THEN** the rate limiter keys on the trusted peer IP and target account identifier in shared Redis and returns HTTP `429` with `Retry-After` once the threshold is exceeded
+
+### Requirement: Self-service password reset flow
+The system SHALL provide `/api/v1/auth/forgot-password` and `/api/v1/auth/reset-password` using single-use, hashed DB tokens (`15`-`30` minute TTL), non-enumerating responses, strict rate limits, and automatic `token_version` rotation and session revocation on reset.
+
+#### Scenario: Password reset revokes all existing sessions
+- **WHEN** a user completes `POST /api/v1/auth/reset-password` with a valid single-use reset token
+- **THEN** the system updates the password, rotates `token_version`, revokes all active refresh sessions, and rejects prior tokens with HTTP 401
+
+### Requirement: TOTP MFA/2FA with mandatory admin enforcement
+The system SHALL support RFC 6238 TOTP MFA (`MultiFernet`-encrypted seed and hashed single-use recovery codes) via a two-step `mfa_pending` login challenge, and SHALL require MFA enrollment for all `is_staff` and `is_superuser` accounts across `/api/v1/admin/*` and `/super-admin/`.
+
+#### Scenario: Staff or superuser without MFA blocked from admin endpoints
+- **WHEN** an `is_staff` or `is_superuser` user authenticates without an enrolled and verified MFA session
+- **THEN** `/api/v1/admin/*` and `/super-admin/` deny access until TOTP MFA enrollment and challenge verification succeed
+
+### Requirement: Immutable admin and security audit log
+The system SHALL record an append-only `AuditLog` database entry and structured `security.audit` log for all Global Admin mutations, RBAC/member changes, BYOK credential updates/deletions, billing overrides, and authentication/webhook security events.
+
+#### Scenario: Admin mutation and member role change recorded in AuditLog
+- **WHEN** an operator updates a user or dedicated instance, or a vault owner changes a member role or BYOK credential
+- **THEN** an immutable `AuditLog` row (actor, action, target, diff, client IP, correlation ID, UTC timestamp) is persisted atomically with the mutation

@@ -35,7 +35,7 @@ class ValuationHistory(models.Model):
     )
     melt_value_unit = models.DecimalField(max_digits=12, decimal_places=2)
     market_value_unit = models.DecimalField(max_digits=12, decimal_places=2)
-    source = models.CharField(max_length=20)
+    source = models.CharField(max_length=32)
     is_estimate = models.BooleanField(default=False)
     raw_payload = models.JSONField(default=dict, blank=True)
     recorded_at = models.DateTimeField(auto_now_add=True)
@@ -64,11 +64,19 @@ class AppraisalJob(models.Model):
     steps = models.JSONField(default=dict, blank=True)
     error_message = models.TextField(blank=True, default="")
     created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
     completed_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
         ordering = ["-created_at"]
         indexes = [
             models.Index(fields=["item", "status"]),
+        ]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["item"],
+                condition=models.Q(status__in=["PENDING", "RUNNING"]),
+                name="uniq_active_appraisal_per_item",
+            )
         ]
 

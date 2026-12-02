@@ -10,6 +10,7 @@ from django.views.static import serve
 from .api import api
 from .health import healthz, readyz
 from .media_signing import MediaSignatureError, verify_signed_media_path
+from .metrics import metrics_view
 
 admin.site.site_header = "Stacker Stash Admin"
 admin.site.site_title = "Stacker Stash Operator Portal"
@@ -41,6 +42,7 @@ urlpatterns = [
     path("super-admin/", admin.site.urls),
     path("healthz", healthz, name="healthz"),
     path("readyz", readyz, name="readyz"),
+    path("metrics", metrics_view, name="metrics"),
     path("api/v1/", api.urls),
     re_path(rf"^{media_prefix}(?P<path>.*)$", serve_media),
 ]

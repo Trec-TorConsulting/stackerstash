@@ -6,7 +6,11 @@ import * as apiModule from "../lib/api";
 import * as autoCrop from "../lib/autoCrop";
 import * as cameraMetrics from "../lib/cameraMetrics";
 import * as imageUtils from "../lib/imageUtils";
-import { ScanAddPage } from "../pages/ScanAddPage";
+import {
+  applyGuidedShapeCategory,
+  mergeGuidedIdentifyFields,
+  ScanAddPage,
+} from "../pages/ScanAddPage";
 
 vi.mock("react-easy-crop", () => ({
   default: ({
@@ -415,6 +419,9 @@ describe("ScanAddPage full coverage", () => {
     fireEvent.change(screen.getByPlaceholderText("geiger, star-note, key-date"), {
       target: { value: "morgan, silver" },
     });
+    fireEvent.change(screen.getByTestId("taxonomy-path-input"), {
+      target: { value: "Coins/United States" },
+    });
 
     // Test category-scoped fields in ScanAddPage
     // Switch to CARD: card fields appear, bullion and denomination are hidden
@@ -445,7 +452,172 @@ describe("ScanAddPage full coverage", () => {
     fireEvent.click(screen.getByText("+ Add Precious Metal Content (e.g. Goldback)"));
     expect(screen.getByLabelText("Metal Type")).toBeInTheDocument();
 
+    // Save while SLAB + PCGS to cover photoUploadOptionsForItem gradedCoinSlab branch (line 115)
+    fireEvent.change(screen.getByLabelText("Category"), { target: { value: "SLAB" } });
+    fireEvent.change(screen.getByLabelText("Grading Service"), { target: { value: "PCGS" } });
+    vi.spyOn(apiModule.api, "createItem").mockResolvedValue({
+      id: "new-slab-1",
+      title: "1921 Morgan Dollar",
+    } as unknown as apiModule.CollectionItem);
+    vi.spyOn(apiModule.api, "uploadPhoto").mockResolvedValue({} as never);
+    fireEvent.click(screen.getByRole("button", { name: /Save Item to Vault/i }));
+    await waitFor(() => expect(apiModule.api.uploadPhoto).toHaveBeenCalled());
+
     toBlobSpy.mockRestore();
     Object.defineProperty(navigator, "mediaDevices", { configurable: true, value: origMediaDevices });
+  }, 10000);
+
+  it("covers Guided Scan modal onComplete callback on ScanAddPage", async () => {
+    vi.spyOn(URL, "createObjectURL").mockImplementation(() => "blob:guided");
+    vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => {});
+    vi.spyOn(cameraMetrics, "evaluateImageFileGlare").mockResolvedValue({
+      hasGlare: false,
+      glareRatio: 0,
+    });
+    vi.spyOn(cameraMetrics, "evaluateFrameMetrics").mockReturnValue({
+      framingState: "locked",
+      subjectBox: {
+        x: 0.2,
+        y: 0.2,
+        width: 0.5,
+        height: 0.5,
+        centerX: 0.45,
+        centerY: 0.45,
+        areaRatio: 0.25,
+        fillRatio: 0.8,
+        touchesBorder: false,
+        shape: "card",
+        confidence: 0.9,
+      },
+      isSharp: true,
+      sharpnessScore: 100,
+      hasGlare: false,
+      glareRatio: 0,
+      meanLuma: 120,
+      innerLuma: 120,
+      quality: { level: "good", label: "Ready" },
+    } as unknown as ReturnType<typeof cameraMetrics.evaluateFrameMetrics>);
+    vi.spyOn(apiModule.api, "identifyImages").mockResolvedValue({
+      provider_used: "fast_local",
+      quota_deferred: false,
+      verification_status: "VERIFIED",
+      verification_warnings: [],
+      taxonomy_path: "Cards/Pokemon",
+      candidate: {
+        title: "Charizard",
+        category: "CARD",
+        country: "Japan",
+        year: "1999",
+        mint_or_refiner: "WOTC",
+        denomination: "",
+        series: "Base Set",
+        grading_service: "PSA",
+        cert_number: "12345678",
+        grade: "10",
+        taxonomy_path: "Cards/Pokemon",
+        notes: "Holo",
+      },
+    } as unknown as apiModule.VisionIdentifyResponse);
+    vi.spyOn(autoCrop, "isAutoCropSupported").mockReturnValue(false);
+    vi.spyOn(imageUtils, "normalizeImageFileForUpload").mockImplementation(async (f) => f);
+    vi.spyOn(apiModule.api, "getContainers").mockResolvedValue([]);
+
+    const origMediaDevices = navigator.mediaDevices;
+    const mockTrack = { stop: vi.fn(), getCapabilities: vi.fn(() => ({})) };
+    Object.defineProperty(navigator, "mediaDevices", {
+      configurable: true,
+      value: {
+        getUserMedia: vi.fn().mockResolvedValue({
+          getTracks: () => [mockTrack],
+          getVideoTracks: () => [mockTrack],
+        }),
+      },
+    });
+    vi.stubGlobal(
+      "createImageBitmap",
+      vi.fn().mockResolvedValue({ width: 800, height: 600, close: vi.fn() }),
+    );
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockImplementation(
+      (() => ({
+        drawImage: vi.fn(),
+        getImageData: vi.fn(() => ({ data: new Uint8ClampedArray(160 * 120 * 4).fill(120) })),
+        imageSmoothingEnabled: true,
+        imageSmoothingQuality: "high",
+      })) as unknown as typeof HTMLCanvasElement.prototype.getContext,
+    );
+    vi.spyOn(HTMLCanvasElement.prototype, "toBlob").mockImplementation((cb) =>
+      cb(new Blob(["jpeg"], { type: "image/jpeg" })),
+    );
+    vi.stubGlobal(
+      "ImageCapture",
+      vi.fn(function () {
+        return {
+          takePhoto: vi.fn().mockResolvedValue(new Blob(["guided-front"], { type: "image/jpeg" })),
+        };
+      }),
+    );
+
+    renderScan();
+
+    fireEvent.click(screen.getByRole("button", { name: /Guided Scan/i }));
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: /Capture Front/i })).toBeEnabled(),
+    );
+    const vid = document.querySelector("video") as HTMLVideoElement;
+    Object.defineProperty(vid, "readyState", { configurable: true, value: 4 });
+    Object.defineProperty(vid, "videoWidth", { configurable: true, value: 800 });
+    Object.defineProperty(vid, "videoHeight", { configurable: true, value: 600 });
+    fireEvent.click(screen.getByRole("button", { name: /Capture Front/i }));
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: /Confirm Front/i })).toBeInTheDocument(),
+    );
+    fireEvent.click(screen.getByRole("button", { name: /Confirm Front/i }));
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: "Skip Back" })).toBeInTheDocument(),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Skip Back" }));
+
+    await waitFor(() => expect(screen.queryByRole("button", { name: "Skip Back" })).not.toBeInTheDocument());
+    Object.defineProperty(navigator, "mediaDevices", { configurable: true, value: origMediaDevices });
+
+    // Guided capture helper branches
+    expect(applyGuidedShapeCategory("COIN", "card")).toBe("CARD");
+    expect(applyGuidedShapeCategory("CARD", "coin")).toBe("COIN");
+    expect(applyGuidedShapeCategory("COIN", "note")).toBe("PAPER");
+    expect(applyGuidedShapeCategory("COIN", undefined)).toBe("COIN");
+
+    const baseForm = {
+      title: "",
+      category: "COIN",
+      country: "",
+      year: "",
+      mint_or_refiner: "",
+      denomination: "",
+      series: "",
+      grading_service: "NONE",
+      cert_number: "",
+      grade: "",
+      taxonomy_path: "",
+      notes: "",
+    };
+    expect(mergeGuidedIdentifyFields(baseForm, undefined).matched).toBe(false);
+    const mergedRes = mergeGuidedIdentifyFields(baseForm, {
+      front: {
+        title: "1921 Morgan",
+        category: "COIN",
+        country: "USA",
+        year: "1921",
+        mint_or_refiner: "US Mint",
+        denomination: "$1",
+        series: "Morgan",
+        grading_service: "PCGS",
+        cert_number: "99887766",
+        grade: "MS64",
+        taxonomy_path: "Coins/US",
+        notes: "Nice",
+      },
+    });
+    expect(mergedRes.matched).toBe(true);
+    expect(mergedRes.nextForm.title).toBe("1921 Morgan");
   }, 10000);
 });

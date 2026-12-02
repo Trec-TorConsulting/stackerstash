@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import json
 import logging
-from datetime import date
 from decimal import Decimal
 from pathlib import Path
 from typing import Any
@@ -207,6 +206,37 @@ def seed_static_reference_catalog() -> dict[str, int]:
 # ---------------------------------------------------------------------------
 # Weekly Sync: Fixtures + Open TCG Set Indexes (Scryfall, Pokémon, Yugioh)
 # ---------------------------------------------------------------------------
+_MAX_SYNC_RESPONSE_BYTES = 10 * 1024 * 1024
+_SYNC_HEADERS = {
+    "User-Agent": "StackerStash-RefSync/1.0",
+    "Accept": "application/json",
+}
+
+
+def _fetch_sync_json(http_client: httpx.Client, url: str) -> Any:
+    """Fetch bounded JSON with User-Agent/Accept headers, retry/backoff, and raise_for_status."""
+    import time
+
+    last_exc: Exception | None = None
+    for attempt in range(3):
+        try:
+            resp = http_client.get(url, headers=_SYNC_HEADERS)
+            if resp.status_code in {429, 502, 503, 504} and attempt < 2:
+                time.sleep(0.25 * (2**attempt))
+                continue
+            resp.raise_for_status()
+            if len(resp.content) > _MAX_SYNC_RESPONSE_BYTES:
+                raise ValueError("Upstream reference sync response exceeded 10 MB limit.")
+            return resp.json()
+        except httpx.TransportError as exc:
+            last_exc = exc
+            if attempt < 2:
+                time.sleep(0.25 * (2**attempt))
+                continue
+            raise
+    raise last_exc  # pragma: no cover
+
+
 def run_weekly_static_sync(
     offline: bool = False,
     client: httpx.Client | None = None,
@@ -235,10 +265,10 @@ def run_weekly_static_sync(
         try:
             # 1. Scryfall MTG Sets
             try:
-                resp = http_client.get("https://api.scryfall.com/sets")
-                if resp.status_code == 200:
-                    data = resp.json().get("data", [])
-                    for s in data[:15]:  # index top recent/key sets
+                payload = _fetch_sync_json(http_client, "https://api.scryfall.com/sets")
+                data = payload.get("data", []) if isinstance(payload, dict) else []
+                with transaction.atomic():
+                    for s in data:
                         code = str(s.get("code") or "").upper()
                         name = str(s.get("name") or "")
                         if code and name:
@@ -264,10 +294,10 @@ def run_weekly_static_sync(
 
             # 2. Pokémon TCG Sets
             try:
-                resp = http_client.get("https://api.pokemontcg.io/v2/sets")
-                if resp.status_code == 200:
-                    data = resp.json().get("data", [])
-                    for s in data[:15]:
+                payload = _fetch_sync_json(http_client, "https://api.pokemontcg.io/v2/sets")
+                data = payload.get("data", []) if isinstance(payload, dict) else []
+                with transaction.atomic():
+                    for s in data:
                         sid = str(s.get("id") or "").lower()
                         name = str(s.get("name") or "")
                         if sid and name:
@@ -293,11 +323,10 @@ def run_weekly_static_sync(
 
             # 3. YGOProDeck Yu-Gi-Oh! Sets
             try:
-                resp = http_client.get("https://db.ygoprodeck.com/api/v7/cardsets.php")
-                if resp.status_code == 200:
-                    data = resp.json()
-                    if isinstance(data, list):
-                        for s in data[:15]:
+                data = _fetch_sync_json(http_client, "https://db.ygoprodeck.com/api/v7/cardsets.php")
+                if isinstance(data, list):
+                    with transaction.atomic():
+                        for s in data:
                             code = str(s.get("set_code") or "").upper()
                             name = str(s.get("set_name") or "")
                             if code and name:
@@ -323,11 +352,12 @@ def run_weekly_static_sync(
             if close_client:
                 http_client.close()
 
-    # Clear hot Redis cache pattern
+    # Versioned cache invalidation (replaces Redis KEYS scan)
     try:
-        cache.delete_many(cache.keys("ref:match:*") if hasattr(cache, "keys") else [])
+        if not cache.add("ref:match:version", 2, timeout=None):
+            cache.incr("ref:match:version")
     except Exception as exc:
-        logger.debug("Redis cache clear skipped: %s", exc)
+        logger.debug("Redis cache version bump skipped: %s", exc)
 
     status = (
         ReferenceSyncLog.Status.SUCCESS
@@ -358,7 +388,7 @@ def run_daily_reference_sync(
     )
     total_upserted = 0
     errors: list[str] = []
-    today = date.today()
+    today = timezone.now().date()
 
     if not offline:
         http_client = client or httpx.Client(timeout=15.0)
@@ -367,11 +397,12 @@ def run_daily_reference_sync(
         try:
             # 1. Frankfurter ECB FX rates
             try:
-                resp = http_client.get(
-                    "https://api.frankfurter.app/latest?from=USD&to=EUR,GBP,CAD,MXN,AUD,CHF,JPY"
+                payload = _fetch_sync_json(
+                    http_client,
+                    "https://api.frankfurter.app/latest?from=USD&to=EUR,GBP,CAD,MXN,AUD,CHF,JPY",
                 )
-                if resp.status_code == 200:
-                    rates = resp.json().get("rates", {})
+                rates = payload.get("rates", {}) if isinstance(payload, dict) else {}
+                with transaction.atomic():
                     for curr, rate in rates.items():
                         ref_key = f"fx_usd_{curr.lower()}_{today.isoformat()}"
                         StaticMarketBaseline.objects.update_or_create(
@@ -430,7 +461,7 @@ def run_daily_reference_sync(
     try:
         from apps.vision.models import CertLookupCache
 
-        cert_rows = CertLookupCache.objects.exclude(payload={})[:100]
+        cert_rows = CertLookupCache.objects.exclude(payload={}).order_by("-updated_at", "id")[:100]
         for c in cert_rows:
             raw = c.payload or {}
             pop = raw.get("TotalPopulation") or raw.get("total_population")

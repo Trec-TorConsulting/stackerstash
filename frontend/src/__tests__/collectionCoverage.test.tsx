@@ -191,6 +191,8 @@ describe("CollectionPage full coverage", () => {
     fireEvent.change(screen.getByLabelText("Filter by container"), { target: { value: "" } });
     fireEvent.change(screen.getByLabelText("Filter by metal"), { target: { value: "SILVER" } });
     fireEvent.change(screen.getByLabelText("Filter by status"), { target: { value: "IN_COLLECTION" } });
+    fireEvent.change(screen.getByLabelText("Filter by taxonomy path"), { target: { value: "Coins/US" } });
+    fireEvent.change(screen.getByLabelText("Filter by taxonomy path"), { target: { value: "" } });
 
     fireEvent.click(screen.getByRole("button", { name: /Print Report/i }));
     expect(printSpy).toHaveBeenCalled();

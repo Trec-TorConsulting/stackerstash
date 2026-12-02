@@ -36,7 +36,9 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
             <div>
               <h1 className="text-lg font-bold text-slate-100">Something went wrong</h1>
               <p className="text-xs text-slate-400 mt-1 break-words">
-                {this.state.error.message || "An unexpected application error occurred."}
+                {import.meta.env.DEV
+                  ? this.state.error.message || "An unexpected application error occurred."
+                  : "An unexpected application error occurred. Please try again or reload the vault."}
               </p>
             </div>
             <div className="flex items-center justify-center gap-2.5 pt-1">

@@ -142,6 +142,24 @@ describe("Static Crawler Assets & Edge Config", () => {
     expect(viteConf).toContain("robots\\.txt");
     expect(viteConf).toContain("sitemap\\.xml");
   });
+
+  it("synchronizes certPatterns with backend URL templates and preserves hyphens", async () => {
+    const { buildCertVerificationUrl, parseSlabBarcode } = await import("../lib/certPatterns");
+    expect(buildCertVerificationUrl("NGC", "6023912-001")).toBe(
+      "https://www.ngccoin.com/certlookup/6023912-001/",
+    );
+    expect(buildCertVerificationUrl("PCGS_BANKNOTE", "44556677")).toBe(
+      "https://www.pcgs.com/banknote/cert/44556677",
+    );
+    expect(parseSlabBarcode("https://my.taggrading.com/card/TAG12345")).toEqual({
+      grading_service: "TAG",
+      cert_number: "TAG12345",
+    });
+    expect(parseSlabBarcode("1234567")).toEqual({
+      grading_service: "PSA",
+      cert_number: "1234567",
+    });
+  });
 });
 
 describe("Public Header, Footer, Marketing Catalog & Prerender", () => {

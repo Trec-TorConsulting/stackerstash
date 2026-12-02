@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import hashlib
 import logging
-import re
 from decimal import ROUND_HALF_UP, Decimal
 from statistics import median
 from typing import Any
@@ -25,24 +24,117 @@ GOLD_API_SYMBOLS = {
 }
 
 
+def quantize_usd(value: Decimal) -> Decimal:
+    """Quantize a Decimal USD amount to 2 decimal places using ROUND_HALF_UP."""
+    return value.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+
+
+def decimal_median(values: list[Decimal]) -> Decimal:
+    """Compute exact Decimal median without float conversion artifacts."""
+    return Decimal(median(values))
+
+
+def resilient_get(
+    client: httpx.Client,
+    url: str,
+    *,
+    provider_name: str,
+    max_retries: int = 2,
+    **kwargs: Any,
+) -> httpx.Response | None:
+    """Execute GET with Redis-backed circuit breaker and exponential backoff on transient failures."""
+    import secrets
+    import time
+
+    from django.core.cache import cache
+
+    open_key = f"cb:{provider_name}:open"
+    fail_key = f"cb:{provider_name}:failures"
+    try:
+        if cache.get(open_key):
+            logger.info("Circuit breaker open for provider %s; skipping call.", provider_name)
+            return None
+    except Exception as exc:
+        logger.debug("Circuit breaker cache read skipped for %s: %s", provider_name, exc)
+
+    last_exc: Exception | None = None
+    for attempt in range(max_retries + 1):
+        try:
+            resp = client.get(url, **kwargs)
+            if resp.status_code in {429, 502, 503, 504} and attempt < max_retries:
+                time.sleep(min(2.0, (0.25 * (2**attempt)) + (secrets.randbelow(150) / 1000.0)))
+                continue
+            if resp.status_code >= 500:
+                _record_cb_failure(cache, open_key, fail_key, provider_name)
+            else:
+                try:
+                    cache.delete(fail_key)
+                except Exception as exc:
+                    logger.debug("Circuit breaker failure reset skipped for %s: %s", provider_name, exc)
+            return resp
+        except httpx.TransportError as exc:
+            last_exc = exc
+            if attempt < max_retries:
+                time.sleep(min(2.0, (0.25 * (2**attempt)) + (secrets.randbelow(150) / 1000.0)))
+                continue
+            _record_cb_failure(cache, open_key, fail_key, provider_name)
+    if last_exc is not None:
+        raise last_exc
+    return None
+
+
+def _record_cb_failure(cache: Any, open_key: str, fail_key: str, provider_name: str) -> None:
+    try:
+        if cache.add(fail_key, 1, timeout=60):
+            count = 1
+        else:
+            count = cache.incr(fail_key)
+        if count >= 5:
+            cache.set(open_key, True, timeout=60)
+            logger.warning("Tripped circuit breaker for provider %s for 60s.", provider_name)
+    except Exception as exc:
+        logger.debug("Circuit breaker failure record skipped for %s: %s", provider_name, exc)
+
+
+_UNIT_TO_TROY_OZ_DIVISOR: dict[str, Decimal] = {
+    "oz": Decimal("1"),
+    "ozt": Decimal("1"),
+    "troy_oz": Decimal("1"),
+    "lb": (Decimal("16") * AVDP_OZ_GRAMS) / TROY_OZ_GRAMS,
+    "kg": Decimal("1000") / TROY_OZ_GRAMS,
+    "g": Decimal("1") / TROY_OZ_GRAMS,
+}
+
+
 def fetch_spot_prices_from_gold_api(timeout: float = 8.0) -> dict[str, Decimal]:
     """Fetch live spot prices from gold-api.com normalized to USD per troy ounce."""
     prices: dict[str, Decimal] = {}
     with httpx.Client(timeout=timeout) as client:
         for metal_type, symbol in GOLD_API_SYMBOLS.items():
             try:
-                resp = client.get(f"https://api.gold-api.com/price/{symbol}")
+                resp = resilient_get(
+                    client,
+                    f"https://api.gold-api.com/price/{symbol}",
+                    provider_name="gold_api",
+                )
+                if resp is None:
+                    continue
                 resp.raise_for_status()
                 data = resp.json()
                 raw_price = data.get("price")
                 if raw_price is not None:
                     price = Decimal(str(raw_price))
-                    unit = str(data.get("unit") or "").lower()
-                    if unit == "lb" or (symbol == "HG" and unit not in {"oz", "ozt", "troy_oz"}):
-                        # COMEX HG copper is quoted in USD/lb; normalize to USD/troy oz.
-                        troy_oz_per_lb = (Decimal("16") * AVDP_OZ_GRAMS) / TROY_OZ_GRAMS
-                        price = price / troy_oz_per_lb
-                    prices[metal_type] = price.quantize(Decimal("0.0001"))
+                    raw_unit = str(data.get("unit") or "").lower().strip()
+                    if not raw_unit:
+                        unit = "lb" if symbol == "HG" else "ozt"
+                    else:
+                        unit = raw_unit
+                    divisor = _UNIT_TO_TROY_OZ_DIVISOR.get(unit)
+                    if divisor is None:
+                        logger.warning("Unknown spot price unit %r for %s (%s); skipping.", raw_unit, metal_type, symbol)
+                        continue
+                    price = price / divisor
+                    prices[metal_type] = price.quantize(Decimal("0.0001"), rounding=ROUND_HALF_UP)
             except Exception as exc:
                 logger.warning("Failed to fetch spot price for %s (%s): %s", metal_type, symbol, exc)
     return prices
@@ -366,7 +458,9 @@ def _filter_comp_listings(
     query: str = "",
     price_key: str = "price",
 ) -> list[Decimal]:
-    """Filter out noisy comp listings (lots, replicas, empty boxes) and extract positive prices."""
+    """Filter out noisy comp listings, convert non-USD amounts via convert_to_usd, and skip unsupported currencies."""
+    from apps.valuation.services import convert_to_usd
+
     q_lower = (query or "").lower()
     active_excludes = [term for term in _COMP_EXCLUDE_TERMS if term not in q_lower]
     prices: list[Decimal] = []
@@ -374,12 +468,16 @@ def _filter_comp_listings(
         title = str(entry.get("title") or "").lower()
         if title and any(term in title for term in active_excludes):
             continue
-        val = (entry.get(price_key) or {}).get("value")
+        price_obj = entry.get(price_key) or {}
+        val = price_obj.get("value")
+        currency = str(price_obj.get("currency") or "USD").strip().upper()
         if val is not None:
             try:
                 p = Decimal(str(val))
                 if p > 0:
-                    prices.append(p)
+                    usd_val = convert_to_usd(p, currency)
+                    if usd_val is not None and usd_val > 0:
+                        prices.append(usd_val)
             except Exception as exc:
                 logger.debug("Invalid eBay listing price %r: %s", val, exc)
                 continue
@@ -395,6 +493,45 @@ def _trim_outliers(prices: list[Decimal]) -> list[Decimal]:
     return ordered[cut:-cut] or ordered
 
 
+def _get_ebay_token(
+    client: httpx.Client,
+    client_id: str,
+    client_secret: str,
+    scope: str,
+) -> str | None:
+    """Fetch and cache an eBay OAuth2 bearer token keyed by (client_id, scope)."""
+    import hashlib
+
+    from django.core.cache import cache
+
+    key_hash = hashlib.sha256(f"{client_id}:{scope}".encode()).hexdigest()[:24]
+    cache_key = f"ebay:oauth:{key_hash}"
+    try:
+        cached = cache.get(cache_key)
+        if isinstance(cached, str) and cached:
+            return cached
+    except Exception as exc:
+        logger.debug("eBay token cache read skipped: %s", exc)
+
+    token_resp = client.post(
+        "https://api.ebay.com/identity/v1/oauth2/token",
+        auth=(client_id, client_secret),
+        data={"grant_type": "client_credentials", "scope": scope},
+    )
+    if token_resp.status_code != 200:
+        return None
+    body = token_resp.json()
+    access_token = body.get("access_token")
+    if not access_token:
+        return None
+    expires_in = int(body.get("expires_in") or 7200)
+    try:
+        cache.set(cache_key, str(access_token), timeout=max(60, expires_in - 60))
+    except Exception as exc:
+        logger.debug("eBay token cache write skipped: %s", exc)
+    return str(access_token)
+
+
 def _fetch_ebay_sold_raw(
     client: httpx.Client,
     query: str,
@@ -403,17 +540,12 @@ def _fetch_ebay_sold_raw(
 ) -> list[Decimal] | None:
     """Query eBay Marketplace Insights for realized sold item sales."""
     try:
-        token_resp = client.post(
-            "https://api.ebay.com/identity/v1/oauth2/token",
-            auth=(client_id, client_secret),
-            data={
-                "grant_type": "client_credentials",
-                "scope": "https://api.ebay.com/oauth/api_scope/buy.marketplace.insights",
-            },
+        access_token = _get_ebay_token(
+            client,
+            client_id,
+            client_secret,
+            "https://api.ebay.com/oauth/api_scope/buy.marketplace.insights",
         )
-        if token_resp.status_code != 200:
-            return None
-        access_token = token_resp.json().get("access_token")
         if not access_token:
             return None
         search_resp = client.get(
@@ -438,17 +570,12 @@ def _fetch_ebay_active_raw(
 ) -> list[Decimal] | None:
     """Query eBay Browse API for active asking item summaries."""
     try:
-        token_resp = client.post(
-            "https://api.ebay.com/identity/v1/oauth2/token",
-            auth=(client_id, client_secret),
-            data={
-                "grant_type": "client_credentials",
-                "scope": "https://api.ebay.com/oauth/api_scope",
-            },
+        access_token = _get_ebay_token(
+            client,
+            client_id,
+            client_secret,
+            "https://api.ebay.com/oauth/api_scope",
         )
-        if token_resp.status_code != 200:
-            return None
-        access_token = token_resp.json().get("access_token")
         if not access_token:
             return None
         search_resp = client.get(
@@ -479,12 +606,8 @@ def _lookup_ebay_browse_active(
     from django.conf import settings
 
     discount = Decimal(str(getattr(settings, "EBAY_ACTIVE_ASK_DISCOUNT", "0.85")))
-    ask_mean = (sum(trimmed) / Decimal(str(len(trimmed)))).quantize(
-        Decimal("0.01"), rounding=ROUND_HALF_UP
-    )
-    med = (
-        Decimal(str(median([float(p) for p in trimmed]))) * discount
-    ).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+    ask_mean = quantize_usd(sum(trimmed) / Decimal(str(len(trimmed))))
+    med = quantize_usd(decimal_median(trimmed) * discount)
     return {
         "source": "EBAY_ACTIVE_ASK",
         "is_ask": True,
@@ -547,21 +670,15 @@ def lookup_ebay_market_comps(
     trimmed_ask = _trim_outliers(active_raw) if active_raw else []
 
     if trimmed_sold and trimmed_ask:
-        sold_med = Decimal(str(median([float(p) for p in trimmed_sold]))).quantize(
-            Decimal("0.01"), rounding=ROUND_HALF_UP
-        )
-        sold_low = min(trimmed_sold).quantize(Decimal("0.01"))
-        sold_high = max(trimmed_sold).quantize(Decimal("0.01"))
+        sold_med = quantize_usd(decimal_median(trimmed_sold))
+        sold_low = quantize_usd(min(trimmed_sold))
+        sold_high = quantize_usd(max(trimmed_sold))
 
-        ask_mean = (sum(trimmed_ask) / Decimal(str(len(trimmed_ask)))).quantize(
-            Decimal("0.01"), rounding=ROUND_HALF_UP
-        )
-        ask_low = min(trimmed_ask).quantize(Decimal("0.01"))
-        ask_high = max(trimmed_ask).quantize(Decimal("0.01"))
+        ask_mean = quantize_usd(sum(trimmed_ask) / Decimal(str(len(trimmed_ask))))
+        ask_low = quantize_usd(min(trimmed_ask))
+        ask_high = quantize_usd(max(trimmed_ask))
 
-        blended_val = ((sold_med + ask_mean) / Decimal("2")).quantize(
-            Decimal("0.01"), rounding=ROUND_HALF_UP
-        )
+        blended_val = quantize_usd((sold_med + ask_mean) / Decimal("2"))
 
         return {
             "source": "COMPS",
@@ -604,11 +721,9 @@ def lookup_ebay_market_comps(
         }
 
     if trimmed_sold:
-        sold_med = Decimal(str(median([float(p) for p in trimmed_sold]))).quantize(
-            Decimal("0.01"), rounding=ROUND_HALF_UP
-        )
-        sold_low = min(trimmed_sold).quantize(Decimal("0.01"))
-        sold_high = max(trimmed_sold).quantize(Decimal("0.01"))
+        sold_med = quantize_usd(decimal_median(trimmed_sold))
+        sold_low = quantize_usd(min(trimmed_sold))
+        sold_high = quantize_usd(max(trimmed_sold))
         return {
             "source": "COMPS",
             "is_blended": False,
@@ -636,11 +751,9 @@ def lookup_ebay_market_comps(
         from django.conf import settings
 
         discount = Decimal(str(getattr(settings, "EBAY_ACTIVE_ASK_DISCOUNT", "0.85")))
-        ask_mean = (sum(trimmed_ask) / Decimal(str(len(trimmed_ask)))).quantize(
-            Decimal("0.01"), rounding=ROUND_HALF_UP
-        )
-        ask_med = Decimal(str(median([float(p) for p in trimmed_ask])))
-        discounted_med = (ask_med * discount).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+        ask_mean = quantize_usd(sum(trimmed_ask) / Decimal(str(len(trimmed_ask))))
+        ask_med = decimal_median(trimmed_ask)
+        discounted_med = quantize_usd(ask_med * discount)
         return {
             "source": "EBAY_ACTIVE_ASK",
             "is_blended": False,
@@ -675,87 +788,9 @@ def lookup_zero_key_public_comps(
     query: str,
     timeout: float = 3.0,
 ) -> dict[str, Any] | None:
-    """Lightweight zero-key secondary market comps query with browser headers and strict timeout."""
-    if not query or not query.strip():
-        return None
-
-    clean_q = re.sub(r"[^\w\s\-\.]", " ", query).strip()
-    if not clean_q:
-        return None
-
-    headers = {
-        "User-Agent": (
-            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-            "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
-        ),
-        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-        "Accept-Language": "en-US,en;q=0.9",
-    }
-    url = "https://www.ebay.com/sch/i.html"
-    params = {
-        "_nkw": clean_q,
-        "_sacat": "0",
-        "LH_Complete": "1",
-        "LH_Sold": "1",
-        "_sop": "13",
-    }
-
-    try:
-        with httpx.Client(timeout=timeout, follow_redirects=True, headers=headers) as client:
-            resp = client.get(url, params=params)
-            if resp.status_code in {403, 429, 503}:
-                logger.info("Zero-key comps throttled (%s) for '%s'", resp.status_code, clean_q)
-                return None
-            if resp.status_code != 200:
-                return None
-            html = resp.text
-    except Exception as exc:
-        logger.info("Zero-key comps request failed for '%s': %s", clean_q, exc)
-        return None
-
-    price_matches = re.findall(r'class="s-item__price"[^>]*>[\s\n]*\$([0-9,]+(?:\.[0-9]{2})?)', html)
-    if not price_matches:
-        price_matches = re.findall(r'\$([0-9,]+(?:\.[0-9]{2})?)', html)
-
-    raw_prices: list[Decimal] = []
-    for raw_p in price_matches:
-        val = Decimal(raw_p.replace(",", ""))
-        if Decimal("1.00") <= val <= Decimal("500000.00"):
-            raw_prices.append(val)
-
-    trimmed = _trim_outliers(raw_prices) if raw_prices else []
-    if not trimmed:
-        return None
-
-    med = Decimal(str(median([float(p) for p in trimmed]))).quantize(
-        Decimal("0.01"), rounding=ROUND_HALF_UP
-    )
-    low_val = min(trimmed).quantize(Decimal("0.01"))
-    high_val = max(trimmed).quantize(Decimal("0.01"))
-
-    return {
-        "source": "ZERO_KEY_COMPS",
-        "is_blended": False,
-        "is_ask": False,
-        "value": med,
-        "median": med,
-        "low": low_val,
-        "high": high_val,
-        "count": len(trimmed),
-        "sold": {
-            "count": len(trimmed),
-            "low": low_val,
-            "high": high_val,
-            "median": med,
-        },
-        "active_ask": None,
-        "raw": {
-            "sample_count": len(trimmed),
-            "is_blended": False,
-            "tier": "ZERO_KEY",
-            "prices": [str(p) for p in trimmed[:10]],
-        },
-    }
+    """Zero-key HTML scraping is disabled; rely on official APIs or Gemini Search Grounding."""
+    del query, timeout
+    return None
 
 
 BULLION_PREMIUM_BENCHMARKS: list[tuple[tuple[str, ...], str, Decimal, Decimal]] = [
@@ -835,6 +870,7 @@ def lookup_psa_cert(
     if not cert or not psa_token:
         return None
     from django.core.cache import cache
+
     from config.safe_http import encode_cert_number
 
     try:

@@ -83,6 +83,9 @@ def test_preprocess_image_for_ocr_outputs_downscaled_jpeg():
 
 
 def test_ocr_module_complete_branches():
+    # _get_ocr_engine cached failure & RapidOCR init paths
+    import time
+
     import numpy as np
 
     import apps.vision.ocr as ocr_mod
@@ -93,20 +96,19 @@ def test_ocr_module_complete_branches():
         parse_ocr_numismatic_hints,
     )
 
-    # _get_ocr_engine cached failure & RapidOCR init paths
-    orig_engine, orig_failed = ocr_mod._OCR_ENGINE, ocr_mod._OCR_INIT_FAILED
+    orig_engine, orig_fail_ts = ocr_mod._OCR_ENGINE, ocr_mod._OCR_LAST_FAIL_TS
     try:
         ocr_mod._OCR_ENGINE = None
-        ocr_mod._OCR_INIT_FAILED = True
+        ocr_mod._OCR_LAST_FAIL_TS = time.monotonic()
         assert ocr_mod._get_ocr_engine() is None
         assert extract_text_from_images([(b"abc", "image/jpeg")]) == ""
 
-        ocr_mod._OCR_INIT_FAILED = False
+        ocr_mod._OCR_LAST_FAIL_TS = 0.0
         with patch.dict("sys.modules", {"rapidocr_onnxruntime": None}):
             assert ocr_mod._get_ocr_engine() is None
-            assert ocr_mod._OCR_INIT_FAILED is True
+            assert ocr_mod._OCR_LAST_FAIL_TS > 0.0
     finally:
-        ocr_mod._OCR_ENGINE, ocr_mod._OCR_INIT_FAILED = orig_engine, orig_failed
+        ocr_mod._OCR_ENGINE, ocr_mod._OCR_LAST_FAIL_TS = orig_engine, orig_fail_ts
 
     # _preprocess_image_for_ocr corrupt bytes returns None
     assert _preprocess_image_for_ocr(b"not-an-image") is None
@@ -130,7 +132,7 @@ def test_ocr_module_complete_branches():
     with patch("cv2.QRCodeDetector.detectAndDecode", return_value=("https://pcgs.com/cert/12345678", np.array([]), None)):
         assert extract_barcode_hint([(bb.getvalue(), "image/png")]) == "12345678"
     with patch("cv2.QRCodeDetector.detectAndDecode", return_value=("RAW-BARCODE-ABC", np.array([]), None)):
-        assert extract_barcode_hint([(bb.getvalue(), "image/png")]) == "RAW-BARCODE-ABC"
+        assert extract_barcode_hint([(bb.getvalue(), "image/png")]) == ""
     with patch("cv2.QRCodeDetector.detectAndDecode", side_effect=RuntimeError("qr err")):
         assert extract_barcode_hint([(bb.getvalue(), "image/png")]) == ""
     with patch.dict("sys.modules", {"cv2": None}):

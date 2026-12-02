@@ -548,10 +548,10 @@ def _match_from_database(
                     },
                 }
 
-        # C. Numismatics: keyword score from DB
+        # C. Numismatics: keyword score from DB (no [:200] truncation)
         best_num: StaticNumismaticSpec | None = None
         best_score = 0
-        for num in StaticNumismaticSpec.objects.all()[:200]:
+        for num in StaticNumismaticSpec.objects.all().iterator(chunk_size=200):
             p_hits = sum(1 for kw in num.keywords if kw.upper() in upper)
             s_hits = sum(1 for kw in num.secondary_keywords if kw.upper() in upper)
             if p_hits > 0:
@@ -563,7 +563,12 @@ def _match_from_database(
         if best_num:
             yr = str(hints.get("year") or "")
             t = f"{yr} {best_num.series} {best_num.denomination}".strip() if yr else f"{best_num.series} {best_num.denomination}".strip()
-            cat = best_num.item_kind if best_num.item_kind in ("COIN", "BAR", "ROUND") else "COIN"
+            if best_num.item_kind == StaticNumismaticSpec.ItemKind.VINTAGE_BAR:
+                cat = "BAR"
+            elif best_num.item_kind in ("COIN", "BAR", "ROUND"):
+                cat = best_num.item_kind
+            else:
+                cat = "COIN"
             return {
                 "matched": True,
                 "key": best_num.ref_key,
@@ -595,11 +600,15 @@ def _match_from_database(
                     "composition": best_num.composition,
                     "edge_type": best_num.edge_type,
                     "is_key_date": best_num.is_key_date,
-                    "varieties": best_num.varieties,
+                    "varieties": (best_num.extra_specs or {}).get("varieties") or [],
                 },
             }
 
     except Exception as exc:
+        from django.db import OperationalError, ProgrammingError
+
+        if not isinstance(exc, (OperationalError, ProgrammingError, RuntimeError)):
+            raise
         logger.debug("Database reference match skipped or failed: %s", exc)
 
     return None
@@ -620,8 +629,12 @@ def match_static_reference(
     upper = text.upper()
     hints = hints or {}
 
-    # Check hot Redis / Django cache
-    cache_key = f"ref:match:{hashlib.sha256((upper + json.dumps(hints, sort_keys=True, default=str)).encode()).hexdigest()}"
+    # Check versioned hot Redis / Django cache
+    try:
+        cache_ver = cache.get("ref:match:version") or 1
+    except Exception:
+        cache_ver = 1
+    cache_key = f"ref:match:v{cache_ver}:{hashlib.sha256((upper + json.dumps(hints, sort_keys=True, default=str)).encode()).hexdigest()}"
     try:
         cached = cache.get(cache_key)
         if cached is not None:

@@ -13,7 +13,7 @@ from typing import Any
 
 import httpx
 from django.core.cache import cache
-from PIL import Image, ImageOps
+from PIL import Image
 from pillow_heif import register_heif_opener
 
 from apps.accounts.models import (
@@ -126,8 +126,6 @@ def _extract_json_block(text: str) -> dict[str, Any]:
     if start == -1:
         raise ValueError("LLM response did not contain a JSON object.")
     parsed, _ = json.JSONDecoder().raw_decode(cleaned[start:])
-    if not isinstance(parsed, dict):
-        raise ValueError("LLM response JSON root must be an object.")
     return parsed
 
 
@@ -209,8 +207,8 @@ def _enrich_identify_taxonomy(candidate: dict[str, Any], *, grounded: bool) -> d
 
     try:
         seed_taxonomy()
-    except Exception:
-        pass
+    except Exception as exc:
+        logger.debug("seed_taxonomy skipped: %s", exc)
     segments = list(taxonomy_segments_from_candidate(candidate))
     if not segments:
         candidate.setdefault("taxonomy_path", "")
@@ -535,6 +533,7 @@ def _post_ollama_chat(
 ) -> tuple[dict[str, Any], Any]:
     """Call Ollama /api/chat with thinking disabled, SSRF pinning, and 2 MB response cap."""
     from django.conf import settings as django_settings
+
     from config.safe_http import create_safe_httpx_client, read_bounded_response
 
     safe_base = validate_ollama_url(ollama_url)
@@ -732,9 +731,6 @@ def _ocr_text_candidate_is_grounded(
         return True
 
     if _COIN_DENOM_OCR_RE.search(text):
-        # Denomination in OCR: reject precious-metal medals that ignore it
-        if claims_precious and not _METAL_OCR_RE.search(text):
-            return False
         return True
 
     if denom and denom not in _EMPTY_DENOM:

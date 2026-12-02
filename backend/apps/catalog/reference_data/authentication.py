@@ -166,10 +166,22 @@ def get_authentication_profile(ref_key_or_text: str) -> dict[str, Any]:
             counterfeit_alert = alert
             break
 
+    mint_key = ""
+    if "MAPLE" in upper or "ROYAL CANADIAN" in upper:
+        mint_key = "ROYAL_CANADIAN_MINT"
+    elif "EAGLE" in upper or "US MINT" in upper or "AMERICAN" in upper:
+        mint_key = "US_MINT"
+    elif "BRITANNIA" in upper or "ROYAL MINT" in upper:
+        mint_key = "ROYAL_MINT_UK"
+    elif "GEIGER" in upper:
+        mint_key = "GEIGER_EDELMETALLE"
+    elif "PAMP" in upper or "FORTUNA" in upper:
+        mint_key = "PAMP_SUISSE"
+
     return {
         "has_counterfeit_alert": counterfeit_alert is not None,
         "counterfeit_alert": counterfeit_alert,
         "ping_specs": ping_data,
         "ping_frequencies_hz": ping_data,
-        "security_features": MINT_SECURITY_FEATURES.get("ROYAL_CANADIAN_MINT" if "MAPLE" in upper else ("US_MINT" if "EAGLE" in upper else "")) or [],
+        "security_features": MINT_SECURITY_FEATURES.get(mint_key) or [],
     }

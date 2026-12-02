@@ -3,7 +3,6 @@ from __future__ import annotations
 import json
 import logging
 import re
-import threading
 from dataclasses import dataclass
 from typing import Any
 
@@ -664,12 +663,28 @@ def classify_and_save_item(item_id: Any, *, use_ollama: bool = True) -> bool:
     return True
 
 
-@shared_task(name="catalog.classify_item_task")
+@shared_task(
+    name="catalog.classify_item_task",
+    acks_late=True,
+    reject_on_worker_lost=True,
+    soft_time_limit=120,
+    time_limit=150,
+    retry_backoff=True,
+    max_retries=3,
+)
 def classify_item_task(item_id: str) -> bool:
     return classify_and_save_item(item_id)
 
 
-@shared_task(name="catalog.resort_workspace_task")
+@shared_task(
+    name="catalog.resort_workspace_task",
+    acks_late=True,
+    reject_on_worker_lost=True,
+    soft_time_limit=120,
+    time_limit=150,
+    retry_backoff=True,
+    max_retries=3,
+)
 def resort_workspace_task(workspace_id: str) -> int:
     item_ids = list(
         CollectionItem.objects.filter(workspace_id=workspace_id, sort_override=False).values_list(
@@ -684,20 +699,16 @@ def resort_workspace_task(workspace_id: str) -> int:
 
 
 def _dispatch_background(fn, *args) -> None:
-    """Run via Celery if a broker is reachable, else fall back to a daemon thread."""
+    """Enqueue Celery task (or execute synchronously when CELERY_TASK_ALWAYS_EAGER=True)."""
+    from django.conf import settings
+
+    if getattr(settings, "CELERY_TASK_ALWAYS_EAGER", False):
+        fn(*args)
+        return
     try:
-        from django.conf import settings
-
-        broker = getattr(settings, "CELERY_BROKER_URL", "") or ""
-        if broker and not getattr(settings, "CELERY_TASK_ALWAYS_EAGER", False):
-            # In local dev without Redis running, fall back cleanly to thread
-            fn.delay(*args)
-            return
+        fn.delay(*args)
     except Exception as exc:
-        logger.debug("Celery dispatch unavailable, falling back to thread: %s", exc)
-
-    t = threading.Thread(target=fn, args=args, daemon=True)
-    t.start()
+        logger.warning("Celery dispatch failed for %s: %s", getattr(fn, "name", fn), exc)
 
 
 def enqueue_item_auto_sort(item: CollectionItem, *, force: bool = False) -> None:

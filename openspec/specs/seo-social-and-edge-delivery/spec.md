@@ -67,7 +67,15 @@ Public marketing pages SHALL provide an accessible share button that invokes the
 - **THEN** the canonical URL is copied via clipboard fallback and the UI confirms the copy action accessibly
 
 ### Requirement: Nginx security headers, compression, and cache isolation
-The Nginx edge server SHALL disable version exposure, enable gzip compression, serve clean prerendered HTML paths without trailing-slash redirects, apply security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `Content-Security-Policy`) across all static and cached responses, and apply immutable caching to `/assets/` vs. revalidation headers to HTML and crawler files.
+The system SHALL emit `Strict-Transport-Security: max-age=31536000; includeSubDomains`, `Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Resource-Policy: same-origin`, `Content-Security-Policy` (without `unsafe-inline` script/style bypasses where nonce/hash or compiled CSS allows), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, and `Referrer-Policy` in `frontend/nginx-security-headers.conf` and Gateway `ResponseHeaderModifier`, and forward `Host`, `X-Real-IP`, `X-Forwarded-For`, and `X-Forwarded-Proto` consistently across `/api/`, `/super-admin/`, `/static/`, and `/media/` proxy blocks in `frontend/nginx.conf`.
+
+#### Scenario: Static HTML and SPA responses include HSTS, COOP, and CORP headers
+- **WHEN** a browser requests `/` or any prerendered marketing route through Nginx or the Kubernetes Gateway
+- **THEN** the HTTP response includes `Strict-Transport-Security`, `Cross-Origin-Opener-Policy`, `Cross-Origin-Resource-Policy`, and `Content-Security-Policy` headers
+
+#### Scenario: Reverse proxy forwards client IP and Host headers on all backend routes
+- **WHEN** Nginx proxies `/api/`, `/super-admin/`, `/static/`, or `/media/` to `stackerstash-backend`
+- **THEN** `Host`, `X-Real-IP`, `X-Forwarded-For`, and `X-Forwarded-Proto` are explicitly forwarded without dropping headers
 
 #### Scenario: Edge server serves static crawler file vs. hashed asset
 - **WHEN** Nginx serves `/sitemap.xml` or `/index.html` versus `/assets/index-*.js`

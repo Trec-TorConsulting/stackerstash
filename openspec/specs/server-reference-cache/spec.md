@@ -124,7 +124,7 @@ The system SHALL map physical item dimensions and categories to compatible stora
 - **THEN** the system returns the matching Air-Tite direct-fit/ring capsule code (`H40.6` / `H38`) and standard Mint tube/monster box counts (`20 per tube / 500 per box`)
 
 ### Requirement: Static certification verification patterns and client-side barcode decoding
-The system SHALL maintain deterministic certification verification URL patterns for major grading services (`PCGS`, `NGC`, `PMG`, `PCGS_BANKNOTE`, `CACG`, `CAC`, `ANACS`, `ICG`, `PSA`, `BGS`, `CGC`, `SGC`, `TAG`) and shared backend/frontend regex parsers for 1D/2D barcodes and DataMatrix labels.
+The system SHALL maintain synchronized cert verification URL templates, hyphen-preserving sanitization, barcode parsers, grading designations, and Goldback denominations between backend `reference_data` and frontend `certPatterns.ts` / `specificationsCatalog.ts`.
 
 #### Scenario: Direct cert verification link generation
 - **WHEN** an item possesses a known grading service and certification number
@@ -134,8 +134,16 @@ The system SHALL maintain deterministic certification verification URL patterns 
 - **WHEN** a user scans or uploads a slab with a machine-readable barcode or DataMatrix encoding a cert number
 - **THEN** the parser extracts the grading service and certification number deterministically with zero Vision AI invocations
 
+#### Scenario: NGC hyphenated cert preserved in frontend verification URL
+- **WHEN** `buildCertVerificationUrl("NGC", "6023912-001")` is called on the frontend
+- **THEN** the hyphen is preserved and URL-encoded (`6023912-001`), matching backend `build_cert_verification_url`
+
+#### Scenario: Frontend and backend cert URLs and catalogs match
+- **WHEN** a user verifies `PCGS_BANKNOTE`, `CAC`, `ANACS`, `ICG`, `SGC`, or `TAG` certs or views Goldback denominations
+- **THEN** frontend `certPatterns.ts` and `specificationsCatalog.ts` match backend `cert_patterns.py`, `grading.py` (`UC`/`FSB`), and `reference_catalog.py` (`1/4`, `1/2`, `2` Goldbacks)
+
 ### Requirement: Tiered periodic catalog synchronization
-The system SHALL execute scheduled idempotent Celery Beat synchronization jobs across tiered cadences—Weekly for static catalog specs and fee schedules, Daily for FX rates, EOD spot/GSR baselines, new sets, and population rollups, and Hourly for volatile market rollups—preserving prior valid records if any upstream source fails.
+The system SHALL use UTC `timezone.now().date()` for daily FX and EOD GSR keys, validate non-2xx HTTP responses with retries and size caps, and invalidate reference match caches without blocking Redis `KEYS`.
 
 #### Scenario: Weekly static catalog update
 - **WHEN** the weekly scheduled sync task executes
@@ -149,6 +157,14 @@ The system SHALL execute scheduled idempotent Celery Beat synchronization jobs a
 - **WHEN** the hourly sync task executes and an upstream network call times out or fails schema validation
 - **THEN** the system logs the failure in `ReferenceSyncLog`, retains previously persisted valid static records without data loss, and serves lookups cleanly from local DB and Redis cache
 
+#### Scenario: Daily FX sync uses UTC date consistently
+- **WHEN** `run_daily_reference_sync` executes on a host in a non-UTC timezone
+- **THEN** `ref_key` and `as_of_date` use `timezone.now().date()` consistently with `as_of_timestamp`
+
+#### Scenario: Cache invalidation avoids blocking KEYS command
+- **WHEN** `run_weekly_static_sync` invalidates `ref:match:*` entries
+- **THEN** it increments a versioned namespace key or uses `delete_pattern` instead of calling blocking `cache.keys()`
+
 ### Requirement: Historical spot baselines, multi-currency FX, and hobby glossary
 The system SHALL store daily fiat FX rates, daily EOD historical spot and GSR baselines, a canonical collector abbreviation/glossary dictionary, and non-advisory bullion tax reporting reference thresholds for offline lookup and normalization.
 
@@ -159,3 +175,10 @@ The system SHALL store daily fiat FX rates, daily EOD historical spot and GSR ba
 #### Scenario: Expand hobby jargon and abbreviations locally
 - **WHEN** a user or OCR normalizer queries a collector abbreviation such as `OGH`, `DMPL`, `VAM`, `EPQ`, `RPA`, `SSP`, or `SIR`
 - **THEN** the system returns its canonical name, domain category, and plain-English explanation from the static glossary dictionary
+
+### Requirement: Reference API rate limiting and input validation
+The system SHALL enforce rate limits and input length/numeric bounds on all `/api/v1/reference/*` endpoints and sanitize `/sync-status` error details.
+
+#### Scenario: Non-finite grading ROI input rejected
+- **WHEN** a client requests `/api/v1/reference/grading-roi?raw_value=nan&graded_value=100`
+- **THEN** the endpoint rejects the request with HTTP `422` instead of raising `InvalidOperation` (`500`)

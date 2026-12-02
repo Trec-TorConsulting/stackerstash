@@ -306,7 +306,7 @@ export function detectSubjectBox(
   const interiorComps = validComps.filter((c) => !c.touchesBorder);
   const candidates = interiorComps.length > 0 ? interiorComps : validComps;
 
-  let bestComp: Component2D | null = null;
+  let bestComp: Component2D = candidates[0];
   let bestScore = -1;
 
   for (const c of candidates) {
@@ -320,10 +320,6 @@ export function detectSubjectBox(
       bestScore = score;
       bestComp = c;
     }
-  }
-
-  if (!bestComp || bestComp.maxX <= bestComp.minX || bestComp.maxY <= bestComp.minY) {
-    return null;
   }
 
   let minCol = bestComp.minX;

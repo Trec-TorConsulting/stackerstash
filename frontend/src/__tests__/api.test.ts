@@ -157,7 +157,12 @@ describe("api helpers and client methods", () => {
     await api.bulkUpdateItems({ item_ids: ["i1"], status: "IN_COLLECTION" });
 
     await api.uploadPhoto("i1", dummyFile);
-    await api.uploadPhoto("i1", dummyFile, "REVERSE", true, { autoCrop: false });
+    await api.uploadPhoto("i1", dummyFile, "REVERSE", true, {
+      autoCrop: false,
+      removeBackground: true,
+      cleanCutout: false,
+      shapeHint: "circle",
+    });
     await api.rotatePhoto("i1", "p1");
     await api.rotatePhoto("i1", "p1", 180);
     await api.setPrimaryPhoto("i1", "p1");

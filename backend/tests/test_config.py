@@ -244,8 +244,10 @@ def test_crypto_auth_and_account_model_helpers():
 def test_multifernet_rotation_log_redaction_and_media_signing_bounds():
     import logging
     import uuid
+
     from cryptography.fernet import Fernet
     from django.core.management import call_command
+
     from apps.accounts.crypto import encrypt_secret, rotate_ciphertext
     from config.logging_filters import SecretRedactionFilter
 
@@ -298,3 +300,69 @@ def test_multifernet_rotation_log_redaction_and_media_signing_bounds():
         with override_settings(MEDIA_SIGNING_KEYS=["wrong-key"]):
             with pytest.raises(MediaSignatureError, match="Invalid media signature"):
                 verify_signed_media_path(raw_new)
+
+
+@pytest.mark.django_db
+def test_observability_correlation_json_logs_and_metrics(client):
+    import json as _json
+    import logging
+
+    from config.correlation import CorrelationContextFilter, JsonFormatter, get_request_id
+
+    # 1. X-Request-ID propagation (valid preserved, invalid replaced)
+    resp_ok = client.get("/healthz", HTTP_X_REQUEST_ID="req-abc-123")
+    assert resp_ok.status_code == 200
+    assert resp_ok["X-Request-ID"] == "req-abc-123"
+
+    resp_bad = client.get("/healthz", HTTP_X_REQUEST_ID="bad\nheader")
+    assert resp_bad.status_code == 200
+    assert resp_bad["X-Request-ID"] != "bad\nheader"
+    assert len(resp_bad["X-Request-ID"]) == 32
+    assert get_request_id() == ""
+
+    # 2. CorrelationContextFilter + JsonFormatter
+    filt = CorrelationContextFilter()
+    fmt = JsonFormatter()
+    rec = logging.LogRecord("test.obs", logging.INFO, __file__, 1, "hello", (), None)
+    assert filt.filter(rec) is True
+    parsed = _json.loads(fmt.format(rec))
+    assert parsed["level"] == "INFO"
+    assert parsed["message"] == "hello"
+    assert parsed["request_id"] == "-"
+
+    # 3. /metrics Prometheus exposition
+    m_resp = client.get("/metrics")
+    assert m_resp.status_code == 200
+    body = m_resp.content.decode("utf-8")
+    assert "stackerstash_up 1" in body
+    assert "stackerstash_items_total" in body
+
+    # 4. JsonFormatter exception branch + DEBUG /api/v1/docs header branch + empty DNS + serve_media backends
+    try:
+        raise ZeroDivisionError("boom")
+    except ZeroDivisionError:
+        import sys
+
+        exc_rec = logging.LogRecord("test.obs", logging.ERROR, __file__, 1, "boom", (), sys.exc_info())
+        exc_parsed = _json.loads(fmt.format(exc_rec))
+        assert "ZeroDivisionError" in exc_parsed["exception"]
+
+    with override_settings(DEBUG=True):
+        docs_resp = client.get("/api/v1/docs")
+        assert docs_resp.status_code in (200, 404)
+
+    from config.safe_http import SSRFBlockedError, validate_and_resolve_host
+
+    with patch("config.safe_http.socket.getaddrinfo", return_value=[]):
+        with pytest.raises(SSRFBlockedError, match="No IP addresses resolved"):
+            validate_and_resolve_host("empty.example.com", 443)
+
+    signed_media = build_signed_media_url("test-photo.jpg")
+    with override_settings(MEDIA_STORAGE_BACKEND="s3"):
+        with patch("config.urls.default_storage.url", return_value="https://cdn.example.com/test-photo.jpg"):
+            s3_resp = client.get(signed_media)
+            assert s3_resp.status_code == 302
+    with override_settings(MEDIA_STORAGE_BACKEND="local", USE_X_ACCEL_REDIRECT=True):
+        accel_resp = client.get(signed_media)
+        assert accel_resp.status_code == 200
+        assert accel_resp["X-Accel-Redirect"] == "/_internal_media/test-photo.jpg"

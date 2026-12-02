@@ -75,3 +75,13 @@ media:
 env:
   DJANGO_DEBUG: "false"
   SECRET_NAME: "stackerstash-secrets"
+
+monitoring:
+  serviceMonitor:
+    enabled: false
+    interval: 30s
+
+backup:
+  enabled: false
+  schedule: "0 2 * * *"
+  retentionDays: 30

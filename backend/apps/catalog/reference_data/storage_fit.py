@@ -13,7 +13,8 @@ AIR_TITE_CAPSULE_TABLE: list[dict[str, Any]] = [
     {"min_mm": 21.6, "max_mm": 24.5, "direct_fit": "T24", "ring_model": "T-Ring", "examples": "US Quarter, British Sovereign"},
     {"min_mm": 24.6, "max_mm": 27.5, "direct_fit": "H27", "ring_model": "H-Ring", "examples": "US 1/2 oz Gold Eagle, US $10 Gold Eagle"},
     {"min_mm": 27.6, "max_mm": 30.6, "direct_fit": "H30", "ring_model": "H-Ring", "examples": "US Half Dollar (30.6mm), 1 oz Gold Maple (30.0mm)"},
-    {"min_mm": 30.7, "max_mm": 32.7, "direct_fit": "H32.7", "ring_model": "H-Ring", "examples": "US 1 oz Gold Eagle (32.7mm), Krugerrand (32.77mm)"},
+    {"min_mm": 30.7, "max_mm": 32.8, "direct_fit": "H32.7", "ring_model": "H-Ring", "examples": "US 1 oz Gold Eagle (32.7mm), Krugerrand (32.77mm)"},
+    {"min_mm": 32.9, "max_mm": 36.9, "direct_fit": "H36", "ring_model": "H-Ring", "examples": "Crown-sized / 33-36mm Silver Coins"},
     {"min_mm": 37.0, "max_mm": 38.1, "direct_fit": "H38", "ring_model": "H-Ring", "examples": "US Morgan & Peace Dollar (38.1mm), 1 oz Silver Maple (38.0mm)"},
     {"min_mm": 38.2, "max_mm": 39.0, "direct_fit": "H39", "ring_model": "H-Ring", "examples": "Standard 1 oz Generic Silver Rounds (39.0mm)"},
     {"min_mm": 39.1, "max_mm": 40.6, "direct_fit": "H40.6", "ring_model": "H-Ring", "examples": "American Silver Eagle (40.6mm)"},
@@ -133,7 +134,7 @@ def recommend_storage_fit(
     s_upper = (series or "").upper()
     matched_tube = None
     for tube_key, tube_data in MINT_TUBE_CAPACITIES.items():
-        if tube_key.replace("_", " ") in s_upper or any(w in s_upper for w in tube_key.split("_")[:2]):
+        if tube_key.replace("_", " ") in s_upper:
             matched_tube = tube_data
             break
 

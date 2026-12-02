@@ -9,7 +9,6 @@ from apps.accounts.models import ProviderCredential
 from apps.vision import services
 from apps.vision.ocr import parse_ocr_numismatic_hints
 
-
 MOTTO_ONLY = "2019\nLIBERTY\nE PLURIBUS UNUM\nUNITED STATES OF AMERICA\nIN GOD WE TRUST"
 ONE_CENT = "2019\nONE CENT\nUNITED STATES OF AMERICA\nE PLURIBUS UNUM"
 SILVER_MEDAL_OCR = "1 OZ FINE SILVER\n.999\nAMERICAN LIBERTY\nMEDAL\n2019"
@@ -210,6 +209,7 @@ def test_identify_images_rejects_poisoned_ocr_text_cache(user_a, monkeypatch):
         }
 
     import io
+
     from PIL import Image
 
     buf = io.BytesIO()

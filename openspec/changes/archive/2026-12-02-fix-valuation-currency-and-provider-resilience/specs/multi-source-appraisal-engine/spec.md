@@ -39,6 +39,10 @@ The system SHALL isolate external provider failures using bounded retries with e
 ### Requirement: Scheduled Background Re-Appraisal
 The system SHALL execute `AppraisalJob` and `reappraise_stale_items_task` via Celery workers with explicit timeouts, stale-job expiration, and `update_fields` persistence, keeping external spot-price HTTP calls outside `@transaction.atomic`.
 
+#### Scenario: Transient provider outage retries safely without duplicate work
+- **WHEN** a Celery valuation task encounters a transient `httpx.TransportError` or worker SIGTERM
+- **THEN** `acks_late=True` and `autoretry_for` re-queue the task with exponential backoff up to `max_retries=3` using JSON serialization
+
 #### Scenario: Manual user value override is preserved
 - **WHEN** an item has a user-locked or `USER`-provenance `market_value_unit`
 - **THEN** the scheduled re-appraisal task SHALL skip overwriting `market_value_unit` while still updating `melt_value_unit` and reference metadata.

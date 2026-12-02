@@ -1,3 +1,4 @@
+import io
 import json
 from decimal import Decimal
 from unittest.mock import MagicMock, patch
@@ -5,10 +6,17 @@ from unittest.mock import MagicMock, patch
 import pytest
 from django.contrib.auth import get_user_model
 from django.core.files.uploadedfile import SimpleUploadedFile
+from PIL import Image
 
 from apps.accounts.models import ProviderCredential, Workspace
 from apps.catalog.models import CollectionItem, ItemPhoto
 from apps.vision.services import estimate_item_value_with_ai, extract_grounding_market_comps
+
+
+def _tiny_jpeg_bytes() -> bytes:
+    buf = io.BytesIO()
+    Image.new("RGB", (32, 32), color=(120, 140, 160)).save(buf, format="JPEG")
+    return buf.getvalue()
 
 
 @pytest.mark.django_db
@@ -33,7 +41,7 @@ def test_estimate_item_value_with_ai_attaches_photos(mock_client_cls):
         workspace=ws,
         item=item,
         label=ItemPhoto.Label.OBVERSE,
-        image=SimpleUploadedFile("obv.jpg", b"fake-jpeg-bytes", content_type="image/jpeg"),
+        image=SimpleUploadedFile("obv.jpg", _tiny_jpeg_bytes(), content_type="image/jpeg"),
     )
 
     mock_resp = MagicMock()

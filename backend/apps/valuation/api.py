@@ -58,14 +58,23 @@ class ValuationHistoryOut(Schema):
 
 
 @valuation_router.post("/items/{item_id}/appraise", response=AppraisalJobOut)
-def appraise_collection_item(request, item_id: UUID, sync: bool = False):
+def appraise_collection_item(request, item_id: UUID):
+    from apps.accounts.auth import enforce_rate_limit
+
     require_editor(request)
+    enforce_rate_limit(
+        request,
+        "valuation_appraise",
+        identifier=str(request.workspace.id),
+        limit=30,
+        window_seconds=60,
+    )
     item = get_object_or_404(
         CollectionItem.objects.select_related("container").prefetch_related("photos"),
         id=item_id,
         workspace=request.workspace,
     )
-    job = start_appraisal_job(item, request.workspace, sync=sync)
+    job = start_appraisal_job(item, request.workspace)
     job.item.refresh_from_db()
     return AppraisalJobOut(
         id=job.id,

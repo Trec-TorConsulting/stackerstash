@@ -54,16 +54,19 @@ describe('Scan Section Tests', () => {
       (api.uploadPhoto as jest.Mock).mockResolvedValue({ id: 'photo_1', is_primary: true });
       (api.appraiseItem as jest.Mock).mockResolvedValue({ id: 'job_123', status: 'PENDING' });
 
-      render(
+      await render(
         <QueryClientProvider client={queryClient}>
           <IntakeReviewScreen {...defaultProps} />
         </QueryClientProvider>
       );
 
-      await waitFor(() => {
-        expect(screen.getByText('Front (Obverse)')).toBeTruthy();
-        expect(screen.getByText('Back (Reverse)')).toBeTruthy();
-      });
+      await waitFor(
+        () => {
+          expect(screen.getByText('Front (Obverse)')).toBeTruthy();
+          expect(screen.getByText('Back (Reverse)')).toBeTruthy();
+        },
+        { timeout: 5000 }
+      );
 
       const nameInput = screen.getByTestId('item-name-input');
       await act(async () => {

@@ -1,3 +1,4 @@
+import { describe, expect, it } from "vitest";
 import {
   evaluateSoftAssistReadiness,
   softAssistRisingEdge,
@@ -55,6 +56,20 @@ describe("evaluateSoftAssistReadiness", () => {
     const r = evaluateSoftAssistReadiness({ ...good, hasGlare: true });
     expect(r.ready).toBe(false);
     expect(r.reasons).toContain("glare");
+  });
+
+  it("fails when too_small, edge_clipped, or too_bright", () => {
+    const small = evaluateSoftAssistReadiness({ ...good, framingState: "too_small" });
+    expect(small.ready).toBe(false);
+    expect(small.reasons).toContain("too_small");
+
+    const clipped = evaluateSoftAssistReadiness({ ...good, framingState: "edge_clipped" });
+    expect(clipped.ready).toBe(false);
+    expect(clipped.reasons).toContain("edge_clipped");
+
+    const bright = evaluateSoftAssistReadiness({ ...good, meanLuma: 245, innerLuma: 245 });
+    expect(bright.ready).toBe(false);
+    expect(bright.reasons).toContain("too_bright");
   });
 });
 

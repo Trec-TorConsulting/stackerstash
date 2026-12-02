@@ -258,8 +258,6 @@ def backfill_item_from_sort(item: CollectionItem) -> PathAssignment | None:
                 segments.append("PAMP Suisse")
             else:
                 segments.append(mint)
-        elif sub:
-            segments.append(sub)
     elif sub:
         segments.append(sub)
 
