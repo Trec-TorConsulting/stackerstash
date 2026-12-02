@@ -4,6 +4,8 @@ import {
   Camera,
   Check,
   Coins,
+  Eye,
+  EyeOff,
   FolderTree,
   LayoutDashboard,
   LogOut,
@@ -19,6 +21,7 @@ import {
   getWorkspaceRole,
   type AuthUser,
 } from "../lib/api";
+import { PrivacyBlurProvider, usePrivacyBlur } from "../lib/privacyBlur";
 import { WorkspaceProvider } from "../lib/workspaceContext";
 import { BrandLogo } from "./BrandLogo";
 import { SiteFooter } from "./SiteFooter";
@@ -40,7 +43,37 @@ const BASE_NAV_ITEMS = [
   { to: "/alerts", label: "Alerts", icon: Bell },
 ];
 
-export function Layout({ user, onLogout, onSwitchWorkspace }: LayoutProps) {
+function PrivacyBlurToggle({ className = "" }: { className?: string }) {
+  const { enabled, toggle } = usePrivacyBlur();
+  const Icon = enabled ? EyeOff : Eye;
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      aria-pressed={enabled}
+      aria-label={enabled ? "Privacy Blur on — show values" : "Privacy Blur off — hide values"}
+      title={`Privacy Blur (Alt+Shift+P): ${enabled ? "values hidden" : "tap to hide totals & locations"}`}
+      className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
+        enabled
+          ? "border-amber-500/50 bg-amber-500/15 text-amber-300"
+          : "border-slate-700 text-slate-400 hover:text-slate-100 hover:bg-slate-800/60"
+      } ${className}`}
+    >
+      <Icon className="h-4 w-4" aria-hidden="true" />
+      <span>{enabled ? "Privacy on" : "Privacy"}</span>
+    </button>
+  );
+}
+
+export function Layout(props: LayoutProps) {
+  return (
+    <PrivacyBlurProvider>
+      <LayoutShell {...props} />
+    </PrivacyBlurProvider>
+  );
+}
+
+function LayoutShell({ user, onLogout, onSwitchWorkspace }: LayoutProps) {
   const qc = useQueryClient();
   const toast = useToast();
   const canEdit = canEditWorkspace(user.workspace);
@@ -103,6 +136,7 @@ export function Layout({ user, onLogout, onSwitchWorkspace }: LayoutProps) {
           </div>
           <div className="mb-5 space-y-1.5">
             <VaultSwitcher user={user} onSwitchWorkspace={onSwitchWorkspace} />
+            <PrivacyBlurToggle className="w-full justify-center" />
             {user.workspace.is_shared && (
               <div className="px-2 text-[11px] text-sky-300 flex items-center justify-between gap-1">
                 <span>
@@ -155,6 +189,7 @@ export function Layout({ user, onLogout, onSwitchWorkspace }: LayoutProps) {
       <header className="no-print md:hidden flex items-center justify-between gap-2 px-4 py-3 pt-[calc(0.75rem+env(safe-area-inset-top,0px))] border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-30">
         <BrandLogo size="sm" />
         <div className="flex items-center gap-2">
+          <PrivacyBlurToggle />
           <VaultSwitcher user={user} onSwitchWorkspace={onSwitchWorkspace} compact />
           <button
             onClick={onLogout}

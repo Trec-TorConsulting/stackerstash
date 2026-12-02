@@ -18,6 +18,7 @@ import {
   List,
   Printer,
   Search,
+  Share2,
   Square,
   Trash2,
   Upload,
@@ -28,6 +29,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { CollectionItemCard } from "../components/collection/CollectionItemCard";
 import { ConfirmDialog } from "../components/ConfirmDialog";
 import { ImportWizardModal } from "../components/ImportWizardModal";
+import { ShowcaseManagerModal } from "../components/showcase/ShowcaseManagerModal";
 import { useToast } from "../components/ToastProvider";
 import {
   api,
@@ -36,6 +38,7 @@ import {
   type ContainerNode,
   type UserWorkspace,
 } from "../lib/api";
+import { usePrivacyBlur } from "../lib/privacyBlur";
 import { useWorkspacePermissions } from "../lib/workspaceContext";
 import {
   CARD_GRADING_SERVICES,
@@ -67,6 +70,7 @@ function flattenContainers(
 
 export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWorkspace } = {}) {
   const { workspace, canEdit } = useWorkspacePermissions(activeWorkspace);
+  const { maskMoney, maskLocation } = usePrivacyBlur();
   const activeWorkspaceId = workspace?.id ?? getActiveWorkspaceId() ?? "default";
   const [searchParams, setSearchParams] = useSearchParams();
   const qc = useQueryClient();
@@ -87,6 +91,7 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
   const [collapsedGroups, setCollapsedGroups] = useState<Set<string>>(new Set());
   const [importMsg, setImportMsg] = useState<string | null>(null);
   const [isImportOpen, setIsImportOpen] = useState(false);
+  const [isShowcaseOpen, setIsShowcaseOpen] = useState(false);
   const [exportingFormat, setExportingFormat] = useState<"csv" | "json" | "insurance" | null>(null);
   const [eagerImages, setEagerImages] = useState(false);
 
@@ -422,7 +427,7 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
         <h1 className="text-xl font-bold">Stackers Stash — Vault Inventory &amp; Insurance Report</h1>
         <p className="text-xs mt-1">
           Vault: {workspace?.name || "Primary Vault"} • Entries: {items.length} of {totalCount} •
-          Total Market Value: {formatUsd(totalPortfolioPrintValue.toFixed(2))}
+          Total Market Value: {maskMoney(formatUsd(totalPortfolioPrintValue.toFixed(2)))}
         </p>
       </div>
 
@@ -467,6 +472,13 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
                 className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-xs font-medium"
               >
                 <Upload className="h-3.5 w-3.5" /> Import / Migrate CSV
+              </button>
+              <button
+                type="button"
+                onClick={() => setIsShowcaseOpen(true)}
+                className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-xs font-medium"
+              >
+                <Share2 className="h-3.5 w-3.5" /> Share Showcase
               </button>
             </>
           )}
@@ -927,7 +939,7 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
                     </span>
                   </div>
                   <span className="text-sm font-mono font-semibold text-amber-300">
-                    {formatUsd(group.totalMarket)}
+                    {maskMoney(formatUsd(group.totalMarket))}
                   </span>
                 </button>
                 {!isCollapsed && (
@@ -953,7 +965,7 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
                               <span className="text-xs text-slate-400">({sub.items.length})</span>
                             </div>
                             <span className="text-xs font-mono text-amber-300/90">
-                              {formatUsd(sub.totalMarket)}
+                              {maskMoney(formatUsd(sub.totalMarket))}
                             </span>
                           </button>
                           {!subCollapsed && (
@@ -1098,13 +1110,13 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
                         ? `${item.grading_service} ${item.grade} ${item.cert_number ? `#${item.cert_number}` : ""}`.trim()
                         : "Raw"}
                     </td>
-                    <td className="py-3 px-4 text-slate-400">{item.container_name || "—"}</td>
+                    <td className="py-3 px-4 text-slate-400">{item.container_name ? maskLocation(item.container_name) : "—"}</td>
                     <td className="py-3 px-4 text-right font-mono">{item.quantity}</td>
                     <td className="py-3 px-4 text-right font-mono text-slate-300">
-                      {formatUsd(item.total_melt_value)}
+                      {maskMoney(formatUsd(item.total_melt_value))}
                     </td>
                     <td className="py-3 px-4 text-right font-mono font-semibold text-amber-300">
-                      {formatUsd(item.total_market_value)}
+                      {maskMoney(formatUsd(item.total_market_value))}
                     </td>
                   </tr>
                 );
@@ -1148,6 +1160,14 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
         onCancel={() => setConfirmBulkDelete(false)}
         onConfirm={() => bulkDeleteMut.mutate(selectedList)}
       />
+
+      {canEdit && (
+        <ShowcaseManagerModal
+          open={isShowcaseOpen}
+          onClose={() => setIsShowcaseOpen(false)}
+          canEdit={canEdit}
+        />
+      )}
 
       {canEdit && (
         <ImportWizardModal

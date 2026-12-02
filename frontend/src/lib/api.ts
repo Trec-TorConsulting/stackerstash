@@ -800,6 +800,97 @@ export async function apiFetchBlob(path: string, init: ApiFetchOptions = {}): Pr
   return resp.blob();
 }
 
+export type ShowcaseScopeType = "VAULT" | "CONTAINER" | "TAG";
+
+export interface Showcase {
+  id: string;
+  slug: string;
+  public_path: string;
+  title: string;
+  description: string;
+  scope_type: ShowcaseScopeType;
+  scope_id_or_tag: string;
+  scope_label: string;
+  is_active: boolean;
+  is_live: boolean;
+  show_market_value: boolean;
+  show_cost_basis: boolean;
+  mask_cert_numbers: boolean;
+  allow_inquiries: boolean;
+  expires_at: string | null;
+  view_count: number;
+  inquiry_count: number;
+  created_at: string;
+}
+
+export interface ShowcaseInput {
+  title: string;
+  description?: string;
+  scope_type: ShowcaseScopeType;
+  scope_id_or_tag?: string;
+  slug?: string | null;
+  is_active?: boolean;
+  show_market_value?: boolean;
+  show_cost_basis?: boolean;
+  mask_cert_numbers?: boolean;
+  allow_inquiries?: boolean;
+  expires_at?: string | null;
+}
+
+export interface PublicShowcasePhoto {
+  url: string;
+  thumbnail_url?: string | null;
+  label: string;
+  is_primary: boolean;
+}
+
+/** Strict public allowlist: redacted fields are absent from the payload, not blanked. */
+export interface PublicShowcaseItem {
+  id: string;
+  title: string;
+  category: string;
+  status: string;
+  country: string;
+  year: string;
+  mint_or_refiner: string;
+  denomination: string;
+  series: string;
+  quantity: number;
+  metal_type: string;
+  weight_value: string;
+  weight_unit: string;
+  grading_service: string;
+  grade: string;
+  cert_number: string;
+  cert_masked: boolean;
+  mint_mark: string;
+  variety: string;
+  photos: PublicShowcasePhoto[];
+  market_value_unit?: string;
+  total_market_value?: string;
+  purchase_price?: string | null;
+  sold_price?: string | null;
+}
+
+export interface PublicShowcase {
+  slug: string;
+  title: string;
+  description: string;
+  item_count: number;
+  show_market_value: boolean;
+  show_cost_basis: boolean;
+  mask_cert_numbers: boolean;
+  allow_inquiries: boolean;
+  items: PublicShowcaseItem[];
+}
+
+export interface ShowcaseInquiryInput {
+  item_id?: string | null;
+  name?: string;
+  email: string;
+  message: string;
+}
+
 export const api = {
   register: (payload: { email: string; password: string; display_name?: string }) =>
     apiFetch<{ access_token: string; user: AuthUser }>("/auth/register", {
@@ -1324,5 +1415,27 @@ export const api = {
   },
   getReferenceSyncStatus: () =>
     apiFetch<any[]>("/catalog/reference/sync-status"),
+  listShowcases: () => apiFetch<Showcase[]>("/catalog/showcases/"),
+  createShowcase: (payload: ShowcaseInput) =>
+    apiFetch<Showcase>("/catalog/showcases/", { method: "POST", body: JSON.stringify(payload) }),
+  updateShowcase: (id: string, payload: Partial<Omit<ShowcaseInput, "slug">>) =>
+    apiFetch<Showcase>(`/catalog/showcases/${encodePathSegment(id)}`, {
+      method: "PATCH",
+      body: JSON.stringify(payload),
+    }),
+  deleteShowcase: (id: string) =>
+    apiFetch<void>(`/catalog/showcases/${encodePathSegment(id)}`, { method: "DELETE" }),
+  getPublicShowcase: (slug: string) =>
+    apiFetch<PublicShowcase>(`/public/showcases/${encodePathSegment(slug)}`, {
+      auth: false,
+      workspace: false,
+    }),
+  inquirePublicShowcase: (slug: string, payload: ShowcaseInquiryInput) =>
+    apiFetch<{ detail: string }>(`/public/showcases/${encodePathSegment(slug)}/inquire`, {
+      method: "POST",
+      auth: false,
+      workspace: false,
+      body: JSON.stringify(payload),
+    }),
 };
 

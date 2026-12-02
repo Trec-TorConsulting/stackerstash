@@ -40,6 +40,7 @@ import {
   type UserWorkspace,
   type ValuationHistoryEntry,
 } from "../lib/api";
+import { usePrivacyBlur } from "../lib/privacyBlur";
 import { useWorkspacePermissions } from "../lib/workspaceContext";
 import {
   CARD_GRADING_SERVICES,
@@ -107,6 +108,7 @@ function ItemDetailContent({
   activeWorkspace?: UserWorkspace;
 }) {
   const { workspace, canEdit } = useWorkspacePermissions(activeWorkspace);
+  const { maskMoney, maskLocation, enabled: privacyBlurOn } = usePrivacyBlur();
   const activeWorkspaceId = workspace?.id ?? getActiveWorkspaceId() ?? "default";
   const [searchParams] = useSearchParams();
   const initialJobId = searchParams.get("job");
@@ -627,7 +629,7 @@ function ItemDetailContent({
             {item.container_name && (
               <>
                 <span>•</span>
-                <span>{item.container_name}</span>
+                <span>{maskLocation(item.container_name)}</span>
               </>
             )}
             {(item.sort_category || item.sort_subcategory) && (
@@ -1068,7 +1070,7 @@ function ItemDetailContent({
             )}
             <div className="flex justify-between">
               <span className="text-slate-400">Cost Basis</span>
-              <span className="font-mono">{formatUsd(item.purchase_price)}</span>
+              <span className="font-mono">{maskMoney(formatUsd(item.purchase_price))}</span>
             </div>
             {item.purchase_date && (
               <div className="flex justify-between">
@@ -1079,12 +1081,12 @@ function ItemDetailContent({
             {item.vendor && (
               <div className="flex justify-between">
                 <span className="text-slate-400">Vendor</span>
-                <span>{item.vendor}</span>
+                <span>{privacyBlurOn ? maskMoney("") : item.vendor}</span>
               </div>
             )}
             <div className="flex justify-between">
               <span className="text-slate-400">Unrealized P&amp;L</span>
-              <span className="font-mono">{formatUsd(item.unrealized_gain_loss)}</span>
+              <span className="font-mono">{maskMoney(formatUsd(item.unrealized_gain_loss))}</span>
             </div>
             {(item.grading_service !== "NONE" ||
               item.category === "SLAB" ||

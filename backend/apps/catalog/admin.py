@@ -4,7 +4,9 @@ from .models import (
     CollectionItem,
     Container,
     ItemPhoto,
+    PublicShowcase,
     ReferenceSyncLog,
+    ShowcaseInquiry,
     StaticBanknoteSpec,
     StaticCardSpec,
     StaticGradingReference,
@@ -89,3 +91,17 @@ class ReferenceSyncLogAdmin(admin.ModelAdmin):
     list_filter = ("sync_tier", "status")
     search_fields = ("source_name", "error_message")
 
+
+
+@admin.register(PublicShowcase)
+class PublicShowcaseAdmin(admin.ModelAdmin):
+    list_display = ("title", "slug", "scope_type", "is_active", "view_count", "workspace", "created_at")
+    list_filter = ("scope_type", "is_active", "allow_inquiries")
+    search_fields = ("title", "slug")
+    readonly_fields = ("view_count",)
+
+
+@admin.register(ShowcaseInquiry)
+class ShowcaseInquiryAdmin(admin.ModelAdmin):
+    list_display = ("showcase", "sender_email", "relayed", "created_at")
+    list_filter = ("relayed",)

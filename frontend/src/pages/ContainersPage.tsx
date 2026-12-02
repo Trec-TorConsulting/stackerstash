@@ -1,11 +1,13 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { AlertCircle, FolderPlus, FolderTree, Pencil, Trash2 } from "lucide-react";
+import { AlertCircle, FolderPlus, FolderTree, Pencil, Share2, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ConfirmDialog } from "../components/ConfirmDialog";
+import { ShowcaseManagerModal } from "../components/showcase/ShowcaseManagerModal";
 import { useToast } from "../components/ToastProvider";
 import { api, type ContainerNode, type UserWorkspace } from "../lib/api";
 import { formatUsd } from "../lib/format";
+import { usePrivacyBlur } from "../lib/privacyBlur";
 import { useWorkspacePermissions } from "../lib/workspaceContext";
 
 function flattenContainers(
@@ -39,12 +41,15 @@ function ContainerTreeBranch({
   canEdit,
   onEdit,
   onDelete,
+  onShowcase,
 }: {
   node: ContainerNode;
   canEdit: boolean;
   onEdit: (node: ContainerNode) => void;
   onDelete: (node: ContainerNode) => void;
+  onShowcase?: (node: ContainerNode) => void;
 }) {
+  const { maskMoney, maskLocation } = usePrivacyBlur();
   return (
     <div className="space-y-2">
       <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-950 border border-slate-800">
@@ -56,17 +61,17 @@ function ContainerTreeBranch({
               {node.container_type} • {node.total_item_count} items
             </div>
             {node.location_notes && (
-              <div className="text-xs text-slate-500 mt-0.5">{node.location_notes}</div>
+              <div className="text-xs text-slate-500 mt-0.5">{maskLocation(node.location_notes)}</div>
             )}
           </div>
         </div>
         <div className="flex items-center gap-3 ml-auto">
           <div className="text-right">
             <div className="text-sm font-mono font-semibold text-amber-300">
-              {formatUsd(node.total_market_value)}
+              {maskMoney(formatUsd(node.total_market_value))}
             </div>
             <div className="text-xs font-mono text-slate-500">
-              Melt {formatUsd(node.total_melt_value)}
+              Melt {maskMoney(formatUsd(node.total_melt_value))}
             </div>
           </div>
           <Link
@@ -77,6 +82,16 @@ function ContainerTreeBranch({
           </Link>
           {canEdit && (
             <>
+              {onShowcase && (
+                <button
+                  type="button"
+                  onClick={() => onShowcase(node)}
+                  className="text-slate-400 hover:text-amber-300 transition"
+                  aria-label={`Share ${node.name} as showcase`}
+                >
+                  <Share2 className="h-4 w-4" />
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => onEdit(node)}
@@ -106,6 +121,7 @@ function ContainerTreeBranch({
               canEdit={canEdit}
               onEdit={onEdit}
               onDelete={onDelete}
+              onShowcase={onShowcase}
             />
           ))}
         </div>
@@ -129,6 +145,7 @@ export function ContainersPage({ activeWorkspace }: { activeWorkspace?: UserWork
   const [editParentId, setEditParentId] = useState("");
   const [editNotes, setEditNotes] = useState("");
   const [pendingDelete, setPendingDelete] = useState<ContainerNode | null>(null);
+  const [showcaseNode, setShowcaseNode] = useState<ContainerNode | null>(null);
 
   const {
     data: tree = [],
@@ -410,10 +427,24 @@ export function ContainersPage({ activeWorkspace }: { activeWorkspace?: UserWork
                 canEdit={canEdit}
                 onEdit={startEdit}
                 onDelete={(n) => setPendingDelete(n)}
+                onShowcase={(n) => setShowcaseNode(n)}
               />
             ))
           )}
         </div>
+      )}
+
+      {canEdit && (
+        <ShowcaseManagerModal
+          open={showcaseNode !== null}
+          onClose={() => setShowcaseNode(null)}
+          canEdit={canEdit}
+          defaultScope={
+            showcaseNode
+              ? { scope_type: "CONTAINER", scope_id_or_tag: showcaseNode.id, title: showcaseNode.name }
+              : undefined
+          }
+        />
       )}
 
       <ConfirmDialog

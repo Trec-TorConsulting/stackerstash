@@ -5,6 +5,7 @@ import { useSearchParams } from "react-router-dom";
 import { BillingPlansSection } from "../components/settings/BillingPlansSection";
 import { ByokCredentialsSection } from "../components/settings/ByokCredentialsSection";
 import { ProfileSecuritySection } from "../components/settings/ProfileSecuritySection";
+import { PublicShowcaseSection } from "../components/settings/PublicShowcaseSection";
 import { VaultSharingSection } from "../components/settings/VaultSharingSection";
 import { VaultsManagementSection } from "../components/settings/VaultsManagementSection";
 import { useToast } from "../components/ToastProvider";
@@ -332,6 +333,7 @@ export function SettingsPage({
             isSharedActive={isSharedActive}
             onWorkspacesChanged={onWorkspacesChanged}
           />
+          <PublicShowcaseSection canEdit={activeRole !== "VIEWER"} />
         </>
       )}
 

@@ -42,6 +42,9 @@ const DashboardPage = lazy(() =>
 const InviteAcceptPage = lazy(() =>
   import("./pages/InviteAcceptPage").then((m) => ({ default: m.InviteAcceptPage }))
 );
+const PublicShowcasePage = lazy(() =>
+  import("./pages/PublicShowcasePage").then((m) => ({ default: m.PublicShowcasePage }))
+);
 const ResetPasswordPage = lazy(() =>
   import("./pages/ResetPasswordPage").then((m) => ({ default: m.ResetPasswordPage }))
 );
@@ -218,6 +221,7 @@ export function AppRoutes() {
             />
             <Route path="/verify-email" element={<VerifyEmailPage />} />
             <Route path="/reset-password" element={<ResetPasswordPage />} />
+            <Route path="/s/:slug" element={<PublicShowcasePage />} />
             {["/collection", "/scan", "/containers", "/alerts", "/items/*", "/settings", "/admin"].map((privatePath) => (
               <Route key={privatePath} path={privatePath} element={<Navigate to="/login" replace />} />
             ))}
@@ -250,6 +254,7 @@ export function AppRoutes() {
         <Route path="/specs" element={<SpecificationsPage />} />
         <Route path="/verify-email" element={<VerifyEmailPage />} />
         <Route path="/reset-password" element={<ResetPasswordPage />} />
+        <Route path="/s/:slug" element={<PublicShowcasePage />} />
       <Route
         element={
           <Layout

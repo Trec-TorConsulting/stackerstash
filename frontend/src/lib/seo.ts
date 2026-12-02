@@ -34,6 +34,7 @@ const PRIVATE_PREFIXES = [
   "/items",
   "/settings",
   "/admin",
+  "/s",
 ];
 
 function buildOrganizationSchema(): Record<string, unknown> {

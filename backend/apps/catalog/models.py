@@ -3,6 +3,7 @@ from __future__ import annotations
 import uuid
 from decimal import ROUND_HALF_UP, Decimal
 
+from django.conf import settings
 from django.db import models, transaction
 from django.db.models.functions import Lower
 from django.db.models.signals import post_delete
@@ -518,6 +519,73 @@ def _cleanup_item_photo_files_on_delete(sender, instance: ItemPhoto, **kwargs) -
         transaction.on_commit(lambda: [storage.delete(n) for n in names])
 
 
+class PublicShowcase(models.Model):
+    """Unlisted read-only gallery link (`/s/<slug>`) scoped to a vault, container, or tag."""
+
+    class ScopeType(models.TextChoices):
+        VAULT = "VAULT", "Entire vault"
+        CONTAINER = "CONTAINER", "Container (and children)"
+        TAG = "TAG", "Tag"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    workspace = models.ForeignKey(
+        Workspace, on_delete=models.CASCADE, related_name="showcases"
+    )
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="created_showcases",
+    )
+    slug = models.SlugField(max_length=64, unique=True)
+    title = models.CharField(max_length=120)
+    description = models.CharField(max_length=500, blank=True, default="")
+    scope_type = models.CharField(
+        max_length=12, choices=ScopeType.choices, default=ScopeType.VAULT
+    )
+    scope_id_or_tag = models.CharField(max_length=255, blank=True, default="")
+    is_active = models.BooleanField(default=True, db_index=True)
+    show_market_value = models.BooleanField(default=True)
+    show_cost_basis = models.BooleanField(default=False)
+    mask_cert_numbers = models.BooleanField(default=True)
+    allow_inquiries = models.BooleanField(default=False)
+    expires_at = models.DateTimeField(null=True, blank=True)
+    view_count = models.PositiveIntegerField(default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self) -> str:
+        return f"{self.title} ({self.slug})"
+
+
+class ShowcaseInquiry(models.Model):
+    """Visitor 'Inquire / Make Offer' message relayed to the vault owner by email."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    showcase = models.ForeignKey(
+        PublicShowcase, on_delete=models.CASCADE, related_name="inquiries"
+    )
+    item = models.ForeignKey(
+        CollectionItem,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="showcase_inquiries",
+    )
+    sender_name = models.CharField(max_length=80, blank=True, default="")
+    sender_email = models.EmailField(max_length=254)
+    message = models.TextField(max_length=2000)
+    relayed = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+
 # ---------------------------------------------------------------------------
 # Re-export Static Reference Models for Guru & Offline Cache
 # ---------------------------------------------------------------------------
@@ -538,6 +606,8 @@ __all__ = [
     "Container",
     "CollectionItem",
     "ItemPhoto",
+    "PublicShowcase",
+    "ShowcaseInquiry",
     "StaticNumismaticSpec",
     "StaticBanknoteSpec",
     "StaticCardSpec",
