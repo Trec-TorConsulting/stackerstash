@@ -221,22 +221,25 @@ describe("ItemDetailPage full coverage", () => {
       window.dispatchEvent(new Event("online"));
     });
 
-    // Job polling ticks (1200ms * 2: hiccup then COMPLETED)
+    // Job polling ticks (1500ms backoff: RUNNING -> poll hiccup -> COMPLETED)
     await act(async () => {
-      vi.advanceTimersByTime(1300);
+      vi.advanceTimersByTime(1600);
     });
     await act(async () => {
-      vi.advanceTimersByTime(1300);
+      vi.advanceTimersByTime(1600);
+    });
+    await act(async () => {
+      vi.advanceTimersByTime(1600);
     });
 
-    // Lock Value & Unlock Value (line 563)
+    // Lock Value & Unlock Value
     const lockedCoin = { ...BASE_COIN, specs_provenance: { market_value_unit: "USER" } };
-    vi.spyOn(apiModule.api, "getItem").mockResolvedValue(lockedCoin);
     vi.spyOn(apiModule.api, "updateItem")
       .mockRejectedValueOnce(new Error("Update err"))
       .mockResolvedValue(lockedCoin);
     fireEvent.click(screen.getByRole("button", { name: "Lock Value" }));
     expect(await screen.findByText("Update err")).toBeInTheDocument();
+    vi.spyOn(apiModule.api, "getItem").mockResolvedValue(lockedCoin);
     fireEvent.click(screen.getByRole("button", { name: "Lock Value" }));
     expect(await screen.findByRole("button", { name: "Value Locked" })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Value Locked" }));
@@ -255,7 +258,7 @@ describe("ItemDetailPage full coverage", () => {
         completed_at: "2026-01-01T00:01:00Z",
         item: BASE_COIN,
       });
-    fireEvent.click(screen.getByRole("button", { name: /Appraise Now/i }));
+    fireEvent.click(await screen.findByRole("button", { name: /Appraise Now/i }));
     expect(await screen.findByText("Appraise err")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /Re-appraise/i }));
     expect(await screen.findByText("Appraisal started.")).toBeInTheDocument();
@@ -313,6 +316,11 @@ describe("ItemDetailPage full coverage", () => {
     expect(await screen.findByText("Upload err")).toBeInTheDocument();
     fireEvent.change(uploadInputs[1], { target: { files: [f] } });
     expect(await screen.findByText("Photo uploaded.")).toBeInTheDocument();
+    const assayPhoto = { ...PHOTO_1, id: "p-4", label: "ASSAY", url: "https://img.example/assay.jpg" };
+    vi.spyOn(apiModule.api, "getItem").mockResolvedValue({
+      ...BASE_COIN,
+      photos: [...BASE_COIN.photos, assayPhoto],
+    });
     fireEvent.change(screen.getByLabelText("Upload photo label"), { target: { value: "ASSAY" } });
     fireEvent.change(uploadInputs[0], { target: { files: [f] } });
     await waitFor(() =>
@@ -508,7 +516,7 @@ describe("ItemDetailPage full coverage", () => {
       sort_override: false,
     };
     vi.spyOn(apiModule.api, "getItem").mockResolvedValue(rawCoin);
-    renderPage("/items/item-raw-coin");
+    const rawView = renderPage("/items/item-raw-coin");
     expect(await screen.findByText("Numismatic Specifications")).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: /Override/i }));
@@ -521,6 +529,7 @@ describe("ItemDetailPage full coverage", () => {
 
     fireEvent.click(screen.getByRole("button", { name: /Edit Specs/i }));
     fireEvent.click(screen.getByRole("button", { name: /Save Specs/i }));
+    rawView.unmount();
 
     // 3. Stale primary_photo_url with empty photos array hits line 628 (!activePhoto)
     vi.spyOn(apiModule.api, "getItem").mockResolvedValue({

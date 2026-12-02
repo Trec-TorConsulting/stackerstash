@@ -3,6 +3,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { api } from "../lib/api";
+import { WorkspaceProvider } from "../lib/workspaceContext";
 import { ScanAddPage } from "../pages/ScanAddPage";
 
 const autoCropMock = vi.hoisted(() => ({
@@ -46,9 +47,13 @@ function renderScanAdd() {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
     <QueryClientProvider client={qc}>
-      <MemoryRouter>
-        <ScanAddPage />
-      </MemoryRouter>
+      <WorkspaceProvider
+        value={{ id: "ws-1", name: "Test Vault", slug: "test", default_currency: "USD", role: "OWNER" }}
+      >
+        <MemoryRouter>
+          <ScanAddPage />
+        </MemoryRouter>
+      </WorkspaceProvider>
     </QueryClientProvider>
   );
 }

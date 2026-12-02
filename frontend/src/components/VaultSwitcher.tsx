@@ -100,13 +100,41 @@ export function VaultSwitcher({
 
       {open && (
         <div
-          role="listbox"
-          aria-label="Available vaults"
+          onKeyDown={(e) => {
+            if (e.key === "Escape") {
+              e.stopPropagation();
+              setOpen(false);
+              setCreating(false);
+              return;
+            }
+            if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+              const options = Array.from(
+                containerRef.current?.querySelectorAll<HTMLButtonElement>('[role="option"]') ?? []
+              );
+              if (options.length === 0) return;
+              const idx = options.indexOf(document.activeElement as HTMLButtonElement);
+              if (idx === -1 && creating) return;
+              e.preventDefault();
+              const nextIdx =
+                e.key === "ArrowDown"
+                  ? idx < 0
+                    ? 0
+                    : (idx + 1) % options.length
+                  : idx <= 0
+                    ? options.length - 1
+                    : idx - 1;
+              options[nextIdx]?.focus();
+            }
+          }}
           className={`absolute z-50 mt-1.5 rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl p-2 space-y-1 ${
             compact ? "right-0 w-64" : "left-0 right-0 min-w-[220px]"
           }`}
         >
-          <div className="max-h-60 overflow-y-auto space-y-1">
+          <div
+            role="listbox"
+            aria-label="Available vaults"
+            className="max-h-60 overflow-y-auto space-y-1"
+          >
             {vaults.map((ws) => {
               const isActive = ws.id === user.workspace.id;
               return (
@@ -143,12 +171,12 @@ export function VaultSwitcher({
                       )}
                     </div>
                     {ws.is_shared && ws.owner_email && (
-                      <div className="text-[10px] text-slate-500 truncate">
+                      <div className="text-[10px] text-slate-400 truncate">
                         Shared by {ws.owner_email}
                       </div>
                     )}
                     {ws.item_count !== undefined && (
-                      <div className="text-[10px] text-slate-500">
+                      <div className="text-[10px] text-slate-400">
                         {ws.item_count} entries • {formatUsd(ws.total_market_value)}
                       </div>
                     )}
@@ -196,7 +224,7 @@ export function VaultSwitcher({
                   <div className="p-2 rounded-lg bg-amber-500/10 border border-amber-500/30 text-[11px] text-amber-200 space-y-1">
                     <div>{planLimitMessage}</div>
                     <Link
-                      to="/settings#billing"
+                      to="/settings?tab=billing"
                       onClick={() => {
                         setOpen(false);
                         setCreating(false);

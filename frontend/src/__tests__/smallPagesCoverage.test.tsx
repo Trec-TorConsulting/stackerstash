@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ToastProvider } from "../components/ToastProvider";
@@ -57,8 +57,7 @@ describe("AuthPage, ComingSoonPage, DashboardPage, InviteAcceptPage full coverag
     expect(loginCtas[0]).toHaveAttribute("href", "/login");
   });
 
-  it("covers DashboardPage manual refresh button, interval refresh, and spot refresh error toast", async () => {
-    vi.useFakeTimers({ shouldAdvanceTime: true });
+  it("covers DashboardPage manual refresh button and spot refresh error toast", async () => {
     vi.spyOn(apiModule.api, "refreshSpots")
       .mockRejectedValueOnce(new Error("Spot API down"))
       .mockResolvedValue({ GOLD: "2000" });
@@ -90,19 +89,14 @@ describe("AuthPage, ComingSoonPage, DashboardPage, InviteAcceptPage full coverag
       </QueryClientProvider>,
     );
 
+    const refreshBtn = await screen.findByRole("button", { name: "Refresh live spot prices" });
+    expect(apiModule.api.refreshSpots).not.toHaveBeenCalled();
+
+    fireEvent.click(refreshBtn);
     expect(await screen.findByText("Spot API down")).toBeInTheDocument();
 
-    // Advance 5 minutes (SPOT_AUTO_REFRESH_MS) to trigger interval refreshSpots.mutate()
-    act(() => {
-      vi.advanceTimersByTime(5 * 60 * 1000);
-    });
-    await waitFor(() => expect(apiModule.api.refreshSpots).toHaveBeenCalledTimes(2));
-
-    // Click manual refresh button once enabled
-    const refreshBtn = screen.getByRole("button", { name: "Refresh live spot prices" });
-    await waitFor(() => expect(refreshBtn).toBeEnabled());
     fireEvent.click(refreshBtn);
-    await waitFor(() => expect(apiModule.api.refreshSpots).toHaveBeenCalledTimes(3));
+    await waitFor(() => expect(apiModule.api.refreshSpots).toHaveBeenCalledTimes(2));
   });
 
   it("covers InviteAcceptPage error view, email mismatch switch account, accept error, and decline error+success", async () => {
@@ -117,8 +111,10 @@ describe("AuthPage, ComingSoonPage, DashboardPage, InviteAcceptPage full coverag
       workspaces: [],
     };
 
-    // 1. Preview error -> Invitation Not Found
-    vi.spyOn(apiModule.api, "previewInvite").mockRejectedValueOnce(new Error("Invite vanished"));
+    // 1. Preview 404 error -> Invitation Not Found
+    vi.spyOn(apiModule.api, "previewInvite").mockRejectedValueOnce(
+      new apiModule.ApiError("Invite vanished", { status: 404 }),
+    );
     const onSwitchAccount = vi.fn();
 
     const { unmount } = render(

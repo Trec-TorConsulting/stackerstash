@@ -44,6 +44,7 @@ import {
 } from '../../scan/guidedPreviewAnalysis';
 import { softAssistRisingEdge } from '../../scan/softAssistReadiness';
 import { api, type VisionIdentifyCandidate } from '../../services/api';
+import { registerTempFile } from '../../services/storage';
 
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
 
@@ -54,19 +55,32 @@ export interface StagedCapture {
   reverseUri: string | null;
 }
 
-// Client-side image normalizer: bounds to max 1600px edge and 0.84 JPEG compression
+// Client-side image normalizer: bounds longest edge to max 1600px without upscaling,
+// strips EXIF via JPEG re-encode, and fails closed on error.
 export async function normalizeImage(uri: string): Promise<string> {
-  try {
-    const manipResult = await manipulateAsync(
-      uri,
-      [{ resize: { width: 1600 } }],
-      { compress: 0.84, format: SaveFormat.JPEG }
-    );
-    return manipResult.uri || uri;
-  } catch (err) {
-    console.warn('Image normalization error, using original:', err);
-    return uri;
+  const probe = await manipulateAsync(uri, [], {
+    compress: 0.84,
+    format: SaveFormat.JPEG,
+  });
+  if (!probe?.uri) {
+    throw new Error('Failed to normalize image for EXIF removal');
   }
+  const w = probe.width || 0;
+  const h = probe.height || 0;
+  if (Math.max(w, h) > 1600) {
+    const resizeAction = w >= h ? { resize: { width: 1600 } } : { resize: { height: 1600 } };
+    const resized = await manipulateAsync(probe.uri, [resizeAction], {
+      compress: 0.84,
+      format: SaveFormat.JPEG,
+    });
+    if (!resized?.uri) {
+      throw new Error('Failed to resize image');
+    }
+    registerTempFile(resized.uri);
+    return resized.uri;
+  }
+  registerTempFile(probe.uri);
+  return probe.uri;
 }
 
 export const GuidedScanScreen: React.FC<{
@@ -114,9 +128,10 @@ export const GuidedScanScreen: React.FC<{
     reverse?: VisionIdentifyCandidate;
   }>({});
   const resetToken = route?.params?.resetToken;
+  const hasAutoRequestedRef = useRef(false);
 
   useEffect(() => {
-    Animated.loop(
+    const loop = Animated.loop(
       Animated.sequence([
         Animated.timing(pulseAnim, {
           toValue: 1.04,
@@ -129,8 +144,12 @@ export const GuidedScanScreen: React.FC<{
           useNativeDriver: true,
         }),
       ])
-    ).start();
-  }, []);
+    );
+    loop.start();
+    return () => {
+      loop.stop();
+    };
+  }, [pulseAnim]);
 
   // When screen loses focus, disable auto-snap and reset progress
   useEffect(() => {
@@ -162,12 +181,18 @@ export const GuidedScanScreen: React.FC<{
     setErrorMessage(null);
   }, [resetToken]);
 
-  // Auto-request camera permission if undetermined and can ask
+  // Auto-request camera permission once if undetermined and can ask
   useEffect(() => {
-    if (permission && !permission.granted && permission.canAskAgain) {
+    if (
+      !hasAutoRequestedRef.current &&
+      permission &&
+      !permission.granted &&
+      permission.canAskAgain
+    ) {
+      hasAutoRequestedRef.current = true;
       requestPermission();
     }
-  }, [permission]);
+  }, [permission, requestPermission]);
 
   // Soft-assist (always-on): green reticle + rising-edge haptic without requiring Guided autosnap.
   useEffect(() => {
@@ -401,7 +426,8 @@ export const GuidedScanScreen: React.FC<{
       }
 
       if (!rawPhotoUri) {
-        rawPhotoUri = 'mock_photo_uri.jpg';
+        setErrorMessage('Camera capture failed. Please try again or pick from library.');
+        return;
       }
 
       // Normalize photo dimension and compression

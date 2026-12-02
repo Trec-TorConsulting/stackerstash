@@ -155,7 +155,7 @@ describe("App and AppRoutes", () => {
       </QueryClientProvider>,
     );
 
-    expect(screen.getByText("AuthPage:login")).toBeInTheDocument();
+    expect(await screen.findByText("AuthPage:login")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Complete Auth" }));
     expect(await screen.findByText("Dashboard Mock")).toBeInTheDocument();
 
@@ -214,6 +214,9 @@ describe("App and AppRoutes", () => {
     fireEvent.click(screen.getByRole("button", { name: "Mock Accept" }));
     await waitFor(() => expect(apiModule.api.me).toHaveBeenCalledTimes(2));
     fireEvent.click(screen.getByRole("button", { name: "Mock Switch Account" }));
-    expect(await screen.findByText("InviteAccept Mock")).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.queryByRole("button", { name: "Mock Switch Account" })).not.toBeInTheDocument();
+      expect(screen.getByText("InviteAccept Mock")).toBeInTheDocument();
+    });
   });
 });

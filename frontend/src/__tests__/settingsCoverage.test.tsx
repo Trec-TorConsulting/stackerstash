@@ -293,8 +293,9 @@ describe("SettingsPage full coverage", () => {
 
     const removeGemBtn = screen.getByLabelText("Remove Google Gemini API");
     fireEvent.click(removeGemBtn);
+    fireEvent.click(screen.getByRole("button", { name: "Remove Key" }));
     expect(await screen.findByText("Del key err")).toBeInTheDocument();
-    fireEvent.click(removeGemBtn);
+    fireEvent.click(screen.getByRole("button", { name: "Remove Key" }));
     expect((await screen.findAllByText("Credential removed.")).length).toBeGreaterThan(0);
 
     // 7. Profile error, Password mismatch + error + success, Delete account cancel + error + fallback logout

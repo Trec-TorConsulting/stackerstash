@@ -3,6 +3,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { api, type CollectionItem } from "../lib/api";
+import { WorkspaceProvider } from "../lib/workspaceContext";
 import { CollectionPage } from "../pages/CollectionPage";
 import { ItemDetailPage } from "../pages/ItemDetailPage";
 import { SettingsPage } from "../pages/SettingsPage";
@@ -148,6 +149,7 @@ describe("Auto-sort UI flows", () => {
       name: "Vault",
       slug: "vault",
       default_currency: "USD",
+      role: "OWNER",
       auto_sort_enabled: true,
     });
     vi.spyOn(api, "getCredentials").mockResolvedValue([]);
@@ -162,9 +164,13 @@ describe("Auto-sort UI flows", () => {
 
     render(
       <QueryClientProvider client={makeClient()}>
-        <MemoryRouter>
-          <SettingsPage />
-        </MemoryRouter>
+        <WorkspaceProvider
+          value={{ id: "ws-1", name: "Test Vault", slug: "test", default_currency: "USD", role: "OWNER" }}
+        >
+          <MemoryRouter>
+            <SettingsPage />
+          </MemoryRouter>
+        </WorkspaceProvider>
       </QueryClientProvider>
     );
 
@@ -195,11 +201,15 @@ describe("Auto-sort UI flows", () => {
 
     render(
       <QueryClientProvider client={makeClient()}>
-        <MemoryRouter initialEntries={["/items/item-1"]}>
-          <Routes>
-            <Route path="/items/:id" element={<ItemDetailPage />} />
-          </Routes>
-        </MemoryRouter>
+        <WorkspaceProvider
+          value={{ id: "ws-1", name: "Test Vault", slug: "test", default_currency: "USD", role: "OWNER" }}
+        >
+          <MemoryRouter initialEntries={["/items/item-1"]}>
+            <Routes>
+              <Route path="/items/:id" element={<ItemDetailPage />} />
+            </Routes>
+          </MemoryRouter>
+        </WorkspaceProvider>
       </QueryClientProvider>
     );
 

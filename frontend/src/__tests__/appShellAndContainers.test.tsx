@@ -449,7 +449,7 @@ describe("ErrorBoundary, ConfirmDialog, ToastProvider, SiteFooter, PhotoCropRota
       <PhotoCropRotateView imageFile={inputFile} onConfirm={onConfirm} onCancel={onCancel} />,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /Slab \(4:3\)/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Slab \(3:4\)/i }));
     fireEvent.click(screen.getByRole("button", { name: /Rotate left 90 degrees/i }));
     fireEvent.click(screen.getByRole("button", { name: /Rotate right 90 degrees/i }));
     fireEvent.change(screen.getByLabelText("Crop zoom"), { target: { value: "1.8" } });

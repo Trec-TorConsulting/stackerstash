@@ -23,6 +23,7 @@ import {
   type AuthUser,
 } from "../lib/api";
 import { formatUsd } from "../lib/format";
+import { sanitizeExternalUrl } from "../lib/urlSafety";
 
 interface AdminPortalPageProps {
   currentUser: AuthUser;
@@ -324,9 +325,33 @@ export function AdminPortalPage({ currentUser }: AdminPortalPageProps) {
       )}
 
       {/* Tabs */}
-      <div className="flex items-center gap-2 border-b border-slate-800 pb-3">
+      <div
+        role="tablist"
+        aria-label="Admin sections"
+        onKeyDown={(e) => {
+          if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+          const tabs = Array.from(
+            e.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')
+          );
+          if (tabs.length === 0) return;
+          const idx = tabs.indexOf(document.activeElement as HTMLButtonElement);
+          if (idx === -1) return;
+          e.preventDefault();
+          const next =
+            e.key === "ArrowRight"
+              ? tabs[(idx + 1) % tabs.length]
+              : tabs[(idx - 1 + tabs.length) % tabs.length];
+          next?.focus();
+          next?.click();
+        }}
+        className="flex items-center gap-2 border-b border-slate-800 pb-3"
+      >
         <button
+          id="admin-tab-users"
           type="button"
+          role="tab"
+          aria-selected={tab === "users"}
+          aria-controls="admin-panel"
           onClick={() => setTab("users")}
           className={`px-4 py-2 rounded-xl text-sm font-semibold transition ${
             tab === "users"
@@ -337,7 +362,11 @@ export function AdminPortalPage({ currentUser }: AdminPortalPageProps) {
           Users &amp; Accounts
         </button>
         <button
+          id="admin-tab-workspaces"
           type="button"
+          role="tab"
+          aria-selected={tab === "workspaces"}
+          aria-controls="admin-panel"
           onClick={() => setTab("workspaces")}
           className={`px-4 py-2 rounded-xl text-sm font-semibold transition ${
             tab === "workspaces"
@@ -348,7 +377,11 @@ export function AdminPortalPage({ currentUser }: AdminPortalPageProps) {
           Workspaces
         </button>
         <button
+          id="admin-tab-dedicated"
           type="button"
+          role="tab"
+          aria-selected={tab === "dedicated"}
+          aria-controls="admin-panel"
           onClick={() => setTab("dedicated")}
           className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold transition ${
             tab === "dedicated"
@@ -361,12 +394,13 @@ export function AdminPortalPage({ currentUser }: AdminPortalPageProps) {
         </button>
       </div>
 
+      <div id="admin-panel" role="tabpanel" aria-labelledby={`admin-tab-${tab}`}>
       {/* Users Tab */}
       {tab === "users" && (
         <div className="space-y-4">
           <div className="flex flex-col sm:flex-row gap-3">
             <div className="relative flex-1">
-              <Search className="h-4 w-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={userSearch}
@@ -726,7 +760,25 @@ export function AdminPortalPage({ currentUser }: AdminPortalPageProps) {
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-4 gap-2.5 text-xs">
+                    <form
+                      onSubmit={(e) => {
+                        e.preventDefault();
+                        const trimmedUrl = draft.dedicated_url.trim();
+                        if (trimmedUrl && !sanitizeExternalUrl(trimmedUrl)) {
+                          toast.error("Dedicated URL must be a valid http(s) URL.");
+                          return;
+                        }
+                        updateDedicatedMutation.mutate({
+                          instanceId: inst.id,
+                          payload: {
+                            status: draft.status,
+                            dedicated_url: trimmedUrl ? sanitizeExternalUrl(trimmedUrl) ?? "" : "",
+                            admin_notes: draft.admin_notes,
+                          },
+                        });
+                      }}
+                      className="grid grid-cols-1 md:grid-cols-4 gap-2.5 text-xs"
+                    >
                       <select
                         aria-label={`Status for ${inst.user_email}`}
                         value={draft.status}
@@ -770,23 +822,13 @@ export function AdminPortalPage({ currentUser }: AdminPortalPageProps) {
                         className="px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-100"
                       />
                       <button
-                        type="button"
+                        type="submit"
                         disabled={updateDedicatedMutation.isPending}
-                        onClick={() =>
-                          updateDedicatedMutation.mutate({
-                            instanceId: inst.id,
-                            payload: {
-                              status: draft.status,
-                              dedicated_url: draft.dedicated_url,
-                              admin_notes: draft.admin_notes,
-                            },
-                          })
-                        }
                         className="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold disabled:opacity-50"
                       >
                         Save Instance
                       </button>
-                    </div>
+                    </form>
                   </div>
                 );
               })}
@@ -794,6 +836,7 @@ export function AdminPortalPage({ currentUser }: AdminPortalPageProps) {
           )}
         </div>
       )}
+      </div>
     </div>
   );
 }

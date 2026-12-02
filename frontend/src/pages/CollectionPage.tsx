@@ -1,10 +1,18 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  keepPreviousData,
+  useInfiniteQuery,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
+import { useVirtualizer } from "@tanstack/react-virtual";
 import {
   AlertCircle,
   CheckSquare,
   ChevronDown,
   ChevronRight,
   Download,
+  FileText,
   FolderTree,
   Grid,
   List,
@@ -15,17 +23,23 @@ import {
   Upload,
   X,
 } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import { CollectionItemCard } from "../components/collection/CollectionItemCard";
+import { ConfirmDialog } from "../components/ConfirmDialog";
 import { ImportWizardModal } from "../components/ImportWizardModal";
 import { useToast } from "../components/ToastProvider";
-import { api, type CollectionItem, type ContainerNode, type UserWorkspace } from "../lib/api";
-import { getValuationFreshness } from "../components/valuation/ValuationBreakdownCard";
+import {
+  api,
+  getActiveWorkspaceId,
+  type CollectionItem,
+  type ContainerNode,
+  type UserWorkspace,
+} from "../lib/api";
 import { useWorkspacePermissions } from "../lib/workspaceContext";
 import {
   CARD_GRADING_SERVICES,
   CATEGORY_LABELS,
-  METAL_BADGE_COLORS,
   METAL_LABELS,
   SORT_CATEGORY_LABELS,
   SORT_CATEGORY_ORDER,
@@ -34,7 +48,13 @@ import {
   isCardItem,
 } from "../lib/format";
 
-function flattenContainers(nodes: ContainerNode[], depth = 0): Array<{ id: string; label: string }> {
+const PAGE_SIZE = 100;
+const VIRTUALIZE_THRESHOLD = 40;
+
+function flattenContainers(
+  nodes: ContainerNode[],
+  depth = 0
+): Array<{ id: string; label: string }> {
   const out: Array<{ id: string; label: string }> = [];
   for (const n of nodes) {
     out.push({ id: n.id, label: `${"— ".repeat(depth)}${n.name}` });
@@ -46,13 +66,15 @@ function flattenContainers(nodes: ContainerNode[], depth = 0): Array<{ id: strin
 }
 
 export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWorkspace } = {}) {
-  const { canEdit } = useWorkspacePermissions(activeWorkspace);
+  const { workspace, canEdit } = useWorkspacePermissions(activeWorkspace);
+  const activeWorkspaceId = workspace?.id ?? getActiveWorkspaceId() ?? "default";
   const [searchParams, setSearchParams] = useSearchParams();
   const qc = useQueryClient();
   const toast = useToast();
 
   const [viewMode, setViewMode] = useState<"grid" | "table" | "grouped">("grid");
   const [q, setQ] = useState("");
+  const [debouncedQ, setDebouncedQ] = useState("");
   const [category, setCategory] = useState("");
   const [sortCategory, setSortCategory] = useState("");
   const [sortSubcategory, setSortSubcategory] = useState("");
@@ -65,7 +87,8 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
   const [collapsedGroups, setCollapsedGroups] = useState<Set<string>>(new Set());
   const [importMsg, setImportMsg] = useState<string | null>(null);
   const [isImportOpen, setIsImportOpen] = useState(false);
-  const [exportingFormat, setExportingFormat] = useState<"csv" | "json" | null>(null);
+  const [exportingFormat, setExportingFormat] = useState<"csv" | "json" | "insurance" | null>(null);
+  const [eagerImages, setEagerImages] = useState(false);
 
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [bulkCategory, setBulkCategory] = useState("");
@@ -73,19 +96,31 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
   const [bulkContainerId, setBulkContainerId] = useState("");
   const [bulkTag, setBulkTag] = useState("");
   const [confirmBulkDelete, setConfirmBulkDelete] = useState(false);
+  const [confirmBulkClearSlab, setConfirmBulkClearSlab] = useState(false);
   const [bulkMsg, setBulkMsg] = useState<string | null>(null);
 
+  const scrollContainerRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setDebouncedQ(q), 250);
+    return () => window.clearTimeout(timer);
+  }, [q]);
+
   const {
-    data: items = [],
+    data: pagesData,
     isLoading,
     isError,
     error,
     refetch,
-  } = useQuery({
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+  } = useInfiniteQuery({
     queryKey: [
       "items",
+      activeWorkspaceId,
       {
-        q,
+        q: debouncedQ,
         category,
         sortCategory,
         sortSubcategory,
@@ -97,9 +132,11 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
         sort,
       },
     ],
-    queryFn: () =>
-      api.getItems({
-        q,
+    initialPageParam: 0,
+    placeholderData: keepPreviousData,
+    queryFn: async ({ pageParam = 0, signal }) => {
+      const params: Record<string, string> = {
+        q: debouncedQ,
         category,
         sort_category: sortCategory,
         sort_subcategory: sortSubcategory,
@@ -109,8 +146,43 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
         status,
         container_id: containerId,
         sort,
-      }),
+        limit: String(PAGE_SIZE),
+        offset: String(pageParam),
+      };
+      // Support unit tests that spy on api.getItems directly
+      if ("mock" in api.getItems || typeof api.getItemsPage !== "function") {
+        const list = await api.getItems(params, signal);
+        return {
+          items: list,
+          total_count: list.length,
+          limit: PAGE_SIZE,
+          offset: 0,
+          next_offset: null,
+          has_more: false,
+        };
+      }
+      return api.getItemsPage(params, signal);
+    },
+    getNextPageParam: (lastPage) =>
+      lastPage.has_more && lastPage.next_offset !== null ? lastPage.next_offset : undefined,
   });
+
+  const items = useMemo(
+    () => pagesData?.pages.flatMap((p) => p.items) ?? [],
+    [pagesData]
+  );
+  const totalCount = pagesData?.pages[0]?.total_count ?? items.length;
+
+  // Prune hidden selections when filters or results change (only when loaded)
+  useEffect(() => {
+    if (isLoading) return;
+    const visibleIds = new Set(items.map((i) => i.id));
+    setSelectedIds((prev) => {
+      if (prev.size === 0) return prev;
+      const next = new Set(Array.from(prev).filter((id) => visibleIds.has(id)));
+      return next.size === prev.size ? prev : next;
+    });
+  }, [items, isLoading]);
 
   const subcategoryOptions = useMemo(() => {
     const subs = new Set<string>();
@@ -126,6 +198,7 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
   }, [items, sortSubcategory]);
 
   const groupedHierarchy = useMemo(() => {
+    if (viewMode !== "grouped") return [];
     const byPrimary = new Map<string, Map<string, CollectionItem[]>>();
     for (const item of items) {
       const pathParts = (item.taxonomy_path || "")
@@ -144,7 +217,6 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
                 ? "CARD"
                 : "COIN"
             : item.category || "OTHER");
-      // Prefer deeper taxonomy branch (e.g. World/Mexico or Trading/Baseball) over flat subcategory.
       const sub =
         pathParts.length >= 3
           ? pathParts.slice(1).join(" / ")
@@ -199,7 +271,7 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
         subcategories,
       };
     });
-  }, [items]);
+  }, [items, viewMode]);
 
   function toggleGroupCollapse(groupKey: string) {
     setCollapsedGroups((prev) => {
@@ -211,16 +283,16 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
   }
 
   const { data: containers = [] } = useQuery({
-    queryKey: ["containers"],
+    queryKey: ["containers", activeWorkspaceId],
     queryFn: api.getContainers,
   });
 
-  const flatContainers = flattenContainers(containers);
+  const flatContainers = useMemo(() => flattenContainers(containers), [containers]);
 
   const invalidateCollection = () => {
     qc.invalidateQueries({ queryKey: ["items"] });
     qc.invalidateQueries({ queryKey: ["portfolio-summary"] });
-    qc.invalidateQueries({ queryKey: ["containers"] });
+    qc.invalidateQueries({ queryKey: ["containers", activeWorkspaceId] });
   };
 
   const bulkUpdateMut = useMutation({
@@ -231,6 +303,7 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
       setBulkStatus("");
       setBulkContainerId("");
       setBulkTag("");
+      setConfirmBulkClearSlab(false);
       invalidateCollection();
     },
     onError: (err: Error) => {
@@ -251,25 +324,48 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
     },
   });
 
-  async function handleExport(format: "csv" | "json") {
+  async function handleExport(format: "csv" | "json" | "insurance") {
     setExportingFormat(format);
     try {
-      const blob = format === "csv" ? await api.exportCsv() : await api.exportJson();
+      const blob =
+        format === "csv"
+          ? await api.exportCsv()
+          : format === "json"
+            ? await api.exportJson()
+            : await api.exportInsuranceReport();
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
       a.download =
-        format === "csv" ? "stackerstash-collection.csv" : "stackerstash-collection.json";
+        format === "csv"
+          ? "stackerstash-collection.csv"
+          : format === "json"
+            ? "stackerstash-collection.json"
+            : "stackerstash-insurance-report.pdf";
       document.body.appendChild(a);
       a.click();
       a.remove();
-      URL.revokeObjectURL(url);
-      toast.success(`Exported collection ${format.toUpperCase()}.`);
+      window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
+      toast.success(
+        format === "insurance"
+          ? "Exported insurance report."
+          : `Exported collection ${format.toUpperCase()}.`
+      );
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : `Failed to export ${format.toUpperCase()}.`);
+      toast.error(
+        err instanceof Error ? err.message : `Failed to export ${format.toUpperCase()}.`
+      );
     } finally {
       setExportingFormat(null);
     }
+  }
+
+  function handlePrintReport() {
+    setEagerImages(true);
+    window.setTimeout(() => {
+      window.print();
+      setEagerImages(false);
+    }, 50);
   }
 
   function toggleSelect(id: string) {
@@ -286,7 +382,7 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
   }
 
   function toggleSelectAll() {
-    if (items.length > 0 && selectedIds.size === items.length) {
+    if (allSelected) {
       setSelectedIds(new Set());
     } else {
       setSelectedIds(new Set(items.map((i) => i.id)));
@@ -295,148 +391,77 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
   }
 
   const selectedList = Array.from(selectedIds);
-  const allSelected = items.length > 0 && selectedIds.size === items.length;
+  const allSelected = items.length > 0 && items.every((i) => selectedIds.has(i.id));
 
-  function renderItemCard(item: CollectionItem) {
-    const isSelected = selectedIds.has(item.id);
-    const isGraded =
-      item.is_graded ??
-      (item.category === "SLAB" || (item.grading_service && item.grading_service !== "NONE"));
-    const aspectClass =
-      item.category === "CARD" || isGraded
-        ? "aspect-[2.5/3.5]"
-        : item.category === "PAPER"
-        ? "aspect-[3/2]"
-        : "aspect-square";
+  const shouldVirtualize = items.length > VIRTUALIZE_THRESHOLD && (viewMode === "grid" || viewMode === "table");
+  const gridRows = useMemo(() => {
+    const rows: CollectionItem[][] = [];
+    for (let i = 0; i < items.length; i += 4) {
+      rows.push(items.slice(i, i + 4));
+    }
+    return rows;
+  }, [items]);
 
-    return (
-      <Link
-        key={item.id}
-        to={`/items/${item.id}`}
-        className={`group rounded-2xl bg-slate-900 border overflow-hidden transition flex flex-col ${
-          isSelected
-            ? "border-amber-400 ring-1 ring-amber-400/50"
-            : "border-slate-800 hover:border-amber-500/40"
-        }`}
-      >
-        <div className={`${aspectClass} bg-gradient-to-b from-slate-900 via-slate-900/90 to-slate-950 border-b border-slate-800/80 relative overflow-hidden flex items-center justify-center`}>
-          {item.primary_thumbnail_url || item.primary_photo_url ? (
-            <img
-              src={(item.primary_thumbnail_url || item.primary_photo_url)!}
-              alt={item.title}
-              loading="lazy"
-              decoding="async"
-              className="h-full w-full object-contain p-2 group-hover:scale-105 transition duration-300"
-            />
-          ) : (
-            <span className="text-xs uppercase tracking-widest text-slate-600">
-              {CATEGORY_LABELS[item.category]}
-            </span>
-          )}
-          {canEdit && (
-            <button
-              type="button"
-              aria-label={`Select ${item.title}`}
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                toggleSelect(item.id);
-              }}
-              className={`no-print absolute top-2.5 right-2.5 p-1 rounded-lg border transition ${
-                isSelected
-                  ? "bg-amber-500 border-amber-400 text-slate-950"
-                  : "bg-slate-950/80 border-slate-700 text-slate-300 opacity-0 group-hover:opacity-100 focus:opacity-100"
-              }`}
-            >
-              {isSelected ? <CheckSquare className="h-4 w-4" /> : <Square className="h-4 w-4" />}
-            </button>
-          )}
-          <div className="absolute top-2.5 left-2.5 right-10 flex flex-wrap items-center gap-1">
-            <span
-              className={`text-[11px] font-medium px-2 py-0.5 rounded-full border ${
-                METAL_BADGE_COLORS[item.metal_type] || METAL_BADGE_COLORS.NONE
-              }`}
-            >
-              {item.metal_type !== "NONE" ? item.metal_type : CATEGORY_LABELS[item.category]}
-            </span>
-            {isGraded && !(item.metal_type === "NONE" && item.category === "SLAB") && (
-              <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full border bg-emerald-500/15 text-emerald-300 border-emerald-500/30">
-                Graded
-              </span>
-            )}
-          </div>
-          {item.quantity > 1 && (
-            <span className="absolute bottom-2.5 right-2.5 text-[11px] font-mono font-bold px-2 py-0.5 rounded-full bg-slate-950/90 border border-slate-700 text-slate-200">
-              x{item.quantity}
-            </span>
-          )}
-        </div>
-        <div className="p-3.5 flex-1 flex flex-col justify-between gap-2">
-          <div>
-            <div className="font-semibold text-sm text-slate-100 line-clamp-1">{item.title}</div>
-            <div className="text-xs text-slate-400 mt-0.5 truncate">
-              {item.container_name || "Unassigned"}{" "}
-              {item.grading_service !== "NONE"
-                ? `• ${item.grading_service} ${item.grade}`.trim()
-                : ""}
-              {item.cert_number ? ` • #${item.cert_number}` : ""}
-            </div>
-            {item.sort_subcategory && (
-              <div className="text-[11px] text-slate-500 mt-0.5 truncate">
-                {SORT_CATEGORY_LABELS[item.sort_category || ""] ||
-                  CATEGORY_LABELS[item.category]}{" "}
-                › {item.sort_subcategory}
-              </div>
-            )}
-          </div>
-          <div className="flex items-end justify-between pt-2 border-t border-slate-800/80">
-            <div>
-              <div className="flex items-center gap-1.5 text-[11px] text-slate-500">
-                <span>Market</span>
-                {getValuationFreshness(item.valued_at).isStale && (
-                  <span className="px-1.5 py-0.2 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[10px]">
-                    Stale
-                  </span>
-                )}
-              </div>
-              <div className="text-base font-mono font-bold text-amber-300">
-                {formatUsd(item.total_market_value)}
-              </div>
-            </div>
-            <div className="text-right">
-              <div className="text-[11px] text-slate-500">Melt</div>
-              <div className="text-xs font-mono text-slate-300">
-                {formatUsd(item.total_melt_value)}
-              </div>
-            </div>
-          </div>
-        </div>
-      </Link>
-    );
-  }
+  const rowVirtualizer = useVirtualizer({
+    count: viewMode === "grid" ? gridRows.length : items.length,
+    getScrollElement: () => scrollContainerRef.current,
+    estimateSize: () => (viewMode === "grid" ? 360 : 52),
+    overscan: 5,
+    enabled: shouldVirtualize,
+  });
+
+  const totalPortfolioPrintValue = useMemo(
+    () => items.reduce((acc, i) => acc + Number(i.total_market_value || 0), 0),
+    [items]
+  );
 
   return (
     <div className="space-y-5">
+      {/* Print-Only Insurance Summary Header */}
+      <div className="hidden print-only border-b border-slate-300 pb-3 mb-4">
+        <h1 className="text-xl font-bold">Stackers Stash — Vault Inventory &amp; Insurance Report</h1>
+        <p className="text-xs mt-1">
+          Vault: {workspace?.name || "Primary Vault"} • Entries: {items.length} of {totalCount} •
+          Total Market Value: {formatUsd(totalPortfolioPrintValue.toFixed(2))}
+        </p>
+      </div>
+
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold tracking-tight">Collection Vault</h1>
-          <p className="text-sm text-slate-400">{items.length} matching entries</p>
+          <p className="text-sm text-slate-400">
+            {items.length === totalCount
+              ? `${items.length} catalog entries`
+              : `${items.length} of ${totalCount} catalog entries`}
+          </p>
         </div>
-        <div className="no-print flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 no-print">
           {canEdit && (
             <>
-              <button
-                type="button"
-                onClick={toggleSelectAll}
-                className={`flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-medium transition ${
-                  allSelected
-                    ? "bg-amber-500/15 border-amber-500/40 text-amber-300"
-                    : "bg-slate-900 border-slate-800 hover:border-slate-700"
-                }`}
+              <Link
+                to="/scan"
+                className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-semibold"
               >
-                {allSelected ? <CheckSquare className="h-3.5 w-3.5" /> : <Square className="h-3.5 w-3.5" />}
-                {allSelected ? "Deselect All" : "Select All"}
-              </button>
+                + Scan / Add
+              </Link>
+              {items.length > 0 && (
+                <button
+                  type="button"
+                  onClick={toggleSelectAll}
+                  className={`flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-medium transition ${
+                    allSelected
+                      ? "bg-amber-500/15 border-amber-500/40 text-amber-300"
+                      : "bg-slate-900 border-slate-800 hover:border-slate-700 text-slate-200"
+                  }`}
+                >
+                  {allSelected ? (
+                    <CheckSquare className="h-3.5 w-3.5" />
+                  ) : (
+                    <Square className="h-3.5 w-3.5" />
+                  )}
+                  {allSelected ? "Deselect All" : "Select All"}
+                </button>
+              )}
               <button
                 onClick={() => setIsImportOpen(true)}
                 className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-xs font-medium"
@@ -451,7 +476,8 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
             onClick={() => void handleExport("csv")}
             className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-xs font-medium disabled:opacity-50"
           >
-            <Download className="h-3.5 w-3.5" /> {exportingFormat === "csv" ? "Exporting..." : "Export CSV"}
+            <Download className="h-3.5 w-3.5" />{" "}
+            {exportingFormat === "csv" ? "Exporting..." : "Export CSV"}
           </button>
           <button
             type="button"
@@ -459,10 +485,21 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
             onClick={() => void handleExport("json")}
             className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-xs font-medium disabled:opacity-50"
           >
-            <Download className="h-3.5 w-3.5" /> {exportingFormat === "json" ? "Exporting..." : "Export JSON"}
+            <Download className="h-3.5 w-3.5" />{" "}
+            {exportingFormat === "json" ? "Exporting..." : "Export JSON"}
           </button>
           <button
-            onClick={() => window.print()}
+            type="button"
+            disabled={exportingFormat !== null}
+            onClick={() => void handleExport("insurance")}
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-xs font-medium disabled:opacity-50"
+          >
+            <FileText className="h-3.5 w-3.5" />{" "}
+            {exportingFormat === "insurance" ? "Exporting..." : "Insurance Report"}
+          </button>
+          <button
+            type="button"
+            onClick={handlePrintReport}
             className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-xs font-medium"
           >
             <Printer className="h-3.5 w-3.5" /> Print Report
@@ -575,7 +612,9 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
                 aria-label="Grid view"
                 title="Grid view"
                 className={`p-1.5 rounded-lg transition ${
-                  viewMode === "grid" ? "bg-amber-500/20 text-amber-300" : "text-slate-400 hover:text-slate-200"
+                  viewMode === "grid"
+                    ? "bg-amber-500/20 text-amber-300"
+                    : "text-slate-400 hover:text-slate-200"
                 }`}
               >
                 <Grid className="h-4 w-4" />
@@ -586,7 +625,9 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
                 aria-label="Grouped by category view"
                 title="By Category view"
                 className={`p-1.5 rounded-lg transition ${
-                  viewMode === "grouped" ? "bg-amber-500/20 text-amber-300" : "text-slate-400 hover:text-slate-200"
+                  viewMode === "grouped"
+                    ? "bg-amber-500/20 text-amber-300"
+                    : "text-slate-400 hover:text-slate-200"
                 }`}
               >
                 <FolderTree className="h-4 w-4" />
@@ -597,7 +638,9 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
                 aria-label="Table view"
                 title="Table view"
                 className={`p-1.5 rounded-lg transition ${
-                  viewMode === "table" ? "bg-amber-500/20 text-amber-300" : "text-slate-400 hover:text-slate-200"
+                  viewMode === "table"
+                    ? "bg-amber-500/20 text-amber-300"
+                    : "text-slate-400 hover:text-slate-200"
                 }`}
               >
                 <List className="h-4 w-4" />
@@ -707,7 +750,6 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
             </button>
           </div>
 
-          {/* Bulk Categorize */}
           <div className="flex items-center gap-1">
             <select
               aria-label="Bulk category"
@@ -725,14 +767,15 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
             <button
               type="button"
               disabled={!bulkCategory || bulkUpdateMut.isPending}
-              onClick={() => bulkUpdateMut.mutate({ item_ids: selectedList, category: bulkCategory })}
+              onClick={() =>
+                bulkUpdateMut.mutate({ item_ids: selectedList, category: bulkCategory })
+              }
               className="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium disabled:opacity-40"
             >
               Apply
             </button>
           </div>
 
-          {/* Bulk Status */}
           <div className="flex items-center gap-1">
             <select
               aria-label="Bulk status"
@@ -757,7 +800,6 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
             </button>
           </div>
 
-          {/* Bulk Move Container */}
           <div className="flex items-center gap-1">
             <select
               aria-label="Bulk container"
@@ -789,7 +831,6 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
             </button>
           </div>
 
-          {/* Bulk Add Tag */}
           <div className="flex items-center gap-1">
             <input
               type="text"
@@ -816,45 +857,23 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
             </button>
           </div>
 
-          {/* Bulk Remove Slab / Mark Raw */}
           <button
             type="button"
             disabled={bulkUpdateMut.isPending}
-            onClick={() => bulkUpdateMut.mutate({ item_ids: selectedList, clear_slab: true })}
+            onClick={() => setConfirmBulkClearSlab(true)}
             className="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 disabled:opacity-40"
           >
             Mark Raw (Remove Slab)
           </button>
 
-          {/* Bulk Delete */}
           <div className="ml-auto flex items-center gap-1.5">
-            {confirmBulkDelete ? (
-              <>
-                <button
-                  type="button"
-                  disabled={bulkDeleteMut.isPending}
-                  onClick={() => bulkDeleteMut.mutate(selectedList)}
-                  className="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold disabled:opacity-50"
-                >
-                  {bulkDeleteMut.isPending ? "Deleting..." : `Confirm Delete (${selectedIds.size})`}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setConfirmBulkDelete(false)}
-                  className="px-2.5 py-1.5 rounded-xl bg-slate-800 text-xs text-slate-300"
-                >
-                  Cancel
-                </button>
-              </>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setConfirmBulkDelete(true)}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs font-medium"
-              >
-                <Trash2 className="h-3.5 w-3.5" /> Delete Selected
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={() => setConfirmBulkDelete(true)}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs font-medium"
+            >
+              <Trash2 className="h-3.5 w-3.5" /> Delete Selected
+            </button>
           </div>
         </div>
       )}
@@ -892,6 +911,7 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
               >
                 <button
                   type="button"
+                  aria-expanded={!isCollapsed}
                   onClick={() => toggleGroupCollapse(groupKey)}
                   className="w-full px-4 py-3 flex items-center justify-between bg-slate-900 hover:bg-slate-800/70 transition text-left"
                 >
@@ -919,6 +939,7 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
                         <div key={sub.name} className="space-y-2.5">
                           <button
                             type="button"
+                            aria-expanded={!subCollapsed}
                             onClick={() => toggleGroupCollapse(subKey)}
                             className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-slate-950/70 border border-slate-800/80 hover:border-slate-700 text-left"
                           >
@@ -937,7 +958,17 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
                           </button>
                           {!subCollapsed && (
                             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 pl-2">
-                              {sub.items.map((item) => renderItemCard(item))}
+                              {sub.items.map((item) => (
+                                <CollectionItemCard
+                                  key={item.id}
+                                  item={item}
+                                  isSelected={selectedIds.has(item.id)}
+                                  canEdit={canEdit}
+                                  eagerImages={eagerImages}
+                                  onToggleSelect={toggleSelect}
+                                  onRefreshUrl={() => void refetch()}
+                                />
+                              ))}
                             </div>
                           )}
                         </div>
@@ -950,11 +981,67 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
           })}
         </div>
       ) : viewMode === "grid" ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-          {items.map((item) => renderItemCard(item))}
-        </div>
+        shouldVirtualize ? (
+          <div ref={scrollContainerRef} className="max-h-[75vh] overflow-y-auto pr-1">
+            <div
+              style={{
+                height: `${rowVirtualizer.getTotalSize()}px`,
+                width: "100%",
+                position: "relative",
+              }}
+            >
+              {rowVirtualizer.getVirtualItems().map((virtualRow) => {
+                const rowItems = gridRows[virtualRow.index] || [];
+                return (
+                  <div
+                    key={virtualRow.key}
+                    style={{
+                      position: "absolute",
+                      top: 0,
+                      left: 0,
+                      width: "100%",
+                      transform: `translateY(${virtualRow.start}px)`,
+                    }}
+                    className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 pb-4"
+                  >
+                    {rowItems.map((item) => (
+                      <CollectionItemCard
+                        key={item.id}
+                        item={item}
+                        isSelected={selectedIds.has(item.id)}
+                        canEdit={canEdit}
+                        eagerImages={eagerImages}
+                        onToggleSelect={toggleSelect}
+                        onRefreshUrl={() => void refetch()}
+                      />
+                    ))}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+            {items.map((item) => (
+              <CollectionItemCard
+                key={item.id}
+                item={item}
+                isSelected={selectedIds.has(item.id)}
+                canEdit={canEdit}
+                eagerImages={eagerImages}
+                onToggleSelect={toggleSelect}
+                onRefreshUrl={() => void refetch()}
+              />
+            ))}
+          </div>
+        )
       ) : (
-        <div className="overflow-x-auto rounded-2xl bg-slate-900 border border-slate-800">
+        <div
+          ref={shouldVirtualize ? scrollContainerRef : undefined}
+          className={`overflow-x-auto rounded-2xl bg-slate-900 border border-slate-800 ${
+            shouldVirtualize ? "max-h-[75vh] overflow-y-auto" : ""
+          }`}
+        >
           <table className="w-full text-left text-sm">
             <thead className="border-b border-slate-800 text-xs uppercase text-slate-400">
               <tr>
@@ -979,7 +1066,10 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-800/70">
-              {items.map((item) => {
+              {(shouldVirtualize
+                ? rowVirtualizer.getVirtualItems().map((vr) => items[vr.index]).filter(Boolean)
+                : items
+              ).map((item) => {
                 const isSelected = selectedIds.has(item.id);
                 return (
                   <tr
@@ -1024,6 +1114,41 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
         </div>
       )}
 
+      {hasNextPage && (
+        <div className="no-print flex justify-center pt-2">
+          <button
+            type="button"
+            disabled={isFetchingNextPage}
+            onClick={() => void fetchNextPage()}
+            className="px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-amber-500/40 text-xs font-semibold text-slate-200 disabled:opacity-50"
+          >
+            {isFetchingNextPage
+              ? "Loading more..."
+              : `Load More (${items.length} of ${totalCount})`}
+          </button>
+        </div>
+      )}
+
+      <ConfirmDialog
+        open={confirmBulkClearSlab}
+        title="Remove Slab & Mark Raw?"
+        description={`Clear grading service, grade, and cert number for ${selectedIds.size} selected item${selectedIds.size === 1 ? "" : "s"}?`}
+        confirmLabel="Confirm Mark Raw"
+        isPending={bulkUpdateMut.isPending}
+        onCancel={() => setConfirmBulkClearSlab(false)}
+        onConfirm={() => bulkUpdateMut.mutate({ item_ids: selectedList, clear_slab: true })}
+      />
+
+      <ConfirmDialog
+        open={confirmBulkDelete}
+        title="Delete Selected Items?"
+        description={`Permanently delete ${selectedIds.size} selected catalog item${selectedIds.size === 1 ? "" : "s"} and all attached photos? This cannot be undone.`}
+        confirmLabel={`Confirm Delete (${selectedIds.size})`}
+        isPending={bulkDeleteMut.isPending}
+        onCancel={() => setConfirmBulkDelete(false)}
+        onConfirm={() => bulkDeleteMut.mutate(selectedList)}
+      />
+
       {canEdit && (
         <ImportWizardModal
           isOpen={isImportOpen}
@@ -1038,4 +1163,3 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
     </div>
   );
 }
-

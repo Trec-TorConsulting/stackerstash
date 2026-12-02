@@ -207,6 +207,7 @@ class ItemPatch(Schema):
     sold_price: Decimal | None = None
     sold_date: date | None = None
     market_value_unit: Decimal | None = None
+    lock_market_value: bool | None = None
     valuation_source: str | None = None
     is_estimate: bool | None = None
     mint_mark: str | None = None
@@ -757,7 +758,16 @@ def post_taxonomy_seed(request):
     return {"seeded": n, "total": TaxonomyNode.objects.count(), "tree": serialize_tree()}
 
 
-@catalog_router.get("/items", response=list[ItemOut])
+class ItemPageOut(Schema):
+    items: list[ItemOut]
+    total_count: int
+    limit: int
+    offset: int
+    next_offset: int | None = None
+    has_more: bool
+
+
+@catalog_router.get("/items", response=list[ItemOut] | ItemPageOut)
 def list_items(
     request,
     category: str | None = None,
@@ -775,6 +785,7 @@ def list_items(
     sort: str = "-created_at",
     limit: int = Query(200, ge=1, le=200),
     offset: int = Query(0, ge=0),
+    paginated: bool = False,
 ):
     qs = (
         CollectionItem.objects.filter(workspace=request.workspace)
@@ -823,6 +834,29 @@ def list_items(
             | Q(attributes__icontains=term)
         )
 
+    sql_order_map = {
+        "-created_at": ("-created_at", "-id"),
+        "created_at": ("created_at", "id"),
+        "title": ("title", "id"),
+        "-purchase_date": ("-purchase_date", "-created_at", "-id"),
+    }
+
+    if not tag and sort in sql_order_map:
+        ordered_qs = qs.order_by(*sql_order_map[sort])
+        total_count = ordered_qs.count() if paginated else 0
+        page_items = [_item_to_out(i) for i in ordered_qs[offset : offset + limit]]
+        if paginated:
+            next_offset = offset + limit if offset + limit < total_count else None
+            return ItemPageOut(
+                items=page_items,
+                total_count=total_count,
+                limit=limit,
+                offset=offset,
+                next_offset=next_offset,
+                has_more=next_offset is not None,
+            )
+        return page_items
+
     items = list(qs)
     if tag:
         items = [i for i in items if tag in (i.tags or [])]
@@ -842,7 +876,19 @@ def list_items(
     key_fn = sort_key_map.get(sort, sort_key_map["-created_at"])
     items.sort(key=key_fn, reverse=reverse)
 
-    return [_item_to_out(i) for i in items[offset : offset + limit]]
+    total_count = len(items)
+    page_items = [_item_to_out(i) for i in items[offset : offset + limit]]
+    if paginated:
+        next_offset = offset + limit if offset + limit < total_count else None
+        return ItemPageOut(
+            items=page_items,
+            total_count=total_count,
+            limit=limit,
+            offset=offset,
+            next_offset=next_offset,
+            has_more=next_offset is not None,
+        )
+    return page_items
 
 
 def _check_duplicate_cert_number(
@@ -1116,14 +1162,15 @@ def bulk_update_items(request, payload: BulkUpdateIn):
             item.grade = ""
             item.cert_number = ""
             if item.category == CollectionItem.Category.SLAB:
-                item.category = (
-                    CollectionItem.Category.PAPER
-                    if prev_service in (
-                        CollectionItem.GradingService.PMG,
-                        CollectionItem.GradingService.PCGS_BANKNOTE,
-                    )
-                    else CollectionItem.Category.COIN
-                )
+                if prev_service in (
+                    CollectionItem.GradingService.PMG,
+                    CollectionItem.GradingService.PCGS_BANKNOTE,
+                ):
+                    item.category = CollectionItem.Category.PAPER
+                elif prev_service in CollectionItem.CARD_GRADING_SERVICES:
+                    item.category = CollectionItem.Category.CARD
+                else:
+                    item.category = CollectionItem.Category.COIN
             if isinstance(item.attributes, dict) and "slab_designation" in item.attributes:
                 attrs = dict(item.attributes)
                 attrs.pop("slab_designation", None)
@@ -1218,6 +1265,8 @@ def update_item(request, item_id: UUID, payload: ItemPatch):
     if "container_id" in data:
         item.container = _validate_container(request.workspace, data.pop("container_id"))
     taxonomy_path = data.pop("taxonomy_path", None)
+    lock_market_value = data.pop("lock_market_value", None)
+    prev_market_value_unit = item.market_value_unit
     provenance = dict(item.specs_provenance or {})
     card_updates = {f: data.pop(f) for f in CARD_ATTRIBUTE_FIELDS if f in data}
     for field, value in data.items():
@@ -1231,6 +1280,10 @@ def update_item(request, item_id: UUID, payload: ItemPatch):
                 provenance.pop(field, None)
     if card_updates:
         _apply_card_fields(item, card_updates, provenance=provenance)
+    if lock_market_value is True:
+        provenance["market_value_unit"] = "USER"
+    elif lock_market_value is False:
+        provenance.pop("market_value_unit", None)
     item.specs_provenance = provenance
     if taxonomy_path is not None:
         path = (taxonomy_path or "").strip()
@@ -1249,7 +1302,7 @@ def update_item(request, item_id: UUID, payload: ItemPatch):
     if ("sort_category" in data or "sort_subcategory" in data) and data.get("sort_override") is not False:
         item.sort_override = True
         item.sort_updated_at = timezone.now()
-    if "market_value_unit" in data:
+    if "market_value_unit" in data and item.market_value_unit != prev_market_value_unit:
         item.valued_at = timezone.now()
     item.save()
 

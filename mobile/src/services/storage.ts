@@ -103,6 +103,35 @@ export function xorEncryptString(plainText: string, hexKey: string): string {
   return out.map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
+const registeredTempFiles = new Set<string>();
+
+export function registerTempFile(uri?: string | null): void {
+  if (uri && typeof uri === 'string') {
+    registeredTempFiles.add(uri);
+  }
+}
+
+export async function cleanupTempFile(uri?: string | null): Promise<void> {
+  if (!uri || typeof uri !== 'string') return;
+  registeredTempFiles.delete(uri);
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const FileSystem = require('expo-file-system');
+    if (FileSystem?.deleteAsync) {
+      await FileSystem.deleteAsync(uri, { idempotent: true }).catch(() => {});
+    }
+  } catch {
+    // Ignore on web/test
+  }
+}
+
+export async function cleanupAllTempFiles(): Promise<void> {
+  const uris = Array.from(registeredTempFiles);
+  registeredTempFiles.clear();
+  await Promise.all(uris.map((uri) => cleanupTempFile(uri)));
+  await purgeTemporaryCacheFiles();
+}
+
 export async function purgeTemporaryCacheFiles(): Promise<void> {
   try {
     // eslint-disable-next-line @typescript-eslint/no-require-imports

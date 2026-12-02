@@ -55,8 +55,7 @@ export function InviteAcceptPage({
   });
 
   const invite = previewQuery.data;
-  const inviteNextPath = encodeURIComponent(`/invite/${token}`);
-  const emailQuery = invite ? `&email=${encodeURIComponent(invite.email)}` : "";
+  const inviteNextPath = encodeURIComponent(`/invite/${encodeURIComponent(token)}`);
   const isEmailMatch =
     Boolean(currentUser && invite) &&
     currentUser!.email.toLowerCase() === invite!.email.toLowerCase();
@@ -94,20 +93,35 @@ export function InviteAcceptPage({
   }
 
   if (previewQuery.isError || !invite) {
+    const errStatus = (previewQuery.error as { status?: number } | null)?.status;
+    const isNotFound = errStatus === 404 || errStatus === 410 || !previewQuery.isError;
     return shell(
       <div className="rounded-2xl bg-slate-900 border border-slate-800 p-8 text-center space-y-4">
         <AlertTriangle className="h-8 w-8 text-rose-400 mx-auto" />
-        <h1 className="text-lg font-bold text-slate-100">Invitation Not Found</h1>
+        <h1 className="text-lg font-bold text-slate-100">
+          {isNotFound ? "Invitation Not Found" : "Unable to Load Invitation"}
+        </h1>
         <p className="text-sm text-slate-400">
           {(previewQuery.error as Error | undefined)?.message ||
             "This vault invitation link is invalid or no longer available."}
         </p>
-        <Link
-          to={currentUser ? "/" : "/login"}
-          className="inline-flex px-4 py-2 rounded-xl bg-amber-500 text-slate-950 font-semibold text-sm hover:bg-amber-400"
-        >
-          {currentUser ? "Return to Vault" : "Go to Sign In"}
-        </Link>
+        <div className="flex items-center justify-center gap-3">
+          {!isNotFound && (
+            <button
+              type="button"
+              onClick={() => previewQuery.refetch()}
+              className="inline-flex px-4 py-2 rounded-xl border border-slate-700 text-slate-200 font-semibold text-sm hover:bg-slate-800"
+            >
+              Retry
+            </button>
+          )}
+          <Link
+            to={currentUser ? "/" : "/login"}
+            className="inline-flex px-4 py-2 rounded-xl bg-amber-500 text-slate-950 font-semibold text-sm hover:bg-amber-400"
+          >
+            {currentUser ? "Return to Vault" : "Go to Sign In"}
+          </Link>
+        </div>
       </div>
     );
   }
@@ -168,13 +182,15 @@ export function InviteAcceptPage({
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <Link
-              to={`/login?next=${inviteNextPath}${emailQuery}`}
+              to={`/login?next=${inviteNextPath}`}
+              state={{ email: invite.email }}
               className="py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm text-center"
             >
               Sign In to Accept
             </Link>
             <Link
-              to={`/register?next=${inviteNextPath}${emailQuery}`}
+              to={`/register?next=${inviteNextPath}`}
+              state={{ email: invite.email }}
               className="py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 font-medium text-sm text-center"
             >
               Create Account &amp; Accept
@@ -194,8 +210,9 @@ export function InviteAcceptPage({
               type="button"
               onClick={() => {
                 onSwitchAccount();
-                navigate(`/login?next=${inviteNextPath}${emailQuery}`, {
+                navigate(`/login?next=${inviteNextPath}`, {
                   replace: true,
+                  state: { email: invite.email },
                 });
               }}
               className="w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm"

@@ -2,6 +2,7 @@ import { CheckCircle2, FileSpreadsheet, Upload, X } from "lucide-react";
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { api, isPlanLimitError, type CsvImportPreview, type MappedCsvImportResult } from "../lib/api";
+import { Modal } from "./Modal";
 
 interface ImportWizardModalProps {
   isOpen: boolean;
@@ -131,14 +132,14 @@ export function ImportWizardModal({ isOpen, onClose, onImported }: ImportWizardM
   );
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Import / Migrate Collection CSV"
+    <Modal
+      open={isOpen}
+      onClose={handleClose}
+      disableEscape={isImporting}
+      ariaLabel="Import / Migrate Collection CSV"
+      panelClassName="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl p-6 space-y-5"
     >
-      <div className="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl p-6 space-y-5">
-        <div className="flex items-start justify-between gap-4">
+      <div className="flex items-start justify-between gap-4">
           <div>
             <h2 className="text-lg font-bold text-slate-100 flex items-center gap-2">
               <FileSpreadsheet className="h-5 w-5 text-amber-400" />
@@ -162,7 +163,8 @@ export function ImportWizardModal({ isOpen, onClose, onImported }: ImportWizardM
           ref={fileInputRef}
           type="file"
           accept=".csv"
-          className="hidden"
+          aria-label="Choose CSV file"
+          className="sr-only"
           onChange={handleFileChange}
         />
 
@@ -191,7 +193,7 @@ export function ImportWizardModal({ isOpen, onClose, onImported }: ImportWizardM
             <span>{errorMsg}</span>
             {planLimitReached && (
               <Link
-                to="/settings#billing"
+                to="/settings?tab=billing"
                 onClick={handleClose}
                 className="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold"
               >
@@ -375,7 +377,6 @@ export function ImportWizardModal({ isOpen, onClose, onImported }: ImportWizardM
             </div>
           </div>
         )}
-      </div>
-    </div>
+    </Modal>
   );
 }

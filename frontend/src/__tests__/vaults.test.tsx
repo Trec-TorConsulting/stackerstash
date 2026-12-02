@@ -30,6 +30,7 @@ const DEFAULT_WS = {
   default_currency: "USD",
   auto_sort_enabled: true,
   is_default: true,
+  role: "OWNER" as const,
   item_count: 5,
   total_market_value: "1200.00",
 };
@@ -42,6 +43,7 @@ const SECONDARY_WS = {
   default_currency: "USD",
   auto_sort_enabled: true,
   is_default: false,
+  role: "OWNER" as const,
   item_count: 2,
   total_market_value: "5200.00",
 };
@@ -79,7 +81,10 @@ describe("Multiple Vaults", () => {
       .mockResolvedValueOnce({
         ok: false,
         status: 403,
-        json: async () => ({ detail: "Workspace access denied or vault unavailable." }),
+        json: async () => ({
+          detail: "Workspace access denied or vault unavailable.",
+          code: "WORKSPACE_ACCESS_REVOKED",
+        }),
       })
       .mockResolvedValueOnce({
         ok: true,

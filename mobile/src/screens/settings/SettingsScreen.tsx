@@ -32,17 +32,53 @@ import {
 import { VaultManagementModal } from '../vault/VaultManagementModal';
 
 const PROVIDER_NAMES: Record<string, { name: string; desc: string }> = {
-  openai: {
-    name: 'OpenAI (GPT-4o / Vision)',
-    desc: 'For multi-stage coin identification and slab OCR parsing.',
+  GEMINI: {
+    name: 'Google Gemini API',
+    desc: 'High-speed visual identification, slab OCR, and appraisal grounding.',
   },
-  anthropic: {
-    name: 'Anthropic (Claude 3.5 Sonnet)',
-    desc: 'For fine-grained numismatic die variety and grade estimation.',
+  GROQ_API_KEY: {
+    name: 'Groq API Key',
+    desc: 'Fast vision & OCR inference fallback.',
   },
-  gemini: {
-    name: 'Google Gemini (Flash / Pro)',
-    desc: 'For high-speed visual search and catalog matching.',
+  OPENROUTER_API_KEY: {
+    name: 'OpenRouter API Key',
+    desc: 'Multi-model vision & valuation routing.',
+  },
+  PCGS: {
+    name: 'PCGS API Token',
+    desc: 'Official PCGS cert lookup & price guide.',
+  },
+  GREYSHEET_KEY: {
+    name: 'Greysheet API Key',
+    desc: 'Numismatic wholesale & retail pricing.',
+  },
+  NUMISTA_KEY: {
+    name: 'Numista API Key',
+    desc: 'World coin & banknote catalog reference.',
+  },
+  PSA_API_TOKEN: {
+    name: 'PSA Cert API Token',
+    desc: 'PSA graded trading card cert verification.',
+  },
+  POKEMON_TCG_API_KEY: {
+    name: 'Pokémon TCG API Key',
+    desc: 'Card set metadata and market pricing.',
+  },
+  PRICECHARTING_API_KEY: {
+    name: 'PriceCharting API Key',
+    desc: 'Graded and raw card comp pricing.',
+  },
+  EBAY_CLIENT_ID: {
+    name: 'eBay App Client ID',
+    desc: 'Live sold-listing market comps.',
+  },
+  EBAY_CLIENT_SECRET: {
+    name: 'eBay App Client Secret',
+    desc: 'Paired secret for eBay comps.',
+  },
+  COLLECTR_API_KEY: {
+    name: 'Collectr API Key',
+    desc: 'Trading card portfolio pricing.',
   },
 };
 
@@ -52,7 +88,7 @@ export const SettingsScreen: React.FC = () => {
 
   const [vaultModalVisible, setVaultModalVisible] = useState(false);
   const [credentialModalVisible, setCredentialModalVisible] = useState(false);
-  const [selectedProvider, setSelectedProvider] = useState<string>('openai');
+  const [selectedProvider, setSelectedProvider] = useState<string>('GEMINI');
   const [apiKeyInput, setApiKeyInput] = useState('');
   const [isSavingKey, setIsSavingKey] = useState(false);
   const [deleteModalVisible, setDeleteModalVisible] = useState(false);
@@ -149,8 +185,8 @@ export const SettingsScreen: React.FC = () => {
   };
 
   // Build provider display list
-  const providerKeys = ['openai', 'anthropic', 'gemini'];
-  const credMap = new Map(credentials.map((c) => [c.provider.toLowerCase(), c]));
+  const providerKeys = Object.keys(PROVIDER_NAMES);
+  const credMap = new Map(credentials.map((c) => [c.provider.toUpperCase(), c]));
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>

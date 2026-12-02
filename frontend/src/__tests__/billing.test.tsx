@@ -19,6 +19,7 @@ import {
   type UserWorkspace,
 } from "../lib/api";
 import { AdminPortalPage } from "../pages/AdminPortalPage";
+import { WorkspaceProvider } from "../lib/workspaceContext";
 import { MarketingPage } from "../pages/MarketingPage";
 import { ScanAddPage } from "../pages/ScanAddPage";
 import { SettingsPage } from "../pages/SettingsPage";
@@ -106,7 +107,9 @@ function wrap(ui: React.ReactNode) {
   return render(
     <ToastProvider>
       <QueryClientProvider client={qc}>
-        <MemoryRouter>{ui}</MemoryRouter>
+        <WorkspaceProvider value={USER.workspace}>
+          <MemoryRouter>{ui}</MemoryRouter>
+        </WorkspaceProvider>
       </QueryClientProvider>
     </ToastProvider>
   );
@@ -238,7 +241,7 @@ describe("Tiered Access, Stripe Billing & Quota Prompts", () => {
     fireEvent.click(screen.getByRole("button", { name: /Create Vault/i }));
     expect((await screen.findAllByText("Vault cap reached (1/1).")).length).toBeGreaterThan(0);
     expect(screen.getByRole("link", { name: "Upgrade Plan" }).getAttribute("href")).toBe(
-      "/settings#billing"
+      "/settings?tab=billing"
     );
     vs.unmount();
 
@@ -360,7 +363,7 @@ describe("Tiered Access, Stripe Billing & Quota Prompts", () => {
       expect(subSpy).toHaveBeenCalledWith("u-2", { tier: "DEDICATED" });
     });
 
-    fireEvent.click(screen.getByRole("button", { name: /Dedicated Servers/i }));
+    fireEvent.click(screen.getByRole("tab", { name: /Dedicated Servers/i }));
     expect(await screen.findByText(/Requested subdomain: vip-node/i)).toBeInTheDocument();
 
     fireEvent.change(screen.getByLabelText("Status for vip@example.com"), {

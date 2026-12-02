@@ -1,4 +1,4 @@
-import { CheckCircle2, Loader2, AlertTriangle } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Clock, Loader2, RefreshCw, X } from "lucide-react";
 import type { AppraisalJob } from "../../lib/api";
 
 const STEP_LABELS: { key: string; label: string }[] = [
@@ -9,16 +9,62 @@ const STEP_LABELS: { key: string; label: string }[] = [
   { key: "ai", label: "Multimodal AI" },
 ];
 
-export function AppraisalProgressBanner({ job }: { job: AppraisalJob | null }) {
+interface AppraisalProgressBannerProps {
+  job: AppraisalJob | null | undefined;
+  timedOut?: boolean;
+  onDismiss?: () => void;
+  onRetry?: () => void;
+}
+
+export function AppraisalProgressBanner({
+  job,
+  timedOut = false,
+  onDismiss,
+  onRetry,
+}: AppraisalProgressBannerProps) {
   if (!job || job.status === "COMPLETED") return null;
 
-  if (job.status === "FAILED") {
+  if (job.status === "FAILED" || timedOut) {
     return (
-      <div className="rounded-2xl border border-rose-500/40 bg-rose-950/30 px-4 py-3 flex items-center gap-3 text-sm text-rose-200">
-        <AlertTriangle className="h-4 w-4 text-rose-400 shrink-0" />
-        <div>
-          <span className="font-semibold">Appraisal failed:</span>{" "}
-          {job.error_message || "An unexpected error occurred while querying providers."}
+      <div
+        role="alert"
+        className="rounded-2xl border border-rose-500/40 bg-rose-950/30 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-sm text-rose-200"
+      >
+        <div className="flex items-center gap-3 min-w-0">
+          {timedOut ? (
+            <Clock className="h-4 w-4 text-amber-400 shrink-0" />
+          ) : (
+            <AlertTriangle className="h-4 w-4 text-rose-400 shrink-0" />
+          )}
+          <div>
+            <span className="font-semibold">
+              {timedOut ? "Appraisal timed out:" : "Appraisal failed:"}
+            </span>{" "}
+            {timedOut
+              ? "The appraisal took longer than expected. You can retry now."
+              : job.error_message || "An unexpected error occurred while querying providers."}
+          </div>
+        </div>
+        <div className="flex items-center gap-2 shrink-0">
+          {onRetry && (
+            <button
+              type="button"
+              onClick={onRetry}
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-100"
+            >
+              <RefreshCw className="h-3 w-3" /> Retry
+            </button>
+          )}
+          {onDismiss && (
+            <button
+              type="button"
+              onClick={onDismiss}
+              aria-label="Dismiss appraisal banner"
+              className="p-1 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          )}
         </div>
       </div>
     );

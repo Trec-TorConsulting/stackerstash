@@ -15,12 +15,12 @@ import {
 } from 'lucide-react';
 import {
   computeSharpnessScore,
-  evaluateFrameMetrics,
   type DetectedShape,
   type FrameQuality,
   type FramingState,
   type SubjectBox,
 } from '../lib/cameraMetrics';
+import { evaluateFrameMetricsOffThread } from '../lib/visionWorkerClient';
 import {
   SUPPORTED_IMAGE_ACCEPT,
   canvasToOptimizedBlob,
@@ -36,6 +36,7 @@ import {
   softAssistRisingEdge,
 } from '../lib/softAssistReadiness';
 import { api } from '../lib/api';
+import { Modal } from './Modal';
 import { PhotoCropRotateView } from './PhotoCropRotateView';
 
 const MAX_CAPTURE_DIM = 1600;
@@ -99,10 +100,10 @@ function drawNormalizedSource(
   const targetAspect =
     reticleMode === 'coin'
       ? 1
-      : reticleMode === 'card'
+      : reticleMode === 'card' || reticleMode === 'slab'
         ? 3 / 4
-        : reticleMode === 'slab'
-          ? 4 / 3
+        : reticleMode === 'note'
+          ? 16 / 9
           : VIEWFINDER_ASPECT;
   const { sx, sy, sw, sh } = computeCoverCropRect(srcW, srcH, targetAspect, baseZoom);
 
@@ -304,10 +305,27 @@ export function GuidedCameraModal({
 
   const activeShape: DetectedShape = reticleMode === 'auto' ? detectedShape : reticleMode;
 
+  const capturingRef = useRef(capturing);
+  capturingRef.current = capturing;
+  const reticleModeRef = useRef(reticleMode);
+  reticleModeRef.current = reticleMode;
+  const zoomRef = useRef(zoom);
+  zoomRef.current = zoom;
+  const stepRef = useRef(step);
+  stepRef.current = step;
+  const sessionIdRef = useRef(0);
+  const metricsInFlightRef = useRef(false);
+
   const stopStream = useCallback(() => {
     if (streamRef.current) {
-      streamRef.current.getTracks().forEach((t) => t.stop());
+      streamRef.current.getTracks().forEach((t) => {
+        t.onended = null;
+        t.stop();
+      });
       streamRef.current = null;
+    }
+    if (videoRef.current) {
+      videoRef.current.srcObject = null;
     }
     hardwareZoomSupportedRef.current = false;
     setTorchSupported(false);
@@ -317,9 +335,11 @@ export function GuidedCameraModal({
 
   useEffect(() => {
     if (!open) {
+      sessionIdRef.current += 1;
       stopStream();
       return;
     }
+    const activeSessionId = ++sessionIdRef.current;
     setReticleMode(resolveInitialMode(initialShape));
     setStep('front');
     setPendingReviewFile(null);
@@ -360,6 +380,14 @@ export function GuidedCameraModal({
         }
         streamRef.current = stream;
         const track = stream.getVideoTracks()[0];
+        if (track) {
+          track.onended = () => {
+            if (sessionIdRef.current === activeSessionId) {
+              setCameraReady(false);
+              setCameraError('Camera stream interrupted. Tap Retry or use Native Camera below.');
+            }
+          };
+        }
         if (track && typeof track.getCapabilities === 'function') {
           const caps = track.getCapabilities() as ExtendedCapabilities;
           hardwareZoomSupportedRef.current = Boolean(caps.zoom);
@@ -392,8 +420,28 @@ export function GuidedCameraModal({
         }
       });
 
+    const handleVisibilityChange = () => {
+      if (cancelled) return;
+      if (document.visibilityState === 'hidden') {
+        videoRef.current?.pause();
+        return;
+      }
+      if (document.visibilityState === 'visible') {
+        const currentStream = streamRef.current;
+        const ended = !currentStream || currentStream.getVideoTracks().some((t) => t.readyState === 'ended');
+        if (ended) {
+          stopStream();
+          setCameraError('Camera stream paused in background. Use Native Camera or reopen camera.');
+        } else {
+          videoRef.current?.play().catch(() => {});
+        }
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
     return () => {
       cancelled = true;
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
       stopStream();
     };
   }, [open, initialShape, stopStream]);
@@ -515,9 +563,13 @@ export function GuidedCameraModal({
 
   const captureCurrentFrame = useCallback(async (isAutoSnap = false) => {
     const video = videoRef.current;
-    if (!video || capturing) return;
+    if (!video || capturingRef.current) return;
 
-    const filename = step === 'front' ? 'capture-front.jpg' : 'capture-back.jpg';
+    const activeSession = sessionIdRef.current;
+    const currentStep = stepRef.current;
+    const currentZoom = zoomRef.current;
+    const currentMode = reticleModeRef.current;
+    const filename = currentStep === 'front' ? 'capture-front.jpg' : 'capture-back.jpg';
     const applySoftwareZoom = !hardwareZoomSupportedRef.current;
     const detectedSubject = prevSubjectBoxRef.current;
     setCapturing(true);
@@ -533,52 +585,57 @@ export function GuidedCameraModal({
       if (videoTrack && typeof ImageCaptureCtor === 'function') {
         try {
           const imageCapture = new ImageCaptureCtor(videoTrack);
-          const photoBlob = await imageCapture.takePhoto();
+          const photoBlob = await Promise.race([
+            imageCapture.takePhoto(),
+            new Promise<never>((_, reject) =>
+              window.setTimeout(() => reject(new Error('takePhoto timeout')), 2500),
+            ),
+          ]);
           const file = await normalizePhotoBlob(
             photoBlob,
-            zoom,
+            currentZoom,
             applySoftwareZoom,
-            reticleMode,
+            currentMode,
             filename,
             detectedSubject,
           );
-          if (file) {
+          if (file && sessionIdRef.current === activeSession) {
             handleCapturedFile(file, isAutoSnap);
             return;
           }
         } catch {
-          // Fall back to burst capture if hardware takePhoto fails or is unsupported
+          // Fall back to burst capture if hardware takePhoto fails, times out, or is unsupported
         }
       }
 
       if (video.videoWidth === 0) return;
       const file = await captureBestBurstFrame(
         video,
-        zoom,
+        currentZoom,
         applySoftwareZoom,
-        reticleMode,
+        currentMode,
         filename,
         detectedSubject,
       );
-      if (file) {
+      if (file && sessionIdRef.current === activeSession) {
         handleCapturedFile(file, isAutoSnap);
       }
     } finally {
       setCapturing(false);
     }
-  }, [capturing, handleCapturedFile, reticleMode, step, zoom]);
+  }, [handleCapturedFile]);
 
-  // Spacebar shortcut on desktop when viewfinder is active + Escape key to exit modal
+  // Spacebar shortcut on desktop when viewfinder is active
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' || e.code === 'Escape') {
-        e.preventDefault();
-        stopStream();
-        onClose();
-        return;
-      }
       if ((e.key === ' ' || e.code === 'Space') && !e.repeat && cameraReady && !pendingReviewFile && !cameraError) {
+        if (
+          e.target instanceof Element &&
+          e.target.closest('button, input, select, textarea, a, [role="button"]')
+        ) {
+          return;
+        }
         e.preventDefault();
         void captureCurrentFrame();
       }
@@ -597,16 +654,10 @@ export function GuidedCameraModal({
       return;
     }
     const timer = window.setInterval(() => {
+      if (metricsInFlightRef.current) return;
       const video = videoRef.current;
       const canvas = canvasRef.current;
       if (!video || !canvas || video.readyState < 2 || video.videoWidth === 0) return;
-
-      const sampleW = 160;
-      const sampleH = 120;
-      canvas.width = sampleW;
-      canvas.height = sampleH;
-      const ctx = canvas.getContext('2d', { willReadFrequently: true });
-      if (!ctx) return;
 
       const container = viewfinderContainerRef.current;
       const containerAspect =
@@ -614,11 +665,21 @@ export function GuidedCameraModal({
           ? container.clientWidth / container.clientHeight
           : VIEWFINDER_ASPECT;
 
+      const sampleW =
+        containerAspect >= 1 ? 160 : Math.max(80, Math.round(160 * containerAspect));
+      const sampleH =
+        containerAspect >= 1 ? Math.max(80, Math.round(160 / containerAspect)) : 160;
+      canvas.width = sampleW;
+      canvas.height = sampleH;
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      if (!ctx) return;
+
+      const currentZoom = zoomRef.current;
       const { sx, sy, sw, sh } = computeCoverCropRect(
         video.videoWidth,
         video.videoHeight,
         containerAspect,
-        hardwareZoomSupportedRef.current ? 1 : zoom,
+        hardwareZoomSupportedRef.current ? 1 : currentZoom,
       );
       ctx.drawImage(video, sx, sy, sw, sh, 0, 0, sampleW, sampleH);
       const { data } = ctx.getImageData(0, 0, sampleW, sampleH);
@@ -629,48 +690,53 @@ export function GuidedCameraModal({
         luma[i] = 0.299 * data[idx] + 0.587 * data[idx + 1] + 0.114 * data[idx + 2];
       }
 
-      const metrics = evaluateFrameMetrics(
+      metricsInFlightRef.current = true;
+      const activeSession = sessionIdRef.current;
+      void evaluateFrameMetricsOffThread(
         luma,
         prevLumaRef.current,
         sampleW,
         sampleH,
-        zoom,
+        currentZoom,
         data,
         prevSubjectBoxRef.current,
-      );
-      prevLumaRef.current = luma;
-      prevSubjectBoxRef.current = metrics.subjectBox;
-      setHasSubject(metrics.hasSubject);
-      setSubjectBox(metrics.subjectBox);
-      setFramingState(metrics.framingState);
-      if (metrics.subjectBox) {
-        setDetectedShape(metrics.detectedShape);
-      }
-      setQuality(metrics.quality);
+        containerAspect,
+      )
+        .then((metrics) => {
+          if (sessionIdRef.current !== activeSession) return;
+          prevLumaRef.current = luma;
+          prevSubjectBoxRef.current = metrics.subjectBox;
+          setHasSubject(metrics.hasSubject);
+          setSubjectBox(metrics.subjectBox);
+          setFramingState(metrics.framingState);
+          if (metrics.subjectBox) {
+            setDetectedShape(metrics.detectedShape);
+          }
+          setQuality(metrics.quality);
 
-      const readiness = evaluateSoftAssistReadiness({
-        hasSubject: metrics.hasSubject,
-        framingState: metrics.framingState,
-        hasGlare: metrics.hasGlare,
-        meanLuma: metrics.meanLuma,
-        isSharp: Math.max(metrics.meanEdge, metrics.innerEdge * 0.75) >= 4.5,
-      });
-      setSoftAssistReady(readiness.ready);
-      if (softAssistRisingEdge(softAssistReadyRef.current, readiness.ready)) {
-        try {
-          navigator.vibrate?.(25);
-        } catch {
-          // Ignore vibration errors on unsupported browsers
-        }
-      }
-      softAssistReadyRef.current = readiness.ready;
+          const readiness = evaluateSoftAssistReadiness({
+            hasSubject: metrics.hasSubject,
+            framingState: metrics.framingState,
+            hasGlare: metrics.hasGlare,
+            meanLuma: metrics.meanLuma,
+            isSharp: Math.max(metrics.meanEdge, metrics.innerEdge * 0.75) >= 4.5,
+          });
+          setSoftAssistReady(readiness.ready);
+          if (softAssistRisingEdge(softAssistReadyRef.current, readiness.ready)) {
+            try {
+              navigator.vibrate?.(25);
+            } catch {
+              // Ignore vibration errors on unsupported browsers
+            }
+          }
+          softAssistReadyRef.current = readiness.ready;
 
-      if (readiness.ready) {
-        onGreenSteadyRef.current += 1;
-      } else {
-        onGreenSteadyRef.current = 0;
-      }
-      if (onGreenSteadyRef.current >= 3 && !onGreenBusyRef.current && !capturing) {
+          if (readiness.ready) {
+            onGreenSteadyRef.current += 1;
+          } else {
+            onGreenSteadyRef.current = 0;
+          }
+          if (onGreenSteadyRef.current >= 3 && !onGreenBusyRef.current && !capturingRef.current) {
         onGreenBusyRef.current = true;
         onGreenSteadyRef.current = 0;
         void (async () => {
@@ -741,6 +807,10 @@ export function GuidedCameraModal({
             : 0,
         );
       }
+        })
+        .finally(() => {
+          metricsInFlightRef.current = false;
+        });
     }, SOFT_ASSIST_INTERVAL_MS);
 
     return () => window.clearInterval(timer);
@@ -822,14 +892,17 @@ export function GuidedCameraModal({
       : 'Confirm Back & Finish';
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/95 sm:p-4 backdrop-blur-sm"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Guided Camera Capture"
+    <Modal
+      open={open}
+      onClose={() => {
+        stopStream();
+        onClose();
+      }}
+      ariaLabel="Guided Camera Capture"
+      backdropClassName="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/95 sm:p-4 backdrop-blur-sm"
+      panelClassName="flex h-[100dvh] w-full flex-col overflow-hidden bg-slate-900 shadow-2xl sm:h-auto sm:max-h-[92vh] sm:max-w-xl sm:rounded-2xl sm:border sm:border-slate-800"
     >
-      <div className="flex h-[100dvh] w-full flex-col overflow-hidden bg-slate-900 shadow-2xl sm:h-auto sm:max-h-[92vh] sm:max-w-xl sm:rounded-2xl sm:border sm:border-slate-800">
-        {/* Clean Header */}
+      {/* Clean Header */}
         <div className="flex shrink-0 items-center justify-between border-b border-slate-800 px-4 py-3">
           <div className="flex items-center gap-2.5">
             <Camera className="h-5 w-5 text-amber-400" />
@@ -1005,7 +1078,7 @@ export function GuidedCameraModal({
               <div className="flex max-w-sm flex-col items-center gap-3 px-6 text-center">
                 <Camera className="h-10 w-10 text-slate-500" />
                 <p className="text-sm text-slate-300">{cameraError}</p>
-                <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-semibold text-slate-950 hover:bg-amber-400">
+                <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-semibold text-slate-950 hover:bg-amber-400 focus-within:ring-2 focus-within:ring-amber-300">
                   <Upload className="h-4 w-4" />
                   Capture {step === 'front' ? 'Front' : 'Back'} Photo
                   <input
@@ -1013,7 +1086,7 @@ export function GuidedCameraModal({
                     accept={SUPPORTED_IMAGE_ACCEPT}
                     capture="environment"
                     onChange={handleNativeFallback}
-                    className="hidden"
+                    className="sr-only"
                   />
                 </label>
               </div>
@@ -1234,7 +1307,7 @@ export function GuidedCameraModal({
             {/* Primary Shutter Bar */}
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-700 px-3 py-2 text-xs font-medium text-slate-300 hover:bg-slate-800">
+                <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-700 px-3 py-2 min-h-[44px] sm:min-h-0 text-xs font-medium text-slate-300 hover:bg-slate-800 focus-within:ring-2 focus-within:ring-amber-400">
                   <Upload className="h-3.5 w-3.5" />
                   <span>Native Camera</span>
                   <input
@@ -1242,7 +1315,7 @@ export function GuidedCameraModal({
                     accept={SUPPORTED_IMAGE_ACCEPT}
                     capture="environment"
                     onChange={handleNativeFallback}
-                    className="hidden"
+                    className="sr-only"
                   />
                 </label>
               </div>
@@ -1304,7 +1377,6 @@ export function GuidedCameraModal({
             </div>
           </div>
         </div>
-      </div>
-    </div>
+    </Modal>
   );
 }

@@ -85,7 +85,7 @@ describe('Scan Section Tests', () => {
             name: '1921 Morgan Silver Dollar',
             category: 'COIN',
             intake_source: 'CAMERA',
-            auto_appraise: true,
+            auto_appraise: false,
           })
         );
         expect(api.uploadPhoto).toHaveBeenCalledWith(

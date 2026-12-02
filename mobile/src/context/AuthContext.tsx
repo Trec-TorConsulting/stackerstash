@@ -13,7 +13,7 @@ import {
   setAuthToken,
   getActiveWorkspaceId,
   setActiveWorkspaceId,
-  purgeTemporaryCacheFiles,
+  cleanupAllTempFiles,
 } from '../services/storage';
 
 interface AuthContextType {
@@ -111,7 +111,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const logout = async () => {
     queryClient.cancelQueries();
     queryClient.clear();
-    await purgeTemporaryCacheFiles();
+    await cleanupAllTempFiles();
     await setAuthToken(null);
     await setActiveWorkspaceId(null);
     setUser(null);
@@ -124,7 +124,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (matched) {
       setCurrentWorkspace(matched);
       await setActiveWorkspaceId(matched.id);
-      queryClient.invalidateQueries();
+      queryClient.clear();
     }
   };
 

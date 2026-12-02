@@ -195,7 +195,7 @@ describe("CollectionPage full coverage", () => {
     fireEvent.change(screen.getByLabelText("Filter by taxonomy path"), { target: { value: "" } });
 
     fireEvent.click(screen.getByRole("button", { name: /Print Report/i }));
-    expect(printSpy).toHaveBeenCalled();
+    await waitFor(() => expect(printSpy).toHaveBeenCalled());
 
     fireEvent.click(screen.getByRole("button", { name: /Export JSON/i }));
     expect(await screen.findByText("Export JSON failed")).toBeInTheDocument();
@@ -256,6 +256,7 @@ describe("CollectionPage full coverage", () => {
 
     const markRawBtn = screen.getByRole("button", { name: "Mark Raw (Remove Slab)" });
     fireEvent.click(markRawBtn);
+    fireEvent.click(screen.getByRole("button", { name: "Confirm Mark Raw" }));
     await waitFor(() => expect(markRawBtn).toBeEnabled());
 
     // Bulk delete cancel, error, and confirm success
