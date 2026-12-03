@@ -87,6 +87,9 @@ const DealFinderPage = lazy(() =>
 const SubmissionsPage = lazy(() =>
   import("./pages/SubmissionsPage").then((m) => ({ default: m.SubmissionsPage }))
 );
+const GroupGradingPage = lazy(() =>
+  import("./pages/GroupGradingPage").then((m) => ({ default: m.GroupGradingPage }))
+);
 
 const SITE_MODE = import.meta.env.VITE_SITE_MODE || "marketing";
 
@@ -248,7 +251,7 @@ export function AppRoutes() {
             <Route path="/verify-email" element={<VerifyEmailPage />} />
             <Route path="/reset-password" element={<ResetPasswordPage />} />
             <Route path="/s/:slug" element={<PublicShowcasePage />} />
-            {["/collection", "/scan", "/containers", "/albums", "/wantlist", "/alerts", "/deals", "/submissions", "/tax", "/items/*", "/settings", "/admin"].map((privatePath) => (
+            {["/collection", "/scan", "/containers", "/albums", "/wantlist", "/alerts", "/deals", "/submissions", "/group-grading", "/tax", "/items/*", "/settings", "/admin"].map((privatePath) => (
               <Route key={privatePath} path={privatePath} element={<Navigate to="/login" replace />} />
             ))}
             <Route path="*" element={<NotFoundPage />} />
@@ -302,6 +305,7 @@ export function AppRoutes() {
         <Route path="/alerts" element={<AlertsPage />} />
         <Route path="/deals" element={<DealFinderPage />} />
         <Route path="/submissions" element={<SubmissionsPage />} />
+        <Route path="/group-grading" element={<GroupGradingPage />} />
         <Route path="/tax" element={<TaxCenterPage />} />
         <Route path="/dealer" element={<DealerDeskPage plan={user.plan} />} />
         <Route path="/pos" element={<PosPage plan={user.plan} />} />

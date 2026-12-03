@@ -50,6 +50,7 @@ const BASE_NAV_ITEMS = [
   { to: "/alerts", label: "Alerts", icon: Bell },
   { to: "/deals", label: "Deal Finder", icon: TrendingDown },
   { to: "/submissions", label: "Submissions", icon: ClipboardList },
+  { to: "/group-grading", label: "Group Grading", icon: Users },
   { to: "/tax", label: "Tax Center", icon: Receipt },
   { to: "/albums", label: "Albums", icon: BookOpen },
   { to: "/wantlist", label: "Want-List", icon: Heart },
