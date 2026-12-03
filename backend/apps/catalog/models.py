@@ -333,6 +333,15 @@ class CollectionItem(models.Model):
     mint_mark = models.CharField(max_length=16, blank=True, default="")
     mintage = models.PositiveBigIntegerField(null=True, blank=True)
     variety = models.CharField(max_length=120, blank=True, default="")
+    vam_number = models.CharField(max_length=32, blank=True, default="")
+    fs_number = models.CharField(max_length=32, blank=True, default="")
+    breen_number = models.CharField(max_length=32, blank=True, default="")
+    overton_number = models.CharField(max_length=32, blank=True, default="")
+    snow_number = models.CharField(max_length=32, blank=True, default="")
+    error_type = models.CharField(max_length=80, blank=True, default="")
+    pick_number = models.CharField(max_length=32, blank=True, default="")
+    friedberg_number = models.CharField(max_length=32, blank=True, default="")
+    fancy_serial_tags = models.JSONField(default=list, blank=True)
     composition = models.CharField(max_length=120, blank=True, default="")
     gross_weight_grams = models.DecimalField(
         max_digits=10, decimal_places=4, null=True, blank=True
