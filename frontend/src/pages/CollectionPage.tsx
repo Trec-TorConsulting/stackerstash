@@ -20,6 +20,7 @@ import {
   Search,
   Share2,
   Square,
+  Store,
   Trash2,
   Upload,
   X,
@@ -30,6 +31,7 @@ import { CollectionItemCard } from "../components/collection/CollectionItemCard"
 import { ConfirmDialog } from "../components/ConfirmDialog";
 import { ImportWizardModal } from "../components/ImportWizardModal";
 import { ShowcaseManagerModal } from "../components/showcase/ShowcaseManagerModal";
+import { ExportListModal } from "../components/syndication/ExportListModal";
 import { useToast } from "../components/ToastProvider";
 import {
   api,
@@ -92,6 +94,7 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
   const [importMsg, setImportMsg] = useState<string | null>(null);
   const [isImportOpen, setIsImportOpen] = useState(false);
   const [isShowcaseOpen, setIsShowcaseOpen] = useState(false);
+  const [isExportListOpen, setIsExportListOpen] = useState(false);
   const [exportingFormat, setExportingFormat] = useState<"csv" | "json" | "insurance" | null>(null);
   const [eagerImages, setEagerImages] = useState(false);
 
@@ -882,6 +885,13 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
           <div className="ml-auto flex items-center gap-1.5">
             <button
               type="button"
+              onClick={() => setIsExportListOpen(true)}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-200 text-xs font-medium"
+            >
+              <Store className="h-3.5 w-3.5" /> Export / List
+            </button>
+            <button
+              type="button"
               onClick={() => setConfirmBulkDelete(true)}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs font-medium"
             >
@@ -1179,6 +1189,15 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
             qc.invalidateQueries({ queryKey: ["items"] });
             qc.invalidateQueries({ queryKey: ["portfolio-summary"] });
           }}
+        />
+      )}
+
+      {canEdit && (
+        <ExportListModal
+          open={isExportListOpen}
+          onClose={() => setIsExportListOpen(false)}
+          itemIds={selectedList}
+          itemCount={selectedIds.size}
         />
       )}
     </div>
