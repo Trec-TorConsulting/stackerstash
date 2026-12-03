@@ -14,6 +14,7 @@ from apps.catalog.showcase_api import public_showcase_router
 from apps.dealer_desk.api import dealer_router
 from apps.pos.api import pos_router
 from apps.registry.api import registry_router, wantlist_router
+from apps.developer.api import developer_router, integrations_router, public_items_router
 from apps.syndication.api import syndication_router
 from apps.tax.api import tax_router
 from apps.valuation.api import analytics_router, valuation_router
@@ -25,7 +26,13 @@ def api_security_headers_middleware(get_response):
 
     def middleware(request):
         # Trailing-slash APIs (`/api/v1/dealer/buy-tickets/`); accept both forms.
-        for prefix in ("/api/v1/dealer/", "/api/v1/pos/", "/api/v1/syndication/"):
+        for prefix in (
+            "/api/v1/dealer/",
+            "/api/v1/pos/",
+            "/api/v1/syndication/",
+            "/api/v1/developer/",
+            "/api/v1/integrations/",
+        ):
             if request.path_info.startswith(prefix) and len(request.path_info) > len(prefix):
                 if request.path_info.endswith("/"):
                     request.path_info = request.path_info.rstrip("/")
@@ -111,6 +118,9 @@ api.add_router("/analytics", analytics_router)
 api.add_router("/alerts", alerts_router)
 api.add_router("/vision", vision_router)
 api.add_router("/public", public_showcase_router)
+api.add_router("/public", public_items_router)
+api.add_router("/developer", developer_router)
+api.add_router("/integrations", integrations_router)
 api.add_router("/tax", tax_router)
 api.add_router("/dealer", dealer_router)
 api.add_router("/pos", pos_router)
