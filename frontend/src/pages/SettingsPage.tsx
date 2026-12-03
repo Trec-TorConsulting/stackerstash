@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { BillingPlansSection } from "../components/settings/BillingPlansSection";
 import { ByokCredentialsSection } from "../components/settings/ByokCredentialsSection";
+import { DeveloperIntegrationsSection } from "../components/settings/DeveloperIntegrationsSection";
 import { ProfileSecuritySection } from "../components/settings/ProfileSecuritySection";
 import { PublicShowcaseSection } from "../components/settings/PublicShowcaseSection";
 import { VaultSharingSection } from "../components/settings/VaultSharingSection";
@@ -351,14 +352,17 @@ export function SettingsPage({
       )}
 
       {(currentTab === "all" || currentTab === "credentials") && (
-        <ByokCredentialsSection
-          activeWorkspaceId={activeWorkspaceId}
-          workspaceSettings={workspaceSettingsQuery.data}
-          isOwner={isOwner}
-          isSharedActive={isSharedActive}
-          showOllama={showOllama}
-          onNotice={setNotice}
-        />
+        <>
+          <ByokCredentialsSection
+            activeWorkspaceId={activeWorkspaceId}
+            workspaceSettings={workspaceSettingsQuery.data}
+            isOwner={isOwner}
+            isSharedActive={isSharedActive}
+            showOllama={showOllama}
+            onNotice={setNotice}
+          />
+          <DeveloperIntegrationsSection isOwner={isOwner} />
+        </>
       )}
       </div>
     </div>

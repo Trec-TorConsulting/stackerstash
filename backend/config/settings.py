@@ -82,6 +82,7 @@ INSTALLED_APPS = [
     "apps.pos",
     "apps.registry",
     "apps.syndication",
+    "apps.developer",
 ]
 
 MIDDLEWARE = [
@@ -432,6 +433,10 @@ CELERY_BEAT_SCHEDULE = {
     "syndication-spot-pegged-price-sync-every-5-minutes": {
         "task": "apps.syndication.tasks.sync_spot_pegged_prices_task",
         "schedule": 300.0,
+    },
+    "developer-retry-webhooks-every-minute": {
+        "task": "apps.developer.tasks.retry_pending_webhooks_task",
+        "schedule": 60.0,
     },
     "check-want-list-targets-every-6-hours": {
         "task": "apps.registry.tasks.check_want_list_targets_task",
