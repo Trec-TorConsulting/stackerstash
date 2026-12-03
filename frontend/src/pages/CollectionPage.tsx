@@ -730,6 +730,7 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
             <option value="">All Statuses</option>
             <option value="IN_COLLECTION">In Collection</option>
             <option value="FOR_SALE">For Sale</option>
+            <option value="FOR_TRADE">For Trade</option>
             <option value="SOLD">Sold</option>
             <option value="WISHLIST">Wishlist</option>
           </select>

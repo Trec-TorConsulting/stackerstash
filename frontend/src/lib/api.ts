@@ -669,6 +669,171 @@ export interface TaxSummary {
   export_allowed: boolean;
 }
 
+export interface RegistryTemplate {
+  id: string;
+  slug: string;
+  name: string;
+  category: "COIN" | "PAPER" | "CARD";
+  description: string;
+  is_official: boolean;
+  slot_count: number;
+}
+
+export interface RegistrySlotItem {
+  id: string | null;
+  title: string;
+  year: string;
+  mint_mark: string;
+  grading_service: string;
+  grade: string;
+  is_slab: boolean;
+  is_raw: boolean;
+  badges: string[];
+  thumbnail_url: string | null;
+}
+
+export interface RegistrySlot {
+  position: number;
+  label: string;
+  weight: number;
+  is_key_date: boolean;
+  status: "OWNED" | "MISSING";
+  manual_override: boolean;
+  item: RegistrySlotItem | null;
+  grade_points: number;
+  bonus: number;
+  slot_score: number;
+  score_label: string;
+  has_grade: boolean;
+  market_value: string | null;
+}
+
+export interface RegistrySummary {
+  total_slots: number;
+  owned_slots: number;
+  missing_slots: number;
+  completion_pct: number;
+  average_grade: number;
+  total_score: number;
+  grading_services: Record<string, number>;
+}
+
+export interface RegistryAlbum {
+  id: string;
+  name: string;
+  template_id: string | null;
+  template_slug: string | null;
+  category: string | null;
+  is_custom: boolean;
+  summary: RegistrySummary;
+  created_at: string;
+}
+
+export interface RegistryAlbumDetail extends RegistryAlbum {
+  slots: RegistrySlot[];
+}
+
+export interface CustomSlotInput {
+  label: string;
+  match_criteria?: Record<string, unknown>;
+  weight?: number;
+  is_key_date?: boolean;
+}
+
+export interface CreateAlbumInput {
+  name?: string;
+  template_id?: string;
+  custom_slots?: CustomSlotInput[];
+  auto_match?: boolean;
+}
+
+export interface SlotCandidate {
+  item: RegistrySlotItem;
+  specificity: number;
+  grade_points: number;
+}
+
+export interface WhatIfInput {
+  slot_position?: number | null;
+  title?: string;
+  year?: string;
+  mint_mark?: string;
+  denomination?: string;
+  grading_service?: string;
+  grade?: string;
+  cac?: boolean;
+  epq?: boolean;
+  cost?: string | number;
+  sell_replaced?: boolean;
+}
+
+export interface WhatIfResult {
+  slot_position: number;
+  slot_label: string;
+  replaces_item_id: string | null;
+  is_upgrade: boolean;
+  is_new_slot: boolean;
+  improves_set: boolean;
+  current: RegistrySummary;
+  projected: RegistrySummary;
+  score_delta: number;
+  completion_delta: number;
+  average_grade_delta: number;
+  grade_gain: number;
+  candidate_score_label: string;
+  cost: string;
+  credit: string;
+  net_cost_delta: string;
+  persisted: boolean;
+}
+
+export interface WantListItem {
+  id: string;
+  title_query: string;
+  max_price: string | null;
+  min_grade: string;
+  grading_service: string;
+  auto_alert: boolean;
+  source_album_id: string | null;
+  source_position: number | null;
+  notes: string;
+  is_fulfilled: boolean;
+  last_checked_at: string | null;
+  last_alert_at: string | null;
+  last_match_title: string;
+  last_match_price: string | null;
+  last_match_url: string;
+  created_at: string;
+}
+
+export interface WantListInput {
+  title_query: string;
+  max_price?: string | number | null;
+  min_grade?: string;
+  grading_service?: string;
+  auto_alert?: boolean;
+  notes?: string;
+}
+
+export interface TradeListItem {
+  id: string;
+  title: string;
+  year: string;
+  mint_mark: string;
+  grading_service: string;
+  grade: string;
+  status: string;
+  quantity: number;
+  estimated_value: string | null;
+}
+
+export interface TradeListExport {
+  format: "csv" | "text";
+  filename: string;
+  content_type: string;
+  content: string;
+}
+
 export interface PortfolioSummary {
   total_items: number;
   unique_entries: number;
@@ -1307,6 +1472,50 @@ export const api = {
     if (params.niit) qs.set("niit", "true");
     return apiFetchBlob(`/tax/form-8949/export?${qs.toString()}`);
   },
+  listRegistryTemplates: () => apiFetch<RegistryTemplate[]>("/registry/templates"),
+  listAlbums: () => apiFetch<RegistryAlbum[]>("/registry/sets/"),
+  getAlbum: (id: string) => apiFetch<RegistryAlbumDetail>(`/registry/sets/${encodePathSegment(id)}`),
+  createAlbum: (payload: CreateAlbumInput) =>
+    apiFetch<RegistryAlbumDetail>("/registry/sets/", { method: "POST", body: JSON.stringify(payload) }),
+  deleteAlbum: (id: string) =>
+    apiFetch<void>(`/registry/sets/${encodePathSegment(id)}`, { method: "DELETE" }),
+  autoMatchAlbum: (id: string) =>
+    apiFetch<RegistryAlbumDetail>(`/registry/sets/${encodePathSegment(id)}/auto-match`, { method: "POST" }),
+  assignAlbumSlot: (id: string, position: number, itemId: string | null) =>
+    apiFetch<RegistryAlbumDetail>(`/registry/sets/${encodePathSegment(id)}/slots/${position}`, {
+      method: "PUT",
+      body: JSON.stringify({ item_id: itemId }),
+    }),
+  listSlotCandidates: (id: string, position: number) =>
+    apiFetch<SlotCandidate[]>(`/registry/sets/${encodePathSegment(id)}/slots/${position}/candidates`),
+  whatIfAlbum: (id: string, payload: WhatIfInput) =>
+    apiFetch<WhatIfResult>(`/registry/sets/${encodePathSegment(id)}/what-if`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+  listWantItems: (params: Record<string, string> = {}) => {
+    const qs = new URLSearchParams(
+      Object.entries(params).filter(([, v]) => v !== "" && v !== undefined)
+    ).toString();
+    return apiFetch<WantListItem[]>(`/wantlist/${qs ? `?${qs}` : ""}`);
+  },
+  createWantItem: (payload: WantListInput) =>
+    apiFetch<WantListItem>("/wantlist/", { method: "POST", body: JSON.stringify(payload) }),
+  updateWantItem: (id: string, payload: Partial<WantListInput> & { is_fulfilled?: boolean }) =>
+    apiFetch<WantListItem>(`/wantlist/${encodePathSegment(id)}`, {
+      method: "PATCH",
+      body: JSON.stringify(payload),
+    }),
+  deleteWantItem: (id: string) =>
+    apiFetch<void>(`/wantlist/${encodePathSegment(id)}`, { method: "DELETE" }),
+  addMissingSlotsToWantList: (albumId: string) =>
+    apiFetch<{ created: number; skipped: number; items: WantListItem[] }>("/wantlist/add-missing-slots", {
+      method: "POST",
+      body: JSON.stringify({ album_id: albumId }),
+    }),
+  getTradeList: () => apiFetch<TradeListItem[]>("/wantlist/trade-list"),
+  exportTradeList: (format: "csv" | "text") =>
+    apiFetch<TradeListExport>(`/wantlist/trade-list/export?format=${format}`),
   refreshSpots: () => apiFetch<Record<string, string>>("/valuation/spots/refresh", { method: "POST" }),
 
   getItems: (params: Record<string, string> = {}, signal?: AbortSignal) => {

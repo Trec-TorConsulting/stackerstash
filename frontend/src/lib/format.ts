@@ -207,6 +207,7 @@ export const METAL_LABELS: Record<string, string> = {
 export const STATUS_LABELS: Record<string, string> = {
   IN_COLLECTION: "In Collection",
   FOR_SALE: "For Sale",
+  FOR_TRADE: "For Trade",
   SOLD: "Sold",
   WISHLIST: "Wishlist",
 };
