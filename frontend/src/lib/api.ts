@@ -425,6 +425,7 @@ export interface CollectionItem {
   photos: ItemPhoto[];
   intake_source?: string;
   photo_verification_status?: string;
+  physically_verified?: boolean;
   photo_verification_notes?: string[];
   sort_category?: string;
   sort_subcategory?: string;

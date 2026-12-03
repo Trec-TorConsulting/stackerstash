@@ -59,6 +59,10 @@ logger = logging.getLogger(__name__)
 catalog_router = Router(tags=["Catalog"], auth=WorkspaceAuth())
 catalog_router.add_router("/reference", reference_router)
 catalog_router.add_router("/showcases", showcase_router)
+
+from apps.verification.api import verification_router  # noqa: E402
+
+catalog_router.add_router("", verification_router)
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 _csv_safe_cell = csv_safe_cell
 
@@ -296,6 +300,7 @@ class ItemOut(Schema):
     intake_source: str
     photo_verification_status: str
     photo_verification_notes: list[str]
+    physically_verified: bool = False
     sort_category: str
     sort_subcategory: str
     sort_override: bool
@@ -450,6 +455,15 @@ def _apply_card_fields(
     item.attributes = attrs
 
 
+def _item_physically_verified(item: CollectionItem) -> bool:
+    try:
+        from apps.verification.models import PhysicalVerificationLog
+
+        return PhysicalVerificationLog.objects.filter(item_id=item.id, passed=True).exists()
+    except Exception:
+        return False
+
+
 def _item_to_out(
     item: CollectionItem,
     appraisal_job_id: UUID | None = None,
@@ -536,6 +550,7 @@ def _item_to_out(
         intake_source=item.intake_source,
         photo_verification_status=item.photo_verification_status,
         photo_verification_notes=item.photo_verification_notes or [],
+        physically_verified=_item_physically_verified(item),
         sort_category=item.sort_category,
         sort_subcategory=item.sort_subcategory,
         sort_override=item.sort_override,

@@ -15,9 +15,11 @@ from apps.dealer_desk.api import dealer_router
 from apps.pos.api import pos_router
 from apps.registry.api import registry_router, wantlist_router
 from apps.developer.api import developer_router, integrations_router, public_items_router
+from apps.emergency.api import emergency_public_router, emergency_router
 from apps.grading.api import grading_router
 from apps.group_grading.api import group_grading_router
 from apps.liquidity.api import liquidity_router
+from apps.reports.api import reports_router
 from apps.syndication.api import syndication_router
 from apps.tax.api import tax_router
 from apps.valuation.api import analytics_router, valuation_router
@@ -37,6 +39,8 @@ def api_security_headers_middleware(get_response):
             "/api/v1/integrations/",
             "/api/v1/liquidity/",
             "/api/v1/grading/",
+            "/api/v1/reports/",
+            "/api/v1/emergency/",
         ):
             if request.path_info.startswith(prefix) and len(request.path_info) > len(prefix):
                 if request.path_info.endswith("/"):
@@ -135,4 +139,7 @@ api.add_router("/syndication", syndication_router)
 api.add_router("/liquidity", liquidity_router)
 api.add_router("/grading", grading_router)
 api.add_router("/group-grading", group_grading_router)
+api.add_router("/reports", reports_router)
+api.add_router("/emergency", emergency_router)
+api.add_router("/public/emergency", emergency_public_router)
 

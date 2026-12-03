@@ -1,0 +1,62 @@
+from __future__ import annotations
+
+import uuid
+from decimal import Decimal
+
+from django.conf import settings
+from django.db import models
+
+from apps.accounts.models import Workspace
+from apps.catalog.models import CollectionItem, ItemPhoto
+
+
+class PhysicalVerificationLog(models.Model):
+    """Persisted physical verification provenance for a collection item."""
+
+    class Method(models.TextChoices):
+        ACOUSTIC_PING = "ACOUSTIC_PING", "Acoustic Ping"
+        SPECIFIC_GRAVITY = "SPECIFIC_GRAVITY", "Specific Gravity"
+        BLE_SCALE = "BLE_SCALE", "BLE Scale"
+        SIGMA = "SIGMA", "Sigma Metalytics"
+        XRF = "XRF", "XRF Analyzer"
+        MANUAL = "MANUAL", "Manual / Visual"
+        OTHER = "OTHER", "Other"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    workspace = models.ForeignKey(
+        Workspace, on_delete=models.CASCADE, related_name="physical_verifications"
+    )
+    item = models.ForeignKey(
+        CollectionItem, on_delete=models.CASCADE, related_name="physical_verifications"
+    )
+    method = models.CharField(max_length=24, choices=Method.choices, default=Method.MANUAL)
+    passed = models.BooleanField(default=True)
+    notes = models.TextField(blank=True, default="")
+    measured_weight_g = models.DecimalField(max_digits=12, decimal_places=4, null=True, blank=True)
+    measured_diameter_mm = models.DecimalField(max_digits=10, decimal_places=3, null=True, blank=True)
+    measured_thickness_mm = models.DecimalField(max_digits=10, decimal_places=3, null=True, blank=True)
+    measured_sg = models.DecimalField(max_digits=8, decimal_places=4, null=True, blank=True)
+    resonance_hz = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
+    sigma_reading = models.CharField(max_length=120, blank=True, default="")
+    xrf_composition = models.JSONField(default=dict, blank=True)
+    evidence_photo = models.ForeignKey(
+        ItemPhoto,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="verification_logs",
+    )
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="physical_verification_logs",
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self) -> str:
+        return f"{self.item_id} {self.method} ({'pass' if self.passed else 'fail'})"
