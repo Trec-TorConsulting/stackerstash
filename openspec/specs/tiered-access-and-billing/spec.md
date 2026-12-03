@@ -6,7 +6,7 @@ Defines Stacker Stash's four-tier SaaS entitlement matrix (`Free`, `$9.99`, `$19
 ## Requirements
 
 ### Requirement: Four-tier subscription entitlement catalog
-The system SHALL define four plan tiers—`FREE` (`$0/mo`, `1` owned vault, `100` active items), `PLUS` (`$9.99/mo`, `10` owned vaults, unlimited items), `UNLIMITED` (`$19.99/mo`, unlimited vaults, unlimited items), and `DEDICATED` (`$99.99/mo`, dedicated server with unlimited vaults and unlimited items)—defaulting new accounts to `FREE` and keeping CSV import, BYOK AI, and Shared Vaults available across all tiers.
+The system SHALL define five plan tiers—`FREE` (`$0/mo`, `1` owned vault, `100` active items), `PLUS` (`$9.99/mo` or `$99/yr`, `10` owned vaults, unlimited items), `UNLIMITED` (`$19.99/mo` or `$199/yr`, unlimited vaults/items), `DEALER_PRO` (`$59.99/mo` or `$599/yr`, unlimited vaults/items + commercial dealer suite), and `DEDICATED` (`$99.99/mo` or `$999/yr`, dedicated server + all Dealer Pro features).
 
 #### Scenario: New user defaults to Free tier
 - **WHEN** a new user registers and authenticates
@@ -14,14 +14,14 @@ The system SHALL define four plan tiers—`FREE` (`$0/mo`, `1` owned vault, `100
 
 #### Scenario: Public plans catalog returns all four tiers
 - **WHEN** a client requests `GET /api/v1/billing/plans`
-- **THEN** the system returns HTTP 200 with structured pricing, vault limits, item limits, and dedicated-server flags for `FREE`, `PLUS`, `UNLIMITED`, and `DEDICATED`
+- **THEN** the system returns HTTP 200 with structured monthly and annual pricing, vault limits, item limits, and feature flags for `FREE`, `PLUS`, `UNLIMITED`, `DEALER_PRO`, and `DEDICATED`
 
 #### Scenario: Core features remain unlocked across all tiers
 - **WHEN** an authenticated `FREE` user runs CSV import, BYOK Vision AI, appraisals, or shares their single vault with collaborators
 - **THEN** the system allows those actions provided vault and item quotas are not exceeded
 
 ### Requirement: Owned-vault quota enforcement
-When tier enforcement is active, the system SHALL acquire an owner row lock (`select_for_update`) inside `@transaction.atomic` before counting owned vaults, capping vaults by active tier (`1` on `FREE`, `10` on `PLUS`, unlimited on `UNLIMITED`/`DEDICATED`) and returning HTTP `402` on overflow while excluding collaborator memberships on other users' vaults.
+When tier enforcement is active, the system SHALL cap owned vaults by active tier (`1` on `FREE`, `10` on `PLUS`, unlimited on `UNLIMITED`, `DEALER_PRO`, and `DEDICATED`), returning HTTP `402` on overflow while excluding collaborator memberships on other users' vaults.
 
 #### Scenario: Free user blocked from creating a second owned vault
 - **WHEN** a `FREE` user who already owns `1` vault calls `POST /api/v1/auth/workspaces`
@@ -34,6 +34,10 @@ When tier enforcement is active, the system SHALL acquire an owner row lock (`se
 #### Scenario: Shared collaborator memberships do not count toward owned-vault quota
 - **WHEN** a `FREE` user owns `1` personal vault and accepts invitations to `3` shared vaults as `EDITOR` or `VIEWER`
 - **THEN** all `3` shared vault acceptances succeed without hitting the `1`-vault ownership limit
+
+#### Scenario: Dealer Pro user creates unlimited owned vaults
+- **WHEN** a `DEALER_PRO` user owns `12` vaults and creates a `13`th vault
+- **THEN** the system creates the vault with HTTP 201 without hitting a vault limit
 
 #### Scenario: Concurrent vault creation requests cannot bypass Free tier cap
 - **WHEN** a `FREE` user with `0` vaults sends two concurrent `POST /api/v1/auth/workspaces` requests
@@ -67,11 +71,15 @@ When tier enforcement is active, the system SHALL acquire an owner row lock (`se
 - **THEN** the owner row lock serializes quota evaluation so at most `1` active item is added and excess requests return HTTP 402
 
 ### Requirement: Stripe subscription checkout, portal, and webhook lifecycle
-The system SHALL enforce `event.id` idempotency, monotonic `event.created` ordering, `select_for_update` locks, `payment_status` verification, fail-closed status mapping (`paused` -> `PAUSED`), duplicate-subscription guards on `/checkout`, live Stripe sync on `clear_override`, and Stripe cancellation on `DELETE /auth/me`.
+The system SHALL integrate Stripe Checkout (`POST /api/v1/billing/checkout`) accepting `tier` (`PLUS`, `UNLIMITED`, `DEALER_PRO`, `DEDICATED`) and `billing_interval` (`monthly` or `annual`), Stripe Billing Portal, and signature-verified webhooks to manage subscription lifecycles.
 
 #### Scenario: User initiates Checkout and webhook activates paid tier
-- **WHEN** an authenticated user creates a Checkout session for `PLUS`, `UNLIMITED`, or `DEDICATED` and Stripe delivers a valid `checkout.session.completed` webhook event
-- **THEN** the system records the Stripe customer/subscription IDs, updates the user's active tier and billing period, and immediately unlocks the new vault/item limits
+- **WHEN** an authenticated user creates a Checkout session for `PLUS`, `UNLIMITED`, `DEALER_PRO`, or `DEDICATED` and Stripe delivers a valid `checkout.session.completed` webhook event
+- **THEN** the system records the Stripe customer/subscription IDs, updates the user's active tier and billing interval, and immediately unlocks the new vault/item limits
+
+#### Scenario: User initiates annual Dealer Pro Checkout
+- **WHEN** an authenticated user calls `POST /api/v1/billing/checkout` with `tier = "DEALER_PRO"` and `billing_interval = "annual"`
+- **THEN** the system creates a Stripe Checkout session using the `$599/yr` Price ID and activates `DEALER_PRO` upon valid `checkout.session.completed` webhook delivery
 
 #### Scenario: Subscription deletion reverts user to Free tier
 - **WHEN** Stripe delivers a valid `customer.subscription.deleted` webhook event for an account without an active Global Admin override
@@ -124,7 +132,23 @@ The system SHALL create `DedicatedServerInstance` only after verified paid `DEDI
 - **THEN** the associated `DedicatedServerInstance.status` transitions to `SUSPENDED`
 
 ### Requirement: Tiered pricing, billing dashboard, and quota-limit UX
-The system SHALL display the user's live subscription tier (`user.plan.plan_name`) and real vault/item quota counters in the mobile app (removing the hardcoded `COLLECTOR PRO` badge), integrate native Apple StoreKit 2 (iOS) and Google Play Billing (Android) in-app subscriptions for digital tier upgrades alongside a mandatory **Restore Purchases** action in `SettingsScreen`, and synchronize subscription entitlements with Django's `AccountSubscription` via signed App Store Server Notifications v2 and Google Play Real-Time Developer Notifications.
+The frontend SHALL display all five tiers with a Monthly / Annual (`Save 2 months`) toggle on the Marketing page and Settings Billing card, render current tier/interval/usage, and surface an upgrade prompt when an API action returns HTTP `402`.
+
+#### Scenario: Marketing page displays four-tier pricing grid
+- **WHEN** a visitor views the `#tiers` section of the Marketing page
+- **THEN** all five tiers (`Free`, `$9.99/mo` Plus, `$19.99/mo` Unlimited, `$59.99/mo` Dealer Pro, and `$99.99/mo` Dedicated Servers) are presented with accurate vault and item entitlements
+
+#### Scenario: Marketing page toggles between Monthly and Annual pricing
+- **WHEN** a visitor switches the `#tiers` billing toggle to **Annual**
+- **THEN** the pricing cards update to display `$99/yr` (Plus), `$199/yr` (Unlimited), `$599/yr` (Dealer Pro), and `$999/yr` (Dedicated)
+
+#### Scenario: Settings Billing card shows live usage and upgrade actions
+- **WHEN** a signed-in user opens Settings while `enforce_tiers` is `true`
+- **THEN** the Plan & Billing section shows their current tier, billing interval, owned vaults used vs. limit, active items used vs. limit, and buttons to upgrade via Stripe Checkout or open the Billing Portal
+
+#### Scenario: Quota limit HTTP 402 triggers upgrade prompt
+- **WHEN** a user hits the `1`-vault or `100`-item cap during vault creation, Scan/Add save, or CSV import
+- **THEN** the UI presents a clear message explaining the tier cap alongside a direct link/action to upgrade in Settings Billing
 
 #### Scenario: Free user sees accurate tier and can upgrade via native IAP
 - **WHEN** a `FREE`-tier user opens `SettingsScreen` on iOS or Android
@@ -134,14 +158,9 @@ The system SHALL display the user's live subscription tier (`user.plan.plan_name
 - **WHEN** Apple App Store Server Notifications v2 or Google Play RTDN delivers a signed subscription event
 - **THEN** the backend verifies the cryptographic signature and updates `AccountSubscription` tier and `max_vaults`/`max_items` entitlements
 
-#### Scenario: Marketing page displays four-tier pricing grid
-- **WHEN** a visitor views the `#tiers` section of the Marketing page
-- **THEN** all four tiers (`Free`, `$9.99/mo`, `$19.99/mo`, and `$99.99/mo Dedicated Servers`) are presented with accurate vault and item entitlements
+### Requirement: Dealer Pro commercial feature gating
+When `BILLING_ENFORCE_TIERS` is enabled, the system SHALL require `DEALER_PRO` or `DEDICATED` for commercial dealer capabilities (Buy Desk, Consignment/Memo ledgers, Customer CRM, Thermal Label Studio, Offline POS, Live API Sync), returning HTTP `402` (`PLAN_LIMIT_REACHED`) to lower tiers.
 
-#### Scenario: Settings Billing card shows live usage and upgrade actions
-- **WHEN** a signed-in user opens Settings while `enforce_tiers` is `true`
-- **THEN** the Plan & Billing section shows their current tier, owned vaults used vs. limit, active items used vs. limit, and buttons to upgrade via Stripe Checkout or open the Billing Portal
-
-#### Scenario: Quota limit HTTP 402 triggers upgrade prompt
-- **WHEN** a user hits the `1`-vault or `100`-item cap during vault creation, Scan/Add save, or CSV import
-- **THEN** the UI presents a clear message explaining the tier cap alongside a direct link/action to upgrade in Settings Billing
+#### Scenario: Unlimited user blocked from Dealer Buy Desk intake
+- **WHEN** an `UNLIMITED` user attempts `POST /api/v1/dealer/buy-tickets/` while tier enforcement is active
+- **THEN** the system rejects the request with HTTP `402` and `required_tier: "DEALER_PRO"`
