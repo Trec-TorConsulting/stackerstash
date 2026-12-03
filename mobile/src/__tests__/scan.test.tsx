@@ -56,6 +56,8 @@ describe('Scan Section Tests', () => {
   const mockNavigation = {
     navigate: jest.fn(),
     goBack: jest.fn(),
+    reset: jest.fn(),
+    popToTop: jest.fn(),
   };
 
   const defaultProps = {
@@ -436,10 +438,15 @@ describe('Scan Section Tests', () => {
         scanNext?.onPress?.();
       });
 
-      expect(mockNavigation.navigate).toHaveBeenCalledWith(
-        'GuidedScan',
-        expect.objectContaining({ resetToken: expect.any(Number) })
-      );
+      expect(mockNavigation.reset).toHaveBeenCalledWith({
+        index: 0,
+        routes: [
+          {
+            name: 'GuidedScan',
+            params: expect.objectContaining({ resetToken: expect.any(Number) }),
+          },
+        ],
+      });
     });
 
     it('queues the scan for later when the device is offline', async () => {
@@ -577,64 +584,18 @@ describe('Scan Section Tests', () => {
       );
     });
 
-    it('does not auto-capture on empty analyzer frames when Guided is on', async () => {
-      const { createGuidedAnalyzer, emptyGuidedSample } = require('../scan/guidedAnalyzer');
-      const analyzer = createGuidedAnalyzer({ hz: 10, logSamples: false });
-
+    it('does not expose Guided autosnap controls in basics camera', async () => {
       render(
         <NavigationContainer>
-          <GuidedScanScreen navigation={mockNavigation} analyzer={analyzer} />
+          <GuidedScanScreen navigation={mockNavigation} />
         </NavigationContainer>
       );
 
       await waitFor(() => {
-        expect(screen.getByTestId('toggle-autosnap-btn')).toBeTruthy();
+        expect(screen.getByTestId('camera-shutter-btn')).toBeTruthy();
       });
-
-      await act(async () => {
-        fireEvent.press(screen.getByTestId('toggle-autosnap-btn'));
-      });
-
-      await act(async () => {
-        for (let i = 0; i < 30; i += 1) {
-          analyzer.pushSample(emptyGuidedSample());
-        }
-      });
-
-      expect(mockNavigation.navigate).not.toHaveBeenCalledWith(
-        'IntakeReview',
-        expect.anything()
-      );
-      expect(screen.getByText('STEP 1: FRONT (OBVERSE)')).toBeTruthy();
-    });
-
-    it('auto-captures after sustained lock-ready analyzer samples', async () => {
-      const { createGuidedAnalyzer, lockReadySample } = require('../scan/guidedAnalyzer');
-      const analyzer = createGuidedAnalyzer({ hz: 10, logSamples: false });
-
-      render(
-        <NavigationContainer>
-          <GuidedScanScreen navigation={mockNavigation} analyzer={analyzer} />
-        </NavigationContainer>
-      );
-
-      await waitFor(() => {
-        expect(screen.getByTestId('toggle-autosnap-btn')).toBeTruthy();
-      });
-
-      await act(async () => {
-        fireEvent.press(screen.getByTestId('toggle-autosnap-btn'));
-      });
-
-      await act(async () => {
-        for (let i = 0; i < 12; i += 1) {
-          analyzer.pushSample(lockReadySample('coin'));
-        }
-      });
-
-      await waitFor(() => {
-        expect(screen.getByText('STEP 2: BACK (REVERSE)')).toBeTruthy();
-      });
+      expect(screen.queryByTestId('toggle-autosnap-btn')).toBeNull();
+      expect(screen.queryByTestId('subject-overlay')).toBeNull();
     });
 
     it('normalizeImage uses a single manipulateAsync pass', async () => {
@@ -669,7 +630,7 @@ describe('Scan Section Tests', () => {
       );
     });
 
-    it('seeds IntakeReview with auto-derived shapeMode after reverse capture', async () => {
+    it('seeds IntakeReview with coin shapeMode after reverse capture', async () => {
       render(
         <NavigationContainer>
           <GuidedScanScreen navigation={mockNavigation} />
@@ -705,7 +666,7 @@ describe('Scan Section Tests', () => {
       });
     });
 
-    it('manual shutter stays enabled regardless of soft-assist / lock state', async () => {
+    it('manual shutter stays enabled on the basics camera', async () => {
       render(
         <NavigationContainer>
           <GuidedScanScreen navigation={mockNavigation} />
@@ -716,7 +677,6 @@ describe('Scan Section Tests', () => {
         expect(screen.getByTestId('camera-shutter-btn')).toBeTruthy();
       });
       const shutter = screen.getByTestId('camera-shutter-btn');
-      // Soft-assist / Guided readiness must never disable shutter (only isCapturing does).
       expect(shutter.props.accessibilityState?.disabled ?? shutter.props.disabled).toBeFalsy();
     });
 

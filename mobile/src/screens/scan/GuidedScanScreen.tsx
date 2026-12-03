@@ -21,24 +21,10 @@ import {
   Zap,
   ZapOff,
   RotateCcw,
-  Sparkles,
   Camera as CameraIcon,
   Image as ImageIcon,
   AlertCircle,
 } from 'lucide-react-native';
-import {
-  advanceGuidedLock,
-  createInitialGuidedLockState,
-  type GuidedLockState,
-  type SubjectBox,
-} from '../../scan/guidedLock';
-import { createGuidedAnalyzer, type GuidedAnalyzer } from '../../scan/guidedAnalyzer';
-import {
-  analyzeJpegBase64ToGuidedSample,
-  analyzeJpegBase64ToSoftAssist,
-} from '../../scan/guidedPreviewAnalysis';
-import { softAssistRisingEdge } from '../../scan/softAssistReadiness';
-import { api, type VisionIdentifyCandidate } from '../../services/api';
 import { registerTempFile } from '../../services/storage';
 import { useWorkspacePermissions } from '../../hooks/useWorkspacePermissions';
 import { ViewOnlyNotice } from '../../components/ViewOnlyNotice';
@@ -58,18 +44,6 @@ function probeImageSize(uri: string): Promise<{ width: number; height: number } 
       () => resolve(null)
     );
   });
-}
-
-function sleep(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
-/** Wait until the preview still loop releases the camera (or timeout). */
-async function waitForCameraIdle(isBusy: () => boolean, timeoutMs = 700): Promise<void> {
-  const start = Date.now();
-  while (isBusy() && Date.now() - start < timeoutMs) {
-    await sleep(40);
-  }
 }
 
 // Client-side image normalizer: bounds longest edge to max 1600px without upscaling,
@@ -95,8 +69,8 @@ export async function normalizeImage(uri: string): Promise<string> {
 type GuidedScanScreenProps = {
   navigation: any;
   route?: any;
-  /** Optional analyzer override for tests / native Vision bridge. */
-  analyzer?: GuidedAnalyzer;
+  /** @deprecated Kept for test API compat; live still-sampling / autosnap removed. */
+  analyzer?: unknown;
 };
 
 /** Fail-closed RBAC gate: only OWNER / EDITOR may capture items. */
@@ -106,68 +80,36 @@ export const GuidedScanScreen: React.FC<GuidedScanScreenProps> = (props) => {
   return <GuidedScanCapture {...props} />;
 };
 
-const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
-  navigation,
-  route,
-  analyzer: analyzerOverride,
-}) => {
-  const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = useWindowDimensions();
+/**
+ * Basics camera: live preview + fixed coin reticle + manual shutter only.
+ * No soft-assist / Guided still loops (those compete with shutter on Expo CameraView).
+ */
+const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({ navigation, route }) => {
+  const { width: SCREEN_WIDTH } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const isFocused = useIsFocused();
   const [permission, requestPermission] = useCameraPermissions();
   const [torch, setTorch] = useState(false);
-  const [zoomFactor, setZoomFactor] = useState(0); // 0 = 1x, 0.2 = 2x, 0.4 = 3x
-  /** Display-only reticle geometry; capture/lock read shapeModeRef to avoid remount churn. */
-  const [shapeMode, setShapeMode] = useState<ScanShapeMode>('coin');
+  const [zoomFactor, setZoomFactor] = useState(0);
   const [step, setStep] = useState<'obverse' | 'reverse'>('obverse');
   const [stagedCaptures, setStagedCaptures] = useState<StagedCapture>({
     obverseUri: null,
     reverseUri: null,
   });
   const [isCapturing, setIsCapturing] = useState(false);
-  const [autoSnapEnabled, setAutoSnapEnabled] = useState(false); // Opt-in
-  const [stabilityProgress, setStabilityProgress] = useState(0);
   const [guidanceText, setGuidanceText] = useState('Hold camera directly above the item');
-  const [suggestTorch, setSuggestTorch] = useState(false);
-  const [overlayBox, setOverlayBox] = useState<SubjectBox | null>(null);
-  const [lockReady, setLockReady] = useState(false);
-  const [softAssistReady, setSoftAssistReady] = useState(false);
-  const [liveIdentifyChip, setLiveIdentifyChip] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const cameraRef = useRef<CameraView>(null);
   const pulseAnim = useRef(new Animated.Value(1)).current;
-  const lockStateRef = useRef<GuidedLockState>(createInitialGuidedLockState());
-  /** Pauses preview stills; may be set by Guided lock before handleCapture runs. */
-  const captureInFlightRef = useRef(false);
-  /** True for the full shutter/auto-snap session (prevents re-entry). */
   const capturingSessionRef = useRef(false);
-  /** True while soft-assist / Guided preview owns takePictureAsync. */
-  const cameraBusyRef = useRef(false);
-  const handleCaptureRef = useRef<() => Promise<void>>(async () => undefined);
-  const shapeModeRef = useRef<ScanShapeMode>('coin');
   const stepRef = useRef(step);
   stepRef.current = step;
   const stagedCapturesRef = useRef(stagedCaptures);
   stagedCapturesRef.current = stagedCaptures;
-  /** Normalized obverse URI ready for IntakeReview (may lag the staged preview URI). */
   const normalizedObverseRef = useRef<string | null>(null);
-  const analyzerRef = useRef<GuidedAnalyzer | null>(null);
-  const softAssistReadyRef = useRef(false);
-  const onGreenSteadyRef = useRef(0);
-  const onGreenBusyRef = useRef(false);
-  const identifySessionRef = useRef<{
-    obverse?: VisionIdentifyCandidate;
-    reverse?: VisionIdentifyCandidate;
-  }>({});
   const resetToken = route?.params?.resetToken;
   const hasAutoRequestedRef = useRef(false);
-
-  const syncAutoShape = useCallback((next: ScanShapeMode) => {
-    if (shapeModeRef.current === next) return;
-    shapeModeRef.current = next;
-    setShapeMode(next);
-  }, []);
 
   useEffect(() => {
     const loop = Animated.loop(
@@ -190,16 +132,9 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
     };
   }, [pulseAnim]);
 
-  // When screen loses focus, disable auto-snap and reset progress
   useEffect(() => {
     if (!isFocused) {
-      setAutoSnapEnabled(false);
-      setStabilityProgress(0);
       setGuidanceText('Hold camera directly above the item');
-      setSuggestTorch(false);
-      setOverlayBox(null);
-      setLockReady(false);
-      lockStateRef.current = createInitialGuidedLockState();
       setErrorMessage(null);
     }
   }, [isFocused]);
@@ -208,24 +143,15 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
   useEffect(() => {
     if (resetToken == null) return;
     setStep('obverse');
-    setStabilityProgress(0);
     setGuidanceText('Hold camera directly above the item');
-    setSuggestTorch(false);
-    setOverlayBox(null);
-    setLockReady(false);
-    lockStateRef.current = createInitialGuidedLockState();
-    shapeModeRef.current = 'coin';
-    setShapeMode('coin');
     normalizedObverseRef.current = null;
     setStagedCaptures({ obverseUri: null, reverseUri: null });
-    setAutoSnapEnabled(false);
     setIsCapturing(false);
-    captureInFlightRef.current = false;
     capturingSessionRef.current = false;
     setErrorMessage(null);
+    setTorch(false);
   }, [resetToken]);
 
-  // Auto-request camera permission once if undetermined and can ask
   useEffect(() => {
     if (
       !hasAutoRequestedRef.current &&
@@ -238,264 +164,27 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
     }
   }, [permission, requestPermission]);
 
-  // Soft-assist (always-on): green reticle + rising-edge haptic without requiring Guided autosnap.
-  // Cadence is intentionally slower than Guided preview so the shutter is rarely blocked.
   useEffect(() => {
-    if (!permission?.granted || !isFocused || isCapturing || analyzerOverride) {
-      if (!isFocused) {
-        setSoftAssistReady(false);
-        softAssistReadyRef.current = false;
-      }
-      return;
-    }
-
-    let cancelled = false;
-    let prevLuma: Float32Array | null = null;
-    const timer = setInterval(() => {
-      if (
-        cancelled ||
-        cameraBusyRef.current ||
-        captureInFlightRef.current ||
-        !cameraRef.current
-      ) {
-        return;
-      }
-      // When Guided autosnap owns the still loop, soft-assist rides those samples via lockReady.
-      if (autoSnapEnabled) return;
-      cameraBusyRef.current = true;
-      void (async () => {
-        try {
-          const photo = await cameraRef.current?.takePictureAsync({
-            quality: 0.15,
-            base64: true,
-            shutterSound: false,
-            skipProcessing: true,
-          });
-          if (cancelled || captureInFlightRef.current || !photo?.base64) return;
-          const { readiness, metrics, luma } = analyzeJpegBase64ToSoftAssist(
-            photo.base64,
-            prevLuma
-          );
-          prevLuma = luma;
-          syncAutoShape(metrics.hasSubject ? metrics.detectedShape : 'coin');
-          setSoftAssistReady(readiness.ready);
-          if (softAssistRisingEdge(softAssistReadyRef.current, readiness.ready)) {
-            try {
-              await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-            } catch {
-              // Haptics optional on simulators / restricted devices
-            }
-          }
-          softAssistReadyRef.current = readiness.ready;
-
-          // On-green identify: steady ready window → downscaled still identify.
-          // Never blocks shutter; optional candidate chip only.
-          if (readiness.ready) {
-            onGreenSteadyRef.current += 1;
-          } else {
-            onGreenSteadyRef.current = 0;
-          }
-          if (
-            onGreenSteadyRef.current >= 2 &&
-            !onGreenBusyRef.current &&
-            photo.uri &&
-            !captureInFlightRef.current
-          ) {
-            onGreenBusyRef.current = true;
-            onGreenSteadyRef.current = 0;
-            void (async () => {
-              try {
-                const res = await api.identifyImages([photo.uri!], 'camera');
-                if (captureInFlightRef.current) return;
-                const candidate =
-                  res.candidate ||
-                  (res.candidates && res.candidates[0]) ||
-                  undefined;
-                if (candidate) {
-                  const face = stepRef.current === 'reverse' ? 'reverse' : 'obverse';
-                  identifySessionRef.current = {
-                    ...identifySessionRef.current,
-                    [face]: candidate,
-                  };
-                  const label =
-                    candidate.title ||
-                    candidate.name ||
-                    candidate.taxonomy_path ||
-                    res.taxonomy_path ||
-                    'Match found';
-                  setLiveIdentifyChip(String(label));
-                }
-              } catch {
-                // Soft-fail: identify is assistive only
-              } finally {
-                onGreenBusyRef.current = false;
-              }
-            })();
-          }
-        } catch {
-          // Soft-assist still failed — decay to not-ready
-          if (!cancelled) {
-            setSoftAssistReady(false);
-            softAssistReadyRef.current = false;
-            onGreenSteadyRef.current = 0;
-          }
-        } finally {
-          cameraBusyRef.current = false;
-        }
-      })();
-    }, 900);
-
-    return () => {
-      cancelled = true;
-      clearInterval(timer);
-    };
-  }, [
-    permission?.granted,
-    isFocused,
-    isCapturing,
-    autoSnapEnabled,
-    analyzerOverride,
-    syncAutoShape,
-  ]);
-
-  // Subject-aware Guided lock: analyzer samples drive progress (never blind timers)
-  useEffect(() => {
-    if (!autoSnapEnabled || isCapturing || !permission?.granted || !isFocused) {
-      setStabilityProgress(0);
-      setOverlayBox(null);
-      setLockReady(false);
-      lockStateRef.current = createInitialGuidedLockState();
-      if (!autoSnapEnabled) {
-        setGuidanceText(
-          step === 'reverse'
-            ? 'Flip item over • Tap shutter or Skip Back'
-            : 'Hold camera directly above the item'
-        );
-        setSuggestTorch(false);
-      }
-      analyzerRef.current?.stop();
-      return;
-    }
-
-    // Default path: passive analyzer fed by silent low-res stills (JS prototype).
-    // Tests / Vision bridge pass analyzerOverride and drive samples themselves.
-    const analyzer =
-      analyzerOverride ?? createGuidedAnalyzer({ passive: true, logSamples: true });
-    analyzerRef.current = analyzer;
-    lockStateRef.current = createInitialGuidedLockState();
-
-    const unsubscribe = analyzer.subscribe((sample) => {
-      if (captureInFlightRef.current) return;
-      const next = advanceGuidedLock(lockStateRef.current, sample, shapeModeRef.current);
-      lockStateRef.current = next;
-      setStabilityProgress(next.progress);
-      setGuidanceText(next.guidance);
-      setSuggestTorch(next.suggestTorch);
-      setOverlayBox(next.smoothedBox);
-      setLockReady(next.lockReady);
-      if (next.completed) {
-        captureInFlightRef.current = true;
-        void handleCaptureRef.current();
-      }
-    });
-
-    analyzer.start();
-
-    let cancelled = false;
-    let previewBusy = false;
-    let prevLuma: Float32Array | null = null;
-    let previewTimer: ReturnType<typeof setInterval> | null = null;
-
-    if (!analyzerOverride) {
-      previewTimer = setInterval(() => {
-        if (
-          cancelled ||
-          previewBusy ||
-          cameraBusyRef.current ||
-          captureInFlightRef.current ||
-          !cameraRef.current
-        ) {
-          return;
-        }
-        previewBusy = true;
-        cameraBusyRef.current = true;
-        void (async () => {
-          try {
-            const photo = await cameraRef.current?.takePictureAsync({
-              quality: 0.15,
-              base64: true,
-              shutterSound: false,
-              skipProcessing: true,
-            });
-            if (cancelled || captureInFlightRef.current || !photo?.base64) return;
-            const { sample, luma, effectiveMode } = analyzeJpegBase64ToGuidedSample(
-              photo.base64,
-              shapeModeRef.current,
-              prevLuma
-            );
-            prevLuma = luma;
-            syncAutoShape(effectiveMode);
-            analyzer.pushSample(sample);
-          } catch {
-            // Preview still failed — push empty so lock decays instead of stalling
-            if (!cancelled) {
-              analyzer.pushSample({
-                timestampMs: Date.now(),
-                box: null,
-                shapeConfidence: 0,
-                sharpness: 0,
-                luma: 0.5,
-                glareFraction: 0,
-              });
-            }
-          } finally {
-            previewBusy = false;
-            cameraBusyRef.current = false;
-          }
-        })();
-      }, 650);
-    }
-
-    return () => {
-      cancelled = true;
-      if (previewTimer) clearInterval(previewTimer);
-      unsubscribe();
-      analyzer.stop();
-      if (analyzerRef.current === analyzer) {
-        analyzerRef.current = null;
-      }
-    };
-  }, [
-    step,
-    autoSnapEnabled,
-    isCapturing,
-    permission?.granted,
-    isFocused,
-    analyzerOverride,
-    syncAutoShape,
-  ]);
+    setGuidanceText(
+      step === 'reverse'
+        ? 'Flip item over • Tap shutter or Skip Back'
+        : 'Hold camera directly above the item'
+    );
+  }, [step]);
 
   const handleCapture = useCallback(async () => {
-    // Session ref only — captureInFlightRef may already be true from Guided auto-snap.
     if (capturingSessionRef.current || !permission?.granted) return;
     capturingSessionRef.current = true;
-    captureInFlightRef.current = true;
     setIsCapturing(true);
     setErrorMessage(null);
 
     try {
-      // Fire-and-forget — don't block the shutter on haptics (mocks may return void).
       void Promise.resolve(
         Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium)
       ).catch(() => undefined);
 
-      // Let an in-flight soft-assist / Guided still finish so shutter isn't queued behind it.
-      await waitForCameraIdle(() => cameraBusyRef.current, 700);
-
       let rawPhotoUri: string | null = null;
       if (cameraRef.current) {
-        // skipProcessing: true — native post-processing is the main shutter lag;
-        // backend ImageOps.exif_transpose + normalizeImage handle orientation/size.
         const photo = await cameraRef.current.takePictureAsync({
           quality: 0.7,
           skipProcessing: true,
@@ -519,25 +208,16 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
       const currentStep = stepRef.current;
 
       if (currentStep === 'obverse') {
-        // Advance Front→Back immediately with the raw still; normalize in the background.
         normalizedObverseRef.current = null;
         setStagedCaptures((prev) => ({ ...prev, obverseUri: rawPhotoUri }));
         setStep('reverse');
-        setStabilityProgress(0);
-        lockStateRef.current = createInitialGuidedLockState();
-        setOverlayBox(null);
-        setLockReady(false);
-        setSoftAssistReady(false);
-        softAssistReadyRef.current = false;
 
         const capturedUri = rawPhotoUri;
         void normalizeImage(capturedUri)
           .then((normalizedUri) => {
             normalizedObverseRef.current = normalizedUri;
             setStagedCaptures((prev) =>
-              prev.obverseUri === capturedUri
-                ? { ...prev, obverseUri: normalizedUri }
-                : prev
+              prev.obverseUri === capturedUri ? { ...prev, obverseUri: normalizedUri } : prev
             );
           })
           .catch((err) => {
@@ -545,7 +225,6 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
             normalizedObverseRef.current = capturedUri;
           });
       } else {
-        // Reverse → Intake: normalize reverse (and obverse if bg normalize still pending).
         const reverseUri = await normalizeImage(rawPhotoUri);
         let obverseUri =
           normalizedObverseRef.current || stagedCapturesRef.current.obverseUri;
@@ -562,22 +241,14 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
           obverseUri: obverseUri ?? null,
           reverseUri,
         };
-        setAutoSnapEnabled(false);
-        setStabilityProgress(0);
-        lockStateRef.current = createInitialGuidedLockState();
-        setOverlayBox(null);
-        setLockReady(false);
         setStep('obverse');
         setStagedCaptures({ obverseUri: null, reverseUri: null });
         normalizedObverseRef.current = null;
 
         navigation.navigate('IntakeReview', {
           captures: finalCaptures,
-          shapeMode: shapeModeRef.current,
-          identifySession: identifySessionRef.current,
+          shapeMode: 'coin' as ScanShapeMode,
         });
-        identifySessionRef.current = {};
-        setLiveIdentifyChip(null);
       }
     } catch (err: any) {
       console.warn('Capture error:', err);
@@ -585,14 +256,10 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
       await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
     } finally {
       setIsCapturing(false);
-      captureInFlightRef.current = false;
       capturingSessionRef.current = false;
     }
   }, [permission?.granted, navigation]);
 
-  handleCaptureRef.current = handleCapture;
-
-  // Launch photo library to pick 1 or more photos
   const handlePickFromLibrary = async () => {
     try {
       const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
@@ -611,7 +278,6 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
         await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
 
         if (result.assets.length >= 2) {
-          // If 2+ selected, auto-pair first as obverse, second as reverse
           const obverseNorm = await normalizeImage(result.assets[0].uri);
           const reverseNorm = await normalizeImage(result.assets[1].uri);
 
@@ -620,10 +286,9 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
               obverseUri: obverseNorm,
               reverseUri: reverseNorm,
             },
-            shapeMode: shapeModeRef.current,
+            shapeMode: 'coin' as ScanShapeMode,
           });
         } else {
-          // 1 photo selected
           const singleNorm = await normalizeImage(result.assets[0].uri);
           if (step === 'obverse') {
             setStagedCaptures((prev) => ({ ...prev, obverseUri: singleNorm }));
@@ -634,7 +299,7 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
             setStagedCaptures({ obverseUri: null, reverseUri: null });
             navigation.navigate('IntakeReview', {
               captures: finalCaptures,
-              shapeMode: shapeModeRef.current,
+              shapeMode: 'coin' as ScanShapeMode,
             });
           }
         }
@@ -646,25 +311,20 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
   };
 
   const handleSkipReverse = () => {
-    setAutoSnapEnabled(false);
-    setStabilityProgress(0);
     const finalCaptures = { ...stagedCaptures, reverseUri: null };
     setStep('obverse');
     setStagedCaptures({ obverseUri: null, reverseUri: null });
     navigation.navigate('IntakeReview', {
       captures: finalCaptures,
-      shapeMode: shapeModeRef.current,
+      shapeMode: 'coin' as ScanShapeMode,
     });
   };
 
   const handleResetFlow = () => {
     setStep('obverse');
-    setStabilityProgress(0);
     setStagedCaptures({ obverseUri: null, reverseUri: null });
     normalizedObverseRef.current = null;
-    setAutoSnapEnabled(false);
     setIsCapturing(false);
-    captureInFlightRef.current = false;
     capturingSessionRef.current = false;
     setErrorMessage(null);
   };
@@ -697,7 +357,8 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
           Camera Access Required
         </Text>
         <Text style={styles.permissionSubtitle}>
-          Stackers Stash uses your camera to capture high-detail photos of coins, currency, and slabs for your vault.
+          Stackers Stash uses your camera to capture high-detail photos of coins, currency, and slabs
+          for your vault.
         </Text>
 
         {canPromptDirectly ? (
@@ -736,43 +397,18 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
     );
   }
 
-  // Reticle geometry follows auto-derived shape (coin default when undetected)
-  const getReticleStyle = () => {
-    switch (shapeMode) {
-      case 'coin':
-        return {
-          width: SCREEN_WIDTH * 0.72,
-          height: SCREEN_WIDTH * 0.72,
-          borderRadius: (SCREEN_WIDTH * 0.72) / 2,
-        };
-      case 'note': // Elongated rectangle for Goldbacks / Banknotes
-        return {
-          width: SCREEN_WIDTH * 0.88,
-          height: SCREEN_WIDTH * 0.42,
-          borderRadius: 8,
-        };
-      case 'slab':
-        return {
-          width: SCREEN_WIDTH * 0.75,
-          height: SCREEN_WIDTH * 1.05,
-          borderRadius: 12,
-        };
-      case 'card':
-        return {
-          width: SCREEN_WIDTH * 0.75,
-          height: SCREEN_WIDTH * 1.05,
-          borderRadius: 10,
-        };
-    }
+  // Fixed coin reticle — no live shape morphing (Expo stills cannot drive that without blocking shutter).
+  const reticleSize = SCREEN_WIDTH * 0.72;
+  const reticleStyle = {
+    width: reticleSize,
+    height: reticleSize,
+    borderRadius: reticleSize / 2,
   };
-
-  const guideReady = softAssistReady || lockReady || stabilityProgress > 0.7;
-  const guideColor = guideReady ? '#10B981' : '#F59E0B';
+  const guideColor = '#F59E0B';
 
   return (
     <View style={styles.container}>
       <StatusBar barStyle="light-content" />
-      {/* Keep CameraView mounted across Front↔Back; only hide when leaving the tab. */}
       {isFocused ? (
         <CameraView
           ref={cameraRef}
@@ -787,7 +423,6 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
       ) : null}
 
       <SafeAreaView style={styles.overlay}>
-        {/* Top Controls */}
         <View style={styles.topBar}>
           <TouchableOpacity
             style={styles.iconButton}
@@ -805,19 +440,10 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
             </Text>
           </View>
 
-          <TouchableOpacity
-            style={[styles.iconButton, autoSnapEnabled && styles.iconButtonActive]}
-            onPress={() => setAutoSnapEnabled(!autoSnapEnabled)}
-            accessibilityRole="button"
-            accessibilityLabel={autoSnapEnabled ? 'Disable auto snap' : 'Enable auto snap'}
-            accessibilityState={{ selected: autoSnapEnabled }}
-            testID="toggle-autosnap-btn"
-          >
-            <Sparkles color={autoSnapEnabled ? '#10B981' : '#94A3B8'} size={22} />
-          </TouchableOpacity>
+          {/* Spacer mirrors torch button so the step badge stays centered */}
+          <View style={styles.iconButtonSpacer} />
         </View>
 
-        {/* Error Notification Toast */}
         {errorMessage && (
           <View
             style={styles.errorBanner}
@@ -830,59 +456,30 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
           </View>
         )}
 
-        {liveIdentifyChip && (
-          <View style={styles.liveIdentifyChip} testID="on-green-identify-chip">
-            <Sparkles color="#10B981" size={14} />
-            <Text style={styles.liveIdentifyChipText} numberOfLines={1}>
-              {liveIdentifyChip}
-            </Text>
-          </View>
-        )}
-
-        {/* Viewfinder Target Reticle with Corner Brackets */}
         <View style={styles.viewfinderContainer}>
           <Animated.View
             style={[
               styles.reticle,
-              getReticleStyle(),
+              reticleStyle,
               {
                 borderColor: guideColor,
                 transform: [{ scale: pulseAnim }],
               },
             ]}
             testID="camera-reticle"
-            accessibilityState={{ selected: softAssistReady || lockReady }}
           >
-            {/* Corner brackets match reticle amber→green so ready is obvious */}
             <View style={[styles.cornerBracket, styles.bracketTopLeft, { borderColor: guideColor }]} />
-            <View style={[styles.cornerBracket, styles.bracketTopRight, { borderColor: guideColor }]} />
-            <View style={[styles.cornerBracket, styles.bracketBottomLeft, { borderColor: guideColor }]} />
-            <View style={[styles.cornerBracket, styles.bracketBottomRight, { borderColor: guideColor }]} />
+            <View
+              style={[styles.cornerBracket, styles.bracketTopRight, { borderColor: guideColor }]}
+            />
+            <View
+              style={[styles.cornerBracket, styles.bracketBottomLeft, { borderColor: guideColor }]}
+            />
+            <View
+              style={[styles.cornerBracket, styles.bracketBottomRight, { borderColor: guideColor }]}
+            />
           </Animated.View>
 
-          {/* Live subject overlay (amber → green); hidden when no subject */}
-          {autoSnapEnabled && overlayBox ? (
-            <View
-              pointerEvents="none"
-              testID="subject-overlay"
-              style={[
-                styles.subjectOverlay,
-                {
-                  left: overlayBox.x * SCREEN_WIDTH,
-                  top: overlayBox.y * SCREEN_HEIGHT * 0.55 + SCREEN_HEIGHT * 0.12,
-                  width: overlayBox.width * SCREEN_WIDTH,
-                  height: overlayBox.height * SCREEN_WIDTH * (shapeMode === 'coin' ? 1 : 1.35),
-                  borderColor: lockReady ? '#10B981' : '#F59E0B',
-                  borderRadius:
-                    shapeMode === 'coin'
-                      ? Math.min(overlayBox.width, overlayBox.height) * SCREEN_WIDTH * 0.5
-                      : 10,
-                },
-              ]}
-            />
-          ) : null}
-
-          {/* Obverse reference thumbnail card (shown during reverse capture) */}
           {step === 'reverse' && stagedCaptures.obverseUri && (
             <View style={styles.obverseRefCard} testID="obverse-thumbnail-ref">
               <Image source={{ uri: stagedCaptures.obverseUri }} style={styles.obverseRefThumb} />
@@ -892,7 +489,6 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
             </View>
           )}
 
-          {/* Zoom Factor Pills */}
           <View style={styles.zoomControlBar} testID="zoom-control-bar">
             {[
               { label: '1x', val: 0 },
@@ -915,27 +511,13 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
             ))}
           </View>
 
-          {/* Stability Guidance Pill — countdown copy only while lock-ready */}
           <View style={styles.guidanceBox} testID="guided-guidance-pill">
             <Text style={styles.guidanceText} accessibilityLiveRegion="polite">
               {guidanceText}
             </Text>
           </View>
-          {autoSnapEnabled && suggestTorch && !torch ? (
-            <TouchableOpacity
-              style={styles.torchHint}
-              onPress={() => setTorch(true)}
-              testID="torch-suggestion-pill"
-              accessibilityRole="button"
-              accessibilityLabel="Enable torch"
-            >
-              <Zap color="#0B0F19" size={14} />
-              <Text style={styles.torchHintText}>Too dark — tap to enable torch</Text>
-            </TouchableOpacity>
-          ) : null}
         </View>
 
-        {/* Bottom Shutter & Controls */}
         <View style={styles.bottomBar}>
           {step === 'reverse' ? (
             <TouchableOpacity
@@ -1088,10 +670,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  iconButtonActive: {
-    borderWidth: 1.5,
-    borderColor: '#10B981',
-    backgroundColor: '#10B98120',
+  iconButtonSpacer: {
+    width: 44,
+    height: 44,
   },
   stepBadge: {
     backgroundColor: '#000000A0',
@@ -1125,26 +706,6 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '500',
     flex: 1,
-  },
-  liveIdentifyChip: {
-    alignSelf: 'center',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    maxWidth: '88%',
-    marginTop: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 999,
-    backgroundColor: 'rgba(6, 78, 59, 0.92)',
-    borderWidth: 1,
-    borderColor: 'rgba(16, 185, 129, 0.55)',
-  },
-  liveIdentifyChipText: {
-    color: '#A7F3D0',
-    fontSize: 12,
-    fontWeight: '600',
-    flexShrink: 1,
   },
   viewfinderContainer: {
     flex: 1,
@@ -1243,27 +804,6 @@ const styles = StyleSheet.create({
   },
   zoomPillTextActive: {
     color: '#0B0F19',
-  },
-  subjectOverlay: {
-    position: 'absolute',
-    borderWidth: 2.5,
-    backgroundColor: 'transparent',
-  },
-  torchHint: {
-    marginTop: 10,
-    alignSelf: 'center',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    backgroundColor: '#F59E0B',
-    paddingHorizontal: 12,
-    minHeight: 44,
-    borderRadius: 8,
-  },
-  torchHintText: {
-    color: '#0B0F19',
-    fontSize: 12,
-    fontWeight: '700',
   },
   guidanceBox: {
     marginTop: 14,

@@ -389,8 +389,10 @@ const IntakeReviewForm: React.FC<IntakeReviewProps> = ({ route, navigation }) =>
           {
             text: 'Scan Next',
             onPress: () => {
-              navigation.popToTop?.();
-              navigation.navigate('GuidedScan', { resetToken: Date.now() });
+              navigation.reset({
+                index: 0,
+                routes: [{ name: 'GuidedScan', params: { resetToken: Date.now() } }],
+              });
             },
           },
           { text: 'View in Vault', onPress: () => navigation.navigate('VaultTab') },
@@ -473,9 +475,9 @@ const IntakeReviewForm: React.FC<IntakeReviewProps> = ({ route, navigation }) =>
         {
           text: 'Scan Next',
           onPress: () => {
-            navigation.popToTop?.();
-            navigation.navigate('GuidedScan', {
-              resetToken: Date.now(),
+            navigation.reset({
+              index: 0,
+              routes: [{ name: 'GuidedScan', params: { resetToken: Date.now() } }],
             });
           },
         },

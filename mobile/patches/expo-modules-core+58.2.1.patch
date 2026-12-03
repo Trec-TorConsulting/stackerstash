@@ -1,0 +1,13 @@
+diff --git a/node_modules/expo-modules-core/ios/Core/Modules/CoreModule.swift b/node_modules/expo-modules-core/ios/Core/Modules/CoreModule.swift
+index 111f33d..f042ce5 100644
+--- a/node_modules/expo-modules-core/ios/Core/Modules/CoreModule.swift
++++ b/node_modules/expo-modules-core/ios/Core/Modules/CoreModule.swift
+@@ -5,7 +5,7 @@ import Foundation
+ import ExpoModulesJSI
+ 
+ // The core module that describes the `global.expo` object.
+-@ExpoModule
++// Registered by AppContext (not autolinking); omit @ExpoModule so the macro does not warn.
+ internal final class CoreModule: Module {
+   internal func definition() -> ModuleDefinition {
+     Constant("expoModulesCoreVersion") {

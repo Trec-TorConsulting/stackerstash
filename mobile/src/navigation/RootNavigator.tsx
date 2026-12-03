@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { View, ActivityIndicator, StyleSheet } from 'react-native';
 import {
   NavigationContainer,
+  CommonActions,
   createNavigationContainerRef,
   type LinkingOptions,
 } from '@react-navigation/native';
@@ -135,10 +136,43 @@ function MainTabs() {
           tabBarIcon: ({ color, size }) => <Camera color={color} size={size} />,
         }}
         listeners={({ navigation }) => ({
-          tabPress: () => {
-            navigation.navigate('ScanTab', {
-              screen: 'GuidedScan',
-              params: { resetToken: Date.now() },
+          tabPress: (e) => {
+            // Always open a fresh GuidedScan — soft navigate leaves IntakeReview / reverse step on stack.
+            e.preventDefault();
+            const resetToken = Date.now();
+            navigation.dispatch((state) => {
+              const scanIndex = state.routes.findIndex((r) => r.name === 'ScanTab');
+              if (scanIndex < 0) {
+                return CommonActions.navigate({
+                  name: 'ScanTab',
+                  params: {
+                    screen: 'GuidedScan',
+                    params: { resetToken },
+                  },
+                });
+              }
+              return CommonActions.reset({
+                ...state,
+                index: scanIndex,
+                routes: state.routes.map((route) =>
+                  route.name === 'ScanTab'
+                    ? {
+                        name: 'ScanTab',
+                        key: route.key,
+                        params: route.params,
+                        state: {
+                          routes: [
+                            {
+                              name: 'GuidedScan',
+                              params: { resetToken },
+                            },
+                          ],
+                          index: 0,
+                        },
+                      }
+                    : route
+                ),
+              });
             });
           },
         })}
