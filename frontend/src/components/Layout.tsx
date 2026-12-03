@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Bell,
   BookOpen,
+  Briefcase,
   Camera,
   Check,
   Coins,
@@ -88,9 +89,12 @@ function LayoutShell({ user, onLogout, onSwitchWorkspace }: LayoutProps) {
   const visibleBase = BASE_NAV_ITEMS.filter(
     (item) => !item.requiresEdit || canEdit
   );
-  const navItems = isGlobalAdmin
-    ? [...visibleBase, { to: "/admin", label: "Admin", icon: ShieldCheck }]
+  const withDealer = user.plan?.dealer_suite
+    ? [...visibleBase, { to: "/dealer", label: "Dealer Desk", icon: Briefcase }]
     : visibleBase;
+  const navItems = isGlobalAdmin
+    ? [...withDealer, { to: "/admin", label: "Admin", icon: ShieldCheck }]
+    : withDealer;
 
   const pendingInvitesQuery = useQuery({
     queryKey: ["pendingInvites", user.id],

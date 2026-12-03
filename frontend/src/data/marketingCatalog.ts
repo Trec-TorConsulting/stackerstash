@@ -112,13 +112,16 @@ export interface ShowcaseTab {
 }
 
 export interface PricingTier {
-  id: "free" | "plus" | "unlimited" | "dedicated";
+  id: "free" | "plus" | "unlimited" | "dealer_pro" | "dedicated";
   name: string;
   price: string;
   cadence: string;
   priceNumeric: string;
+  /** Annual price display (e.g. "$99"); omitted on the free tier. "Save 2 months" = 10x monthly. */
+  annualPrice?: string;
+  annualPriceNumeric?: string;
   summary: string;
-  accent: "amber" | "sky" | "gold" | "emerald";
+  accent: "amber" | "sky" | "gold" | "emerald" | "violet";
   badge?: string;
   ctaLabel: string;
   features: string[];
@@ -390,6 +393,8 @@ export const PRICING_TIERS: PricingTier[] = [
     price: "$9.99",
     cadence: "/mo",
     priceNumeric: "9.99",
+    annualPrice: "$99",
+    annualPriceNumeric: "99.00",
     summary: "10 Vaults / Unlimited Items for growing stacks and family portfolios.",
     accent: "sky",
     ctaLabel: "Start Plus",
@@ -406,6 +411,8 @@ export const PRICING_TIERS: PricingTier[] = [
     price: "$19.99",
     cadence: "/mo",
     priceNumeric: "19.99",
+    annualPrice: "$199",
+    annualPriceNumeric: "199.00",
     summary: "Unlimited Vaults / Unlimited Items for dealers, clubs, and estates.",
     accent: "gold",
     badge: "Most Popular",
@@ -418,11 +425,31 @@ export const PRICING_TIERS: PricingTier[] = [
     ],
   },
   {
+    id: "dealer_pro",
+    name: "Dealer Pro",
+    price: "$59.99",
+    cadence: "/mo",
+    priceNumeric: "59.99",
+    annualPrice: "$599",
+    annualPriceNumeric: "599.00",
+    summary: "Buy desk, consignments, memos, customer CRM, and want-list matching for coin shops and shows.",
+    accent: "violet",
+    ctaLabel: "Start Dealer Pro",
+    features: [
+      "Unlimited Vaults & Items",
+      "Live-spot Buy Desk with ID capture & police holds",
+      "Consignment & Memo-Out ledgers",
+      "Customer CRM, resale certificates & want-list auto-match",
+    ],
+  },
+  {
     id: "dedicated",
     name: "Dedicated Server",
     price: "$99.99",
     cadence: "/mo",
     priceNumeric: "99.99",
+    annualPrice: "$999",
+    annualPriceNumeric: "999.00",
     summary: "Dedicated Servers with Dedicated Unlimited Vaults / Unlimited Items.",
     accent: "emerald",
     ctaLabel: "Request Dedicated",

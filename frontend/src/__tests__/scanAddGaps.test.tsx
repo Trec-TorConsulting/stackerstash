@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { ToastProvider } from "../components/ToastProvider";
 import * as apiModule from "../lib/api";
 import * as autoCrop from "../lib/autoCrop";
 import * as cameraMetrics from "../lib/cameraMetrics";
@@ -27,8 +28,8 @@ const jpg = (name: string, size?: number) => {
   return f;
 };
 
-function renderScan() {
-  return render(
+function renderScan(withToasts = false) {
+  const page = (
     <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
       <MemoryRouter initialEntries={["/scan"]}>
         <Routes>
@@ -37,8 +38,9 @@ function renderScan() {
           <Route path="/items/:id" element={<div>Item Dest</div>} />
         </Routes>
       </MemoryRouter>
-    </QueryClientProvider>,
+    </QueryClientProvider>
   );
+  return render(withToasts ? <ToastProvider>{page}</ToastProvider> : page);
 }
 const uploadInput = (c: HTMLElement) => c.querySelector('input[type="file"][multiple]') as HTMLInputElement;
 const upload = (c: HTMLElement, files: File[]) => fireEvent.change(uploadInput(c), { target: { files } });
@@ -108,6 +110,35 @@ describe("ScanAddPage drafts and unload protection", () => {
     const ev = new Event("beforeunload", { cancelable: true });
     window.dispatchEvent(ev);
     expect(ev.defaultPrevented).toBe(true);
+  });
+});
+
+describe("ScanAddPage dealer want-list matches", () => {
+  it("toasts each customer want-list match returned when an item is created", async () => {
+    vi.spyOn(apiModule.api, "createItem").mockResolvedValue({
+      id: "new-1",
+      title: "1921-D Morgan Dollar",
+      want_list_matches: [
+        {
+          want_list_id: "w1",
+          customer_id: "c1",
+          customer_name: "Morgan Mike",
+          customer_phone: "",
+          customer_email: "",
+          max_price: null,
+          within_budget: true,
+          item_id: "new-1",
+          item_title: "1921-D Morgan Dollar",
+          notes: "",
+        },
+      ],
+    } as never);
+    vi.spyOn(apiModule.api, "uploadPhoto").mockResolvedValue({} as never);
+    const { container } = renderScan(true);
+    upload(container, [jpg("front.jpg"), jpg("back.jpg")]);
+    await waitFor(() => expect(screen.getAllByLabelText(/Remove .* photo/i)).toHaveLength(2));
+    fireEvent.submit(document.querySelector("form")!);
+    expect(await screen.findByText('Want-list match: "1921-D Morgan Dollar" fits Morgan Mike.')).toBeInTheDocument();
   });
 });
 

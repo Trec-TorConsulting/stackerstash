@@ -247,6 +247,7 @@ describe("Public Header, Footer, Marketing Catalog & Prerender", () => {
       "Collector Vault (Free)",
       "Plus",
       "Unlimited",
+      "Dealer Pro",
       "Dedicated Server",
     ]);
     expect(SELF_HOSTED_OPTION.name).toBe("Self-Hosted / Open Source");
@@ -491,6 +492,10 @@ describe("Marketing & Specifications Uplift", () => {
     expect(screen.getByRole("link", { name: "Choose Unlimited" })).toHaveAttribute(
       "href",
       "/register?plan=unlimited",
+    );
+    expect(screen.getByRole("link", { name: "Start Dealer Pro" })).toHaveAttribute(
+      "href",
+      "/register?plan=dealer_pro",
     );
     expect(screen.getByRole("link", { name: "Request Dedicated" })).toHaveAttribute(
       "href",
