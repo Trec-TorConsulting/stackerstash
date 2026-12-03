@@ -1,0 +1,197 @@
+[
+ {
+  "rule": {
+   "is_fully_exempt": false,
+   "min_threshold_usd": "0",
+   "applies_to_bullion": false,
+   "applies_to_numismatics": true,
+   "applies_to_currency": false
+  },
+  "lines": [
+   {
+    "tax_class": "BULLION",
+    "amount": "1000.00"
+   },
+   {
+    "tax_class": "NUMISMATIC",
+    "amount": "100.00"
+   }
+  ],
+  "pct": "8.25",
+  "credit": "0",
+  "resale": false,
+  "taxable": 10000,
+  "tax": 825,
+  "reason": "BULLION_EXEMPT"
+ },
+ {
+  "rule": {
+   "is_fully_exempt": false,
+   "min_threshold_usd": "500",
+   "applies_to_bullion": true,
+   "applies_to_numismatics": true,
+   "applies_to_currency": true
+  },
+  "lines": [
+   {
+    "tax_class": "BULLION",
+    "amount": "499.99"
+   }
+  ],
+  "pct": "7",
+  "credit": "0",
+  "resale": false,
+  "taxable": 49999,
+  "tax": 3500,
+  "reason": ""
+ },
+ {
+  "rule": {
+   "is_fully_exempt": false,
+   "min_threshold_usd": "500",
+   "applies_to_bullion": true,
+   "applies_to_numismatics": true,
+   "applies_to_currency": true
+  },
+  "lines": [
+   {
+    "tax_class": "BULLION",
+    "amount": "500.00"
+   }
+  ],
+  "pct": "7",
+  "credit": "0",
+  "resale": false,
+  "taxable": 0,
+  "tax": 0,
+  "reason": "BULLION_THRESHOLD"
+ },
+ {
+  "rule": {
+   "is_fully_exempt": false,
+   "min_threshold_usd": "2000",
+   "applies_to_bullion": true,
+   "applies_to_numismatics": true,
+   "applies_to_currency": true
+  },
+  "lines": [
+   {
+    "tax_class": "BULLION",
+    "amount": "1999.99"
+   },
+   {
+    "tax_class": "NUMISMATIC",
+    "amount": "10.01"
+   }
+  ],
+  "pct": "9.5",
+  "credit": "0",
+  "resale": false,
+  "taxable": 201000,
+  "tax": 19095,
+  "reason": ""
+ },
+ {
+  "rule": {
+   "is_fully_exempt": false,
+   "min_threshold_usd": "2000",
+   "applies_to_bullion": true,
+   "applies_to_numismatics": true,
+   "applies_to_currency": true
+  },
+  "lines": [
+   {
+    "tax_class": "BULLION",
+    "amount": "2000.00"
+   }
+  ],
+  "pct": "9.5",
+  "credit": "0",
+  "resale": false,
+  "taxable": 0,
+  "tax": 0,
+  "reason": "BULLION_THRESHOLD"
+ },
+ {
+  "rule": {
+   "is_fully_exempt": true,
+   "min_threshold_usd": "0",
+   "applies_to_bullion": true,
+   "applies_to_numismatics": true,
+   "applies_to_currency": true
+  },
+  "lines": [
+   {
+    "tax_class": "NUMISMATIC",
+    "amount": "100"
+   }
+  ],
+  "pct": "0",
+  "credit": "0",
+  "resale": false,
+  "taxable": 0,
+  "tax": 0,
+  "reason": "NO_STATE_SALES_TAX"
+ },
+ {
+  "rule": {
+   "is_fully_exempt": false,
+   "min_threshold_usd": "0",
+   "applies_to_bullion": true,
+   "applies_to_numismatics": true,
+   "applies_to_currency": true
+  },
+  "lines": [
+   {
+    "tax_class": "NUMISMATIC",
+    "amount": "19.99"
+   },
+   {
+    "tax_class": "OTHER",
+    "amount": "3.33"
+   }
+  ],
+  "pct": "6.25",
+  "credit": "5.55",
+  "resale": false,
+  "taxable": 1777,
+  "tax": 111,
+  "reason": ""
+ },
+ {
+  "rule": {
+   "is_fully_exempt": false,
+   "min_threshold_usd": "0",
+   "applies_to_bullion": true,
+   "applies_to_numismatics": true,
+   "applies_to_currency": true
+  },
+  "lines": [
+   {
+    "tax_class": "NUMISMATIC",
+    "amount": "100"
+   }
+  ],
+  "pct": "6.25",
+  "credit": "0",
+  "resale": true,
+  "taxable": 0,
+  "tax": 0,
+  "reason": "RESALE_CERTIFICATE"
+ },
+ {
+  "rule": null,
+  "lines": [
+   {
+    "tax_class": "WEIRD",
+    "amount": "10.005"
+   }
+  ],
+  "pct": "8.875",
+  "credit": "0",
+  "resale": false,
+  "taxable": 1001,
+  "tax": 89,
+  "reason": ""
+ }
+]

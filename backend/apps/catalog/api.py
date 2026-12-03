@@ -1320,6 +1320,7 @@ def update_item(request, item_id: UUID, payload: ItemPatch):
     prev_market_value_unit = item.market_value_unit
     provenance = dict(item.specs_provenance or {})
     card_updates = {f: data.pop(f) for f in CARD_ATTRIBUTE_FIELDS if f in data}
+    audit_before = {f: getattr(item, f, None) for f in data if f in _EDITABLE_ITEM_FIELDS}
     for field, value in data.items():
         if field not in _EDITABLE_ITEM_FIELDS:
             continue
@@ -1356,6 +1357,11 @@ def update_item(request, item_id: UUID, payload: ItemPatch):
     if "market_value_unit" in data and item.market_value_unit != prev_market_value_unit:
         item.valued_at = timezone.now()
     item.save()
+
+    if audit_before and request.headers.get("X-Staff-Token"):
+        from apps.pos.services import log_inventory_edit
+
+        log_inventory_edit(request, item, audit_before)
 
     if item.status == CollectionItem.Status.SOLD and item.ownership_type == CollectionItem.OwnershipType.CONSIGNED_IN:
         from apps.dealer_desk.services import sync_consignment_on_item_sold

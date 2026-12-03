@@ -11,7 +11,7 @@ The system SHALL generate printable ZPL and PDF thermal labels in `1.5"x0.5"` sl
 
 #### Scenario: Dealer prints 2x2 flip label with BLACKHORSE cost cipher
 - **WHEN** a `DEALER_PRO` user configures cipher `BLACKHORSE` (`B=1..E=0`) and prints a `2"x2"` label for an item costing `$145.00`
-- **THEN** the system outputs a ZPL or PDF label displaying the SKU QR code, asking price, and encoded cost `BLR` (or `BLR.EE`) without exposing plaintext `$145.00`
+- **THEN** the system outputs a ZPL or PDF label displaying the SKU QR code, asking price, and encoded cost `BCK` (or `BCK.LK` for $145.25) under the default `BLACKHORSE` cipher without exposing plaintext `$145.00`
 
 ### Requirement: Offline-capable Coin-Show POS with split tender
 The system SHALL allow dealers to scan item barcodes/QR codes into a POS cart while online or offline (via IndexedDB), apply trade-in offsets, record split-tender payments (Cash, Card with optional surcharge, Check, Zelle, Wire), and sync queued offline transactions idempotently upon reconnect.
