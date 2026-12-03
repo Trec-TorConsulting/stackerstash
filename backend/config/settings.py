@@ -81,6 +81,7 @@ INSTALLED_APPS = [
     "apps.dealer_desk",
     "apps.pos",
     "apps.registry",
+    "apps.syndication",
 ]
 
 MIDDLEWARE = [
@@ -328,6 +329,19 @@ BILLING_ENFORCE_TIERS = os.getenv("BILLING_ENFORCE_TIERS", "true").lower() in {
     "true",
     "yes",
 }
+# Omnichannel listing syndication: platform-level OAuth app credentials (eBay falls back to the vault's
+# EBAY_CLIENT_ID/EBAY_CLIENT_SECRET provider credentials when these are unset).
+EBAY_OAUTH_ENV = os.getenv("EBAY_OAUTH_ENV", "production").strip().lower()
+EBAY_OAUTH_CLIENT_ID = os.getenv("EBAY_OAUTH_CLIENT_ID", "").strip()
+EBAY_OAUTH_CLIENT_SECRET = os.getenv("EBAY_OAUTH_CLIENT_SECRET", "").strip()
+EBAY_OAUTH_RU_NAME = os.getenv("EBAY_OAUTH_RU_NAME", "").strip()
+SHOPIFY_APP_CLIENT_ID = os.getenv("SHOPIFY_APP_CLIENT_ID", "").strip()
+SHOPIFY_APP_CLIENT_SECRET = os.getenv("SHOPIFY_APP_CLIENT_SECRET", "").strip()
+SHOPIFY_API_VERSION = os.getenv("SHOPIFY_API_VERSION", "2025-01").strip()
+SHOPIFY_OAUTH_SCOPES = os.getenv(
+    "SHOPIFY_OAUTH_SCOPES", "read_products,write_products,read_inventory,write_inventory"
+).strip()
+
 # Web Push (VAPID) for spot/GSR alerts. Generate keys with `vapid --gen` (py-vapid).
 VAPID_PRIVATE_KEY = os.getenv("VAPID_PRIVATE_KEY", "").strip()
 VAPID_PUBLIC_KEY = os.getenv("VAPID_PUBLIC_KEY", "").strip()
@@ -414,6 +428,10 @@ CELERY_BEAT_SCHEDULE = {
     "capture-annual-tax-snapshots-jan-1-utc": {
         "task": "apps.tax.tasks.capture_annual_tax_snapshots_task",
         "schedule": crontab(minute=0, hour=0, day_of_month=1, month_of_year=1),
+    },
+    "syndication-spot-pegged-price-sync-every-5-minutes": {
+        "task": "apps.syndication.tasks.sync_spot_pegged_prices_task",
+        "schedule": 300.0,
     },
     "check-want-list-targets-every-6-hours": {
         "task": "apps.registry.tasks.check_want_list_targets_task",

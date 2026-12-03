@@ -14,6 +14,7 @@ from apps.catalog.showcase_api import public_showcase_router
 from apps.dealer_desk.api import dealer_router
 from apps.pos.api import pos_router
 from apps.registry.api import registry_router, wantlist_router
+from apps.syndication.api import syndication_router
 from apps.tax.api import tax_router
 from apps.valuation.api import analytics_router, valuation_router
 from apps.vision.api import vision_router
@@ -23,8 +24,8 @@ def api_security_headers_middleware(get_response):
     """Apply no-store API cache headers, defensive headers, and production OpenAPI doc gating."""
 
     def middleware(request):
-        # Dealer / POS APIs are documented with trailing slashes (`/api/v1/dealer/buy-tickets/`); accept both forms.
-        for prefix in ("/api/v1/dealer/", "/api/v1/pos/"):
+        # Trailing-slash APIs (`/api/v1/dealer/buy-tickets/`); accept both forms.
+        for prefix in ("/api/v1/dealer/", "/api/v1/pos/", "/api/v1/syndication/"):
             if request.path_info.startswith(prefix) and len(request.path_info) > len(prefix):
                 if request.path_info.endswith("/"):
                     request.path_info = request.path_info.rstrip("/")
@@ -115,4 +116,5 @@ api.add_router("/dealer", dealer_router)
 api.add_router("/pos", pos_router)
 api.add_router("/registry", registry_router)
 api.add_router("/wantlist", wantlist_router)
+api.add_router("/syndication", syndication_router)
 

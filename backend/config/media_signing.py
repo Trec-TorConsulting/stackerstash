@@ -62,13 +62,22 @@ def _compute_signature(
     return hmac.new(signing_key, msg, hashlib.sha256).hexdigest()[:32]
 
 
-def build_signed_media_url(relative_path: str, *, now: int | None = None) -> str:
-    """Return a rolling 1-hour-bucket domain-separated HMAC-signed media URL under MEDIA_URL."""
+def build_signed_media_url(
+    relative_path: str, *, now: int | None = None, ttl_seconds: int | None = None
+) -> str:
+    """Return a rolling 1-hour-bucket domain-separated HMAC-signed media URL under MEDIA_URL.
+
+    `ttl_seconds` requests a longer-lived URL (e.g. 7 days for marketplace CSV image links); the
+    expiry is rounded up to the next hour bucket so the default behavior is unchanged when omitted.
+    """
     rel = (relative_path or "").lstrip("/")
     if not rel:
         return ""
     ts = int(now if now is not None else time.time())
-    exp = ((ts // _BUCKET_SECONDS) + 2) * _BUCKET_SECONDS
+    if ttl_seconds is not None and ttl_seconds > 0:
+        exp = (((ts + ttl_seconds) // _BUCKET_SECONDS) + 1) * _BUCKET_SECONDS
+    else:
+        exp = ((ts // _BUCKET_SECONDS) + 2) * _BUCKET_SECONDS
     version = _resolve_path_media_version(rel)
     sig = _compute_signature(exp, rel, version=version)
     prefix = "/" + settings.MEDIA_URL.strip("/")
