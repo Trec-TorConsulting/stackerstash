@@ -230,7 +230,7 @@ function guidanceFor(
 ): string {
   if (!gates.presence) return 'Center the item in the frame';
   if (suggestTorch) return 'Too dark — enable torch';
-  if (!gates.shapeFit) return 'Align item to the guide shape';
+  if (!gates.shapeFit) return 'Reframe the item in the guide';
   if (!gates.framing) return 'Move closer or center the item';
   if (!gates.sharpness) return 'Hold steady — image is soft';
   if (!gates.exposure) return 'Reduce glare or adjust lighting';

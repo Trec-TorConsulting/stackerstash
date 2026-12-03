@@ -9,7 +9,6 @@ import {
   StatusBar,
   Linking,
   ActivityIndicator,
-  ScrollView,
   Image,
 } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -24,10 +23,6 @@ import {
   RotateCcw,
   Sparkles,
   Camera as CameraIcon,
-  Circle,
-  Square,
-  FileText,
-  CreditCard,
   Image as ImageIcon,
   AlertCircle,
 } from 'lucide-react-native';
@@ -110,6 +105,7 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
   const [permission, requestPermission] = useCameraPermissions();
   const [torch, setTorch] = useState(false);
   const [zoomFactor, setZoomFactor] = useState(0); // 0 = 1x, 0.2 = 2x, 0.4 = 3x
+  /** Display-only reticle geometry; capture/lock read shapeModeRef to avoid remount churn. */
   const [shapeMode, setShapeMode] = useState<ScanShapeMode>('coin');
   const [step, setStep] = useState<'obverse' | 'reverse'>('obverse');
   const [stagedCaptures, setStagedCaptures] = useState<StagedCapture>({
@@ -132,8 +128,7 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
   const lockStateRef = useRef<GuidedLockState>(createInitialGuidedLockState());
   const captureInFlightRef = useRef(false);
   const handleCaptureRef = useRef<() => Promise<void>>(async () => undefined);
-  const shapeModeRef = useRef(shapeMode);
-  shapeModeRef.current = shapeMode;
+  const shapeModeRef = useRef<ScanShapeMode>('coin');
   const stepRef = useRef(step);
   stepRef.current = step;
   const analyzerRef = useRef<GuidedAnalyzer | null>(null);
@@ -146,6 +141,12 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
   }>({});
   const resetToken = route?.params?.resetToken;
   const hasAutoRequestedRef = useRef(false);
+
+  const syncAutoShape = useCallback((next: ScanShapeMode) => {
+    if (shapeModeRef.current === next) return;
+    shapeModeRef.current = next;
+    setShapeMode(next);
+  }, []);
 
   useEffect(() => {
     const loop = Animated.loop(
@@ -192,6 +193,8 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
     setOverlayBox(null);
     setLockReady(false);
     lockStateRef.current = createInitialGuidedLockState();
+    shapeModeRef.current = 'coin';
+    setShapeMode('coin');
     setStagedCaptures({ obverseUri: null, reverseUri: null });
     setAutoSnapEnabled(false);
     setIsCapturing(false);
@@ -238,8 +241,12 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
             skipProcessing: true,
           });
           if (cancelled || !photo?.base64) return;
-          const { readiness, luma } = analyzeJpegBase64ToSoftAssist(photo.base64, prevLuma);
+          const { readiness, metrics, luma } = analyzeJpegBase64ToSoftAssist(
+            photo.base64,
+            prevLuma
+          );
           prevLuma = luma;
+          syncAutoShape(metrics.hasSubject ? metrics.detectedShape : 'coin');
           setSoftAssistReady(readiness.ready);
           if (softAssistRisingEdge(softAssistReadyRef.current, readiness.ready)) {
             try {
@@ -315,6 +322,7 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
     isCapturing,
     autoSnapEnabled,
     analyzerOverride,
+    syncAutoShape,
   ]);
 
   // Subject-aware Guided lock: analyzer samples drive progress (never blind timers)
@@ -378,12 +386,13 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
               skipProcessing: true,
             });
             if (cancelled || !photo?.base64) return;
-            const { sample, luma } = analyzeJpegBase64ToGuidedSample(
+            const { sample, luma, effectiveMode } = analyzeJpegBase64ToGuidedSample(
               photo.base64,
               shapeModeRef.current,
               prevLuma
             );
             prevLuma = luma;
+            syncAutoShape(effectiveMode);
             analyzer.pushSample(sample);
           } catch {
             // Preview still failed — push empty so lock decays instead of stalling
@@ -420,6 +429,7 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
     permission?.granted,
     isFocused,
     analyzerOverride,
+    syncAutoShape,
   ]);
 
   const handleCapture = useCallback(async () => {
@@ -480,7 +490,7 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
 
         navigation.navigate('IntakeReview', {
           captures: finalCaptures,
-          shapeMode,
+          shapeMode: shapeModeRef.current,
           identifySession: identifySessionRef.current,
         });
         identifySessionRef.current = {};
@@ -494,7 +504,7 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
       setIsCapturing(false);
       captureInFlightRef.current = false;
     }
-  }, [isCapturing, permission?.granted, step, stagedCaptures, shapeMode, navigation]);
+  }, [isCapturing, permission?.granted, step, stagedCaptures, navigation]);
 
   handleCaptureRef.current = handleCapture;
 
@@ -526,7 +536,7 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
               obverseUri: obverseNorm,
               reverseUri: reverseNorm,
             },
-            shapeMode,
+            shapeMode: shapeModeRef.current,
           });
         } else {
           // 1 photo selected
@@ -540,7 +550,7 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
             setStagedCaptures({ obverseUri: null, reverseUri: null });
             navigation.navigate('IntakeReview', {
               captures: finalCaptures,
-              shapeMode,
+              shapeMode: shapeModeRef.current,
             });
           }
         }
@@ -559,7 +569,7 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
     setStagedCaptures({ obverseUri: null, reverseUri: null });
     navigation.navigate('IntakeReview', {
       captures: finalCaptures,
-      shapeMode,
+      shapeMode: shapeModeRef.current,
     });
   };
 
@@ -639,7 +649,7 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
     );
   }
 
-  // Calculate reticle geometry based on shape mode
+  // Reticle geometry follows auto-derived shape (coin default when undetected)
   const getReticleStyle = () => {
     switch (shapeMode) {
       case 'coin':
@@ -716,67 +726,6 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
           >
             <Sparkles color={autoSnapEnabled ? '#10B981' : '#94A3B8'} size={22} />
           </TouchableOpacity>
-        </View>
-
-        {/* Shape Mode Switcher */}
-        <View style={styles.shapeSelectorWrapper}>
-          <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={styles.shapeSelector}
-          >
-            <TouchableOpacity
-              style={[styles.shapePill, shapeMode === 'coin' && styles.shapePillActive]}
-              onPress={() => setShapeMode('coin')}
-              accessibilityRole="button"
-              accessibilityState={{ selected: shapeMode === 'coin' }}
-              accessibilityLabel="Select coin shape mode"
-            >
-              <Circle color={shapeMode === 'coin' ? '#F59E0B' : '#94A3B8'} size={14} />
-              <Text style={[styles.shapePillText, shapeMode === 'coin' && styles.shapePillTextActive]}>
-                Coin
-              </Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              style={[styles.shapePill, shapeMode === 'note' && styles.shapePillActive]}
-              onPress={() => setShapeMode('note')}
-              accessibilityRole="button"
-              accessibilityState={{ selected: shapeMode === 'note' }}
-              accessibilityLabel="Select banknote shape mode"
-            >
-              <FileText color={shapeMode === 'note' ? '#F59E0B' : '#94A3B8'} size={14} />
-              <Text style={[styles.shapePillText, shapeMode === 'note' && styles.shapePillTextActive]}>
-                Note / Goldback
-              </Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              style={[styles.shapePill, shapeMode === 'slab' && styles.shapePillActive]}
-              onPress={() => setShapeMode('slab')}
-              accessibilityRole="button"
-              accessibilityState={{ selected: shapeMode === 'slab' }}
-              accessibilityLabel="Select graded slab shape mode"
-            >
-              <Square color={shapeMode === 'slab' ? '#F59E0B' : '#94A3B8'} size={14} />
-              <Text style={[styles.shapePillText, shapeMode === 'slab' && styles.shapePillTextActive]}>
-                Slab
-              </Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              style={[styles.shapePill, shapeMode === 'card' && styles.shapePillActive]}
-              onPress={() => setShapeMode('card')}
-              accessibilityRole="button"
-              accessibilityState={{ selected: shapeMode === 'card' }}
-              accessibilityLabel="Select trading card shape mode"
-            >
-              <CreditCard color={shapeMode === 'card' ? '#F59E0B' : '#94A3B8'} size={14} />
-              <Text style={[styles.shapePillText, shapeMode === 'card' && styles.shapePillTextActive]}>
-                Card
-              </Text>
-            </TouchableOpacity>
-          </ScrollView>
         </View>
 
         {/* Error Notification Toast */}
@@ -1068,39 +1017,6 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '700',
     letterSpacing: 0.5,
-  },
-  shapeSelectorWrapper: {
-    minHeight: 48,
-    marginTop: 8,
-  },
-  shapeSelector: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 16,
-    gap: 8,
-  },
-  shapePill: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    backgroundColor: '#00000090',
-    paddingHorizontal: 12,
-    minHeight: 44,
-    borderRadius: 22,
-    borderWidth: 1,
-    borderColor: '#334155',
-  },
-  shapePillActive: {
-    borderColor: '#F59E0B',
-    backgroundColor: '#1E293B',
-  },
-  shapePillText: {
-    color: '#94A3B8',
-    fontSize: 12,
-    fontWeight: '600',
-  },
-  shapePillTextActive: {
-    color: '#F59E0B',
   },
   errorBanner: {
     flexDirection: 'row',

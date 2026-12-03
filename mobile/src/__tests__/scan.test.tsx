@@ -72,6 +72,27 @@ describe('Scan Section Tests', () => {
   };
 
   describe('IntakeReviewScreen', () => {
+    it('seeds CARD category from auto-derived card shapeMode', async () => {
+      await render(
+        <QueryClientProvider client={queryClient}>
+          <IntakeReviewScreen
+            {...defaultProps}
+            route={{
+              params: {
+                ...defaultProps.route.params,
+                shapeMode: 'card' as const,
+              },
+            }}
+          />
+        </QueryClientProvider>
+      );
+
+      await waitFor(() => {
+        const cardPill = screen.getByLabelText('Category CARD');
+        expect(cardPill.props.accessibilityState?.selected).toBe(true);
+      });
+    });
+
     it('renders captured photo labels and allows submitting with metadata', async () => {
       (api.createItem as jest.Mock).mockResolvedValue({ id: 'item_new_123', name: '1921 Morgan' });
       (api.uploadPhoto as jest.Mock).mockResolvedValue({ id: 'photo_1', is_primary: true });
@@ -523,11 +544,13 @@ describe('Scan Section Tests', () => {
         fireEvent.press(zoom2x);
       });
 
-      // Verify reticle and shape modes
+      // Reticle present; shape-mode pills fully removed (auto-derived shape)
       expect(screen.getByTestId('camera-reticle')).toBeTruthy();
-      expect(screen.getByText('Coin')).toBeTruthy();
-      expect(screen.getByText('Note / Goldback')).toBeTruthy();
-      expect(screen.getByText('Slab')).toBeTruthy();
+      expect(screen.queryByText('Coin')).toBeNull();
+      expect(screen.queryByText('Note / Goldback')).toBeNull();
+      expect(screen.queryByText('Slab')).toBeNull();
+      expect(screen.queryByLabelText('Select coin shape mode')).toBeNull();
+      expect(screen.queryByLabelText('Select trading card shape mode')).toBeNull();
     });
 
     it('provides photo library import button and opens media picker', async () => {
@@ -611,6 +634,42 @@ describe('Scan Section Tests', () => {
 
       await waitFor(() => {
         expect(screen.getByText('STEP 2: BACK (REVERSE)')).toBeTruthy();
+      });
+    });
+
+    it('seeds IntakeReview with auto-derived shapeMode after reverse capture', async () => {
+      render(
+        <NavigationContainer>
+          <GuidedScanScreen navigation={mockNavigation} />
+        </NavigationContainer>
+      );
+
+      await waitFor(() => {
+        expect(screen.getByTestId('camera-shutter-btn')).toBeTruthy();
+      });
+
+      await act(async () => {
+        fireEvent.press(screen.getByTestId('camera-shutter-btn'));
+      });
+      await waitFor(() => {
+        expect(screen.getByText('STEP 2: BACK (REVERSE)')).toBeTruthy();
+      });
+
+      await act(async () => {
+        fireEvent.press(screen.getByTestId('camera-shutter-btn'));
+      });
+
+      await waitFor(() => {
+        expect(mockNavigation.navigate).toHaveBeenCalledWith(
+          'IntakeReview',
+          expect.objectContaining({
+            shapeMode: 'coin',
+            captures: expect.objectContaining({
+              obverseUri: expect.any(String),
+              reverseUri: expect.any(String),
+            }),
+          })
+        );
       });
     });
 
