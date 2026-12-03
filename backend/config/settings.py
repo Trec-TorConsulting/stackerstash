@@ -83,6 +83,7 @@ INSTALLED_APPS = [
     "apps.registry",
     "apps.syndication",
     "apps.developer",
+    "apps.liquidity",
 ]
 
 MIDDLEWARE = [
@@ -437,6 +438,10 @@ CELERY_BEAT_SCHEDULE = {
     "developer-retry-webhooks-every-minute": {
         "task": "apps.developer.tasks.retry_pending_webhooks_task",
         "schedule": 60.0,
+    },
+    "liquidity-evaluate-deal-alerts-every-15-minutes": {
+        "task": "apps.liquidity.tasks.evaluate_deal_alerts_task",
+        "schedule": 900.0,
     },
     "check-want-list-targets-every-6-hours": {
         "task": "apps.registry.tasks.check_want_list_targets_task",

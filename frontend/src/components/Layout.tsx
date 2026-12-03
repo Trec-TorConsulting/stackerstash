@@ -16,6 +16,7 @@ import {
   Settings,
   ShieldCheck,
   ShoppingCart,
+  TrendingDown,
   Users,
   X,
 } from "lucide-react";
@@ -46,6 +47,7 @@ const BASE_NAV_ITEMS = [
   { to: "/containers", label: "Containers", icon: FolderTree },
   { to: "/settings", label: "Settings", icon: Settings },
   { to: "/alerts", label: "Alerts", icon: Bell },
+  { to: "/deals", label: "Deal Finder", icon: TrendingDown },
   { to: "/tax", label: "Tax Center", icon: Receipt },
   { to: "/albums", label: "Albums", icon: BookOpen },
   { to: "/wantlist", label: "Want-List", icon: Heart },
