@@ -89,6 +89,13 @@ function tierCardStyles(accent: PricingTier["accent"]) {
         check: "text-amber-400",
         cta: "bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold",
       };
+    case "violet":
+      return {
+        border: "border-violet-500/40",
+        title: "text-violet-300",
+        check: "text-violet-400",
+        cta: "bg-violet-500/20 hover:bg-violet-500/30 border border-violet-500/40 text-violet-200",
+      };
     case "emerald":
       return {
         border: "border-emerald-500/40",
@@ -404,6 +411,7 @@ function AssetsAndFeaturesSection() {
 
 function PricingAndFaqSection() {
   const [openFaqId, setOpenFaqId] = useState<string | null>(FAQ_ITEMS[0].id);
+  const [billingInterval, setBillingInterval] = useState<"monthly" | "annual">("monthly");
 
   return (
     <>
@@ -416,10 +424,40 @@ function PricingAndFaqSection() {
             <p className="mt-2 text-sm text-slate-400">
               CSV import, encrypted BYOK AI, and Shared Vaults included on every plan.
             </p>
+            <div
+              role="group"
+              aria-label="Billing interval"
+              className="mt-5 inline-flex items-center gap-1 rounded-full border border-slate-700 bg-slate-950 p-1 text-xs font-semibold"
+            >
+              {(
+                [
+                  ["monthly", "Monthly"],
+                  ["annual", "Annual"],
+                ] as const
+              ).map(([key, label]) => (
+                <button
+                  key={key}
+                  type="button"
+                  aria-pressed={billingInterval === key}
+                  onClick={() => setBillingInterval(key)}
+                  className={`px-4 py-1.5 rounded-full transition ${
+                    billingInterval === key
+                      ? "bg-amber-500 text-slate-950"
+                      : "text-slate-300 hover:text-slate-100"
+                  }`}
+                >
+                  {label}
+                  {key === "annual" && (
+                    <span className="ml-1.5 text-[10px] uppercase tracking-wide">Save 2 months</span>
+                  )}
+                </button>
+              ))}
+            </div>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-5">
             {PRICING_TIERS.map((tier) => {
               const styles = tierCardStyles(tier.accent);
+              const showAnnual = billingInterval === "annual" && Boolean(tier.annualPrice);
               return (
                 <div
                   key={tier.id}
@@ -435,9 +473,11 @@ function PricingAndFaqSection() {
                       )}
                     </div>
                     <div className="mt-2 text-3xl font-extrabold text-slate-50">
-                      {tier.price}
+                      {showAnnual ? tier.annualPrice : tier.price}
                       {tier.price !== "$0" && (
-                        <span className="text-sm font-normal text-slate-400">{tier.cadence}</span>
+                        <span className="text-sm font-normal text-slate-400">
+                          {showAnnual ? "/yr" : tier.cadence}
+                        </span>
                       )}
                     </div>
                     <p className="mt-1.5 text-xs text-slate-400">{tier.summary}</p>
@@ -828,9 +868,10 @@ function TermsOfServiceSection() {
 
       <LegalCard title="Hosted Plans, Recurring Billing, Cancellation &amp; Refunds">
         <p>
-          Hosted tiers include Collector Vault (Free), Plus ($9.99/mo), Unlimited ($19.99/mo), and
-          Dedicated Server ($99.99/mo). Paid subscriptions renew automatically via Stripe until
-          canceled. Cancel anytime through the billing portal or Settings; access continues through
+          Hosted tiers include Collector Vault (Free), Plus ($9.99/mo or $99/yr), Unlimited
+          ($19.99/mo or $199/yr), Dealer Pro ($59.99/mo or $599/yr), and Dedicated Server
+          ($99.99/mo or $999/yr). Annual plans are billed once per year and renew automatically via
+          Stripe until canceled. Cancel anytime through the billing portal or Settings; access continues through
           the end of the current paid period unless otherwise stated at checkout.
         </p>
         <p>

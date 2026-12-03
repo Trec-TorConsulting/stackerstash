@@ -27,6 +27,9 @@ const AlbumsPage = lazy(() =>
 const WantListPage = lazy(() =>
   import("./pages/WantListPage").then((m) => ({ default: m.WantListPage }))
 );
+const DealerDeskPage = lazy(() =>
+  import("./pages/DealerDeskPage").then((m) => ({ default: m.DealerDeskPage }))
+);
 const AlertsPage = lazy(() =>
   import("./pages/AlertsPage").then((m) => ({ default: m.AlertsPage }))
 );
@@ -282,6 +285,7 @@ export function AppRoutes() {
         <Route path="/wantlist" element={<WantListPage />} />
         <Route path="/alerts" element={<AlertsPage />} />
         <Route path="/tax" element={<TaxCenterPage />} />
+        <Route path="/dealer" element={<DealerDeskPage plan={user.plan} />} />
         <Route
           path="/settings"
           element={

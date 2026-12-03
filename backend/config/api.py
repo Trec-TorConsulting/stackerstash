@@ -9,9 +9,11 @@ from apps.accounts.billing_api import billing_router
 from apps.accounts.models import PlanLimitExceeded
 from apps.alerts.api import alerts_router
 from apps.catalog.api import catalog_router
+from apps.catalog.holds import HOLD_PERIOD_ACTIVE, HoldPeriodActive
 from apps.catalog.showcase_api import public_showcase_router
-from apps.tax.api import tax_router
+from apps.dealer_desk.api import dealer_router
 from apps.registry.api import registry_router, wantlist_router
+from apps.tax.api import tax_router
 from apps.valuation.api import analytics_router, valuation_router
 from apps.vision.api import vision_router
 
@@ -20,6 +22,10 @@ def api_security_headers_middleware(get_response):
     """Apply no-store API cache headers, defensive headers, and production OpenAPI doc gating."""
 
     def middleware(request):
+        # Dealer API is documented with trailing slashes (`/api/v1/dealer/buy-tickets/`); accept both forms.
+        if request.path_info.startswith("/api/v1/dealer/") and len(request.path_info) > len("/api/v1/dealer/"):
+            if request.path_info.endswith("/"):
+                request.path_info = request.path_info.rstrip("/")
         if not settings.DEBUG and request.path.rstrip("/") in {
             "/api/v1/docs",
             "/api/v1/openapi.json",
@@ -65,17 +71,30 @@ def handle_rate_limit_exceeded(request, exc: RateLimitExceeded):
 
 @api.exception_handler(PlanLimitExceeded)
 def handle_plan_limit_exceeded(request, exc: PlanLimitExceeded):
+    body = {
+        "detail": exc.detail,
+        "code": "PLAN_LIMIT_REACHED",
+        "limit_type": exc.limit_type,
+        "current_usage": exc.current_usage,
+        "limit": exc.limit,
+        "current_tier": exc.current_tier,
+    }
+    if getattr(exc, "required_tier", None):
+        body["required_tier"] = exc.required_tier
+    return api.create_response(request, body, status=402)
+
+
+@api.exception_handler(HoldPeriodActive)
+def handle_hold_period_active(request, exc: HoldPeriodActive):
     return api.create_response(
         request,
         {
             "detail": exc.detail,
-            "code": "PLAN_LIMIT_REACHED",
-            "limit_type": exc.limit_type,
-            "current_usage": exc.current_usage,
-            "limit": exc.limit,
-            "current_tier": exc.current_tier,
+            "code": HOLD_PERIOD_ACTIVE,
+            "hold_until": exc.hold_until.isoformat(),
+            "item_ids": exc.item_ids,
         },
-        status=402,
+        status=409,
     )
 
 
@@ -90,6 +109,7 @@ api.add_router("/alerts", alerts_router)
 api.add_router("/vision", vision_router)
 api.add_router("/public", public_showcase_router)
 api.add_router("/tax", tax_router)
+api.add_router("/dealer", dealer_router)
 api.add_router("/registry", registry_router)
 api.add_router("/wantlist", wantlist_router)
 

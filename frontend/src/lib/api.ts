@@ -55,7 +55,8 @@ export function setActiveWorkspaceId(workspaceId: string | null): void {
 }
 
 export type WorkspaceRole = "OWNER" | "EDITOR" | "VIEWER";
-export type PlanTierCode = "FREE" | "PLUS" | "UNLIMITED" | "DEDICATED";
+export type PlanTierCode = "FREE" | "PLUS" | "UNLIMITED" | "DEALER_PRO" | "DEDICATED";
+export type BillingIntervalCode = "monthly" | "annual";
 
 export class ApiError extends Error {
   status: number;
@@ -64,6 +65,7 @@ export class ApiError extends Error {
   current_usage?: number;
   limit?: number | null;
   current_tier?: string;
+  required_tier?: string;
 
   constructor(
     message: string,
@@ -74,6 +76,7 @@ export class ApiError extends Error {
       current_usage?: number;
       limit?: number | null;
       current_tier?: string;
+      required_tier?: string;
     }
   ) {
     super(message);
@@ -84,6 +87,7 @@ export class ApiError extends Error {
     this.current_usage = opts.current_usage;
     this.limit = opts.limit;
     this.current_tier = opts.current_tier;
+    this.required_tier = opts.required_tier;
   }
 }
 
@@ -103,18 +107,25 @@ export interface PlanSummary {
   active_item_count: number;
   enforce_tiers: boolean;
   dedicated_server: boolean;
+  /** True on DEALER_PRO (or when tiers are not enforced): unlocks the Dealer Desk. */
+  dealer_suite?: boolean;
+  billing_interval?: BillingIntervalCode | string;
 }
 
 export interface PlanInfo {
   tier: PlanTierCode | string;
   name: string;
   monthly_price_cents: number;
+  annual_price_cents?: number;
   price_display: string;
+  annual_price_display?: string;
   max_vaults: number | null;
   max_items: number | null;
   dedicated_server: boolean;
+  dealer_suite?: boolean;
   summary: string;
   checkout_enabled: boolean;
+  annual_checkout_enabled?: boolean;
 }
 
 export interface DedicatedInstanceInfo {
@@ -134,6 +145,7 @@ export interface BillingStatus {
   price_display: string;
   source: string;
   status: string;
+  billing_interval?: BillingIntervalCode | string;
   enforce_tiers: boolean;
   max_vaults: number | null;
   max_items: number | null;
@@ -322,6 +334,19 @@ export interface ItemPhoto {
   created_at: string;
 }
 
+export interface WantListMatch {
+  want_list_id: string;
+  customer_id: string;
+  customer_name: string;
+  customer_phone: string;
+  customer_email: string;
+  max_price: string | null;
+  within_budget: boolean;
+  item_id: string;
+  item_title: string;
+  notes: string;
+}
+
 export interface CollectionItem {
   id: string;
   container_id: string | null;
@@ -389,6 +414,12 @@ export interface CollectionItem {
   tags: string[];
   attributes: Record<string, unknown>;
   notes: string;
+  /** OWNED (default), CONSIGNED_IN, or MEMO_OUT; consigned stock is excluded from equity totals. */
+  ownership_type?: "OWNED" | "CONSIGNED_IN" | "MEMO_OUT" | string;
+  /** Police-hold deadline; sales are blocked (HTTP 409 HOLD_PERIOD_ACTIVE) until this passes. */
+  hold_until?: string | null;
+  /** Dealer want-list entries matched on intake (present on create responses). */
+  want_list_matches?: WantListMatch[];
   primary_photo_url: string | null;
   primary_thumbnail_url?: string | null;
   photos: ItemPhoto[];
@@ -1093,6 +1124,7 @@ async function _authorizedFetch(
     let current_usage: number | undefined;
     let limit: number | null | undefined;
     let current_tier: string | undefined;
+    let required_tier: string | undefined;
     try {
       const err = await resp.json();
       detail = err.detail || err.message || detail;
@@ -1101,6 +1133,7 @@ async function _authorizedFetch(
       current_usage = err.current_usage;
       limit = err.limit;
       current_tier = err.current_tier;
+      required_tier = err.required_tier;
     } catch {
       // ignore non-json
     }
@@ -1142,6 +1175,7 @@ async function _authorizedFetch(
       current_usage,
       limit,
       current_tier,
+      required_tier,
     });
   }
   return resp;
@@ -1775,7 +1809,8 @@ export const api = {
   getPlans: () => apiFetch<PlanInfo[]>("/billing/plans"),
   getBillingStatus: () => apiFetch<BillingStatus>("/billing/status"),
   createCheckoutSession: (payload: {
-    tier: "PLUS" | "UNLIMITED" | "DEDICATED";
+    tier: "PLUS" | "UNLIMITED" | "DEALER_PRO" | "DEDICATED";
+    billing_interval?: BillingIntervalCode;
     requested_subdomain?: string;
   }) =>
     apiFetch<{ url: string; session_id: string }>("/billing/checkout", {

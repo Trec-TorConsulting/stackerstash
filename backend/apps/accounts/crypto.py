@@ -37,3 +37,13 @@ def mask_secret(plaintext: str) -> str:
     if len(stripped) <= 4:
         return "••••"
     return f"••••{stripped[-4:]}"
+
+
+def encrypt_bytes(raw: bytes) -> bytes:
+    """Encrypt binary content (e.g. seller ID photos) using the primary Fernet key."""
+    return _get_fernet().encrypt(raw)
+
+
+def decrypt_bytes(token: bytes) -> bytes:
+    """Decrypt binary content across the configured key ring."""
+    return _get_fernet().decrypt(token)

@@ -1,10 +1,10 @@
-"""Tier gating for Form 8949 / Schedule D exports (Unlimited and Dedicated tiers)."""
+"""Tier gating for Form 8949 / Schedule D exports (Unlimited, Dealer Pro and Dedicated tiers)."""
 
 from __future__ import annotations
 
 from apps.accounts.models import PlanLimitExceeded, PlanTier, User, get_user_entitlement_status
 
-EXPORT_TIERS = frozenset({PlanTier.UNLIMITED, PlanTier.DEDICATED})
+EXPORT_TIERS = frozenset({PlanTier.UNLIMITED, PlanTier.DEALER_PRO, PlanTier.DEDICATED})
 
 
 def form_8949_export_allowed(user: User) -> bool:

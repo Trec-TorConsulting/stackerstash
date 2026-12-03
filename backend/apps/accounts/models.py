@@ -568,49 +568,91 @@ class PlanTier(models.TextChoices):
     FREE = "FREE", "Free"
     PLUS = "PLUS", "Plus ($9.99/mo)"
     UNLIMITED = "UNLIMITED", "Unlimited ($19.99/mo)"
+    DEALER_PRO = "DEALER_PRO", "Dealer / Shop Pro ($59.99/mo)"
     DEDICATED = "DEDICATED", "Dedicated Server ($99.99/mo)"
 
+
+class BillingInterval(models.TextChoices):
+    """Stripe billing cadence for paid tiers (annual = 2 months free)."""
+
+    MONTHLY = "monthly", "Monthly"
+    ANNUAL = "annual", "Annual"
+
+
+# Ascending entitlement order; a higher rank includes every lower rank's features.
+TIER_RANK: dict[str, int] = {
+    PlanTier.FREE: 0,
+    PlanTier.PLUS: 1,
+    PlanTier.UNLIMITED: 2,
+    PlanTier.DEALER_PRO: 3,
+    PlanTier.DEDICATED: 4,
+}
 
 PLAN_CATALOG: dict[str, dict[str, Any]] = {
     PlanTier.FREE: {
         "tier": PlanTier.FREE,
         "name": "Collector Vault (Free)",
         "monthly_price_cents": 0,
+        "annual_price_cents": 0,
         "price_display": "Free",
+        "annual_price_display": "Free",
         "max_vaults": 1,
         "max_items": 100,
         "dedicated_server": False,
+        "dealer_suite": False,
         "summary": "1 Vault / 100 Items",
     },
     PlanTier.PLUS: {
         "tier": PlanTier.PLUS,
         "name": "Plus",
         "monthly_price_cents": 999,
+        "annual_price_cents": 9900,
         "price_display": "$9.99/mo",
+        "annual_price_display": "$99/yr",
         "max_vaults": 10,
         "max_items": None,
         "dedicated_server": False,
+        "dealer_suite": False,
         "summary": "10 Vaults / Unlimited Items",
     },
     PlanTier.UNLIMITED: {
         "tier": PlanTier.UNLIMITED,
         "name": "Unlimited",
         "monthly_price_cents": 1999,
+        "annual_price_cents": 19900,
         "price_display": "$19.99/mo",
+        "annual_price_display": "$199/yr",
         "max_vaults": None,
         "max_items": None,
         "dedicated_server": False,
+        "dealer_suite": False,
         "summary": "Unlimited Vaults / Unlimited Items",
+    },
+    PlanTier.DEALER_PRO: {
+        "tier": PlanTier.DEALER_PRO,
+        "name": "Dealer / Shop Pro",
+        "monthly_price_cents": 5999,
+        "annual_price_cents": 59900,
+        "price_display": "$59.99/mo",
+        "annual_price_display": "$599/yr",
+        "max_vaults": None,
+        "max_items": None,
+        "dedicated_server": False,
+        "dealer_suite": True,
+        "summary": "Unlimited Vaults / Items + Buy Desk, Consignment & Customer CRM",
     },
     PlanTier.DEDICATED: {
         "tier": PlanTier.DEDICATED,
         "name": "Dedicated Server",
         "monthly_price_cents": 9999,
+        "annual_price_cents": 99900,
         "price_display": "$99.99/mo",
+        "annual_price_display": "$999/yr",
         "max_vaults": None,
         "max_items": None,
         "dedicated_server": True,
-        "summary": "Dedicated Servers with Unlimited Vaults / Unlimited Items",
+        "dealer_suite": True,
+        "summary": "Dedicated Servers with Unlimited Vaults / Unlimited Items + Dealer Suite",
     },
 }
 
@@ -655,6 +697,9 @@ class AccountSubscription(models.Model):
     stripe_customer_id = models.CharField(max_length=128, blank=True, default="")
     stripe_subscription_id = models.CharField(max_length=128, blank=True, default="")
     stripe_price_id = models.CharField(max_length=128, blank=True, default="")
+    billing_interval = models.CharField(
+        max_length=8, choices=BillingInterval.choices, default=BillingInterval.MONTHLY
+    )
     iap_transaction_id = models.CharField(max_length=256, blank=True, default="", db_index=True)
     current_period_end = models.DateTimeField(null=True, blank=True)
     last_stripe_event_created = models.DateTimeField(null=True, blank=True)
@@ -786,6 +831,7 @@ class PlanLimitExceeded(Exception):
         current_usage: int,
         limit: int,
         current_tier: str,
+        required_tier: str | None = None,
     ) -> None:
         super().__init__(detail)
         self.detail = detail
@@ -793,6 +839,7 @@ class PlanLimitExceeded(Exception):
         self.current_usage = current_usage
         self.limit = limit
         self.current_tier = current_tier
+        self.required_tier = required_tier
 
 
 def get_or_create_subscription(user: User) -> AccountSubscription:
@@ -863,6 +910,7 @@ def get_user_entitlement_status(user: User) -> dict[str, Any]:
         "cancel_at_period_end": sub.cancel_at_period_end,
         "current_period_end": sub.current_period_end,
         "has_stripe_customer": bool(sub.stripe_customer_id),
+        "billing_interval": sub.billing_interval,
         "dedicated_instance": dedicated,
     }
 
@@ -919,3 +967,39 @@ def assert_can_add_active_items(user: User, adding: int = 1) -> None:
                 current_tier=ent["tier"],
             )
 
+
+
+def tier_includes(tier: str, minimum_tier: str) -> bool:
+    """True when `tier` ranks at or above `minimum_tier` (DEDICATED includes DEALER_PRO)."""
+    return TIER_RANK.get(tier, 0) >= TIER_RANK.get(minimum_tier, 0)
+
+
+def require_tier(user: User, minimum_tier: str, *, feature: str = "This feature") -> dict[str, Any]:
+    """Feature gate: raise `PlanLimitExceeded` (HTTP 402) unless `user` holds `minimum_tier` or higher.
+
+    Respects `BILLING_ENFORCE_TIERS`; when enforcement is off every tier passes. Returns the
+    entitlement status dict so callers can reuse it.
+    """
+    ent = get_user_entitlement_status(user)
+    if not ent["enforce_tiers"] or tier_includes(ent["tier"], minimum_tier):
+        return ent
+    label = PLAN_CATALOG.get(minimum_tier, {}).get("name", minimum_tier)
+    raise PlanLimitExceeded(
+        detail=f"{feature} requires the {label} plan or higher. Upgrade to unlock.",
+        limit_type="tier_feature",
+        current_usage=0,
+        limit=0,
+        current_tier=ent["tier"],
+        required_tier=str(minimum_tier),
+    )
+
+
+def require_dealer_pro(user: User, *, feature: str = "The Dealer Suite") -> dict[str, Any]:
+    """Shortcut for `require_tier(user, "DEALER_PRO")` (DEALER_PRO or DEDICATED)."""
+    return require_tier(user, PlanTier.DEALER_PRO, feature=feature)
+
+
+def has_dealer_suite(user: User) -> bool:
+    """Non-raising check: True when `user` may use the Dealer Suite (or tiers are not enforced)."""
+    ent = get_user_entitlement_status(user)
+    return (not ent["enforce_tiers"]) or tier_includes(ent["tier"], PlanTier.DEALER_PRO)

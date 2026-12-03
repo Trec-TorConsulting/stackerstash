@@ -586,6 +586,7 @@ export function AdminPortalPage({ currentUser }: AdminPortalPageProps) {
                               <option value="FREE">Free</option>
                               <option value="PLUS">Plus ($9.99)</option>
                               <option value="UNLIMITED">Unlimited ($19.99)</option>
+                              <option value="DEALER_PRO">Dealer Pro ($59.99)</option>
                               <option value="DEDICATED">Dedicated ($99.99)</option>
                             </select>
                             {u.subscription_source === "ADMIN_OVERRIDE" && (

@@ -132,13 +132,14 @@ cd backend
 
 ## 9. Subscription Tiers, Billing & Dedicated Hosting
 
-Stackers Stash offers four transparent access plans while keeping **CSV import/export, BYOK AI, and Shared Vaults** enabled on every tier:
+Stackers Stash offers five transparent access plans while keeping **CSV import/export, BYOK AI, and Shared Vaults** enabled on every tier:
 
 | Plan | Monthly Price | Owned Vaults | Active Items | Hosting |
 | :--- | :--- | :--- | :--- | :--- |
 | **Collector Vault (Free)** | `$0` | `1` vault | `100` active entries | Shared cloud |
 | **Plus** | `$9.99/mo` | `10` vaults | Unlimited | Shared cloud |
 | **Unlimited** | `$19.99/mo` | Unlimited | Unlimited | Shared cloud |
+| **Dealer Pro** | `$59.99/mo` or `$599/yr` | Unlimited | Unlimited | Dealer Desk: Buy Desk, consignments, memos, CRM, want lists |
 | **Dedicated Server** | `$99.99/mo` | Unlimited | Unlimited | Isolated dedicated server |
 
 - **How Vaults & Items Are Counted**:

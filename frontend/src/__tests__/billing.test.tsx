@@ -69,6 +69,9 @@ const PLANS: PlanInfo[] = [
     tier: "PLUS",
     name: "Plus",
     monthly_price_cents: 999,
+    annual_price_cents: 9900,
+    annual_price_display: "$99/yr",
+    annual_checkout_enabled: true,
     price_display: "$9.99/mo",
     max_vaults: 10,
     max_items: null,
@@ -80,11 +83,29 @@ const PLANS: PlanInfo[] = [
     tier: "UNLIMITED",
     name: "Unlimited",
     monthly_price_cents: 1999,
+    annual_price_cents: 19900,
+    annual_price_display: "$199/yr",
+    annual_checkout_enabled: true,
     price_display: "$19.99/mo",
     max_vaults: null,
     max_items: null,
     dedicated_server: false,
     summary: "Unlimited Vaults / Unlimited Items",
+    checkout_enabled: true,
+  },
+  {
+    tier: "DEALER_PRO",
+    name: "Dealer Pro",
+    monthly_price_cents: 5999,
+    annual_price_cents: 59900,
+    annual_price_display: "$599/yr",
+    annual_checkout_enabled: false,
+    price_display: "$59.99/mo",
+    max_vaults: null,
+    max_items: null,
+    dedicated_server: false,
+    dealer_suite: true,
+    summary: "Buy desk, consignments, memos, CRM",
     checkout_enabled: true,
   },
   {
@@ -116,13 +137,30 @@ function wrap(ui: React.ReactNode) {
 }
 
 describe("Tiered Access, Stripe Billing & Quota Prompts", () => {
-  it("renders all four SaaS tiers on MarketingPage while preserving Free heading", () => {
+  it("renders all five SaaS tiers on MarketingPage while preserving Free heading", () => {
     wrap(<MarketingPage />);
     expect(screen.getByText("Collector Vault (Free)")).toBeInTheDocument();
     expect(screen.getByText("$9.99")).toBeInTheDocument();
     expect(screen.getByText("$19.99")).toBeInTheDocument();
+    expect(screen.getByText("$59.99")).toBeInTheDocument();
     expect(screen.getByText("$99.99")).toBeInTheDocument();
+    expect(screen.getByText("Dealer Pro")).toBeInTheDocument();
     expect(screen.getByText("Dedicated Server")).toBeInTheDocument();
+  });
+
+  it("switches MarketingPage pricing to annual prices with a Save 2 months toggle", () => {
+    wrap(<MarketingPage />);
+    const group = screen.getByRole("group", { name: "Billing interval" });
+    expect(group).toHaveTextContent("Save 2 months");
+    fireEvent.click(screen.getByRole("button", { name: /^Annual/ }));
+    for (const price of ["$99", "$199", "$599", "$999"]) {
+      expect(screen.getByText(price)).toBeInTheDocument();
+    }
+    expect(screen.getAllByText("/yr")).toHaveLength(4);
+    expect(screen.getByText("$0")).toBeInTheDocument();
+    expect(screen.queryByText("$59.99")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Monthly" }));
+    expect(screen.getByText("$59.99")).toBeInTheDocument();
   });
 
   it("renders Plan & Billing usage meters, Checkout/Portal triggers, Self-Hosted mode, and Active Dedicated link in SettingsPage", async () => {
@@ -185,6 +223,7 @@ describe("Tiered Access, Stripe Billing & Quota Prompts", () => {
     await waitFor(() => {
       expect(checkoutSpy).toHaveBeenCalledWith({
         tier: "DEDICATED",
+        billing_interval: "monthly",
         requested_subdomain: "bullion-hq",
       });
       expect(assignMock).toHaveBeenCalledWith("https://checkout.stripe.com/pay/cs_123");
@@ -378,6 +417,80 @@ describe("Tiered Access, Stripe Billing & Quota Prompts", () => {
         status: "ACTIVE",
         dedicated_url: "https://vip.stackerstash.com",
         admin_notes: "",
+      });
+    });
+  });
+
+  it("offers Dealer Pro with a Monthly/Annual toggle and sends billing_interval to checkout", async () => {
+    const status: BillingStatus = {
+      tier: "UNLIMITED",
+      plan_name: "Unlimited",
+      price_display: "$19.99/mo",
+      source: "STRIPE",
+      status: "ACTIVE",
+      billing_interval: "annual",
+      enforce_tiers: true,
+      max_vaults: null,
+      max_items: null,
+      owned_vault_count: 2,
+      active_item_count: 10,
+      cancel_at_period_end: false,
+      current_period_end: null,
+      has_stripe_customer: true,
+      checkout_configured: false,
+      dedicated_instance: null,
+    };
+    vi.spyOn(api, "getWorkspaceSettings").mockResolvedValue({
+      id: OWNER_WS.id,
+      name: OWNER_WS.name,
+      slug: OWNER_WS.slug,
+      default_currency: "USD",
+      auto_sort_enabled: true,
+      is_default: true,
+      role: "OWNER",
+      is_shared: false,
+    });
+    vi.spyOn(api, "getWorkspaces").mockResolvedValue([OWNER_WS]);
+    vi.spyOn(api, "getCredentials").mockResolvedValue([]);
+    vi.spyOn(api, "listWorkspaceMembers").mockResolvedValue([]);
+    vi.spyOn(api, "listWorkspaceInvites").mockResolvedValue([]);
+    vi.spyOn(api, "getPlans").mockResolvedValue(PLANS);
+    vi.spyOn(api, "getBillingStatus").mockResolvedValue(status);
+    const checkoutSpy = vi.spyOn(api, "createCheckoutSession").mockResolvedValue({
+      url: "https://checkout.stripe.com/pay/cs_dp",
+      session_id: "cs_dp",
+    });
+    Object.defineProperty(window, "location", {
+      value: { ...window.location, assign: vi.fn() },
+      writable: true,
+    });
+
+    wrap(<SettingsPage currentUser={USER} />);
+    expect(await screen.findByText(/Unlimited \(\$19.99\/mo\) · Annual/)).toBeInTheDocument();
+    expect(screen.getByText("$59.99/mo")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /^Annual/ }));
+    expect(screen.getByText("$599/yr")).toBeInTheDocument();
+    // Annual Dealer Pro price is not configured in Stripe: checkout stays disabled.
+    expect(screen.getByRole("button", { name: /Upgrade to Dealer Pro/i })).toBeDisabled();
+    expect(screen.getByRole("button", { name: /Upgrade to Plus/i })).not.toBeDisabled();
+
+    fireEvent.click(screen.getByRole("button", { name: "Monthly" }));
+    fireEvent.click(screen.getByRole("button", { name: /Upgrade to Dealer Pro/i }));
+    await waitFor(() => {
+      expect(checkoutSpy).toHaveBeenCalledWith({
+        tier: "DEALER_PRO",
+        billing_interval: "monthly",
+        requested_subdomain: "",
+      });
+    });
+    fireEvent.click(screen.getByRole("button", { name: /^Annual/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Upgrade to Plus/i }));
+    await waitFor(() => {
+      expect(checkoutSpy).toHaveBeenLastCalledWith({
+        tier: "PLUS",
+        billing_interval: "annual",
+        requested_subdomain: "",
       });
     });
   });

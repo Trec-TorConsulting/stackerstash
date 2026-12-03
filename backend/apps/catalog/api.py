@@ -26,6 +26,7 @@ from apps.valuation.valuation_math import liquidation_value_unit, quantize_money
 from config.csv_safety import csv_safe_cell
 from config.media_signing import build_signed_media_url
 
+from .holds import HOLD_BLOCKED_STATUSES, assert_not_on_hold
 from .image_processing import (
     extract_coin_and_slab_images,
     generate_image_thumbnail,
@@ -165,6 +166,7 @@ class ItemIn(Schema):
 
 
 class ItemPatch(Schema):
+    hold_override_reason: str | None = None
     container_id: UUID | None = None
     category: str | None = None
     status: str | None = None
@@ -312,6 +314,10 @@ class ItemOut(Schema):
     language: str = ""
     raw_condition: str = ""
     appraisal_job_id: UUID | None = None
+    ownership_type: str = CollectionItem.OwnershipType.OWNED
+    hold_until: datetime | None = None
+    hold_active: bool = False
+    want_list_matches: list[dict[str, Any]] = []
     tags: list[str]
     attributes: dict[str, Any]
     notes: str
@@ -366,6 +372,7 @@ class BulkUpdateIn(Schema):
     metal_type: str | None = None
     grading_service: str | None = None
     clear_slab: bool = False
+    hold_override_reason: str | None = None
     add_tags: list[str] | None = None
     remove_tags: list[str] | None = None
 
@@ -443,7 +450,11 @@ def _apply_card_fields(
     item.attributes = attrs
 
 
-def _item_to_out(item: CollectionItem, appraisal_job_id: UUID | None = None) -> ItemOut:
+def _item_to_out(
+    item: CollectionItem,
+    appraisal_job_id: UUID | None = None,
+    want_list_matches: list[dict[str, Any]] | None = None,
+) -> ItemOut:
     photos = list(item.photos.all())
     photo_outs = [_photo_to_out(p) for p in photos]
     primary_out = next(
@@ -543,6 +554,10 @@ def _item_to_out(item: CollectionItem, appraisal_job_id: UUID | None = None) -> 
         language=str(attrs.get("language") or ""),
         raw_condition=str(attrs.get("raw_condition") or ""),
         appraisal_job_id=appraisal_job_id,
+        ownership_type=item.ownership_type,
+        hold_until=item.hold_until,
+        hold_active=item.hold_active,
+        want_list_matches=want_list_matches or [],
         tags=item.tags or [],
         attributes=item.attributes or {},
         notes=item.notes,
@@ -781,6 +796,7 @@ def list_items(
     container_id: UUID | None = None,
     grading_service: str | None = None,
     status: str | None = None,
+    ownership_type: str | None = None,
     tag: str | None = None,
     is_estimate: bool | None = None,
     q: str | None = None,
@@ -821,6 +837,8 @@ def list_items(
         qs = qs.filter(grading_service=grading_service)
     if status:
         qs = qs.filter(status=status)
+    if ownership_type:
+        qs = qs.filter(ownership_type=ownership_type)
     if is_estimate is not None:
         qs = qs.filter(is_estimate=is_estimate)
     if q:
@@ -1085,7 +1103,10 @@ def create_item(request, payload: ItemIn):
         job = start_appraisal_job(item, request.workspace)
         job_id = job.id
 
-    return Status(201, _item_to_out(item, appraisal_job_id=job_id))
+    from apps.dealer_desk.services import WantListMatcherService
+
+    matches = WantListMatcherService.match_item(item)
+    return Status(201, _item_to_out(item, appraisal_job_id=job_id, want_list_matches=matches))
 
 
 @catalog_router.post("/items/bulk-delete", response=BulkDeleteOut)
@@ -1139,6 +1160,14 @@ def bulk_update_items(request, payload: BulkUpdateIn):
     )
     if not items:
         return BulkUpdateOut(updated_count=0)
+
+    if payload.status in HOLD_BLOCKED_STATUSES:
+        assert_not_on_hold(
+            [it for it in items if it.status != payload.status],
+            request=request,
+            override_reason=payload.hold_override_reason,
+            action=f"status:{payload.status}",
+        )
 
     if payload.status is not None and payload.status != CollectionItem.Status.SOLD:
         reactivating = sum(
@@ -1201,6 +1230,13 @@ def bulk_update_items(request, payload: BulkUpdateIn):
         item.save()
         if payload.metal_type is not None:
             refresh_item_melt_from_latest_spot(item)
+        if (
+            payload.status == CollectionItem.Status.SOLD
+            and item.ownership_type == CollectionItem.OwnershipType.CONSIGNED_IN
+        ):
+            from apps.dealer_desk.services import sync_consignment_on_item_sold
+
+            sync_consignment_on_item_sold(item)
 
     return BulkUpdateOut(updated_count=len(items))
 
@@ -1254,7 +1290,15 @@ def update_item(request, item_id: UUID, payload: ItemPatch):
         workspace=request.workspace,
     )
     data = payload.dict(exclude_unset=True)
+    hold_override_reason = data.pop("hold_override_reason", None)
     _validate_item_choices_and_bounds(data)
+    if (
+        data.get("status") in HOLD_BLOCKED_STATUSES
+        and data["status"] != item.status
+    ):
+        assert_not_on_hold(
+            item, request=request, override_reason=hold_override_reason, action=f"status:{data['status']}"
+        )
     if (
         item.status == CollectionItem.Status.SOLD
         and "status" in data
@@ -1312,6 +1356,11 @@ def update_item(request, item_id: UUID, payload: ItemPatch):
     if "market_value_unit" in data and item.market_value_unit != prev_market_value_unit:
         item.valued_at = timezone.now()
     item.save()
+
+    if item.status == CollectionItem.Status.SOLD and item.ownership_type == CollectionItem.OwnershipType.CONSIGNED_IN:
+        from apps.dealer_desk.services import sync_consignment_on_item_sold
+
+        sync_consignment_on_item_sold(item)
 
     if data.get("sort_override") is False:
         from apps.catalog.auto_sort import enqueue_item_auto_sort
@@ -1987,6 +2036,9 @@ def import_items_csv(request, file: UploadedFile = File(...)):
             from apps.catalog.auto_sort import enqueue_item_auto_sort
 
             enqueue_item_auto_sort(created_item)
+            from apps.dealer_desk.services import WantListMatcherService
+
+            WantListMatcherService.match_item(created_item)
             created_count += 1
         except (InvalidOperation, ValueError) as exc:
             errors.append(CsvImportRowError(row=idx, error=str(exc)))

@@ -49,7 +49,9 @@ def utc_today() -> date:
 
 def _active_items(workspace: Workspace) -> list[CollectionItem]:
     return list(
-        CollectionItem.objects.filter(workspace=workspace).exclude(status=CollectionItem.Status.SOLD)
+        CollectionItem.objects.filter(workspace=workspace)
+        .exclude(status=CollectionItem.Status.SOLD)
+        .exclude(ownership_type=CollectionItem.OwnershipType.CONSIGNED_IN)
     )
 
 

@@ -16,6 +16,8 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useToast } from "../components/ToastProvider";
+import { notifyWantListMatches } from "../lib/dealerApi";
 import { PhotoCropRotateView } from "../components/PhotoCropRotateView";
 import { GuidedCameraModal } from "../components/GuidedCameraModal";
 import { Modal } from "../components/Modal";
@@ -219,6 +221,7 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
   const navigate = useNavigate();
   const location = useLocation();
   const qc = useQueryClient();
+  const toast = useToast();
 
   const { data: containers = [] } = useQuery({
     queryKey: ["containers", activeWorkspaceId],
@@ -868,6 +871,7 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
         });
         itemId = created.id;
         jobId = created.appraisal_job_id || null;
+        notifyWantListMatches(toast, created.want_list_matches);
         createdItemIdRef.current = itemId;
         createdJobIdRef.current = jobId;
       }
@@ -974,6 +978,7 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
             ai_enrichment_pending: fastBulkMode ? (!candidate.title || quotaDeferredItem) : quotaDeferredItem,
             auto_appraise: !fastBulkMode,
           });
+          notifyWantListMatches(toast, created.want_list_matches);
           createdMeta = {
             itemId: created.id,
             category: candidate.category || "COIN",

@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { AlertTriangle, CreditCard, ExternalLink, Info, RefreshCw, Server } from "lucide-react";
 import { useState } from "react";
 import { useToast } from "../ToastProvider";
-import { api, type BillingStatus, type PlanInfo } from "../../lib/api";
+import { api, type BillingIntervalCode, type BillingStatus, type PlanInfo } from "../../lib/api";
 import { sanitizeExternalUrl } from "../../lib/urlSafety";
 
 interface BillingPlansSectionProps {
@@ -34,10 +34,12 @@ export function BillingPlansSection({
   const toast = useToast();
   const qc = useQueryClient();
   const [requestedSubdomain, setRequestedSubdomain] = useState("");
+  const [billingInterval, setBillingInterval] = useState<BillingIntervalCode>("monthly");
 
   const checkoutMut = useMutation({
     mutationFn: (payload: {
-      tier: "PLUS" | "UNLIMITED" | "DEDICATED";
+      tier: "PLUS" | "UNLIMITED" | "DEALER_PRO" | "DEDICATED";
+      billing_interval?: BillingIntervalCode;
       requested_subdomain?: string;
     }) => api.createCheckoutSession(payload),
     onSuccess: (session) => {
@@ -180,6 +182,9 @@ export function BillingPlansSection({
               <h2 className="text-sm font-semibold text-slate-100">Plan &amp; Billing</h2>
               <span className="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[11px] font-semibold">
                 {billingStatus.plan_name} ({billingStatus.price_display})
+                {billingStatus.tier !== "FREE" && billingStatus.billing_interval === "annual"
+                  ? " · Annual"
+                  : ""}
               </span>
               {!billingStatus.enforce_tiers && (
                 <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[11px] font-semibold">
@@ -292,6 +297,33 @@ export function BillingPlansSection({
         <div className="space-y-2.5 pt-2 border-t border-slate-800/80">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-medium text-slate-300">Available Plan Upgrades</span>
+            <div
+              role="group"
+              aria-label="Billing interval"
+              className="inline-flex items-center gap-1 rounded-full border border-slate-700 bg-slate-950 p-0.5 text-[11px] font-semibold"
+            >
+              {(
+                [
+                  ["monthly", "Monthly"],
+                  ["annual", "Annual"],
+                ] as const
+              ).map(([key, label]) => (
+                <button
+                  key={key}
+                  type="button"
+                  aria-pressed={billingInterval === key}
+                  onClick={() => setBillingInterval(key)}
+                  className={`px-3 py-1 rounded-full ${
+                    billingInterval === key
+                      ? "bg-amber-500 text-slate-950"
+                      : "text-slate-300 hover:text-slate-100"
+                  }`}
+                >
+                  {label}
+                  {key === "annual" && <span className="ml-1 text-[10px]">Save 2 months</span>}
+                </button>
+              ))}
+            </div>
             <input
               type="text"
               aria-label="Dedicated server subdomain preference"
@@ -301,12 +333,16 @@ export function BillingPlansSection({
               className="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 text-xs text-slate-200 w-64"
             />
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
             {plans
               .filter((p) => p.tier !== "FREE")
               .map((p) => {
                 const isCurrent = p.tier === billingStatus.tier;
-                const paidTier = p.tier as "PLUS" | "UNLIMITED" | "DEDICATED";
+                const paidTier = p.tier as "PLUS" | "UNLIMITED" | "DEALER_PRO" | "DEDICATED";
+                const annual = billingInterval === "annual" && Boolean(p.annual_price_display);
+                const checkoutEnabled = annual
+                  ? Boolean(p.annual_checkout_enabled)
+                  : p.checkout_enabled;
                 return (
                   <div
                     key={p.tier}
@@ -319,7 +355,9 @@ export function BillingPlansSection({
                     <div>
                       <div className="font-semibold text-slate-100 flex items-center justify-between">
                         <span>{p.name}</span>
-                        <span className="text-amber-300">{p.price_display}</span>
+                        <span className="text-amber-300">
+                          {annual ? p.annual_price_display : p.price_display}
+                        </span>
                       </div>
                       <div className="text-[11px] text-slate-400 mt-1">{p.summary}</div>
                     </div>
@@ -332,11 +370,12 @@ export function BillingPlansSection({
                         type="button"
                         disabled={
                           checkoutMut.isPending ||
-                          (!billingStatus.checkout_configured && !p.checkout_enabled)
+                          (!billingStatus.checkout_configured && !checkoutEnabled)
                         }
                         onClick={() =>
                           checkoutMut.mutate({
                             tier: paidTier,
+                            billing_interval: annual ? "annual" : "monthly",
                             requested_subdomain:
                               paidTier === "DEDICATED" ? requestedSubdomain : "",
                           })

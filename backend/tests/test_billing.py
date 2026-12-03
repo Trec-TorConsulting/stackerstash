@@ -35,15 +35,18 @@ def test_public_plans_and_default_free_status(api_client, user_a):
     plans_resp = api_client.get("/api/v1/billing/plans")
     assert plans_resp.status_code == 200
     plans = plans_resp.json()
-    assert [p["tier"] for p in plans] == ["FREE", "PLUS", "UNLIMITED", "DEDICATED"]
+    assert [p["tier"] for p in plans] == ["FREE", "PLUS", "UNLIMITED", "DEALER_PRO", "DEDICATED"]
     assert plans[0]["max_vaults"] == 1
     assert plans[0]["max_items"] == 100
     assert plans[1]["monthly_price_cents"] == 999
     assert plans[1]["max_vaults"] == 10
     assert plans[1]["max_items"] is None
     assert plans[2]["monthly_price_cents"] == 1999
-    assert plans[3]["monthly_price_cents"] == 9999
-    assert plans[3]["dedicated_server"] is True
+    assert plans[3]["monthly_price_cents"] == 5999
+    assert plans[3]["annual_price_cents"] == 59900
+    assert plans[3]["dealer_suite"] is True
+    assert plans[4]["monthly_price_cents"] == 9999
+    assert plans[4]["dedicated_server"] is True
 
     status_resp = api_client.get("/api/v1/billing/status", **_headers(token))
     assert status_resp.status_code == 200
