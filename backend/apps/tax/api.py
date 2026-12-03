@@ -12,6 +12,7 @@ from ninja import Query, Router, Schema, Status
 from ninja.errors import HttpError
 
 from apps.accounts.auth import WorkspaceAuth, require_editor
+from apps.catalog.holds import assert_not_on_hold
 from apps.catalog.models import CollectionItem
 
 from .calc import DEFAULT_MARGINAL_RATE, TAX_DISCLAIMER
@@ -92,6 +93,7 @@ class DisposeIn(Schema):
     allocations: list[AllocationIn] = []
     notes: str = ""
     simulate: bool = False
+    hold_override_reason: str | None = None
 
 
 class AllocationOut(Schema):
@@ -355,6 +357,10 @@ def dispose(request, payload: DisposeIn):
         item = get_object_or_404(
             CollectionItem.objects.select_for_update(), id=payload.item_id, workspace=request.workspace
         )
+        if not payload.simulate:
+            assert_not_on_hold(
+                item, request=request, override_reason=payload.hold_override_reason, action="dispose"
+            )
         try:
             plan = plan_disposition(
                 item=item,

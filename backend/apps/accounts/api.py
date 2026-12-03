@@ -139,6 +139,8 @@ class PlanSummaryOut(Schema):
     active_item_count: int = 0
     enforce_tiers: bool = True
     dedicated_server: bool = False
+    dealer_suite: bool = False
+    billing_interval: str = "monthly"
 
 
 class UserOut(Schema):
@@ -385,6 +387,8 @@ def _serialize_user(user: User, workspace=None) -> UserOut:
             active_item_count=ent["active_item_count"],
             enforce_tiers=ent["enforce_tiers"],
             dedicated_server=bool(ent["plan"]["dedicated_server"]),
+            dealer_suite=bool(ent["plan"].get("dealer_suite")) or not ent["enforce_tiers"],
+            billing_interval=ent["billing_interval"],
         ),
     )
 

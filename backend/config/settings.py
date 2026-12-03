@@ -78,6 +78,7 @@ INSTALLED_APPS = [
     "apps.vision",
     "apps.alerts",
     "apps.tax",
+    "apps.dealer_desk",
 ]
 
 MIDDLEWARE = [
@@ -334,7 +335,18 @@ STRIPE_SECRET_KEY = os.getenv("STRIPE_SECRET_KEY", "").strip()
 STRIPE_WEBHOOK_SECRET = os.getenv("STRIPE_WEBHOOK_SECRET", "").strip()
 STRIPE_PRICE_PLUS = os.getenv("STRIPE_PRICE_PLUS", "").strip()
 STRIPE_PRICE_UNLIMITED = os.getenv("STRIPE_PRICE_UNLIMITED", "").strip()
+STRIPE_PRICE_DEALER_PRO = os.getenv("STRIPE_PRICE_DEALER_PRO", "").strip()
 STRIPE_PRICE_DEDICATED = os.getenv("STRIPE_PRICE_DEDICATED", "").strip()
+# Annual (2 months free) Stripe Price IDs: $99/yr Plus, $199/yr Unlimited, $599/yr Dealer Pro, $999/yr Dedicated.
+STRIPE_PRICE_PLUS_ANNUAL = os.getenv("STRIPE_PRICE_PLUS_ANNUAL", "").strip()
+STRIPE_PRICE_UNLIMITED_ANNUAL = os.getenv("STRIPE_PRICE_UNLIMITED_ANNUAL", "").strip()
+STRIPE_PRICE_DEALER_PRO_ANNUAL = os.getenv("STRIPE_PRICE_DEALER_PRO_ANNUAL", "").strip()
+STRIPE_PRICE_DEDICATED_ANNUAL = os.getenv("STRIPE_PRICE_DEDICATED_ANNUAL", "").strip()
+
+# Dealer Buy Desk: seller-ID photos/signatures are auto-purged this many days after the police hold ends.
+DEALER_ID_RETENTION_DAYS = int(os.getenv("DEALER_ID_RETENTION_DAYS", "730"))
+DEALER_MAX_HOLD_DAYS = 365
+DEALER_CERT_EXPIRY_WARNING_DAYS = 30
 
 # Celery / Redis
 CELERY_BROKER_URL = os.getenv("CELERY_BROKER_URL", REDIS_URL)
@@ -388,6 +400,14 @@ CELERY_BEAT_SCHEDULE = {
     "sync-hourly-market-baselines": {
         "task": "apps.catalog.tasks.sync_hourly_market_baselines_task",
         "schedule": crontab(minute=5),
+    },
+    "dealer-desk-daily-alerts": {
+        "task": "apps.dealer_desk.tasks.send_dealer_alert_digests_task",
+        "schedule": crontab(minute=15, hour=13),
+    },
+    "dealer-desk-purge-seller-ids-daily": {
+        "task": "apps.dealer_desk.tasks.purge_expired_seller_ids_task",
+        "schedule": crontab(minute=45, hour=3),
     },
     "capture-annual-tax-snapshots-jan-1-utc": {
         "task": "apps.tax.tasks.capture_annual_tax_snapshots_task",

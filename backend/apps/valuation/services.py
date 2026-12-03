@@ -1203,8 +1203,14 @@ def compute_portfolio_summary(
         .select_related("container")
         .prefetch_related("photos")
     )
+    open_items = [i for i in all_items if i.status != CollectionItem.Status.SOLD]
+    # Consigned-in stock belongs to the consignor: never count it as the dealer's own equity.
+    consigned_items = [
+        i for i in open_items if i.ownership_type == CollectionItem.OwnershipType.CONSIGNED_IN
+    ]
+    memo_items = [i for i in open_items if i.ownership_type == CollectionItem.OwnershipType.MEMO_OUT]
     active_items = [
-        i for i in all_items if i.status != CollectionItem.Status.SOLD
+        i for i in open_items if i.ownership_type != CollectionItem.OwnershipType.CONSIGNED_IN
     ]
     sold_items = [
         i for i in all_items if i.status == CollectionItem.Status.SOLD
@@ -1330,6 +1336,10 @@ def compute_portfolio_summary(
         "total_liquidation_value": fx(total_liquidation),
         "total_melt_value": fx(total_melt),
         "total_cost_basis": fx(total_cost),
+        "consigned_in_count": len(consigned_items),
+        "consigned_in_value": fx(sum((total_val(i) for i in consigned_items), Decimal("0.00"))),
+        "memo_out_count": len(memo_items),
+        "memo_out_value": fx(sum((total_val(i) for i in memo_items), Decimal("0.00"))),
         "unrealized_pnl": fx(unrealized_pnl),
         "realized_pnl": fx(realized_pnl),
         "gold_silver_ratio": gsr,

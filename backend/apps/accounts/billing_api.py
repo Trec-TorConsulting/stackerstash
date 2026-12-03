@@ -13,6 +13,7 @@ from .auth import WorkspaceAuth, enforce_rate_limit
 from .models import (
     PLAN_CATALOG,
     AccountSubscription,
+    BillingInterval,
     DedicatedServerInstance,
     PlanTier,
     StripeWebhookEvent,
@@ -44,12 +45,16 @@ class PlanOut(Schema):
     tier: str
     name: str
     monthly_price_cents: int
+    annual_price_cents: int = 0
     price_display: str
+    annual_price_display: str = ""
     max_vaults: int | None = None
     max_items: int | None = None
     dedicated_server: bool = False
+    dealer_suite: bool = False
     summary: str
     checkout_enabled: bool = False
+    annual_checkout_enabled: bool = False
 
 
 class DedicatedInstanceOut(Schema):
@@ -68,6 +73,7 @@ class BillingStatusOut(Schema):
     price_display: str
     source: str
     status: str
+    billing_interval: str = "monthly"
     enforce_tiers: bool
     max_vaults: int | None = None
     max_items: int | None = None
@@ -82,6 +88,7 @@ class BillingStatusOut(Schema):
 
 class CheckoutIn(Schema):
     tier: str
+    billing_interval: str = BillingInterval.MONTHLY
     requested_subdomain: str = ""
 
 
@@ -94,22 +101,39 @@ class PortalSessionOut(Schema):
     url: str
 
 
-def _price_id_for_tier(tier: str) -> str:
-    return {
-        PlanTier.PLUS: getattr(settings, "STRIPE_PRICE_PLUS", ""),
-        PlanTier.UNLIMITED: getattr(settings, "STRIPE_PRICE_UNLIMITED", ""),
-        PlanTier.DEDICATED: getattr(settings, "STRIPE_PRICE_DEDICATED", ""),
-    }.get(tier, "")
+_PRICE_SETTING_NAMES: dict[tuple[str, str], str] = {
+    (PlanTier.PLUS, BillingInterval.MONTHLY): "STRIPE_PRICE_PLUS",
+    (PlanTier.UNLIMITED, BillingInterval.MONTHLY): "STRIPE_PRICE_UNLIMITED",
+    (PlanTier.DEALER_PRO, BillingInterval.MONTHLY): "STRIPE_PRICE_DEALER_PRO",
+    (PlanTier.DEDICATED, BillingInterval.MONTHLY): "STRIPE_PRICE_DEDICATED",
+    (PlanTier.PLUS, BillingInterval.ANNUAL): "STRIPE_PRICE_PLUS_ANNUAL",
+    (PlanTier.UNLIMITED, BillingInterval.ANNUAL): "STRIPE_PRICE_UNLIMITED_ANNUAL",
+    (PlanTier.DEALER_PRO, BillingInterval.ANNUAL): "STRIPE_PRICE_DEALER_PRO_ANNUAL",
+    (PlanTier.DEDICATED, BillingInterval.ANNUAL): "STRIPE_PRICE_DEDICATED_ANNUAL",
+}
+PAID_TIERS = (PlanTier.PLUS, PlanTier.UNLIMITED, PlanTier.DEALER_PRO, PlanTier.DEDICATED)
+
+
+def _price_id_for_tier(tier: str, interval: str = BillingInterval.MONTHLY) -> str:
+    """Map `(tier, billing_interval)` to its configured Stripe Price ID (empty when unset)."""
+    name = _PRICE_SETTING_NAMES.get((tier, interval))
+    return getattr(settings, name, "") if name else ""
+
+
+def _tier_interval_for_price_id(price_id: str) -> tuple[str, str] | None:
+    """Reverse lookup of `_price_id_for_tier` returning `(tier, billing_interval)`."""
+    if not price_id:
+        return None
+    for (tier, interval), name in _PRICE_SETTING_NAMES.items():
+        configured = getattr(settings, name, "")
+        if configured and configured == price_id:
+            return str(tier), str(interval)
+    return None
 
 
 def _tier_for_price_id(price_id: str) -> str | None:
-    if not price_id:
-        return None
-    for tier in (PlanTier.PLUS, PlanTier.UNLIMITED, PlanTier.DEDICATED):
-        configured = _price_id_for_tier(tier)
-        if configured and configured == price_id:
-            return tier
-    return None
+    match = _tier_interval_for_price_id(price_id)
+    return match[0] if match else None
 
 
 def _serialize_dedicated_instance(
@@ -166,7 +190,10 @@ def sync_subscription_from_stripe(sub: AccountSubscription) -> None:
             price_id = ""
             if items_data and isinstance(items_data[0], dict):
                 price_id = str((items_data[0].get("price") or {}).get("id") or "")
-            mapped_tier = _tier_for_price_id(price_id) or sub.stripe_tier or PlanTier.FREE
+            price_match = _tier_interval_for_price_id(price_id)
+            mapped_tier = (price_match[0] if price_match else None) or sub.stripe_tier or PlanTier.FREE
+            if price_match:
+                sub.billing_interval = price_match[1]
             if mapped_status == AccountSubscription.Status.CANCELED:
                 mapped_tier = PlanTier.FREE
             sub.tier = mapped_tier
@@ -201,7 +228,13 @@ def sync_subscription_from_stripe(sub: AccountSubscription) -> None:
 @billing_router.get("/plans", response=list[PlanOut])
 def list_plans(request):
     secret_ready = bool(getattr(settings, "STRIPE_SECRET_KEY", ""))
-    ordered = (PlanTier.FREE, PlanTier.PLUS, PlanTier.UNLIMITED, PlanTier.DEDICATED)
+    ordered = (
+        PlanTier.FREE,
+        PlanTier.PLUS,
+        PlanTier.UNLIMITED,
+        PlanTier.DEALER_PRO,
+        PlanTier.DEDICATED,
+    )
     out: list[PlanOut] = []
     for tier in ordered:
         meta = PLAN_CATALOG[tier]
@@ -209,6 +242,9 @@ def list_plans(request):
             PlanOut(
                 **meta,
                 checkout_enabled=bool(secret_ready and _price_id_for_tier(tier)),
+                annual_checkout_enabled=bool(
+                    secret_ready and _price_id_for_tier(tier, BillingInterval.ANNUAL)
+                ),
             )
         )
     return out
@@ -223,6 +259,7 @@ def billing_status(request):
         price_display=ent["plan"]["price_display"],
         source=ent["source"],
         status=ent["status"],
+        billing_interval=ent["billing_interval"],
         enforce_tiers=ent["enforce_tiers"],
         max_vaults=ent["max_vaults"],
         max_items=ent["max_items"],
@@ -243,11 +280,14 @@ def billing_status(request):
 def create_checkout_session(request, payload: CheckoutIn):
     enforce_rate_limit(request, "billing_checkout", identifier=str(request.user.id))
     tier = (payload.tier or "").strip().upper()
-    if tier not in {PlanTier.PLUS, PlanTier.UNLIMITED, PlanTier.DEDICATED}:
-        raise HttpError(400, "Choose a paid plan tier: PLUS, UNLIMITED, or DEDICATED.")
+    if tier not in PAID_TIERS:
+        raise HttpError(400, "Choose a paid plan tier: PLUS, UNLIMITED, DEALER_PRO, or DEDICATED.")
+    interval = (payload.billing_interval or BillingInterval.MONTHLY).strip().lower()
+    if interval not in BillingInterval.values:
+        raise HttpError(400, "billing_interval must be 'monthly' or 'annual'.")
 
     secret_key = getattr(settings, "STRIPE_SECRET_KEY", "")
-    price_id = _price_id_for_tier(tier)
+    price_id = _price_id_for_tier(tier, interval)
     if not secret_key or not price_id:
         raise HttpError(503, "Stripe Checkout is not configured on this server.")
 
@@ -295,12 +335,14 @@ def create_checkout_session(request, payload: CheckoutIn):
                 "metadata": {
                     "user_id": str(request.user.id),
                     "tier": tier,
+                    "billing_interval": interval,
                     "requested_subdomain": cleaned_subdomain,
                 },
                 "subscription_data": {
                     "metadata": {
                         "user_id": str(request.user.id),
                         "tier": tier,
+                        "billing_interval": interval,
                     }
                 },
             }
@@ -315,7 +357,7 @@ def create_checkout_session(request, payload: CheckoutIn):
         target_id=sub.id,
         actor=request.user,
         workspace_id=getattr(getattr(request, "workspace", None), "id", None),
-        diff={"tier": tier},
+        diff={"tier": tier, "billing_interval": interval},
         request=request,
     )
     return CheckoutSessionOut(url=str(session["url"]), session_id=str(session["id"]))
@@ -446,6 +488,9 @@ def stripe_webhook(request):
             sub.stripe_tier = tier
             if sub.source != AccountSubscription.Source.ADMIN_OVERRIDE:
                 sub.tier = tier
+        meta_interval = str(meta.get("billing_interval") or "").lower()
+        if meta_interval in BillingInterval.values:
+            sub.billing_interval = meta_interval
         if obj.get("customer"):
             sub.stripe_customer_id = str(obj["customer"])
         if obj.get("subscription"):
@@ -471,7 +516,13 @@ def stripe_webhook(request):
         if items_data and isinstance(items_data[0], dict):
             price_obj = items_data[0].get("price") or {}
             price_id = str(price_obj.get("id") or "")
-        mapped_tier = _tier_for_price_id(price_id) or str(meta.get("tier") or "").upper()
+        price_match = _tier_interval_for_price_id(price_id)
+        mapped_tier = (price_match[0] if price_match else None) or str(meta.get("tier") or "").upper()
+        meta_interval = str(meta.get("billing_interval") or "").lower()
+        if price_match:
+            sub.billing_interval = price_match[1]
+        elif meta_interval in BillingInterval.values:
+            sub.billing_interval = meta_interval
         if mapped_tier in PlanTier.values:
             sub.stripe_tier = mapped_tier
             if sub.source != AccountSubscription.Source.ADMIN_OVERRIDE:
@@ -515,6 +566,7 @@ def stripe_webhook(request):
         sub.stripe_status = AccountSubscription.Status.CANCELED
         sub.stripe_subscription_id = ""
         sub.cancel_at_period_end = False
+        sub.billing_interval = BillingInterval.MONTHLY
         if sub.source != AccountSubscription.Source.ADMIN_OVERRIDE:
             sub.tier = PlanTier.FREE
             sub.source = AccountSubscription.Source.STRIPE
@@ -548,6 +600,7 @@ def stripe_webhook(request):
 _IAP_PRODUCT_TO_TIER: dict[str, str] = {
     "com.stackerstash.plus.monthly": PlanTier.PLUS,
     "com.stackerstash.unlimited.monthly": PlanTier.UNLIMITED,
+    "com.stackerstash.dealer_pro.monthly": PlanTier.DEALER_PRO,
     "com.stackerstash.dedicated.monthly": PlanTier.DEDICATED,
 }
 

@@ -191,6 +191,11 @@ class CollectionItem(models.Model):
         SOLD = "SOLD", "Sold"
         WISHLIST = "WISHLIST", "Wishlist"
 
+    class OwnershipType(models.TextChoices):
+        OWNED = "OWNED", "Owned Inventory"
+        CONSIGNED_IN = "CONSIGNED_IN", "Consigned In (Not Owned)"
+        MEMO_OUT = "MEMO_OUT", "Memo Out (On Approval)"
+
     class ValuationSource(models.TextChoices):
         MANUAL = "MANUAL", "Manual"
         SPOT_MELT = "SPOT_MELT", "Live Spot Melt"
@@ -239,6 +244,11 @@ class CollectionItem(models.Model):
     status = models.CharField(
         max_length=16, choices=Status.choices, default=Status.IN_COLLECTION
     )
+    ownership_type = models.CharField(
+        max_length=16, choices=OwnershipType.choices, default=OwnershipType.OWNED
+    )
+    # Secondhand-dealer police hold: sale / POS checkout / marketplace export blocked until this moment.
+    hold_until = models.DateTimeField(null=True, blank=True)
     title = models.CharField(max_length=200)
     country = models.CharField(max_length=100, blank=True, default="")
     year = models.CharField(max_length=32, blank=True, default="")
@@ -379,6 +389,7 @@ class CollectionItem(models.Model):
             models.Index(fields=["workspace", "taxonomy_path"]),
             models.Index(fields=["workspace", "metal_type"]),
             models.Index(fields=["workspace", "status"]),
+            models.Index(fields=["workspace", "ownership_type"]),
             models.Index(fields=["workspace", "-market_value_unit"]),
             models.Index(fields=["workspace", "-created_at"], name="cat_item_ws_created_idx"),
         ]
@@ -405,6 +416,12 @@ class CollectionItem(models.Model):
             eff_weight, eff_unit, self.purity, self.metal_type
         )
         super().save(*args, **kwargs)
+
+    @property
+    def hold_active(self) -> bool:
+        from django.utils import timezone
+
+        return self.hold_until is not None and self.hold_until > timezone.now()
 
     @property
     def total_melt_value(self) -> Decimal:
