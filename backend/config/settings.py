@@ -86,6 +86,9 @@ INSTALLED_APPS = [
     "apps.liquidity",
     "apps.grading",
     "apps.group_grading",
+    "apps.reports",
+    "apps.emergency",
+    "apps.verification",
 ]
 
 MIDDLEWARE = [
@@ -448,6 +451,10 @@ CELERY_BEAT_SCHEDULE = {
     "check-want-list-targets-every-6-hours": {
         "task": "apps.registry.tasks.check_want_list_targets_task",
         "schedule": crontab(minute=20, hour="*/6"),
+    },
+    "emergency-dead-mans-switch-hourly": {
+        "task": "apps.emergency.tasks.process_emergency_access_requests_task",
+        "schedule": crontab(minute=10),
     },
 }
 

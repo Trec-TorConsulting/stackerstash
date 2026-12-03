@@ -30,6 +30,7 @@ import { ConfirmDialog } from "../components/ConfirmDialog";
 import { GetQuotesModal } from "../components/liquidity/GetQuotesModal";
 import { RecordSaleModal } from "../components/tax/RecordSaleModal";
 import { SignedImage } from "../components/SignedImage";
+import { VerificationLabPanel } from "../components/VerificationLabPanel";
 import { useToast } from "../components/ToastProvider";
 import { useAppraisalJob } from "../hooks/useAppraisalJob";
 import { sanitizeExternalUrl } from "../lib/urlSafety";
@@ -662,6 +663,11 @@ function ItemDetailContent({
               {item.photo_verification_notes?.length
                 ? ` — ${item.photo_verification_notes[0]}`
                 : ""}
+            </div>
+          )}
+          {item.physically_verified && (
+            <div className="mt-1.5 inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-emerald-300">
+              PHYSICALLY VERIFIED
             </div>
           )}
         </div>
@@ -1892,6 +1898,13 @@ function ItemDetailContent({
           />
         )}
       </div>
+
+      <section className="mt-2" aria-label="Verification Lab">
+        <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-400 mb-2">
+          Verification
+        </h2>
+        <VerificationLabPanel itemId={item.id} physicallyVerified={item.physically_verified} />
+      </section>
 
       <ConfirmDialog
         open={confirmDeleteItem}

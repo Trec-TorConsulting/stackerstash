@@ -90,6 +90,18 @@ const SubmissionsPage = lazy(() =>
 const GroupGradingPage = lazy(() =>
   import("./pages/GroupGradingPage").then((m) => ({ default: m.GroupGradingPage }))
 );
+const InsuranceEstatePage = lazy(() =>
+  import("./pages/InsuranceEstatePage").then((m) => ({ default: m.InsuranceEstatePage }))
+);
+const EmergencyAccessPage = lazy(() =>
+  import("./pages/EmergencyAccessPage").then((m) => ({ default: m.EmergencyAccessPage }))
+);
+const VerificationLabPage = lazy(() =>
+  import("./pages/VerificationLabPage").then((m) => ({ default: m.VerificationLabPage }))
+);
+const ContainerTagRedirectPage = lazy(() =>
+  import("./pages/ContainerTagRedirectPage").then((m) => ({ default: m.ContainerTagRedirectPage }))
+);
 
 const SITE_MODE = import.meta.env.VITE_SITE_MODE || "marketing";
 
@@ -251,7 +263,7 @@ export function AppRoutes() {
             <Route path="/verify-email" element={<VerifyEmailPage />} />
             <Route path="/reset-password" element={<ResetPasswordPage />} />
             <Route path="/s/:slug" element={<PublicShowcasePage />} />
-            {["/collection", "/scan", "/containers", "/albums", "/wantlist", "/alerts", "/deals", "/submissions", "/group-grading", "/tax", "/items/*", "/settings", "/admin"].map((privatePath) => (
+            {["/collection", "/scan", "/containers", "/albums", "/wantlist", "/alerts", "/deals", "/submissions", "/group-grading", "/insurance", "/emergency", "/verification", "/tax", "/items/*", "/settings", "/admin"].map((privatePath) => (
               <Route key={privatePath} path={privatePath} element={<Navigate to="/login" replace />} />
             ))}
             <Route path="*" element={<NotFoundPage />} />
@@ -300,12 +312,16 @@ export function AppRoutes() {
         <Route path="/scan" element={<ScanAddPage />} />
         <Route path="/items/:id" element={<ItemDetailPage />} />
         <Route path="/containers" element={<ContainersPage />} />
+        <Route path="/container/:tagId" element={<ContainerTagRedirectPage />} />
         <Route path="/albums" element={<AlbumsPage />} />
         <Route path="/wantlist" element={<WantListPage />} />
         <Route path="/alerts" element={<AlertsPage />} />
         <Route path="/deals" element={<DealFinderPage />} />
         <Route path="/submissions" element={<SubmissionsPage />} />
         <Route path="/group-grading" element={<GroupGradingPage />} />
+        <Route path="/insurance" element={<InsuranceEstatePage />} />
+        <Route path="/emergency" element={<EmergencyAccessPage />} />
+        <Route path="/verification" element={<VerificationLabPage />} />
         <Route path="/tax" element={<TaxCenterPage />} />
         <Route path="/dealer" element={<DealerDeskPage plan={user.plan} />} />
         <Route path="/pos" element={<PosPage plan={user.plan} />} />
