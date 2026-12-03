@@ -84,6 +84,7 @@ INSTALLED_APPS = [
     "apps.syndication",
     "apps.developer",
     "apps.liquidity",
+    "apps.grading",
 ]
 
 MIDDLEWARE = [
