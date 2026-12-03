@@ -3,7 +3,7 @@ import { Alert, Image, TouchableOpacity } from 'react-native';
 import { render, screen, fireEvent, waitFor, act } from '@testing-library/react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { IntakeReviewScreen } from '../screens/scan/IntakeReviewScreen';
-import { GuidedScanScreen } from '../screens/scan/GuidedScanScreen';
+import { GuidedScanScreen, normalizeImage } from '../screens/scan/GuidedScanScreen';
 import { api } from '../services/api';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { manipulateAsync } from 'expo-image-manipulator';
@@ -635,6 +635,38 @@ describe('Scan Section Tests', () => {
       await waitFor(() => {
         expect(screen.getByText('STEP 2: BACK (REVERSE)')).toBeTruthy();
       });
+    });
+
+    it('normalizeImage uses a single manipulateAsync pass', async () => {
+      (manipulateAsync as jest.Mock).mockClear();
+      const out = await normalizeImage('file:///big.jpg');
+      expect(out).toContain('big.jpg');
+      expect(manipulateAsync).toHaveBeenCalledTimes(1);
+    });
+
+    it('advances to reverse immediately on shutter without waiting for Guided', async () => {
+      render(
+        <NavigationContainer>
+          <GuidedScanScreen navigation={mockNavigation} />
+        </NavigationContainer>
+      );
+
+      await waitFor(() => {
+        expect(screen.getByTestId('camera-shutter-btn')).toBeTruthy();
+        expect(screen.getByText('STEP 1: FRONT (OBVERSE)')).toBeTruthy();
+      });
+
+      await act(async () => {
+        fireEvent.press(screen.getByTestId('camera-shutter-btn'));
+      });
+
+      await waitFor(() => {
+        expect(screen.getByText('STEP 2: BACK (REVERSE)')).toBeTruthy();
+      });
+      expect(mockNavigation.navigate).not.toHaveBeenCalledWith(
+        'IntakeReview',
+        expect.anything()
+      );
     });
 
     it('seeds IntakeReview with auto-derived shapeMode after reverse capture', async () => {

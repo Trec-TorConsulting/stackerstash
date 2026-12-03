@@ -50,34 +50,46 @@ export interface StagedCapture {
   reverseUri: string | null;
 }
 
+function probeImageSize(uri: string): Promise<{ width: number; height: number } | null> {
+  return new Promise((resolve) => {
+    Image.getSize(
+      uri,
+      (width, height) => resolve({ width, height }),
+      () => resolve(null)
+    );
+  });
+}
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+/** Wait until the preview still loop releases the camera (or timeout). */
+async function waitForCameraIdle(isBusy: () => boolean, timeoutMs = 700): Promise<void> {
+  const start = Date.now();
+  while (isBusy() && Date.now() - start < timeoutMs) {
+    await sleep(40);
+  }
+}
+
 // Client-side image normalizer: bounds longest edge to max 1600px without upscaling,
 // strips EXIF via JPEG re-encode, and fails closed on error.
+// Single manipulateAsync pass — probing size first avoids a double re-encode on large stills.
 export async function normalizeImage(uri: string): Promise<string> {
-  // Single pass: re-encode (strip EXIF) and optionally downscale together.
-  // Avoids a second manipulateAsync round-trip on the shutter path.
-  const probe = await manipulateAsync(uri, [], {
+  const size = await probeImageSize(uri);
+  const actions =
+    size && Math.max(size.width, size.height) > 1600
+      ? [size.width >= size.height ? { resize: { width: 1600 } } : { resize: { height: 1600 } }]
+      : [];
+  const out = await manipulateAsync(uri, actions, {
     compress: 0.84,
     format: SaveFormat.JPEG,
   });
-  if (!probe?.uri) {
+  if (!out?.uri) {
     throw new Error('Failed to normalize image for EXIF removal');
   }
-  const w = probe.width || 0;
-  const h = probe.height || 0;
-  if (Math.max(w, h) <= 1600) {
-    registerTempFile(probe.uri);
-    return probe.uri;
-  }
-  const resizeAction = w >= h ? { resize: { width: 1600 } } : { resize: { height: 1600 } };
-  const resized = await manipulateAsync(uri, [resizeAction], {
-    compress: 0.84,
-    format: SaveFormat.JPEG,
-  });
-  if (!resized?.uri) {
-    throw new Error('Failed to resize image');
-  }
-  registerTempFile(resized.uri);
-  return resized.uri;
+  registerTempFile(out.uri);
+  return out.uri;
 }
 
 type GuidedScanScreenProps = {
@@ -126,11 +138,20 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
   const cameraRef = useRef<CameraView>(null);
   const pulseAnim = useRef(new Animated.Value(1)).current;
   const lockStateRef = useRef<GuidedLockState>(createInitialGuidedLockState());
+  /** Pauses preview stills; may be set by Guided lock before handleCapture runs. */
   const captureInFlightRef = useRef(false);
+  /** True for the full shutter/auto-snap session (prevents re-entry). */
+  const capturingSessionRef = useRef(false);
+  /** True while soft-assist / Guided preview owns takePictureAsync. */
+  const cameraBusyRef = useRef(false);
   const handleCaptureRef = useRef<() => Promise<void>>(async () => undefined);
   const shapeModeRef = useRef<ScanShapeMode>('coin');
   const stepRef = useRef(step);
   stepRef.current = step;
+  const stagedCapturesRef = useRef(stagedCaptures);
+  stagedCapturesRef.current = stagedCaptures;
+  /** Normalized obverse URI ready for IntakeReview (may lag the staged preview URI). */
+  const normalizedObverseRef = useRef<string | null>(null);
   const analyzerRef = useRef<GuidedAnalyzer | null>(null);
   const softAssistReadyRef = useRef(false);
   const onGreenSteadyRef = useRef(0);
@@ -195,9 +216,12 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
     lockStateRef.current = createInitialGuidedLockState();
     shapeModeRef.current = 'coin';
     setShapeMode('coin');
+    normalizedObverseRef.current = null;
     setStagedCaptures({ obverseUri: null, reverseUri: null });
     setAutoSnapEnabled(false);
     setIsCapturing(false);
+    captureInFlightRef.current = false;
+    capturingSessionRef.current = false;
     setErrorMessage(null);
   }, [resetToken]);
 
@@ -215,6 +239,7 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
   }, [permission, requestPermission]);
 
   // Soft-assist (always-on): green reticle + rising-edge haptic without requiring Guided autosnap.
+  // Cadence is intentionally slower than Guided preview so the shutter is rarely blocked.
   useEffect(() => {
     if (!permission?.granted || !isFocused || isCapturing || analyzerOverride) {
       if (!isFocused) {
@@ -225,22 +250,28 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
     }
 
     let cancelled = false;
-    let busy = false;
     let prevLuma: Float32Array | null = null;
     const timer = setInterval(() => {
-      if (cancelled || busy || captureInFlightRef.current || !cameraRef.current) return;
+      if (
+        cancelled ||
+        cameraBusyRef.current ||
+        captureInFlightRef.current ||
+        !cameraRef.current
+      ) {
+        return;
+      }
       // When Guided autosnap owns the still loop, soft-assist rides those samples via lockReady.
       if (autoSnapEnabled) return;
-      busy = true;
+      cameraBusyRef.current = true;
       void (async () => {
         try {
           const photo = await cameraRef.current?.takePictureAsync({
-            quality: 0.2,
+            quality: 0.15,
             base64: true,
             shutterSound: false,
             skipProcessing: true,
           });
-          if (cancelled || !photo?.base64) return;
+          if (cancelled || captureInFlightRef.current || !photo?.base64) return;
           const { readiness, metrics, luma } = analyzeJpegBase64ToSoftAssist(
             photo.base64,
             prevLuma
@@ -257,7 +288,7 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
           }
           softAssistReadyRef.current = readiness.ready;
 
-          // On-green identify: steady ready window (~400ms * 2) → downscaled still identify.
+          // On-green identify: steady ready window → downscaled still identify.
           // Never blocks shutter; optional candidate chip only.
           if (readiness.ready) {
             onGreenSteadyRef.current += 1;
@@ -267,13 +298,15 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
           if (
             onGreenSteadyRef.current >= 2 &&
             !onGreenBusyRef.current &&
-            photo.uri
+            photo.uri &&
+            !captureInFlightRef.current
           ) {
             onGreenBusyRef.current = true;
             onGreenSteadyRef.current = 0;
             void (async () => {
               try {
                 const res = await api.identifyImages([photo.uri!], 'camera');
+                if (captureInFlightRef.current) return;
                 const candidate =
                   res.candidate ||
                   (res.candidates && res.candidates[0]) ||
@@ -307,10 +340,10 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
             onGreenSteadyRef.current = 0;
           }
         } finally {
-          busy = false;
+          cameraBusyRef.current = false;
         }
       })();
-      }, 550);
+    }, 900);
 
     return () => {
       cancelled = true;
@@ -375,17 +408,26 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
 
     if (!analyzerOverride) {
       previewTimer = setInterval(() => {
-        if (cancelled || previewBusy || captureInFlightRef.current || !cameraRef.current) return;
+        if (
+          cancelled ||
+          previewBusy ||
+          cameraBusyRef.current ||
+          captureInFlightRef.current ||
+          !cameraRef.current
+        ) {
+          return;
+        }
         previewBusy = true;
+        cameraBusyRef.current = true;
         void (async () => {
           try {
             const photo = await cameraRef.current?.takePictureAsync({
-              quality: 0.2,
+              quality: 0.15,
               base64: true,
               shutterSound: false,
               skipProcessing: true,
             });
-            if (cancelled || !photo?.base64) return;
+            if (cancelled || captureInFlightRef.current || !photo?.base64) return;
             const { sample, luma, effectiveMode } = analyzeJpegBase64ToGuidedSample(
               photo.base64,
               shapeModeRef.current,
@@ -408,9 +450,10 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
             }
           } finally {
             previewBusy = false;
+            cameraBusyRef.current = false;
           }
         })();
-      }, 450);
+      }, 650);
     }
 
     return () => {
@@ -433,9 +476,11 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
   ]);
 
   const handleCapture = useCallback(async () => {
-    if (isCapturing || !permission?.granted) return;
-    setIsCapturing(true);
+    // Session ref only — captureInFlightRef may already be true from Guided auto-snap.
+    if (capturingSessionRef.current || !permission?.granted) return;
+    capturingSessionRef.current = true;
     captureInFlightRef.current = true;
+    setIsCapturing(true);
     setErrorMessage(null);
 
     try {
@@ -444,18 +489,21 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
         Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium)
       ).catch(() => undefined);
 
+      // Let an in-flight soft-assist / Guided still finish so shutter isn't queued behind it.
+      await waitForCameraIdle(() => cameraBusyRef.current, 700);
+
       let rawPhotoUri: string | null = null;
       if (cameraRef.current) {
         // skipProcessing: true — native post-processing is the main shutter lag;
         // backend ImageOps.exif_transpose + normalizeImage handle orientation/size.
-        // captureInFlightRef already stops new soft-assist/guided stills.
         const photo = await cameraRef.current.takePictureAsync({
-          quality: 0.85,
+          quality: 0.7,
           skipProcessing: true,
           shutterSound: true,
         });
         if (photo?.uri) {
           rawPhotoUri = photo.uri;
+          registerTempFile(photo.uri);
         }
       }
 
@@ -464,22 +512,56 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
         return;
       }
 
-      // Normalize photo dimension and compression
-      const normalizedUri = await normalizeImage(rawPhotoUri);
-
       void Promise.resolve(
         Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)
       ).catch(() => undefined);
 
-      if (step === 'obverse') {
-        setStagedCaptures((prev) => ({ ...prev, obverseUri: normalizedUri }));
+      const currentStep = stepRef.current;
+
+      if (currentStep === 'obverse') {
+        // Advance Front→Back immediately with the raw still; normalize in the background.
+        normalizedObverseRef.current = null;
+        setStagedCaptures((prev) => ({ ...prev, obverseUri: rawPhotoUri }));
         setStep('reverse');
         setStabilityProgress(0);
         lockStateRef.current = createInitialGuidedLockState();
         setOverlayBox(null);
         setLockReady(false);
+        setSoftAssistReady(false);
+        softAssistReadyRef.current = false;
+
+        const capturedUri = rawPhotoUri;
+        void normalizeImage(capturedUri)
+          .then((normalizedUri) => {
+            normalizedObverseRef.current = normalizedUri;
+            setStagedCaptures((prev) =>
+              prev.obverseUri === capturedUri
+                ? { ...prev, obverseUri: normalizedUri }
+                : prev
+            );
+          })
+          .catch((err) => {
+            console.warn('Obverse normalize deferred failed:', err);
+            normalizedObverseRef.current = capturedUri;
+          });
       } else {
-        const finalCaptures = { ...stagedCaptures, reverseUri: normalizedUri };
+        // Reverse → Intake: normalize reverse (and obverse if bg normalize still pending).
+        const reverseUri = await normalizeImage(rawPhotoUri);
+        let obverseUri =
+          normalizedObverseRef.current || stagedCapturesRef.current.obverseUri;
+        if (obverseUri && obverseUri !== normalizedObverseRef.current) {
+          try {
+            obverseUri = await normalizeImage(obverseUri);
+            normalizedObverseRef.current = obverseUri;
+          } catch {
+            // Keep staged URI if re-normalize fails
+          }
+        }
+
+        const finalCaptures = {
+          obverseUri: obverseUri ?? null,
+          reverseUri,
+        };
         setAutoSnapEnabled(false);
         setStabilityProgress(0);
         lockStateRef.current = createInitialGuidedLockState();
@@ -487,6 +569,7 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
         setLockReady(false);
         setStep('obverse');
         setStagedCaptures({ obverseUri: null, reverseUri: null });
+        normalizedObverseRef.current = null;
 
         navigation.navigate('IntakeReview', {
           captures: finalCaptures,
@@ -503,8 +586,9 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
     } finally {
       setIsCapturing(false);
       captureInFlightRef.current = false;
+      capturingSessionRef.current = false;
     }
-  }, [isCapturing, permission?.granted, step, stagedCaptures, navigation]);
+  }, [permission?.granted, navigation]);
 
   handleCaptureRef.current = handleCapture;
 
@@ -577,8 +661,11 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
     setStep('obverse');
     setStabilityProgress(0);
     setStagedCaptures({ obverseUri: null, reverseUri: null });
+    normalizedObverseRef.current = null;
     setAutoSnapEnabled(false);
     setIsCapturing(false);
+    captureInFlightRef.current = false;
+    capturingSessionRef.current = false;
     setErrorMessage(null);
   };
 
@@ -685,7 +772,8 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
   return (
     <View style={styles.container}>
       <StatusBar barStyle="light-content" />
-      {isFocused && (
+      {/* Keep CameraView mounted across Front↔Back; only hide when leaving the tab. */}
+      {isFocused ? (
         <CameraView
           ref={cameraRef}
           style={StyleSheet.absoluteFill}
@@ -693,9 +781,10 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({
           zoom={zoomFactor}
           facing="back"
           autofocus="on"
+          animateShutter={false}
           testID="camera-viewfinder"
         />
-      )}
+      ) : null}
 
       <SafeAreaView style={styles.overlay}>
         {/* Top Controls */}

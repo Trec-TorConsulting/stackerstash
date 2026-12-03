@@ -49,6 +49,12 @@ jest.mock('expo-image-manipulator', () => ({
   },
 }));
 
+// Image.getSize is used by normalizeImage for a single-pass resize path.
+const RNImage = require('react-native').Image;
+jest.spyOn(RNImage, 'getSize').mockImplementation((uri, success) => {
+  success(1600, 1200);
+});
+
 jest.mock('expo-image-picker', () => ({
   requestMediaLibraryPermissionsAsync: jest.fn(async () => ({
     granted: true,
