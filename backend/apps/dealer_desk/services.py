@@ -677,7 +677,11 @@ def criteria_match(criteria: dict[str, Any], item: CollectionItem) -> bool:
 class WantListMatcherService:
     """Evaluates active customer want lists against a newly scanned, bought or imported item."""
 
-    ELIGIBLE_STATUSES = (CollectionItem.Status.IN_COLLECTION, CollectionItem.Status.FOR_SALE)
+    ELIGIBLE_STATUSES = (
+        CollectionItem.Status.IN_COLLECTION,
+        CollectionItem.Status.FOR_SALE,
+        CollectionItem.Status.FOR_TRADE,
+    )
 
     @classmethod
     def match_item(cls, item: CollectionItem) -> list[dict[str, Any]]:

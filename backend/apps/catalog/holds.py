@@ -15,7 +15,9 @@ from .models import CollectionItem
 
 HOLD_PERIOD_ACTIVE = "HOLD_PERIOD_ACTIVE"
 # Status transitions that count as a sale / listing and are therefore blocked while an item is held.
-HOLD_BLOCKED_STATUSES = frozenset({CollectionItem.Status.SOLD, CollectionItem.Status.FOR_SALE})
+HOLD_BLOCKED_STATUSES = frozenset(
+    {CollectionItem.Status.SOLD, CollectionItem.Status.FOR_SALE, CollectionItem.Status.FOR_TRADE}
+)
 
 
 class HoldPeriodActive(Exception):

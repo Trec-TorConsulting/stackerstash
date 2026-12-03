@@ -1,12 +1,14 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Bell,
+  BookOpen,
   Camera,
   Check,
   Coins,
   Eye,
   EyeOff,
   FolderTree,
+  Heart,
   LayoutDashboard,
   LogOut,
   Receipt,
@@ -43,6 +45,8 @@ const BASE_NAV_ITEMS = [
   { to: "/settings", label: "Settings", icon: Settings },
   { to: "/alerts", label: "Alerts", icon: Bell },
   { to: "/tax", label: "Tax Center", icon: Receipt },
+  { to: "/albums", label: "Albums", icon: BookOpen },
+  { to: "/wantlist", label: "Want-List", icon: Heart },
 ];
 
 function PrivacyBlurToggle({ className = "" }: { className?: string }) {

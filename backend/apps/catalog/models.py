@@ -188,6 +188,7 @@ class CollectionItem(models.Model):
     class Status(models.TextChoices):
         IN_COLLECTION = "IN_COLLECTION", "In Collection"
         FOR_SALE = "FOR_SALE", "For Sale"
+        FOR_TRADE = "FOR_TRADE", "For Trade"
         SOLD = "SOLD", "Sold"
         WISHLIST = "WISHLIST", "Wishlist"
 

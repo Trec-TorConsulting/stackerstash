@@ -7,7 +7,7 @@ class Migration(migrations.Migration):
 
     dependencies = [
         ('accounts', '0016_accountsubscription_billing_interval_and_more'),
-        ('catalog', '0018_public_showcase_and_inquiry'),
+        ('catalog', '0019_alter_collectionitem_status'),
     ]
 
     operations = [

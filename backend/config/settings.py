@@ -79,6 +79,7 @@ INSTALLED_APPS = [
     "apps.alerts",
     "apps.tax",
     "apps.dealer_desk",
+    "apps.registry",
 ]
 
 MIDDLEWARE = [
@@ -412,6 +413,10 @@ CELERY_BEAT_SCHEDULE = {
     "capture-annual-tax-snapshots-jan-1-utc": {
         "task": "apps.tax.tasks.capture_annual_tax_snapshots_task",
         "schedule": crontab(minute=0, hour=0, day_of_month=1, month_of_year=1),
+    },
+    "check-want-list-targets-every-6-hours": {
+        "task": "apps.registry.tasks.check_want_list_targets_task",
+        "schedule": crontab(minute=20, hour="*/6"),
     },
 }
 
