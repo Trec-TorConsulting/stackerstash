@@ -11,6 +11,7 @@ from apps.alerts.api import alerts_router
 from apps.catalog.api import catalog_router
 from apps.catalog.showcase_api import public_showcase_router
 from apps.tax.api import tax_router
+from apps.registry.api import registry_router, wantlist_router
 from apps.valuation.api import analytics_router, valuation_router
 from apps.vision.api import vision_router
 
@@ -89,4 +90,6 @@ api.add_router("/alerts", alerts_router)
 api.add_router("/vision", vision_router)
 api.add_router("/public", public_showcase_router)
 api.add_router("/tax", tax_router)
+api.add_router("/registry", registry_router)
+api.add_router("/wantlist", wantlist_router)
 

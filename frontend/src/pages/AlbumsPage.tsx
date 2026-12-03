@@ -1,0 +1,542 @@
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { BookOpen, FlaskConical, ListPlus, Plus, RefreshCw, Trash2, X } from "lucide-react";
+import { useEffect, useState, type FormEvent } from "react";
+import { Link } from "react-router-dom";
+import { ConfirmDialog } from "../components/ConfirmDialog";
+import { Modal } from "../components/Modal";
+import { SignedImage } from "../components/SignedImage";
+import { useToast } from "../components/ToastProvider";
+import { WhatIfModal } from "../components/registry/WhatIfModal";
+import {
+  ApiError,
+  api,
+  getActiveWorkspaceId,
+  type RegistryAlbumDetail,
+  type RegistrySlot,
+  type UserWorkspace,
+} from "../lib/api";
+import { CUSTOM_SLOT_HELP, gradeBadgeText, parseCustomSlots } from "../lib/registryView";
+import { useWorkspacePermissions } from "../lib/workspaceContext";
+
+const FIELD =
+  "w-full rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-sm text-slate-100";
+
+export function AlbumsPage({ activeWorkspace }: { activeWorkspace?: UserWorkspace } = {}) {
+  const { workspace, canEdit } = useWorkspacePermissions(activeWorkspace);
+  const wsId = workspace?.id ?? getActiveWorkspaceId() ?? "default";
+  const qc = useQueryClient();
+  const toast = useToast();
+
+  const albumsKey = ["albums", wsId];
+  const albumsQuery = useQuery({ queryKey: albumsKey, queryFn: api.listAlbums });
+  const templatesQuery = useQuery({ queryKey: ["registry-templates"], queryFn: api.listRegistryTemplates });
+
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [mode, setMode] = useState<"template" | "custom">("template");
+  const [templateId, setTemplateId] = useState("");
+  const [name, setName] = useState("");
+  const [customText, setCustomText] = useState("");
+  const [formError, setFormError] = useState<string | null>(null);
+  const [upgradeNeeded, setUpgradeNeeded] = useState(false);
+  const [whatIfOpen, setWhatIfOpen] = useState(false);
+  const [pickerSlot, setPickerSlot] = useState<RegistrySlot | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+
+  const albums = albumsQuery.data ?? [];
+  const templates = templatesQuery.data ?? [];
+
+  useEffect(() => {
+    if (albums.length === 0) {
+      if (selectedId !== null) setSelectedId(null);
+    } else if (!selectedId || !albums.some((a) => a.id === selectedId)) {
+      setSelectedId(albums[0].id);
+    }
+  }, [albums, selectedId]);
+
+  const detailKey = ["album", wsId, selectedId];
+  const detailQuery = useQuery({
+    queryKey: detailKey,
+    queryFn: () => api.getAlbum(selectedId as string),
+    enabled: Boolean(selectedId),
+  });
+  const album: RegistryAlbumDetail | undefined = detailQuery.data;
+
+  function applyDetail(detail: RegistryAlbumDetail) {
+    qc.setQueryData(["album", wsId, detail.id], detail);
+    qc.invalidateQueries({ queryKey: albumsKey });
+  }
+
+  const createAlbum = useMutation({
+    mutationFn: api.createAlbum,
+    onSuccess: (detail) => {
+      setFormError(null);
+      setUpgradeNeeded(false);
+      setName("");
+      setCustomText("");
+      applyDetail(detail);
+      setSelectedId(detail.id);
+      toast.success(`Album "${detail.name}" created.`);
+    },
+    onError: (err: Error) => {
+      setFormError(err.message || "Failed to create album.");
+      setUpgradeNeeded(err instanceof ApiError && err.status === 402);
+    },
+  });
+
+  const autoMatch = useMutation({
+    mutationFn: (id: string) => api.autoMatchAlbum(id),
+    onSuccess: (detail) => {
+      applyDetail(detail);
+      toast.success("Auto-match complete.");
+    },
+    onError: (err: Error) => toast.error(err.message || "Auto-match failed."),
+  });
+
+  const removeAlbum = useMutation({
+    mutationFn: (id: string) => api.deleteAlbum(id),
+    onSuccess: () => {
+      setConfirmDelete(false);
+      setSelectedId(null);
+      qc.invalidateQueries({ queryKey: albumsKey });
+      toast.info("Album deleted.");
+    },
+    onError: (err: Error) => {
+      setConfirmDelete(false);
+      toast.error(err.message || "Failed to delete album.");
+    },
+  });
+
+  const assignSlot = useMutation({
+    mutationFn: ({ position, itemId }: { position: number; itemId: string | null }) =>
+      api.assignAlbumSlot(selectedId as string, position, itemId),
+    onSuccess: (detail) => {
+      setPickerSlot(null);
+      applyDetail(detail);
+    },
+    onError: (err: Error) => toast.error(err.message || "Failed to update slot."),
+  });
+
+  const addMissing = useMutation({
+    mutationFn: (id: string) => api.addMissingSlotsToWantList(id),
+    onSuccess: (res) => {
+      qc.invalidateQueries({ queryKey: ["want-items"] });
+      toast.success(
+        res.created > 0
+          ? `Added ${res.created} missing slot${res.created === 1 ? "" : "s"} to your Want-List.`
+          : "Every missing slot is already on your Want-List."
+      );
+    },
+    onError: (err: Error) => toast.error(err.message || "Failed to add missing slots."),
+  });
+
+  function handleCreate(e: FormEvent) {
+    e.preventDefault();
+    setFormError(null);
+    if (mode === "template") {
+      if (!templateId) {
+        setFormError("Choose a template.");
+        return;
+      }
+      createAlbum.mutate({ template_id: templateId, name: name.trim() || undefined });
+      return;
+    }
+    if (!name.trim()) {
+      setFormError("Give your custom set a name.");
+      return;
+    }
+    const { slots, errors } = parseCustomSlots(customText);
+    if (errors.length > 0) {
+      setFormError(errors[0]);
+      return;
+    }
+    if (slots.length === 0) {
+      setFormError("Add at least one slot.");
+      return;
+    }
+    createAlbum.mutate({ name: name.trim(), custom_slots: slots });
+  }
+
+  const summary = album?.summary;
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-2xl font-bold tracking-tight flex items-center gap-2">
+          <BookOpen className="h-6 w-6 text-amber-400" /> Albums &amp; Registry
+        </h1>
+        <p className="text-sm text-slate-400">
+          Track set completion across PCGS, NGC, CACG, ANACS, PMG, PSA, BGS, CGC and raw holdings without moving anything
+          out of your containers.
+        </p>
+      </div>
+
+      {canEdit && (
+        <form
+          onSubmit={handleCreate}
+          aria-label="Create album"
+          className="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-3"
+        >
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Album source">
+            {(["template", "custom"] as const).map((m) => (
+              <button
+                key={m}
+                type="button"
+                aria-pressed={mode === m}
+                onClick={() => setMode(m)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold border ${
+                  mode === m
+                    ? "bg-amber-500/15 text-amber-300 border-amber-500/30"
+                    : "border-slate-700 text-slate-400 hover:text-slate-100"
+                }`}
+              >
+                {m === "template" ? "From template" : "Custom Set Builder"}
+              </button>
+            ))}
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            {mode === "template" && (
+              <label className="text-xs text-slate-400 space-y-1">
+                <span>Template</span>
+                <select aria-label="Template" value={templateId} onChange={(e) => setTemplateId(e.target.value)} className={FIELD}>
+                  <option value="">Select a template…</option>
+                  {templates.map((t) => (
+                    <option key={t.id} value={t.id}>
+                      {t.name} ({t.slot_count} slots)
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+            <label className="text-xs text-slate-400 space-y-1">
+              <span>{mode === "template" ? "Album name (optional)" : "Set name"}</span>
+              <input aria-label="Album name" value={name} onChange={(e) => setName(e.target.value)} className={FIELD} />
+            </label>
+          </div>
+          {mode === "custom" && (
+            <label className="block text-xs text-slate-400 space-y-1">
+              <span>Slots — {CUSTOM_SLOT_HELP}</span>
+              <textarea
+                aria-label="Custom slots"
+                value={customText}
+                onChange={(e) => setCustomText(e.target.value)}
+                rows={5}
+                placeholder={"1893-S Morgan, 1893, S, dollar, morgan, 1.5\n1895-O Morgan, 1895, O, dollar, morgan"}
+                className={`${FIELD} font-mono`}
+              />
+            </label>
+          )}
+          {formError && (
+            <div
+              role="alert"
+              className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm flex flex-wrap items-center justify-between gap-2"
+            >
+              <span>{formError}</span>
+              {upgradeNeeded && (
+                <Link to="/settings#billing" className="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs">
+                  Upgrade Plan
+                </Link>
+              )}
+            </div>
+          )}
+          <div className="flex justify-end">
+            <button
+              type="submit"
+              disabled={createAlbum.isPending}
+              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-50 text-slate-950 text-sm font-semibold"
+            >
+              <Plus className="h-4 w-4" />
+              {createAlbum.isPending ? "Creating…" : "Create album"}
+            </button>
+          </div>
+        </form>
+      )}
+
+      {albumsQuery.isLoading ? (
+        <p className="text-sm text-slate-500">Loading albums…</p>
+      ) : albumsQuery.isError ? (
+        <p role="alert" className="text-sm text-rose-300">
+          Unable to load albums.
+        </p>
+      ) : albums.length === 0 ? (
+        <p className="text-sm text-slate-500">No albums yet. Create one from a template or build a custom set.</p>
+      ) : (
+        <>
+          <div role="tablist" aria-label="Albums" className="flex flex-wrap gap-2">
+            {albums.map((a) => (
+              <button
+                key={a.id}
+                role="tab"
+                aria-selected={a.id === selectedId}
+                onClick={() => setSelectedId(a.id)}
+                className={`px-3 py-2 rounded-xl text-sm border ${
+                  a.id === selectedId
+                    ? "bg-amber-500/15 text-amber-300 border-amber-500/30"
+                    : "bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-600"
+                }`}
+              >
+                {a.name}
+                <span className="ml-2 text-xs text-slate-400">{a.summary.completion_pct.toFixed(0)}%</span>
+              </button>
+            ))}
+          </div>
+
+          {detailQuery.isLoading && <p className="text-sm text-slate-500">Loading album…</p>}
+          {detailQuery.isError && (
+            <p role="alert" className="text-sm text-rose-300">
+              Unable to load this album.
+            </p>
+          )}
+
+          {album && summary && (
+            <section aria-label={`${album.name} album`} className="space-y-4">
+              <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
+                <Stat label="Completion" value={`${summary.completion_pct.toFixed(1)}%`} testId="stat-completion" />
+                <Stat label="Owned / Missing" value={`${summary.owned_slots} / ${summary.missing_slots}`} testId="stat-owned" />
+                <Stat label="Average grade" value={summary.average_grade.toFixed(2)} testId="stat-average" />
+                <Stat label="Cross-Slab Score" value={summary.total_score.toFixed(2)} testId="stat-score" />
+                <Stat
+                  label="Graders"
+                  value={
+                    Object.entries(summary.grading_services)
+                      .map(([svc, n]) => `${svc === "NONE" ? "Raw" : svc} ${n}`)
+                      .join(" · ") || "—"
+                  }
+                  testId="stat-graders"
+                />
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                {canEdit && (
+                  <button
+                    type="button"
+                    onClick={() => autoMatch.mutate(album.id)}
+                    disabled={autoMatch.isPending}
+                    className="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-amber-500/40 text-sm font-semibold disabled:opacity-50"
+                  >
+                    <RefreshCw className="h-4 w-4 text-amber-400" /> Auto-match vault
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setWhatIfOpen(true)}
+                  className="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-amber-500/40 text-sm font-semibold"
+                >
+                  <FlaskConical className="h-4 w-4 text-amber-400" /> What If?
+                </button>
+                {canEdit && (
+                  <button
+                    type="button"
+                    onClick={() => addMissing.mutate(album.id)}
+                    disabled={addMissing.isPending || summary.missing_slots === 0}
+                    className="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-amber-500/40 text-sm font-semibold disabled:opacity-50"
+                  >
+                    <ListPlus className="h-4 w-4 text-amber-400" /> Add Missing Slots to Want-List
+                  </button>
+                )}
+                {canEdit && (
+                  <button
+                    type="button"
+                    onClick={() => setConfirmDelete(true)}
+                    aria-label={`Delete album ${album.name}`}
+                    className="ml-auto p-2 rounded-lg text-rose-400 hover:bg-rose-500/10"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                )}
+              </div>
+
+              <ul
+                aria-label="Album slots"
+                className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5"
+              >
+                {album.slots.map((slot) => (
+                  <SlotCell
+                    key={slot.position}
+                    slot={slot}
+                    interactive={canEdit}
+                    onSelect={() => setPickerSlot(slot)}
+                  />
+                ))}
+              </ul>
+
+              <WhatIfModal open={whatIfOpen} album={album} onClose={() => setWhatIfOpen(false)} />
+              <ConfirmDialog
+                open={confirmDelete}
+                title="Delete album?"
+                description={`"${album.name}" and its slot assignments will be removed. Your vault items are not affected.`}
+                confirmLabel="Delete album"
+                isPending={removeAlbum.isPending}
+                onConfirm={() => removeAlbum.mutate(album.id)}
+                onCancel={() => setConfirmDelete(false)}
+              />
+              {pickerSlot && (
+                <SlotPicker
+                  albumId={album.id}
+                  slot={pickerSlot}
+                  pending={assignSlot.isPending}
+                  onClose={() => setPickerSlot(null)}
+                  onAssign={(itemId) => assignSlot.mutate({ position: pickerSlot.position, itemId })}
+                />
+              )}
+            </section>
+          )}
+        </>
+      )}
+    </div>
+  );
+}
+
+function Stat({ label, value, testId }: { label: string; value: string; testId: string }) {
+  return (
+    <div className="p-3 rounded-xl bg-slate-900 border border-slate-800">
+      <div className="text-xs text-slate-400">{label}</div>
+      <div className="text-lg font-semibold font-mono text-slate-100" data-testid={testId}>
+        {value}
+      </div>
+    </div>
+  );
+}
+
+function SlotCell({
+  slot,
+  interactive,
+  onSelect,
+}: {
+  slot: RegistrySlot;
+  interactive: boolean;
+  onSelect: () => void;
+}) {
+  const owned = slot.status === "OWNED" && slot.item;
+  const body = (
+    <>
+      <div className="aspect-square w-full rounded-lg overflow-hidden bg-slate-950 flex items-center justify-center">
+        {owned ? (
+          <SignedImage
+            src={slot.item?.thumbnail_url}
+            alt={slot.item?.title || slot.label}
+            className="h-full w-full object-cover"
+            fallbackClassName="flex h-full w-full flex-col items-center justify-center text-[10px] text-slate-500"
+          />
+        ) : (
+          <span className="text-[11px] text-slate-600">Missing</span>
+        )}
+      </div>
+      <div className="mt-1.5 text-xs font-medium truncate" title={slot.label}>
+        {slot.label}
+        {slot.is_key_date && <span className="ml-1 text-amber-400" title="Key date">★</span>}
+      </div>
+      {owned && slot.item ? (
+        <div className="mt-1 flex flex-wrap items-center gap-1 text-[10px]">
+          <span
+            className={`px-1.5 py-0.5 rounded border ${
+              slot.item.is_slab
+                ? "bg-sky-500/15 text-sky-300 border-sky-500/30"
+                : "bg-slate-800 text-slate-300 border-slate-700"
+            }`}
+          >
+            {gradeBadgeText(slot.item)}
+          </span>
+          <span className="text-slate-500">{slot.item.is_slab ? "Slab" : "Raw"}</span>
+          {slot.score_label === "Raw Est." && <span className="text-slate-500">Raw Est.</span>}
+          {slot.item.badges.filter((b) => b !== "RAW").map((b) => (
+            <span key={b} className="px-1 rounded bg-emerald-500/15 text-emerald-300">
+              {b}
+            </span>
+          ))}
+          {slot.manual_override && <span className="text-amber-300">pinned</span>}
+        </div>
+      ) : (
+        <div className="mt-1 text-[10px] text-slate-600">Not owned</div>
+      )}
+    </>
+  );
+  const classes = `block w-full text-left p-2 rounded-xl border ${
+    owned
+      ? "bg-slate-900 border-slate-700"
+      : "bg-slate-950/40 border-dashed border-slate-800 opacity-60 grayscale"
+  }`;
+  return (
+    <li data-testid={`slot-${slot.position}`} data-status={slot.status}>
+      {interactive ? (
+        <button
+          type="button"
+          onClick={onSelect}
+          aria-label={`${owned ? "Change" : "Assign"} slot ${slot.label}`}
+          className={`${classes} hover:border-amber-500/40`}
+        >
+          {body}
+        </button>
+      ) : (
+        <div className={classes}>{body}</div>
+      )}
+    </li>
+  );
+}
+
+function SlotPicker({
+  albumId,
+  slot,
+  pending,
+  onClose,
+  onAssign,
+}: {
+  albumId: string;
+  slot: RegistrySlot;
+  pending: boolean;
+  onClose: () => void;
+  onAssign: (itemId: string | null) => void;
+}) {
+  const candidates = useQuery({
+    queryKey: ["slot-candidates", albumId, slot.position],
+    queryFn: () => api.listSlotCandidates(albumId, slot.position),
+  });
+  return (
+    <Modal
+      open
+      onClose={onClose}
+      ariaLabel={`Assign ${slot.label}`}
+      panelClassName="w-full max-w-lg max-h-[85vh] overflow-y-auto rounded-2xl bg-slate-900 border border-slate-800 p-5 shadow-2xl space-y-3"
+    >
+      <div className="flex items-start justify-between gap-2">
+        <h2 className="text-lg font-semibold">{slot.label}</h2>
+        <button type="button" onClick={onClose} aria-label="Close slot picker" className="p-1.5 rounded-lg text-slate-400 hover:bg-slate-800">
+          <X className="h-4 w-4" />
+        </button>
+      </div>
+      {candidates.isLoading ? (
+        <p className="text-sm text-slate-500">Finding matching items…</p>
+      ) : (candidates.data ?? []).length === 0 ? (
+        <p className="text-sm text-slate-500">No matching vault items for this slot.</p>
+      ) : (
+        <ul className="space-y-2">
+          {(candidates.data ?? []).map((c) => (
+            <li key={c.item.id} className="flex items-center justify-between gap-3 p-2 rounded-xl bg-slate-950 border border-slate-800">
+              <div className="min-w-0">
+                <div className="text-sm text-slate-100 truncate">{c.item.title}</div>
+                <div className="text-xs text-slate-400">{gradeBadgeText(c.item)}</div>
+              </div>
+              <button
+                type="button"
+                disabled={pending}
+                onClick={() => onAssign(c.item.id)}
+                className="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 disabled:opacity-50 text-slate-950 text-xs font-semibold"
+              >
+                Use this
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {slot.status === "OWNED" && (
+        <button
+          type="button"
+          disabled={pending}
+          onClick={() => onAssign(null)}
+          className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-100"
+        >
+          Clear slot
+        </button>
+      )}
+    </Modal>
+  );
+}
