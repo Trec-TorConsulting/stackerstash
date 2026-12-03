@@ -16,6 +16,7 @@ from apps.pos.api import pos_router
 from apps.registry.api import registry_router, wantlist_router
 from apps.developer.api import developer_router, integrations_router, public_items_router
 from apps.grading.api import grading_router
+from apps.group_grading.api import group_grading_router
 from apps.liquidity.api import liquidity_router
 from apps.syndication.api import syndication_router
 from apps.tax.api import tax_router
@@ -133,4 +134,5 @@ api.add_router("/wantlist", wantlist_router)
 api.add_router("/syndication", syndication_router)
 api.add_router("/liquidity", liquidity_router)
 api.add_router("/grading", grading_router)
+api.add_router("/group-grading", group_grading_router)
 
