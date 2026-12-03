@@ -77,6 +77,7 @@ INSTALLED_APPS = [
     "apps.valuation",
     "apps.vision",
     "apps.alerts",
+    "apps.tax",
 ]
 
 MIDDLEWARE = [
@@ -387,6 +388,10 @@ CELERY_BEAT_SCHEDULE = {
     "sync-hourly-market-baselines": {
         "task": "apps.catalog.tasks.sync_hourly_market_baselines_task",
         "schedule": crontab(minute=5),
+    },
+    "capture-annual-tax-snapshots-jan-1-utc": {
+        "task": "apps.tax.tasks.capture_annual_tax_snapshots_task",
+        "schedule": crontab(minute=0, hour=0, day_of_month=1, month_of_year=1),
     },
 }
 

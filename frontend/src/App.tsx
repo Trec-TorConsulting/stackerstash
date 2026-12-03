@@ -63,6 +63,9 @@ const SettingsPage = lazy(() =>
 const SpecificationsPage = lazy(() =>
   import("./pages/SpecificationsPage").then((m) => ({ default: m.SpecificationsPage }))
 );
+const TaxCenterPage = lazy(() =>
+  import("./pages/TaxCenterPage").then((m) => ({ default: m.TaxCenterPage }))
+);
 
 const SITE_MODE = import.meta.env.VITE_SITE_MODE || "marketing";
 
@@ -222,7 +225,7 @@ export function AppRoutes() {
             <Route path="/verify-email" element={<VerifyEmailPage />} />
             <Route path="/reset-password" element={<ResetPasswordPage />} />
             <Route path="/s/:slug" element={<PublicShowcasePage />} />
-            {["/collection", "/scan", "/containers", "/alerts", "/items/*", "/settings", "/admin"].map((privatePath) => (
+            {["/collection", "/scan", "/containers", "/alerts", "/tax", "/items/*", "/settings", "/admin"].map((privatePath) => (
               <Route key={privatePath} path={privatePath} element={<Navigate to="/login" replace />} />
             ))}
             <Route path="*" element={<NotFoundPage />} />
@@ -270,6 +273,7 @@ export function AppRoutes() {
         <Route path="/items/:id" element={<ItemDetailPage />} />
         <Route path="/containers" element={<ContainersPage />} />
         <Route path="/alerts" element={<AlertsPage />} />
+        <Route path="/tax" element={<TaxCenterPage />} />
         <Route
           path="/settings"
           element={

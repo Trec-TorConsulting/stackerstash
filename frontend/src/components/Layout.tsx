@@ -9,6 +9,7 @@ import {
   FolderTree,
   LayoutDashboard,
   LogOut,
+  Receipt,
   Settings,
   ShieldCheck,
   Users,
@@ -41,6 +42,7 @@ const BASE_NAV_ITEMS = [
   { to: "/containers", label: "Containers", icon: FolderTree },
   { to: "/settings", label: "Settings", icon: Settings },
   { to: "/alerts", label: "Alerts", icon: Bell },
+  { to: "/tax", label: "Tax Center", icon: Receipt },
 ];
 
 function PrivacyBlurToggle({ className = "" }: { className?: string }) {

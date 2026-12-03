@@ -11,6 +11,7 @@ import {
   Lock,
   Maximize2,
   Pencil,
+  Receipt,
   RotateCw,
   Sparkles,
   Star,
@@ -26,6 +27,7 @@ import { useEffect, useId, useState } from "react";
 import { Modal } from "../components/Modal";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { ConfirmDialog } from "../components/ConfirmDialog";
+import { RecordSaleModal } from "../components/tax/RecordSaleModal";
 import { SignedImage } from "../components/SignedImage";
 import { useToast } from "../components/ToastProvider";
 import { useAppraisalJob } from "../hooks/useAppraisalJob";
@@ -119,6 +121,7 @@ function ItemDetailContent({
   const [activePhotoId, setActivePhotoId] = useState<string | null>(null);
   const [uploadLabel, setUploadLabel] = useState("AUTO");
   const [confirmDeleteItem, setConfirmDeleteItem] = useState(false);
+  const [isSaleOpen, setIsSaleOpen] = useState(false);
   const [pendingDeletePhoto, setPendingDeletePhoto] = useState<ItemPhoto | null>(null);
   const [isRotating, setIsRotating] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
@@ -687,6 +690,18 @@ function ItemDetailContent({
                 <Copy className="h-4 w-4" />
                 {duplicateMut.isPending ? "Duplicating..." : "Duplicate Item"}
               </button>
+              {item.status !== "SOLD" && item.status !== "WISHLIST" && (
+                <button
+                  type="button"
+                  disabled={!isOnline}
+                  onClick={() => setIsSaleOpen(true)}
+                  title={!isOnline ? "Unavailable while offline" : "Record a full or partial sale (tax lots)"}
+                  className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-amber-500/40 text-slate-200 text-sm font-medium transition disabled:opacity-50"
+                >
+                  <Receipt className="h-4 w-4 text-amber-400" />
+                  Record Sale
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => setConfirmDeleteItem(true)}
@@ -1888,6 +1903,14 @@ function ItemDetailContent({
           }
         }}
       />
+
+      {isSaleOpen && (
+        <RecordSaleModal
+          open={isSaleOpen}
+          onClose={() => setIsSaleOpen(false)}
+          item={{ id: item.id, title: item.title, quantity: item.quantity }}
+        />
+      )}
 
       {isLightboxOpen && (() => {
         const currentPhoto = item.photos[lightboxIndex] || item.photos[0];

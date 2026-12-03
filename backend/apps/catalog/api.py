@@ -2,7 +2,6 @@ import csv
 import io
 import json
 import logging
-import re
 from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
 from typing import Any
@@ -24,6 +23,7 @@ from apps.accounts.models import (
     get_remaining_active_item_slots,
 )
 from apps.valuation.valuation_math import liquidation_value_unit, quantize_money
+from config.csv_safety import csv_safe_cell
 from config.media_signing import build_signed_media_url
 
 from .image_processing import (
@@ -59,23 +59,7 @@ catalog_router = Router(tags=["Catalog"], auth=WorkspaceAuth())
 catalog_router.add_router("/reference", reference_router)
 catalog_router.add_router("/showcases", showcase_router)
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
-_SIGNED_DECIMAL_RE = re.compile(r"^[+-]?(?:\d+\.?\d*|\.\d+)$")
-_CSV_FORMULA_PREFIXES = ("=", "+", "-", "@", "\t", "\r")
-
-
-def _csv_safe_cell(value: Any) -> Any:
-    """Neutralize CSV formula injection payloads while keeping signed numbers intact."""
-    if value is None:
-        return ""
-    if isinstance(value, (int, float)) and not isinstance(value, bool):
-        return value
-    text = str(value)
-    stripped = text.lstrip(" \t\r\n")
-    if text.startswith(_CSV_FORMULA_PREFIXES) or text.startswith("\n") or stripped.startswith(_CSV_FORMULA_PREFIXES):
-        if stripped and stripped[0] in {"+", "-"} and _SIGNED_DECIMAL_RE.match(stripped):
-            return text
-        return f"'{text}"
-    return text
+_csv_safe_cell = csv_safe_cell
 
 
 # ---------------------------------------------------------------------------
