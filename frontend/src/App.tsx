@@ -30,6 +30,12 @@ const WantListPage = lazy(() =>
 const DealerDeskPage = lazy(() =>
   import("./pages/DealerDeskPage").then((m) => ({ default: m.DealerDeskPage }))
 );
+const PosPage = lazy(() =>
+  import("./pages/PosPage").then((m) => ({ default: m.PosPage }))
+);
+const TvBoardPage = lazy(() =>
+  import("./pages/TvBoardPage").then((m) => ({ default: m.TvBoardPage }))
+);
 const AlertsPage = lazy(() =>
   import("./pages/AlertsPage").then((m) => ({ default: m.AlertsPage }))
 );
@@ -231,6 +237,8 @@ export function AppRoutes() {
               path="/invite/:token"
               element={<InviteAcceptPage currentUser={null} />}
             />
+            <Route path="/tv-board" element={<TvBoardPage />} />
+            <Route path="/tv-board/:token" element={<TvBoardPage />} />
             <Route path="/verify-email" element={<VerifyEmailPage />} />
             <Route path="/reset-password" element={<ResetPasswordPage />} />
             <Route path="/s/:slug" element={<PublicShowcasePage />} />
@@ -267,6 +275,8 @@ export function AppRoutes() {
         <Route path="/verify-email" element={<VerifyEmailPage />} />
         <Route path="/reset-password" element={<ResetPasswordPage />} />
         <Route path="/s/:slug" element={<PublicShowcasePage />} />
+        <Route path="/tv-board" element={<TvBoardPage />} />
+        <Route path="/tv-board/:token" element={<TvBoardPage />} />
       <Route
         element={
           <Layout
@@ -286,6 +296,7 @@ export function AppRoutes() {
         <Route path="/alerts" element={<AlertsPage />} />
         <Route path="/tax" element={<TaxCenterPage />} />
         <Route path="/dealer" element={<DealerDeskPage plan={user.plan} />} />
+        <Route path="/pos" element={<PosPage plan={user.plan} />} />
         <Route
           path="/settings"
           element={

@@ -79,6 +79,7 @@ INSTALLED_APPS = [
     "apps.alerts",
     "apps.tax",
     "apps.dealer_desk",
+    "apps.pos",
     "apps.registry",
 ]
 

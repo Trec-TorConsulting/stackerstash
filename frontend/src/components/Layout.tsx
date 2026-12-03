@@ -15,6 +15,7 @@ import {
   Receipt,
   Settings,
   ShieldCheck,
+  ShoppingCart,
   Users,
   X,
 } from "lucide-react";
@@ -90,7 +91,11 @@ function LayoutShell({ user, onLogout, onSwitchWorkspace }: LayoutProps) {
     (item) => !item.requiresEdit || canEdit
   );
   const withDealer = user.plan?.dealer_suite
-    ? [...visibleBase, { to: "/dealer", label: "Dealer Desk", icon: Briefcase }]
+    ? [
+        ...visibleBase,
+        { to: "/dealer", label: "Dealer Desk", icon: Briefcase },
+        { to: "/pos", label: "POS", icon: ShoppingCart },
+      ]
     : visibleBase;
   const navItems = isGlobalAdmin
     ? [...withDealer, { to: "/admin", label: "Admin", icon: ShieldCheck }]

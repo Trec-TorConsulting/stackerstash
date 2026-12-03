@@ -777,6 +777,17 @@ def create_buy_ticket(request, payload: BuyTicketIn):
         diff={"total_payout": str(ticket.total_payout), "lines": len(payload.lines), "hold_days": ticket.hold_days},
         request=request,
     )
+    if request.headers.get("X-Staff-Token"):
+        from apps.pos.staff import log_staff_action, staff_from_request
+
+        log_staff_action(
+            workspace,
+            staff_from_request(request),
+            action="buy_desk.ticket_created",
+            target_id=ticket.id,
+            before=None,
+            after={"total_payout": str(ticket.total_payout), "lines": len(payload.lines)},
+        )
     ticket = BuyTicket.objects.select_related("customer").prefetch_related("lines").get(pk=ticket.pk)
     return Status(201, _ticket_out(ticket, matches))
 
