@@ -69,3 +69,45 @@ The system SHALL persist market-value locks via `ItemPatch.lock_market_value`, s
 #### Scenario: Lot-total cost basis label and appraisal polling backoff
 - **WHEN** a user edits cost basis on a multi-unit lot or polls an active appraisal job
 - **THEN** the form displays `"Purchase Price / Total Cost Basis ($)"` with per-unit math, and appraisal polling uses exponential backoff, pauses in background/offline states, validates `job.item_id === id`, and invalidates `["items"]` on completion
+
+### Requirement: Multi-currency spot and vault valuation
+The system SHALL fetch and cache FX rates for at least 15 currencies (`USD`, `CAD`, `EUR`, `GBP`, `AUD`, `CHF`, `JPY`, `SGD`, `MXN`, `NZD`, `HKD`, `NOK`, `SEK`, `INR`, `ZAR`) and convert live spot prices, melt values, market values, and portfolio totals into the user's selected display currency.
+
+#### Scenario: Switching dashboard display currency to CAD or EUR
+- **WHEN** a user selects `EUR` in the Dashboard currency selector
+- **THEN** the system converts all 5-metal spot prices, item valuations, and portfolio totals using the latest cached `USD/EUR` rate and displays the `EUR` symbol
+
+### Requirement: Retail replacement vs. wholesale liquidation bid toggle
+The system SHALL provide a portfolio and item valuation mode toggle between `RETAIL` (replacement/fair market value) and `LIQUIDATION` (immediate wholesale buyback bid computed from live melt or FMV adjusted by configurable category/metal buyback spreads).
+
+#### Scenario: Toggling Dashboard to Wholesale Liquidation Bid mode
+- **WHEN** a user switches the valuation toggle from `RETAIL` to `LIQUIDATION`
+- **THEN** the system recalculates displayed item and portfolio values using configured buyback spreads (e.g., `-2%` of spot for generic silver) and labels totals as Liquidation Bid
+
+### Requirement: Constitutional and junk silver face-value calculator
+The system SHALL provide a Constitutional Silver calculator and intake preset that converts face value (`$FV`) for 90% US circulated (`0.715 ozt/$1`), 90% uncirculated (`0.7234 ozt/$1`), 40% Kennedy (`0.295 ozt/$1`), 35% War Nickel (`0.05626 ozt/$1`), and 80% Canadian (`0.60 ozt/$1`) into fine troy ounces and live `X × Face` melt multiples.
+
+#### Scenario: Calculating $50 face value of circulated 90% US quarters
+- **WHEN** a user enters `50.00` face value with preset `US 90% Circulated`
+- **THEN** the calculator computes `35.75` fine troy ounces of silver, displays the live `X × Face` multiplier, and pre-fills the item intake form on save
+
+### Requirement: Automated daily vault valuation snapshots
+The system SHALL record an idempotent daily `VaultValuationSnapshot` per workspace via a scheduled background task, storing `total_market_value`, `total_melt_value`, `total_cost_basis`, `numismatic_premium_value`, `gsr`, and per-metal fine ounces and cost basis.
+
+#### Scenario: Daily snapshot job records vault state without duplicates
+- **WHEN** the daily snapshot Celery Beat task runs twice on the same UTC date for Vault A
+- **THEN** the system upserts a single `VaultValuationSnapshot` row for `(Vault A, today)` with accurate rolled-up totals
+
+### Requirement: Historical equity curve, DCA, and Melt-vs-Premium charts
+The system SHALL expose `GET /api/v1/valuation/history?range=1M|3M|1Y|ALL` and render interactive Dashboard charts comparing Total Stack Value against Cumulative Cost Basis (DCA), Pure Melt vs. Collector Premium over time, and weighted average cost/ozt by metal.
+
+#### Scenario: Viewing 1Y portfolio equity curve vs. DCA cost basis
+- **WHEN** a Plus-tier user selects `1Y` on the Dashboard Portfolio History chart
+- **THEN** the UI renders the time-series curve of Total Market Value, Cumulative Cost Basis, and Melt Value with interactive hover tooltips
+
+### Requirement: Target metal allocation and GSR rebalancing calculator
+The system SHALL allow users to configure target allocation percentages across metals and numismatics (`GOLD`, `SILVER`, `PLATINUM`, `PALLADIUM`, `COPPER`, `NUMISMATIC`), display current dollar and ounce drift, and simulate GSR metal swaps accounting for dealer buy/sell spreads.
+
+#### Scenario: Simulating a silver-to-gold GSR swap with dealer spreads
+- **WHEN** a user with 60% Silver / 25% Gold sets a target of 50% Gold / 40% Silver and simulates swapping 500 ozt Silver to Gold at a 3% spread
+- **THEN** the system calculates exact drift, recommended ounces to rebalance, and net Gold ounces received after spread

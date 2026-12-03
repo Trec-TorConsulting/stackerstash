@@ -143,3 +143,10 @@ The system SHALL decompose `SettingsPage` into modular tab sections with loading
 #### Scenario: Dashboard avoids mount and background spot-refresh storms
 - **WHEN** `DashboardPage` mounts, the browser tab is hidden, or the device is offline
 - **THEN** the client does not fire `POST /valuation/spots/refresh` automatically, polls `GET /analytics/summary` only while visible and online, and displays `realized_pnl` and accurate P&L direction
+
+### Requirement: One-tap Coin-Show Privacy Blur mode
+The frontend SHALL provide a one-tap Privacy Blur toggle in the persistent app header that masks total portfolio value, cost basis, unrealized/realized P&L, and container `location_notes` across Dashboard, Collection, Containers, and Item Detail while keeping item specs and cert lookups usable.
+
+#### Scenario: Enabling Privacy Blur at a coin show
+- **WHEN** a user clicks the Privacy Blur toggle in the header
+- **THEN** all aggregate dollar balances, purchase prices, P&L figures, and container location notes immediately mask to `••••••` / `Hidden` and persist across route navigation until toggled off
