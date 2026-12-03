@@ -12,7 +12,7 @@ class Migration(migrations.Migration):
 
     dependencies = [
         ('accounts', '0016_accountsubscription_billing_interval_and_more'),
-        ('catalog', '0019_collectionitem_hold_until_and_more'),
+        ('catalog', '0020_collectionitem_hold_until_and_more'),
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
     ]
 

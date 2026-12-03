@@ -557,12 +557,8 @@ def expiring_certificates(workspace: Workspace, *, today: date | None = None) ->
     qs = ResaleCertificate.objects.filter(
         workspace=workspace, expires_at__isnull=False, expires_at__lte=today + timedelta(days=window)
     ).select_related("customer")
-    out = []
-    for cert in qs:
-        code = certificate_alert(cert, today=today)
-        if code:
-            out.append((cert, code))
-    return out
+    # The queryset window mirrors `certificate_alert`, so every row yields an alert code.
+    return [(cert, certificate_alert(cert, today=today) or EXEMPT_CERT_EXPIRING) for cert in qs]
 
 
 # ---------------------------------------------------------------------------

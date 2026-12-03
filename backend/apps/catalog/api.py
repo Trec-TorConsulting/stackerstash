@@ -26,13 +26,13 @@ from apps.valuation.valuation_math import liquidation_value_unit, quantize_money
 from config.csv_safety import csv_safe_cell
 from config.media_signing import build_signed_media_url
 
+from .holds import HOLD_BLOCKED_STATUSES, assert_not_on_hold
 from .image_processing import (
     extract_coin_and_slab_images,
     generate_image_thumbnail,
     process_item_image,
     rotate_item_image,
 )
-from .holds import HOLD_BLOCKED_STATUSES, assert_not_on_hold
 from .importer import (
     TARGET_FIELDS,
     import_mapped_csv,
@@ -1230,6 +1230,13 @@ def bulk_update_items(request, payload: BulkUpdateIn):
         item.save()
         if payload.metal_type is not None:
             refresh_item_melt_from_latest_spot(item)
+        if (
+            payload.status == CollectionItem.Status.SOLD
+            and item.ownership_type == CollectionItem.OwnershipType.CONSIGNED_IN
+        ):
+            from apps.dealer_desk.services import sync_consignment_on_item_sold
+
+            sync_consignment_on_item_sold(item)
 
     return BulkUpdateOut(updated_count=len(items))
 
@@ -1349,6 +1356,11 @@ def update_item(request, item_id: UUID, payload: ItemPatch):
     if "market_value_unit" in data and item.market_value_unit != prev_market_value_unit:
         item.valued_at = timezone.now()
     item.save()
+
+    if item.status == CollectionItem.Status.SOLD and item.ownership_type == CollectionItem.OwnershipType.CONSIGNED_IN:
+        from apps.dealer_desk.services import sync_consignment_on_item_sold
+
+        sync_consignment_on_item_sold(item)
 
     if data.get("sort_override") is False:
         from apps.catalog.auto_sort import enqueue_item_auto_sort

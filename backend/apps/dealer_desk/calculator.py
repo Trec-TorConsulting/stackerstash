@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from decimal import ROUND_HALF_UP, Decimal
 from typing import Any
 
-from apps.catalog.models import TROY_OZ_GRAMS, compute_fine_troy_oz
+from apps.catalog.models import compute_fine_troy_oz
 from apps.valuation.valuation_math import CONSTITUTIONAL_SILVER_FACTORS, constitutional_x_face
 
 CENT = Decimal("0.01")
@@ -77,7 +77,7 @@ def resolve_payout_pcts(overrides: dict[str, Any] | None) -> dict[str, Decimal]:
     for key, raw in (overrides or {}).items():
         try:
             pct = Decimal(str(raw))
-        except Exception:  # noqa: BLE001
+        except Exception:  # noqa: BLE001, S112
             continue
         if Decimal("0") <= pct <= Decimal("200"):
             merged[str(key).upper()] = pct
@@ -101,16 +101,21 @@ def _pct(line: dict[str, Any], pcts: dict[str, Decimal], key: str) -> Decimal:
     return pct
 
 
-def _dec(line: dict[str, Any], key: str, *, required: bool = True) -> Decimal | None:
+def _dec_req(line: dict[str, Any], key: str) -> Decimal:
     raw = line.get(key)
     if raw is None or raw == "":
-        if required:
-            raise BuyDeskError(f"'{key}' is required for {line.get('kind')} lines.")
-        return None
+        raise BuyDeskError(f"'{key}' is required for {line.get('kind')} lines.")
     value = Decimal(str(raw))
     if value < 0:
         raise BuyDeskError(f"'{key}' must be >= 0.")
     return value
+
+
+def _dec_opt(line: dict[str, Any], key: str) -> Decimal | None:
+    raw = line.get(key)
+    if raw is None or raw == "":
+        return None
+    return _dec_req(line, key)
 
 
 def price_line(
@@ -127,8 +132,7 @@ def price_line(
         karat = int(line.get("karat") or 0)
         if not 1 <= karat <= 24:
             raise BuyDeskError("karat must be between 1 and 24.")
-        grams = _dec(line, "weight_g")
-        assert grams is not None
+        grams = _dec_req(line, "weight_g")
         purity = (Decimal(karat) / Decimal(24)).quantize(Decimal("0.000001"))
         fine_oz = compute_fine_troy_oz(grams, "G", purity, "GOLD")
         spot = _need_spot(spots, "GOLD")
@@ -156,8 +160,7 @@ def price_line(
         )
 
     if kind == STERLING:
-        grams = _dec(line, "weight_g")
-        assert grams is not None
+        grams = _dec_req(line, "weight_g")
         fine_oz = compute_fine_troy_oz(grams, "G", STERLING_PURITY, "SILVER")
         spot = _need_spot(spots, "SILVER")
         melt = money(fine_oz * spot)
@@ -188,14 +191,13 @@ def price_line(
         meta = JUNK_SILVER_TYPES.get(silver_type)
         if meta is None:
             raise BuyDeskError("silver_type must be one of 90, 40, or 35.")
-        face = _dec(line, "face_value")
-        assert face is not None
+        face = _dec_req(line, "face_value")
         factor = CONSTITUTIONAL_SILVER_FACTORS[meta["preset"]]
         fine_oz = (face * factor).quantize(Decimal("0.0001"), rounding=ROUND_HALF_UP)
         spot = _need_spot(spots, "SILVER")
         melt_x_face = constitutional_x_face(spot, meta["preset"])
         melt = money(face * melt_x_face)
-        x_face = _dec(line, "x_face", required=False)
+        x_face = _dec_opt(line, "x_face")
         if x_face is not None and x_face > 0:
             payout = money(face * x_face)
             pct = money(payout / melt * HUNDRED) if melt > 0 else None
@@ -239,10 +241,10 @@ def price_line(
         metal = str(line.get("metal_type") or "").upper()
         if metal not in BULLION_METALS:
             raise BuyDeskError(f"metal_type must be one of {', '.join(BULLION_METALS)}.")
-        fine_unit = _dec(line, "fine_troy_oz", required=False)
-        weight_value = _dec(line, "weight_value", required=False)
+        fine_unit = _dec_opt(line, "fine_troy_oz")
+        weight_value = _dec_opt(line, "weight_value")
         weight_unit = str(line.get("weight_unit") or "OZ_T").upper()
-        purity = _dec(line, "purity", required=False) or Decimal("0.999")
+        purity = _dec_opt(line, "purity") or Decimal("0.999")
         if fine_unit is None or fine_unit <= 0:
             if weight_value is None or weight_value <= 0:
                 raise BuyDeskError("Bullion lines need fine_troy_oz or weight_value (+ weight_unit/purity).")
@@ -280,8 +282,7 @@ def price_line(
         )
 
     # SLAB
-    bid = _dec(line, "bid_value")
-    assert bid is not None
+    bid = _dec_req(line, "bid_value")
     total_bid = money(bid * quantity)
     pct = _pct(line, pcts, "SLAB")
     payout = money(total_bid * pct / HUNDRED)
@@ -317,10 +318,6 @@ def price_line(
         },
         detail={"bid_value": str(bid), "quantity": quantity},
     )
-
-
-def grams_to_troy_oz(grams: Decimal) -> Decimal:
-    return (grams / TROY_OZ_GRAMS).quantize(Decimal("0.000001"), rounding=ROUND_HALF_UP)
 
 
 def price_ticket(

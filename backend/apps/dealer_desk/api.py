@@ -1,7 +1,5 @@
 """Dealer Buy Desk, Consignment/Memo ledgers, Customer CRM and Want Lists (DEALER_PRO / DEDICATED)."""
 
-from __future__ import annotations
-
 import base64
 import binascii
 import io
@@ -25,7 +23,7 @@ from apps.catalog.holds import assert_not_on_hold
 from apps.catalog.models import CollectionItem
 
 from . import services as svc
-from .calculator import BuyDeskError, DEFAULT_PAYOUT_PCTS, LINE_KINDS
+from .calculator import DEFAULT_PAYOUT_PCTS, LINE_KINDS, BuyDeskError
 from .models import (
     BuyTicket,
     ConsignmentAgreement,

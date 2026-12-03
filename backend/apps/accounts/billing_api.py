@@ -136,6 +136,11 @@ def _tier_for_price_id(price_id: str) -> str | None:
     return match[0] if match else None
 
 
+def _interval_for_price_id(price_id: str) -> str | None:
+    match = _tier_interval_for_price_id(price_id)
+    return match[1] if match else None
+
+
 def _serialize_dedicated_instance(
     inst: DedicatedServerInstance | None,
 ) -> DedicatedInstanceOut | None:
@@ -190,10 +195,10 @@ def sync_subscription_from_stripe(sub: AccountSubscription) -> None:
             price_id = ""
             if items_data and isinstance(items_data[0], dict):
                 price_id = str((items_data[0].get("price") or {}).get("id") or "")
-            price_match = _tier_interval_for_price_id(price_id)
-            mapped_tier = (price_match[0] if price_match else None) or sub.stripe_tier or PlanTier.FREE
-            if price_match:
-                sub.billing_interval = price_match[1]
+            mapped_tier = _tier_for_price_id(price_id) or sub.stripe_tier or PlanTier.FREE
+            mapped_interval = _interval_for_price_id(price_id)
+            if mapped_interval:
+                sub.billing_interval = mapped_interval
             if mapped_status == AccountSubscription.Status.CANCELED:
                 mapped_tier = PlanTier.FREE
             sub.tier = mapped_tier
@@ -516,11 +521,11 @@ def stripe_webhook(request):
         if items_data and isinstance(items_data[0], dict):
             price_obj = items_data[0].get("price") or {}
             price_id = str(price_obj.get("id") or "")
-        price_match = _tier_interval_for_price_id(price_id)
-        mapped_tier = (price_match[0] if price_match else None) or str(meta.get("tier") or "").upper()
+        mapped_tier = _tier_for_price_id(price_id) or str(meta.get("tier") or "").upper()
         meta_interval = str(meta.get("billing_interval") or "").lower()
-        if price_match:
-            sub.billing_interval = price_match[1]
+        price_interval = _interval_for_price_id(price_id)
+        if price_interval:
+            sub.billing_interval = price_interval
         elif meta_interval in BillingInterval.values:
             sub.billing_interval = meta_interval
         if mapped_tier in PlanTier.values:
