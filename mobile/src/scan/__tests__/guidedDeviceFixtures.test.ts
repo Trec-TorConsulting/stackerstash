@@ -62,10 +62,16 @@ function feedLock(b64: string, mode: ScanShapeMode, n = 10) {
   let prev: Float32Array | null = null;
   const samples = [];
   for (let i = 0; i < n; i++) {
-    const { sample, luma } = analyzeJpegBase64ToGuidedSample(b64, mode, prev, 1_000_000 + i * 100);
+    const { sample, luma, effectiveMode } = analyzeJpegBase64ToGuidedSample(
+      b64,
+      mode,
+      prev,
+      1_000_000 + i * 100
+    );
     prev = luma;
     samples.push(sample);
-    state = advanceGuidedLock(state, sample, mode);
+    // Lock against auto-derived shape (same as GuidedScanScreen shapeModeRef)
+    state = advanceGuidedLock(state, sample, effectiveMode);
   }
   return { state, last: samples[samples.length - 1] };
 }

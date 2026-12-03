@@ -109,4 +109,15 @@ describe('guidedLock', () => {
       expect(state.completed).toBe(true);
     }
   });
+
+  it('prompts reframe (not mode switch) when shape gates fail', () => {
+    const state = advanceGuidedLock(
+      createInitialGuidedLockState(),
+      lockReadySample('note', { shapeConfidence: 0.1 }),
+      'coin'
+    );
+    expect(state.gates.shapeFit).toBe(false);
+    expect(state.guidance.toLowerCase()).toContain('reframe');
+    expect(state.guidance.toLowerCase()).not.toMatch(/switch.*mode|shape mode/);
+  });
 });

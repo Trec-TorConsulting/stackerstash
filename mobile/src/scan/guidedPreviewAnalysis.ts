@@ -77,14 +77,21 @@ function shapeConfidenceForMode(
 }
 
 /**
- * Convert a JPEG base64 still into a Guided lock sample for the active mode.
+ * Convert a JPEG base64 still into a Guided lock sample.
+ * When a subject is detected, shaping follows on-device `detectedShape`;
+ * otherwise falls back to `mode` (typically coin) for empty-frame geometry.
  */
 export function analyzeJpegBase64ToGuidedSample(
   base64: string,
   mode: ScanShapeMode,
   prevLuma: Float32Array | null = null,
   timestampMs = Date.now()
-): { sample: GuidedFrameSample; luma: Float32Array } {
+): {
+  sample: GuidedFrameSample;
+  luma: Float32Array;
+  detectedShape: DetectedShape;
+  effectiveMode: ScanShapeMode;
+} {
   const decoded = decodeJpeg(base64ToUint8Array(base64), { useTArray: true });
   const sampleW = 160;
   const sampleH = 120;
@@ -102,6 +109,10 @@ export function analyzeJpegBase64ToGuidedSample(
   const sharpness = Math.max(0, Math.min(1, sharpRaw / 55));
   const meanLuma01 = Math.max(0, Math.min(1, metrics.meanLuma / 255));
 
+  const detectedShape: DetectedShape = metrics.detectedShape ?? 'coin';
+  // Prefer on-device detection for shaping; fall back to caller hint, then coin.
+  const effectiveMode: ScanShapeMode = metrics.hasSubject ? detectedShape : mode;
+
   if (!metrics.hasSubject || !metrics.subjectBox) {
     return {
       sample: {
@@ -111,6 +122,8 @@ export function analyzeJpegBase64ToGuidedSample(
         glareFraction: metrics.glareRatio,
       },
       luma,
+      detectedShape: 'coin',
+      effectiveMode: 'coin',
     };
   }
 
@@ -122,13 +135,13 @@ export function analyzeJpegBase64ToGuidedSample(
     height: sb.height,
   };
 
-  if (mode === 'card' || mode === 'slab') {
+  if (effectiveMode === 'card' || effectiveMode === 'slab') {
     const preferred = preferOuterCardBox([{ ...box, confidence: sb.confidence }]);
     if (preferred) box = preferred;
   }
 
-  // Coin mode: force a square subject box from the detected center (coins are circular)
-  if (mode === 'coin') {
+  // Coin geometry: force a square subject box from the detected center (coins are circular)
+  if (effectiveMode === 'coin') {
     const side = Math.min(box.width, box.height);
     const cx = box.x + box.width / 2;
     const cy = box.y + box.height / 2;
@@ -144,12 +157,14 @@ export function analyzeJpegBase64ToGuidedSample(
     sample: {
       timestampMs,
       box,
-      shapeConfidence: shapeConfidenceForMode(metrics.detectedShape, mode, box),
+      shapeConfidence: shapeConfidenceForMode(detectedShape, effectiveMode, box),
       sharpness: metrics.quality.isGood ? Math.max(sharpness, 0.4) : Math.max(sharpness, 0.3),
       luma: meanLuma01,
       glareFraction: metrics.glareRatio,
     },
     luma,
+    detectedShape,
+    effectiveMode,
   };
 }
 
