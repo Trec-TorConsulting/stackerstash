@@ -6,13 +6,17 @@ import {
   Calculator,
   Camera,
   RefreshCw,
+  Scale,
   TrendingDown,
   TrendingUp,
 } from "lucide-react";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useToast } from "../components/ToastProvider";
+import { AllocationPlannerDrawer } from "../components/valuation/AllocationPlannerDrawer";
 import { JunkSilverCalculatorModal } from "../components/valuation/JunkSilverCalculatorModal";
+import { PortfolioHistoryChart } from "../components/valuation/PortfolioHistoryChart";
+import { WeightedAvgCostCard } from "../components/valuation/WeightedAvgCostCard";
 import { api, getActiveWorkspaceId, type UserWorkspace } from "../lib/api";
 import { CATEGORY_LABELS, METAL_LABELS, formatOz } from "../lib/format";
 import {
@@ -37,6 +41,7 @@ export function DashboardPage({ activeWorkspace }: { activeWorkspace?: UserWorks
   const toast = useToast();
   const navigate = useNavigate();
   const [junkOpen, setJunkOpen] = useState(false);
+  const [plannerOpen, setPlannerOpen] = useState(false);
   // Currency + Retail/Liquidation preference is persisted per vault (workspace).
   const [storedView, setStoredView] = useState<{ workspaceId: string; prefs: ValuationViewPrefs } | null>(
     null
@@ -68,6 +73,14 @@ export function DashboardPage({ activeWorkspace }: { activeWorkspace?: UserWorks
     placeholderData: keepPreviousData,
     refetchInterval: SPOT_AUTO_REFRESH_MS,
     refetchIntervalInBackground: false,
+  });
+
+  // Tier info only drives UX hints (lock icons); the API remains the enforcement point.
+  const { data: billing } = useQuery({
+    queryKey: ["billing-status"],
+    queryFn: () => (typeof api.getBillingStatus === "function" ? api.getBillingStatus() : null),
+    retry: false,
+    staleTime: 60_000,
   });
 
   const refreshSpots = useMutation({
@@ -190,6 +203,14 @@ export function DashboardPage({ activeWorkspace }: { activeWorkspace?: UserWorks
             <Calculator className="h-3.5 w-3.5 text-amber-400" />
             Junk Silver
           </button>
+          <button
+            type="button"
+            onClick={() => setPlannerOpen(true)}
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-amber-500/40 text-xs font-semibold text-slate-100"
+          >
+            <Scale className="h-3.5 w-3.5 text-amber-400" />
+            Rebalance
+          </button>
           <Link
             to="/alerts"
             className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-amber-500/40 text-xs font-semibold text-slate-100"
@@ -305,6 +326,13 @@ export function DashboardPage({ activeWorkspace }: { activeWorkspace?: UserWorks
         </div>
       </div>
 
+      <PortfolioHistoryChart
+        workspaceId={activeWorkspaceId}
+        currency={view.currency}
+        fxRate={displayRate}
+        billing={billing}
+      />
+
       {/* Metal Weight & DCA Cost/oz + Category Breakdown */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800">
@@ -372,6 +400,13 @@ export function DashboardPage({ activeWorkspace }: { activeWorkspace?: UserWorks
         </div>
       </div>
 
+      <WeightedAvgCostCard
+        workspaceId={activeWorkspaceId}
+        currency={view.currency}
+        fxRate={displayRate}
+        spotPrices={summary.spot_prices}
+      />
+
       {/* Most Valuable Items */}
       <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800">
         <div className="flex items-center justify-between mb-4">
@@ -434,6 +469,15 @@ export function DashboardPage({ activeWorkspace }: { activeWorkspace?: UserWorks
           </div>
         )}
       </div>
+      <AllocationPlannerDrawer
+        open={plannerOpen}
+        onClose={() => setPlannerOpen(false)}
+        workspaceId={activeWorkspaceId}
+        currency={view.currency}
+        fxRate={displayRate}
+        canEdit={canEdit}
+        billing={billing}
+      />
       <JunkSilverCalculatorModal
         open={junkOpen}
         onClose={() => setJunkOpen(false)}

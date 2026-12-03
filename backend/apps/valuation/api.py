@@ -11,6 +11,17 @@ from apps.accounts.auth import WorkspaceAuth, require_editor
 from apps.catalog.api import ItemOut, _item_to_out
 from apps.catalog.models import CollectionItem
 
+from .analytics import (
+    HISTORY_RANGES,
+    METAL_BUCKETS,
+    build_allocation_payload,
+    build_history,
+    current_allocation,
+    save_allocation_targets,
+    simulate_gsr_swap,
+    validate_allocation_targets,
+)
+from .entitlements import assert_can_use_allocation_planner, assert_can_view_history_range
 from .fx import get_fx_payload, get_fx_rate
 from .models import AppraisalJob, ValuationHistory
 from .providers import build_cert_verification_url
@@ -256,6 +267,84 @@ def get_item_value(request, item_id: UUID, params: Query[ValuationViewQuery]):
         "total_market_value": str(fx(item.total_market_value)),
         "total_liquidation_value": str(fx(liq_unit * item.quantity)),
     }
+
+
+class HistoryQuery(Schema):
+    range: str = "1M"
+
+
+@valuation_router.get("/history")
+def portfolio_history(request, params: Query[HistoryQuery]):
+    """Daily vault valuation snapshots (`1M`/`3M`/`1Y`/`ALL`); `1Y`/`ALL` require PLUS+."""
+    range_key = (params.range or "1M").strip().upper()
+    if range_key not in HISTORY_RANGES:
+        raise HttpError(400, "range must be one of 1M, 3M, 1Y, ALL.")
+    assert_can_view_history_range(request.user, range_key)
+    return build_history(request.workspace, range_key)
+
+
+class AllocationTargetsIn(Schema):
+    targets: dict[str, Decimal]
+
+
+@valuation_router.get("/allocation-targets")
+def get_allocation_targets_endpoint(request):
+    """Target allocation plus current dollar/ounce drift per bucket (PLUS+)."""
+    assert_can_use_allocation_planner(request.user)
+    return build_allocation_payload(request.workspace)
+
+
+@valuation_router.put("/allocation-targets")
+def put_allocation_targets_endpoint(request, payload: AllocationTargetsIn):
+    require_editor(request)
+    assert_can_use_allocation_planner(request.user)
+    try:
+        cleaned = validate_allocation_targets(payload.targets)
+    except ValueError as exc:
+        raise HttpError(400, str(exc)) from exc
+    save_allocation_targets(request.workspace, cleaned)
+    return build_allocation_payload(request.workspace)
+
+
+class GsrSwapIn(Schema):
+    from_metal: str = "SILVER"
+    to_metal: str = "GOLD"
+    oz_to_swap: Decimal
+    dealer_buy_spread_pct: Decimal = Decimal("3.0")
+    dealer_sell_spread_pct: Decimal = Decimal("3.0")
+
+
+@valuation_router.post("/gsr-swap-simulate")
+def gsr_swap_simulate(request, payload: GsrSwapIn):
+    """Simulate a metal swap through dealer buy/sell spreads at live spot (PLUS+)."""
+    assert_can_use_allocation_planner(request.user)
+    from_metal = payload.from_metal.strip().upper()
+    to_metal = payload.to_metal.strip().upper()
+    if from_metal not in METAL_BUCKETS or to_metal not in METAL_BUCKETS:
+        raise HttpError(400, "from_metal and to_metal must be one of: " + ", ".join(METAL_BUCKETS))
+    if from_metal == to_metal:
+        raise HttpError(400, "from_metal and to_metal must differ.")
+    if payload.oz_to_swap <= 0:
+        raise HttpError(400, "oz_to_swap must be greater than 0.")
+    for pct in (payload.dealer_buy_spread_pct, payload.dealer_sell_spread_pct):
+        if pct < 0 or pct >= 50:
+            raise HttpError(400, "Dealer spreads must be between 0 and 50 percent.")
+    spots = get_latest_spot_map()
+    if not spots.get(from_metal) or not spots.get(to_metal):
+        raise HttpError(409, "Spot prices unavailable for the selected metals.")
+    result = simulate_gsr_swap(
+        from_metal=from_metal,
+        to_metal=to_metal,
+        oz_to_swap=payload.oz_to_swap,
+        from_spot=spots[from_metal],
+        to_spot=spots[to_metal],
+        dealer_buy_spread_pct=payload.dealer_buy_spread_pct,
+        dealer_sell_spread_pct=payload.dealer_sell_spread_pct,
+    )
+    _, held_oz = current_allocation(request.workspace)
+    result["held_fine_troy_oz"] = held_oz.get(from_metal, Decimal("0")).quantize(Decimal("0.0001"))
+    result["exceeds_holdings"] = payload.oz_to_swap > held_oz.get(from_metal, Decimal("0"))
+    return result
 
 
 @analytics_router.get("/summary")

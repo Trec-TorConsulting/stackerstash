@@ -372,6 +372,10 @@ CELERY_BEAT_SCHEDULE = {
         "task": "apps.valuation.tasks.reappraise_stale_items_task",
         "schedule": crontab(minute=30, hour=2),
     },
+    "snapshot-vault-valuations-daily": {
+        "task": "apps.valuation.tasks.snapshot_vault_valuations_task",
+        "schedule": crontab(minute=55, hour=23),
+    },
     "sync-weekly-static-catalog": {
         "task": "apps.catalog.tasks.sync_weekly_static_catalog_task",
         "schedule": crontab(minute=0, hour=3, day_of_week=0),
