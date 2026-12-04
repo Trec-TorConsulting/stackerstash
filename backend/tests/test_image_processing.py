@@ -133,6 +133,25 @@ def test_deskew_note_accepts_steep_handheld_tilt():
     assert opaque > 0.72
 
 
+def test_prefer_outer_note_rect_skips_near_square_desk_blob():
+    """Do not expand a note rect into a desk+note composite (loose fronts)."""
+    from apps.catalog.image_processing import _prefer_outer_note_rect
+
+    img = _carbon_fiber_mat(700, 700)
+    # Landscape note in the lower half + empty mat above (near-square overall subject).
+    note = Image.new("RGB", (420, 170), (235, 200, 210))
+    nd = ImageDraw.Draw(note)
+    nd.rectangle((0, 0, 419, 169), outline=(60, 40, 40), width=4)
+    img.paste(note, (140, 420))
+    # Primary card rect is the note itself (note-like aspect).
+    card_rect = (350.0, 505.0, 420.0, 170.0, 0.0)
+    preferred = _prefer_outer_note_rect(img, card_rect)
+    assert preferred is not None
+    # Must keep the note aspect, not expand to the whole desk frame.
+    _cx, _cy, rw, rh, _ang = preferred
+    assert max(rw, rh) / max(1.0, min(rw, rh)) >= 1.55
+
+
 def test_webp_encoding_dimension_cap_thumbnail_and_rgba_preservation():
     assert MAX_IMAGE_DIMENSION == 1600
 

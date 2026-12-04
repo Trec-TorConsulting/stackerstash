@@ -25,7 +25,9 @@ MAX_IMAGE_DIMENSION = 1600
 CROP_PADDING_RATIO = 0.015
 # Paper notes need more margin than coins/slabs — US bills have high-contrast
 # inner portrait/treasury frames that otherwise eat the outer border/serials.
-NOTE_CROP_PADDING_RATIO = 0.05
+# Slightly generous so holographic novelty notes keep serials / $ corners after
+# Canny locks onto the inner ink frame; still tight enough to avoid desk mats.
+NOTE_CROP_PADDING_RATIO = 0.07
 
 
 def _color_distance_sq(c1: tuple[int, int, int], c2: tuple[int, int, int]) -> int:
@@ -1675,10 +1677,15 @@ def _ocr_note_orientation_preference(img: Image.Image) -> float:
                 continue
             # Prefer real words / currency tokens over noise glyphs.
             bonus = 1.0
-            if any(tok in text for tok in ("PLAYBOY", "CURRENCY", "DOLLAR", "FEDERAL", "RESERVE", "STATES")):
-                bonus = 3.0
+            if text in {"PLAYBOY", "CURRENCY", "FEDERAL", "RESERVE", "STATES", "DOLLAR", "DOLLARS"}:
+                bonus = 3.5
+            elif any(tok in text for tok in ("PLAYBOY", "CURRENCY", "DOLLAR", "FEDERAL", "RESERVE", "STATES")):
+                bonus = 2.5
             elif "$" in text or text.startswith("NO") or any(ch.isdigit() for ch in text):
                 bonus = 2.0
+            # Upside-down OCR often mashes banner lines into one long token.
+            if len(text) >= 14 and " " not in text and not text.startswith("NO"):
+                bonus *= 0.35
             score += conf * bonus * min(8.0, float(len(text)))
         return score
 
@@ -1712,17 +1719,24 @@ def _orient_note_content_upright(img: Image.Image) -> Image.Image:
     upright = _score_note_content_upright(oriented)
     flipped = oriented.transpose(Image.Transpose.ROTATE_180)
     flipped_score = _score_note_content_upright(flipped)
-
-    # Prefer local OCR for 0-vs-180 on foil/novelty notes — US seal heuristics
-    # often invert holographic Playboy-style bills.
     ocr_pref = _ocr_note_orientation_preference(oriented)
-    if ocr_pref <= -1.0:
+
+    # Strong US seal / denomination gradient wins first (protects real banknotes).
+    if flipped_score >= upright + 0.12:
+        # Allow a very strong OCR veto only when gradient barely clears the gate.
+        if ocr_pref >= 3.0 and (flipped_score - upright) < 0.25:
+            return oriented
         return flipped
-    if ocr_pref >= 1.0:
+    if upright >= flipped_score + 0.12:
+        if ocr_pref <= -3.0 and (upright - flipped_score) < 0.25:
+            return flipped
         return oriented
 
-    if flipped_score >= upright + 0.12:
+    # Weak / tied gradient (holographic novelty): lean on OCR.
+    if ocr_pref <= -0.6:
         return flipped
+    if ocr_pref >= 0.6:
+        return oriented
     return oriented
 
 
@@ -1752,9 +1766,13 @@ def _detect_note_paper_bounds(img: Image.Image) -> tuple[float, float, float, fl
     border_mask[:, -band:] = True
     border_med = np.median(rgb[border_mask], axis=0).astype(np.float32)
     dist = np.abs(rgb.astype(np.float32) - border_med).sum(axis=2)
+    # Pale paper/sleeves (low sat) OR chromatic holographic foil (pink/gold novelty).
+    # Foil must be saturated so carbon-mat weave is not treated as paper.
+    pale = (hsv[:, :, 2] >= 130) & (hsv[:, :, 1] <= 110)
+    foil = (hsv[:, :, 2] >= 145) & (hsv[:, :, 1] >= 45) & (hsv[:, :, 1] <= 190)
+    paper = (((dist >= 55.0) & pale) | ((dist >= 70.0) & foil)).astype(np.uint8) * 255
     # Erode after open so sleeve glare bridges do not merge the note into a
     # near-square blob that fails the banknote aspect gate.
-    paper = ((dist >= 55.0) & (hsv[:, :, 2] >= 130) & (hsv[:, :, 1] <= 110)).astype(np.uint8) * 255
     paper = cv2.morphologyEx(paper, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
     paper = cv2.erode(paper, np.ones((3, 3), np.uint8), iterations=1)
     paper = cv2.morphologyEx(paper, cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8))
@@ -2348,9 +2366,10 @@ def _prefer_outer_note_rect(
     s_ratio = min(s_w, s_h) / max(s_w, s_h)
     salient_note_like = s_w > s_h * 1.05 and 0.30 <= s_ratio <= 0.72
 
-    # Expand when the detected rect is an enclosed inner panel, or when it is not
-    # note-shaped but the salient outer region is.
-    if enclosed or (salient_note_like and (not card_landscape or card_ratio > 0.78)):
+    # Only expand when the outer salient region itself looks like a banknote.
+    # Expanding into a near-square desk+note blob (carbon mats) is what left
+    # Playboy novelty fronts looking "loose" with woven mat above the bill.
+    if salient_note_like and (enclosed or (not card_landscape or card_ratio > 0.78)):
         return _axis_aligned_rect_from_bounds(salient)
     return card_rect
 
@@ -2782,14 +2801,18 @@ def process_item_image(
         if clean_cutout:
             card_rect = detect_card_rectangle(img, shape_hint=shape_hint)
             if shape_hint == "note":
+                note_src = img
                 corners = detect_quadrilateral_corners(img)
                 # Prefer the physical paper outer edge over an engraved inner frame.
                 note_rect = _prefer_outer_note_rect(img, card_rect)
+                # Near-square outer candidates are almost always desk+note composites.
+                if note_rect is not None and _rect_aspect(note_rect) < 1.55:
+                    note_rect = card_rect if (card_rect is not None and _rect_aspect(card_rect) >= 1.55) else None
                 if corners is not None:
                     # If a larger outer note rect encloses the quad, prefer that cutout
                     # so portrait/treasury frames do not become the crop.
                     use_outer = False
-                    if note_rect is not None:
+                    if note_rect is not None and _rect_aspect(note_rect) >= 1.55:
                         nb = _rotated_rect_bounds(note_rect)
                         qs = corners.astype(np.float32)
                         qx0, qy0 = float(qs[:, 0].min()), float(qs[:, 1].min())
@@ -2810,14 +2833,12 @@ def process_item_image(
                     )
                 else:
                     # Sleeved notes on woven mats often defeat Canny/GrabCut; fall back
-                    # to pale-paper bounds (works for portrait/sideways captures too).
+                    # to pale-paper / foil bounds (works for portrait/sideways captures too).
                     paper_bounds = _detect_note_paper_bounds(img)
                     if paper_bounds is not None:
-                        img = extract_rectangular_cutout(
+                        img = extract_deskewed_note_cutout(
                             img.convert("RGBA"),
-                            _axis_aligned_rect_from_bounds(paper_bounds),
-                            corner_ratio=_RECT_CORNER_RATIOS.get("note", 0.015),
-                            padding_ratio=NOTE_CROP_PADDING_RATIO,
+                            _corners_from_card_rect(_axis_aligned_rect_from_bounds(paper_bounds)),
                         )
                     else:
                         rgba, used_gc = _remove_background_grabcut_guarded(img)
@@ -2826,6 +2847,21 @@ def process_item_image(
                             if used_gc
                             else rgba
                         )
+                # If the cutout stayed near-square, the mat was pulled in — retry foil/paper
+                # bounds only when they produce a clearly tighter, note-shaped crop.
+                cut_w, cut_h = float(img.size[0]), float(img.size[1])
+                if min(cut_w, cut_h) >= 32 and max(cut_w, cut_h) / max(1.0, min(cut_w, cut_h)) < 1.45:
+                    paper_bounds = _detect_note_paper_bounds(note_src)
+                    if paper_bounds is not None:
+                        pw = paper_bounds[2] - paper_bounds[0]
+                        ph = paper_bounds[3] - paper_bounds[1]
+                        p_aspect = max(pw, ph) / max(1.0, min(pw, ph))
+                        p_area = max(1.0, pw * ph)
+                        if p_aspect >= 1.55 and p_area < cut_w * cut_h * 0.92:
+                            img = extract_deskewed_note_cutout(
+                                note_src.convert("RGBA"),
+                                _corners_from_card_rect(_axis_aligned_rect_from_bounds(paper_bounds)),
+                            )
             elif shape_hint == "coin":
                 circle = detect_circular_coin(img)
                 # Loose coins on large mats: prefer the circle. The old area test treated
