@@ -38,12 +38,15 @@ export async function normalizeImage(uri: string): Promise<string> {
   const size = await probeImageSize(uri);
   let actions: { resize: { width: number } | { height: number } }[] = [];
   if (!size) {
-    actions = [{ resize: { width: 1600 } }];
+    // Unknown dimensions (probe timeout): force a bound so we never re-encode 48MP full-res.
+    // Prefer height for typical portrait phone captures when we cannot measure.
+    actions = [{ resize: { height: 1600 } }];
   } else if (Math.max(size.width, size.height) > 1600) {
     actions = [
       size.width >= size.height ? { resize: { width: 1600 } } : { resize: { height: 1600 } },
     ];
   }
+  // Always re-encode to JPEG — bakes EXIF orientation and gives Vision/cutout a stable buffer.
   const out = await manipulateAsync(uri, actions, {
     compress: 0.84,
     format: SaveFormat.JPEG,
