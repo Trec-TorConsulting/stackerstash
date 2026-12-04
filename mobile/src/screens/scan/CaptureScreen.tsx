@@ -132,9 +132,12 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
 
       let rawPhotoUri: string | null = null;
       if (cameraRef.current) {
+        // skipProcessing:true skips iOS EXIF orientation bake — Vision + server cutouts
+        // then see sideways/raw stills and mis-ID / mis-crop. Keep processing on.
         const photo = await cameraRef.current.takePictureAsync({
-          quality: 0.7,
-          skipProcessing: true,
+          quality: 0.65,
+          skipProcessing: false,
+          exif: false,
           shutterSound: true,
         });
         if (photo?.uri) {

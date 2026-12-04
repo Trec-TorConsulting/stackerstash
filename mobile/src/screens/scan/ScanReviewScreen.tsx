@@ -92,6 +92,8 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
 
   const [obverseUri, setObverseUri] = useState<string | null>(captures?.obverseUri || null);
   const [reverseUri, setReverseUri] = useState<string | null>(captures?.reverseUri || null);
+  const [photosReady, setPhotosReady] = useState(false);
+  const [photoPrepError, setPhotoPrepError] = useState<string | null>(null);
   const initialObverseRef = useRef<string | null>(captures?.obverseUri || null);
   const initialReverseRef = useRef<string | null>(captures?.reverseUri || null);
   const userTouchedPhotosRef = useRef(false);
@@ -100,28 +102,39 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
     reverseUri: string | null;
   }> | null>(null);
 
-  // Capture navigates here with raw stills for a fast shutter — normalize off the hot path.
+  // Capture navigates here ASAP — bake JPEG/orientation here before identify or cutout upload.
+  // Do NOT fall back to raw capture URIs on failure (skipProcessing/EXIF-raw stills mis-ID/mis-crop).
   useEffect(() => {
     let cancelled = false;
     const startObverse = initialObverseRef.current;
     const startReverse = initialReverseRef.current;
-    normalizePromiseRef.current = Promise.all([
-      startObverse
-        ? normalizeImage(startObverse).catch(() => startObverse)
-        : Promise.resolve(null),
-      startReverse
-        ? normalizeImage(startReverse).catch(() => startReverse)
-        : Promise.resolve(null),
-    ]).then(([nextObverse, nextReverse]) => ({
-      obverseUri: nextObverse,
-      reverseUri: nextReverse,
-    }));
+    normalizePromiseRef.current = (async () => {
+      const [nextObverse, nextReverse] = await Promise.all([
+        startObverse ? normalizeImage(startObverse) : Promise.resolve(null),
+        startReverse ? normalizeImage(startReverse) : Promise.resolve(null),
+      ]);
+      return { obverseUri: nextObverse, reverseUri: nextReverse };
+    })();
 
-    void normalizePromiseRef.current.then((normalized) => {
-      if (cancelled || userTouchedPhotosRef.current) return;
-      if (normalized.obverseUri) setObverseUri(normalized.obverseUri);
-      if (normalized.reverseUri) setReverseUri(normalized.reverseUri);
-    });
+    void normalizePromiseRef.current
+      .then((normalized) => {
+        if (cancelled) return;
+        if (!userTouchedPhotosRef.current) {
+          if (normalized.obverseUri) setObverseUri(normalized.obverseUri);
+          if (normalized.reverseUri) setReverseUri(normalized.reverseUri);
+        }
+        setPhotosReady(true);
+        setPhotoPrepError(null);
+      })
+      .catch((err) => {
+        console.warn('Photo normalize failed:', err);
+        if (!cancelled) {
+          setPhotoPrepError(
+            'Could not prepare photos for identification. Tap AI Identify to retry after photos load.'
+          );
+          setPhotosReady(false);
+        }
+      });
 
     return () => {
       cancelled = true;
@@ -132,18 +145,16 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
     obverseUri: string | null;
     reverseUri: string | null;
   }> => {
-    const normalized = normalizePromiseRef.current
-      ? await normalizePromiseRef.current
-      : { obverseUri: null, reverseUri: null };
+    if (userTouchedPhotosRef.current) {
+      return { obverseUri, reverseUri };
+    }
+    if (!normalizePromiseRef.current) {
+      throw new Error('Photo preparation has not started.');
+    }
+    const normalized = await normalizePromiseRef.current;
     return {
-      obverseUri:
-        userTouchedPhotosRef.current && obverseUri !== initialObverseRef.current
-          ? obverseUri
-          : normalized.obverseUri || obverseUri,
-      reverseUri:
-        userTouchedPhotosRef.current && reverseUri !== initialReverseRef.current
-          ? reverseUri
-          : normalized.reverseUri || reverseUri,
+      obverseUri: normalized.obverseUri || obverseUri,
+      reverseUri: normalized.reverseUri || reverseUri,
     };
   };
 
@@ -231,19 +242,22 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
     obverseUri?: string | null;
     reverseUri?: string | null;
   }) => {
-    const ready = override || (await ensureNormalizedPhotos());
-    const nextObverse = ready.obverseUri ?? obverseUri;
-    const nextReverse = ready.reverseUri ?? reverseUri;
-    if (nextObverse && nextObverse !== obverseUri) setObverseUri(nextObverse);
-    if (nextReverse && nextReverse !== reverseUri) setReverseUri(nextReverse);
-    const uris = [nextObverse, nextReverse].filter(Boolean) as string[];
-    if (uris.length === 0) return;
-
     setIsIdentifying(true);
     setAiNotice(null);
     setAiSuggestions([]);
 
     try {
+      const ready = override || (await ensureNormalizedPhotos());
+      const nextObverse = ready.obverseUri ?? obverseUri;
+      const nextReverse = ready.reverseUri ?? reverseUri;
+      if (nextObverse && nextObverse !== obverseUri) setObverseUri(nextObverse);
+      if (nextReverse && nextReverse !== reverseUri) setReverseUri(nextReverse);
+      const uris = [nextObverse, nextReverse].filter(Boolean) as string[];
+      if (uris.length === 0) {
+        setAiNotice('No photos available to identify.');
+        return;
+      }
+
       const response = await api.identifyImages(uris);
       const candidates =
         response.candidates && response.candidates.length > 0
@@ -266,13 +280,17 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
       }
     } catch (err: any) {
       console.warn('AI identification error:', err);
-      setAiNotice('Could not reach AI identification service. Please check network.');
+      setAiNotice(
+        err?.message?.includes('prepar') || err?.message?.includes('normalize')
+          ? 'Photos are still preparing. Try AI Identify again in a moment.'
+          : 'Could not reach AI identification service. Please check network.'
+      );
     } finally {
       setIsIdentifying(false);
     }
   };
 
-  // Auto-trigger AI identify once on initial presentation when captures exist
+  // Auto-trigger AI identify once photos are normalized (never on EXIF-raw capture URIs).
   const autoIdentifiedRef = useRef(false);
 
   useEffect(() => {
@@ -290,14 +308,11 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
       applyCandidate(merged.merged as VisionIdentifyCandidate);
       return;
     }
-    if (obverseUri || reverseUri) {
-      autoIdentifiedRef.current = true;
-      void (async () => {
-        const ready = await ensureNormalizedPhotos();
-        await handleAiIdentify(ready);
-      })();
-    }
-  }, []);
+    if (!photosReady) return;
+    if (!(obverseUri || reverseUri)) return;
+    autoIdentifiedRef.current = true;
+    void handleAiIdentify();
+  }, [photosReady]);
 
   // Apply candidate metadata to form (never auto-creates vault items)
   const applyCandidate = (candidate: VisionIdentifyCandidate) => {
@@ -596,6 +611,19 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
       contentContainerStyle={[styles.contentContainer, { paddingBottom: insets.bottom + 40 }]}
       keyboardShouldPersistTaps="handled"
     >
+      {!photosReady && !photoPrepError && (obverseUri || reverseUri) ? (
+        <View style={styles.noticeBanner} testID="photos-preparing-banner">
+          <ActivityIndicator color="#F59E0B" size="small" />
+          <Text style={styles.noticeText}>Preparing photos for identification…</Text>
+        </View>
+      ) : null}
+      {photoPrepError ? (
+        <View style={styles.noticeBanner} testID="photos-prep-error-banner">
+          <AlertCircle color="#F59E0B" size={16} />
+          <Text style={styles.noticeText}>{photoPrepError}</Text>
+        </View>
+      ) : null}
+
       {/* Captured Photos Preview with Rotation and Swap Controls */}
       <View style={styles.photosRow}>
         {/* Obverse Box */}
