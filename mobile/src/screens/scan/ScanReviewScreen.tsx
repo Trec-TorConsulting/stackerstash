@@ -754,7 +754,9 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
       <TouchableOpacity
         testID="ai-identify-btn"
         style={styles.aiButton}
-        onPress={handleAiIdentify}
+        onPress={() => {
+          void handleAiIdentify();
+        }}
         disabled={isIdentifying || isSaving}
         accessibilityRole="button"
         accessibilityLabel="AI Smart Identify Item"
