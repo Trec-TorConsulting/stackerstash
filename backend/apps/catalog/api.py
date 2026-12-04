@@ -992,6 +992,9 @@ _EDITABLE_ITEM_FIELDS = {
 
 
 def _validate_item_choices_and_bounds(data: dict[str, Any]) -> None:
+    # Coerce Vision/"none" weight units before the choice gate (paper/novelty scans).
+    if "weight_unit" in data and data["weight_unit"] is not None:
+        data["weight_unit"] = normalize_weight_unit(str(data["weight_unit"]))
     choice_map = {
         "category": set(CollectionItem.Category.values),
         "status": set(CollectionItem.Status.values),
@@ -1018,7 +1021,8 @@ def _validate_item_choices_and_bounds(data: dict[str, Any]) -> None:
 @transaction.atomic
 def create_item(request, payload: ItemIn):
     require_editor(request)
-    _validate_item_choices_and_bounds(payload.dict())
+    data = payload.dict()
+    _validate_item_choices_and_bounds(data)
     if payload.status != CollectionItem.Status.SOLD:
         assert_can_add_active_items(request.workspace.owner, adding=1)
     container = _validate_container(request.workspace, payload.container_id)
@@ -1037,7 +1041,7 @@ def create_item(request, payload: ItemIn):
         quantity=max(1, payload.quantity),
         metal_type=payload.metal_type,
         weight_value=payload.weight_value,
-        weight_unit=payload.weight_unit,
+        weight_unit=data["weight_unit"],
         purity=payload.purity,
         grading_service=payload.grading_service,
         cert_number=payload.cert_number.strip(),

@@ -32,6 +32,28 @@ def test_weight_normalization():
 
 
 @pytest.mark.django_db
+def test_create_item_accepts_vision_none_weight_unit(api_client, user_a):
+    """Novelty/paper identify often returns weight_unit=none — must not 400 on save."""
+    _, _, token_a = user_a
+    headers_a = {"HTTP_AUTHORIZATION": f"Bearer {token_a}"}
+    resp = api_client.post(
+        "/api/v1/catalog/items",
+        data=json.dumps({
+            "title": "$100 Payboy Novelty Token",
+            "category": "PAPER",
+            "metal_type": "NONE",
+            "weight_unit": "none",
+            "weight_value": "0",
+            "intake_source": "CAMERA",
+        }),
+        content_type="application/json",
+        **headers_a,
+    )
+    assert resp.status_code == 201, resp.content
+    assert resp.json()["weight_unit"] == "OZ_T"
+
+
+@pytest.mark.django_db
 def test_tenant_isolation_containers_photos_and_sorting(api_client, user_a, user_b):
     _, _, token_a = user_a
     _, _, token_b = user_b

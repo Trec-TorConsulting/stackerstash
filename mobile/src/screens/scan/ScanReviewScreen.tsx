@@ -358,7 +358,12 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
     if (candidate.weight_value !== undefined && candidate.weight_value !== null && Number(candidate.weight_value) > 0) {
       setWeightValue(Number(candidate.weight_value));
     }
-    if (candidate.weight_unit) setWeightUnit(String(candidate.weight_unit));
+    if (candidate.weight_unit) {
+      const unit = String(candidate.weight_unit).trim().toUpperCase();
+      if (['OZ_T', 'G', 'KG', 'OZ_AVDP'].includes(unit)) {
+        setWeightUnit(unit);
+      }
+    }
     if (candidate.purity !== undefined && candidate.purity !== null && Number(candidate.purity) > 0) {
       setPurity(Number(candidate.purity));
     }
@@ -460,6 +465,10 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
 
   const buildCreatePayload = () => {
     const resolvedCategory = normalizeIntakeCategory(category);
+    const allowedWeightUnits = new Set(['OZ_T', 'G', 'KG', 'OZ_AVDP']);
+    const rawUnit = (weightUnit || '').trim().toUpperCase();
+    // Vision returns "none" for paper/novelty; API WeightUnit has no NONE choice.
+    const safeWeightUnit = allowedWeightUnits.has(rawUnit) ? rawUnit : 'OZ_T';
     return {
       title: name.trim(),
       name: name.trim(),
@@ -474,7 +483,7 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
           ? metalType
           : 'NONE',
       weight_value: weightValue,
-      weight_unit: weightUnit,
+      weight_unit: safeWeightUnit,
       purity,
       grading_service: isGraded ? gradingService : 'NONE',
       grade: isGraded ? grade.trim() || undefined : undefined,

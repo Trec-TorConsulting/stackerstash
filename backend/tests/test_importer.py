@@ -292,6 +292,9 @@ def test_importer_helpers_photo_limits_redirects_and_appraisals(user_a, monkeypa
     assert normalize_weight_unit("kg") == CollectionItem.WeightUnit.KG
     assert normalize_weight_unit("oz_avdp") == CollectionItem.WeightUnit.OZ_AVDP
     assert normalize_weight_unit("ozt") == CollectionItem.WeightUnit.OZ_T
+    assert normalize_weight_unit("none") == CollectionItem.WeightUnit.OZ_T
+    assert normalize_weight_unit("NONE") == CollectionItem.WeightUnit.OZ_T
+    assert normalize_weight_unit("n/a") == CollectionItem.WeightUnit.OZ_T
     for raw_cat, expected_cat in [
         ("Banknote", "PAPER"),
         ("Ingot Bar", "BAR"),
