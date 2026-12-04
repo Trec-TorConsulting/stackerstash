@@ -4,7 +4,6 @@ import { render, screen, fireEvent, waitFor, act } from '@testing-library/react-
 import { NavigationContainer } from '@react-navigation/native';
 import { ScanReviewScreen } from '../screens/scan/ScanReviewScreen';
 import { CaptureScreen } from '../screens/scan/CaptureScreen';
-import { normalizeImage } from '../scan/normalizeImage';
 import { api } from '../services/api';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { manipulateAsync } from 'expo-image-manipulator';
@@ -13,6 +12,12 @@ import { enqueueScan } from '../services/offlineQueue';
 import { isDeviceOffline } from '../hooks/useNetworkStatus';
 
 jest.mock('../services/api');
+
+// Identity mock so ScanReview save/identify tests keep stable URIs; Capture still
+// navigates without awaiting normalize. Real normalizeImage is covered below via requireActual.
+jest.mock('../scan/normalizeImage', () => ({
+  normalizeImage: jest.fn(async (uri: string) => uri),
+}));
 
 let mockRole: string | undefined = 'OWNER';
 jest.mock('../context/AuthContext', () => ({
@@ -601,7 +606,8 @@ describe('Scan Section Tests', () => {
 
     it('normalizeImage uses a single manipulateAsync pass', async () => {
       (manipulateAsync as jest.Mock).mockClear();
-      const out = await normalizeImage('file:///big.jpg');
+      const { normalizeImage: realNormalize } = jest.requireActual('../scan/normalizeImage');
+      const out = await realNormalize('file:///big.jpg');
       expect(out).toContain('big.jpg');
       expect(manipulateAsync).toHaveBeenCalledTimes(1);
     });
@@ -631,7 +637,7 @@ describe('Scan Section Tests', () => {
       );
     });
 
-    it('seeds ScanReview with coin shapeMode after reverse capture', async () => {
+    it('seeds ScanReview immediately after reverse capture (does not await normalize)', async () => {
       render(
         <NavigationContainer>
           <CaptureScreen navigation={mockNavigation} />
@@ -653,6 +659,7 @@ describe('Scan Section Tests', () => {
         fireEvent.press(screen.getByTestId('camera-shutter-btn'));
       });
 
+      // Reverse shutter navigates with raw/best-available URIs; normalize runs on ScanReview.
       await waitFor(() => {
         expect(mockNavigation.navigate).toHaveBeenCalledWith(
           'ScanReview',
