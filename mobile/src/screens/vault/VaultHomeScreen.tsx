@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react';
 import {
   View,
   Text,
@@ -11,6 +11,7 @@ import {
   RefreshControl,
   Alert,
 } from 'react-native';
+import { useFocusEffect } from '@react-navigation/native';
 import { useInfiniteQuery, useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { api, CollectionItem, ContainerNode, resolveMediaUrl } from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
@@ -85,6 +86,19 @@ export const VaultHomeScreen: React.FC<{ navigation: any }> = ({ navigation }) =
     },
     getNextPageParam: (lastPage) => (lastPage.has_next ? lastPage.page + 1 : undefined),
   });
+
+  // Refetch when returning to Vault (detail/scan/import). Skip the initial focus —
+  // useInfiniteQuery already loads on mount.
+  const skipNextFocusRefetch = useRef(true);
+  useFocusEffect(
+    useCallback(() => {
+      if (skipNextFocusRefetch.current) {
+        skipNextFocusRefetch.current = false;
+        return;
+      }
+      void refetch();
+    }, [refetch])
+  );
 
   const { data: containers = [] } = useQuery<ContainerNode[]>({
     queryKey: ['containers', currentWorkspace?.id],

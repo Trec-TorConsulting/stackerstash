@@ -138,10 +138,34 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
 
   const deleteMutation = useMutation({
     mutationFn: () => api.deleteItem(id),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['items'] });
-      queryClient.invalidateQueries({ queryKey: ['summary'] });
-      queryClient.invalidateQueries({ queryKey: ['containers'] });
+    onSuccess: async () => {
+      // Drop the item from cached vault pages immediately so Vault doesn't show a ghost row.
+      queryClient.setQueriesData({ queryKey: ['items'] }, (old: unknown) => {
+        if (!old || typeof old !== 'object' || !('pages' in old)) return old;
+        const data = old as {
+          pages: Array<{ items: Array<{ id: string }>; total?: number; [k: string]: unknown }>;
+          pageParams: unknown;
+        };
+        return {
+          ...data,
+          pages: data.pages.map((page) => {
+            const nextItems = page.items.filter((item) => item.id !== id);
+            const removed = page.items.length - nextItems.length;
+            return {
+              ...page,
+              items: nextItems,
+              total:
+                typeof page.total === 'number' ? Math.max(0, page.total - removed) : page.total,
+            };
+          }),
+        };
+      });
+      queryClient.removeQueries({ queryKey: itemKey });
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['items'] }),
+        queryClient.invalidateQueries({ queryKey: ['summary'] }),
+        queryClient.invalidateQueries({ queryKey: ['containers'] }),
+      ]);
       navigation.goBack();
     },
     onError: (err: any) => setActionError(err?.message || 'Failed to delete item.'),

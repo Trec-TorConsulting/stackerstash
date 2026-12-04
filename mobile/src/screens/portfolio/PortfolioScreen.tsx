@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useCallback, useRef } from 'react';
 import {
   View,
   Text,
@@ -8,6 +8,7 @@ import {
   RefreshControl,
   TouchableOpacity,
 } from 'react-native';
+import { useFocusEffect } from '@react-navigation/native';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { api, PortfolioSummary } from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
@@ -21,6 +22,17 @@ export const PortfolioScreen: React.FC = () => {
     queryKey: ['summary', currentWorkspace?.id],
     queryFn: () => api.getSummary(),
   });
+
+  const skipNextFocusRefetch = useRef(true);
+  useFocusEffect(
+    useCallback(() => {
+      if (skipNextFocusRefetch.current) {
+        skipNextFocusRefetch.current = false;
+        return;
+      }
+      void refetch();
+    }, [refetch])
+  );
 
   const refreshSpotsMutation = useMutation({
     mutationFn: () => api.refreshSpots(),

@@ -1470,7 +1470,9 @@ def duplicate_item(request, item_id: UUID):
 
 
 @catalog_router.delete("/items/{item_id}", response={204: None})
+@transaction.atomic
 def delete_item(request, item_id: UUID):
+    """Delete item + photos in one transaction; storage cleanup runs only after commit."""
     require_editor(request)
     item = get_object_or_404(CollectionItem, id=item_id, workspace=request.workspace)
     for photo in item.photos.all():

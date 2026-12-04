@@ -7,6 +7,7 @@ import { QueryClientProvider } from '@tanstack/react-query';
 import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
 import { queryClient } from './src/services/queryClient';
 import {
+  bindFocusManagerToAppState,
   bindOnlineManagerToNetInfo,
   buildPersistOptions,
   createEncryptedPersister,
@@ -19,6 +20,7 @@ import { ErrorBoundary } from './src/components/ErrorBoundary';
 LogBox.ignoreAllLogs(true);
 initSentry();
 bindOnlineManagerToNetInfo();
+bindFocusManagerToAppState();
 
 type Persister = Awaited<ReturnType<typeof createEncryptedPersister>>;
 

@@ -284,8 +284,8 @@ TRUSTED_PROXY_CIDRS = [
     if cidr.strip()
 ]
 
-# JWT config (15-min access tokens, rotating refresh sessions, dedicated signing keys with kid)
-JWT_ACCESS_TTL_SECONDS = int(os.getenv("JWT_ACCESS_TTL_SECONDS", "900"))
+# JWT config (24h access tokens, rotating refresh sessions, dedicated signing keys with kid)
+JWT_ACCESS_TTL_SECONDS = int(os.getenv("JWT_ACCESS_TTL_SECONDS", str(24 * 86400)))
 JWT_REFRESH_TTL_SECONDS = int(os.getenv("JWT_REFRESH_TTL_SECONDS", str(30 * 86400)))
 JWT_ISSUER = os.getenv("JWT_ISSUER", "stackerstash").strip()
 JWT_AUDIENCE = os.getenv("JWT_AUDIENCE", "stackerstash-api").strip()
