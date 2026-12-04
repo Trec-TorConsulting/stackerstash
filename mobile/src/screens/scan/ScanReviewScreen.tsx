@@ -61,10 +61,38 @@ const METAL_TYPES = ['NONE', 'GOLD', 'SILVER', 'PLATINUM', 'PALLADIUM', 'COPPER'
 
 function normalizeIntakeCategory(raw: string | undefined | null, fallback = 'COIN'): string {
   const cat = (raw || fallback).toUpperCase().trim();
-  if (cat === 'CURRENCY' || cat === 'BANKNOTE' || cat === 'NOTE') return 'PAPER';
+  if (cat === 'CURRENCY' || cat === 'BANKNOTE' || cat === 'NOTE' || cat === 'NOVELTY_NOTE') {
+    return 'PAPER';
+  }
   if (cat === 'BULLION' || cat === 'INGOT') return 'BAR';
   if ((INTAKE_CATEGORIES as readonly string[]).includes(cat)) return cat;
   return fallback;
+}
+
+/** Infer intake category from Vision taxonomy when AI returns OTHER/COIN/empty. */
+function categoryFromTaxonomyOrTitle(
+  taxonomyPath: string | undefined | null,
+  title: string | undefined | null
+): string | null {
+  const tax = (taxonomyPath || '').toLowerCase();
+  const titleL = (title || '').toLowerCase();
+  const blob = `${tax} ${titleL}`;
+  if (
+    tax.startsWith('paper') ||
+    tax.includes('paper currency') ||
+    tax.includes('banknote') ||
+    /\b(goldback|silverback|banknote|bank note|novelty .*(bill|note)|mythic bucks)\b/.test(blob) ||
+    /\b(bill|note|currency)\b/.test(titleL)
+  ) {
+    return 'PAPER';
+  }
+  if (tax.includes('trading card') || tax.includes('/cards') || /\b(psa|bgs|cgc)\b/.test(blob)) {
+    return 'CARD';
+  }
+  if (tax.includes('slab') || /\b(ngc|pcgs|anacs)\b/.test(blob)) {
+    return 'SLAB';
+  }
+  return null;
 }
 
 function initialCategoryForShapeMode(shapeMode: string | undefined): string {
@@ -374,7 +402,16 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
     } else if (hasValidService && PAPER_GRADING_SERVICES.has(rawService)) {
       nextCategory = 'PAPER';
     }
-    if (candidate.category || hasValidService) {
+    // Vision often returns OTHER for novelty foil notes while taxonomy is Paper Currency —
+    // without this, upload shape_hint stays "coin" and circular-masks the bill.
+    const inferred = categoryFromTaxonomyOrTitle(
+      candidate.taxonomy_path || taxonomyPath,
+      candidate.title || candidate.name || name
+    );
+    if (inferred && (nextCategory === 'OTHER' || nextCategory === 'COIN' || !candidate.category)) {
+      nextCategory = inferred;
+    }
+    if (candidate.category || hasValidService || inferred) {
       setCategory(nextCategory);
     }
 
@@ -394,20 +431,25 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
 
   const computeShapeHint = (): string => {
     const resolvedCategory = normalizeIntakeCategory(category);
+    const inferred =
+      resolvedCategory === 'OTHER' || resolvedCategory === 'COIN'
+        ? categoryFromTaxonomyOrTitle(taxonomyPath, name)
+        : null;
+    const effectiveCategory = inferred || resolvedCategory;
     let shapeHint: string = 'coin';
-    if (isGraded || resolvedCategory === 'SLAB') {
-      if (resolvedCategory === 'CARD' || CARD_GRADING_SERVICES.has(gradingService)) {
+    if (isGraded || effectiveCategory === 'SLAB') {
+      if (effectiveCategory === 'CARD' || CARD_GRADING_SERVICES.has(gradingService)) {
         shapeHint = 'rect';
-      } else if (resolvedCategory === 'PAPER' || PAPER_GRADING_SERVICES.has(gradingService)) {
+      } else if (effectiveCategory === 'PAPER' || PAPER_GRADING_SERVICES.has(gradingService)) {
         shapeHint = 'note';
       } else {
         shapeHint = 'slab';
       }
-    } else if (resolvedCategory === 'CARD') {
+    } else if (effectiveCategory === 'CARD') {
       shapeHint = 'rect';
-    } else if (resolvedCategory === 'PAPER') {
+    } else if (effectiveCategory === 'PAPER') {
       shapeHint = 'note';
-    } else if (resolvedCategory === 'BAR') {
+    } else if (effectiveCategory === 'BAR') {
       shapeHint = 'bar';
     }
     return shapeHint;
@@ -712,7 +754,9 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
       <TouchableOpacity
         testID="ai-identify-btn"
         style={styles.aiButton}
-        onPress={handleAiIdentify}
+        onPress={() => {
+          void handleAiIdentify();
+        }}
         disabled={isIdentifying || isSaving}
         accessibilityRole="button"
         accessibilityLabel="AI Smart Identify Item"

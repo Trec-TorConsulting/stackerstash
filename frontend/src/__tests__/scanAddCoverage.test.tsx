@@ -8,6 +8,8 @@ import * as cameraMetrics from "../lib/cameraMetrics";
 import * as imageUtils from "../lib/imageUtils";
 import {
   applyGuidedShapeCategory,
+  categoryFromTaxonomyOrTitle,
+  gradedSlabUploadOptions,
   mergeGuidedIdentifyFields,
   ScanAddPage,
 } from "../pages/ScanAddPage";
@@ -585,6 +587,11 @@ describe("ScanAddPage full coverage", () => {
     expect(applyGuidedShapeCategory("CARD", "coin")).toBe("COIN");
     expect(applyGuidedShapeCategory("COIN", "note")).toBe("PAPER");
     expect(applyGuidedShapeCategory("COIN", undefined)).toBe("COIN");
+    expect(categoryFromTaxonomyOrTitle("Paper Currency/Novelty", "Playboy $100", "OTHER")).toBe(
+      "PAPER",
+    );
+    expect(gradedSlabUploadOptions("PAPER", "NONE", "OBVERSE").shapeHint).toBe("note");
+    expect(gradedSlabUploadOptions("SLAB", "NGC", "OBVERSE").shapeHint).toBe("slab");
 
     const baseForm = {
       title: "",

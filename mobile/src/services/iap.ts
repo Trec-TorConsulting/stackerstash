@@ -113,8 +113,8 @@ export async function purchaseSubscription(productId: string): Promise<void> {
       type: 'subs',
       request:
         Platform.OS === 'ios'
-          ? { ios: { sku: productId } }
-          : { android: { skus: [productId] } },
+          ? { apple: { sku: productId } }
+          : { google: { skus: [productId] } },
     });
     const purchases = Array.isArray(result) ? result : result ? [result] : [];
     if (!purchases.length) {
