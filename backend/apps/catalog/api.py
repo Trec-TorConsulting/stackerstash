@@ -1627,8 +1627,22 @@ def _item_shape_hint(item: CollectionItem, label: str) -> str | None:
     card_text = f"{item.title} {item.notes}".lower()
     if any(k in card_text for k in ("certificate of authenticity", "assay", "proof set", "themed card", "frack")):
         return "rect"
-    if any(k in card_text for k in ("goldback", "silverback", "banknote", "mythic bucks", "novelty")) and any(
-        k in card_text for k in ("bill", "note", "currency", "bucks", "banknote", "goldback", "silverback")
+    if (
+        "playboy" in card_text
+        or "payboy" in card_text
+        or "$100" in card_text
+        or "$50" in card_text
+        or "$20" in card_text
+        or "$10" in card_text
+        or "$5" in card_text
+        or "$1" in card_text
+        or (
+            any(k in card_text for k in ("goldback", "silverback", "banknote", "mythic bucks", "novelty"))
+            and any(
+                k in card_text
+                for k in ("bill", "note", "currency", "bucks", "banknote", "goldback", "silverback", "$")
+            )
+        )
     ):
         return "note"
     sibling = item.photos.exclude(label=label).filter(width__isnull=False, height__isnull=False).first()

@@ -1085,6 +1085,20 @@ def detect_quadrilateral_corners(img: Image.Image) -> np.ndarray | None:
     return best_quad
 
 
+def _corners_from_card_rect(
+    rect: tuple[float, float, float, float, float],
+) -> np.ndarray:
+    """Convert OpenCV minAreaRect tuple to ordered TL/TR/BR/BL corners."""
+    cx, cy, rw, rh, angle = rect
+    box = cv2.boxPoints(((float(cx), float(cy)), (float(rw), float(rh)), float(angle)))
+    return _order_quad_points(box.astype(np.float32))
+
+
+def _rect_aspect(rect: tuple[float, float, float, float, float]) -> float:
+    _cx, _cy, rw, rh, _angle = rect
+    return max(float(rw), float(rh)) / max(1.0, min(float(rw), float(rh)))
+
+
 def extract_deskewed_note_cutout(
     rgba: Image.Image,
     corners: np.ndarray | None = None,
@@ -1095,14 +1109,11 @@ def extract_deskewed_note_cutout(
     if corners is None:
         corners = detect_quadrilateral_corners(rgba)
     if corners is None:
-        card_rect = detect_card_rectangle(rgba)
+        card_rect = detect_card_rectangle(rgba, shape_hint="note")
         if card_rect is not None:
-            return extract_rectangular_cutout(
-                rgba,
-                card_rect,
-                corner_ratio=_RECT_CORNER_RATIOS.get("note", 0.015),
-                padding_ratio=NOTE_CROP_PADDING_RATIO,
-            )
+            # Always unwarp via the rotated rect — axis-aligned masking leaves
+            # tilted foil notes with black corner wedges (Playboy novelty scans).
+            return extract_deskewed_note_cutout(rgba, _corners_from_card_rect(card_rect))
         return rgba
 
     # Expand corners slightly outward from the quad centroid so soft paper edges
@@ -1621,6 +1632,63 @@ def _score_note_content_upright(img: Image.Image) -> float:
     return score
 
 
+def _ocr_note_orientation_preference(img: Image.Image) -> float:
+    """
+    Return positive when OCR reads better upright, negative when 180° is better.
+    Novelty holographic notes defeat seal/edge heuristics; readable Latin glyphs
+    (PLAYBOY, $100, serials) are a reliable 0-vs-180 cue. Returns 0.0 when OCR
+    is unavailable or inconclusive.
+    """
+    try:
+        from apps.vision.ocr import _get_ocr_engine
+    except Exception:
+        return 0.0
+    engine = _get_ocr_engine()
+    if engine is None:
+        return 0.0
+
+    def _text_score(candidate: Image.Image) -> float:
+        work = candidate.convert("RGB")
+        if max(work.size) > 640:
+            work = work.copy()
+            work.thumbnail((640, 640), Image.Resampling.BILINEAR)
+        buf = io.BytesIO()
+        work.save(buf, format="JPEG", quality=85)
+        try:
+            result, _ = engine(buf.getvalue())
+        except Exception:
+            return 0.0
+        if not result:
+            return 0.0
+        score = 0.0
+        for entry in result:
+            if not isinstance(entry, (list, tuple)) or len(entry) < 2:
+                continue
+            text = str(entry[1]).strip().upper()
+            if len(text) < 2:
+                continue
+            try:
+                conf = float(entry[2]) if len(entry) > 2 and entry[2] is not None else 0.7
+            except (TypeError, ValueError):
+                conf = 0.7
+            if conf < 0.35:
+                continue
+            # Prefer real words / currency tokens over noise glyphs.
+            bonus = 1.0
+            if any(tok in text for tok in ("PLAYBOY", "CURRENCY", "DOLLAR", "FEDERAL", "RESERVE", "STATES")):
+                bonus = 3.0
+            elif "$" in text or text.startswith("NO") or any(ch.isdigit() for ch in text):
+                bonus = 2.0
+            score += conf * bonus * min(8.0, float(len(text)))
+        return score
+
+    upright = _text_score(img)
+    flipped = _text_score(img.transpose(Image.Transpose.ROTATE_180))
+    if upright <= 0.0 and flipped <= 0.0:
+        return 0.0
+    return upright - flipped
+
+
 def _orient_note_content_upright(img: Image.Image) -> Image.Image:
     """
     Banknotes are inherently landscape. Never leave them portrait — engraved
@@ -1644,6 +1712,15 @@ def _orient_note_content_upright(img: Image.Image) -> Image.Image:
     upright = _score_note_content_upright(oriented)
     flipped = oriented.transpose(Image.Transpose.ROTATE_180)
     flipped_score = _score_note_content_upright(flipped)
+
+    # Prefer local OCR for 0-vs-180 on foil/novelty notes — US seal heuristics
+    # often invert holographic Playboy-style bills.
+    ocr_pref = _ocr_note_orientation_preference(oriented)
+    if ocr_pref <= -1.0:
+        return flipped
+    if ocr_pref >= 1.0:
+        return oriented
+
     if flipped_score >= upright + 0.12:
         return flipped
     return oriented
@@ -2459,7 +2536,7 @@ def deskew_tilted_rectangle(
     *,
     shape_hint: str | None = None,
     min_angle_deg: float = 1.0,
-    max_angle_deg: float = 15.0,
+    max_angle_deg: float | None = None,
 ) -> tuple[Image.Image, float]:
     """
     Straighten a slightly tilted rectangular collectible (slab, note, proof set, flip)
@@ -2471,6 +2548,11 @@ def deskew_tilted_rectangle(
     w, h = img.size
     if w < 64 or h < 64:
         return img, 0.0
+
+    # Hand-held novelty foil notes often land at 16–30°; the old 15° cap left them
+    # axis-cropped with black corner wedges.
+    if max_angle_deg is None:
+        max_angle_deg = 35.0 if (shape_hint or "").lower() in ("note", "rect") else 15.0
 
     card_rect = detect_card_rectangle(img, shape_hint=shape_hint)
     if card_rect is None:
@@ -2717,20 +2799,14 @@ def process_item_image(
                         if q_area < 0.70 * n_area and n_area > q_area * 1.15:
                             use_outer = True
                     if use_outer and note_rect is not None:
-                        img = extract_rectangular_cutout(
-                            img.convert("RGBA"),
-                            note_rect,
-                            corner_ratio=_RECT_CORNER_RATIOS.get("note", 0.015),
-                            padding_ratio=NOTE_CROP_PADDING_RATIO,
+                        img = extract_deskewed_note_cutout(
+                            img.convert("RGBA"), _corners_from_card_rect(note_rect)
                         )
                     else:
                         img = extract_deskewed_note_cutout(img.convert("RGBA"), corners)
                 elif note_rect is not None:
-                    img = extract_rectangular_cutout(
-                        img.convert("RGBA"),
-                        note_rect,
-                        corner_ratio=_RECT_CORNER_RATIOS.get("note", 0.015),
-                        padding_ratio=NOTE_CROP_PADDING_RATIO,
+                    img = extract_deskewed_note_cutout(
+                        img.convert("RGBA"), _corners_from_card_rect(note_rect)
                     )
                 else:
                     # Sleeved notes on woven mats often defeat Canny/GrabCut; fall back
@@ -2756,6 +2832,13 @@ def process_item_image(
                 # the whole desk as a "card" and skipped circular cutout (tall mat crops).
                 if circle is not None and not _is_embedded_coin_in_card(img, circle):
                     img = extract_coin_cutout(img.convert("RGBA"), *circle, square_canvas=True)
+                elif card_rect is not None and _rect_aspect(card_rect) >= 1.55:
+                    # Vision often labels novelty foil bills as OTHER → client sends
+                    # coin hint; wide rectangles must still unwarp as notes.
+                    shape_hint = "note"
+                    img = extract_deskewed_note_cutout(
+                        img.convert("RGBA"), _corners_from_card_rect(card_rect)
+                    )
                 elif card_rect is not None:
                     img = extract_rectangular_cutout(img.convert("RGBA"), card_rect, corner_ratio=0.03)
                 else:
