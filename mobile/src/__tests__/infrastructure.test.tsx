@@ -2,7 +2,7 @@ import React from 'react';
 import { render, screen, act, waitFor } from '@testing-library/react-native';
 import NetInfo from '@react-native-community/netinfo';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { QueryClient, QueryClientProvider, onlineManager } from '@tanstack/react-query';
+import { QueryClient, QueryClientProvider, focusManager, onlineManager } from '@tanstack/react-query';
 import * as Sentry from '@sentry/react-native';
 import { OfflineBanner, useOfflineBannerVisible } from '../components/OfflineBanner';
 import { OfflineSyncManager } from '../components/OfflineSyncManager';
@@ -11,12 +11,13 @@ import * as offlineQueue from '../services/offlineQueue';
 import {
   shouldPersistQuery,
   bindOnlineManagerToNetInfo,
+  bindFocusManagerToAppState,
   buildPersistOptions,
   clearPersistedQueryCache,
   createEncryptedPersister,
   QUERY_CACHE_KEY,
 } from '../services/cachePersistence';
-import { Text } from 'react-native';
+import { AppState, Text } from 'react-native';
 
 let mockAuth: any = { user: null, currentWorkspace: null };
 jest.mock('../context/AuthContext', () => ({ useAuth: () => mockAuth }));
@@ -162,6 +163,23 @@ describe('cachePersistence', () => {
     });
     register(setOnline);
     expect(setOnline.mock.calls.map((c) => c[0])).toEqual([false, true]);
+  });
+
+  it('binds react-query focus state to AppState', () => {
+    const setFocused = jest.spyOn(focusManager, 'setFocused');
+    const remove = jest.fn();
+    const addSpy = jest.spyOn(AppState, 'addEventListener').mockReturnValue({ remove } as never);
+    const unbind = bindFocusManagerToAppState();
+    expect(setFocused).toHaveBeenCalledWith(AppState.currentState === 'active');
+    const onChange = addSpy.mock.calls[0][1] as (status: string) => void;
+    onChange('background');
+    expect(setFocused).toHaveBeenCalledWith(false);
+    onChange('active');
+    expect(setFocused).toHaveBeenCalledWith(true);
+    unbind();
+    expect(remove).toHaveBeenCalled();
+    addSpy.mockRestore();
+    setFocused.mockRestore();
   });
 
   it('round-trips through the encrypted persister and drops corrupt payloads', async () => {

@@ -1,8 +1,9 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createAsyncStoragePersister } from '@tanstack/query-async-storage-persister';
 import type { PersistQueryClientOptions } from '@tanstack/react-query-persist-client';
-import { onlineManager, type Query } from '@tanstack/react-query';
+import { focusManager, onlineManager, type Query } from '@tanstack/react-query';
 import NetInfo from '@react-native-community/netinfo';
+import { AppState, type AppStateStatus, Platform } from 'react-native';
 import {
   decryptCachePayload,
   encryptCachePayload,
@@ -31,6 +32,23 @@ export function bindOnlineManagerToNetInfo(): () => void {
     })
   );
   return () => undefined;
+}
+
+/**
+ * Wire React Query's focus manager to AppState so refetchOnWindowFocus works in RN.
+ * Without this, vault lists stay stale until a manual pull-to-refresh.
+ */
+export function bindFocusManagerToAppState(): () => void {
+  if (Platform.OS === 'web') {
+    return () => undefined;
+  }
+  const onChange = (status: AppStateStatus) => {
+    focusManager.setFocused(status === 'active');
+  };
+  const sub = AppState.addEventListener('change', onChange);
+  // Reflect current state immediately (cold start is already active).
+  onChange(AppState.currentState);
+  return () => sub.remove();
 }
 
 export async function createEncryptedPersister() {
