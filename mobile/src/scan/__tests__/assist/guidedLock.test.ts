@@ -3,8 +3,8 @@ import {
   createInitialGuidedLockState,
   preferOuterCardBox,
   type GuidedLockState,
-} from '../guidedLock';
-import { emptyGuidedSample, lockReadySample, sampleFromDetectedBoxes } from '../guidedAnalyzer';
+} from '../../assist/guidedLock';
+import { emptyGuidedSample, lockReadySample, sampleFromDetectedBoxes } from '../../assist/guidedAnalyzer';
 
 function feed(
   state: GuidedLockState,

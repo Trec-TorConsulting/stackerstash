@@ -2,8 +2,9 @@ import React from 'react';
 import { Alert, Image, TouchableOpacity } from 'react-native';
 import { render, screen, fireEvent, waitFor, act } from '@testing-library/react-native';
 import { NavigationContainer } from '@react-navigation/native';
-import { IntakeReviewScreen } from '../screens/scan/IntakeReviewScreen';
-import { GuidedScanScreen, normalizeImage } from '../screens/scan/GuidedScanScreen';
+import { ScanReviewScreen } from '../screens/scan/ScanReviewScreen';
+import { CaptureScreen } from '../screens/scan/CaptureScreen';
+import { normalizeImage } from '../scan/normalizeImage';
 import { api } from '../services/api';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { manipulateAsync } from 'expo-image-manipulator';
@@ -73,11 +74,11 @@ describe('Scan Section Tests', () => {
     navigation: mockNavigation,
   };
 
-  describe('IntakeReviewScreen', () => {
+  describe('ScanReviewScreen', () => {
     it('seeds CARD category from auto-derived card shapeMode', async () => {
       await render(
         <QueryClientProvider client={queryClient}>
-          <IntakeReviewScreen
+          <ScanReviewScreen
             {...defaultProps}
             route={{
               params: {
@@ -102,7 +103,7 @@ describe('Scan Section Tests', () => {
 
       await render(
         <QueryClientProvider client={queryClient}>
-          <IntakeReviewScreen {...defaultProps} />
+          <ScanReviewScreen {...defaultProps} />
         </QueryClientProvider>
       );
 
@@ -157,7 +158,7 @@ describe('Scan Section Tests', () => {
     it('supports 90-degree clockwise image rotation', async () => {
       render(
         <QueryClientProvider client={queryClient}>
-          <IntakeReviewScreen {...defaultProps} />
+          <ScanReviewScreen {...defaultProps} />
         </QueryClientProvider>
       );
 
@@ -183,7 +184,7 @@ describe('Scan Section Tests', () => {
 
       render(
         <QueryClientProvider client={queryClient}>
-          <IntakeReviewScreen {...defaultProps} />
+          <ScanReviewScreen {...defaultProps} />
         </QueryClientProvider>
       );
 
@@ -241,7 +242,7 @@ describe('Scan Section Tests', () => {
 
       render(
         <QueryClientProvider client={queryClient}>
-          <IntakeReviewScreen {...defaultProps} />
+          <ScanReviewScreen {...defaultProps} />
         </QueryClientProvider>
       );
 
@@ -276,7 +277,7 @@ describe('Scan Section Tests', () => {
 
       render(
         <QueryClientProvider client={queryClient}>
-          <IntakeReviewScreen {...defaultProps} />
+          <ScanReviewScreen {...defaultProps} />
         </QueryClientProvider>
       );
 
@@ -346,7 +347,7 @@ describe('Scan Section Tests', () => {
 
       render(
         <QueryClientProvider client={queryClient}>
-          <IntakeReviewScreen {...defaultProps} />
+          <ScanReviewScreen {...defaultProps} />
         </QueryClientProvider>
       );
 
@@ -390,7 +391,7 @@ describe('Scan Section Tests', () => {
       });
     });
 
-    it('returns to GuidedScan camera after save success via Scan Next', async () => {
+    it('returns to Capture camera after save success via Scan Next', async () => {
       (api.createItem as jest.Mock).mockResolvedValue({ id: 'item_next_scan', name: '1921 Morgan' });
       (api.uploadPhoto as jest.Mock).mockResolvedValue({ id: 'photo_1', is_primary: true });
       (api.appraiseItem as jest.Mock).mockResolvedValue({ id: 'job_123', status: 'PENDING' });
@@ -399,7 +400,7 @@ describe('Scan Section Tests', () => {
 
       render(
         <QueryClientProvider client={queryClient}>
-          <IntakeReviewScreen {...defaultProps} />
+          <ScanReviewScreen {...defaultProps} />
         </QueryClientProvider>
       );
 
@@ -442,7 +443,7 @@ describe('Scan Section Tests', () => {
         index: 0,
         routes: [
           {
-            name: 'GuidedScan',
+            name: 'Capture',
             params: expect.objectContaining({ resetToken: expect.any(Number) }),
           },
         ],
@@ -455,7 +456,7 @@ describe('Scan Section Tests', () => {
 
       await render(
         <QueryClientProvider client={queryClient}>
-          <IntakeReviewScreen {...defaultProps} />
+          <ScanReviewScreen {...defaultProps} />
         </QueryClientProvider>
       );
 
@@ -484,7 +485,7 @@ describe('Scan Section Tests', () => {
           success(1000, 800)) as any);
       await render(
         <QueryClientProvider client={queryClient}>
-          <IntakeReviewScreen {...defaultProps} />
+          <ScanReviewScreen {...defaultProps} />
         </QueryClientProvider>
       );
       await waitFor(() => {
@@ -502,7 +503,7 @@ describe('Scan Section Tests', () => {
       mockRole = 'VIEWER';
       await render(
         <QueryClientProvider client={queryClient}>
-          <IntakeReviewScreen {...defaultProps} />
+          <ScanReviewScreen {...defaultProps} />
         </QueryClientProvider>
       );
       expect(screen.getByTestId('view-only-notice')).toBeTruthy();
@@ -513,19 +514,19 @@ describe('Scan Section Tests', () => {
       mockRole = undefined;
       await render(
         <QueryClientProvider client={queryClient}>
-          <IntakeReviewScreen {...defaultProps} />
+          <ScanReviewScreen {...defaultProps} />
         </QueryClientProvider>
       );
       expect(screen.getByTestId('view-only-notice')).toBeTruthy();
     });
   });
 
-  describe('GuidedScanScreen', () => {
+  describe('CaptureScreen', () => {
     it('shows the view-only notice instead of the camera for Viewers', async () => {
       mockRole = 'VIEWER';
       await render(
         <NavigationContainer>
-          <GuidedScanScreen navigation={mockNavigation} />
+          <CaptureScreen navigation={mockNavigation} />
         </NavigationContainer>
       );
       expect(screen.getByTestId('view-only-notice')).toBeTruthy();
@@ -534,7 +535,7 @@ describe('Scan Section Tests', () => {
     it('renders viewfinder with hardware zoom controls and updates zoom state', async () => {
       render(
         <NavigationContainer>
-          <GuidedScanScreen navigation={mockNavigation} />
+          <CaptureScreen navigation={mockNavigation} />
         </NavigationContainer>
       );
 
@@ -552,7 +553,7 @@ describe('Scan Section Tests', () => {
       });
 
       // Reticle present; shape-mode pills fully removed (auto-derived shape)
-      expect(screen.getByTestId('camera-reticle')).toBeTruthy();
+      expect(screen.getByTestId('camera-guide-brackets')).toBeTruthy();
       expect(screen.queryByText('Coin')).toBeNull();
       expect(screen.queryByText('Note / Goldback')).toBeNull();
       expect(screen.queryByText('Slab')).toBeNull();
@@ -563,7 +564,7 @@ describe('Scan Section Tests', () => {
     it('provides photo library import button and opens media picker', async () => {
       render(
         <NavigationContainer>
-          <GuidedScanScreen navigation={mockNavigation} />
+          <CaptureScreen navigation={mockNavigation} />
         </NavigationContainer>
       );
 
@@ -587,7 +588,7 @@ describe('Scan Section Tests', () => {
     it('does not expose Guided autosnap controls in basics camera', async () => {
       render(
         <NavigationContainer>
-          <GuidedScanScreen navigation={mockNavigation} />
+          <CaptureScreen navigation={mockNavigation} />
         </NavigationContainer>
       );
 
@@ -608,7 +609,7 @@ describe('Scan Section Tests', () => {
     it('advances to reverse immediately on shutter without waiting for Guided', async () => {
       render(
         <NavigationContainer>
-          <GuidedScanScreen navigation={mockNavigation} />
+          <CaptureScreen navigation={mockNavigation} />
         </NavigationContainer>
       );
 
@@ -625,15 +626,15 @@ describe('Scan Section Tests', () => {
         expect(screen.getByText('STEP 2: BACK (REVERSE)')).toBeTruthy();
       });
       expect(mockNavigation.navigate).not.toHaveBeenCalledWith(
-        'IntakeReview',
+        'ScanReview',
         expect.anything()
       );
     });
 
-    it('seeds IntakeReview with coin shapeMode after reverse capture', async () => {
+    it('seeds ScanReview with coin shapeMode after reverse capture', async () => {
       render(
         <NavigationContainer>
-          <GuidedScanScreen navigation={mockNavigation} />
+          <CaptureScreen navigation={mockNavigation} />
         </NavigationContainer>
       );
 
@@ -654,7 +655,7 @@ describe('Scan Section Tests', () => {
 
       await waitFor(() => {
         expect(mockNavigation.navigate).toHaveBeenCalledWith(
-          'IntakeReview',
+          'ScanReview',
           expect.objectContaining({
             shapeMode: 'coin',
             captures: expect.objectContaining({
@@ -669,7 +670,7 @@ describe('Scan Section Tests', () => {
     it('manual shutter stays enabled on the basics camera', async () => {
       render(
         <NavigationContainer>
-          <GuidedScanScreen navigation={mockNavigation} />
+          <CaptureScreen navigation={mockNavigation} />
         </NavigationContainer>
       );
 
@@ -685,7 +686,7 @@ describe('Scan Section Tests', () => {
         const [resetToken, setResetToken] = React.useState<number | undefined>(undefined);
         return (
           <>
-            <GuidedScanScreen
+            <CaptureScreen
               navigation={mockNavigation}
               route={{ params: { resetToken } }}
             />

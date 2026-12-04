@@ -19,6 +19,12 @@ import { useAuth } from '../../context/AuthContext';
 import { useWorkspacePermissions } from '../../hooks/useWorkspacePermissions';
 import { exportInsuranceReport } from '../../services/insuranceReport';
 import { clearOfflineQueue } from '../../services/offlineQueue';
+import {
+  fetchSubscriptionProducts,
+  IapUnavailableError,
+  purchaseSubscription,
+  restoreAndVerifyPurchases,
+} from '../../services/iap';
 import { api, BillingStatus, CredentialStatus, WorkspaceSettings } from '../../services/api';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import {
@@ -103,6 +109,7 @@ export const SettingsScreen: React.FC = () => {
   const [deletePassword, setDeletePassword] = useState('');
   const [isDeletingAccount, setIsDeletingAccount] = useState(false);
   const [isRestoringIap, setIsRestoringIap] = useState(false);
+  const [isUpgradingIap, setIsUpgradingIap] = useState(false);
 
   const [isExportingReport, setIsExportingReport] = useState(false);
 
@@ -125,6 +132,66 @@ export const SettingsScreen: React.FC = () => {
         billingStatus.cancel_at_period_end ? ' • cancels at period end' : ''
       }${billingStatus.source && billingStatus.source !== 'NONE' ? ` • via ${billingStatus.source}` : ''}`
     : null;
+
+  const refreshEntitlements = async () => {
+    await refetchBilling();
+    await refreshProfile();
+  };
+
+  const handleUpgradeSubscription = async () => {
+    setIsUpgradingIap(true);
+    try {
+      const products = await fetchSubscriptionProducts();
+      const buttons = [
+        ...products.map((product) => ({
+          text: `${product.title}${product.displayPrice ? ` — ${product.displayPrice}` : ''}`,
+          onPress: async () => {
+            try {
+              await purchaseSubscription(product.id);
+              await refreshEntitlements();
+              Alert.alert('Upgrade Complete', 'Your subscription entitlements have been updated.');
+            } catch (err: any) {
+              Alert.alert(
+                'Upgrade Failed',
+                err instanceof IapUnavailableError
+                  ? err.message
+                  : err?.message || 'Unable to complete the in-app purchase.'
+              );
+            }
+          },
+        })),
+        { text: 'Cancel', style: 'cancel' as const },
+      ];
+      Alert.alert('Upgrade Plan', 'Choose a subscription (App Store / Play Billing).', buttons);
+    } catch (err: any) {
+      Alert.alert(
+        'Upgrade Unavailable',
+        err instanceof IapUnavailableError
+          ? err.message
+          : err?.message || 'Unable to load store products.'
+      );
+    } finally {
+      setIsUpgradingIap(false);
+    }
+  };
+
+  const handleRestorePurchases = async () => {
+    setIsRestoringIap(true);
+    try {
+      const result = await restoreAndVerifyPurchases();
+      await refreshEntitlements();
+      Alert.alert(
+        'Purchases Restored',
+        result.verified > 0
+          ? `Synced ${result.verified} store entitlement${result.verified === 1 ? '' : 's'}.`
+          : 'Store contacted. No matching Stackers Stash subscriptions were found to verify.'
+      );
+    } catch (err: any) {
+      Alert.alert('Restore Failed', err?.message || 'Unable to restore purchases.');
+    } finally {
+      setIsRestoringIap(false);
+    }
+  };
 
   const handleExportInsuranceReport = async () => {
     setIsExportingReport(true);
@@ -285,26 +352,28 @@ export const SettingsScreen: React.FC = () => {
               </Text>
             </>
           )}
-          <View style={{ flexDirection: 'row', gap: 12, marginTop: 12 }}>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginTop: 12 }}>
+            <TouchableOpacity
+              testID="upgrade-iap-btn"
+              onPress={handleUpgradeSubscription}
+              disabled={isUpgradingIap || isRestoringIap}
+              style={styles.inlineLinkBtn}
+              accessibilityRole="button"
+              accessibilityLabel="Upgrade subscription"
+              accessibilityState={{ disabled: isUpgradingIap || isRestoringIap, busy: isUpgradingIap }}
+            >
+              <Text style={styles.manageLink}>
+                {isUpgradingIap ? 'Loading plans...' : 'Upgrade'}
+              </Text>
+            </TouchableOpacity>
             <TouchableOpacity
               testID="restore-purchases-btn"
-              onPress={async () => {
-                setIsRestoringIap(true);
-                try {
-                  await refetchBilling();
-                  await refreshProfile();
-                  Alert.alert('Purchases Restored', 'Your subscription entitlements have been synced.');
-                } catch (err: any) {
-                  Alert.alert('Restore Failed', err?.message || 'Unable to restore purchases.');
-                } finally {
-                  setIsRestoringIap(false);
-                }
-              }}
-              disabled={isRestoringIap}
+              onPress={handleRestorePurchases}
+              disabled={isRestoringIap || isUpgradingIap}
               style={styles.inlineLinkBtn}
               accessibilityRole="button"
               accessibilityLabel="Restore purchases"
-              accessibilityState={{ disabled: isRestoringIap, busy: isRestoringIap }}
+              accessibilityState={{ disabled: isRestoringIap || isUpgradingIap, busy: isRestoringIap }}
             >
               <Text style={styles.manageLink}>
                 {isRestoringIap ? 'Restoring...' : Platform.OS === 'ios' ? 'Restore App Store Purchases' : 'Restore Play Purchases'}

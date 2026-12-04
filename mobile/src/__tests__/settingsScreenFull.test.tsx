@@ -32,6 +32,18 @@ jest.mock('../services/api', () => ({
 }));
 jest.mock('../services/insuranceReport', () => ({ exportInsuranceReport: jest.fn() }));
 jest.mock('../services/offlineQueue', () => ({ clearOfflineQueue: jest.fn() }));
+jest.mock('../services/iap', () => ({
+  IapUnavailableError: class IapUnavailableError extends Error {
+    constructor(message?: string) {
+      super(message);
+      this.name = 'IapUnavailableError';
+    }
+  },
+  fetchSubscriptionProducts: jest.fn(),
+  purchaseSubscription: jest.fn(),
+  restoreAndVerifyPurchases: jest.fn(),
+}));
+import * as iap from '../services/iap';
 jest.mock('../screens/vault/VaultManagementModal', () => ({
   VaultManagementModal: (p: any) => {
     const { Text } = require('react-native');
@@ -91,17 +103,54 @@ describe('SettingsScreen profile & billing', () => {
     expect(await screen.findByTestId('tier-badge')).toBeTruthy();
   });
 
-  it('restores purchases and handles failures', async () => {
+  it('restores purchases via store then verifies', async () => {
+    (iap.restoreAndVerifyPurchases as jest.Mock).mockResolvedValue({ verified: 1, storeContacted: true });
     await mount();
     await screen.findByTestId('tier-badge');
     await fireEvent.press(screen.getByTestId('restore-purchases-btn'));
-    await waitFor(() => expect(Alert.alert).toHaveBeenCalledWith('Purchases Restored', expect.any(String)));
+    await waitFor(() => expect(iap.restoreAndVerifyPurchases).toHaveBeenCalled());
+    await waitFor(() =>
+      expect(Alert.alert).toHaveBeenCalledWith('Purchases Restored', expect.stringContaining('Synced 1'))
+    );
     expect(mockRefreshProfile).toHaveBeenCalled();
-    mockRefreshProfile.mockRejectedValueOnce(new Error('sync down')).mockRejectedValueOnce({});
+  });
+
+  it('surfaces restore failures from the store', async () => {
+    (iap.restoreAndVerifyPurchases as jest.Mock)
+      .mockRejectedValueOnce(new Error('sync down'))
+      .mockRejectedValueOnce({});
+    await mount();
+    await screen.findByTestId('tier-badge');
     await fireEvent.press(screen.getByTestId('restore-purchases-btn'));
     await waitFor(() => expect(Alert.alert).toHaveBeenCalledWith('Restore Failed', 'sync down'));
     await fireEvent.press(screen.getByTestId('restore-purchases-btn'));
     await waitFor(() => expect(Alert.alert).toHaveBeenCalledWith('Restore Failed', 'Unable to restore purchases.'));
+  });
+
+  it('loads upgrade products or fails closed when store is empty', async () => {
+    (iap.fetchSubscriptionProducts as jest.Mock).mockResolvedValueOnce([
+      { id: 'com.stackerstash.plus.monthly', title: 'Plus', description: '', displayPrice: '$9.99' },
+    ]);
+    await mount();
+    await screen.findByTestId('tier-badge');
+    await fireEvent.press(screen.getByTestId('upgrade-iap-btn'));
+    await waitFor(() =>
+      expect(Alert.alert).toHaveBeenCalledWith(
+        'Upgrade Plan',
+        expect.any(String),
+        expect.any(Array)
+      )
+    );
+    (iap.fetchSubscriptionProducts as jest.Mock).mockRejectedValueOnce(
+      new iap.IapUnavailableError('No subscription products returned.')
+    );
+    await fireEvent.press(screen.getByTestId('upgrade-iap-btn'));
+    await waitFor(() =>
+      expect(Alert.alert).toHaveBeenCalledWith(
+        'Upgrade Unavailable',
+        'No subscription products returned.'
+      )
+    );
   });
 });
 

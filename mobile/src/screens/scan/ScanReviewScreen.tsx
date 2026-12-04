@@ -73,16 +73,16 @@ function initialCategoryForShapeMode(shapeMode: string | undefined): string {
   return 'COIN';
 }
 
-type IntakeReviewProps = { route: any; navigation: any };
+type ScanReviewProps = { route: any; navigation: any };
 
 /** Fail-closed RBAC gate: only OWNER / EDITOR may save scanned items. */
-export const IntakeReviewScreen: React.FC<IntakeReviewProps> = (props) => {
+export const ScanReviewScreen: React.FC<ScanReviewProps> = (props) => {
   const { canEdit } = useWorkspacePermissions();
   if (!canEdit) return <ViewOnlyNotice />;
-  return <IntakeReviewForm {...props} />;
+  return <ScanReviewForm {...props} />;
 };
 
-const IntakeReviewForm: React.FC<IntakeReviewProps> = ({ route, navigation }) => {
+const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
   const { captures, shapeMode, identifySession } = route.params || {};
   const queryClient = useQueryClient();
   const insets = useSafeAreaInsets();
@@ -391,7 +391,7 @@ const IntakeReviewForm: React.FC<IntakeReviewProps> = ({ route, navigation }) =>
             onPress: () => {
               navigation.reset({
                 index: 0,
-                routes: [{ name: 'GuidedScan', params: { resetToken: Date.now() } }],
+                routes: [{ name: 'Capture', params: { resetToken: Date.now() } }],
               });
             },
           },
@@ -477,7 +477,7 @@ const IntakeReviewForm: React.FC<IntakeReviewProps> = ({ route, navigation }) =>
           onPress: () => {
             navigation.reset({
               index: 0,
-              routes: [{ name: 'GuidedScan', params: { resetToken: Date.now() } }],
+              routes: [{ name: 'Capture', params: { resetToken: Date.now() } }],
             });
           },
         },

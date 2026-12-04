@@ -171,19 +171,15 @@ The system SHALL ship production-compliant iOS and Android binaries by signing A
 - **THEN** the mobile app securely persists the keys to the user's workspace credentials on the backend
 
 ### Requirement: Native soft-assist parity with PWA contracts
-The native Expo camera viewfinder SHALL implement the same soft-assist readiness contracts as the PWA (green reticle, haptic on transition to ready, manual shutter, on-green identify still) so product behavior stays in sync aside from unavoidable camera API differences.
+The **PWA** guided camera SHALL keep soft-assist readiness contracts (green reticle, haptic on ready, on-green identify). The **current native Expo CameraView Scan Capture** SHALL NOT implement soft-assist via competing still sampling; framing chrome is corner brackets only until a frame-processor pipeline exists. Manual shutter remains the sole capture trigger on native Capture.
 
-#### Scenario: Native green and haptic
-- **WHEN** readiness gates pass on the native viewfinder
-- **THEN** the reticle turns green and a haptic pulse fires once per ready transition
-
-#### Scenario: On-green identify from native
-- **WHEN** readiness stays green for the steady window on native
-- **THEN** the app uploads a downscaled still for identify and may show a candidate chip without auto-capturing
+#### Scenario: Native Capture skips soft-assist still loops
+- **WHEN** a user opens native Scan Capture without a frame-processor pipeline
+- **THEN** the client does not run soft-assist still sampling on the capture camera and does not present a dashed lock ring
 
 #### Scenario: Manual capture remains primary
-- **WHEN** Guided / Auto-Snap is disabled
-- **THEN** native capture remains fully operable via manual shutter with soft-assist feedback only
+- **WHEN** the user is on native Scan Capture
+- **THEN** capture remains fully operable via manual shutter (and library import) without requiring soft-assist feedback
 
 ### Requirement: Canonical mobile API contracts for search, portfolio, BYOK, categories, and valuation
 The mobile client SHALL send `q` (debounced with `AbortSignal`), canonical `CollectionItem.Category` and grading service enums, `market_value_unit` with single post-upload appraisal, backend-aligned `PortfolioScreen` spot/P&L/allocation fields, and properly cased BYOK provider keys.
@@ -217,6 +213,21 @@ The mobile client SHALL support full item editing, photo management (add, delete
 #### Scenario: Collaborator invite sharing and strict VIEWER gating
 - **WHEN** an `OWNER` creates an invite or a `VIEWER` opens Vault, Item Detail, Scan, or CSV Import
 - **THEN** the `OWNER` can share/copy `invite_path` (opening `InviteAcceptScreen` via deep link), while `VIEWER`s see fail-closed read-only UI with mutating actions disabled
+
+### Requirement: Native StoreKit / Play Billing purchase and restore
+The mobile client SHALL offer Upgrade and Restore Purchases actions that use StoreKit 2 (iOS) and Google Play Billing (Android) for digital subscription SKUs mapped to backend product IDs, then call `verifyIapPurchase` before treating the user as upgraded. The client SHALL NOT claim a paid tier from a local-only status refetch that never contacted the store.
+
+#### Scenario: Upgrade launches native product purchase
+- **WHEN** an eligible user taps Upgrade on `SettingsScreen`
+- **THEN** the app loads store products for the configured Stackers Stash monthly SKUs and starts a native purchase sheet for the selected product
+
+#### Scenario: Restore contacts the store then the API
+- **WHEN** the user taps Restore App Store Purchases or Restore Play Purchases
+- **THEN** the app restores transactions from the platform billing library and posts each recoverable entitlement to `/billing/iap/verify` before showing success
+
+#### Scenario: Store unavailable fails closed
+- **WHEN** store products cannot be loaded (misconfigured Connect/Play, offline store, or unsupported simulator)
+- **THEN** the UI shows a clear error and does not locally grant a paid plan
 
 ### Requirement: Containers CRUD, offline scan queue, insurance report, Sentry, and mobile WCAG/Dynamic Type
 The mobile client SHALL provide Containers CRUD, photo crop/rotate, offline scan queue with `NetInfo` persistence, Insurance Replacement Report export, in-app Account Deletion, Sentry + `ErrorBoundary`, and WCAG/VoiceOver/TalkBack/Dynamic Type compliance.

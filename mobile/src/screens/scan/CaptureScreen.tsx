@@ -5,7 +5,6 @@ import {
   StyleSheet,
   TouchableOpacity,
   useWindowDimensions,
-  Animated,
   StatusBar,
   Linking,
   ActivityIndicator,
@@ -16,7 +15,6 @@ import { CameraView, useCameraPermissions } from 'expo-camera';
 import { useIsFocused } from '@react-navigation/native';
 import * as Haptics from 'expo-haptics';
 import * as ImagePicker from 'expo-image-picker';
-import { manipulateAsync, SaveFormat } from 'expo-image-manipulator';
 import {
   Zap,
   ZapOff,
@@ -26,6 +24,7 @@ import {
   AlertCircle,
 } from 'lucide-react-native';
 import { registerTempFile } from '../../services/storage';
+import { normalizeImage } from '../../scan/normalizeImage';
 import { useWorkspacePermissions } from '../../hooks/useWorkspacePermissions';
 import { ViewOnlyNotice } from '../../components/ViewOnlyNotice';
 
@@ -36,37 +35,7 @@ export interface StagedCapture {
   reverseUri: string | null;
 }
 
-function probeImageSize(uri: string): Promise<{ width: number; height: number } | null> {
-  return new Promise((resolve) => {
-    Image.getSize(
-      uri,
-      (width, height) => resolve({ width, height }),
-      () => resolve(null)
-    );
-  });
-}
-
-// Client-side image normalizer: bounds longest edge to max 1600px without upscaling,
-// strips EXIF via JPEG re-encode, and fails closed on error.
-// Single manipulateAsync pass — probing size first avoids a double re-encode on large stills.
-export async function normalizeImage(uri: string): Promise<string> {
-  const size = await probeImageSize(uri);
-  const actions =
-    size && Math.max(size.width, size.height) > 1600
-      ? [size.width >= size.height ? { resize: { width: 1600 } } : { resize: { height: 1600 } }]
-      : [];
-  const out = await manipulateAsync(uri, actions, {
-    compress: 0.84,
-    format: SaveFormat.JPEG,
-  });
-  if (!out?.uri) {
-    throw new Error('Failed to normalize image for EXIF removal');
-  }
-  registerTempFile(out.uri);
-  return out.uri;
-}
-
-type GuidedScanScreenProps = {
+type CaptureScreenProps = {
   navigation: any;
   route?: any;
   /** @deprecated Kept for test API compat; live still-sampling / autosnap removed. */
@@ -74,17 +43,17 @@ type GuidedScanScreenProps = {
 };
 
 /** Fail-closed RBAC gate: only OWNER / EDITOR may capture items. */
-export const GuidedScanScreen: React.FC<GuidedScanScreenProps> = (props) => {
+export const CaptureScreen: React.FC<CaptureScreenProps> = (props) => {
   const { canEdit } = useWorkspacePermissions();
   if (!canEdit) return <ViewOnlyNotice />;
-  return <GuidedScanCapture {...props} />;
+  return <CaptureSession {...props} />;
 };
 
 /**
- * Basics camera: live preview + fixed coin reticle + manual shutter only.
- * No soft-assist / Guided still loops (those compete with shutter on Expo CameraView).
+ * Capture: live preview + corner-bracket framing + manual shutter only.
+ * No soft-assist / Guided still loops; assist helpers live under scan/assist/.
  */
-const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({ navigation, route }) => {
+const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => {
   const { width: SCREEN_WIDTH } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const isFocused = useIsFocused();
@@ -101,7 +70,6 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({ navigation, route 
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const cameraRef = useRef<CameraView>(null);
-  const pulseAnim = useRef(new Animated.Value(1)).current;
   const capturingSessionRef = useRef(false);
   const stepRef = useRef(step);
   stepRef.current = step;
@@ -110,27 +78,6 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({ navigation, route 
   const normalizedObverseRef = useRef<string | null>(null);
   const resetToken = route?.params?.resetToken;
   const hasAutoRequestedRef = useRef(false);
-
-  useEffect(() => {
-    const loop = Animated.loop(
-      Animated.sequence([
-        Animated.timing(pulseAnim, {
-          toValue: 1.04,
-          duration: 900,
-          useNativeDriver: true,
-        }),
-        Animated.timing(pulseAnim, {
-          toValue: 1,
-          duration: 900,
-          useNativeDriver: true,
-        }),
-      ])
-    );
-    loop.start();
-    return () => {
-      loop.stop();
-    };
-  }, [pulseAnim]);
 
   useEffect(() => {
     if (!isFocused) {
@@ -245,7 +192,7 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({ navigation, route 
         setStagedCaptures({ obverseUri: null, reverseUri: null });
         normalizedObverseRef.current = null;
 
-        navigation.navigate('IntakeReview', {
+        navigation.navigate('ScanReview', {
           captures: finalCaptures,
           shapeMode: 'coin' as ScanShapeMode,
         });
@@ -281,7 +228,7 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({ navigation, route 
           const obverseNorm = await normalizeImage(result.assets[0].uri);
           const reverseNorm = await normalizeImage(result.assets[1].uri);
 
-          navigation.navigate('IntakeReview', {
+          navigation.navigate('ScanReview', {
             captures: {
               obverseUri: obverseNorm,
               reverseUri: reverseNorm,
@@ -297,7 +244,7 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({ navigation, route 
             const finalCaptures = { ...stagedCaptures, reverseUri: singleNorm };
             setStep('obverse');
             setStagedCaptures({ obverseUri: null, reverseUri: null });
-            navigation.navigate('IntakeReview', {
+            navigation.navigate('ScanReview', {
               captures: finalCaptures,
               shapeMode: 'coin' as ScanShapeMode,
             });
@@ -314,7 +261,7 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({ navigation, route 
     const finalCaptures = { ...stagedCaptures, reverseUri: null };
     setStep('obverse');
     setStagedCaptures({ obverseUri: null, reverseUri: null });
-    navigation.navigate('IntakeReview', {
+    navigation.navigate('ScanReview', {
       captures: finalCaptures,
       shapeMode: 'coin' as ScanShapeMode,
     });
@@ -397,13 +344,9 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({ navigation, route 
     );
   }
 
-  // Fixed coin reticle — no live shape morphing (Expo stills cannot drive that without blocking shutter).
-  const reticleSize = SCREEN_WIDTH * 0.72;
-  const reticleStyle = {
-    width: reticleSize,
-    height: reticleSize,
-    borderRadius: reticleSize / 2,
-  };
+  // Soft corner brackets only — no dashed ring / pulse (Option B framing).
+  const guideSize = SCREEN_WIDTH * 0.72;
+  const guideStyle = { width: guideSize, height: guideSize };
   const guideColor = '#F59E0B';
 
   return (
@@ -457,28 +400,12 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({ navigation, route 
         )}
 
         <View style={styles.viewfinderContainer}>
-          <Animated.View
-            style={[
-              styles.reticle,
-              reticleStyle,
-              {
-                borderColor: guideColor,
-                transform: [{ scale: pulseAnim }],
-              },
-            ]}
-            testID="camera-reticle"
-          >
+          <View style={[styles.guideFrame, guideStyle]} testID="camera-guide-brackets">
             <View style={[styles.cornerBracket, styles.bracketTopLeft, { borderColor: guideColor }]} />
-            <View
-              style={[styles.cornerBracket, styles.bracketTopRight, { borderColor: guideColor }]}
-            />
-            <View
-              style={[styles.cornerBracket, styles.bracketBottomLeft, { borderColor: guideColor }]}
-            />
-            <View
-              style={[styles.cornerBracket, styles.bracketBottomRight, { borderColor: guideColor }]}
-            />
-          </Animated.View>
+            <View style={[styles.cornerBracket, styles.bracketTopRight, { borderColor: guideColor }]} />
+            <View style={[styles.cornerBracket, styles.bracketBottomLeft, { borderColor: guideColor }]} />
+            <View style={[styles.cornerBracket, styles.bracketBottomRight, { borderColor: guideColor }]} />
+          </View>
 
           {step === 'reverse' && stagedCaptures.obverseUri && (
             <View style={styles.obverseRefCard} testID="obverse-thumbnail-ref">
@@ -511,7 +438,7 @@ const GuidedScanCapture: React.FC<GuidedScanScreenProps> = ({ navigation, route 
             ))}
           </View>
 
-          <View style={styles.guidanceBox} testID="guided-guidance-pill">
+          <View style={styles.guidanceBox} testID="capture-guidance-pill">
             <Text style={styles.guidanceText} accessibilityLiveRegion="polite">
               {guidanceText}
             </Text>
@@ -713,17 +640,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     position: 'relative',
   },
-  reticle: {
-    borderWidth: 2,
-    borderStyle: 'dashed',
+  guideFrame: {
     justifyContent: 'center',
     alignItems: 'center',
     position: 'relative',
   },
   cornerBracket: {
     position: 'absolute',
-    width: 20,
-    height: 20,
+    width: 28,
+    height: 28,
     borderColor: '#F59E0B',
   },
   bracketTopLeft: {

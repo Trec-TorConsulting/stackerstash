@@ -21,8 +21,8 @@ import { getPendingInviteToken, setPendingInviteToken } from '../services/storag
 import { VaultHomeScreen } from '../screens/vault/VaultHomeScreen';
 import { ItemDetailScreen } from '../screens/vault/ItemDetailScreen';
 import { ImportCsvScreen } from '../screens/vault/ImportCsvScreen';
-import { GuidedScanScreen } from '../screens/scan/GuidedScanScreen';
-import { IntakeReviewScreen } from '../screens/scan/IntakeReviewScreen';
+import { CaptureScreen } from '../screens/scan/CaptureScreen';
+import { ScanReviewScreen } from '../screens/scan/ScanReviewScreen';
 import { PortfolioScreen } from '../screens/portfolio/PortfolioScreen';
 import { SettingsScreen } from '../screens/settings/SettingsScreen';
 import { Shield, Camera, PieChart, Settings } from 'lucide-react-native';
@@ -86,14 +86,14 @@ function ScanStack() {
       }}
     >
       <ScanStackNav.Screen
-        name="GuidedScan"
-        component={GuidedScanScreen}
+        name="Capture"
+        component={CaptureScreen}
         options={{ headerShown: false }}
       />
       <ScanStackNav.Screen
-        name="IntakeReview"
-        component={IntakeReviewScreen}
-        options={{ title: 'Review & Catalog' }}
+        name="ScanReview"
+        component={ScanReviewScreen}
+        options={{ title: 'Review & Save' }}
       />
     </ScanStackNav.Navigator>
   );
@@ -137,7 +137,7 @@ function MainTabs() {
         }}
         listeners={({ navigation }) => ({
           tabPress: (e) => {
-            // Always open a fresh GuidedScan — soft navigate leaves IntakeReview / reverse step on stack.
+            // Always open a fresh Capture — soft navigate leaves ScanReview / reverse step on stack.
             e.preventDefault();
             const resetToken = Date.now();
             navigation.dispatch((state) => {
@@ -146,7 +146,7 @@ function MainTabs() {
                 return CommonActions.navigate({
                   name: 'ScanTab',
                   params: {
-                    screen: 'GuidedScan',
+                    screen: 'Capture',
                     params: { resetToken },
                   },
                 });
@@ -163,7 +163,7 @@ function MainTabs() {
                         state: {
                           routes: [
                             {
-                              name: 'GuidedScan',
+                              name: 'Capture',
                               params: { resetToken },
                             },
                           ],
