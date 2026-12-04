@@ -37,6 +37,7 @@ import {
   ChevronUp,
 } from 'lucide-react-native';
 import { mergeIdentifyFaces, type FieldConflict } from '../../scan/identifyMerge';
+import { normalizeImage } from '../../scan/normalizeImage';
 
 const GRADING_SERVICES = [
   'PCGS',
@@ -91,6 +92,60 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
 
   const [obverseUri, setObverseUri] = useState<string | null>(captures?.obverseUri || null);
   const [reverseUri, setReverseUri] = useState<string | null>(captures?.reverseUri || null);
+  const initialObverseRef = useRef<string | null>(captures?.obverseUri || null);
+  const initialReverseRef = useRef<string | null>(captures?.reverseUri || null);
+  const userTouchedPhotosRef = useRef(false);
+  const normalizePromiseRef = useRef<Promise<{
+    obverseUri: string | null;
+    reverseUri: string | null;
+  }> | null>(null);
+
+  // Capture navigates here with raw stills for a fast shutter — normalize off the hot path.
+  useEffect(() => {
+    let cancelled = false;
+    const startObverse = initialObverseRef.current;
+    const startReverse = initialReverseRef.current;
+    normalizePromiseRef.current = Promise.all([
+      startObverse
+        ? normalizeImage(startObverse).catch(() => startObverse)
+        : Promise.resolve(null),
+      startReverse
+        ? normalizeImage(startReverse).catch(() => startReverse)
+        : Promise.resolve(null),
+    ]).then(([nextObverse, nextReverse]) => ({
+      obverseUri: nextObverse,
+      reverseUri: nextReverse,
+    }));
+
+    void normalizePromiseRef.current.then((normalized) => {
+      if (cancelled || userTouchedPhotosRef.current) return;
+      if (normalized.obverseUri) setObverseUri(normalized.obverseUri);
+      if (normalized.reverseUri) setReverseUri(normalized.reverseUri);
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const ensureNormalizedPhotos = async (): Promise<{
+    obverseUri: string | null;
+    reverseUri: string | null;
+  }> => {
+    const normalized = normalizePromiseRef.current
+      ? await normalizePromiseRef.current
+      : { obverseUri: null, reverseUri: null };
+    return {
+      obverseUri:
+        userTouchedPhotosRef.current && obverseUri !== initialObverseRef.current
+          ? obverseUri
+          : normalized.obverseUri || obverseUri,
+      reverseUri:
+        userTouchedPhotosRef.current && reverseUri !== initialReverseRef.current
+          ? reverseUri
+          : normalized.reverseUri || reverseUri,
+    };
+  };
 
   const [category, setCategory] = useState<string>(initialCategoryForShapeMode(shapeMode));
   const [name, setName] = useState('');
@@ -144,6 +199,7 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
         [{ rotate: 90 }],
         { compress: 0.84, format: SaveFormat.JPEG }
       );
+      userTouchedPhotosRef.current = true;
       if (target === 'obverse') {
         setObverseUri(manipResult.uri);
       } else {
@@ -155,6 +211,7 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
   };
 
   const handleCropApplied = (uri: string) => {
+    userTouchedPhotosRef.current = true;
     if (cropTarget === 'obverse') setObverseUri(uri);
     else if (cropTarget === 'reverse') setReverseUri(uri);
     setCropTarget(null);
@@ -163,14 +220,23 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
   // Swap front & back photos
   const handleSwapPhotos = async () => {
     await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+    userTouchedPhotosRef.current = true;
     const temp = obverseUri;
     setObverseUri(reverseUri);
     setReverseUri(temp);
   };
 
   // AI Smart Identification
-  const handleAiIdentify = async () => {
-    const uris = [obverseUri, reverseUri].filter(Boolean) as string[];
+  const handleAiIdentify = async (override?: {
+    obverseUri?: string | null;
+    reverseUri?: string | null;
+  }) => {
+    const ready = override || (await ensureNormalizedPhotos());
+    const nextObverse = ready.obverseUri ?? obverseUri;
+    const nextReverse = ready.reverseUri ?? reverseUri;
+    if (nextObverse && nextObverse !== obverseUri) setObverseUri(nextObverse);
+    if (nextReverse && nextReverse !== reverseUri) setReverseUri(nextReverse);
+    const uris = [nextObverse, nextReverse].filter(Boolean) as string[];
     if (uris.length === 0) return;
 
     setIsIdentifying(true);
@@ -226,7 +292,10 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
     }
     if (obverseUri || reverseUri) {
       autoIdentifiedRef.current = true;
-      handleAiIdentify();
+      void (async () => {
+        const ready = await ensureNormalizedPhotos();
+        await handleAiIdentify(ready);
+      })();
     }
   }, []);
 
@@ -361,15 +430,20 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
     };
   };
 
-  const queueForLater = async (): Promise<boolean> => {
+  const queueForLater = async (photoUris?: {
+    obverseUri?: string | null;
+    reverseUri?: string | null;
+  }): Promise<boolean> => {
     if (!user?.id || !currentWorkspace?.id) return false;
     try {
+      const queuedObverse = photoUris?.obverseUri ?? obverseUri;
+      const queuedReverse = photoUris?.reverseUri ?? reverseUri;
       const photos = [
-        obverseUri && !obverseUploaded
-          ? { uri: obverseUri, label: 'OBVERSE' as const, isPrimary: true }
+        queuedObverse && !obverseUploaded
+          ? { uri: queuedObverse, label: 'OBVERSE' as const, isPrimary: true }
           : null,
-        reverseUri && !reverseUploaded
-          ? { uri: reverseUri, label: 'REVERSE' as const, isPrimary: false }
+        queuedReverse && !reverseUploaded
+          ? { uri: queuedReverse, label: 'REVERSE' as const, isPrimary: false }
           : null,
       ].filter(Boolean) as { uri: string; label: 'OBVERSE' | 'REVERSE'; isPrimary: boolean }[];
       await enqueueScan({
@@ -414,9 +488,17 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
 
     setUploadError(null);
 
+    const ready = await ensureNormalizedPhotos();
+    const uploadObverseUri = ready.obverseUri;
+    const uploadReverseUri = ready.reverseUri;
+    if (uploadObverseUri && uploadObverseUri !== obverseUri) setObverseUri(uploadObverseUri);
+    if (uploadReverseUri && uploadReverseUri !== reverseUri) setReverseUri(uploadReverseUri);
+
     // Offline: queue the whole scan (item + photos) for replay on reconnect.
     if (!createdItemId && (await isDeviceOffline())) {
-      if (await queueForLater()) return;
+      if (await queueForLater({ obverseUri: uploadObverseUri, reverseUri: uploadReverseUri })) {
+        return;
+      }
     }
 
     // Tracked outside the try block so the catch can tell whether the item already exists server-side.
@@ -437,19 +519,19 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
         shapeHint === 'slab' && (isGraded || resolvedCategory === 'SLAB');
 
       // 2. Upload Obverse photo (graded slabs also derive full-holder SLAB_FRONT server-side)
-      if (obverseUri && !obverseUploaded) {
+      if (uploadObverseUri && !obverseUploaded) {
         setUploadStatus('uploading_obverse');
-        await api.uploadPhoto(itemId, obverseUri, 'OBVERSE', true, shapeHint, true);
+        await api.uploadPhoto(itemId, uploadObverseUri, 'OBVERSE', true, shapeHint, true);
         setObverseUploaded(true);
-        void cleanupTempFile(obverseUri);
+        void cleanupTempFile(uploadObverseUri);
       }
 
       // 3. Upload Reverse photo (graded slabs also derive full-holder SLAB_BACK server-side)
-      if (reverseUri && !reverseUploaded) {
+      if (uploadReverseUri && !reverseUploaded) {
         setUploadStatus('uploading_reverse');
-        await api.uploadPhoto(itemId, reverseUri, 'REVERSE', false, shapeHint, true);
+        await api.uploadPhoto(itemId, uploadReverseUri, 'REVERSE', false, shapeHint, true);
         setReverseUploaded(true);
-        void cleanupTempFile(reverseUri);
+        void cleanupTempFile(uploadReverseUri);
       }
 
       if (dualSlab) {

@@ -172,22 +172,13 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
             normalizedObverseRef.current = capturedUri;
           });
       } else {
-        const reverseUri = await normalizeImage(rawPhotoUri);
-        let obverseUri =
-          normalizedObverseRef.current || stagedCapturesRef.current.obverseUri;
-        if (obverseUri && obverseUri !== normalizedObverseRef.current) {
-          try {
-            obverseUri = await normalizeImage(obverseUri);
-            normalizedObverseRef.current = obverseUri;
-          } catch {
-            // Keep staged URI if re-normalize fails
-          }
-        }
+        // Navigate immediately — awaiting normalize here blocked the shutter ~10–30s on
+        // large phone stills (and a second obverse pass when Front normalize was still running).
+        const reverseUri = rawPhotoUri;
+        const obverseUri =
+          normalizedObverseRef.current || stagedCapturesRef.current.obverseUri || null;
+        const finalCaptures = { obverseUri, reverseUri };
 
-        const finalCaptures = {
-          obverseUri: obverseUri ?? null,
-          reverseUri,
-        };
         setStep('obverse');
         setStagedCaptures({ obverseUri: null, reverseUri: null });
         normalizedObverseRef.current = null;
