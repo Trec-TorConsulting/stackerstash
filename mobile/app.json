@@ -14,7 +14,15 @@
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
         "NSCameraUsageDescription": "Allow Stackers Stash to access your camera to scan coins, currency, slabs, and collectibles.",
-        "NSPhotoLibraryUsageDescription": "Allow Stackers Stash to select collectible images from your library."
+        "NSPhotoLibraryUsageDescription": "Allow Stackers Stash to select collectible images from your library.",
+        "NSAppTransportSecurity": {
+          "NSAllowsArbitraryLoads": false,
+          "NSExceptionDomains": {
+            "localhost": {
+              "NSExceptionAllowsInsecureHTTPLoads": true
+            }
+          }
+        }
       }
     },
     "android": {
@@ -50,7 +58,8 @@
         }
       ],
       "@sentry/react-native",
-      "expo-sharing"
+      "expo-sharing",
+      "expo-iap"
     ]
   }
 }

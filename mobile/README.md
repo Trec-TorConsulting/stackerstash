@@ -6,15 +6,13 @@ Native companion and full collection client for **Stackers Stash**, built with *
 
 ## Features
 
-- **CoinSnap-Style Native Camera Viewfinder:**
-  - Real-time top-down shape contour detection with adaptive reticles for **Coins/Rounds** (circles), **Banknotes/Goldbacks/Silverbacks** (elongated rectangles), **Slabs/Bars**, **Trading Cards / Frack**, and **Flip/2x2**.
-  - Soft-assist (always-on): green reticle + rising-edge haptic when subject/center/sharp/lit are ready — **does not require Guided** and never blocks the manual shutter.
-  - On-green piece ID: after a short steady-green window, a downscaled still hits `/vision/identify` and shows an optional candidate chip (shutter still works anytime).
-  - Subject-aware Guided auto-snap (lock gates for presence, shape, framing, sharpness, steadiness, exposure — not a blind timer). Guided / Auto-Snap perfection remains deferred.
-  - Live subject overlay + torch suggestion when the preview is too dark (torch stays opt-in for foil cards).
+- **Native Scan Capture (Expo CameraView):**
+  - Full-bleed preview with **soft corner-bracket** framing (no dashed lock ring / no live CV on the capture session).
+  - Manual shutter Front→Back flow, torch, zoom presets, and photo-library import.
+  - Scan tab / Scan Next always resets to a fresh Capture screen.
+  - Identify + category editing happen on **Scan Review** (not during preview).
+  - Assist/CV helpers live under `src/scan/assist/` for a future Vision Camera path and are not imported by Capture.
   - Tactile native haptic feedback (`expo-haptics`).
-  - Torch / flashlight toggle and hardware camera mode controls.
-  - Guided two-sided intake flow (**Front/Obverse** $\rightarrow$ **Back/Reverse**) with best-of-both merge prefill and editable taxonomy path.
 - **AI Smart Attribution & Intake Staging:**
   - Fast client-side review before vault ingestion (identify never auto-creates vault items).
   - Multi-image multipart upload to `/catalog/items/<id>/photos`.
@@ -81,13 +79,12 @@ When running on your iPhone, `localhost:8000` refers to the phone itself. To con
 
 ---
 
-## Guided subject analyzer & native rebuild
+## Capture vs assist helpers
 
-Expo Camera SDK 58 does **not** expose a continuous preview frame-processor API. Guided mode uses a pluggable analyzer (`mobile/src/scan/guidedAnalyzer.ts`) plus an interim **silent stills** prototype (`guidedPreviewAnalysis.ts` + shared `cameraMetrics.ts`):
+Expo Camera SDK 58 does **not** expose a continuous preview frame-processor API. **Capture** (`CaptureScreen`) is preview + shutter only.
 
-- **Soft-assist runtime:** always-on low-res stills (~2.5 Hz when Guided is off) feed `softAssistReadiness` (subject/center/sharp/lit). Guided autosnap still uses ~2 Hz stills for lock samples when enabled. Empty desks do not blind-fire; manual shutter always works.
-- **Tests / Vision bridge:** inject samples via `analyzer.pushSample` / `setSampleProvider`, or pass an `analyzer` prop into `GuidedScanScreen` (skips the stills loop).
-- **Native Vision / Vision Camera:** a true frame-processor module remains the preferred long-term path; rebuild the custom dev client if you add one — Expo Go will not pick up new native code:
+- Assist prototypes live under `mobile/src/scan/assist/` and are **not** wired into Capture (competing `takePictureAsync` loops hurt shutter latency).
+- **Native Vision / Vision Camera:** preferred long-term path for soft-assist / lock; rebuild the custom dev client if you add one — Expo Go will not pick up new native code:
 
 ```bash
 cd mobile
@@ -110,3 +107,15 @@ cd mobile
 npx tsc --noEmit
 npm run test:coverage
 ```
+
+
+## In-app purchases (StoreKit / Play Billing)
+
+Mobile Settings **Upgrade** / **Restore** use `expo-iap` against these monthly SKUs (must match App Store Connect / Play Console and Django `_IAP_PRODUCT_TO_TIER`):
+
+- `com.stackerstash.plus.monthly`
+- `com.stackerstash.unlimited.monthly`
+- `com.stackerstash.dealer_pro.monthly`
+- `com.stackerstash.dedicated.monthly`
+
+After purchase/restore, the app calls `POST /api/v1/billing/iap/verify`. If products are missing, Upgrade fails closed with a clear message (no local fake tier). Rebuild the native app after adding the `expo-iap` plugin (`npx expo run:ios --device`).

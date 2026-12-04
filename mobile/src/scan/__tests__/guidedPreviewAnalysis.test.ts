@@ -2,9 +2,9 @@ import { encode as encodeJpeg } from 'jpeg-js';
 import {
   advanceGuidedLock,
   createInitialGuidedLockState,
-} from '../guidedLock';
-import { lockReadySample } from '../guidedAnalyzer';
-import { analyzeJpegBase64ToGuidedSample } from '../guidedPreviewAnalysis';
+} from '../assist/guidedLock';
+import { lockReadySample } from '../assist/guidedAnalyzer';
+import { analyzeJpegBase64ToGuidedSample } from '../assist/guidedPreviewAnalysis';
 
 function makeJpegBase64(
   paint: (rgba: Uint8ClampedArray, w: number, h: number) => void,

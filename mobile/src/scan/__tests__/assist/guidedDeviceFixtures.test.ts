@@ -5,10 +5,10 @@ import {
   advanceGuidedLock,
   createInitialGuidedLockState,
   type ScanShapeMode,
-} from '../guidedLock';
-import { analyzeJpegBase64ToGuidedSample } from '../guidedPreviewAnalysis';
+} from '../../assist/guidedLock';
+import { analyzeJpegBase64ToGuidedSample } from '../../assist/guidedPreviewAnalysis';
 
-const FIXTURES = path.join(__dirname, 'fixtures');
+const FIXTURES = path.join(__dirname, '..', 'fixtures');
 
 function readFixtureBase64(name: string): string {
   const bytes = fs.readFileSync(path.join(FIXTURES, name));

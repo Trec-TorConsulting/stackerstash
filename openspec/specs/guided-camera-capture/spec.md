@@ -6,15 +6,15 @@ Provides a CoinSnap-style live camera viewfinder with alignment reticles, zoom c
 ## Requirements
 
 ### Requirement: Live alignment reticle and zoom controls
-The system (PWA and native mobile clients) SHALL provide a live camera viewfinder with category-adaptive alignment reticles (circular for coins/rounds, 5:7 rounded rectangle for trading cards, vertical rectangle for slabs/bars, and wide rectangle for paper currency) and hardware zoom controls (1x, 2x, 3x presets and continuous zoom fallback). The **native mobile** Guided Scan screen SHALL NOT present a user-facing Coin / Note / Slab / Card shape-mode switcher strip above the dashed reticle; reticle geometry SHALL adapt from on-device subject detection (defaulting to circular coin geometry when no subject is detected).
+The system (PWA and native mobile clients) SHALL provide a live camera viewfinder with alignment reticles and hardware zoom controls (1x, 2x, 3x presets and continuous zoom fallback). The **PWA** SHALL use category-adaptive reticles (circular for coins/rounds, 5:7 rounded rectangle for trading cards, vertical rectangle for slabs/bars, and wide rectangle for paper currency). The **native mobile** Guided Scan screen SHALL render a **fixed circular coin reticle** (no live auto-shape morphing and no user-facing Coin / Note / Slab / Card shape-mode switcher strip). Torch / step badge controls SHALL remain tappable without being covered by a mode strip.
 
 #### Scenario: Opening guided camera for a coin
 - **WHEN** a user selects "Take Photo" or "Guided Scan" for a coin
 - **THEN** the live viewfinder opens with a centered circular reticle, zoom slider/presets, and torch toggle (when supported by device hardware)
 
-#### Scenario: Auto-adapting trading card reticle without mode pills
-- **WHEN** the native Guided Scan viewfinder detects a portrait card- or slab-like subject
-- **THEN** the live viewfinder renders a vertical rounded-rectangle reticle with approximately 5:7 aspect ratio without requiring the user to tap a Card or Slab mode control
+#### Scenario: Native fixed coin reticle without mode pills
+- **WHEN** a user opens native Scan Capture
+- **THEN** framing uses corner brackets only (no dashed ring), no Coin / Note / Slab / Card shape-mode pills appear, and torch / step badge controls remain tappable
 
 #### Scenario: User switches zoom level in viewfinder
 - **WHEN** a user taps the 2x zoom button in the viewfinder
@@ -23,10 +23,6 @@ The system (PWA and native mobile clients) SHALL provide a live camera viewfinde
 #### Scenario: Category-adaptive shape hints sent to intake
 - **WHEN** photos are captured under circular (coin), card/slab (rect), or currency (note) reticle geometries
 - **THEN** the mobile client sends the specific `shape_hint` to the photo upload API with `remove_background=true` so server-side precision cutout activates automatically
-
-#### Scenario: Native scan has no shape-mode pill strip
-- **WHEN** a user opens native Guided Scan
-- **THEN** no Coin / Note / Slab / Card shape-mode pills appear above the dashed reticle, and torch / step badge / Auto-Snap controls remain tappable without being covered by a mode strip
 
 ### Requirement: Real-time framing, sharpness, and lighting guidance
 The viewfinder SHALL analyze video frames client-side before capture and display live guidance pills for subject centering, focus sharpness, and lighting exposure.
@@ -58,23 +54,27 @@ The system SHALL fall back to native `<input type="file" capture="environment">`
 - **THEN** the UI displays a concise fallback message and offers the native camera/file picker without blocking intake
 
 ### Requirement: Live subject bounding-box feedback
-The guided camera viewfinder (including the **native mobile** client) SHALL evaluate frames on-device and display a live smoothed subject overlay aligned to the rendered camera viewport without lateral displacement or margin drift, adapting geometry to the detected subject shape (circle, card, slab/bar, note) rather than a manually selected mode.
+The **PWA** guided camera viewfinder SHALL evaluate frames on-device and display a live smoothed subject overlay aligned to the rendered camera viewport without lateral displacement or margin drift, adapting geometry to the detected subject shape (circle, card, slab/bar, note). The **current native Expo CameraView Guided Scan** SHALL NOT render a live subject bounding overlay driven by competing still samples on the capture camera.
 
-#### Scenario: Subject detected in viewfinder
-- **WHEN** the live camera preview detects a collectible item inside the frame
+#### Scenario: Subject detected in viewfinder (PWA)
+- **WHEN** the live camera preview detects a collectible item inside the frame on a capable client
 - **THEN** the viewfinder renders a bounding overlay positioned over the detected subject matching the visible preview crop and updates its visual state when framing is locked
 
-#### Scenario: Coin tracking closes in on centered coin
-- **WHEN** a circular coin is centered in the camera frame with uneven background shadows or holding fingers along the margin
+#### Scenario: Coin tracking closes in on centered coin (PWA)
+- **WHEN** a circular coin is centered in the camera frame with uneven background shadows or holding fingers along the margin on a capable client
 - **THEN** the live subject bounding box centers over the coin and closes in around its rim rather than drifting or sticking to the frame's right margin
 
-#### Scenario: No subject detected
-- **WHEN** the live camera preview detects no foreground subject
+#### Scenario: No subject detected (PWA)
+- **WHEN** the live camera preview detects no foreground subject on a capable client
 - **THEN** no live subject overlay is rendered and the advisory pill prompts the user to place an item in frame
 
 #### Scenario: Shape mismatch without mode-switch prompt
-- **WHEN** a detected subject’s aspect conflicts with the current auto-derived reticle geometry
+- **WHEN** a detected subject’s aspect conflicts with the current auto-derived reticle geometry on a capable client
 - **THEN** the UI prompts the user to reframe the item (not to switch a shape mode), and Guided lock continues once the detected geometry and reticle are compatible
+
+#### Scenario: Native Expo CameraView omits live subject overlay
+- **WHEN** a user opens native Guided Scan on Expo CameraView without a frame-processor pipeline
+- **THEN** no live subject bounding overlay is rendered from still-sample analysis on the capture camera
 
 ### Requirement: Smoothed subject tracking across frames
 The guided camera SHALL smooth the detected subject bounding box across consecutive evaluation ticks and detect subject motion between ticks.
@@ -95,10 +95,10 @@ The subject detector SHALL isolate foreground collectibles using 2D connected-co
 - **THEN** hole-filling and connected component analysis treat the coin as a unified circular subject rather than fragmented edge pieces
 
 ### Requirement: Reliable Auto-Snap for shiny collectibles
-The guided camera SHALL treat Guided / Auto-Snap as a **subject-aware lock**, not a wall-clock countdown. Lock progress SHALL advance only while a collectible is detected, shape-compatible with the current auto-derived reticle geometry, sufficiently centered within the reticle, acceptably sharp, free of severe motion between evaluation ticks, and not blocked by severe underexposure or subject-obscuring glare. Auto-Snap SHALL trigger capture when lock reaches completion under those gates, while still tolerating minor specular highlights and a brief single-tick flicker. Auto-Snap SHALL be available by default in auto mode on clients that already enable it by default, while the native Scan Guided control may remain an explicit opt-in toggle. Changing auto-derived shape SHALL NOT remount the camera session or block the UI thread for a perceptible mode-switch lag.
+On soft-assist / frame-stream capable guided cameras (notably the **PWA**), the system SHALL treat Guided / Auto-Snap as a **subject-aware lock**, not a wall-clock countdown. Lock progress SHALL advance only while a collectible is detected, shape-compatible with the current reticle geometry, sufficiently centered, acceptably sharp, free of severe motion between evaluation ticks, and not blocked by severe underexposure or subject-obscuring glare. Auto-Snap SHALL trigger capture when lock reaches completion under those gates, while still tolerating minor specular highlights and a brief single-tick flicker. The **current native Expo CameraView Guided Scan** SHALL NOT enable Guided / Auto-Snap still sampling on the capture camera; manual shutter is the sole capture trigger.
 
-#### Scenario: Steady locked item triggers Auto-Snap
-- **WHEN** Auto-Snap / Guided is enabled and a collectible remains detected, shape-locked, centered, sharp, and steady across the lock window without severe glare
+#### Scenario: Steady locked item triggers Auto-Snap (PWA)
+- **WHEN** Auto-Snap / Guided is enabled on a capable client and a collectible remains detected, shape-locked, centered, sharp, and steady across the lock window without severe glare
 - **THEN** the camera automatically captures the frame without requiring a manual shutter press
 
 #### Scenario: Timer alone does not fire shutter
@@ -112,6 +112,10 @@ The guided camera SHALL treat Guided / Auto-Snap as a **subject-aware lock**, no
 #### Scenario: Subject motion resets lock
 - **WHEN** the detected subject moves substantially between evaluation ticks or leaves the reticle while Guided is enabled
 - **THEN** lock progress decays or resets and auto-capture is withheld until the subject is re-acquired and steadied
+
+#### Scenario: Native Expo CameraView has no Guided still autosnap
+- **WHEN** a user opens native Guided Scan on Expo CameraView without a frame-processor pipeline
+- **THEN** no Guided / Auto-Snap still-analysis loop runs on the capture camera and photos are taken only via manual shutter or library import
 
 ### Requirement: Native hardware-assisted Guided lock
 On native iOS (and Android when equivalent APIs exist), Guided mode SHALL bias continuous autofocus and exposure toward the detected subject region when available, and MAY momentarily lock AF/AE while lock progress is high, without preventing the user from cancelling Guided or using the manual shutter.
@@ -229,10 +233,10 @@ The guided camera capture system SHALL bound the capture region using the active
 - **THEN** the client passes the corresponding shape hint (`rect` or `note`) and `remove_background=true`, producing a clean rectangular crop devoid of table surfaces.
 
 ### Requirement: Soft-assist readiness without Guided mode
-On Native and PWA viewfinders, the system SHALL evaluate subject presence, centering, sharpness, and lighting continuously (or via frequent still samples on PWA) and signal soft-assist readiness with a green reticle and haptic pulse when gates pass, while leaving the shutter under manual user control. Soft-assist SHALL NOT require Guided / Auto-Snap to be enabled.
+On **PWA** viewfinders (and future native clients with a true frame stream), the system SHALL evaluate subject presence, centering, sharpness, and lighting and signal soft-assist readiness with a green reticle and haptic pulse when gates pass, while leaving the shutter under manual user control. Soft-assist SHALL NOT require Guided / Auto-Snap to be enabled. The **current native Expo CameraView Guided Scan** SHALL NOT implement soft-assist via competing `takePictureAsync` still sampling on the capture camera.
 
-#### Scenario: Green and haptic on good framing
-- **WHEN** a collectible is detected, centered in the reticle, acceptably sharp, and adequately lit
+#### Scenario: Green and haptic on good framing (PWA)
+- **WHEN** a collectible is detected, centered in the reticle, acceptably sharp, and adequately lit on a soft-assist-capable client
 - **THEN** the reticle transitions to green and the client fires a single haptic pulse (when hardware supports haptics) without capturing a photo
 
 #### Scenario: Manual shutter always available
@@ -240,30 +244,68 @@ On Native and PWA viewfinders, the system SHALL evaluate subject presence, cente
 - **THEN** the user can still press the shutter to capture immediately
 
 #### Scenario: Soft-assist without Guided toggle
-- **WHEN** Guided / Auto-Snap is off or unavailable
+- **WHEN** Guided / Auto-Snap is off or unavailable on a soft-assist-capable client
 - **THEN** soft-assist green/haptic still operates from the same readiness gates
 
 #### Scenario: PWA still-frame sampling
 - **WHEN** the PWA cannot sustain continuous video analysis at native quality
 - **THEN** the PWA SHALL sample still frames often enough to drive soft-assist with the same green/haptic contracts, documenting any cadence difference as a camera limitation only
 
-### Requirement: On-green identification trigger
-When soft-assist readiness has been sustained for a short steady window, the client SHALL capture a downscaled still and invoke Vision identification for piece-level candidates, display a non-blocking candidate chip in the viewfinder, and MUST NOT block or replace the manual shutter.
+#### Scenario: Native Expo CameraView skips soft-assist still loops
+- **WHEN** a user opens native Guided Scan on Expo CameraView without a frame-processor pipeline
+- **THEN** the client does not run soft-assist still sampling on the capture camera and keeps the reticle in a static style while the manual shutter remains available
 
-#### Scenario: Steady green triggers identify
-- **WHEN** soft-assist remains green for the configured steady window
+### Requirement: On-green identification trigger
+When soft-assist readiness has been sustained for a short steady window on a soft-assist-capable client, the client SHALL capture a downscaled still and invoke Vision identification for piece-level candidates, display a non-blocking candidate chip in the viewfinder, and MUST NOT block or replace the manual shutter. The **current native Expo CameraView Guided Scan** SHALL NOT run on-green identify-during-preview.
+
+#### Scenario: Steady green triggers identify (PWA)
+- **WHEN** soft-assist remains green for the configured steady window on a soft-assist-capable client
 - **THEN** the client sends a downscaled still to identify and shows the top candidate label when confidence warrants
 
 #### Scenario: Identify failure does not block capture
 - **WHEN** on-green identify fails or returns low confidence
 - **THEN** the viewfinder remains usable and the shutter continues to work
 
-### Requirement: Guided Auto-Snap perfection deferred
-This change SHALL NOT require fixing or expanding Guided / Auto-Snap lock behavior beyond preserving existing documented behavior; soft-assist and on-green ID are the capture UX priorities.
+#### Scenario: Native Expo CameraView skips on-green identify
+- **WHEN** a user frames an item on native Guided Scan without a frame-processor pipeline
+- **THEN** the client does not capture preview stills for identify-during-preview and identification remains an Intake Review concern
 
-#### Scenario: Autosnap not required for soft-assist
-- **WHEN** product acceptance tests for this change are run
-- **THEN** soft-assist and on-green ID are required, and Guided Auto-Snap lock perfection is explicitly out of scope
+### Requirement: Native Guided Scan basics capture loop
+The **native mobile** Scan Capture screen SHALL present a live camera preview with soft corner-bracket framing (no dashed ring), torch toggle (when hardware supports it), zoom controls, and a manual shutter that drives the Front→Back capture sequence. The capture camera SHALL NOT run soft-assist still sampling, Guided / Auto-Snap still sampling, on-green identify-during-preview, or live reticle shape morphing on the same `CameraView` session used for shutter capture. Capture screen modules SHALL NOT import `scan/assist/*` helpers.
+
+#### Scenario: Manual shutter captures without competing stills
+- **WHEN** a user taps the shutter on native Scan Capture
+- **THEN** the client captures via a single `takePictureAsync` (or equivalent) without concurrent soft-assist or Guided still-analysis loops on that camera session
+
+#### Scenario: Capture package isolation from assist helpers
+- **WHEN** the Capture screen module is loaded
+- **THEN** it does not import soft-assist, guided lock, preview analysis, or camera-metrics assist modules
+
+#### Scenario: Intake receives coin shapeMode
+- **WHEN** Front and Back captures complete on native Scan Capture
+- **THEN** the client navigates to Scan Review with `shapeMode: coin` while still allowing the user to edit category on review
+
+### Requirement: Native Scan Capture uses corner-bracket framing only
+The **native mobile** Capture screen SHALL frame the subject with four soft L-shaped corner brackets only. It SHALL NOT render a dashed circular (or rectangular) border ring, live pulse scale animation on a lock ring, or any chrome that implies subject tracking without a frame-processor pipeline.
+
+#### Scenario: Corner brackets without dashed ring
+- **WHEN** a user opens native Scan Capture
+- **THEN** the viewfinder shows corner brackets as the sole geometric alignment guide and no dashed circular reticle border is visible
+
+#### Scenario: Capture route naming
+- **WHEN** the Scan tab opens or resets the capture stack
+- **THEN** the root capture route is `Capture` (not `GuidedScan`) and review is `ScanReview`
+
+### Requirement: Fresh native Scan camera entry
+The native app SHALL open a fresh Scan Capture Front (obverse) camera whenever the user selects the Scan tab or chooses “Scan Next” after a successful save from Scan Review, discarding any mid-flow reverse step or review screen left on the Scan stack.
+
+#### Scenario: Scan tab always opens fresh Capture
+- **WHEN** a user presses the Scan tab while Scan Review or a reverse capture step is on the Scan stack
+- **THEN** the Scan nested stack resets to Capture at the Front step with a new session token
+
+#### Scenario: Scan Next after save opens fresh Capture
+- **WHEN** a user saves an item from Scan Review and taps Scan Next
+- **THEN** navigation resets to Capture at the Front step rather than popping back to a prior reverse/review state
 
 ### Requirement: Web Worker CV pipeline and iOS Safari 16.7MP canvas safety
 The system SHALL execute `evaluateFrameMetrics` and `detectSubjectInRgba` inside a dedicated Web Worker with `Transferable` buffers, cap all canvases below 16,000,000 pixels, and release `ImageBitmap` and canvas backing stores in `finally` blocks.

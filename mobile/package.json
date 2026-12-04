@@ -19,6 +19,7 @@
     "expo-document-picker": "~58.0.5",
     "expo-file-system": "~58.0.16",
     "expo-haptics": "~58.0.8",
+    "expo-iap": "^6.7.2",
     "expo-image-manipulator": "~58.0.16",
     "expo-image-picker": "~58.0.10",
     "expo-print": "~58.0.9",
@@ -43,6 +44,7 @@
     "@types/react": "~19.3.0",
     "jest": "^30.5.2",
     "jest-expo": "^58.0.16",
+    "patch-package": "^8.0.1",
     "typescript": "~6.0.3"
   },
   "scripts": {
@@ -51,7 +53,8 @@
     "ios": "expo run:ios",
     "web": "expo start --web",
     "test": "jest --runInBand --forceExit",
-    "test:coverage": "jest --runInBand --forceExit --coverage"
+    "test:coverage": "jest --runInBand --forceExit --coverage",
+    "postinstall": "patch-package"
   },
   "jest": {
     "preset": "jest-expo",

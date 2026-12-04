@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { View, ActivityIndicator, StyleSheet } from 'react-native';
 import {
   NavigationContainer,
+  CommonActions,
   createNavigationContainerRef,
   type LinkingOptions,
 } from '@react-navigation/native';
@@ -20,8 +21,8 @@ import { getPendingInviteToken, setPendingInviteToken } from '../services/storag
 import { VaultHomeScreen } from '../screens/vault/VaultHomeScreen';
 import { ItemDetailScreen } from '../screens/vault/ItemDetailScreen';
 import { ImportCsvScreen } from '../screens/vault/ImportCsvScreen';
-import { GuidedScanScreen } from '../screens/scan/GuidedScanScreen';
-import { IntakeReviewScreen } from '../screens/scan/IntakeReviewScreen';
+import { CaptureScreen } from '../screens/scan/CaptureScreen';
+import { ScanReviewScreen } from '../screens/scan/ScanReviewScreen';
 import { PortfolioScreen } from '../screens/portfolio/PortfolioScreen';
 import { SettingsScreen } from '../screens/settings/SettingsScreen';
 import { Shield, Camera, PieChart, Settings } from 'lucide-react-native';
@@ -85,14 +86,14 @@ function ScanStack() {
       }}
     >
       <ScanStackNav.Screen
-        name="GuidedScan"
-        component={GuidedScanScreen}
+        name="Capture"
+        component={CaptureScreen}
         options={{ headerShown: false }}
       />
       <ScanStackNav.Screen
-        name="IntakeReview"
-        component={IntakeReviewScreen}
-        options={{ title: 'Review & Catalog' }}
+        name="ScanReview"
+        component={ScanReviewScreen}
+        options={{ title: 'Review & Save' }}
       />
     </ScanStackNav.Navigator>
   );
@@ -135,10 +136,43 @@ function MainTabs() {
           tabBarIcon: ({ color, size }) => <Camera color={color} size={size} />,
         }}
         listeners={({ navigation }) => ({
-          tabPress: () => {
-            navigation.navigate('ScanTab', {
-              screen: 'GuidedScan',
-              params: { resetToken: Date.now() },
+          tabPress: (e) => {
+            // Always open a fresh Capture — soft navigate leaves ScanReview / reverse step on stack.
+            e.preventDefault();
+            const resetToken = Date.now();
+            navigation.dispatch((state) => {
+              const scanIndex = state.routes.findIndex((r) => r.name === 'ScanTab');
+              if (scanIndex < 0) {
+                return CommonActions.navigate({
+                  name: 'ScanTab',
+                  params: {
+                    screen: 'Capture',
+                    params: { resetToken },
+                  },
+                });
+              }
+              return CommonActions.reset({
+                ...state,
+                index: scanIndex,
+                routes: state.routes.map((route) =>
+                  route.name === 'ScanTab'
+                    ? {
+                        name: 'ScanTab',
+                        key: route.key,
+                        params: route.params,
+                        state: {
+                          routes: [
+                            {
+                              name: 'Capture',
+                              params: { resetToken },
+                            },
+                          ],
+                          index: 0,
+                        },
+                      }
+                    : route
+                ),
+              });
             });
           },
         })}

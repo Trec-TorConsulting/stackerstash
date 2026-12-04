@@ -1,7 +1,7 @@
 import {
   evaluateSoftAssistReadiness,
   softAssistRisingEdge,
-} from "../softAssistReadiness";
+} from "../../assist/softAssistReadiness";
 
 const good = {
   hasSubject: true,
