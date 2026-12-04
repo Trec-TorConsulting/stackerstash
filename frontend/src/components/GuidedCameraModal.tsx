@@ -39,7 +39,7 @@ import { api } from '../lib/api';
 import { Modal } from './Modal';
 import { PhotoCropRotateView } from './PhotoCropRotateView';
 
-const MAX_CAPTURE_DIM = 1600;
+const MAX_CAPTURE_DIM = 2048;
 const VIEWFINDER_ASPECT = 4 / 3;
 const BURST_FRAMES = 5;
 const BURST_INTERVAL_MS = 50;
@@ -866,7 +866,7 @@ export function GuidedCameraModal({
     e.target.value = '';
     if (!rawFile) return;
     const file = isHeicFile(rawFile) ? await convertHeicToJpeg(rawFile) : rawFile;
-    const normalized = await normalizeImageFileForUpload(file, 1600, 0.82);
+    const normalized = await normalizeImageFileForUpload(file, 2048, 0.92);
     setShowCropper(false);
     setPendingReviewFile(normalized);
   };

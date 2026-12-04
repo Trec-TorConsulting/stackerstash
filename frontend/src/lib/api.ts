@@ -155,6 +155,10 @@ export interface BillingStatus {
   current_period_end: string | null;
   has_stripe_customer: boolean;
   checkout_configured: boolean;
+  purchase_rail?: string;
+  can_start_stripe_checkout?: boolean;
+  can_start_native_iap?: boolean;
+  manage_hint?: string;
   dedicated_instance?: DedicatedInstanceInfo | null;
 }
 

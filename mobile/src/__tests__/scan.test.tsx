@@ -179,7 +179,7 @@ describe('Scan Section Tests', () => {
       expect(manipulateAsync).toHaveBeenCalledWith(
         'file:///path/obverse.jpg',
         [{ rotate: 90 }],
-        expect.objectContaining({ compress: 0.84 })
+        expect.objectContaining({ compress: 0.92 })
       );
     });
 
@@ -501,6 +501,92 @@ describe('Scan Section Tests', () => {
       });
       await waitFor(() => {
         expect(screen.getByText('Crop front photo')).toBeTruthy();
+      });
+    });
+
+    it('allows metal type for FLIPPER category and submits silver', async () => {
+      (api.createItem as jest.Mock).mockResolvedValue({ id: 'item_flip_1', name: 'Flip Silver' });
+      (api.uploadPhoto as jest.Mock).mockResolvedValue({ id: 'photo_1', is_primary: true });
+      (api.appraiseItem as jest.Mock).mockResolvedValue({ id: 'job_1', status: 'PENDING' });
+
+      await render(
+        <QueryClientProvider client={queryClient}>
+          <ScanReviewScreen {...defaultProps} />
+        </QueryClientProvider>
+      );
+
+      await waitFor(() => {
+        expect(screen.getByLabelText('Category FLIPPER')).toBeTruthy();
+      });
+
+      await act(async () => {
+        fireEvent.press(screen.getByLabelText('Category FLIPPER'));
+      });
+
+      await waitFor(() => {
+        expect(screen.getByLabelText('Metal SILVER')).toBeTruthy();
+      });
+
+      await act(async () => {
+        fireEvent.press(screen.getByLabelText('Metal SILVER'));
+        fireEvent.changeText(screen.getByTestId('item-name-input'), 'DBD 1.6g Silver In Flip');
+      });
+
+      await act(async () => {
+        fireEvent.press(screen.getByTestId('save-to-vault-btn'));
+      });
+
+      await waitFor(() => {
+        expect(api.createItem).toHaveBeenCalledWith(
+          expect.objectContaining({
+            title: 'DBD 1.6g Silver In Flip',
+            category: 'FLIPPER',
+            metal_type: 'SILVER',
+          })
+        );
+      });
+    });
+
+    it('allows metal type for CARD category and submits gold', async () => {
+      (api.createItem as jest.Mock).mockResolvedValue({ id: 'item_card_1', name: 'Metal Card' });
+      (api.uploadPhoto as jest.Mock).mockResolvedValue({ id: 'photo_1', is_primary: true });
+      (api.appraiseItem as jest.Mock).mockResolvedValue({ id: 'job_1', status: 'PENDING' });
+
+      await render(
+        <QueryClientProvider client={queryClient}>
+          <ScanReviewScreen {...defaultProps} />
+        </QueryClientProvider>
+      );
+
+      await waitFor(() => {
+        expect(screen.getByLabelText('Category CARD')).toBeTruthy();
+      });
+
+      await act(async () => {
+        fireEvent.press(screen.getByLabelText('Category CARD'));
+      });
+
+      await waitFor(() => {
+        expect(screen.getByLabelText('Metal GOLD')).toBeTruthy();
+      });
+
+      await act(async () => {
+        fireEvent.press(screen.getByLabelText('Metal GOLD'));
+        fireEvent.changeText(screen.getByTestId('item-name-input'), 'Gold Metal Pokémon Card');
+      });
+
+      await act(async () => {
+        fireEvent.press(screen.getByTestId('save-to-vault-btn'));
+      });
+
+      await waitFor(() => {
+        expect(api.createItem).toHaveBeenCalledWith(
+          expect.objectContaining({
+            title: 'Gold Metal Pokémon Card',
+            category: 'CARD',
+            metal_type: 'GOLD',
+          })
+        );
       });
     });
 

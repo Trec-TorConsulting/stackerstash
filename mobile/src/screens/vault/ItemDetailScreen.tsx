@@ -317,7 +317,7 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
       const asset = picked.assets[0];
       await runPhotoOp(async () => {
         const jpeg = await manipulateAsync(asset.uri, [], {
-          compress: 0.84,
+          compress: 0.92,
           format: SaveFormat.JPEG,
         });
         await api.uploadPhoto(id, jpeg.uri, newPhotoLabel as any, !(item?.photos?.length));

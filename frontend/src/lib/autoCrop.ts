@@ -95,8 +95,8 @@ export const AUTO_CROP_DEFAULTS: Required<AutoCropOptions> = {
   minConfidence: 0.55,
   paddingRatio: 0.06,
   maxKeepRatio: 0.9,
-  maxOutputDimension: 1600,
-  jpegQuality: 0.83,
+  maxOutputDimension: 2048,
+  jpegQuality: 0.92,
 };
 
 export const ANALYSIS_MAX_DIM = 256;

@@ -421,6 +421,55 @@ describe("Tiered Access, Stripe Billing & Quota Prompts", () => {
     });
   });
 
+  it("disables Stripe Checkout and shows manage hint when Apple IAP rail is locked", async () => {
+    const status: BillingStatus = {
+      tier: "PLUS",
+      plan_name: "Plus",
+      price_display: "$9.99/mo",
+      source: "APPLE_IAP",
+      status: "ACTIVE",
+      enforce_tiers: true,
+      max_vaults: 10,
+      max_items: null,
+      owned_vault_count: 1,
+      active_item_count: 3,
+      cancel_at_period_end: false,
+      current_period_end: null,
+      has_stripe_customer: false,
+      checkout_configured: true,
+      purchase_rail: "APPLE_IAP",
+      can_start_stripe_checkout: false,
+      can_start_native_iap: true,
+      manage_hint: "Manage in App Store Settings → Subscriptions.",
+      dedicated_instance: null,
+    };
+    vi.spyOn(api, "getWorkspaceSettings").mockResolvedValue({
+      id: OWNER_WS.id,
+      name: OWNER_WS.name,
+      slug: OWNER_WS.slug,
+      default_currency: "USD",
+      auto_sort_enabled: true,
+      is_default: true,
+      role: "OWNER",
+      is_shared: false,
+    });
+    vi.spyOn(api, "getWorkspaces").mockResolvedValue([OWNER_WS]);
+    vi.spyOn(api, "getCredentials").mockResolvedValue([]);
+    vi.spyOn(api, "listWorkspaceMembers").mockResolvedValue([]);
+    vi.spyOn(api, "listWorkspaceInvites").mockResolvedValue([]);
+    vi.spyOn(api, "getPlans").mockResolvedValue(PLANS);
+    vi.spyOn(api, "getBillingStatus").mockResolvedValue(status);
+    const checkoutSpy = vi.spyOn(api, "createCheckoutSession");
+
+    wrap(<SettingsPage currentUser={USER} />);
+    expect(await screen.findByTestId("billing-rail-lock")).toHaveTextContent(/APPLE IAP/i);
+    expect(screen.getByTestId("billing-rail-lock")).toHaveTextContent(/Manage in App Store/i);
+    const upgradeBtn = screen.getByRole("button", { name: /Upgrade to Unlimited/i });
+    expect(upgradeBtn).toBeDisabled();
+    fireEvent.click(upgradeBtn);
+    expect(checkoutSpy).not.toHaveBeenCalled();
+  });
+
   it("offers Dealer Pro with a Monthly/Annual toggle and sends billing_interval to checkout", async () => {
     const status: BillingStatus = {
       tier: "UNLIMITED",

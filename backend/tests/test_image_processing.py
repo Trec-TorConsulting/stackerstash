@@ -153,20 +153,20 @@ def test_prefer_outer_note_rect_skips_near_square_desk_blob():
 
 
 def test_webp_encoding_dimension_cap_thumbnail_and_rgba_preservation():
-    assert MAX_IMAGE_DIMENSION == 1600
+    assert MAX_IMAGE_DIMENSION == 2048
 
-    # Large opaque PNG (>1600px) -> WebP <= 1600px
-    big = Image.new("RGB", (2400, 1800), (140, 120, 90))
+    # Large opaque PNG (>2048px) -> WebP <= 2048px
+    big = Image.new("RGB", (3200, 2400), (140, 120, 90))
     buf = io.BytesIO()
     big.save(buf, format="PNG")
     out_bytes, out_w, out_h, out_ext = process_item_image(buf.getvalue(), enhance=False)
     assert out_ext == "webp"
-    assert max(out_w, out_h) == 1600
+    assert max(out_w, out_h) == 2048
 
-    # Thumbnail <= 480px WebP
+    # Thumbnail <= 720px WebP
     t_bytes, tw, th, t_ext = generate_image_thumbnail(out_bytes)
     assert t_ext == "webp"
-    assert max(tw, th) == 480
+    assert max(tw, th) == 720
     assert len(t_bytes) > 0
 
     # RGBA cutout preserves alpha as PNG
@@ -723,6 +723,47 @@ def test_bar_and_card_rounded_rectangle_cutout():
         arr = np.array(opened)
         assert arr[0, 0, 3] == 0
         assert arr[h // 2, w // 2, 3] == 255
+        # Must stay rectangular — never punch to a circular coin canvas.
+        assert max(w, h) / max(1, min(w, h)) >= 1.35
+
+
+def test_bar_cutout_does_not_circular_mask_near_square_mint_bar():
+    """Perth-style 1 oz plates are near-square rectangles; coin detector must not win."""
+    img = _carbon_fiber_mat(640, 640)
+    draw = ImageDraw.Draw(img)
+    # Near-square rounded mint bar (would otherwise look "coin-like" to Hough).
+    draw.rounded_rectangle((140, 160, 500, 480), radius=28, fill=(210, 210, 215), outline=(120, 120, 130), width=4)
+    draw.text((220, 300), "1 oz 9999 Ag", fill=(40, 40, 45))
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+
+    proc_bytes, w, h, ext = process_item_image(
+        buf.getvalue(),
+        clean_cutout=True,
+        shape_hint="bar",
+    )
+    assert ext == "png"
+    with Image.open(io.BytesIO(proc_bytes)) as opened:
+        arr = np.array(opened.convert("RGBA"))
+        alpha = arr[:, :, 3]
+        ys, xs = np.where(alpha > 0)
+        assert len(xs) > 0
+        x0, x1 = int(xs.min()), int(xs.max())
+        y0, y1 = int(ys.min()), int(ys.max())
+        bw, bh = x1 - x0, y1 - y0
+        # Keep rectangular silhouette (mint bars are not 1:1 disks).
+        assert max(bw, bh) / max(1, min(bw, bh)) >= 1.08
+        # 8% inset from opaque bbox corners stays filled for a rounded rect;
+        # a circular mask punches those corner regions transparent.
+        inset_x = max(2, int(0.08 * bw))
+        inset_y = max(2, int(0.08 * bh))
+        for yy, xx in (
+            (y0 + inset_y, x0 + inset_x),
+            (y0 + inset_y, x1 - inset_x),
+            (y1 - inset_y, x0 + inset_x),
+            (y1 - inset_y, x1 - inset_x),
+        ):
+            assert alpha[yy, xx] > 0, "bar corners were circular-masked away"
 
 
 def _synthetic_lincoln_obverse(*, upright: bool = True) -> Image.Image:

@@ -25,7 +25,22 @@ import { CaptureScreen } from '../screens/scan/CaptureScreen';
 import { ScanReviewScreen } from '../screens/scan/ScanReviewScreen';
 import { PortfolioScreen } from '../screens/portfolio/PortfolioScreen';
 import { SettingsScreen } from '../screens/settings/SettingsScreen';
-import { Shield, Camera, PieChart, Settings } from 'lucide-react-native';
+import { MoreHubScreen } from '../screens/more/MoreHubScreen';
+import {
+  AlbumsScreen,
+  WantListScreen,
+  AlertsScreen,
+  DealFinderScreen,
+  DealerDeskScreen,
+  PosScreen,
+  TaxCenterScreen,
+  GradingScreen,
+  GroupGradingScreen,
+  EmergencyScreen,
+  VerificationLabScreen,
+  SyndicationScreen,
+} from '../screens/more/parityScreens';
+import { Shield, Camera, PieChart, Settings, LayoutGrid } from 'lucide-react-native';
 
 const Stack = createNativeStackNavigator();
 export const navigationRef = createNavigationContainerRef<any>();
@@ -42,6 +57,7 @@ export const linking: LinkingOptions<any> = {
 const Tab = createBottomTabNavigator();
 const VaultStackNav = createNativeStackNavigator();
 const ScanStackNav = createNativeStackNavigator();
+const MoreStackNav = createNativeStackNavigator();
 
 function VaultStack() {
   return (
@@ -96,6 +112,44 @@ function ScanStack() {
         options={{ title: 'Review & Save' }}
       />
     </ScanStackNav.Navigator>
+  );
+}
+
+function MoreStack() {
+  return (
+    <MoreStackNav.Navigator
+      screenOptions={{
+        headerStyle: { backgroundColor: '#0B0F19' },
+        headerTintColor: '#F8FAFC',
+        headerTitleStyle: { fontWeight: '700' },
+      }}
+    >
+      <MoreStackNav.Screen name="MoreHub" component={MoreHubScreen} options={{ title: 'More' }} />
+      <MoreStackNav.Screen name="Albums" component={AlbumsScreen} options={{ title: 'Albums' }} />
+      <MoreStackNav.Screen name="WantList" component={WantListScreen} options={{ title: 'Want List' }} />
+      <MoreStackNav.Screen name="Alerts" component={AlertsScreen} options={{ title: 'Alerts' }} />
+      <MoreStackNav.Screen name="DealFinder" component={DealFinderScreen} options={{ title: 'Deal Finder' }} />
+      <MoreStackNav.Screen name="DealerDesk" component={DealerDeskScreen} options={{ title: 'Dealer Desk' }} />
+      <MoreStackNav.Screen name="Pos" component={PosScreen} options={{ title: 'POS' }} />
+      <MoreStackNav.Screen name="TaxCenter" component={TaxCenterScreen} options={{ title: 'Tax Center' }} />
+      <MoreStackNav.Screen name="Grading" component={GradingScreen} options={{ title: 'Grading' }} />
+      <MoreStackNav.Screen
+        name="GroupGrading"
+        component={GroupGradingScreen}
+        options={{ title: 'Group Grading' }}
+      />
+      <MoreStackNav.Screen name="Emergency" component={EmergencyScreen} options={{ title: 'Emergency Access' }} />
+      <MoreStackNav.Screen
+        name="VerificationLab"
+        component={VerificationLabScreen}
+        options={{ title: 'Verification Lab' }}
+      />
+      <MoreStackNav.Screen
+        name="Syndication"
+        component={SyndicationScreen}
+        options={{ title: 'Syndication' }}
+      />
+    </MoreStackNav.Navigator>
   );
 }
 
@@ -184,6 +238,15 @@ function MainTabs() {
           title: 'Portfolio & Spots',
           tabBarLabel: 'Portfolio',
           tabBarIcon: ({ color, size }) => <PieChart color={color} size={size} />,
+        }}
+      />
+      <Tab.Screen
+        name="MoreTab"
+        component={MoreStack}
+        options={{
+          headerShown: false,
+          tabBarLabel: 'More',
+          tabBarIcon: ({ color, size }) => <LayoutGrid color={color} size={size} />,
         }}
       />
       <Tab.Screen

@@ -52,8 +52,19 @@ jest.mock('../screens/vault/VaultManagementModal', () => ({
 }));
 
 const billing = {
-  tier: 'pro', plan_name: 'Collector Pro', status: 'past_due', cancel_at_period_end: true, source: 'STRIPE',
-  owned_vaults_used: 2, owned_vaults_limit: 5, active_items_used: 40, active_items_limit: null,
+  tier: 'pro',
+  plan_name: 'Collector Pro',
+  status: 'past_due',
+  cancel_at_period_end: true,
+  source: 'STRIPE',
+  owned_vaults_used: 2,
+  owned_vaults_limit: 5,
+  active_items_used: 40,
+  active_items_limit: null,
+  // Explicit flag so upgrade/restore path tests remain exercisable; lock UX is covered separately.
+  can_start_native_iap: true,
+  can_start_stripe_checkout: false,
+  purchase_rail: 'STRIPE',
 };
 const alertCall = (n: number) => (Alert.alert as jest.Mock).mock.calls[n];
 
@@ -151,6 +162,20 @@ describe('SettingsScreen profile & billing', () => {
         'No subscription products returned.'
       )
     );
+  });
+
+  it('blocks Upgrade/Restore when Stripe rail is locked', async () => {
+    (api.getBillingStatus as jest.Mock).mockResolvedValue({
+      ...billing,
+      can_start_native_iap: false,
+      manage_hint: 'Manage on web Billing Portal.',
+    });
+    await mount();
+    expect(await screen.findByTestId('billing-rail-lock')).toHaveTextContent(/Billing Portal/);
+    expect(screen.getByTestId('upgrade-iap-btn')).toBeDisabled();
+    expect(screen.getByTestId('restore-purchases-btn')).toBeDisabled();
+    expect(iap.fetchSubscriptionProducts).not.toHaveBeenCalled();
+    expect(iap.restoreAndVerifyPurchases).not.toHaveBeenCalled();
   });
 });
 

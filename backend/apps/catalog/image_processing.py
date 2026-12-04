@@ -21,7 +21,7 @@ configure_image_decoders()
 
 logger = logging.getLogger(__name__)
 
-MAX_IMAGE_DIMENSION = 1600
+MAX_IMAGE_DIMENSION = 2048
 CROP_PADDING_RATIO = 0.015
 # Paper notes need more margin than coins/slabs — US bills have high-contrast
 # inner portrait/treasury frames that otherwise eat the outer border/serials.
@@ -1915,8 +1915,8 @@ def _encode_processed_image(
 def generate_image_thumbnail(
     raw_or_processed_bytes: bytes,
     *,
-    max_dimension: int = 480,
-    quality: int = 78,
+    max_dimension: int = 720,
+    quality: int = 85,
 ) -> tuple[bytes, int, int, str]:
     """Generate a compact WebP thumbnail (longest edge <= max_dimension) with metadata stripped."""
     with Image.open(io.BytesIO(raw_or_processed_bytes)) as opened:
@@ -2025,14 +2025,24 @@ def _oriented_rect_wh(rw: float, rh: float, angle: float) -> tuple[float, float]
 
 
 def _card_aspect_prior(rw: float, rh: float, angle: float, shape_hint: str | None) -> float:
-    """Boost TCG/slab/note-like aspects; demote inner printed panels."""
-    if shape_hint not in ("rect", "slab", "note"):
+    """Boost TCG/slab/note/bar-like aspects; demote inner printed panels."""
+    if shape_hint not in ("rect", "slab", "note", "bar"):
         return 1.0
     eff_w, eff_h = _oriented_rect_wh(rw, rh, angle)
     short = min(eff_w, eff_h)
     long = max(eff_w, eff_h)
     ratio = short / max(1.0, long)
     portrait = eff_h >= eff_w * 0.98
+    if shape_hint == "bar":
+        # Mint bars are rectangles (portrait poured bars or landscape 1 oz plates).
+        # Prefer clear rectangles; demote near-perfect squares that are usually coins.
+        if 0.35 <= ratio <= 0.85:
+            return 1.55
+        if 0.85 < ratio <= 0.95:
+            return 1.15
+        if ratio > 0.95:
+            return 0.65
+        return 1.0
     if shape_hint == "note":
         # US / world notes are landscape ~2.0–2.6:1. Demote portrait frames and
         # near-square inner panels that Canny prefers on engraved currency.
@@ -2077,7 +2087,7 @@ def _select_card_rect_candidate(
     if not candidates:
         return None, -1.0
 
-    if shape_hint not in ("rect", "slab", "note"):
+    if shape_hint not in ("rect", "slab", "note", "bar"):
         best = max(candidates, key=lambda c: float(c["base_score"]))
         return best["rect"], float(best["base_score"])
 
@@ -2090,6 +2100,8 @@ def _select_card_rect_candidate(
         outer_area_floor = 0.35
     elif shape_hint == "note":
         outer_area_floor = 0.30
+    elif shape_hint == "bar":
+        outer_area_floor = 0.40
     else:
         outer_area_floor = 0.50
     portrait_outers: list[dict[str, Any]] = []
@@ -2880,18 +2892,41 @@ def process_item_image(
                 else:
                     rgba, used_gc = _remove_background_grabcut_guarded(img)
                     img = _crop_to_subject(rgba) if used_gc else rgba
-            elif shape_hint in ("slab", "rect"):
-                img = _isolate_rectangular_holder(
-                    img,
-                    shape_hint=shape_hint,
-                    card_rect=card_rect,
-                )
+            elif shape_hint in ("slab", "rect", "bar"):
+                # Bars are rectangular (often with rounded corners). Never prefer a
+                # circular coin cutout — that punches corners off 1 oz mint bars.
+                if shape_hint == "bar":
+                    bar_rect = card_rect or detect_rectangular_subject(img.convert("RGBA"))
+                    if bar_rect is not None:
+                        img = extract_rectangular_cutout(
+                            img.convert("RGBA"),
+                            bar_rect,
+                            corner_ratio=_RECT_CORNER_RATIOS["bar"],
+                        )
+                    else:
+                        rgba, used_gc = _remove_background_grabcut_guarded(img)
+                        if used_gc:
+                            rect = detect_rectangular_subject(rgba)
+                            if rect is not None:
+                                img = extract_rectangular_cutout(
+                                    rgba, rect, corner_ratio=_RECT_CORNER_RATIOS["bar"]
+                                )
+                            else:
+                                img = _crop_to_subject(rgba)
+                        else:
+                            img = rgba
+                else:
+                    img = _isolate_rectangular_holder(
+                        img,
+                        shape_hint=shape_hint,
+                        card_rect=card_rect,
+                    )
             else:
                 circle = detect_circular_coin(img)
                 if circle is not None and (card_rect is None or not _is_embedded_coin_in_card(img, circle)):
                     img = extract_coin_cutout(img.convert("RGBA"), *circle, square_canvas=True)
-                elif shape_hint in (None, "rect", "bar") and card_rect is not None:
-                    ratio = _RECT_CORNER_RATIOS.get(shape_hint, 0.04)
+                elif shape_hint in (None, "rect") and card_rect is not None:
+                    ratio = _RECT_CORNER_RATIOS.get(shape_hint or "rect", 0.04)
                     img = extract_rectangular_cutout(img.convert("RGBA"), card_rect, corner_ratio=ratio)
                 else:
                     rgba, used_gc = _remove_background_grabcut_guarded(img)

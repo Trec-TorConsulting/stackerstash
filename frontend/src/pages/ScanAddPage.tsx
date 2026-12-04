@@ -1824,26 +1824,29 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
             />
           </div>
 
-          {form.category !== "CARD" &&
-            (form.category !== "PAPER" || form.metal_type !== "NONE") && (
-              <>
-                <div>
-                  <label htmlFor="scan-metal-type" className="block text-xs text-slate-400 mb-1">Metal Type</label>
-                  <select
-                    id="scan-metal-type"
-                    name="metal_type"
-                    value={form.metal_type}
-                    onChange={(e) => setForm({ ...form, metal_type: e.target.value })}
-                    className="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm"
-                  >
-                    {Object.entries(METAL_LABELS).map(([k, v]) => (
-                      <option key={k} value={k}>
-                        {v}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+          <>
+            <div>
+              <label htmlFor="scan-metal-type" className="block text-xs text-slate-400 mb-1">Metal Type</label>
+              <select
+                id="scan-metal-type"
+                name="metal_type"
+                value={form.metal_type}
+                onChange={(e) => setForm({ ...form, metal_type: e.target.value })}
+                className="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm"
+              >
+                {Object.entries(METAL_LABELS).map(([k, v]) => (
+                  <option key={k} value={k}>
+                    {v}
+                  </option>
+                ))}
+              </select>
+            </div>
 
+            {(form.metal_type !== "NONE" ||
+              form.category === "BAR" ||
+              form.category === "ROUND" ||
+              form.category === "COIN") && (
+              <>
                 <div>
                   <label htmlFor="scan-weight-value" className="block text-xs text-slate-400 mb-1">Weight (per unit)</label>
                   <div className="flex gap-2">
@@ -1886,8 +1889,9 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
                 </div>
               </>
             )}
+          </>
 
-          {form.category === "PAPER" && form.metal_type === "NONE" && (
+          {(form.category === "PAPER" || form.category === "CARD") && form.metal_type === "NONE" && (
             <div className="sm:col-span-2">
               <button
                 type="button"
@@ -1895,14 +1899,16 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
                   setForm({
                     ...form,
                     metal_type: "GOLD",
-                    weight_value: "0.001",
+                    weight_value: form.category === "CARD" ? "0" : "0.001",
                     weight_unit: "OZ_T",
                     purity: "0.999000",
                   })
                 }
                 className="text-xs text-amber-400 hover:text-amber-300 transition"
               >
-                + Add Precious Metal Content (e.g. Goldback)
+                {form.category === "CARD"
+                  ? "+ Add Precious Metal Content (e.g. metal card)"
+                  : "+ Add Precious Metal Content (e.g. Goldback)"}
               </button>
             </div>
           )}

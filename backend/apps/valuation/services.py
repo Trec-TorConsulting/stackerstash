@@ -20,6 +20,7 @@ from .providers import (
     lookup_cert_metadata,
     lookup_collectr_price,
     lookup_ebay_sold_comps,
+    lookup_fractional_metal_benchmark,
     lookup_goldback_exchange_benchmark,
     lookup_greysheet,
     lookup_numismedia,
@@ -332,6 +333,120 @@ def _update_job_step(job: AppraisalJob | None, step: str, state: str) -> None:
     job.save(update_fields=["steps"])
 
 
+_THEME_STOPWORDS = frozenset(
+    {
+        "a",
+        "an",
+        "the",
+        "and",
+        "or",
+        "of",
+        "with",
+        "gold",
+        "silver",
+        "round",
+        "coin",
+        "fine",
+        "pure",
+        "oz",
+        "ozt",
+        "gram",
+        "grams",
+        "micro",
+        "capsule",
+        "bullion",
+        "design",
+        "leaf",
+    }
+)
+
+
+def _theme_tokens(*parts: str | None) -> set[str]:
+    tokens: set[str] = set()
+    for part in parts:
+        if not part:
+            continue
+        for raw in re.findall(r"[a-z0-9]+", part.lower()):
+            if len(raw) < 3 or raw in _THEME_STOPWORDS:
+                continue
+            tokens.add(raw)
+    return tokens
+
+
+def lookup_vault_like_item_anchor(item: CollectionItem) -> dict[str, Any] | None:
+    """
+    Soft-anchor appraisal to the median market value of similar vault peers.
+    Peers share metal, fine troy oz within ~5%, ROUND/COIN category, and overlapping theme tokens
+    or matching fractional denomination key.
+    """
+    fine = item.fine_troy_oz or Decimal("0")
+    if item.metal_type in {"", CollectionItem.MetalType.NONE} or fine <= Decimal("0"):
+        return None
+    if item.category not in {
+        CollectionItem.Category.ROUND,
+        CollectionItem.Category.COIN,
+        CollectionItem.Category.OTHER,
+        CollectionItem.Category.FLIPPER,
+    }:
+        return None
+
+    attrs = item.attributes if isinstance(item.attributes, dict) else {}
+    self_key = str(attrs.get("fractional_metal_key") or "")
+    self_tokens = _theme_tokens(item.title, item.series, item.denomination, item.notes)
+    if not self_key and not self_tokens:
+        return None
+
+    lo = (fine * Decimal("0.95")).quantize(Decimal("0.000001"))
+    hi = (fine * Decimal("1.05")).quantize(Decimal("0.000001"))
+    peers = (
+        CollectionItem.objects.filter(
+            workspace_id=item.workspace_id,
+            metal_type=item.metal_type,
+            fine_troy_oz__gte=lo,
+            fine_troy_oz__lte=hi,
+            category__in=[
+                CollectionItem.Category.ROUND,
+                CollectionItem.Category.COIN,
+                CollectionItem.Category.OTHER,
+                CollectionItem.Category.FLIPPER,
+            ],
+            market_value_unit__gt=Decimal("0"),
+        )
+        .exclude(pk=item.pk)
+        .order_by("-valued_at", "-updated_at")[:25]
+    )
+
+    matched: list[Decimal] = []
+    for peer in peers:
+        peer_attrs = peer.attributes if isinstance(peer.attributes, dict) else {}
+        peer_key = str(peer_attrs.get("fractional_metal_key") or "")
+        if self_key and peer_key and self_key == peer_key:
+            matched.append(peer.market_value_unit)
+            continue
+        peer_tokens = _theme_tokens(peer.title, peer.series, peer.denomination, peer.notes)
+        if self_tokens and peer_tokens and len(self_tokens & peer_tokens) >= 1:
+            matched.append(peer.market_value_unit)
+
+    if not matched:
+        return None
+
+    matched.sort()
+    mid_i = len(matched) // 2
+    if len(matched) % 2:
+        median = matched[mid_i]
+    else:
+        median = ((matched[mid_i - 1] + matched[mid_i]) / Decimal("2")).quantize(Decimal("0.01"))
+    # Allow mark/condition noise: max($3, 15% of median)
+    slack = max(Decimal("3.00"), (median * Decimal("0.15")).quantize(Decimal("0.01")))
+    return {
+        "median_usd": median,
+        "count": len(matched),
+        "low_usd": (median - slack).quantize(Decimal("0.01")),
+        "high_usd": (median + slack).quantize(Decimal("0.01")),
+        "slack_usd": slack,
+    }
+
+
 def reconcile_item_valuation(
     item: CollectionItem,
     results: dict[str, Any] | None = None,
@@ -346,6 +461,8 @@ def reconcile_item_valuation(
     ai_raw: dict[str, Any] | None = None,
     bullion_bench: dict[str, Any] | None = None,
     goldback_bench: dict[str, Any] | None = None,
+    fractional_bench: dict[str, Any] | None = None,
+    like_item_anchor: dict[str, Any] | None = None,
     is_card: bool = False,
 ) -> dict[str, Any]:
     """Reconcile multi-source valuation quotes, enforcing quote hierarchy, blended comps uplift, and melt floor."""
@@ -361,6 +478,8 @@ def reconcile_item_valuation(
             ai_val, ai_raw = ai_tuple if isinstance(ai_tuple, tuple) else (ai_tuple, {})
         bullion_bench = bullion_bench or results.get("bullion_bench")
         goldback_bench = goldback_bench or results.get("goldback_bench")
+        fractional_bench = fractional_bench or results.get("fractional_bench")
+        like_item_anchor = like_item_anchor or results.get("like_item_anchor")
 
     # Tier 3 fallback: If no comps from official API or zero-key, harvest search-grounded comps
     if comps_res is None and ai_raw and ai_raw.get("grounded_comps"):
@@ -499,6 +618,79 @@ def reconcile_item_valuation(
                 quotes[0] = (CollectionItem.ValuationSource.AI_ESTIMATE, Decimal(goldback_bench["mid_usd"]))
                 goldback_grounded = True
 
+    fractional_grounded = False
+    if fractional_bench:
+        sources_payload["FRACTIONAL_METAL_BENCHMARK"] = {
+            "value": fractional_bench["mid_usd"],
+            "low": fractional_bench["low_usd"],
+            "high": fractional_bench["high_usd"],
+            "fractional_key": fractional_bench.get("fractional_key"),
+            "status": "BENCHMARK",
+        }
+        # Ground unconstrained AI for micro/fractional metals when no guide/sold comps win
+        has_sold_comps = bool(
+            comps_res
+            and comps_res.get("count", 0) >= 1
+            and not comps_res.get("is_ask")
+        )
+        has_price_guide = bool(
+            (cert_res and cert_res.get("market_value"))
+            or (gs_res and gs_res.get("market_value"))
+            or (nm_res and nm_res.get("market_value"))
+        )
+        if (
+            quotes
+            and quotes[0][0] == CollectionItem.ValuationSource.AI_ESTIMATE
+            and not has_sold_comps
+            and not has_price_guide
+            and item.melt_value_unit
+            and item.melt_value_unit > Decimal("0.00")
+        ):
+            ai_quote = quotes[0][1]
+            frac_low = Decimal(str(fractional_bench["low_usd"]))
+            frac_high = Decimal(str(fractional_bench["high_usd"]))
+            if ai_quote < frac_low or ai_quote > frac_high:
+                quotes[0] = (
+                    CollectionItem.ValuationSource.AI_ESTIMATE,
+                    Decimal(str(fractional_bench["mid_usd"])),
+                )
+                fractional_grounded = True
+
+    like_item_grounded = False
+    if like_item_anchor and quotes:
+        sources_payload["VAULT_LIKE_ITEM"] = {
+            "value": str(like_item_anchor["median_usd"]),
+            "low": str(like_item_anchor["low_usd"]),
+            "high": str(like_item_anchor["high_usd"]),
+            "count": like_item_anchor["count"],
+            "status": "ANCHOR",
+        }
+        # Soft-clamp primary quote (AI or otherwise estimate) into peer band when no hard guide/sold comps
+        has_sold_comps = bool(
+            comps_res
+            and comps_res.get("count", 0) >= 1
+            and not comps_res.get("is_ask")
+        )
+        has_price_guide = bool(
+            (cert_res and cert_res.get("market_value"))
+            or (gs_res and gs_res.get("market_value"))
+            or (nm_res and nm_res.get("market_value"))
+        )
+        if not has_sold_comps and not has_price_guide:
+            primary_src, primary_quote = quotes[0]
+            peer_low = Decimal(str(like_item_anchor["low_usd"]))
+            peer_high = Decimal(str(like_item_anchor["high_usd"]))
+            peer_mid = Decimal(str(like_item_anchor["median_usd"]))
+            if primary_quote < peer_low or primary_quote > peer_high:
+                clamped = min(max(primary_quote, peer_low), peer_high)
+                # If still wildly off (e.g. $60 vs $3 peers), snap toward median
+                if clamped < peer_low or clamped > peer_high or abs(primary_quote - peer_mid) > (
+                    like_item_anchor["slack_usd"] * Decimal("2")
+                ):
+                    clamped = peer_mid
+                quotes[0] = (primary_src, clamped.quantize(Decimal("0.01")))
+                like_item_grounded = True
+
     # 3. Reconcile primary market value & enforce melt-floor invariant
     melt_val = item.melt_value_unit or Decimal("0.00")
     primary_source, primary_val = quotes[0] if quotes else (None, None)
@@ -528,6 +720,12 @@ def reconcile_item_valuation(
     elif goldback_bench and goldback_grounded:
         low_val = Decimal(goldback_bench["low_usd"])
         high_val = Decimal(goldback_bench["high_usd"])
+    elif fractional_bench and fractional_grounded:
+        low_val = Decimal(str(fractional_bench["low_usd"]))
+        high_val = Decimal(str(fractional_bench["high_usd"]))
+    elif like_item_anchor and like_item_grounded:
+        low_val = Decimal(str(like_item_anchor["low_usd"]))
+        high_val = Decimal(str(like_item_anchor["high_usd"]))
     elif ai_raw and ai_raw.get("low_usd") and ai_raw.get("high_usd"):
         low_val = Decimal(str(ai_raw["low_usd"]))
         high_val = Decimal(str(ai_raw["high_usd"]))
@@ -560,7 +758,7 @@ def reconcile_item_valuation(
         for s, _ in quotes
     )
     comps_count = comps_res.get("count", 0) if comps_res else 0
-    has_bench = bool(bullion_bench or goldback_bench)
+    has_bench = bool(bullion_bench or goldback_bench or fractional_bench)
     is_ask_only_comps = bool(comps_res and comps_res.get("is_ask") and not comps_res.get("sold"))
 
     if (has_guide or has_bench) and (comps_res and comps_count >= 3):
@@ -629,6 +827,19 @@ def reconcile_item_valuation(
         drivers.append(
             f"Goldback Exchange Rate benchmark (~1.95x–2.10x 24K melt): ${goldback_bench["low_usd"]}–${goldback_bench["high_usd"]}."
         )
+    if fractional_bench:
+        drivers.append(
+            f"Fractional/micro metal retail band (~{fractional_bench.get('low_mult')}x–{fractional_bench.get('high_mult')}x melt)"
+            f"{' [AI grounded]' if fractional_grounded else ''}: "
+            f"${fractional_bench['low_usd']}–${fractional_bench['high_usd']}."
+        )
+    if like_item_anchor:
+        drivers.append(
+            f"Vault like-item anchor: median ${like_item_anchor['median_usd']} "
+            f"from {like_item_anchor['count']} peer(s)"
+            f"{' [soft-clamped]' if like_item_grounded else ''} "
+            f"(±${like_item_anchor['slack_usd']})."
+        )
     for d in (ai_raw or {}).get("valuation_drivers") or []:
         if d not in drivers:
             drivers.append(d)
@@ -669,6 +880,16 @@ def appraise_item(
     item: CollectionItem, workspace: Workspace, job: AppraisalJob | None = None
 ) -> CollectionItem:
     """Run concurrent multi-source appraisal: Melt + Specs + Guides + Comps + Multimodal AI."""
+    from apps.catalog.fractional_metal import apply_fractional_specs_to_item
+    from apps.catalog.us_circulating import apply_emerging_liberty_specs_to_item
+
+    # Correct circulating US mis-IDs (e.g. Emerging Liberty dime as micro gold) first.
+    if apply_emerging_liberty_specs_to_item(item):
+        item.save()
+    # Fill stamped fractional weight/diameter before melt so micro rounds get a real floor.
+    elif apply_fractional_specs_to_item(item):
+        item.save()
+
     spots = get_latest_spot_map()
     refresh_item_melt_from_latest_spot(item, spots)
     _update_job_step(job, "melt", "DONE")
@@ -883,6 +1104,16 @@ def appraise_item(
         spec_candidates.append(("AI", ai_raw["inferred_specs"]))
     _merge_enriched_specs(item, spec_candidates)
 
+    # Re-apply circulating / fractional catalog after AI specs, then refresh melt if needed.
+    prior_melt = item.melt_value_unit or Decimal("0.00")
+    if apply_emerging_liberty_specs_to_item(item):
+        item.save()
+    elif apply_fractional_specs_to_item(item):
+        item.save()
+    refresh_item_melt_from_latest_spot(item, spots)
+    if (item.melt_value_unit or Decimal("0.00")) > prior_melt and prior_melt <= Decimal("0.00"):
+        item.refresh_from_db()
+
     if is_card:
         prov = dict(item.specs_provenance or {})
         updated_attrs = dict(item.attributes or {})
@@ -917,6 +1148,21 @@ def appraise_item(
             item.title, item.series, item.denomination, item.melt_value_unit or Decimal("0.00")
         )
     )
+    fractional_bench = (
+        None
+        if is_card
+        else lookup_fractional_metal_benchmark(
+            item.title,
+            item.series,
+            item.denomination,
+            item.notes,
+            item.metal_type,
+            item.fine_troy_oz or Decimal("0"),
+            item.melt_value_unit or Decimal("0.00"),
+            attributes=dict(item.attributes or {}),
+        )
+    )
+    like_item_anchor = None if is_card else lookup_vault_like_item_anchor(item)
 
     reconciled = reconcile_item_valuation(
         item,
@@ -930,6 +1176,8 @@ def appraise_item(
         ai_raw=ai_raw,
         bullion_bench=bullion_bench,
         goldback_bench=goldback_bench,
+        fractional_bench=fractional_bench,
+        like_item_anchor=like_item_anchor,
         is_card=is_card,
     )
 

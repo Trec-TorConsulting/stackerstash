@@ -179,11 +179,19 @@ export interface BillingStatus {
   plan_name: string;
   status: string;
   source: string;
-  owned_vaults_used: number;
-  owned_vaults_limit: number | null;
-  active_items_used: number;
-  active_items_limit: number | null;
+  owned_vaults_used?: number;
+  owned_vaults_limit?: number | null;
+  active_items_used?: number;
+  active_items_limit?: number | null;
+  owned_vault_count?: number;
+  active_item_count?: number;
+  max_vaults?: number | null;
+  max_items?: number | null;
   cancel_at_period_end: boolean;
+  purchase_rail?: string;
+  can_start_stripe_checkout?: boolean;
+  can_start_native_iap?: boolean;
+  manage_hint?: string;
 }
 
 export interface AuthUser {
@@ -576,7 +584,7 @@ export const api = {
       body: JSON.stringify(payload),
     }),
 
-  me: () => apiFetch<AuthUser>('/auth/me'),
+  me: (signal?: AbortSignal) => apiFetch<AuthUser>('/auth/me', signal ? { signal } : {}),
 
   getWorkspaces: () => apiFetch<UserWorkspace[]>('/auth/workspaces'),
 

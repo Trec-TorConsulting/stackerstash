@@ -135,7 +135,8 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
         // skipProcessing:true skips iOS EXIF orientation bake — Vision + server cutouts
         // then see sideways/raw stills and mis-ID / mis-crop. Keep processing on.
         const photo = await cameraRef.current.takePictureAsync({
-          quality: 0.65,
+          // 0.65 softens detail and (on Android) can drop capture resolution.
+          quality: 0.92,
           skipProcessing: false,
           exif: false,
           shutterSound: true,

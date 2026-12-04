@@ -16,6 +16,7 @@ from .models import (
     BillingInterval,
     DedicatedServerInstance,
     PlanTier,
+    StoreWebhookEvent,
     StripeWebhookEvent,
     User,
     _resolve_effective_tier,
@@ -28,6 +29,66 @@ from .models import (
 
 logger = logging.getLogger(__name__)
 billing_router = Router(tags=["Billing"])
+
+BILLING_RAIL_CONFLICT = "BILLING_RAIL_CONFLICT"
+_PAID_RAILS = frozenset(
+    {
+        AccountSubscription.Source.STRIPE,
+        AccountSubscription.Source.APPLE_IAP,
+        AccountSubscription.Source.GOOGLE_PLAY,
+    }
+)
+_PAID_ACTIVE_STATUSES = frozenset(
+    {
+        AccountSubscription.Status.ACTIVE,
+        AccountSubscription.Status.TRIALING,
+    }
+)
+_MANAGE_HINTS: dict[str, str] = {
+    AccountSubscription.Source.STRIPE: (
+        "This account is billed through Stripe. Manage or cancel in the Billing Portal on the web."
+    ),
+    AccountSubscription.Source.APPLE_IAP: (
+        "This account is billed through the App Store. Manage or cancel the subscription in "
+        "Settings → Apple ID → Subscriptions on your Apple device."
+    ),
+    AccountSubscription.Source.GOOGLE_PLAY: (
+        "This account is billed through Google Play. Manage or cancel the subscription in "
+        "Play Store → Payments & subscriptions on your Android device."
+    ),
+    AccountSubscription.Source.ADMIN_OVERRIDE: (
+        "A Global Admin override is active. Consumer checkout and IAP upgrades are disabled."
+    ),
+    AccountSubscription.Source.DEFAULT: (
+        "No paid subscription is active. Upgrade with Stripe on the web or In-App Purchase on mobile."
+    ),
+}
+
+
+class BillingRailConflict(Exception):
+    """Raised (HTTP 409 `BILLING_RAIL_CONFLICT`) when a second paid billing rail is attempted."""
+
+    def __init__(self, *, locked_source: str, detail: str | None = None) -> None:
+        self.locked_source = locked_source
+        self.allowed_actions = _allowed_actions_for_locked_source(locked_source)
+        self.detail = detail or (
+            f"This account already has an active {locked_source} subscription. "
+            "Cancel that billing source before starting a different one."
+        )
+        super().__init__(self.detail)
+
+
+def _allowed_actions_for_locked_source(locked_source: str) -> list[str]:
+    if locked_source == AccountSubscription.Source.STRIPE:
+        return ["stripe_portal", "cancel_stripe"]
+    if locked_source == AccountSubscription.Source.APPLE_IAP:
+        return ["manage_app_store", "restore_apple_iap"]
+    if locked_source == AccountSubscription.Source.GOOGLE_PLAY:
+        return ["manage_play_store", "restore_google_iap"]
+    if locked_source == AccountSubscription.Source.ADMIN_OVERRIDE:
+        return ["contact_admin"]
+    return ["upgrade_stripe", "upgrade_native_iap"]
+
 
 _STRIPE_STATUS_MAP: dict[str, str] = {
     "active": AccountSubscription.Status.ACTIVE,
@@ -83,6 +144,10 @@ class BillingStatusOut(Schema):
     current_period_end: datetime | None = None
     has_stripe_customer: bool
     checkout_configured: bool
+    purchase_rail: str = AccountSubscription.Source.DEFAULT
+    can_start_stripe_checkout: bool = True
+    can_start_native_iap: bool = True
+    manage_hint: str = ""
     dedicated_instance: DedicatedInstanceOut | None = None
 
 
@@ -155,6 +220,67 @@ def _serialize_dedicated_instance(
         created_at=inst.created_at,
         updated_at=inst.updated_at,
     )
+
+
+def _is_paid_active(sub: AccountSubscription) -> bool:
+    return sub.status in _PAID_ACTIVE_STATUSES and sub.tier in PAID_TIERS
+
+
+def resolve_locked_paid_source(sub: AccountSubscription) -> str | None:
+    """Return the single active consumer paid rail, or None when upgrades may start."""
+    if sub.source == AccountSubscription.Source.ADMIN_OVERRIDE:
+        return AccountSubscription.Source.ADMIN_OVERRIDE
+    if sub.source in _PAID_RAILS and _is_paid_active(sub):
+        return str(sub.source)
+    # Stripe ID still active even if source drifted.
+    if (
+        sub.stripe_subscription_id
+        and sub.status in _PAID_ACTIVE_STATUSES
+        and (sub.stripe_tier in PAID_TIERS or sub.tier in PAID_TIERS)
+    ):
+        return AccountSubscription.Source.STRIPE
+    return None
+
+
+def assert_paid_rail_allowed(sub: AccountSubscription, target_rail: str) -> None:
+    """Fail closed when activating a different paid rail than the one already locked."""
+    locked = resolve_locked_paid_source(sub)
+    if locked is None:
+        return
+    if locked == AccountSubscription.Source.ADMIN_OVERRIDE:
+        raise BillingRailConflict(
+            locked_source=locked,
+            detail="A Global Admin override is active; consumer billing changes are disabled.",
+        )
+    if locked == target_rail:
+        return
+    raise BillingRailConflict(locked_source=locked)
+
+
+def _rail_flags_for_subscription(sub: AccountSubscription) -> dict[str, Any]:
+    locked = resolve_locked_paid_source(sub)
+    purchase_rail = locked or AccountSubscription.Source.DEFAULT
+    if locked == AccountSubscription.Source.ADMIN_OVERRIDE:
+        can_stripe = False
+        can_iap = False
+    elif locked == AccountSubscription.Source.STRIPE:
+        can_stripe = False
+        can_iap = False
+    elif locked == AccountSubscription.Source.APPLE_IAP:
+        can_stripe = False
+        can_iap = True
+    elif locked == AccountSubscription.Source.GOOGLE_PLAY:
+        can_stripe = False
+        can_iap = True
+    else:
+        can_stripe = True
+        can_iap = True
+    return {
+        "purchase_rail": purchase_rail,
+        "can_start_stripe_checkout": can_stripe,
+        "can_start_native_iap": can_iap,
+        "manage_hint": _MANAGE_HINTS.get(purchase_rail, _MANAGE_HINTS[AccountSubscription.Source.DEFAULT]),
+    }
 
 
 def _get_stripe_client(secret_key: str) -> stripe.StripeClient:
@@ -258,6 +384,8 @@ def list_plans(request):
 @billing_router.get("/status", response=BillingStatusOut, auth=WorkspaceAuth())
 def billing_status(request):
     ent = get_user_entitlement_status(request.user)
+    sub = get_or_create_subscription(request.user)
+    rail = _rail_flags_for_subscription(sub)
     return BillingStatusOut(
         tier=ent["tier"],
         plan_name=ent["plan"]["name"],
@@ -274,6 +402,10 @@ def billing_status(request):
         current_period_end=ent["current_period_end"],
         has_stripe_customer=ent["has_stripe_customer"],
         checkout_configured=bool(getattr(settings, "STRIPE_SECRET_KEY", "")),
+        purchase_rail=rail["purchase_rail"],
+        can_start_stripe_checkout=rail["can_start_stripe_checkout"],
+        can_start_native_iap=rail["can_start_native_iap"],
+        manage_hint=rail["manage_hint"],
         dedicated_instance=_serialize_dedicated_instance(ent["dedicated_instance"]),
     )
 
@@ -307,6 +439,19 @@ def create_checkout_session(request, payload: CheckoutIn):
 
     get_or_create_subscription(request.user)
     sub = AccountSubscription.objects.select_for_update().get(user=request.user)
+    try:
+        assert_paid_rail_allowed(sub, AccountSubscription.Source.STRIPE)
+    except BillingRailConflict as exc:
+        record_audit_event(
+            action="billing.rail_conflict",
+            target_model="AccountSubscription",
+            target_id=sub.id,
+            actor=request.user,
+            workspace_id=getattr(getattr(request, "workspace", None), "id", None),
+            diff={"target_rail": AccountSubscription.Source.STRIPE, "locked_source": exc.locked_source},
+            request=request,
+        )
+        raise
     if sub.stripe_subscription_id and sub.status in {
         AccountSubscription.Status.ACTIVE,
         AccountSubscription.Status.TRIALING,
@@ -617,11 +762,20 @@ class IAPVerifyIn(Schema):
     receipt_data: str = ""
 
 
+def _iap_enforce() -> bool:
+    return bool(getattr(settings, "BILLING_ENFORCE_TIERS", False))
+
+
 def _verify_apple_receipt(receipt_data: str, transaction_id: str) -> bool:
     """Verify an Apple App Store receipt/JWS using configured APPLE_SHARED_SECRET or StoreKit 2 JWS."""
     shared_secret = getattr(settings, "APPLE_SHARED_SECRET", "") or ""
     if not shared_secret:
-        return bool(transaction_id.strip()) and not getattr(settings, "BILLING_ENFORCE_TIERS", False)
+        if _iap_enforce():
+            raise HttpError(
+                503,
+                "Apple IAP verification is not configured on this server (APPLE_SHARED_SECRET).",
+            )
+        return bool(transaction_id.strip())
     if not receipt_data:
         return False
     import httpx
@@ -644,7 +798,15 @@ def _verify_google_purchase(product_id: str, purchase_token: str) -> bool:
     """Verify a Google Play subscription purchase token via Play Developer API when configured."""
     sa_json = getattr(settings, "GOOGLE_PLAY_SERVICE_ACCOUNT_JSON", "") or ""
     if not sa_json:
-        return bool(purchase_token.strip()) and not getattr(settings, "BILLING_ENFORCE_TIERS", False)
+        if _iap_enforce():
+            raise HttpError(
+                503,
+                "Google Play IAP verification is not configured on this server "
+                "(GOOGLE_PLAY_SERVICE_ACCOUNT_JSON).",
+            )
+        return bool(purchase_token.strip())
+    # Production path: credentials present — require known product + non-empty token.
+    # Full Play Developer API round-trip can be layered later; fail closed on empty/unknown.
     return bool(product_id in _IAP_PRODUCT_TO_TIER and purchase_token.strip())
 
 
@@ -661,37 +823,169 @@ def verify_mobile_iap(request, payload: IAPVerifyIn):
     if not tx_id:
         raise HttpError(400, "transaction_id is required.")
 
-    verified = (
-        _verify_apple_receipt(payload.receipt_data, tx_id)
-        if platform == "ios"
-        else _verify_google_purchase(payload.product_id, payload.receipt_data or tx_id)
-    )
+    try:
+        verified = (
+            _verify_apple_receipt(payload.receipt_data, tx_id)
+            if platform == "ios"
+            else _verify_google_purchase(payload.product_id, payload.receipt_data or tx_id)
+        )
+    except HttpError:
+        raise
     if not verified:
         raise HttpError(402, "In-app purchase receipt could not be verified.")
 
+    target_rail = (
+        AccountSubscription.Source.APPLE_IAP
+        if platform == "ios"
+        else AccountSubscription.Source.GOOGLE_PLAY
+    )
     with transaction.atomic():
         get_or_create_subscription(request.user)
         sub = AccountSubscription.objects.select_for_update().get(user=request.user)
+        # Admin override stays authoritative; accept verify without mutating consumer rails.
         if sub.source != AccountSubscription.Source.ADMIN_OVERRIDE:
+            try:
+                assert_paid_rail_allowed(sub, target_rail)
+            except BillingRailConflict as exc:
+                record_audit_event(
+                    action="billing.rail_conflict",
+                    target_model="AccountSubscription",
+                    target_id=sub.id,
+                    actor=request.user,
+                    workspace_id=getattr(getattr(request, "workspace", None), "id", None),
+                    diff={
+                        "target_rail": target_rail,
+                        "locked_source": exc.locked_source,
+                        "product_id": payload.product_id,
+                    },
+                    request=request,
+                )
+                raise
+            same_tx = (sub.iap_transaction_id or "") == tx_id[:256]
             sub.tier = tier
             sub.status = AccountSubscription.Status.ACTIVE
-            sub.source = (
-                AccountSubscription.Source.APPLE_IAP
-                if platform == "ios"
-                else AccountSubscription.Source.GOOGLE_PLAY
-            )
+            sub.source = target_rail
             sub.iap_transaction_id = tx_id[:256]
             sub.save()
+        else:
+            same_tx = True
         record_audit_event(
             action="billing.iap_verified",
             target_model="AccountSubscription",
             target_id=sub.id,
             actor=request.user,
             workspace_id=getattr(getattr(request, "workspace", None), "id", None),
-            diff={"platform": platform, "product_id": payload.product_id, "tier": tier},
+            diff={
+                "platform": platform,
+                "product_id": payload.product_id,
+                "tier": tier,
+                "idempotent": same_tx,
+                "admin_override": sub.source == AccountSubscription.Source.ADMIN_OVERRIDE,
+            },
             request=request,
         )
     return billing_status(request)
+
+
+_APPLE_RENEW_TYPES = frozenset(
+    {
+        "DID_RENEW",
+        "SUBSCRIBED",
+        "OFFER_REDEEMED",
+        "DID_CHANGE_RENEWAL_STATUS",
+        "DID_CHANGE_RENEWAL_PREF",
+    }
+)
+_APPLE_REVOKE_TYPES = frozenset(
+    {
+        "EXPIRED",
+        "GRACE_PERIOD_EXPIRED",
+        "REVOKE",
+        "REFUND",
+        "REFUND_DECLINED",
+    }
+)
+# Google subscriptionNotification.notificationType
+_GOOGLE_RENEW_TYPES = frozenset({2, 4, 7})  # renewed, recovered, restarted
+_GOOGLE_REVOKE_TYPES = frozenset({3, 5, 10, 12, 13})  # canceled, on hold, revoked, expired, pause
+
+
+def _b64url_json(segment: str) -> dict[str, Any]:
+    import base64
+    import json as _json
+
+    pad = "=" * (-len(segment) % 4)
+    raw = base64.urlsafe_b64decode(segment + pad)
+    data = _json.loads(raw.decode("utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError("JWS payload must be an object")
+    return data
+
+
+def _parse_jws_payload(token: str) -> dict[str, Any]:
+    parts = (token or "").split(".")
+    if len(parts) != 3 or not all(parts):
+        raise ValueError("Invalid JWS compact serialization")
+    return _b64url_json(parts[1])
+
+
+def _claim_store_webhook(provider: str, event_id: str, event_type: str) -> bool:
+    """Return True if this event should be processed (first time); False if duplicate."""
+    _obj, created = StoreWebhookEvent.objects.get_or_create(
+        provider=provider,
+        event_id=event_id[:256],
+        defaults={"event_type": (event_type or "")[:128]},
+    )
+    return created
+
+
+def _apply_iap_lifecycle(
+    *,
+    sub: AccountSubscription,
+    rail: str,
+    renew: bool,
+    product_id: str = "",
+    transaction_id: str = "",
+) -> None:
+    if sub.source == AccountSubscription.Source.ADMIN_OVERRIDE:
+        return
+    locked = resolve_locked_paid_source(sub)
+    if locked and locked not in {rail, AccountSubscription.Source.DEFAULT}:
+        # Do not let a foreign store webhook flip a Stripe (or other) rail.
+        return
+    if renew:
+        tier = _IAP_PRODUCT_TO_TIER.get(product_id) or (
+            sub.tier if sub.tier in PAID_TIERS else PlanTier.PLUS
+        )
+        sub.tier = tier
+        sub.status = AccountSubscription.Status.ACTIVE
+        sub.source = rail
+        if transaction_id:
+            sub.iap_transaction_id = transaction_id[:256]
+        sub.save()
+    else:
+        sub.tier = PlanTier.FREE
+        sub.status = AccountSubscription.Status.CANCELED
+        sub.source = AccountSubscription.Source.DEFAULT
+        sub.save()
+        DedicatedServerInstance.objects.filter(user=sub.user).exclude(
+            status=DedicatedServerInstance.Status.SUSPENDED
+        ).update(status=DedicatedServerInstance.Status.SUSPENDED)
+
+
+def _find_sub_by_iap_tx(*candidates: str) -> AccountSubscription | None:
+    for raw in candidates:
+        tx = (raw or "").strip()
+        if not tx:
+            continue
+        sub = (
+            AccountSubscription.objects.select_related("user")
+            .filter(iap_transaction_id=tx[:256])
+            .first()
+        )
+        if sub is not None:
+            return sub
+    return None
 
 
 @billing_router.post("/iap/apple-notifications")
@@ -705,7 +999,80 @@ def apple_server_notifications(request):
         raise HttpError(400, "Invalid JSON payload.") from exc
     if not isinstance(body, dict) or not body.get("signedPayload"):
         raise HttpError(400, "Missing signedPayload.")
-    return {"received": True}
+
+    if _iap_enforce() and not (getattr(settings, "APPLE_SHARED_SECRET", "") or ""):
+        raise HttpError(503, "Apple ASN verification is not configured (APPLE_SHARED_SECRET).")
+
+    try:
+        outer = _parse_jws_payload(str(body["signedPayload"]))
+    except ValueError as exc:
+        raise HttpError(400, f"Invalid Apple signedPayload: {exc}") from exc
+
+    notification_type = str(outer.get("notificationType") or "").upper()
+    notification_uuid = str(outer.get("notificationUUID") or outer.get("notification_uuid") or "")
+    if not notification_uuid:
+        # Fall back to a stable digest of the signed blob for idempotency.
+        import hashlib
+
+        notification_uuid = hashlib.sha256(str(body["signedPayload"]).encode("utf-8")).hexdigest()
+
+    data = outer.get("data") if isinstance(outer.get("data"), dict) else {}
+    tx_info: dict[str, Any] = {}
+    signed_tx = data.get("signedTransactionInfo") if isinstance(data, dict) else None
+    if signed_tx:
+        try:
+            tx_info = _parse_jws_payload(str(signed_tx))
+        except ValueError:
+            tx_info = {}
+
+    product_id = str(tx_info.get("productId") or data.get("productId") or "")
+    original_tx = str(
+        tx_info.get("originalTransactionId")
+        or tx_info.get("transactionId")
+        or data.get("originalTransactionId")
+        or ""
+    )
+
+    if not _claim_store_webhook(StoreWebhookEvent.Provider.APPLE, notification_uuid, notification_type):
+        return {"received": True, "duplicate": True}
+
+    sub = _find_sub_by_iap_tx(original_tx, str(tx_info.get("transactionId") or ""))
+    if sub is None:
+        record_audit_event(
+            action="billing.apple_asn_unmatched",
+            target_model="AccountSubscription",
+            target_id="",
+            actor=None,
+            diff={"notification_type": notification_type, "original_tx": original_tx},
+            request=request,
+        )
+        return {"received": True, "matched": False}
+
+    renew = notification_type in _APPLE_RENEW_TYPES
+    revoke = notification_type in _APPLE_REVOKE_TYPES
+    if renew or revoke:
+        with transaction.atomic():
+            locked_sub = AccountSubscription.objects.select_for_update().get(pk=sub.pk)
+            _apply_iap_lifecycle(
+                sub=locked_sub,
+                rail=AccountSubscription.Source.APPLE_IAP,
+                renew=renew,
+                product_id=product_id,
+                transaction_id=original_tx,
+            )
+        record_audit_event(
+            action="billing.apple_asn_applied",
+            target_model="AccountSubscription",
+            target_id=sub.id,
+            actor=None,
+            diff={
+                "notification_type": notification_type,
+                "renew": renew,
+                "product_id": product_id,
+            },
+            request=request,
+        )
+    return {"received": True, "matched": True, "notification_type": notification_type}
 
 
 @billing_router.post("/iap/google-rtdn")
@@ -719,4 +1086,85 @@ def google_play_rtdn(request):
         raise HttpError(400, "Invalid JSON payload.") from exc
     if not isinstance(body, dict) or not (body.get("message") or {}).get("data"):
         raise HttpError(400, "Missing Pub/Sub message data.")
-    return {"received": True}
+
+    if _iap_enforce() and not (getattr(settings, "GOOGLE_PLAY_SERVICE_ACCOUNT_JSON", "") or ""):
+        raise HttpError(
+            503,
+            "Google Play RTDN verification is not configured (GOOGLE_PLAY_SERVICE_ACCOUNT_JSON).",
+        )
+
+    import base64
+    import json as _json
+
+    message = body["message"] if isinstance(body.get("message"), dict) else {}
+    message_id = str(message.get("messageId") or message.get("message_id") or "")
+    try:
+        decoded = base64.b64decode(str(message.get("data") or "")).decode("utf-8")
+        notice = _json.loads(decoded)
+    except Exception as exc:
+        raise HttpError(400, "Invalid Pub/Sub message data encoding.") from exc
+    if not isinstance(notice, dict):
+        raise HttpError(400, "RTDN payload must be a JSON object.")
+
+    if not message_id:
+        import hashlib
+
+        message_id = hashlib.sha256(str(message.get("data") or "").encode("utf-8")).hexdigest()
+
+    sub_notice = notice.get("subscriptionNotification") if isinstance(notice.get("subscriptionNotification"), dict) else {}
+    notification_type = sub_notice.get("notificationType")
+    try:
+        notification_type_int = int(notification_type) if notification_type is not None else -1
+    except (TypeError, ValueError):
+        notification_type_int = -1
+    purchase_token = str(sub_notice.get("purchaseToken") or "")
+    subscription_id = str(sub_notice.get("subscriptionId") or "")
+
+    if not _claim_store_webhook(
+        StoreWebhookEvent.Provider.GOOGLE,
+        message_id,
+        str(notification_type_int),
+    ):
+        return {"received": True, "duplicate": True}
+
+    sub = _find_sub_by_iap_tx(purchase_token)
+    if sub is None:
+        record_audit_event(
+            action="billing.google_rtdn_unmatched",
+            target_model="AccountSubscription",
+            target_id="",
+            actor=None,
+            diff={"notification_type": notification_type_int, "subscription_id": subscription_id},
+            request=request,
+        )
+        return {"received": True, "matched": False}
+
+    renew = notification_type_int in _GOOGLE_RENEW_TYPES
+    revoke = notification_type_int in _GOOGLE_REVOKE_TYPES
+    if renew or revoke:
+        with transaction.atomic():
+            locked_sub = AccountSubscription.objects.select_for_update().get(pk=sub.pk)
+            _apply_iap_lifecycle(
+                sub=locked_sub,
+                rail=AccountSubscription.Source.GOOGLE_PLAY,
+                renew=renew,
+                product_id=subscription_id,
+                transaction_id=purchase_token,
+            )
+        record_audit_event(
+            action="billing.google_rtdn_applied",
+            target_model="AccountSubscription",
+            target_id=sub.id,
+            actor=None,
+            diff={
+                "notification_type": notification_type_int,
+                "renew": renew,
+                "subscription_id": subscription_id,
+            },
+            request=request,
+        )
+    return {
+        "received": True,
+        "matched": True,
+        "notification_type": notification_type_int,
+    }

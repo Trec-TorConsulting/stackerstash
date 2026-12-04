@@ -449,7 +449,7 @@ describe("ItemDetailPage full coverage", () => {
     // Switch category to CARD and verify category-scoped inputs
     fireEvent.change(screen.getByDisplayValue("Paper Currency"), { target: { value: "CARD" } });
     expect(screen.queryByPlaceholderText("e.g. $100, $1")).not.toBeInTheDocument();
-    expect(screen.queryByLabelText("Metal Type")).not.toBeInTheDocument();
+    expect(screen.getByLabelText("Metal Type")).toBeInTheDocument();
 
     fireEvent.change(screen.getByLabelText("Quantity"), { target: { value: "2" } });
     fireEvent.change(screen.getByDisplayValue("In Collection"), { target: { value: "SOLD" } });

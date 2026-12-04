@@ -57,6 +57,10 @@ def test_public_plans_and_default_free_status(api_client, user_a):
     assert st["owned_vault_count"] == 1
     assert st["active_item_count"] == 0
     assert st["enforce_tiers"] is True
+    assert st["purchase_rail"] == "DEFAULT"
+    assert st["can_start_stripe_checkout"] is True
+    assert st["can_start_native_iap"] is True
+    assert "Upgrade" in st["manage_hint"] or "upgrade" in st["manage_hint"].lower()
 
     me = api_client.get("/api/v1/auth/me", **_headers(token)).json()
     assert me["plan"]["tier"] == "FREE"
@@ -881,9 +885,29 @@ def test_mobile_iap_verify_and_webhooks_v2(api_client, user_a):
             **headers,
         )
         assert ios_resp.status_code == 200
-        assert ios_resp.json()["tier"] == "PLUS"
-        assert ios_resp.json()["source"] == "APPLE_IAP"
+        body = ios_resp.json()
+        assert body["tier"] == "PLUS"
+        assert body["source"] == "APPLE_IAP"
+        assert body["purchase_rail"] == "APPLE_IAP"
+        assert body["can_start_stripe_checkout"] is False
+        assert body["can_start_native_iap"] is True
 
+        # Same-rail idempotent renew
+        renew = api_client.post(
+            "/api/v1/billing/iap/verify",
+            data=json.dumps({
+                "platform": "ios",
+                "product_id": "com.stackerstash.plus.monthly",
+                "transaction_id": "apple_tx_123",
+            }),
+            content_type="application/json",
+            **headers,
+        )
+        assert renew.status_code == 200
+        assert renew.json()["source"] == "APPLE_IAP"
+        assert renew.json()["tier"] == "PLUS"
+
+        # Cross-store IAP blocked
         and_resp = api_client.post(
             "/api/v1/billing/iap/verify",
             data=json.dumps({
@@ -894,12 +918,13 @@ def test_mobile_iap_verify_and_webhooks_v2(api_client, user_a):
             content_type="application/json",
             **headers,
         )
-        assert and_resp.status_code == 200
-        assert and_resp.json()["tier"] == "UNLIMITED"
-        assert and_resp.json()["source"] == "GOOGLE_PLAY"
+        assert and_resp.status_code == 409
+        conflict = and_resp.json()
+        assert conflict["code"] == "BILLING_RAIL_CONFLICT"
+        assert conflict["locked_source"] == "APPLE_IAP"
 
     with override_settings(BILLING_ENFORCE_TIERS=True, APPLE_SHARED_SECRET=""):
-        bad_resp = api_client.post(
+        missing_secret = api_client.post(
             "/api/v1/billing/iap/verify",
             data=json.dumps({
                 "platform": "ios",
@@ -909,20 +934,252 @@ def test_mobile_iap_verify_and_webhooks_v2(api_client, user_a):
             content_type="application/json",
             **headers,
         )
-        assert bad_resp.status_code == 402
+        assert missing_secret.status_code == 503
+
+    with override_settings(BILLING_ENFORCE_TIERS=True, APPLE_SHARED_SECRET="sekrit"):
+        invalid_receipt = api_client.post(
+            "/api/v1/billing/iap/verify",
+            data=json.dumps({
+                "platform": "ios",
+                "product_id": "com.stackerstash.plus.monthly",
+                "transaction_id": "apple_tx_bad",
+                "receipt_data": "",
+            }),
+            content_type="application/json",
+            **headers,
+        )
+        assert invalid_receipt.status_code == 402
 
     assert api_client.post("/api/v1/billing/iap/apple-notifications", data=b"{}", content_type="application/json").status_code == 400
-    assert api_client.post(
-        "/api/v1/billing/iap/apple-notifications",
-        data=json.dumps({"signedPayload": "jws.payload.sig"}),
-        content_type="application/json",
-    ).status_code == 200
-    assert api_client.post("/api/v1/billing/iap/google-rtdn", data=b"{}", content_type="application/json").status_code == 400
-    assert api_client.post(
-        "/api/v1/billing/iap/google-rtdn",
-        data=json.dumps({"message": {"data": "eyJ2ZXJzaW9uIjoiMS4wIn0="}}),
-        content_type="application/json",
-    ).status_code == 200
+    with override_settings(BILLING_ENFORCE_TIERS=False):
+        # Invalid JWS structure
+        assert api_client.post(
+            "/api/v1/billing/iap/apple-notifications",
+            data=json.dumps({"signedPayload": "not-a-jws"}),
+            content_type="application/json",
+        ).status_code == 400
+        assert api_client.post("/api/v1/billing/iap/google-rtdn", data=b"{}", content_type="application/json").status_code == 400
+        assert api_client.post(
+            "/api/v1/billing/iap/google-rtdn",
+            data=json.dumps({"message": {"data": "eyJ2ZXJzaW9uIjoiMS4wIn0=", "messageId": "g-empty-1"}}),
+            content_type="application/json",
+        ).status_code == 200
+
+
+def _b64url(obj: dict) -> str:
+    import base64
+
+    raw = json.dumps(obj, separators=(",", ":")).encode("utf-8")
+    return base64.urlsafe_b64encode(raw).decode("ascii").rstrip("=")
+
+
+def _fake_jws(payload: dict) -> str:
+    return f"{_b64url({'alg': 'none'})}.{_b64url(payload)}.sig"
+
+
+@pytest.mark.django_db
+def test_apple_asn_and_google_rtdn_lifecycle(api_client, user_a, user_b):
+    from django.test import override_settings
+
+    from apps.accounts.models import StoreWebhookEvent, get_or_create_subscription
+
+    alice, _, _ = user_a
+    bob, _, _ = user_b
+    apple_sub = get_or_create_subscription(alice)
+    apple_sub.tier = PlanTier.PLUS
+    apple_sub.source = AccountSubscription.Source.APPLE_IAP
+    apple_sub.status = AccountSubscription.Status.ACTIVE
+    apple_sub.iap_transaction_id = "apple_tx_asn"
+    apple_sub.save()
+
+    play_sub = get_or_create_subscription(bob)
+    play_sub.tier = PlanTier.UNLIMITED
+    play_sub.source = AccountSubscription.Source.GOOGLE_PLAY
+    play_sub.status = AccountSubscription.Status.ACTIVE
+    play_sub.iap_transaction_id = "play_token_rtdn"
+    play_sub.save()
+
+    tx_jws = _fake_jws(
+        {
+            "productId": "com.stackerstash.plus.monthly",
+            "originalTransactionId": "apple_tx_asn",
+            "transactionId": "apple_tx_asn",
+        }
+    )
+    renew_payload = _fake_jws(
+        {
+            "notificationType": "DID_RENEW",
+            "notificationUUID": "asn-renew-1",
+            "data": {"signedTransactionInfo": tx_jws},
+        }
+    )
+    with override_settings(BILLING_ENFORCE_TIERS=False):
+        renew_resp = api_client.post(
+            "/api/v1/billing/iap/apple-notifications",
+            data=json.dumps({"signedPayload": renew_payload}),
+            content_type="application/json",
+        )
+        assert renew_resp.status_code == 200
+        assert renew_resp.json()["matched"] is True
+        apple_sub.refresh_from_db()
+        assert apple_sub.tier == PlanTier.PLUS
+        assert apple_sub.source == AccountSubscription.Source.APPLE_IAP
+
+        # Idempotent duplicate
+        dup = api_client.post(
+            "/api/v1/billing/iap/apple-notifications",
+            data=json.dumps({"signedPayload": renew_payload}),
+            content_type="application/json",
+        )
+        assert dup.status_code == 200
+        assert dup.json().get("duplicate") is True
+        assert StoreWebhookEvent.objects.filter(provider="APPLE", event_id="asn-renew-1").count() == 1
+
+        expire_payload = _fake_jws(
+            {
+                "notificationType": "EXPIRED",
+                "notificationUUID": "asn-expire-1",
+                "data": {"signedTransactionInfo": tx_jws},
+            }
+        )
+        exp = api_client.post(
+            "/api/v1/billing/iap/apple-notifications",
+            data=json.dumps({"signedPayload": expire_payload}),
+            content_type="application/json",
+        )
+        assert exp.status_code == 200
+        apple_sub.refresh_from_db()
+        assert apple_sub.tier == PlanTier.FREE
+        assert apple_sub.source == AccountSubscription.Source.DEFAULT
+
+        import base64
+
+        rtdn = {
+            "version": "1.0",
+            "packageName": "com.stackerstash.app",
+            "subscriptionNotification": {
+                "version": "1.0",
+                "notificationType": 3,  # canceled
+                "purchaseToken": "play_token_rtdn",
+                "subscriptionId": "com.stackerstash.unlimited.monthly",
+            },
+        }
+        data_b64 = base64.b64encode(json.dumps(rtdn).encode("utf-8")).decode("ascii")
+        g_resp = api_client.post(
+            "/api/v1/billing/iap/google-rtdn",
+            data=json.dumps({"message": {"data": data_b64, "messageId": "g-cancel-1"}}),
+            content_type="application/json",
+        )
+        assert g_resp.status_code == 200
+        assert g_resp.json()["matched"] is True
+        play_sub.refresh_from_db()
+        assert play_sub.tier == PlanTier.FREE
+        assert play_sub.source == AccountSubscription.Source.DEFAULT
+
+
+@pytest.mark.django_db
+def test_iap_enforce_missing_google_config_returns_503(api_client, user_b):
+    from django.test import override_settings
+
+    _, _, token = user_b
+    headers = {"HTTP_AUTHORIZATION": f"Bearer {token}"}
+    with override_settings(BILLING_ENFORCE_TIERS=True, GOOGLE_PLAY_SERVICE_ACCOUNT_JSON=""):
+        resp = api_client.post(
+            "/api/v1/billing/iap/verify",
+            data=json.dumps({
+                "platform": "android",
+                "product_id": "com.stackerstash.plus.monthly",
+                "transaction_id": "play_missing_cfg",
+            }),
+            content_type="application/json",
+            **headers,
+        )
+        assert resp.status_code == 503
+
+
+@pytest.mark.django_db
+def test_single_billing_rail_exclusivity_stripe_and_google(api_client, user_a, user_b, settings):
+    from django.test import override_settings
+
+    alice, _, alice_token = user_a
+    bob, _, bob_token = user_b
+    alice_hdr = {"HTTP_AUTHORIZATION": f"Bearer {alice_token}"}
+    bob_hdr = {"HTTP_AUTHORIZATION": f"Bearer {bob_token}"}
+
+    # Google Play happy path on a fresh account
+    with override_settings(BILLING_ENFORCE_TIERS=False):
+        play = api_client.post(
+            "/api/v1/billing/iap/verify",
+            data=json.dumps({
+                "platform": "android",
+                "product_id": "com.stackerstash.unlimited.monthly",
+                "transaction_id": "play_tx_solo",
+            }),
+            content_type="application/json",
+            **bob_hdr,
+        )
+        assert play.status_code == 200
+        assert play.json()["source"] == "GOOGLE_PLAY"
+        assert play.json()["can_start_stripe_checkout"] is False
+        assert play.json()["can_start_native_iap"] is True
+
+        # Google-locked user cannot start Stripe Checkout
+        settings.STRIPE_SECRET_KEY = "sk_test_rail"
+        settings.STRIPE_PRICE_PLUS = "price_plus_rail"
+        checkout_blocked = api_client.post(
+            "/api/v1/billing/checkout",
+            data=json.dumps({"tier": "PLUS", "billing_interval": "monthly"}),
+            content_type="application/json",
+            **bob_hdr,
+        )
+        assert checkout_blocked.status_code == 409
+        assert checkout_blocked.json()["code"] == "BILLING_RAIL_CONFLICT"
+        assert checkout_blocked.json()["locked_source"] == "GOOGLE_PLAY"
+
+    # Stripe-active user cannot verify Apple IAP
+    from apps.accounts.models import get_or_create_subscription
+
+    sub = get_or_create_subscription(alice)
+    sub.tier = PlanTier.PLUS
+    sub.source = AccountSubscription.Source.STRIPE
+    sub.status = AccountSubscription.Status.ACTIVE
+    sub.stripe_subscription_id = "sub_rail_active"
+    sub.stripe_tier = PlanTier.PLUS
+    sub.save()
+    status = api_client.get("/api/v1/billing/status", **alice_hdr).json()
+    assert status["purchase_rail"] == "STRIPE"
+    assert status["can_start_stripe_checkout"] is False
+    assert status["can_start_native_iap"] is False
+    assert "Stripe" in status["manage_hint"]
+
+    with override_settings(BILLING_ENFORCE_TIERS=False):
+        iap_blocked = api_client.post(
+            "/api/v1/billing/iap/verify",
+            data=json.dumps({
+                "platform": "ios",
+                "product_id": "com.stackerstash.plus.monthly",
+                "transaction_id": "apple_vs_stripe",
+            }),
+            content_type="application/json",
+            **alice_hdr,
+        )
+        assert iap_blocked.status_code == 409
+        assert iap_blocked.json()["code"] == "BILLING_RAIL_CONFLICT"
+        assert iap_blocked.json()["locked_source"] == "STRIPE"
+        alice.refresh_from_db()
+        sub = AccountSubscription.objects.get(user=alice)
+        assert sub.source == AccountSubscription.Source.STRIPE
+        assert sub.iap_transaction_id == ""
+
+    # Admin override locks both consumer rails
+    sub.source = AccountSubscription.Source.ADMIN_OVERRIDE
+    sub.tier = PlanTier.UNLIMITED
+    sub.status = AccountSubscription.Status.ACTIVE
+    sub.save()
+    admin_st = api_client.get("/api/v1/billing/status", **alice_hdr).json()
+    assert admin_st["purchase_rail"] == "ADMIN_OVERRIDE"
+    assert admin_st["can_start_stripe_checkout"] is False
+    assert admin_st["can_start_native_iap"] is False
 
 
 @pytest.mark.django_db

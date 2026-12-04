@@ -27,11 +27,14 @@ function probeImageSize(uri: string): Promise<{ width: number; height: number } 
   });
 }
 
+/** Longest-edge cap for scan uploads — keep enough pixels after subject cutout. */
+export const NORMALIZE_MAX_DIMENSION = 2048;
+
 /**
- * Client-side image normalizer: bounds longest edge to max 1600px without upscaling,
+ * Client-side image normalizer: bounds longest edge without upscaling,
  * strips EXIF via JPEG re-encode, and fails closed on error.
  * Single manipulateAsync pass — probing size first avoids a double re-encode on large stills.
- * If size probe times out, still force a 1600px-wide resize so 12–48MP camera stills cannot
+ * If size probe times out, still force a bounded resize so 12–48MP camera stills cannot
  * block the UI on a full-resolution re-encode.
  */
 export async function normalizeImage(uri: string): Promise<string> {
@@ -40,15 +43,17 @@ export async function normalizeImage(uri: string): Promise<string> {
   if (!size) {
     // Unknown dimensions (probe timeout): force a bound so we never re-encode 48MP full-res.
     // Prefer height for typical portrait phone captures when we cannot measure.
-    actions = [{ resize: { height: 1600 } }];
-  } else if (Math.max(size.width, size.height) > 1600) {
+    actions = [{ resize: { height: NORMALIZE_MAX_DIMENSION } }];
+  } else if (Math.max(size.width, size.height) > NORMALIZE_MAX_DIMENSION) {
     actions = [
-      size.width >= size.height ? { resize: { width: 1600 } } : { resize: { height: 1600 } },
+      size.width >= size.height
+        ? { resize: { width: NORMALIZE_MAX_DIMENSION } }
+        : { resize: { height: NORMALIZE_MAX_DIMENSION } },
     ];
   }
   // Always re-encode to JPEG — bakes EXIF orientation and gives Vision/cutout a stable buffer.
   const out = await manipulateAsync(uri, actions, {
-    compress: 0.84,
+    compress: 0.92,
     format: SaveFormat.JPEG,
   });
   if (!out?.uri) {

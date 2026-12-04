@@ -5,7 +5,7 @@ from ninja import NinjaAPI
 from apps.accounts.admin_api import admin_router
 from apps.accounts.api import auth_router, settings_router
 from apps.accounts.auth import RateLimitExceeded
-from apps.accounts.billing_api import billing_router
+from apps.accounts.billing_api import BILLING_RAIL_CONFLICT, BillingRailConflict, billing_router
 from apps.accounts.models import PlanLimitExceeded
 from apps.alerts.api import alerts_router
 from apps.catalog.api import catalog_router
@@ -112,6 +112,20 @@ def handle_hold_period_active(request, exc: HoldPeriodActive):
             "code": HOLD_PERIOD_ACTIVE,
             "hold_until": exc.hold_until.isoformat(),
             "item_ids": exc.item_ids,
+        },
+        status=409,
+    )
+
+
+@api.exception_handler(BillingRailConflict)
+def handle_billing_rail_conflict(request, exc: BillingRailConflict):
+    return api.create_response(
+        request,
+        {
+            "detail": exc.detail,
+            "code": BILLING_RAIL_CONFLICT,
+            "locked_source": exc.locked_source,
+            "allowed_actions": exc.allowed_actions,
         },
         status=409,
     )

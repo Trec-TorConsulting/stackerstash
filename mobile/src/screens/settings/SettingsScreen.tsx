@@ -25,7 +25,7 @@ import {
   purchaseSubscription,
   restoreAndVerifyPurchases,
 } from '../../services/iap';
-import { api, BillingStatus, CredentialStatus, WorkspaceSettings } from '../../services/api';
+import { ApiError, api, BillingStatus, CredentialStatus, WorkspaceSettings } from '../../services/api';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import {
   Key,
@@ -138,7 +138,25 @@ export const SettingsScreen: React.FC = () => {
     await refreshProfile();
   };
 
+  const purchaseRail = (billingStatus?.purchase_rail || billingStatus?.source || 'DEFAULT').toUpperCase();
+  const stripeLocked = purchaseRail === 'STRIPE';
+  const canStartNativeIap =
+    typeof billingStatus?.can_start_native_iap === 'boolean'
+      ? billingStatus.can_start_native_iap
+      : purchaseRail !== 'STRIPE' && purchaseRail !== 'ADMIN_OVERRIDE' && purchaseRail !== 'NONE';
+  const manageBillingHint =
+    billingStatus?.manage_hint ||
+    (stripeLocked
+      ? 'This account is billed through Stripe on the web. Manage or cancel in the Billing Portal at stackerstash.com — native IAP upgrades are disabled for this account.'
+      : purchaseRail === 'ADMIN_OVERRIDE'
+        ? 'A Global Admin override is active. Consumer upgrades are disabled.'
+        : '');
+
   const handleUpgradeSubscription = async () => {
+    if (!canStartNativeIap) {
+      Alert.alert('Billing Locked', manageBillingHint || 'In-app purchases are unavailable for this account.');
+      return;
+    }
     setIsUpgradingIap(true);
     try {
       const products = await fetchSubscriptionProducts();
@@ -151,11 +169,16 @@ export const SettingsScreen: React.FC = () => {
               await refreshEntitlements();
               Alert.alert('Upgrade Complete', 'Your subscription entitlements have been updated.');
             } catch (err: any) {
+              const conflict =
+                (err instanceof ApiError && (err.status === 409 || err.code === 'BILLING_RAIL_CONFLICT')) ||
+                /BILLING_RAIL_CONFLICT|already has an active/i.test(String(err?.message || ''));
               Alert.alert(
-                'Upgrade Failed',
-                err instanceof IapUnavailableError
-                  ? err.message
-                  : err?.message || 'Unable to complete the in-app purchase.'
+                conflict ? 'Billing Conflict' : 'Upgrade Failed',
+                conflict
+                  ? manageBillingHint || err?.message || 'Another billing source is already active on this account.'
+                  : err instanceof IapUnavailableError
+                    ? err.message
+                    : err?.message || 'Unable to complete the in-app purchase.'
               );
             }
           },
@@ -176,6 +199,10 @@ export const SettingsScreen: React.FC = () => {
   };
 
   const handleRestorePurchases = async () => {
+    if (!canStartNativeIap) {
+      Alert.alert('Billing Locked', manageBillingHint || 'Restore is unavailable while Stripe billing is active.');
+      return;
+    }
     setIsRestoringIap(true);
     try {
       const result = await restoreAndVerifyPurchases();
@@ -187,7 +214,15 @@ export const SettingsScreen: React.FC = () => {
           : 'Store contacted. No matching Stackers Stash subscriptions were found to verify.'
       );
     } catch (err: any) {
-      Alert.alert('Restore Failed', err?.message || 'Unable to restore purchases.');
+      const conflict =
+        (err instanceof ApiError && (err.status === 409 || err.code === 'BILLING_RAIL_CONFLICT')) ||
+        /BILLING_RAIL_CONFLICT|already has an active/i.test(String(err?.message || ''));
+      Alert.alert(
+        conflict ? 'Billing Conflict' : 'Restore Failed',
+        conflict
+          ? manageBillingHint || err?.message || 'Another billing source is already active on this account.'
+          : err?.message || 'Unable to restore purchases.'
+      );
     } finally {
       setIsRestoringIap(false);
     }
@@ -348,34 +383,48 @@ export const SettingsScreen: React.FC = () => {
                 Status: {subscriptionStatusText}
               </Text>
               <Text style={styles.wsSub}>
-                Vaults: {billingStatus.owned_vaults_used}/{billingStatus.owned_vaults_limit ?? 'Unlimited'} • Items: {billingStatus.active_items_used}/{billingStatus.active_items_limit ?? 'Unlimited'}
+                Vaults: {billingStatus.owned_vault_count ?? billingStatus.owned_vaults_used ?? 0}/
+                {billingStatus.max_vaults ?? billingStatus.owned_vaults_limit ?? 'Unlimited'} • Items:{' '}
+                {billingStatus.active_item_count ?? billingStatus.active_items_used ?? 0}/
+                {billingStatus.max_items ?? billingStatus.active_items_limit ?? 'Unlimited'}
               </Text>
+              {!canStartNativeIap && !!manageBillingHint && (
+                <Text style={styles.wsSub} testID="billing-rail-lock">
+                  {manageBillingHint}
+                </Text>
+              )}
             </>
           )}
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginTop: 12 }}>
             <TouchableOpacity
               testID="upgrade-iap-btn"
               onPress={handleUpgradeSubscription}
-              disabled={isUpgradingIap || isRestoringIap}
+              disabled={isUpgradingIap || isRestoringIap || !canStartNativeIap}
               style={styles.inlineLinkBtn}
               accessibilityRole="button"
               accessibilityLabel="Upgrade subscription"
-              accessibilityState={{ disabled: isUpgradingIap || isRestoringIap, busy: isUpgradingIap }}
+              accessibilityState={{
+                disabled: isUpgradingIap || isRestoringIap || !canStartNativeIap,
+                busy: isUpgradingIap,
+              }}
             >
-              <Text style={styles.manageLink}>
+              <Text style={[styles.manageLink, !canStartNativeIap && { opacity: 0.45 }]}>
                 {isUpgradingIap ? 'Loading plans...' : 'Upgrade'}
               </Text>
             </TouchableOpacity>
             <TouchableOpacity
               testID="restore-purchases-btn"
               onPress={handleRestorePurchases}
-              disabled={isRestoringIap || isUpgradingIap}
+              disabled={isRestoringIap || isUpgradingIap || !canStartNativeIap}
               style={styles.inlineLinkBtn}
               accessibilityRole="button"
               accessibilityLabel="Restore purchases"
-              accessibilityState={{ disabled: isRestoringIap || isUpgradingIap, busy: isRestoringIap }}
+              accessibilityState={{
+                disabled: isRestoringIap || isUpgradingIap || !canStartNativeIap,
+                busy: isRestoringIap,
+              }}
             >
-              <Text style={styles.manageLink}>
+              <Text style={[styles.manageLink, !canStartNativeIap && { opacity: 0.45 }]}>
                 {isRestoringIap ? 'Restoring...' : Platform.OS === 'ios' ? 'Restore App Store Purchases' : 'Restore Play Purchases'}
               </Text>
             </TouchableOpacity>

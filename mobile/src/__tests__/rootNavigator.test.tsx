@@ -22,6 +22,21 @@ jest.mock('../screens/scan/CaptureScreen', () => ({ CaptureScreen: mockStub('Cap
 jest.mock('../screens/scan/ScanReviewScreen', () => ({ ScanReviewScreen: mockStub('ScanReview') }));
 jest.mock('../screens/portfolio/PortfolioScreen', () => ({ PortfolioScreen: mockStub('Portfolio') }));
 jest.mock('../screens/settings/SettingsScreen', () => ({ SettingsScreen: mockStub('Settings') }));
+jest.mock('../screens/more/MoreHubScreen', () => ({ MoreHubScreen: mockStub('MoreHub') }));
+jest.mock('../screens/more/parityScreens', () => ({
+  AlbumsScreen: mockStub('Albums'),
+  WantListScreen: mockStub('WantList'),
+  AlertsScreen: mockStub('Alerts'),
+  DealFinderScreen: mockStub('DealFinder'),
+  DealerDeskScreen: mockStub('DealerDesk'),
+  PosScreen: mockStub('Pos'),
+  TaxCenterScreen: mockStub('TaxCenter'),
+  GradingScreen: mockStub('Grading'),
+  GroupGradingScreen: mockStub('GroupGrading'),
+  EmergencyScreen: mockStub('Emergency'),
+  VerificationLabScreen: mockStub('VerificationLab'),
+  SyndicationScreen: mockStub('Syndication'),
+}));
 jest.mock('../components/OfflineSyncManager', () => ({
   OfflineSyncManager: () => {
     const { Text: T } = require('react-native');
@@ -65,6 +80,7 @@ describe('RootNavigator', () => {
     expect(screen.getByText('Vault')).toBeTruthy();
     expect(screen.getByText('Scan')).toBeTruthy();
     expect(screen.getByText('Portfolio')).toBeTruthy();
+    expect(screen.getByText('More')).toBeTruthy();
     expect(screen.getByText('Settings')).toBeTruthy();
   });
 

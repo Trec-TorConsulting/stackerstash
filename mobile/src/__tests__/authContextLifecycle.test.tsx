@@ -88,6 +88,24 @@ describe('AuthProvider lifecycle', () => {
     expect(storage.setAuthToken).toHaveBeenCalledTimes(1);
   });
 
+  it('stops waiting for /auth/me after the bootstrap timeout so Login can appear', async () => {
+    jest.useFakeTimers();
+    try {
+      (storage.getAuthToken as jest.Mock).mockReturnValue('tok');
+      (api.me as jest.Mock).mockImplementation(
+        () => new Promise(() => undefined)
+      );
+      await mount();
+      expect(screen.getByTestId('state')).toHaveTextContent('true|none|none|0');
+      await act(async () => {
+        jest.advanceTimersByTime(4000);
+      });
+      await waitFor(() => expect(screen.getByTestId('state')).toHaveTextContent('false|none|none|0'));
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
   it('survives storage bootstrap failures', async () => {
     const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
     (storage.initStorage as jest.Mock).mockRejectedValue(new Error('disk'));

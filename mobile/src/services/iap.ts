@@ -1,6 +1,6 @@
 import { Platform } from 'react-native';
 import * as ExpoIap from 'expo-iap';
-import { api } from './api';
+import { ApiError, api } from './api';
 
 /** Must match backend `_IAP_PRODUCT_TO_TIER` in billing_api.py */
 export const IAP_PRODUCT_IDS = [
@@ -134,6 +134,7 @@ export async function purchaseSubscription(productId: string): Promise<void> {
     }
   } catch (err) {
     if (err instanceof IapUnavailableError) throw err;
+    if (err instanceof ApiError) throw err;
     throw new IapUnavailableError(
       err instanceof Error ? err.message : 'Purchase failed.'
     );

@@ -857,6 +857,66 @@ def lookup_goldback_exchange_benchmark(
     }
 
 
+def lookup_fractional_metal_benchmark(
+    title: str,
+    series: str,
+    denomination: str,
+    notes: str,
+    metal_type: str,
+    fine_troy_oz: Decimal,
+    melt_value_unit: Decimal,
+    attributes: dict[str, Any] | None = None,
+) -> dict[str, Any] | None:
+    """
+    Retail premium band for micro / fractional bullion rounds (sub-0.05 ozt).
+    Typical novelty micro gold (e.g. 1/500 ozt cannabis rounds) trades ~2.5x–5x melt.
+    """
+    from apps.catalog.fractional_metal import (
+        MICRO_FINE_OZT_MAX,
+        is_goldback_context,
+        is_micro_fractional_context,
+        parse_fractional_metal_key,
+    )
+
+    if metal_type in {"", "NONE"} or not melt_value_unit or melt_value_unit <= Decimal("0.00"):
+        return None
+    if is_goldback_context(title, series, denomination, notes):
+        return None
+
+    attrs = attributes if isinstance(attributes, dict) else {}
+    key = attrs.get("fractional_metal_key") or parse_fractional_metal_key(
+        denomination, title, notes, series
+    )
+    fine = fine_troy_oz if isinstance(fine_troy_oz, Decimal) else Decimal(str(fine_troy_oz or 0))
+    is_micro = bool(key) or is_micro_fractional_context(title, notes, series, denomination)
+    if not is_micro and fine > MICRO_FINE_OZT_MAX:
+        return None
+    if fine <= Decimal("0") and not key:
+        return None
+
+    # Tighter premium for larger fractionals; wider novelty premium for tiny dens.
+    if fine > Decimal("0.020000"):
+        low_mult, mid_mult, high_mult = Decimal("1.40"), Decimal("1.80"), Decimal("2.40")
+    elif fine > Decimal("0.005000"):
+        low_mult, mid_mult, high_mult = Decimal("1.80"), Decimal("2.50"), Decimal("3.50")
+    else:
+        low_mult, mid_mult, high_mult = Decimal("2.50"), Decimal("3.50"), Decimal("5.00")
+
+    low = (melt_value_unit * low_mult).quantize(Decimal("0.01"))
+    mid = (melt_value_unit * mid_mult).quantize(Decimal("0.01"))
+    high = (melt_value_unit * high_mult).quantize(Decimal("0.01"))
+    return {
+        "fractional_key": key,
+        "low_mult": str(low_mult),
+        "mid_mult": str(mid_mult),
+        "high_mult": str(high_mult),
+        "low_usd": str(low),
+        "mid_usd": str(mid),
+        "high_usd": str(high),
+        "label": "Fractional / micro bullion retail premium",
+    }
+
+
 def _card_cache_key(prefix: str, *parts: str) -> str:
     joined = "|".join(str(p or "").strip().lower() for p in parts)
     return f"card_ref:{prefix}:{hashlib.sha256(joined.encode('utf-8')).hexdigest()[:24]}"

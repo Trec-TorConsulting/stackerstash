@@ -291,7 +291,7 @@ export interface OptimizedBlobResult {
  */
 export async function canvasToOptimizedBlob(
   canvas: HTMLCanvasElement,
-  quality = 0.82,
+  quality = 0.92,
 ): Promise<OptimizedBlobResult | null> {
   const webpBlob = await new Promise<Blob | null>((resolve) =>
     canvas.toBlob((b) => resolve(b), "image/webp", quality)
@@ -315,8 +315,8 @@ export async function renderCroppedRotatedImage(
   cropAreaPixels: PixelCropRect,
   rotationDeg: number,
   filename: string,
-  maxDimension = 1600,
-  quality = 0.82,
+  maxDimension = 2048,
+  quality = 0.92,
 ): Promise<File | null> {
   if (typeof document === "undefined") return null;
 
@@ -411,8 +411,8 @@ export async function renderCroppedRotatedImage(
  */
 export async function normalizeImageFileForUpload(
   file: File,
-  maxDimension = 1600,
-  quality = 0.82
+  maxDimension = 2048,
+  quality = 0.92
 ): Promise<File> {
   if (typeof document === "undefined" || typeof URL === "undefined" || !URL.createObjectURL) {
     return file;
@@ -507,7 +507,7 @@ export async function normalizeImageFileForUpload(
  * Rotate an image File 90 degrees clockwise and return a new JPEG File,
  * enforcing the 16MP iOS Safari canvas pixel cap.
  */
-export async function rotateImageFile90(file: File, quality = 0.82): Promise<File> {
+export async function rotateImageFile90(file: File, quality = 0.92): Promise<File> {
   if (typeof document === "undefined") return file;
 
   let bitmap: ImageBitmap | null = null;

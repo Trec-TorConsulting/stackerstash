@@ -109,9 +109,12 @@ Strict rules:
 - NEVER invent or guess a cert_number or serial_number. Only populate them if clearly legible in the image or barcode hint.
 - Check carefully whether the image shows a real physical item vs. a photo of a screen/monitor, a printed photo, a screenshot, or a synthetic/edited image. Set authenticity flags and add concise warnings if suspicious.
 - If the item is encapsulated in a third-party grading slab (PCGS, NGC, PMG, PCGS Banknote, CACG, ANACS, ICG, PSA, BGS, CGC, SGC, TAG, etc.), set "category" to "SLAB", populate "grading_service", "grade", "cert_number" (the slab certification/registry number), and "slab_designation" (e.g., First Strike, Early Releases, DCAM, UCAM, PL, DMPL, EPQ, PPQ, Star, CAC, Pedigree, Gem Mint, Pristine).
-- For trading cards, Pokémon cards, Magic: The Gathering, Yu-Gi-Oh!, Lorcana, One Piece, or sports cards (Topps, Panini, Upper Deck, Bowman, etc.): set "category" to "CARD" (or "SLAB" if inside a PSA/BGS/CGC/SGC/TAG slab), set "metal_type" to "NONE" and "weight_value" to 0, and populate "card_game" (e.g. "Pokémon", "Magic: The Gathering", "Basketball", "Baseball", "Football"), "set_name" (including insert/subset name like "Quest for the Crown"), "set_code", "card_number" (e.g. "4/102", "256", "QC-7"), "serial_number" (for numbered parallels like "0644/2026" or "15/99" on front or back), "rarity", "card_finish" (Holo, Reverse Holo, Full Art, Alt Art, Foil, Refractor, Gold Parallel, Rookie Card / RC, etc.), "card_edition" (1st Edition, Shadowless, Unlimited, etc.), "language", and "raw_condition" (NM, LP, MP, HP, DMG) if ungraded.
+- For trading cards, Pokémon cards, Magic: The Gathering, Yu-Gi-Oh!, Lorcana, One Piece, or sports cards (Topps, Panini, Upper Deck, Bowman, etc.): set "category" to "CARD" (or "SLAB" if inside a PSA/BGS/CGC/SGC/TAG slab), default "metal_type" to "NONE" and "weight_value" to 0 for paper/cardstock, BUT if the card is an actual precious-metal card (solid gold/silver/copper metal card, minted metal collectible, stated troy weight or .999 fineness on the card/COA), set metal_type/weight/purity accordingly and keep category="CARD". Do not confuse finish names like "Gold Parallel" or "Gold Holofoil" with actual metal content. Populate "card_game" (e.g. "Pokémon", "Magic: The Gathering", "Basketball", "Baseball", "Football"), "set_name" (including insert/subset name like "Quest for the Crown"), "set_code", "card_number" (e.g. "4/102", "256", "QC-7"), "serial_number" (for numbered parallels like "0644/2026" or "15/99" on front or back), "rarity", "card_finish" (Holo, Reverse Holo, Full Art, Alt Art, Foil, Refractor, Gold Parallel, Rookie Card / RC, etc.), "card_edition" (1st Edition, Shadowless, Unlimited, etc.), "language", and "raw_condition" (NM, LP, MP, HP, DMG) if ungraded.
 - For paper currency (including slabbed banknotes) or serialized bars, put the note/bar serial number in "serial_number" (separate from the slab "cert_number").
 - For Goldbacks (Aurum/Goldback Inc. 24K .9999 gold foil voluntary currency notes across Utah, Nevada, New Hampshire, Wyoming, South Dakota, Florida, Oklahoma, Arizona, Idaho, California, etc.), NEVER confuse fractional Goldbacks with troy-ounce bullion: 1/4 = 0.00025 ozt (1/4,000), 1/2 = 0.0005 ozt (1/2,000), 1 = 0.001 ozt (1/1,000), 2 = 0.002 ozt (1/500), 5 = 0.005 ozt (1/200), 10 = 0.01 ozt (1/100), 25 = 0.025 ozt (1/40), 50 = 0.05 ozt (1/20), 100 = 0.1 ozt (1/10). Set category="PAPER", metal_type="GOLD", purity=0.9999, weight_unit="OZ_T", and read the exact year and serial number printed on the note.
+- For micro / fractional precious-metal ROUNDS and tiny capsule pieces (Air-Tite / direct-fit capsules, "micro gold", novelty themes like 420/cannabis leaf, Liquid Bullion, Monarch Precious Metals, etc.): ALWAYS read stamped weight legends such as "1/500 OZT", "1/1000 oz", "1/2000 oz", "0.5g", "1g" before guessing. Set category="ROUND", weight_unit to match the stamp (OZ_T for troy fractions, G for gram stamps), purity from the stamp (.999 / .9999), and NEVER invent 1 oz bullion weight or leave weight_value=0 when a fractional legend is visible or strongly implied. Typical dens: 1/2000 ozt=0.0005, 1/1000 ozt=0.001, 1/500 ozt=0.002, 1/250 ozt=0.004, 1/10 g=0.1g, 0.5g, 1g. Put the stamped fraction into "denomination" (e.g. "1/500 ozt").
+- For pieces housed in a cardboard 2x2 coin flip / flipper (handwritten weight, .999 FS, maker initials on the flip, etc.): set category="FLIPPER" while STILL populating metal_type, weight_value, weight_unit, and purity from the flip notations and the piece itself. Do NOT force metal_type to NONE just because it is in a flip; Flipper is packaging, not a non-metal category.
+- For 2026 United States Semiquincentennial circulating coins: the Emerging Liberty dime shows Liberty with dual date "1776 ~ 2026" (or 1776-2026) and reverse eagle with "ONE DIME" / "LIBERTY OVER TYRANNY" / "UNITED STATES OF AMERICA". This is a clad circulating 10-cent coin (NOT micro gold/silver, NOT 1/1000 oz bullion). Set category="COIN", title like "2026 Emerging Liberty Dime", year="2026", denomination="10 Cents", series="Emerging Liberty", metal_type="NONE", weight_value=2.268, weight_unit="G", country="United States". Never invent .9999 fineness or fractional troy-oz weights for ONE DIME legends.
 - If the item is packaged in an Assay Card, Certificate of Authenticity (CoA) card, or Proof Set, treat the printed specifications on the card/CoA (Issuing Country, Year, Face Value, Metal, Fineness/Purity, Weight, Mintage, Serial Number) as authoritative over any design-name guess, and set "category" to "COIN" (or "BAR" if a bar) rather than "ROUND".
 - Put certified slab grades in "grade" ONLY if it is a third-party slab; put raw/unverified condition estimates in "estimated_grade".
 - Set "ai_confidence" between 0.0 and 1.0.
@@ -155,8 +158,8 @@ def _normalize_candidate(raw: dict[str, Any], barcode_hint: str | None = None) -
         "mint_or_refiner": raw.get("mint_or_refiner") or "",
         "denomination": raw.get("denomination") or "",
         "series": raw.get("series") or raw.get("set_name") or "",
-        "metal_type": "NONE" if is_card else (raw.get("metal_type") or "NONE"),
-        "weight_value": 0 if is_card else (raw.get("weight_value") or 0),
+        "metal_type": raw.get("metal_type") or "NONE",
+        "weight_value": raw.get("weight_value") or 0,
         "weight_unit": raw.get("weight_unit") or "OZ_T",
         "purity": raw.get("purity") if raw.get("purity") is not None else 0.999,
         "grading_service": grading_service,
@@ -177,10 +180,16 @@ def _normalize_candidate(raw: dict[str, Any], barcode_hint: str | None = None) -
         "estimated_value_usd": raw.get("estimated_value_usd") or 0,
         "ai_confidence": float(raw.get("ai_confidence") or 0.0),
         "notes": raw.get("notes") or "",
+        "diameter_mm": raw.get("diameter_mm"),
+        "gross_weight_grams": raw.get("gross_weight_grams"),
     }
+    from apps.catalog.fractional_metal import normalize_fractional_metal_candidate
     from apps.catalog.goldback import normalize_goldback_candidate
+    from apps.catalog.us_circulating import normalize_us_circulating_candidate
 
     candidate = normalize_goldback_candidate(candidate)
+    candidate = normalize_us_circulating_candidate(candidate)
+    candidate = normalize_fractional_metal_candidate(candidate)
     base_conf = float(candidate.get("ai_confidence") or 0.0)
     raw_fc = raw.get("field_confidences") if isinstance(raw.get("field_confidences"), dict) else {}
     field_confidences: dict[str, float] = {}
@@ -655,9 +664,13 @@ def _enrich_candidate_from_catalog(
             if specs.get("gross_weight_grams") and not candidate.get("weight_value"):
                 candidate["weight_value"] = float(specs["gross_weight_grams"])
                 candidate["weight_unit"] = "G"
+    from apps.catalog.fractional_metal import normalize_fractional_metal_candidate
     from apps.catalog.goldback import normalize_goldback_candidate
+    from apps.catalog.us_circulating import normalize_us_circulating_candidate
 
-    return normalize_goldback_candidate(candidate)
+    return normalize_fractional_metal_candidate(
+        normalize_us_circulating_candidate(normalize_goldback_candidate(candidate))
+    )
 
 
 _BULLION_METALS = frozenset({"SILVER", "GOLD", "PLATINUM", "PALLADIUM"})
@@ -1714,11 +1727,19 @@ def estimate_item_value_with_ai(
         '"gross_weight_grams": null, "diameter_mm": null, "thickness_mm": null, "edge_type": "", "designer": ""}'
         + raw_grade_schema
         + "}\n\n"
+        "Fractional / micro precious-metal rules:\n"
+        "- Read stamped weight legends (1/500 OZT, 1/1000 oz, 1/2000 oz, 0.5g, 1g) from photos before pricing.\n"
+        "- Never invent whole-ounce bullion prices for capsule micro rounds; retail is typically ~2.5x–5x melt for "
+        "sub-0.05 ozt novelty/fractional gold, not 10x+.\n"
+        "- Always populate inferred_specs.gross_weight_grams and diameter_mm when the fraction or capsule size is known.\n"
+        "- If melt floor is near $0 but the piece is clearly stamped fractional gold/silver, infer the stamped weight "
+        "into inferred_specs rather than pricing as a zero-metal novelty token.\n\n"
         f"Title: {item.title}\nCategory: {item.category}\nCountry: {item.country}\n"
         f"Year: {item.year}\nMint/Refiner: {item.mint_or_refiner}\nMint Mark: {item.mint_mark}\n"
         f"Denomination: {item.denomination}\nSeries: {item.series}\nVariety: {item.variety}\n"
         f"Grading: {item.grading_service} {item.grade} (Est: {item.estimated_grade})\n"
         f"Metal: {item.metal_type} {item.fine_troy_oz} fine ozt | Melt floor: ${item.melt_value_unit}\n"
+        f"Weight: {item.weight_value} {item.weight_unit} | Diameter mm: {item.diameter_mm}\n"
     )
 
     deadline = time.monotonic() + 40.0

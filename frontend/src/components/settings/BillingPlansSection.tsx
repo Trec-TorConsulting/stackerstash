@@ -115,6 +115,19 @@ export function BillingPlansSection({
 
   const normalizedStatus = (billingStatus.status || "").toLowerCase();
   const periodEndLabel = formatPeriodDate(billingStatus.current_period_end);
+  const purchaseRail = (billingStatus.purchase_rail || billingStatus.source || "DEFAULT").toUpperCase();
+  const iapLocked = purchaseRail === "APPLE_IAP" || purchaseRail === "GOOGLE_PLAY";
+  const canStartStripeCheckout =
+    typeof billingStatus.can_start_stripe_checkout === "boolean"
+      ? billingStatus.can_start_stripe_checkout
+      : purchaseRail === "DEFAULT" || purchaseRail === "STRIPE" || purchaseRail === "NONE" || purchaseRail === "";
+  const manageHint =
+    billingStatus.manage_hint ||
+    (iapLocked
+      ? "This account is billed through the App Store or Google Play. Manage or cancel that subscription on the device store — Stripe Checkout is disabled for this account."
+      : purchaseRail === "ADMIN_OVERRIDE"
+        ? "A Global Admin override is active. Consumer checkout is disabled."
+        : "");
 
   return (
     <section
@@ -170,6 +183,20 @@ export function BillingPlansSection({
             <span className="font-semibold">Subscription scheduled to cancel.</span>{" "}
             Your plan will remain active until{" "}
             {periodEndLabel ? periodEndLabel : "the end of the current billing period"}.
+          </div>
+        </div>
+      )}
+
+      {!canStartStripeCheckout && manageHint && (
+        <div
+          role="status"
+          data-testid="billing-rail-lock"
+          className="p-3 rounded-xl bg-sky-500/10 border border-sky-500/30 text-sky-100 text-xs flex items-start gap-2"
+        >
+          <Info className="h-4 w-4 text-sky-400 shrink-0 mt-0.5" />
+          <div>
+            <span className="font-semibold">Billing locked to {purchaseRail.replace(/_/g, " ")}.</span>{" "}
+            {manageHint}
           </div>
         </div>
       )}
@@ -370,7 +397,13 @@ export function BillingPlansSection({
                         type="button"
                         disabled={
                           checkoutMut.isPending ||
+                          !canStartStripeCheckout ||
                           (!billingStatus.checkout_configured && !checkoutEnabled)
+                        }
+                        title={
+                          !canStartStripeCheckout
+                            ? manageHint || "Stripe Checkout unavailable for this billing rail"
+                            : undefined
                         }
                         onClick={() =>
                           checkoutMut.mutate({

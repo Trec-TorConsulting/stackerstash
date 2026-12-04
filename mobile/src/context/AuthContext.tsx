@@ -31,15 +31,18 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+/** Cap session restore so a hung /auth/me cannot leave the splash up for 10–15s. */
+const BOOTSTRAP_ME_TIMEOUT_MS = 4000;
+
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [currentWorkspace, setCurrentWorkspace] = useState<UserWorkspace | null>(null);
   const [workspaces, setWorkspaces] = useState<UserWorkspace[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  const refreshProfile = async () => {
+  const refreshProfile = async (signal?: AbortSignal) => {
     try {
-      const profile = await api.me();
+      const profile = await api.me(signal);
       setUser(profile);
       const wsList = profile.workspaces || [profile.workspace];
       setWorkspaces(wsList);
@@ -55,7 +58,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         await setAuthToken(null);
         setUser(null);
         setCurrentWorkspace(null);
+        setWorkspaces([]);
       }
+      // Network / abort: leave existing session state; bootstrap will fall through to Login.
     }
   };
 
@@ -72,16 +77,28 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       try {
         await initStorage();
         const token = getAuthToken();
-        if (token) {
-          await refreshProfile();
+        if (!token) {
+          return;
         }
+        // Never block the splash longer than BOOTSTRAP_ME_TIMEOUT_MS. If /auth/me is
+        // still in flight after that, Login can appear; a late success still signs in.
+        const controller = new AbortController();
+        await Promise.race([
+          refreshProfile(controller.signal),
+          new Promise<void>((resolve) => {
+            setTimeout(() => {
+              controller.abort();
+              resolve();
+            }, BOOTSTRAP_ME_TIMEOUT_MS);
+          }),
+        ]);
       } catch (err) {
         console.warn('Bootstrap error:', err);
       } finally {
         setIsLoading(false);
       }
     };
-    bootstrap();
+    void bootstrap();
   }, []);
 
   const login = async (email: string, password: string) => {

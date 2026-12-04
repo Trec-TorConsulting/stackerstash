@@ -7,6 +7,9 @@ from typing import Any
 # Coin Diameter to Air-Tite & Lighthouse Capsule Mapping
 # ---------------------------------------------------------------------------
 AIR_TITE_CAPSULE_TABLE: list[dict[str, Any]] = [
+    {"min_mm": 4.0, "max_mm": 7.5, "direct_fit": "Micro-A8", "ring_model": "Direct-Fit", "examples": "1/2000–1/1000 ozt micro gold rounds"},
+    {"min_mm": 7.6, "max_mm": 10.5, "direct_fit": "Micro-A11", "ring_model": "Direct-Fit", "examples": "1/500 ozt micro gold, 0.5 g gold rounds"},
+    {"min_mm": 10.6, "max_mm": 12.9, "direct_fit": "A13", "ring_model": "Direct-Fit", "examples": "1 g gold rounds, 1/100 ozt fractional"},
     {"min_mm": 13.0, "max_mm": 16.5, "direct_fit": "A16", "ring_model": "A-Ring", "examples": "US 1/10 oz Gold Eagle, Dime, 1/10 oz Maple"},
     {"min_mm": 16.6, "max_mm": 19.5, "direct_fit": "A19", "ring_model": "A-Ring", "examples": "US Penny, US 1/4 oz Gold Eagle"},
     {"min_mm": 19.6, "max_mm": 21.5, "direct_fit": "T21", "ring_model": "T-Ring", "examples": "US Nickel, US $5 Half Eagle"},

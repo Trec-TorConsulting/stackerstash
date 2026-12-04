@@ -1,0 +1,368 @@
+from __future__ import annotations
+
+import re
+from decimal import Decimal
+from typing import Any
+
+from apps.catalog.models import TROY_OZ_GRAMS
+
+# Canonical micro / fractional bullion dens (stamped troy-oz or gram weights).
+# diameter_mm is a typical direct-fit capsule / round size used when specs are missing.
+FRACTIONAL_METAL_CATALOG: dict[str, dict[str, Any]] = {
+    "1/2000_OZ_T": {
+        "weight_value": Decimal("0.000500"),
+        "weight_unit": "OZ_T",
+        "diameter_mm": Decimal("6.0"),
+        "purity": Decimal("0.999900"),
+        "label": "1/2000 ozt",
+    },
+    "1/1000_OZ_T": {
+        "weight_value": Decimal("0.001000"),
+        "weight_unit": "OZ_T",
+        "diameter_mm": Decimal("7.0"),
+        "purity": Decimal("0.999900"),
+        "label": "1/1000 ozt",
+    },
+    "1/500_OZ_T": {
+        "weight_value": Decimal("0.002000"),
+        "weight_unit": "OZ_T",
+        "diameter_mm": Decimal("8.0"),
+        "purity": Decimal("0.999900"),
+        "label": "1/500 ozt",
+    },
+    "1/250_OZ_T": {
+        "weight_value": Decimal("0.004000"),
+        "weight_unit": "OZ_T",
+        "diameter_mm": Decimal("10.0"),
+        "purity": Decimal("0.999900"),
+        "label": "1/250 ozt",
+    },
+    "1/100_OZ_T": {
+        "weight_value": Decimal("0.010000"),
+        "weight_unit": "OZ_T",
+        "diameter_mm": Decimal("12.0"),
+        "purity": Decimal("0.999000"),
+        "label": "1/100 ozt",
+    },
+    "1/50_OZ_T": {
+        "weight_value": Decimal("0.020000"),
+        "weight_unit": "OZ_T",
+        "diameter_mm": Decimal("14.0"),
+        "purity": Decimal("0.999000"),
+        "label": "1/50 ozt",
+    },
+    "1/20_OZ_T": {
+        "weight_value": Decimal("0.050000"),
+        "weight_unit": "OZ_T",
+        "diameter_mm": Decimal("16.0"),
+        "purity": Decimal("0.999000"),
+        "label": "1/20 ozt",
+    },
+    "1/10_OZ_T": {
+        "weight_value": Decimal("0.100000"),
+        "weight_unit": "OZ_T",
+        "diameter_mm": Decimal("16.5"),
+        "purity": Decimal("0.999000"),
+        "label": "1/10 ozt",
+    },
+    "1/10_G": {
+        "weight_value": Decimal("0.100000"),
+        "weight_unit": "G",
+        "diameter_mm": Decimal("8.0"),
+        "purity": Decimal("0.999000"),
+        "label": "1/10 g",
+    },
+    "0.5_G": {
+        "weight_value": Decimal("0.500000"),
+        "weight_unit": "G",
+        "diameter_mm": Decimal("11.0"),
+        "purity": Decimal("0.999000"),
+        "label": "0.5 g",
+    },
+    "1_G": {
+        "weight_value": Decimal("1.000000"),
+        "weight_unit": "G",
+        "diameter_mm": Decimal("13.0"),
+        "purity": Decimal("0.999000"),
+        "label": "1 g",
+    },
+}
+
+# Order matters: more specific / larger-denominator fractions first so 1/2000 beats 1/200, etc.
+_FRACTION_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
+    (re.compile(r"\b1\s*/\s*2[,.]?000\s*(?:ozt|oz\.?t|troy\s*oz|oz\.?|ounce)?\b", re.I), "1/2000_OZ_T"),
+    (re.compile(r"\b1\s*/\s*1[,.]?000\s*(?:ozt|oz\.?t|troy\s*oz|oz\.?|ounce)?\b", re.I), "1/1000_OZ_T"),
+    (re.compile(r"\b1\s*/\s*500\s*(?:ozt|oz\.?t|troy\s*oz|oz\.?|ounce)?\b", re.I), "1/500_OZ_T"),
+    (re.compile(r"\b1\s*/\s*250\s*(?:ozt|oz\.?t|troy\s*oz|oz\.?|ounce)?\b", re.I), "1/250_OZ_T"),
+    (re.compile(r"\b1\s*/\s*100\s*(?:ozt|oz\.?t|troy\s*oz|oz\.?|ounce)\b", re.I), "1/100_OZ_T"),
+    (re.compile(r"\b1\s*/\s*50\s*(?:ozt|oz\.?t|troy\s*oz|oz\.?|ounce)\b", re.I), "1/50_OZ_T"),
+    (re.compile(r"\b1\s*/\s*20\s*(?:ozt|oz\.?t|troy\s*oz|oz\.?|ounce)\b", re.I), "1/20_OZ_T"),
+    (re.compile(r"\b1\s*/\s*10\s*(?:ozt|oz\.?t|troy\s*oz|oz\.?|ounce)\b", re.I), "1/10_OZ_T"),
+    (re.compile(r"\b1\s*/\s*10\s*(?:g|gram|grams)\b", re.I), "1/10_G"),
+    (re.compile(r"\b0\.5\s*(?:g|gram|grams)\b", re.I), "0.5_G"),
+    (re.compile(r"\b(?:^|\s)1\s*(?:g|gram|grams)\b", re.I), "1_G"),
+    (re.compile(r"\b0\.002\s*(?:ozt|oz\.?t|troy\s*oz|oz)\b", re.I), "1/500_OZ_T"),
+    (re.compile(r"\b0\.001\s*(?:ozt|oz\.?t|troy\s*oz|oz)\b", re.I), "1/1000_OZ_T"),
+    (re.compile(r"\b0\.0005\s*(?:ozt|oz\.?t|troy\s*oz|oz)\b", re.I), "1/2000_OZ_T"),
+)
+
+_MICRO_CONTEXT_RE = re.compile(
+    r"\b(micro|capsule|air[\s-]?tite|fractional|tiny|mini|novelty|"
+    r"420|cannabis|leaf|liquid\s*bullion|monarch)\b",
+    re.I,
+)
+_PRECIOUS_METAL_RE = re.compile(r"\b(gold|silver|platinum|palladium|\.9999?|9999?)\b", re.I)
+_GOLDBACK_RE = re.compile(r"\bgoldbacks?\b", re.I)
+
+# Fine troy-oz threshold below which an item is treated as micro/fractional for appraisal clamps.
+MICRO_FINE_OZT_MAX = Decimal("0.050000")
+
+
+def _combined_text(*parts: str | None) -> str:
+    return " ".join(p for p in parts if p)
+
+
+def is_goldback_context(*parts: str | None) -> bool:
+    return bool(_GOLDBACK_RE.search(_combined_text(*parts).lower()))
+
+
+def _is_circulating_us_coin_text(*parts: str | None) -> bool:
+    """Skip fractional inference for US circulating legends (ONE DIME, Emerging Liberty, etc.)."""
+    from apps.catalog.us_circulating import is_circulating_us_coin_context, is_emerging_liberty_dime
+
+    return is_emerging_liberty_dime(*parts) or is_circulating_us_coin_context(*parts)
+
+
+def is_micro_fractional_context(*parts: str | None) -> bool:
+    """True when text suggests a capsule / micro / novelty fractional metal piece."""
+    text = _combined_text(*parts)
+    if not text or is_goldback_context(text) or _is_circulating_us_coin_text(*parts):
+        return False
+    return bool(_MICRO_CONTEXT_RE.search(text) or _FRACTION_PATTERNS[0][0].search(text))
+
+
+def parse_fractional_metal_key(
+    *parts: str | None,
+    skip_goldback: bool = True,
+) -> str | None:
+    """
+    Extract a canonical FRACTIONAL_METAL_CATALOG key from stamped legends / titles / notes.
+    Skips Goldback notes so their 1/500 / 1/1000 language is not misread as rounds.
+    """
+    text = _combined_text(*parts)
+    if not text:
+        return None
+    if skip_goldback and is_goldback_context(text):
+        return None
+    if _is_circulating_us_coin_text(*parts):
+        return None
+    for pat, key in _FRACTION_PATTERNS:
+        if pat.search(text):
+            return key
+    return None
+
+
+def get_fractional_spec(key: str | None) -> dict[str, Any] | None:
+    if not key:
+        return None
+    return FRACTIONAL_METAL_CATALOG.get(key)
+
+
+def fine_troy_oz_for_key(key: str | None, purity: Decimal | None = None) -> Decimal | None:
+    spec = get_fractional_spec(key)
+    if not spec:
+        return None
+    weight = Decimal(str(spec["weight_value"]))
+    unit = str(spec["weight_unit"])
+    eff_purity = purity if purity is not None else Decimal(str(spec["purity"]))
+    if unit == "OZ_T":
+        troy = weight
+    elif unit == "G":
+        troy = weight / TROY_OZ_GRAMS
+    else:
+        return None
+    return (troy * eff_purity).quantize(Decimal("0.000001"))
+
+
+def normalize_fractional_metal_candidate(candidate: dict[str, Any]) -> dict[str, Any]:
+    """
+    Deterministically enforce stamped fractional troy-oz / gram weight and typical diameter
+    when Vision/OCR identifies a micro round or the legend is clearly present.
+    Does not alter Goldbacks (handled separately).
+    """
+    title = str(candidate.get("title") or "")
+    notes = str(candidate.get("notes") or "")
+    series = str(candidate.get("series") or "")
+    denomination = str(candidate.get("denomination") or "")
+    mint = str(candidate.get("mint_or_refiner") or "")
+    category = str(candidate.get("category") or "").upper()
+    metal = str(candidate.get("metal_type") or "").upper()
+
+    if is_goldback_context(title, notes, series, denomination, mint):
+        return candidate
+    if _is_circulating_us_coin_text(title, notes, series, denomination, mint):
+        return candidate
+
+    key = parse_fractional_metal_key(denomination, title, notes, series, mint)
+    micro_ctx = is_micro_fractional_context(title, notes, series, denomination, mint)
+    try:
+        existing_weight = Decimal(str(candidate.get("weight_value") or 0))
+    except Exception:
+        existing_weight = Decimal("0")
+
+    # Infer common 1/500 ozt cannabis / capsule micro gold when context is strong but legend OCR missed.
+    # Allow near-zero / obviously wrong stored weights (e.g. 0.0001 g) to still trigger inference.
+    near_zero_or_missing = existing_weight <= Decimal("0.01")
+    if (
+        key is None
+        and micro_ctx
+        and metal in {"GOLD", "SILVER", ""}
+        and category in {"", "ROUND", "COIN", "OTHER", "FLIPPER"}
+        and near_zero_or_missing
+        and _PRECIOUS_METAL_RE.search(_combined_text(title, notes, series))
+    ):
+        # Default cannabis / Liquid Bullion micro gold to the common 1/500 ozt product.
+        if re.search(r"\b(420|cannabis)\b", _combined_text(title, notes, series), re.I):
+            key = "1/500_OZ_T"
+
+    if key is None:
+        return candidate
+
+    spec = get_fractional_spec(key)
+    if not spec:
+        return candidate
+
+    # Only overwrite weight when missing/zero or clearly wrong for this stamped fraction.
+    stamped_weight = Decimal(str(spec["weight_value"]))
+    stamped_unit = str(spec["weight_unit"])
+    should_set_weight = existing_weight <= Decimal("0")
+    if not should_set_weight and stamped_unit == str(candidate.get("weight_unit") or "OZ_T"):
+        # Replace wildly wrong gram guesses (e.g. 0.0001 g) for stamped troy fractions.
+        ratio = (existing_weight / stamped_weight) if stamped_weight > 0 else Decimal("0")
+        if ratio < Decimal("0.25") or ratio > Decimal("4"):
+            should_set_weight = True
+    elif not should_set_weight:
+        # Unit mismatch with near-zero stored weight in grams vs troy fraction.
+        should_set_weight = existing_weight < Decimal("0.01") and stamped_unit == "OZ_T"
+
+    if should_set_weight:
+        candidate["weight_value"] = float(stamped_weight)
+        candidate["weight_unit"] = stamped_unit
+
+    if metal in {"", "NONE"}:
+        candidate["metal_type"] = "GOLD" if "gold" in _combined_text(title, notes).lower() else "GOLD"
+
+    try:
+        purity = Decimal(str(candidate.get("purity") or 0))
+    except Exception:
+        purity = Decimal("0")
+    if purity <= Decimal("0") or purity < Decimal("0.9"):
+        candidate["purity"] = float(spec["purity"])
+
+    if category in {"", "OTHER"}:
+        candidate["category"] = "ROUND"
+
+    if not str(candidate.get("denomination") or "").strip():
+        candidate["denomination"] = str(spec["label"])
+
+    # Persist typical diameter for size determination when not already set.
+    if not candidate.get("diameter_mm"):
+        candidate["diameter_mm"] = float(spec["diameter_mm"])
+    if not candidate.get("gross_weight_grams") and stamped_unit == "OZ_T":
+        candidate["gross_weight_grams"] = float(
+            (stamped_weight * TROY_OZ_GRAMS).quantize(Decimal("0.0001"))
+        )
+    elif not candidate.get("gross_weight_grams") and stamped_unit == "G":
+        candidate["gross_weight_grams"] = float(stamped_weight)
+
+    candidate["fractional_metal_key"] = key
+    return candidate
+
+
+def apply_fractional_specs_to_item(item: Any, text_parts: list[str] | None = None) -> bool:
+    """
+    Apply fractional catalog specs onto a CollectionItem when weight/diameter are missing.
+    Returns True if any field was updated.
+    """
+    parts = text_parts or [
+        getattr(item, "title", "") or "",
+        getattr(item, "notes", "") or "",
+        getattr(item, "series", "") or "",
+        getattr(item, "denomination", "") or "",
+        getattr(item, "mint_or_refiner", "") or "",
+    ]
+    if is_goldback_context(*parts) or _is_circulating_us_coin_text(*parts):
+        return False
+
+    key = parse_fractional_metal_key(*parts)
+    if key is None and is_micro_fractional_context(*parts):
+        if re.search(r"\b(420|cannabis)\b", _combined_text(*parts), re.I):
+            key = "1/500_OZ_T"
+    spec = get_fractional_spec(key)
+    if not spec:
+        return False
+
+    changed = False
+    prov = dict(getattr(item, "specs_provenance", None) or {})
+    weight = getattr(item, "weight_value", None) or Decimal("0")
+    stamped_weight = Decimal(str(spec["weight_value"]))
+    stamped_unit = str(spec["weight_unit"])
+    current_unit = str(getattr(item, "weight_unit", "") or "OZ_T")
+    should_set_weight = weight <= Decimal("0")
+    if not should_set_weight and prov.get("weight_value") != "USER":
+        if current_unit == stamped_unit:
+            ratio = (weight / stamped_weight) if stamped_weight > 0 else Decimal("0")
+            should_set_weight = ratio < Decimal("0.25") or ratio > Decimal("4")
+        elif stamped_unit == "OZ_T" and current_unit == "G" and weight < Decimal("0.01"):
+            # Common mis-ID: store 0.0001 g instead of 0.002 ozt
+            should_set_weight = True
+    if should_set_weight and prov.get("weight_value") != "USER":
+        item.weight_value = stamped_weight
+        item.weight_unit = stamped_unit
+        prov["weight_value"] = "FRACTIONAL_CATALOG"
+        prov["weight_unit"] = "FRACTIONAL_CATALOG"
+        changed = True
+
+    if not getattr(item, "diameter_mm", None) and prov.get("diameter_mm") != "USER":
+        item.diameter_mm = Decimal(str(spec["diameter_mm"]))
+        prov["diameter_mm"] = "FRACTIONAL_CATALOG"
+        changed = True
+
+    if not getattr(item, "gross_weight_grams", None) and prov.get("gross_weight_grams") != "USER":
+        if str(spec["weight_unit"]) == "OZ_T":
+            item.gross_weight_grams = (
+                Decimal(str(spec["weight_value"])) * TROY_OZ_GRAMS
+            ).quantize(Decimal("0.0001"))
+        else:
+            item.gross_weight_grams = Decimal(str(spec["weight_value"]))
+        prov["gross_weight_grams"] = "FRACTIONAL_CATALOG"
+        changed = True
+
+    purity = getattr(item, "purity", None) or Decimal("0")
+    if purity <= Decimal("0") and prov.get("purity") != "USER":
+        item.purity = Decimal(str(spec["purity"]))
+        prov["purity"] = "FRACTIONAL_CATALOG"
+        changed = True
+
+    if not str(getattr(item, "denomination", "") or "").strip() and prov.get("denomination") != "USER":
+        item.denomination = str(spec["label"])
+        prov["denomination"] = "FRACTIONAL_CATALOG"
+        changed = True
+
+    metal = str(getattr(item, "metal_type", "") or "")
+    if metal in {"", "NONE"} and prov.get("metal_type") != "USER":
+        item.metal_type = "GOLD"
+        prov["metal_type"] = "FRACTIONAL_CATALOG"
+        changed = True
+
+    category = str(getattr(item, "category", "") or "")
+    if category in {"", "OTHER"} and prov.get("category") != "USER":
+        item.category = "ROUND"
+        changed = True
+
+    if changed:
+        item.specs_provenance = prov
+        attrs = dict(getattr(item, "attributes", None) or {})
+        attrs["fractional_metal_key"] = key
+        item.attributes = attrs
+    return changed

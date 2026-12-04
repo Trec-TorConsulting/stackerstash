@@ -1577,73 +1577,76 @@ function ItemDetailContent({
                     className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm"
                   />
                 </div>
-                {editForm.category !== "CARD" &&
-                  (editForm.category !== "PAPER" || editForm.metal_type !== "NONE") && (
-                    <>
+                <>
+                  <div>
+                    <label htmlFor="edit-metal-type" className="block text-xs text-slate-400 mb-1">
+                      Metal Type
+                    </label>
+                    <select
+                      id="edit-metal-type"
+                      value={editForm.metal_type}
+                      onChange={(e) => setEditForm({ ...editForm, metal_type: e.target.value })}
+                      className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm"
+                    >
+                      {Object.entries(METAL_LABELS).map(([k, v]) => (
+                        <option key={k} value={k}>
+                          {v}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  {(editForm.metal_type !== "NONE" ||
+                    editForm.category === "BAR" ||
+                    editForm.category === "ROUND" ||
+                    editForm.category === "COIN") && (
+                    <div className="grid grid-cols-3 gap-2">
                       <div>
-                        <label htmlFor="edit-metal-type" className="block text-xs text-slate-400 mb-1">
-                          Metal Type
+                        <label htmlFor="edit-weight-value" className="block text-xs text-slate-400 mb-1">
+                          Weight
+                        </label>
+                        <input
+                          id="edit-weight-value"
+                          type="number"
+                          step="0.0001"
+                          value={editForm.weight_value}
+                          onChange={(e) => setEditForm({ ...editForm, weight_value: e.target.value })}
+                          className="w-full px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm"
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="edit-weight-unit" className="block text-xs text-slate-400 mb-1">
+                          Unit
                         </label>
                         <select
-                          id="edit-metal-type"
-                          value={editForm.metal_type}
-                          onChange={(e) => setEditForm({ ...editForm, metal_type: e.target.value })}
-                          className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm"
+                          id="edit-weight-unit"
+                          value={editForm.weight_unit}
+                          onChange={(e) => setEditForm({ ...editForm, weight_unit: e.target.value })}
+                          className="w-full px-2 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm"
                         >
-                          {Object.entries(METAL_LABELS).map(([k, v]) => (
-                            <option key={k} value={k}>
-                              {v}
-                            </option>
-                          ))}
+                          <option value="OZ_T">ozt</option>
+                          <option value="G">g</option>
+                          <option value="KG">kg</option>
+                          <option value="OZ_AVDP">oz</option>
                         </select>
                       </div>
-                      <div className="grid grid-cols-3 gap-2">
-                        <div>
-                          <label htmlFor="edit-weight-value" className="block text-xs text-slate-400 mb-1">
-                            Weight
-                          </label>
-                          <input
-                            id="edit-weight-value"
-                            type="number"
-                            step="0.0001"
-                            value={editForm.weight_value}
-                            onChange={(e) => setEditForm({ ...editForm, weight_value: e.target.value })}
-                            className="w-full px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm"
-                          />
-                        </div>
-                        <div>
-                          <label htmlFor="edit-weight-unit" className="block text-xs text-slate-400 mb-1">
-                            Unit
-                          </label>
-                          <select
-                            id="edit-weight-unit"
-                            value={editForm.weight_unit}
-                            onChange={(e) => setEditForm({ ...editForm, weight_unit: e.target.value })}
-                            className="w-full px-2 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm"
-                          >
-                            <option value="OZ_T">ozt</option>
-                            <option value="G">g</option>
-                            <option value="KG">kg</option>
-                            <option value="OZ_AVDP">oz</option>
-                          </select>
-                        </div>
-                        <div>
-                          <label htmlFor="edit-purity" className="block text-xs text-slate-400 mb-1">
-                            Purity
-                          </label>
-                          <input
-                            id="edit-purity"
-                            type="number"
-                            step="0.0001"
-                            value={editForm.purity}
-                            onChange={(e) => setEditForm({ ...editForm, purity: e.target.value })}
-                            className="w-full px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm"
-                          />
-                        </div>
+                      <div>
+                        <label htmlFor="edit-purity" className="block text-xs text-slate-400 mb-1">
+                          Purity
+                        </label>
+                        <input
+                          id="edit-purity"
+                          type="number"
+                          step="0.0001"
+                          value={editForm.purity}
+                          onChange={(e) => setEditForm({ ...editForm, purity: e.target.value })}
+                          className="w-full px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm"
+                        />
                       </div>
-                    </>
+                    </div>
                   )}
-                {editForm.category === "PAPER" && editForm.metal_type === "NONE" && (
+                </>
+                {(editForm.category === "PAPER" || editForm.category === "CARD") &&
+                  editForm.metal_type === "NONE" && (
                   <div className="sm:col-span-2">
                     <button
                       type="button"
@@ -1651,14 +1654,16 @@ function ItemDetailContent({
                         setEditForm({
                           ...editForm,
                           metal_type: "GOLD",
-                          weight_value: "0.001",
+                          weight_value: editForm.category === "CARD" ? "0" : "0.001",
                           weight_unit: "OZ_T",
                           purity: "0.999000",
                         })
                       }
                       className="text-xs text-amber-400 hover:text-amber-300 transition"
                     >
-                      + Add Precious Metal Content (e.g. Goldback)
+                      {editForm.category === "CARD"
+                        ? "+ Add Precious Metal Content (e.g. metal card)"
+                        : "+ Add Precious Metal Content (e.g. Goldback)"}
                     </button>
                   </div>
                 )}

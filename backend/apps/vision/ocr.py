@@ -270,9 +270,16 @@ def parse_ocr_numismatic_hints(
     if series_match:
         year = f"{series_match.group(1)}{series_match.group(2) or ''}"
     else:
-        year_matches = re.findall(r"\b(1[7-9]\d{2}|20[0-2]\d)\b", upper)
-        if year_matches:
-            year = year_matches[0]
+        # Dual commemorative dates (1776 ~ 2026 / 1776-2026): prefer the modern issue year
+        dual = re.search(r"\b(1[7-9]\d{2})\s*[~\-–—]\s*(20[0-3]\d)\b", upper)
+        if dual:
+            year = dual.group(2)
+        else:
+            year_matches = re.findall(r"\b(1[7-9]\d{2}|20[0-3]\d)\b", upper)
+            if year_matches:
+                # Prefer the latest modern year when both founding + issue years appear
+                modern = [y for y in year_matches if y.startswith("20")]
+                year = max(modern) if modern else year_matches[0]
 
     # 6. Denomination
     denomination = ""
@@ -342,6 +349,7 @@ def parse_ocr_numismatic_hints(
             series = label
             break
 
+    title_force = ""
     # Circulating US cent bias: ONE CENT / PENNY + year → circulating copper cent, not bullion
     if denomination == "1 Cent" and year:
         if not series or series == "Lincoln Cent":
@@ -357,6 +365,29 @@ def parse_ocr_numismatic_hints(
             if not re.search(r"\b(?:FINE|MEDAL|BULLION|\.999|999\+|TROY|OZ)\b", upper):
                 metal_type = "COPPER"
         category_force_coin = True
+    elif denomination == "10 Cents" or re.search(r"\bONE\s+DIME\b", upper):
+        # Circulating US dime bias — especially 2026 Emerging Liberty Semiquincentennial
+        bullionish = bool(re.search(r"\b(?:FINE\s+(?:GOLD|SILVER)|BULLION|\.9999?\b|TROY\s*OZ|1/\d+\s*OZ)\b", upper))
+        emerging = bool(
+            re.search(r"\bEMERGING\s+LIBERTY\b|\bLIBERTY\s+OVER\s+TYRANNY\b|\b1776\s*[~\-–—]\s*2026\b", upper)
+            or (re.search(r"\b1776\b", upper) and re.search(r"\b2026\b", upper))
+        )
+        if emerging or (not bullionish and re.search(r"\bUNITED\s+STATES\b", upper)):
+            denomination = "10 Cents"
+            if emerging or year == "2026" or re.search(r"\b2026\b", upper):
+                series = "Emerging Liberty"
+                year = "2026"
+                title_force = "2026 Emerging Liberty Dime"
+            elif not series:
+                series = "Roosevelt Dime"
+            if metal_type in ("NONE", "SILVER", "GOLD", "COPPER") and not bullionish:
+                metal_type = "NONE"
+            weight_value = 2.268
+            weight_unit = "G"
+            purity = 0.0
+            category_force_coin = True
+        else:
+            category_force_coin = False
     else:
         category_force_coin = False
 
@@ -433,6 +464,9 @@ def parse_ocr_numismatic_hints(
         category = "PAPER"
     elif any(kw in upper for kw in ("BAR", "INGOT", "GEIGER", "FINE SILVER", "FINE GOLD")) and weight_value > 0:
         category = "BAR"
+    elif re.search(r"\b(?:2\s*[xX]\s*2|COIN\s+FLIP|FLIPPER|IN\s+FLIP)\b", upper):
+        # Packaging in a cardboard flip — keep metal/weight from stamps; category is Flipper
+        category = "FLIPPER"
     elif "ROUND" in upper:
         category = "ROUND"
     else:
@@ -456,7 +490,7 @@ def parse_ocr_numismatic_hints(
         svc_label = grading_service.replace("_", " ")
         title_parts.append(f"({svc_label} {grade})".strip())
 
-    title = " ".join(p for p in title_parts if p).strip()
+    title = title_force or " ".join(p for p in title_parts if p).strip()
     has_usable_hints = bool(
         title or cert_number or serial_number or year or denomination or grading_service != "NONE" or metal_type != "NONE" or is_card
     )
@@ -469,8 +503,8 @@ def parse_ocr_numismatic_hints(
         "mint_or_refiner": "Geiger Edelmetalle" if "GEIGER" in upper else "",
         "denomination": denomination,
         "series": series,
-        "metal_type": "NONE" if is_card else metal_type,
-        "weight_value": 0 if is_card else weight_value,
+        "metal_type": metal_type,
+        "weight_value": weight_value,
         "weight_unit": weight_unit,
         "purity": purity,
         "grading_service": grading_service,

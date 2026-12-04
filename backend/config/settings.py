@@ -366,6 +366,12 @@ STRIPE_PRICE_UNLIMITED_ANNUAL = os.getenv("STRIPE_PRICE_UNLIMITED_ANNUAL", "").s
 STRIPE_PRICE_DEALER_PRO_ANNUAL = os.getenv("STRIPE_PRICE_DEALER_PRO_ANNUAL", "").strip()
 STRIPE_PRICE_DEDICATED_ANNUAL = os.getenv("STRIPE_PRICE_DEDICATED_ANNUAL", "").strip()
 
+# Native IAP verification (StoreKit / Play Billing). Required when BILLING_ENFORCE_TIERS=true.
+APPLE_SHARED_SECRET = os.getenv("APPLE_SHARED_SECRET", "").strip()
+APPLE_BUNDLE_ID = os.getenv("APPLE_BUNDLE_ID", "com.stackerstash.mobile").strip()
+GOOGLE_PLAY_PACKAGE_NAME = os.getenv("GOOGLE_PLAY_PACKAGE_NAME", "com.stackerstash.app").strip()
+GOOGLE_PLAY_SERVICE_ACCOUNT_JSON = os.getenv("GOOGLE_PLAY_SERVICE_ACCOUNT_JSON", "").strip()
+
 # Dealer Buy Desk: seller-ID photos/signatures are auto-purged this many days after the police hold ends.
 DEALER_ID_RETENTION_DAYS = int(os.getenv("DEALER_ID_RETENTION_DAYS", "730"))
 DEALER_MAX_HOLD_DAYS = 365

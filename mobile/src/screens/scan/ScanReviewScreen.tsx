@@ -95,6 +95,14 @@ function categoryFromTaxonomyOrTitle(
   if (tax.includes('slab') || /\b(ngc|pcgs|anacs)\b/.test(blob)) {
     return 'SLAB';
   }
+  if (
+    tax.startsWith('bars') ||
+    tax.includes('/bars') ||
+    tax.includes('ingot') ||
+    /\b(bar|ingot|kilo bar|minted bar)\b/.test(blob)
+  ) {
+    return 'BAR';
+  }
   return null;
 }
 
@@ -239,7 +247,7 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
       const manipResult = await manipulateAsync(
         currentUri,
         [{ rotate: 90 }],
-        { compress: 0.84, format: SaveFormat.JPEG }
+        { compress: 0.92, format: SaveFormat.JPEG }
       );
       userTouchedPhotosRef.current = true;
       if (target === 'obverse') {
@@ -478,10 +486,7 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
       mint_or_refiner: mintOrRefiner.trim() || undefined,
       series: series.trim() || undefined,
       denomination: denomination.trim() || undefined,
-      metal_type:
-        resolvedCategory === 'COIN' || resolvedCategory === 'BAR' || resolvedCategory === 'ROUND'
-          ? metalType
-          : 'NONE',
+      metal_type: metalType || 'NONE',
       weight_value: weightValue,
       weight_unit: safeWeightUnit,
       purity,
@@ -975,7 +980,14 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
           </View>
         )}
 
-        {(category === 'COIN' || category === 'BAR' || category === 'ROUND') && (
+        {(category === 'COIN' ||
+          category === 'BAR' ||
+          category === 'ROUND' ||
+          category === 'FLIPPER' ||
+          category === 'OTHER' ||
+          category === 'CARD' ||
+          category === 'PAPER' ||
+          category === 'SLAB') && (
           <View style={{ marginBottom: 14 }}>
             <Text style={styles.subLabel}>Metal Type</Text>
             <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginTop: 4 }}>

@@ -736,6 +736,28 @@ class StripeWebhookEvent(models.Model):
     processed_at = models.DateTimeField(auto_now_add=True)
 
 
+class StoreWebhookEvent(models.Model):
+    """Idempotency ledger for Apple ASN v2 and Google Play RTDN notifications."""
+
+    class Provider(models.TextChoices):
+        APPLE = "APPLE", "Apple App Store"
+        GOOGLE = "GOOGLE", "Google Play"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    provider = models.CharField(max_length=16, choices=Provider.choices)
+    event_id = models.CharField(max_length=256)
+    event_type = models.CharField(max_length=128, blank=True, default="")
+    processed_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["provider", "event_id"],
+                name="uniq_store_webhook_provider_event",
+            )
+        ]
+
+
 _SUBDOMAIN_RE = re.compile(r"^[a-z0-9](?:[a-z0-9-]{1,61}[a-z0-9])?$")
 _RESERVED_SUBDOMAINS = {
     "www",
