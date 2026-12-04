@@ -1614,11 +1614,22 @@ def _item_shape_hint(item: CollectionItem, label: str) -> str | None:
         return "slab"
     if item.category == CollectionItem.Category.PAPER or item.grading_service in _PAPER_GRADING_SERVICES:
         return "note"
+    # Taxonomy/title often say Paper Currency while category stays OTHER (novelty foil notes).
+    if (
+        tax_l.startswith("paper")
+        or "paper currency" in tax_l
+        or "banknote" in tax_l
+        or "goldback" in tax_l
+        or "silverback" in tax_l
+    ):
+        return "note"
     # Front/Back consistency & CoA/Assay pre-check: never crop an assay card or proof set as a bare coin
     card_text = f"{item.title} {item.notes}".lower()
     if any(k in card_text for k in ("certificate of authenticity", "assay", "proof set", "themed card", "frack")):
         return "rect"
-    if any(k in card_text for k in ("goldback", "silverback")):
+    if any(k in card_text for k in ("goldback", "silverback", "banknote", "mythic bucks", "novelty")) and any(
+        k in card_text for k in ("bill", "note", "currency", "bucks", "banknote", "goldback", "silverback")
+    ):
         return "note"
     sibling = item.photos.exclude(label=label).filter(width__isnull=False, height__isnull=False).first()
     if sibling and sibling.width and sibling.height:
@@ -1694,6 +1705,10 @@ def upload_item_photo(
         slab_label = _FACE_TO_SLAB_LABEL[label]
         photo: ItemPhoto | None = None
 
+        # Prefer the full-holder companion as the vault hero. Window coin cutouts are often
+        # glare-cropped and too small (see NGC arcade-token / ancient-slab scans).
+        prefer_slab_primary = slab_res is not None
+
         if coin_res is not None:
             coin_bytes, cw, ch, cext = coin_res
             photo = _upsert_item_photo(
@@ -1704,10 +1719,14 @@ def upload_item_photo(
                 width=cw,
                 height=ch,
                 ext=cext,
-                is_primary=make_primary and label == ItemPhoto.Label.OBVERSE,
+                is_primary=bool(
+                    make_primary
+                    and label == ItemPhoto.Label.OBVERSE
+                    and not prefer_slab_primary
+                ),
             )
-            make_primary = False
 
+        slab_photo: ItemPhoto | None = None
         if slab_res is not None:
             slab_bytes, sw, sh, sext = slab_res
             slab_photo = _upsert_item_photo(
@@ -1718,17 +1737,28 @@ def upload_item_photo(
                 width=sw,
                 height=sh,
                 ext=sext,
-                is_primary=make_primary and photo is None,
+                is_primary=bool(make_primary and prefer_slab_primary),
             )
             if photo is None:
                 photo = slab_photo
+            make_primary = False
+        elif photo is not None:
+            make_primary = False
 
         if photo is None:
             raise HttpError(400, "Could not extract coin or slab cutout from the uploaded photo.")
-        return Status(201, _photo_to_out(photo))
+        # Prefer returning the vault hero when dual-extract succeeded.
+        return Status(201, _photo_to_out(slab_photo if (prefer_slab_primary and slab_photo) else photo))
 
     try:
-        effective_shape_hint = shape_hint or _item_shape_hint(item, label)
+        server_shape_hint = _item_shape_hint(item, label)
+        effective_shape_hint = shape_hint or server_shape_hint
+        # Client Capture defaults to coin; do not let that override paper/card/slab taxonomy.
+        if (
+            (shape_hint or "").lower() == "coin"
+            and server_shape_hint in {"note", "rect", "slab", "bar"}
+        ):
+            effective_shape_hint = server_shape_hint
         if effective_shape_hint is None and label in _RECTANGULAR_DOCUMENT_LABELS:
             # Receipts, slab labels and assay cards are flat documents: crop to the
             # sheet's edges, never to a coin printed or pictured on them.

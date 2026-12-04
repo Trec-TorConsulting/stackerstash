@@ -126,6 +126,22 @@ export function gradedSlabUploadOptions(
       shapeHint: "slab",
     };
   }
+  if (category === "PAPER" || PAPER_GRADING.has(gradingService)) {
+    return {
+      autoCrop,
+      removeBackground: true,
+      cleanCutout: true,
+      shapeHint: "note",
+    };
+  }
+  if (category === "CARD" || CARD_GRADING.has(gradingService)) {
+    return {
+      autoCrop,
+      removeBackground: true,
+      cleanCutout: true,
+      shapeHint: "rect",
+    };
+  }
   return { autoCrop };
 }
 
@@ -137,6 +153,36 @@ export function applyGuidedShapeCategory(
   if (detectedShape === "coin" && prevCategory !== "COIN") return "COIN";
   if (detectedShape === "note" && prevCategory !== "PAPER") return "PAPER";
   return prevCategory;
+}
+
+/** Infer PAPER/CARD/SLAB when Vision leaves category as OTHER/COIN. */
+export function categoryFromTaxonomyOrTitle(
+  taxonomyPath: string | undefined | null,
+  title: string | undefined | null,
+  currentCategory?: string,
+): string | null {
+  const tax = (taxonomyPath || "").toLowerCase();
+  const titleL = (title || "").toLowerCase();
+  const blob = `${tax} ${titleL}`;
+  if (
+    tax.startsWith("paper") ||
+    tax.includes("paper currency") ||
+    tax.includes("banknote") ||
+    /\b(goldback|silverback|banknote|mythic bucks)\b/.test(blob) ||
+    /\b(bill|note|currency)\b/.test(titleL)
+  ) {
+    return "PAPER";
+  }
+  if (tax.includes("trading card") || tax.includes("/cards") || /\b(psa|bgs|cgc)\b/.test(blob)) {
+    return "CARD";
+  }
+  if (tax.includes("slab") || /\b(ngc|pcgs|anacs)\b/.test(blob)) {
+    return "SLAB";
+  }
+  if (currentCategory === "OTHER" || currentCategory === "COIN" || !currentCategory) {
+    return null;
+  }
+  return null;
 }
 
 export function mergeGuidedIdentifyFields<
@@ -776,9 +822,23 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
       setVerificationWarnings(res.verification_warnings || []);
       setOverrideConfirmed(false);
       const c = res.candidate;
-      setForm((f) => ({
+      setForm((f) => {
+        const rawCategory = String(c.category || f.category || "COIN");
+        const taxPath = String(
+          (c as { taxonomy_path?: string }).taxonomy_path ||
+            (res as { taxonomy_path?: string }).taxonomy_path ||
+            f.taxonomy_path ||
+            "",
+        );
+        const title = String(c.title || f.title || "");
+        const inferred = categoryFromTaxonomyOrTitle(taxPath, title, rawCategory);
+        const nextCategory =
+          inferred && (rawCategory === "OTHER" || rawCategory === "COIN" || !c.category)
+            ? inferred
+            : rawCategory;
+        return {
         ...f,
-        category: c.category || f.category,
+        category: nextCategory,
         title: c.title || f.title,
         country: c.country || f.country,
         year: c.year || f.year,
@@ -809,13 +869,9 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
         card_edition: String(c.card_edition || f.card_edition || ""),
         language: String(c.language || f.language || ""),
         raw_condition: String(c.raw_condition || f.raw_condition || ""),
-        taxonomy_path: String(
-          (c as { taxonomy_path?: string }).taxonomy_path ||
-            (res as { taxonomy_path?: string }).taxonomy_path ||
-            f.taxonomy_path ||
-            "",
-        ),
-      }));
+        taxonomy_path: taxPath,
+      };
+      });
       if (hasIdentifiedCandidateInfo(c)) {
         setDetailsOpen(true);
       }

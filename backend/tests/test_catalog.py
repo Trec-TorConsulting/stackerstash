@@ -381,10 +381,10 @@ def test_patterned_background_removal_and_slab_coin_extraction(api_client, user_
     )
     assert obv_resp.status_code == 201
     obv_data = obv_resp.json()
-    # Response is the coin cutout (near-square), not the tall holder.
-    assert obv_data["label"] == "OBVERSE"
-    assert abs(obv_data["width"] - obv_data["height"]) < 40
-    assert obv_data["width"] < 280
+    # Response is the full-holder companion (vault hero), not the tiny window coin.
+    assert obv_data["label"] == "SLAB_FRONT"
+    assert obv_data["height"] > obv_data["width"]
+    assert obv_data["is_primary"] is True
 
     rev_upload = SimpleUploadedFile("slab_back.jpg", buf.getvalue(), content_type="image/jpeg")
     rev_resp = api_client.post(
@@ -394,13 +394,15 @@ def test_patterned_background_removal_and_slab_coin_extraction(api_client, user_
     )
     assert rev_resp.status_code == 201
     rev_data = rev_resp.json()
-    assert rev_data["label"] == "REVERSE"
-    assert abs(rev_data["width"] - rev_data["height"]) < 40
+    assert rev_data["label"] == "SLAB_BACK"
+    assert rev_data["height"] > rev_data["width"]
 
     detail = api_client.get(f"/api/v1/catalog/items/{item['id']}", **headers_a).json()
     by_label = {p["label"]: p for p in detail["photos"]}
     assert set(by_label) == {"OBVERSE", "REVERSE", "SLAB_FRONT", "SLAB_BACK"}
-    assert by_label["OBVERSE"]["is_primary"] is True
+    # Full holder is the vault hero; window coin cutout is secondary detail.
+    assert by_label["SLAB_FRONT"]["is_primary"] is True
+    assert by_label["OBVERSE"]["is_primary"] is False
     # Full holders stay portrait / taller than coin crops
     assert by_label["SLAB_FRONT"]["height"] > by_label["SLAB_FRONT"]["width"]
     assert by_label["SLAB_FRONT"]["height"] > by_label["OBVERSE"]["height"]

@@ -1333,6 +1333,15 @@ def test_item_shape_hint_taxonomy_and_card_slab_guards(db):
     )
     assert _item_shape_hint(gold, ItemPhoto.Label.OBVERSE) == "note"
 
+    # Vision often leaves category=OTHER while taxonomy is Paper Currency (novelty foil notes).
+    other_note = CollectionItem.objects.create(
+        workspace=ws,
+        category=CollectionItem.Category.OTHER,
+        title="Playboy Novelty $100",
+        taxonomy_path="Paper Currency/Novelty Notes",
+    )
+    assert _item_shape_hint(other_note, ItemPhoto.Label.OBVERSE) == "note"
+
     frack = CollectionItem.objects.create(
         workspace=ws,
         category=CollectionItem.Category.CARD,
