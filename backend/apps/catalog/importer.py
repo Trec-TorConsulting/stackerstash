@@ -281,12 +281,21 @@ def normalize_weight_unit(raw: str | None) -> str:
     if not raw:
         return CollectionItem.WeightUnit.OZ_T
     val = raw.strip().lower()
+    # Vision often returns "none" / "n/a" for paper & novelty — not a WeightUnit choice.
+    if val in {"none", "null", "n/a", "na", "unknown", "-"}:
+        return CollectionItem.WeightUnit.OZ_T
     if val in {"g", "gram", "grams", "gr"}:
         return CollectionItem.WeightUnit.G
     if val in {"kg", "kilogram", "kilograms", "kilo"}:
         return CollectionItem.WeightUnit.KG
     if val in {"oz_avdp", "avdp", "avdp oz", "avoirdupois"}:
         return CollectionItem.WeightUnit.OZ_AVDP
+    if val in {"oz_t", "ozt", "troy", "troy oz", "troy ounce", "troy ounces"}:
+        return CollectionItem.WeightUnit.OZ_T
+    # Already a valid enum value (any casing).
+    upper = raw.strip().upper()
+    if upper in set(CollectionItem.WeightUnit.values):
+        return upper
     return CollectionItem.WeightUnit.OZ_T
 
 
