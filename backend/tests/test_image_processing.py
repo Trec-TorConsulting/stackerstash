@@ -104,6 +104,35 @@ def test_deskew_tilted_rectangle_straightens_without_clipping_and_skips_coins():
     assert coin_deg == 0.0
 
 
+def test_deskew_note_accepts_steep_handheld_tilt():
+    """Handheld novelty notes often exceed the old 15° deskew cap."""
+    img = _carbon_fiber_mat(800, 800)
+    card = Image.new("RGB", (360, 160), (230, 210, 190))
+    cdraw = ImageDraw.Draw(card)
+    cdraw.rectangle((0, 0, 359, 159), outline=(40, 30, 20), width=6)
+    cdraw.text((40, 60), "PLAYBOY $100", fill=(20, 20, 20))
+    tilted = card.rotate(-22.0, expand=True, fillcolor=(28, 29, 31))
+    img.paste(tilted, (400 - tilted.width // 2, 400 - tilted.height // 2))
+
+    _, applied = deskew_tilted_rectangle(img, shape_hint="note")
+    assert abs(applied) >= 15.0
+
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+    # Mistaken coin hint with a wide rectangle must still unwarp as a note.
+    out, ow, oh, _ = process_item_image(
+        buf.getvalue(), clean_cutout=True, enhance=False, shape_hint="coin"
+    )
+    assert ow > oh
+    assert ow / max(1, oh) >= 1.5
+    # Axis-aligned crop should not leave huge empty black wedges.
+    cut = Image.open(io.BytesIO(out))
+    assert cut.mode == "RGBA"
+    alpha_arr = np.array(cut.getchannel("A"))
+    opaque = float((alpha_arr > 32).mean())
+    assert opaque > 0.72
+
+
 def test_webp_encoding_dimension_cap_thumbnail_and_rgba_preservation():
     assert MAX_IMAGE_DIMENSION == 1600
 
@@ -1341,6 +1370,15 @@ def test_item_shape_hint_taxonomy_and_card_slab_guards(db):
         taxonomy_path="Paper Currency/Novelty Notes",
     )
     assert _item_shape_hint(other_note, ItemPhoto.Label.OBVERSE) == "note"
+
+    # Mis-labeled "token" with $ denomination / Playboy still must note-crop.
+    mislabeled = CollectionItem.objects.create(
+        workspace=ws,
+        category=CollectionItem.Category.OTHER,
+        title="$100 Payboy 18+ Novelty Token",
+        taxonomy_path="Other",
+    )
+    assert _item_shape_hint(mislabeled, ItemPhoto.Label.OBVERSE) == "note"
 
     frack = CollectionItem.objects.create(
         workspace=ws,

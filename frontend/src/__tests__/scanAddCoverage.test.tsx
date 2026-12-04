@@ -590,6 +590,9 @@ describe("ScanAddPage full coverage", () => {
     expect(categoryFromTaxonomyOrTitle("Paper Currency/Novelty", "Playboy $100", "OTHER")).toBe(
       "PAPER",
     );
+    expect(
+      categoryFromTaxonomyOrTitle("Other", "$100 Payboy 18+ Novelty Token", "OTHER"),
+    ).toBe("PAPER");
     expect(gradedSlabUploadOptions("PAPER", "NONE", "OBVERSE").shapeHint).toBe("note");
     expect(gradedSlabUploadOptions("SLAB", "NGC", "OBVERSE").shapeHint).toBe("slab");
 

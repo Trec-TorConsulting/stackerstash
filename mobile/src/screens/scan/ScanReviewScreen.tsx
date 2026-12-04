@@ -81,7 +81,10 @@ function categoryFromTaxonomyOrTitle(
     tax.startsWith('paper') ||
     tax.includes('paper currency') ||
     tax.includes('banknote') ||
-    /\b(goldback|silverback|banknote|bank note|novelty .*(bill|note)|mythic bucks)\b/.test(blob) ||
+    /\b(goldback|silverback|banknote|bank note|novelty .*(bill|note|currency)|mythic bucks|playboy|payboy)\b/.test(
+      blob
+    ) ||
+    /\$\d+/.test(titleL) ||
     /\b(bill|note|currency)\b/.test(titleL)
   ) {
     return 'PAPER';
