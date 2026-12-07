@@ -162,6 +162,36 @@ def _coerce_cert_number(raw_cert: str) -> str:
     return ""
 
 
+def _looks_like_precious_metal_card(candidate: dict[str, Any]) -> bool:
+    """True only for solid metal collectible cards — not foil/parallel finish names."""
+    metal = str(candidate.get("metal_type") or "NONE").upper()
+    if metal not in {"GOLD", "SILVER", "PLATINUM", "PALLADIUM", "COPPER"}:
+        return False
+    try:
+        weight = float(candidate.get("weight_value") or 0)
+    except (TypeError, ValueError):
+        weight = 0.0
+    try:
+        purity = float(candidate.get("purity") or 0)
+    except (TypeError, ValueError):
+        purity = 0.0
+    unit = str(candidate.get("weight_unit") or "OZ_T").upper()
+    text = " ".join(
+        str(candidate.get(k) or "")
+        for k in ("title", "notes", "denomination", "series", "set_name", "card_finish")
+    )
+    if re.search(r"\b(gold\s+parallel|holofoil|holo\s+foil|refractor)\b", text, re.I):
+        return False
+    if re.search(r"\b(metal\s+card|minted\s+metal|\.9999?|troy|ozt)\b", text, re.I):
+        return weight > 0 and purity >= 0.9
+    # Explicit small precious weight (reject the common AI default of 1 oz + .999).
+    if unit == "G" and 0 < weight <= 50 and purity >= 0.9:
+        return True
+    if unit in {"OZ_T", "OZ"} and 0 < weight < 1 and purity >= 0.9:
+        return True
+    return False
+
+
 def _normalize_candidate(raw: dict[str, Any], barcode_hint: str | None = None) -> dict[str, Any]:
     grading_service = str(raw.get("grading_service") or "NONE").upper()
     card_game = str(raw.get("card_game") or "").strip()
@@ -214,6 +244,12 @@ def _normalize_candidate(raw: dict[str, Any], barcode_hint: str | None = None) -
     candidate = normalize_goldback_candidate(candidate)
     candidate = normalize_us_circulating_candidate(candidate)
     candidate = normalize_fractional_metal_candidate(candidate)
+    # Paper/cardstock TCG & sports cards default to no metal. Keep bullion only when
+    # the payload looks like a real precious-metal card (not "Gold Parallel" finishes).
+    if is_card and not _looks_like_precious_metal_card(candidate):
+        candidate["metal_type"] = "NONE"
+        candidate["weight_value"] = 0
+        candidate.pop("fractional_metal_key", None)
     base_conf = float(candidate.get("ai_confidence") or 0.0)
     raw_fc = raw.get("field_confidences") if isinstance(raw.get("field_confidences"), dict) else {}
     field_confidences: dict[str, float] = {}

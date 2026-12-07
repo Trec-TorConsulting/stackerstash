@@ -3033,16 +3033,11 @@ def process_item_image(
                 logger.warning("Auto-crop detection failed; keeping original framing", exc_info=True)
                 box = None
             if box is not None:
+                # Align the crop window when possible, but defer the final resize until
+                # after ensure_content_upright — upright can swap w/h for notes/Goldbacks.
                 if target_size is not None and target_size[0] > 0 and target_size[1] > 0:
                     aligned = align_crop_box_to_size(box, img.size, target_size)
                     img = img.crop(aligned)
-                    tw, th = target_size
-                    cw, ch = img.size
-                    t_asp = tw / th
-                    c_asp = cw / max(1, ch)
-                    same_orient = (tw >= th) == (cw >= ch) or (0.85 <= t_asp <= 1.18) or (0.85 <= c_asp <= 1.18)
-                    if same_orient and abs(c_asp - t_asp) <= 0.05 and max(tw, th) <= max_dimension:
-                        img = img.resize((tw, th), Image.Resampling.LANCZOS)
                 else:
                     img = img.crop(box)
 
@@ -3053,6 +3048,26 @@ def process_item_image(
                 img = ensure_content_upright(img, shape_hint=shape_hint)
             except Exception:  # pragma: no cover - orientation must never block upload
                 logger.warning("Content upright orientation failed; keeping prior framing", exc_info=True)
+
+        if (
+            auto_crop
+            and target_size is not None
+            and target_size[0] > 0
+            and target_size[1] > 0
+            and max(target_size) <= max_dimension
+        ):
+            tw, th = int(target_size[0]), int(target_size[1])
+            cw, ch = img.size
+            if cw > 0 and ch > 0:
+                t_asp = tw / th
+                c_asp = cw / max(1, ch)
+                same_orient = (
+                    (tw >= th) == (cw >= ch)
+                    or (0.85 <= t_asp <= 1.18)
+                    or (0.85 <= c_asp <= 1.18)
+                )
+                if same_orient and abs(c_asp - t_asp) <= 0.25:
+                    img = img.resize((tw, th), Image.Resampling.LANCZOS)
 
         if enhance:
             img = _enhance_detail(img)
@@ -3957,11 +3972,13 @@ def extract_coin_and_slab_images(
 
     # Detect the coin BEFORE slab upright — rotating the holder can move the coin
     # out of the lower-half search band used by detect_coin_in_slab.
-    coin_img = _coinsnap_coin_from_holder(
-        slab_rgba if (slab_ok or slab_tall) else img.convert("RGBA"),
-        enhance=False,
-    )
-    found_in_holder = coin_img is not None
+    # Loose proof rounds on dark mats are not holders: gasket-snap coinsnap will
+    # latch onto frosted devices and shrink the rim. Prefer raw circular detect.
+    found_in_holder = False
+    coin_img: Image.Image | None = None
+    if slab_ok or slab_tall:
+        coin_img = _coinsnap_coin_from_holder(slab_rgba, enhance=False)
+        found_in_holder = coin_img is not None
 
     if coin_img is None:
         # Always fall back to a raw circular detect — needed when GrabCut invents a

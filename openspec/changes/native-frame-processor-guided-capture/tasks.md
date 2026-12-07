@@ -26,7 +26,7 @@
 - [ ] 4.1 Rebuild the iOS dev client and confirm a coin, a note, and a card each get an overlay, a green guide, and an auto-snap without a shape-mode switcher. Android is deferred: no Android device is available. **Implementation + Jest/fixtures are done;** live green-bracket screenshots for note and card on Tobey iPhone are still outstanding. CoreDevice WiFi tunnel works intermittently (`localNetwork`); `xctrace` often still lists the phone Offline. Staged app `/tmp/StackersStash.app` with TLS pins + frame-processor bundle was installed (seq ~4760). Copper round locked green at 3x and saved as ROUND; $100 and Hurts card reached Review with PAPER/CARD; green guide screenshots for note/card were not captured. Do not launch Scan over another app. Cards with inset coins can still draw a circular overlay (coin classification) — needs a follow-up classifier harden + green lock screenshot.
 - [ ] 4.2 Confirm Scan Review category and upload `shape_hint` follow the detected shape, and that the saved photo is the server-trimmed original rather than an on-device circular mask. Partial evidence: ROUND/PAPER/CARD saves used server rectangular/square trims (not on-device circular masks). Backend cutout fixes (skinny slab reject, TCG expand, note upright OCR, card deskew+pale trim, **PSA sports-card studio slab keeps full holder+label** via dark-backdrop AABB + grader-label gate; fixtures `ohtani-psa-obverse.jpg` / `ohtani-psa-reverse.jpg`) ship with this deploy. Re-verify one live PSA card + one desk Hurts card in production after rollout. Halo→SLAB-before-identify case still wants a green-lock screenshot with CARD pre-identify.
 
-## 5. Remaining after this ship (goal paused)
+## 5. Remaining after this ship (goal stopped)
 
 1. Capture live iOS screenshots: note + card (and ideally coin) with **green** guide corners + Auto-Snap (`4.1`).
 2. Screenshot Scan Review with detected category **before** identify finishes (`4.2`).
@@ -34,3 +34,5 @@
 4. Android device verification (deferred — no device).
 5. Archive `native-frame-processor-guided-capture` into main specs only after `4.1`/`4.2` are checked.
 6. Rebuild/install the native client with the latest JS bundle after any post-merge CaptureScreen changes (App Store / TestFlight is separate from K3s).
+7. Re-verify one live PSA sports-card slab + one desk Hurts card cutout on production after K3s rollout.
+8. Restore frontend vitest thresholds to 100/100/100/90 and add coverage suites for App-imported pages/APIs that currently sit near ~92% (Deal Finder, Emergency, Group Grading, Insurance, Submissions, Verification Lab, BLE scale, liquidity, etc.).

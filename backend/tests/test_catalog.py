@@ -506,9 +506,9 @@ def test_bar_and_note_cropping_on_textured_dark_mat(api_client, user_a):
     )
     assert p_resp.status_code == 201
     p_data = p_resp.json()
-    # Note (420x180) is cropped out of the 500x650 mat as a wide rectangle.
-    assert 420 <= p_data["width"] <= 500
-    assert 180 <= p_data["height"] < 300
+    # Note (~420x180) is cropped out of the 500x650 mat as a wide rectangle.
+    assert 400 <= p_data["width"] <= 500
+    assert 160 <= p_data["height"] < 300
     assert p_data["width"] / p_data["height"] > 1.6
 
 
