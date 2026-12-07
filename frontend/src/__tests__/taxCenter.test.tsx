@@ -546,7 +546,7 @@ describe("Item Detail \"Record Sale\" entry point", () => {
 
   it("hides the entry point for sold items and read-only viewers", async () => {
     const { unmount } = renderDetail({ ...baseItem, status: "SOLD" } as CollectionItem);
-    await screen.findByText("American Silver Eagle");
+    await screen.findAllByText("American Silver Eagle");
     expect(screen.queryByRole("button", { name: /Record Sale/ })).toBeNull();
     unmount();
     renderDetail(baseItem, "VIEWER");
