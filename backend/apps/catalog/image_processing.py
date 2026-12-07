@@ -3972,11 +3972,12 @@ def extract_coin_and_slab_images(
 
     # Detect the coin BEFORE slab upright — rotating the holder can move the coin
     # out of the lower-half search band used by detect_coin_in_slab.
-    # Loose proof rounds on dark mats are not holders: gasket-snap coinsnap will
-    # latch onto frosted devices and shrink the rim. Prefer raw circular detect.
+    # Loose proof rounds on dark mats often yield an unclean full-frame "holder";
+    # gasket-snap coinsnap then latches onto frosted devices and shrinks the rim.
+    # Prefer coinsnap only when the cutout looks like a real holder silhouette.
     found_in_holder = False
     coin_img: Image.Image | None = None
-    if slab_ok or slab_tall:
+    if slab_ok or slab_tall or slab_clean:
         coin_img = _coinsnap_coin_from_holder(slab_rgba, enhance=False)
         found_in_holder = coin_img is not None
 
