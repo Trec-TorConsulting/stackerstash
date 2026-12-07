@@ -2,6 +2,21 @@ from apps.catalog.taxonomy import MAIN_PAPER, seed_taxonomy
 from apps.vision.services import _enrich_identify_taxonomy, _normalize_candidate
 
 
+def test_normalize_keeps_pcgs_cert_after_slash():
+    cand = _normalize_candidate(
+        {
+            "title": "1963-D Washington Quarter",
+            "category": "SLAB",
+            "grading_service": "PCGS",
+            "grade": "MS64",
+            "cert_number": "5875.64/53646429",
+        }
+    )
+    assert cand["cert_number"] == "53646429"
+    assert cand["grading_service"] == "PCGS"
+    assert cand["grade"] == "MS64"
+
+
 def test_normalize_includes_field_confidences():
     cand = _normalize_candidate(
         {

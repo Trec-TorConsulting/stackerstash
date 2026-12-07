@@ -436,7 +436,9 @@ def detect_coin_in_slab(rgba: Image.Image) -> tuple[int, int, int] | None:
     slab_w = x1 - x0
     slab_h = y1 - y0
     aspect = slab_h / max(1, slab_w)
-    if slab_w < 60 or slab_h < 60 or aspect < 1.15 or aspect > 3.5:
+    # Real PCGS/NGC holders are about 1.7–2.1 tall. A 3:1 strip is the plastic
+    # edge or barcode column, not the holder, and it slices the coin.
+    if slab_w < 60 or slab_h < 60 or aspect < 1.15 or aspect > 2.35:
         return None
 
     rgb = arr[:, :, :3].copy()
@@ -1104,6 +1106,8 @@ def _rect_aspect(rect: tuple[float, float, float, float, float]) -> float:
 def extract_deskewed_note_cutout(
     rgba: Image.Image,
     corners: np.ndarray | None = None,
+    *,
+    expand_ratio: float | None = None,
 ) -> Image.Image:
     """
     Perspective-unwarp and crop a rectangular banknote/currency note flat onto a transparent canvas.
@@ -1115,13 +1119,17 @@ def extract_deskewed_note_cutout(
         if card_rect is not None:
             # Always unwarp via the rotated rect — axis-aligned masking leaves
             # tilted foil notes with black corner wedges (Playboy novelty scans).
-            return extract_deskewed_note_cutout(rgba, _corners_from_card_rect(card_rect))
+            return extract_deskewed_note_cutout(
+                rgba, _corners_from_card_rect(card_rect), expand_ratio=expand_ratio
+            )
         return rgba
 
     # Expand corners slightly outward from the quad centroid so soft paper edges
     # and serial strips are not clipped when Canny locked onto the ink border.
+    # Desk-retry callers pass expand_ratio≈0 so pale-paper bounds do not pull the mat back in.
+    pad = NOTE_CROP_PADDING_RATIO if expand_ratio is None else max(0.0, float(expand_ratio))
     center = corners.mean(axis=0)
-    expand = 1.0 + NOTE_CROP_PADDING_RATIO
+    expand = 1.0 + pad
     corners = center + (corners.astype(np.float32) - center) * expand
 
     tl, tr, br, bl = corners
@@ -1721,9 +1729,17 @@ def _orient_note_content_upright(img: Image.Image) -> Image.Image:
     flipped_score = _score_note_content_upright(flipped)
     ocr_pref = _ocr_note_orientation_preference(oriented)
 
-    # Strong US seal / denomination gradient wins first (protects real banknotes).
+    # Very strong OCR (readable UNITED/STATES/serials) beats a misleading
+    # seal/edge gradient — sideways deskewed bills can score "upright" on
+    # luminance while OCR is ~20 points happier after a 180° flip.
+    if ocr_pref <= -8.0:
+        return flipped
+    if ocr_pref >= 8.0:
+        return oriented
+
+    # Strong US seal / denomination gradient wins next (protects real banknotes).
     if flipped_score >= upright + 0.12:
-        # Allow a very strong OCR veto only when gradient barely clears the gate.
+        # Allow a strong OCR veto when gradient barely clears the gate.
         if ocr_pref >= 3.0 and (flipped_score - upright) < 0.25:
             return oriented
         return flipped
@@ -1830,9 +1846,23 @@ def _detect_note_paper_bounds(img: Image.Image) -> tuple[float, float, float, fl
     y0 = int(stats[best_idx, cv2.CC_STAT_TOP])
     bw = int(stats[best_idx, cv2.CC_STAT_WIDTH])
     bh = int(stats[best_idx, cv2.CC_STAT_HEIGHT])
-    # Small pad so sleeve edges / serials are not clipped before upright.
-    pad_x = max(2.0, bw * 0.04)
-    pad_y = max(2.0, bh * 0.04)
+
+    # CLOSE morphology bridges pale paper into nearby mat glare. Tighten to the
+    # dense pale core inside the winning component so desk margins drop out.
+    component = (_labels == best_idx).astype(np.uint8)
+    col_density = component.mean(axis=0)
+    row_density = component.mean(axis=1)
+    dense_cols = np.where(col_density >= 0.35)[0]
+    dense_rows = np.where(row_density >= 0.35)[0]
+    if dense_cols.size >= 8 and dense_rows.size >= 8:
+        x0 = int(dense_cols[0])
+        y0 = int(dense_rows[0])
+        bw = int(dense_cols[-1] - dense_cols[0] + 1)
+        bh = int(dense_rows[-1] - dense_rows[0] + 1)
+
+    # Tiny pad so sleeve edges / serials survive, without pulling carbon mat back in.
+    pad_x = max(1.0, bw * 0.012)
+    pad_y = max(1.0, bh * 0.012)
     left = max(0.0, (x0 - pad_x) / scale)
     top = max(0.0, (y0 - pad_y) / scale)
     right = min(float(orig_w), (x0 + bw + pad_x) / scale)
@@ -1955,10 +1985,12 @@ def _collect_card_rect_candidates(
     for cnt in contours:
         rect = cv2.minAreaRect(cnt)
         (cx, cy), (rw, rh), angle = rect
-        if rw < 32 or rh < 32:
+        if rw < 28 or rh < 28:
             continue
         rect_area = float(rw * rh)
-        if rect_area < work_area * 0.08 or rect_area > work_area * 0.96:
+        # Cards often fill only ~8–15% of a phone still (Hurts desk photo ~8%).
+        # Keep a low floor so the outer white border can compete with the art panel.
+        if rect_area < work_area * 0.045 or rect_area > work_area * 0.96:
             continue
         hull_area = float(cv2.contourArea(cv2.convexHull(cnt)))
         extent = hull_area / max(1.0, rect_area)
@@ -1988,7 +2020,8 @@ def _collect_card_rect_candidates(
             ys = np.clip(np.round(p1[1] + ts * (p2[1] - p1[1])).astype(int), 0, sh - 1)
             side_covs.append(float((edge_support[ys, xs] > 0).mean()))
 
-        if min(side_covs) < 0.30 or float(np.mean(side_covs)) < 0.52:
+        # Slightly softer mean so thin white TCG borders on dark desks survive.
+        if min(side_covs) < 0.28 or float(np.mean(side_covs)) < 0.48:
             continue
 
         touch_penalty = 0.25 if touching >= 2 else (0.7 if touching == 1 else 1.0)
@@ -2058,6 +2091,9 @@ def _card_aspect_prior(rw: float, rh: float, angle: float, shape_hint: str | Non
         return 1.0
     if shape_hint == "slab":
         # Prefer full coin-holder outline over the near-square inner coin window.
+        # A portrait strip narrower than ~0.46 is a plastic edge or barcode column.
+        if portrait and ratio < 0.46:
+            return 0.15
         if portrait and 0.40 <= ratio <= 0.72:
             return 1.6
         if portrait and 0.72 < ratio <= 0.85:
@@ -2067,12 +2103,17 @@ def _card_aspect_prior(rw: float, rh: float, angle: float, shape_hint: str | Non
         if not portrait and ratio < 0.85:
             return 0.45
         return 1.0
+    # Trading cards (shape_hint=rect): standard TCG is ~2.5×3.5 → ratio ~0.71.
+    # Tall Frack-style packs sit near ~0.53. Only demote hard below ~0.50
+    # (clipped borders / art strips — Hurts vault crop was 0.47).
     if portrait and 0.58 <= ratio <= 0.82:
-        return 1.45  # standard TCG ~2.5×3.5
-    if portrait and 0.42 <= ratio < 0.58:
-        return 1.3  # tall graded slab / proof set
+        return 1.45
+    if portrait and ratio < 0.50:
+        return 0.20
+    if portrait and 0.50 <= ratio < 0.58:
+        return 0.95
     if 0.82 <= ratio <= 1.0:
-        return 1.2  # near-square slab / assay
+        return 0.70  # near-square metal windows lose to the outer pack
     if not portrait and ratio < 0.85:
         return 0.5
     return 1.0
@@ -2106,6 +2147,9 @@ def _select_card_rect_candidate(
         outer_area_floor = 0.50
     portrait_outers: list[dict[str, Any]] = []
     landscape_note_outers: list[dict[str, Any]] = []
+    # Cards need the full outline (TCG ~0.71, taller Frack packs ~0.53).
+    # Slabs may be a bit taller/narrower.
+    portrait_ratio_floor = 0.50 if shape_hint == "rect" else 0.40
     for c in candidates:
         _cx, _cy, rw, rh, ang = c["rect"]
         eff_w, eff_h = _oriented_rect_wh(rw, rh, ang)
@@ -2113,7 +2157,7 @@ def _select_card_rect_candidate(
         area = float(c["work_area"])
         if (
             eff_h >= eff_w * 0.98
-            and 0.40 <= ratio <= 0.85
+            and portrait_ratio_floor <= ratio <= 0.85
             and area >= max_area * outer_area_floor
         ):
             portrait_outers.append(c)
@@ -2147,6 +2191,15 @@ def _select_card_rect_candidate(
             score *= 0.2
         elif has_portrait_outer and shape_hint == "slab" and ratio > 0.85 and area < max_area * 0.70:
             score *= 0.25  # demote near-square coin windows when a tall outer exists
+        elif shape_hint == "rect" and ratio < 0.50:
+            score *= 0.18  # demote tall art-panel / jersey strips that cut card borders
+        elif (
+            has_portrait_outer
+            and shape_hint == "rect"
+            and ratio > 0.85
+            and area < max_area * 0.55
+        ):
+            score *= 0.25  # demote near-square metal windows when a tall outer pack exists
         elif area < max_area * 0.45 and ratio < 0.85:
             score *= 0.35
 
@@ -2181,6 +2234,15 @@ def _select_card_rect_candidate(
                 outer["rect"],
                 float(outer["base_score"]) * (float(outer["work_area"]) ** 0.25) * 1.45,
             )
+
+    # PSA label / barcode bands are landscape strips (~0.25). Prefer no rect over
+    # that strip so isolation can fall back to a dark-backdrop full-holder crop.
+    if best_rect is not None and shape_hint == "slab":
+        _cx, _cy, rw, rh, ang = best_rect
+        eff_w, eff_h = _oriented_rect_wh(rw, rh, ang)
+        ratio = min(eff_w, eff_h) / max(1.0, max(eff_w, eff_h))
+        if ratio < 0.46 or eff_h < eff_w * 1.05:
+            return None, -1.0
 
     return best_rect, best_score
 
@@ -2859,21 +2921,39 @@ def process_item_image(
                             if used_gc
                             else rgba
                         )
-                # If the cutout stayed near-square, the mat was pulled in — retry foil/paper
-                # bounds only when they produce a clearly tighter, note-shaped crop.
+                # If the cutout stayed near-square, or still has desk in the corners,
+                # retry foil/paper bounds for a tighter note-shaped crop.
                 cut_w, cut_h = float(img.size[0]), float(img.size[1])
-                if min(cut_w, cut_h) >= 32 and max(cut_w, cut_h) / max(1.0, min(cut_w, cut_h)) < 1.45:
+                cut_aspect = max(cut_w, cut_h) / max(1.0, min(cut_w, cut_h))
+                desk_left = _desk_texture_in_corners(img) or not _cutout_has_clean_transparent_margin(
+                    img, max_edge_opaque=0.35
+                )
+                if (min(cut_w, cut_h) >= 32 and cut_aspect < 1.45) or desk_left:
                     paper_bounds = _detect_note_paper_bounds(note_src)
                     if paper_bounds is not None:
                         pw = paper_bounds[2] - paper_bounds[0]
                         ph = paper_bounds[3] - paper_bounds[1]
                         p_aspect = max(pw, ph) / max(1.0, min(pw, ph))
                         p_area = max(1.0, pw * ph)
-                        if p_aspect >= 1.55 and p_area < cut_w * cut_h * 0.92:
-                            img = extract_deskewed_note_cutout(
+                        tighter = p_aspect >= 1.55 and p_area < cut_w * cut_h * 0.98
+                        if tighter or desk_left:
+                            # No outward expand on desk retry — padding reintroduces the mat.
+                            retry = extract_deskewed_note_cutout(
                                 note_src.convert("RGBA"),
-                                _corners_from_card_rect(_axis_aligned_rect_from_bounds(paper_bounds)),
+                                _corners_from_card_rect(
+                                    _axis_aligned_rect_from_bounds(paper_bounds)
+                                ),
+                                expand_ratio=0.0 if desk_left else 0.02,
                             )
+                            retry_ok = _cutout_has_clean_transparent_margin(
+                                retry, max_edge_opaque=0.35
+                            ) and not _desk_texture_in_corners(retry)
+                            if retry_ok or (tighter and p_area < cut_w * cut_h * 0.92):
+                                img = retry
+                            elif desk_left and tighter:
+                                # Prefer the tighter paper crop even when a thin desk
+                                # ring remains — better than a wide mat border.
+                                img = retry
             elif shape_hint == "coin":
                 circle = detect_circular_coin(img)
                 # Loose coins on large mats: prefer the circle. The old area test treated
@@ -2990,8 +3070,10 @@ def _quad_looks_like_slab_holder(
     if quad_w < 40 or quad_h < 40:
         return False
     q_ratio = min(quad_w, quad_h) / max(1.0, max(quad_w, quad_h))
-    # Portrait holders and mild perspective trapezoids; reject near-square coin windows.
-    if q_ratio > 0.86:
+    # Portrait holders and mild perspective trapezoids; reject near-square coin windows
+    # and inner TCG art windows (~0.71) when the outer PSA/PCGS holder is taller (~0.55).
+    # Reject a skinny edge/barcode column. PCGS and NGC holders sit near 0.55.
+    if q_ratio < 0.46 or q_ratio > 0.68:
         return False
     # Graded slabs are portrait — reject landscape bands (hologram / label strips).
     if quad_h < quad_w * 1.12:
@@ -3080,11 +3162,276 @@ def _desk_texture_in_corners(rgba: Image.Image) -> bool:
         if float(opaque.mean()) < 0.35:
             continue
         gray = cv2.cvtColor(patch[:, :, :3], cv2.COLOR_RGB2GRAY).astype(np.float32)
+        opaque_gray = gray[opaque]
         lap = cv2.Laplacian(gray, cv2.CV_32F)
-        # Ribbed mats show high mid-frequency energy in opaque corners.
-        if float(np.std(lap[opaque])) > 12.0 and float(np.mean(gray[opaque])) < 90.0:
+        lap_std = float(np.std(lap[opaque]))
+        mean = float(np.mean(opaque_gray))
+        # Ribbed mats: high mid-frequency energy. Also catch smooth carbon fiber
+        # when a large opaque share of the corner is dark desk (mean can sit
+        # above 90 once pale bill margins bleed into the same patch).
+        dark_frac = float((opaque_gray < 85.0).mean())
+        if lap_std > 12.0 and mean < 90.0:
+            textured += 1
+        elif dark_frac >= 0.35 and lap_std > 8.0 and mean < 140.0:
+            textured += 1
+        elif dark_frac >= 0.45 and mean < 55.0:
+            # Smooth warp-fill / carbon after unwarp can have low Laplacian energy.
             textured += 1
     return textured >= 2
+
+
+def _slab_holder_usable(cut: Image.Image) -> bool:
+    """A graded holder is a portrait rectangle near 0.55 wide, not a thin edge strip."""
+    alpha = cut.convert("RGBA").getchannel("A")
+    bbox = alpha.point(lambda a: 255 if a > 32 else 0).getbbox()
+    if not bbox:
+        return False
+    left, top, right, bottom = bbox
+    width = right - left
+    height = bottom - top
+    if height < width * 1.12 or width < 40 or height < 40:
+        return False
+    ratio = width / float(height)
+    # Cap below TCG ~0.71 so an inner-card GrabCut does not pass as a "slab".
+    return 0.46 <= ratio <= 0.68
+
+
+def _source_has_grader_label(img: Image.Image) -> bool:
+    """True when the top band looks like a PSA/PCGS/NGC white label strip."""
+    arr = np.array(img.convert("RGB"))
+    h, w = arr.shape[:2]
+    if h < 48 or w < 48:
+        return False
+    top = arr[: max(12, h // 6)]
+    white = (top[:, :, 0] > 205) & (top[:, :, 1] > 205) & (top[:, :, 2] > 205)
+    if float(white.mean()) < 0.05:
+        return False
+    # Prefer a wide contiguous label rather than scattered Prizm sparkles.
+    # Reverse labels with QR/barcode still leave enough pale columns.
+    row = white.mean(axis=0)
+    wide = float((row > 0.12).mean())
+    return wide >= 0.28
+
+
+def _detect_dark_backdrop_holder_bounds(img: Image.Image) -> tuple[int, int, int, int] | None:
+    """
+    Axis-aligned bounds of a portrait holder on a dark studio backdrop.
+    Used when Canny only locks onto the PSA label and GrabCut eats clear plastic.
+    """
+    arr = np.array(img.convert("RGB"))
+    h, w = arr.shape[:2]
+    if h < 64 or w < 48:
+        return None
+    gray = cv2.cvtColor(arr, cv2.COLOR_RGB2GRAY)
+    border = np.concatenate([gray[0, :], gray[-1, :], gray[:, 0], gray[:, -1]])
+    # Studio backdrops are near-black. Carbon-fiber desks (~26–40) must not qualify
+    # or we return the whole mat as the "holder".
+    near_black_frac = float((border < 18.0).mean())
+    if near_black_frac < 0.50:
+        return None
+    border_ref = float(np.percentile(border, 25))
+    thr = max(14.0, border_ref + 8.0)
+    mask = (gray > thr).astype(np.uint8) * 255
+    k = max(5, int(min(h, w) * 0.012) | 1)
+    mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, np.ones((k, k), np.uint8))
+    ys, xs = np.where(mask > 0)
+    if len(xs) < int(w * h * 0.18):
+        return None
+    x0, x1 = int(xs.min()), int(xs.max()) + 1
+    y0, y1 = int(ys.min()), int(ys.max()) + 1
+    bw, bh = x1 - x0, y1 - y0
+    if bw < 40 or bh < 40 or bh < bw * 1.15:
+        return None
+    ratio = bw / float(bh)
+    if ratio < 0.46 or ratio > 0.72:
+        return None
+    if bw * bh < 0.28 * w * h:
+        return None
+    return x0, y0, x1, y1
+
+
+def _card_holder_usable(cut: Image.Image) -> bool:
+    """A trading card is portrait near 2.5×3.5, not a tall art-panel strip."""
+    alpha = cut.convert("RGBA").getchannel("A")
+    bbox = alpha.point(lambda a: 255 if a > 32 else 0).getbbox()
+    if not bbox:
+        return False
+    left, top, right, bottom = bbox
+    width = right - left
+    height = bottom - top
+    if height < width * 1.05 or width < 40 or height < 40:
+        return False
+    ratio = width / float(height)
+    # Standard TCG is ~0.71. Taller Frack-style packs sit near ~0.53.
+    # Below ~0.50 is a clipped border or art strip (Hurts vault crop was 0.47).
+    return 0.50 <= ratio <= 0.88
+
+
+_TCG_CARD_ASPECT = 2.5 / 3.5  # standard trading-card short/long
+
+
+def _expand_card_rect_to_tcg_aspect(
+    img: Image.Image,
+    rect: tuple[float, float, float, float, float],
+    *,
+    target_aspect: float = _TCG_CARD_ASPECT,
+    trigger_below: float = 0.62,
+) -> tuple[float, float, float, float, float]:
+    """
+    Widen a tall art-panel rect toward a TCG outline when the outer white border
+    was missed. Only keeps expansions whose rim stays brighter than the desk.
+    """
+    cx, cy, rw, rh, ang = rect
+    short_is_w = rw <= rh
+    short, long_side = (rw, rh) if short_is_w else (rh, rw)
+    aspect = short / max(1.0, long_side)
+    if aspect >= trigger_below:
+        return rect
+
+    rgb = np.array(img.convert("RGB"))
+    gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
+    height, width = gray.shape
+    target_short = long_side * target_aspect
+    if target_short <= short * 1.02:
+        return rect
+
+    def _rim_desk_diff(tw: float, th: float) -> float | None:
+        mask = np.zeros((height, width), dtype=np.uint8)
+        box = cv2.boxPoints(((cx, cy), (tw, th), ang)).astype(np.int32)
+        cv2.fillConvexPoly(mask, box, 255)
+        k = max(5, int(min(tw, th) * 0.04) | 1)
+        dil = cv2.dilate(mask, np.ones((k, k), np.uint8))
+        ero = cv2.erode(mask, np.ones((k, k), np.uint8))
+        rim = (mask > 0) & (ero == 0)
+        far = (cv2.dilate(mask, np.ones((k * 4, k * 4), np.uint8)) > 0) & (dil == 0)
+        if int(rim.sum()) < 80 or int(far.sum()) < 80:
+            return None
+        return float(gray[rim].mean()) - float(gray[far].mean())
+
+    # Inner art panels often have *higher* rim-vs-desk contrast than the true
+    # white border. Among expansions that still look pale vs desk, prefer the
+    # scale closest to a standard TCG outline rather than max contrast.
+    best_rect = rect
+    best_tcg = -1.0
+    for scale in np.linspace(1.05, min(1.55, target_short / short * 1.06), 20):
+        ns = short * float(scale)
+        tw, th = (ns, long_side) if short_is_w else (long_side, ns)
+        cand_aspect = min(tw, th) / max(tw, th)
+        if cand_aspect < 0.58 or cand_aspect > 0.84:
+            continue
+        diff = _rim_desk_diff(tw, th)
+        if diff is None or diff < 12.0:
+            continue
+        tcg = 1.0 - abs(cand_aspect - target_aspect) / target_aspect
+        if tcg > best_tcg:
+            best_tcg = tcg
+            best_rect = (cx, cy, float(tw), float(th), ang)
+    return best_rect
+
+
+def _first_run_above(profile: np.ndarray, thresh: float, run: int = 8) -> int:
+    """Index of the first stretch of `run` samples all >= thresh (from the left)."""
+    limit = len(profile) - run
+    for i in range(max(0, limit + 1)):
+        if float(np.min(profile[i : i + run])) >= thresh:
+            return i
+    return 0
+
+
+def _last_run_above(profile: np.ndarray, thresh: float, run: int = 8) -> int:
+    """One-past-end index of the last stretch of `run` samples all >= thresh."""
+    for i in range(len(profile), run - 1, -1):
+        if float(np.min(profile[i - run : i])) >= thresh:
+            return i
+    return len(profile)
+
+
+def _deskew_card_rect_and_trim_desk(
+    rgba: Image.Image,
+    rect: tuple[float, float, float, float, float],
+    *,
+    oversize_w: float = 1.04,
+    oversize_h: float = 1.08,
+    pale_percentile: float = 15.0,
+    pale_thresh: float = 130.0,
+) -> Image.Image | None:
+    """
+    Perspective-unwarp a card rect (slightly oversized), then trim residual dark desk
+    with percentile edge profiles so a tilted mat shot does not keep carbon corners.
+    """
+    cx, cy, rw, rh, ang = rect
+    if rw < 40 or rh < 40:
+        return None
+    over = (
+        float(cx),
+        float(cy),
+        float(rw) * oversize_w,
+        float(rh) * oversize_h,
+        float(ang),
+    )
+    warped = extract_deskewed_note_cutout(
+        rgba.convert("RGBA"),
+        _corners_from_card_rect(over),
+        expand_ratio=0.0,
+    )
+    arr = np.array(warped)
+    if arr.size == 0 or arr.shape[0] < 32 or arr.shape[1] < 32:
+        return None
+    gray = cv2.cvtColor(arr[:, :, :3], cv2.COLOR_RGB2GRAY).astype(np.float32)
+    # Low percentile ignores glare streaks when hunting the pale white border.
+    col_p = np.percentile(gray, pale_percentile, axis=0)
+    row_p = np.percentile(gray, pale_percentile, axis=1)
+    thresh = float(pale_thresh)
+    left = _first_run_above(col_p, thresh)
+    right = _last_run_above(col_p, thresh)
+    top = _first_run_above(row_p, thresh)
+    bottom = _last_run_above(row_p, thresh)
+    if right - left < 40 or bottom - top < 40:
+        return None
+    aspect = (right - left) / float(bottom - top)
+    if aspect < 0.50 or aspect > 0.88:
+        return None
+    pad = 2
+    h, w = gray.shape
+    cropped = warped.crop(
+        (
+            max(0, left - pad),
+            max(0, top - pad),
+            min(w, right + pad),
+            min(h, bottom + pad),
+        )
+    )
+    carr = np.array(cropped)
+    cg = cv2.cvtColor(carr[:, :, :3], cv2.COLOR_RGB2GRAY)
+    ch, cw = cg.shape
+    frame = np.zeros((ch, cw), dtype=bool)
+    m = max(4, min(ch, cw) // 12)
+    frame[:m, :] = True
+    frame[-m:, :] = True
+    frame[:, :m] = True
+    frame[:, -m:] = True
+    deskish = frame & (cg < 95)
+    carr[:, :, 3] = np.where(deskish, 0, carr[:, :, 3])
+    trimmed = _crop_to_subject(Image.fromarray(carr, mode="RGBA"), padding_ratio=0.008)
+    # Crop-to-subject eats the unwarp's 1px clear edge; restore a transparent
+    # rim so finalize's margin check accepts a full-bleed white card border.
+    out = np.array(trimmed.convert("RGBA"))
+    if out.shape[0] >= 8 and out.shape[1] >= 8:
+        out[0:2, :, 3] = 0
+        out[-2:, :, 3] = 0
+        out[:, 0:2, 3] = 0
+        out[:, -2:, 3] = 0
+    return Image.fromarray(out, mode="RGBA")
+
+
+def _card_cutout_has_desk_wedges(rgba: Image.Image) -> bool:
+    """
+    True when an AABB card mask left opaque carbon-mat wedges in the corners.
+    Deskewed trims clear the edge alpha, so they return False here.
+    """
+    if _cutout_has_clean_transparent_margin(rgba, max_edge_opaque=0.08):
+        return False
+    return _desk_texture_in_corners(rgba)
 
 
 def _isolate_rectangular_holder(
@@ -3099,13 +3446,71 @@ def _isolate_rectangular_holder(
     """
     src = img.convert("RGB")
     rgba_src = img.convert("RGBA")
+    require_grader_label = shape_hint == "slab" and _source_has_grader_label(src)
 
     def _finalize_holder(cut: Image.Image) -> Image.Image | None:
         if not _cutout_has_clean_transparent_margin(cut):
             return None
+        if shape_hint == "slab" and not _slab_holder_usable(cut):
+            return None
+        if shape_hint == "rect" and not _card_holder_usable(cut):
+            return None
         if shape_hint == "slab" and _desk_texture_in_corners(cut):
             return None
+        # Cards: reject AABB masks that still hold opaque carbon wedges in the
+        # frame corners. Skip when edges are already cleared (deskewed trim).
+        if shape_hint == "rect" and _card_cutout_has_desk_wedges(cut):
+            return None
+        # GrabCut often deletes clear plastic + the PSA/PCGS label and keeps only
+        # the inner trading card. Refuse that when the source clearly had a label.
+        if require_grader_label and not _source_has_grader_label(cut):
+            return None
         return cut
+
+    def _usable_subject_crop(rgba: Image.Image) -> Image.Image | None:
+        cropped = _crop_to_subject(rgba)
+        if shape_hint == "slab" and not _slab_holder_usable(cropped):
+            return None
+        if shape_hint == "rect" and not _card_holder_usable(cropped):
+            return None
+        if require_grader_label and not _source_has_grader_label(cropped):
+            return None
+        return cropped
+
+    def _from_dark_backdrop() -> Image.Image | None:
+        # Studio black / charcoal backdrop: Canny often only sees the label, and
+        # GrabCut punches through clear plastic. Prefer a luminance AABB of the
+        # full holder (label + card window + plastic rim).
+        if shape_hint not in ("slab", "rect"):
+            return None
+        # Plain TCG cards keep the art-panel / TCG expand path below.
+        if shape_hint == "rect" and not _source_has_grader_label(src):
+            return None
+        bounds = _detect_dark_backdrop_holder_bounds(src)
+        if bounds is None:
+            return None
+        x0, y0, x1, y1 = bounds
+        bw, bh = x1 - x0, y1 - y0
+        if bh < bw * 1.12:
+            return None
+        ratio = bw / float(bh)
+        if ratio < 0.46 or ratio > 0.72:
+            return None
+        rect = _axis_aligned_rect_from_bounds(bounds)
+        cut = extract_rectangular_cutout(rgba_src, rect, corner_ratio=0.015)
+        if require_grader_label and not _source_has_grader_label(cut):
+            return None
+        # Full-bleed studio shots leave opaque slab pixels on the frame edge —
+        # that is correct. Skip the strict transparent-margin gate here.
+        alpha = cut.convert("RGBA").getchannel("A")
+        bbox = alpha.point(lambda a: 255 if a > 32 else 0).getbbox()
+        if not bbox:
+            return None
+        return cut
+
+    dark_cut = _from_dark_backdrop()
+    if dark_cut is not None:
+        return dark_cut
 
     if shape_hint == "slab":
         corners = detect_quadrilateral_corners(src)
@@ -3116,6 +3521,15 @@ def _isolate_rectangular_holder(
 
     if card_rect is None:
         card_rect = detect_card_rectangle(src, shape_hint=shape_hint)
+
+    if card_rect is not None and shape_hint == "rect":
+        # Inner art panels (~0.50–0.58) beat faint white TCG borders on carbon mats.
+        card_rect = _expand_card_rect_to_tcg_aspect(src, card_rect)
+        # Deskew + pale-edge trim removes carbon-mat wedges left by AABB masks.
+        deskewed = _deskew_card_rect_and_trim_desk(rgba_src, card_rect)
+        finalized = _finalize_holder(deskewed) if deskewed is not None else None
+        if finalized is not None:
+            return finalized
 
     if card_rect is not None:
         cut = _finalize_holder(
@@ -3146,12 +3560,22 @@ def _isolate_rectangular_holder(
             finalized = _finalize_holder(cut)
             if finalized is not None:
                 return finalized
-            # Even if corners look textured, GrabCut subject crop is still better than desk.
-            return _crop_to_subject(rgba)
-        return _crop_to_subject(rgba)
+            # A thin edge strip is worse than keeping the photo. Skip it.
+            cropped = _usable_subject_crop(rgba)
+            if cropped is not None:
+                return cropped
+        else:
+            cropped = _usable_subject_crop(rgba)
+            if cropped is not None:
+                return cropped
 
+    # Never return a rejected strip via the unvalidated card_rect path — a full
+    # still is better than a barcode column or clipped art panel.
     if card_rect is not None:
-        return extract_rectangular_cutout(rgba_src, card_rect, corner_ratio=0.04)
+        cut = extract_rectangular_cutout(rgba_src, card_rect, corner_ratio=0.04)
+        finalized = _finalize_holder(cut)
+        if finalized is not None:
+            return finalized
     return rgba_src
 
 

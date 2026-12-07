@@ -10,6 +10,8 @@ import { manipulateAsync } from 'expo-image-manipulator';
 import * as ImagePicker from 'expo-image-picker';
 import { enqueueScan } from '../services/offlineQueue';
 import { isDeviceOffline } from '../hooks/useNetworkStatus';
+import { publishLiveFrame } from '../scan/assist/liveFrameBridge';
+import { lockReadySample } from '../scan/assist/guidedAnalyzer';
 
 jest.mock('../services/api');
 
@@ -157,6 +159,145 @@ describe('Scan Section Tests', () => {
           true
         );
         expect(api.appraiseItem).toHaveBeenCalledWith('item_new_123');
+      });
+    });
+
+    it('uploads a detected card as a rectangular shape hint', async () => {
+      (api.createItem as jest.Mock).mockResolvedValue({ id: 'item_card', name: 'Card' });
+      (api.uploadPhoto as jest.Mock).mockResolvedValue({ id: 'photo_card', is_primary: true });
+      (api.appraiseItem as jest.Mock).mockResolvedValue({ id: 'job_card', status: 'PENDING' });
+
+      await render(
+        <QueryClientProvider client={queryClient}>
+          <ScanReviewScreen
+            {...defaultProps}
+            route={{
+              params: {
+                ...defaultProps.route.params,
+                shapeMode: 'card' as const,
+              },
+            }}
+          />
+        </QueryClientProvider>
+      );
+
+      await act(async () => {
+        fireEvent.changeText(screen.getByTestId('item-name-input'), 'Charizard');
+      });
+      await act(async () => {
+        fireEvent.press(screen.getByTestId('save-to-vault-btn'));
+      });
+
+      await waitFor(() => {
+        expect(api.createItem).toHaveBeenCalledWith(
+          expect.objectContaining({ category: 'CARD' })
+        );
+        expect(api.uploadPhoto).toHaveBeenCalledWith(
+          'item_card',
+          'file:///path/obverse.jpg',
+          'OBVERSE',
+          true,
+          'rect',
+          true
+        );
+        expect(api.uploadPhoto).toHaveBeenCalledWith(
+          'item_card',
+          'file:///path/reverse.jpg',
+          'REVERSE',
+          false,
+          'rect',
+          true
+        );
+      });
+    });
+
+    it('seeds PAPER from a detected note and uploads a note shape hint', async () => {
+      (api.createItem as jest.Mock).mockResolvedValue({ id: 'item_note', name: 'Note' });
+      (api.uploadPhoto as jest.Mock).mockResolvedValue({ id: 'photo_note', is_primary: true });
+      (api.appraiseItem as jest.Mock).mockResolvedValue({ id: 'job_note', status: 'PENDING' });
+
+      await render(
+        <QueryClientProvider client={queryClient}>
+          <ScanReviewScreen
+            {...defaultProps}
+            route={{
+              params: {
+                ...defaultProps.route.params,
+                shapeMode: 'note' as const,
+              },
+            }}
+          />
+        </QueryClientProvider>
+      );
+
+      await waitFor(() => {
+        expect(screen.getByLabelText('Category PAPER').props.accessibilityState?.selected).toBe(true);
+      });
+
+      await act(async () => {
+        fireEvent.changeText(screen.getByTestId('item-name-input'), 'Series 2013 100 Dollar Note');
+      });
+      await act(async () => {
+        fireEvent.press(screen.getByTestId('save-to-vault-btn'));
+      });
+
+      await waitFor(() => {
+        expect(api.createItem).toHaveBeenCalledWith(
+          expect.objectContaining({ category: 'PAPER' })
+        );
+        expect(api.uploadPhoto).toHaveBeenCalledWith(
+          'item_note',
+          'file:///path/obverse.jpg',
+          'OBVERSE',
+          true,
+          'note',
+          true
+        );
+      });
+    });
+
+    it('seeds SLAB from a detected slab and uploads a slab shape hint', async () => {
+      (api.createItem as jest.Mock).mockResolvedValue({ id: 'item_detected_slab', name: 'Slab' });
+      (api.uploadPhoto as jest.Mock).mockResolvedValue({ id: 'photo_slab', is_primary: true });
+      (api.appraiseItem as jest.Mock).mockResolvedValue({ id: 'job_slab', status: 'PENDING' });
+
+      await render(
+        <QueryClientProvider client={queryClient}>
+          <ScanReviewScreen
+            {...defaultProps}
+            route={{
+              params: {
+                ...defaultProps.route.params,
+                shapeMode: 'slab' as const,
+              },
+            }}
+          />
+        </QueryClientProvider>
+      );
+
+      await waitFor(() => {
+        expect(screen.getByLabelText('Category SLAB').props.accessibilityState?.selected).toBe(true);
+      });
+
+      await act(async () => {
+        fireEvent.changeText(screen.getByTestId('item-name-input'), '1963-D Quarter');
+      });
+      await act(async () => {
+        fireEvent.press(screen.getByTestId('save-to-vault-btn'));
+      });
+
+      await waitFor(() => {
+        expect(api.createItem).toHaveBeenCalledWith(
+          expect.objectContaining({ category: 'SLAB' })
+        );
+        expect(api.uploadPhoto).toHaveBeenCalledWith(
+          'item_detected_slab',
+          'file:///path/obverse.jpg',
+          'OBVERSE',
+          true,
+          'slab',
+          true
+        );
       });
     });
 
@@ -676,7 +817,7 @@ describe('Scan Section Tests', () => {
       );
     });
 
-    it('does not expose Guided autosnap controls in basics camera', async () => {
+    it('shows auto-capture and keeps the manual shutter available', async () => {
       render(
         <NavigationContainer>
           <CaptureScreen navigation={mockNavigation} />
@@ -686,8 +827,159 @@ describe('Scan Section Tests', () => {
       await waitFor(() => {
         expect(screen.getByTestId('camera-shutter-btn')).toBeTruthy();
       });
-      expect(screen.queryByTestId('toggle-autosnap-btn')).toBeNull();
+      expect(screen.getByTestId('toggle-autosnap-btn')).toBeTruthy();
       expect(screen.queryByTestId('subject-overlay')).toBeNull();
+      expect(screen.queryByText('Coin')).toBeNull();
+    });
+
+    it('auto-snaps a steady card and advances to the back photo', async () => {
+      render(
+        <NavigationContainer>
+          <CaptureScreen navigation={mockNavigation} />
+        </NavigationContainer>
+      );
+      await waitFor(() => {
+        expect(screen.getByTestId('camera-shutter-btn')).toBeTruthy();
+      });
+
+      const sample = lockReadySample('card');
+      await act(async () => {
+        for (let i = 0; i < 6; i += 1) {
+          publishLiveFrame(sample, 'card', sample.box);
+        }
+      });
+
+      await waitFor(() => {
+        expect(screen.getByText('STEP 2: BACK (REVERSE)')).toBeTruthy();
+      });
+      expect(mockNavigation.navigate).not.toHaveBeenCalled();
+    });
+
+    it('waits before auto-snapping the back after the front', async () => {
+      let now = 1_700_000_000_000;
+      const nowSpy = jest.spyOn(Date, 'now').mockImplementation(() => now);
+      try {
+        render(
+          <NavigationContainer>
+            <CaptureScreen navigation={mockNavigation} />
+          </NavigationContainer>
+        );
+        await waitFor(() => {
+          expect(screen.getByTestId('camera-shutter-btn')).toBeTruthy();
+        });
+
+        const sample = lockReadySample('card');
+        await act(async () => {
+          for (let i = 0; i < 6; i += 1) {
+            publishLiveFrame(sample, 'card', sample.box);
+          }
+        });
+        await waitFor(() => {
+          expect(screen.getByText('STEP 2: BACK (REVERSE)')).toBeTruthy();
+        });
+
+        // Inside the reverse arm window — lock-ready frames must not finish the scan.
+        await act(async () => {
+          for (let i = 0; i < 8; i += 1) {
+            publishLiveFrame(sample, 'card', sample.box);
+          }
+        });
+        expect(mockNavigation.navigate).not.toHaveBeenCalled();
+        expect(screen.getByText('STEP 2: BACK (REVERSE)')).toBeTruthy();
+      } finally {
+        nowSpy.mockRestore();
+      }
+    });
+
+    it('points AF/AE at a framed subject center', async () => {
+      const focusTo = (global as { __visionCameraFocusTo?: jest.Mock }).__visionCameraFocusTo;
+      expect(focusTo).toBeDefined();
+      focusTo!.mockClear();
+
+      render(
+        <NavigationContainer>
+          <CaptureScreen navigation={mockNavigation} />
+        </NavigationContainer>
+      );
+      await waitFor(() => {
+        expect(screen.getByTestId('camera-shutter-btn')).toBeTruthy();
+      });
+
+      const sample = lockReadySample('coin');
+      await act(async () => {
+        publishLiveFrame(sample, 'coin', sample.box);
+      });
+
+      await waitFor(() => {
+        expect(focusTo).toHaveBeenCalled();
+      });
+      const opts = focusTo!.mock.calls[0]?.[1];
+      expect(opts?.modes).toEqual(expect.arrayContaining(['AE', 'AF']));
+    });
+
+    it('holds a green guide without capturing when Auto is off', async () => {
+      render(
+        <NavigationContainer>
+          <CaptureScreen navigation={mockNavigation} />
+        </NavigationContainer>
+      );
+      await waitFor(() => {
+        expect(screen.getByTestId('toggle-autosnap-btn')).toBeTruthy();
+      });
+      await act(async () => {
+        fireEvent.press(screen.getByTestId('toggle-autosnap-btn'));
+      });
+      expect(screen.getByText('Manual')).toBeTruthy();
+
+      for (const shape of ['note', 'card'] as const) {
+        const sample = lockReadySample(shape);
+        await act(async () => {
+          for (let i = 0; i < 6; i += 1) {
+            publishLiveFrame(sample, shape, sample.box);
+          }
+        });
+
+        expect(screen.getByText('STEP 1: FRONT (OBVERSE)')).toBeTruthy();
+        expect(screen.getByTestId('subject-overlay')).toBeTruthy();
+        await waitFor(() => {
+          expect(screen.getByLabelText('Guide locked green').props.accessibilityState?.selected).toBe(
+            true,
+          );
+        });
+        expect(mockNavigation.navigate).not.toHaveBeenCalled();
+      }
+    });
+
+    it('sends the detected card shape to Scan Review', async () => {
+      render(
+        <NavigationContainer>
+          <CaptureScreen navigation={mockNavigation} />
+        </NavigationContainer>
+      );
+      await waitFor(() => {
+        expect(screen.getByTestId('camera-shutter-btn')).toBeTruthy();
+      });
+
+      const sample = lockReadySample('card');
+      await act(async () => {
+        for (let i = 0; i < 6; i += 1) {
+          publishLiveFrame(sample, 'card', sample.box);
+        }
+      });
+      await waitFor(() => {
+        expect(screen.getByText('STEP 2: BACK (REVERSE)')).toBeTruthy();
+      });
+
+      await act(async () => {
+        fireEvent.press(screen.getByTestId('camera-shutter-btn'));
+      });
+
+      await waitFor(() => {
+        expect(mockNavigation.navigate).toHaveBeenCalledWith(
+          'ScanReview',
+          expect.objectContaining({ shapeMode: 'card' })
+        );
+      });
     });
 
     it('normalizeImage uses a single manipulateAsync pass', async () => {
@@ -696,6 +988,27 @@ describe('Scan Section Tests', () => {
       const out = await realNormalize('file:///big.jpg');
       expect(out).toContain('big.jpg');
       expect(manipulateAsync).toHaveBeenCalledTimes(1);
+    });
+
+    it('normalizeImage only resizes — no on-device crop or circular mask', async () => {
+      (manipulateAsync as jest.Mock).mockClear();
+      const getSizeSpy = jest.spyOn(Image, 'getSize').mockImplementation(((
+        _uri: string,
+        success: (w: number, h: number) => void,
+      ) => {
+        success(4000, 3000);
+      }) as typeof Image.getSize);
+      try {
+        const { normalizeImage: realNormalize } = jest.requireActual('../scan/normalizeImage');
+        await realNormalize('file:///phone-still.jpg');
+        expect(manipulateAsync).toHaveBeenCalledTimes(1);
+        const actions = (manipulateAsync as jest.Mock).mock.calls[0]?.[1] ?? [];
+        expect(actions).toHaveLength(1);
+        expect(actions[0]).toEqual({ resize: { width: 2048 } });
+        expect(JSON.stringify(actions)).not.toMatch(/crop|mask|circle/i);
+      } finally {
+        getSizeSpy.mockRestore();
+      }
     });
 
     it('advances to reverse immediately on shutter without waiting for Guided', async () => {

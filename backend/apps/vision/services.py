@@ -108,7 +108,7 @@ Strict rules:
 - For tokens and exonumia (arcade, amusement, laundromat, car wash, transit, or merchant tokens—especially items bearing "NO CASH VALUE", "GOOD FOR...", business names, street addresses, or city/state names): set "category" to "OTHER", "denomination" to "", "metal_type" to "NONE" (unless precious metal fineness is explicitly stamped), and "weight_value" to 0. Do NOT force-fit merchant/arcade tokens into US Mint coins or political medals.
 - NEVER invent or guess a cert_number or serial_number. Only populate them if clearly legible in the image or barcode hint.
 - Check carefully whether the image shows a real physical item vs. a photo of a screen/monitor, a printed photo, a screenshot, or a synthetic/edited image. Set authenticity flags and add concise warnings if suspicious.
-- If the item is encapsulated in a third-party grading slab (PCGS, NGC, PMG, PCGS Banknote, CACG, ANACS, ICG, PSA, BGS, CGC, SGC, TAG, etc.), set "category" to "SLAB", populate "grading_service", "grade", "cert_number" (the slab certification/registry number), and "slab_designation" (e.g., First Strike, Early Releases, DCAM, UCAM, PL, DMPL, EPQ, PPQ, Star, CAC, Pedigree, Gem Mint, Pristine).
+- If the item is encapsulated in a third-party grading slab (PCGS, NGC, PMG, PCGS Banknote, CACG, ANACS, ICG, PSA, BGS, CGC, SGC, TAG, etc.), set "category" to "SLAB", populate "grading_service", "grade", "cert_number" (the slab certification/registry number), and "slab_designation" (e.g., First Strike, Early Releases, DCAM, UCAM, PL, DMPL, EPQ, PPQ, Star, CAC, Pedigree, Gem Mint, Pristine). PCGS labels print the coin spec and the certification number as spec/cert (for example 5875.64/53646429). Put only the digits after the slash in "cert_number".
 - For trading cards, Pokémon cards, Magic: The Gathering, Yu-Gi-Oh!, Lorcana, One Piece, or sports cards (Topps, Panini, Upper Deck, Bowman, etc.): set "category" to "CARD" (or "SLAB" if inside a PSA/BGS/CGC/SGC/TAG slab), default "metal_type" to "NONE" and "weight_value" to 0 for paper/cardstock, BUT if the card is an actual precious-metal card (solid gold/silver/copper metal card, minted metal collectible, stated troy weight or .999 fineness on the card/COA), set metal_type/weight/purity accordingly and keep category="CARD". Do not confuse finish names like "Gold Parallel" or "Gold Holofoil" with actual metal content. Populate "card_game" (e.g. "Pokémon", "Magic: The Gathering", "Basketball", "Baseball", "Football"), "set_name" (including insert/subset name like "Quest for the Crown"), "set_code", "card_number" (e.g. "4/102", "256", "QC-7"), "serial_number" (for numbered parallels like "0644/2026" or "15/99" on front or back), "rarity", "card_finish" (Holo, Reverse Holo, Full Art, Alt Art, Foil, Refractor, Gold Parallel, Rookie Card / RC, etc.), "card_edition" (1st Edition, Shadowless, Unlimited, etc.), "language", and "raw_condition" (NM, LP, MP, HP, DMG) if ungraded.
 - For paper currency (including slabbed banknotes) or serialized bars, put the note/bar serial number in "serial_number" (separate from the slab "cert_number").
 - For Goldbacks (Aurum/Goldback Inc. 24K .9999 gold foil voluntary currency notes across Utah, Nevada, New Hampshire, Wyoming, South Dakota, Florida, Oklahoma, Arizona, Idaho, California, etc.), NEVER confuse fractional Goldbacks with troy-ounce bullion: 1/4 = 0.00025 ozt (1/4,000), 1/2 = 0.0005 ozt (1/2,000), 1 = 0.001 ozt (1/1,000), 2 = 0.002 ozt (1/500), 5 = 0.005 ozt (1/200), 10 = 0.01 ozt (1/100), 25 = 0.025 ozt (1/40), 50 = 0.05 ozt (1/20), 100 = 0.1 ozt (1/10). Set category="PAPER", metal_type="GOLD", purity=0.9999, weight_unit="OZ_T", and read the exact year and serial number printed on the note.
@@ -134,6 +134,34 @@ def _extract_json_block(text: str) -> dict[str, Any]:
     return parsed
 
 
+_PCGS_SPEC_CERT_RE = re.compile(r"\d{3,7}\.\d{1,2}/(\d{7,10})")
+
+
+def _coerce_cert_number(raw_cert: str) -> str:
+    """Keep a cert that passes validation.
+
+    PCGS labels print the coin spec and the cert together (5875.64/53646429).
+    The slash fails cert validation, so the cert digits after the slash are kept.
+    """
+    text = (raw_cert or "").strip()
+    if not text:
+        return ""
+    from config.safe_http import validate_cert_number
+
+    candidates: list[str] = []
+    slash = _PCGS_SPEC_CERT_RE.search(text)
+    if slash:
+        candidates.append(slash.group(1))
+    if text not in candidates:
+        candidates.append(text)
+    for candidate in candidates:
+        try:
+            return validate_cert_number(candidate)
+        except ValueError:
+            continue
+    return ""
+
+
 def _normalize_candidate(raw: dict[str, Any], barcode_hint: str | None = None) -> dict[str, Any]:
     grading_service = str(raw.get("grading_service") or "NONE").upper()
     card_game = str(raw.get("card_game") or "").strip()
@@ -142,13 +170,9 @@ def _normalize_candidate(raw: dict[str, Any], barcode_hint: str | None = None) -
         or grading_service in {"PSA", "BGS", "CGC", "SGC", "TAG"}
         or bool(card_game)
     )
-    from config.safe_http import validate_cert_number
 
     raw_cert = str(raw.get("cert_number") or (barcode_hint or "")).strip()
-    try:
-        safe_cert = validate_cert_number(raw_cert) if raw_cert else ""
-    except ValueError:
-        safe_cert = ""
+    safe_cert = _coerce_cert_number(raw_cert)
 
     candidate = {
         "category": raw.get("category") or ("CARD" if is_card else "COIN"),

@@ -18,8 +18,16 @@ export type SubjectBox = {
 export type GuidedFrameSample = {
   /** Wall-clock ms; used for steadiness deltas. */
   timestampMs: number;
-  /** null / missing = empty frame (no subject). */
+  /**
+   * Physical lock box. Width and height share one unit so a circle stays
+   * round. Null when the frame has no subject.
+   */
   box: SubjectBox | null;
+  /**
+   * Same subject in preview fractions. Framing uses this box so a portrait
+   * phone does not treat a well-filled card as too small.
+   */
+  previewBox?: SubjectBox | null;
   /** 0–1 confidence that geometry matches the active shape mode. */
   shapeConfidence: number;
   /** Laplacian/variance-style sharpness, typically 0–1 after normalization. */
@@ -28,6 +36,16 @@ export type GuidedFrameSample = {
   luma: number;
   /** Fraction of subject clipped by specular highlight, 0–1. */
   glareFraction?: number;
+  /**
+   * The detector box was cut by the camera frame. Coin squaring must not
+   * hide that by pulling the box inward.
+   */
+  edgeClipped?: boolean;
+  /**
+   * Fingers reach the frame edge while the item stays centered, so the full
+   * photo would include the hand.
+   */
+  handInFrame?: boolean;
 };
 
 export type GuidedGateFlags = {
@@ -67,7 +85,7 @@ export const DEFAULT_GUIDED_LOCK_CONFIG: GuidedLockConfig = {
   lockReadyMs: 400,
   decayPerFail: 0.12,
   softFailTolerance: 2,
-  sharpnessMin: 0.22,
+  sharpnessMin: 0.4,
   lumaMin: 0.12,
   lumaMax: 0.92,
   glareMax: 0.55,
@@ -111,6 +129,38 @@ export function createInitialGuidedLockState(): GuidedLockState {
   };
 }
 
+function subjectNearFrameEdge(sample: GuidedFrameSample): boolean {
+  const box = sample.previewBox ?? sample.box;
+  if (!box) return false;
+  return subjectLeavesFrame(box, sample.edgeClipped === true);
+}
+
+/**
+ * A coin that fills the brackets can sit closer than 8% to the screen edge.
+ * Reject it when the box is actually cut off, or when its center is leaving
+ * the frame. That is the "almost off screen" case.
+ */
+export function subjectLeavesFrame(box: SubjectBox, edgeClipped = false): boolean {
+  const { cx, cy } = boxCenter(box);
+  const centerInFrame = cx >= 0.28 && cx <= 0.72 && cy >= 0.28 && cy <= 0.72;
+  const cutOff =
+    box.x <= 0.02 ||
+    box.y <= 0.02 ||
+    box.x + box.width >= 0.98 ||
+    box.y + box.height >= 0.98;
+  // edgeClipped means the detector saw the subject leaving the frame
+  // before any squaring pulled the box inward.
+  if (edgeClipped || cutOff) return true;
+  if (centerInFrame) return false;
+  const edgeInset = 0.08;
+  return (
+    box.x < edgeInset ||
+    box.y < edgeInset ||
+    box.x + box.width > 1 - edgeInset ||
+    box.y + box.height > 1 - edgeInset
+  );
+}
+
 function boxCenter(box: SubjectBox): { cx: number; cy: number } {
   return { cx: box.x + box.width / 2, cy: box.y + box.height / 2 };
 }
@@ -148,7 +198,8 @@ function shapeAspectOk(mode: ScanShapeMode, box: SubjectBox): boolean {
     case 'coin':
       return ratio >= 0.82;
     case 'card':
-      return portrait && ratio >= 0.58 && ratio <= 0.82;
+      // TCG ~0.71; taller Frack-style packs ~0.53 still count as cards.
+      return portrait && ratio >= 0.50 && ratio <= 0.82;
     case 'slab':
       return portrait && ratio >= 0.42 && ratio <= 0.9;
     case 'note':
@@ -180,21 +231,26 @@ export function evaluateGuidedGates(
   const shapeFit =
     sample.shapeConfidence >= config.shapeConfidenceMin && shapeAspectOk(mode, box);
 
-  const fill = box.width * box.height;
-  const { cx, cy } = boxCenter(box);
+  const frameBox = sample.previewBox ?? box;
+  const fill = frameBox.width * frameBox.height;
+  const { cx, cy } = boxCenter(frameBox);
+  const nearEdge = subjectLeavesFrame(frameBox, sample.edgeClipped === true);
   const framing =
+    !sample.handInFrame &&
+    !nearEdge &&
     fill >= config.fillMin &&
     fill <= config.fillMax &&
     cx >= 0.2 &&
     cx <= 0.8 &&
     cy >= 0.2 &&
-    cy <= 0.8 &&
-    box.x >= 0.02 &&
-    box.y >= 0.02 &&
-    box.x + box.width <= 0.98 &&
-    box.y + box.height <= 0.98;
+    cy <= 0.8;
 
-  const sharpness = sample.sharpness >= config.sharpnessMin;
+  // Downsampled luma sharpness under-scores smooth paper and glossy cards
+  // relative to coin rims. Soft-only optical zoom is coin-shaped only, so
+  // notes/cards must clear green at 1x without that boost.
+  const sharpnessFloor =
+    mode === 'note' ? Math.min(config.sharpnessMin, 0.28) : mode === 'card' ? Math.min(config.sharpnessMin, 0.32) : config.sharpnessMin;
+  const sharpness = sample.sharpness >= sharpnessFloor;
   const glare = sample.glareFraction ?? 0;
   const exposure =
     sample.luma >= config.lumaMin && sample.luma <= config.lumaMax && glare <= config.glareMax;
@@ -202,7 +258,8 @@ export function evaluateGuidedGates(
   let steadiness = true;
   if (previousBox) {
     const prev = boxCenter(previousBox);
-    const delta = Math.hypot(cx - prev.cx, cy - prev.cy);
+    const current = boxCenter(box);
+    const delta = Math.hypot(current.cx - prev.cx, current.cy - prev.cy);
     const iou = boxIoU(previousBox, box);
     steadiness = delta <= config.maxCenterDelta && iou >= config.minIoU;
   }
@@ -229,10 +286,19 @@ function guidanceFor(
   suggestTorch: boolean
 ): string {
   if (!gates.presence) return 'Center the item in the frame';
+  if (sample.handInFrame) return 'Move your fingers out of the frame';
   if (suggestTorch) return 'Too dark — enable torch';
+  if (sample.edgeClipped || subjectNearFrameEdge(sample)) {
+    return 'Keep the whole item inside the frame';
+  }
   if (!gates.shapeFit) return 'Reframe the item in the guide';
   if (!gates.framing) return 'Move closer or center the item';
-  if (!gates.sharpness) return 'Hold steady — image is soft';
+  if (!gates.sharpness) {
+    const box = sample.previewBox ?? sample.box;
+    const fill = box ? box.width * box.height : 0;
+    if (fill >= 0.32) return 'Move back — the item is too close';
+    return 'Hold steady — image is soft';
+  }
   if (!gates.exposure) return 'Reduce glare or adjust lighting';
   if (!gates.steadiness) return 'Hold steady';
   if (lockReady) {

@@ -1,6 +1,7 @@
 import {
   advanceGuidedLock,
   createInitialGuidedLockState,
+  evaluateGuidedGates,
   preferOuterCardBox,
   type GuidedLockState,
 } from '../../assist/guidedLock';
@@ -20,6 +21,45 @@ function feed(
 }
 
 describe('guidedLock', () => {
+  it('locks a mildly soft note that would fail the coin sharpness floor', () => {
+    const note = lockReadySample('note', { sharpness: 0.30 });
+    const gates = evaluateGuidedGates(note, 'note', null);
+    expect(gates.sharpness).toBe(true);
+    const state = feed(createInitialGuidedLockState(), 6, () => note, 'note');
+    expect(state.lockReady || state.completed).toBe(true);
+  });
+
+  it('still rejects a blurry note below the note sharpness floor', () => {
+    const note = lockReadySample('note', { sharpness: 0.18 });
+    const gates = evaluateGuidedGates(note, 'note', null);
+    expect(gates.sharpness).toBe(false);
+  });
+
+  it('locks a mildly soft card that would fail the coin sharpness floor', () => {
+    const card = lockReadySample('card', { sharpness: 0.33 });
+    const gates = evaluateGuidedGates(card, 'card', null);
+    expect(gates.sharpness).toBe(true);
+    const state = feed(createInitialGuidedLockState(), 6, () => card, 'card');
+    expect(state.lockReady || state.completed).toBe(true);
+  });
+
+  it('tells the user to move back when a soft coin already fills the frame', () => {
+    const close = lockReadySample('coin', {
+      box: { x: 0.2, y: 0.2, width: 0.6, height: 0.6 },
+      sharpness: 0.2,
+    });
+    const state = advanceGuidedLock(createInitialGuidedLockState(), close, 'coin');
+    expect(state.completed).toBe(false);
+    expect(state.guidance).toMatch(/move back/i);
+  });
+
+  it('keeps a smaller soft coin on the hold-steady prompt', () => {
+    const soft = lockReadySample('coin', { sharpness: 0.2 });
+    const state = advanceGuidedLock(createInitialGuidedLockState(), soft, 'coin');
+    expect(state.completed).toBe(false);
+    expect(state.guidance).toMatch(/soft/i);
+  });
+
   it('never completes on empty frames', () => {
     let state = createInitialGuidedLockState();
     for (let i = 0; i < 50; i += 1) {
@@ -119,5 +159,47 @@ describe('guidedLock', () => {
     expect(state.gates.shapeFit).toBe(false);
     expect(state.guidance.toLowerCase()).toContain('reframe');
     expect(state.guidance.toLowerCase()).not.toMatch(/switch.*mode|shape mode/);
+  });
+
+  it('refuses to lock when the subject is cut by the frame', () => {
+    const sample = lockReadySample('coin', {
+      edgeClipped: true,
+      previewBox: { x: 0.22, y: 0.22, width: 0.5, height: 0.5 },
+    });
+    const state = advanceGuidedLock(createInitialGuidedLockState(), sample, 'coin');
+    expect(state.gates.framing).toBe(false);
+    expect(state.completed).toBe(false);
+    expect(state.guidance).toMatch(/inside the frame/i);
+  });
+
+  it('locks a large centered coin that fills the brackets', () => {
+    const sample = lockReadySample('coin', {
+      box: { x: 0.06, y: 0.22, width: 0.88, height: 0.5 },
+      previewBox: { x: 0.06, y: 0.22, width: 0.88, height: 0.5 },
+    });
+    expect(evaluateGuidedGates(sample, 'coin', null).framing).toBe(true);
+  });
+
+  it('refuses a subject sitting on the screen edge', () => {
+    const sample = lockReadySample('coin', {
+      box: { x: 0.01, y: 0.28, width: 0.44, height: 0.44 },
+      previewBox: { x: 0.01, y: 0.28, width: 0.44, height: 0.44 },
+    });
+    const gates = evaluateGuidedGates(sample, 'coin', null);
+    expect(gates.framing).toBe(false);
+  });
+
+  it('uses the preview box for fill so a portrait card is not marked too small', () => {
+    const sample = {
+      timestampMs: 1,
+      box: { x: 0.22, y: 0.2, width: 0.34, height: 0.46 },
+      previewBox: { x: 0.2, y: 0.18, width: 0.46, height: 0.62 },
+      shapeConfidence: 0.9,
+      sharpness: 0.7,
+      luma: 0.45,
+      glareFraction: 0.05,
+    };
+    expect(evaluateGuidedGates(sample, 'card', null).framing).toBe(true);
+    expect(evaluateGuidedGates({ ...sample, previewBox: null }, 'card', null).framing).toBe(false);
   });
 });

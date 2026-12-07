@@ -67,8 +67,9 @@ if (!self.define) {
     });
   };
 }
-define(['./workbox-7e5eb42b'], (function (workbox) { 'use strict';
+define(['./workbox-8d0d8005'], (function (workbox) { 'use strict';
 
+  importScripts("/sw-push.js");
   self.skipWaiting();
   workbox.clientsClaim();
   /**
@@ -81,11 +82,53 @@ define(['./workbox-7e5eb42b'], (function (workbox) { 'use strict';
     "revision": "3ca0b8505b4bec776b69afdba2768812"
   }, {
     "url": "index.html",
-    "revision": "0.d8a12rpa9jc"
+    "revision": "0.e5gqbpa9tv"
   }], {});
   workbox.cleanupOutdatedCaches();
   workbox.registerRoute(new workbox.NavigationRoute(workbox.createHandlerBoundToURL("index.html"), {
-    allowlist: [/^\/$/]
+    allowlist: [/^\/$/],
+    denylist: [/^\/api\//, /^\/super-admin\//, /^\/media\//, /^\/robots\.txt$/, /^\/sitemap\.xml$/, /^\/\.well-known\//]
   }));
+  workbox.registerRoute(({
+    url
+  }) => url.pathname.startsWith("/api/v1/catalog/items") || url.pathname.startsWith("/api/v1/valuation"), new workbox.NetworkFirst({
+    "cacheName": "api-items-valuation-cache",
+    "networkTimeoutSeconds": 4,
+    plugins: [new workbox.ExpirationPlugin({
+      maxEntries: 200,
+      maxAgeSeconds: 604800
+    }), new workbox.CacheableResponsePlugin({
+      statuses: [200]
+    }), {
+      cacheKeyWillBeUsed: async ({
+        request
+      }) => {
+        const ws = request.headers.get("X-Workspace-Id") || "default";
+        const auth = request.headers.get("Authorization") || "";
+        let userKey = "anon";
+        if (auth) {
+          if (typeof crypto !== "undefined" && crypto.subtle) {
+            const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(auth));
+            userKey = Array.from(new Uint8Array(digest.slice(0, 8))).map(b => b.toString(16).padStart(2, "0")).join("");
+          } else {
+            userKey = `tok_${auth.slice(-12)}`;
+          }
+        }
+        const sep = request.url.includes("?") ? "&" : "?";
+        return `${request.url}${sep}__uk=${encodeURIComponent(userKey)}&__ws=${encodeURIComponent(ws)}`;
+      }
+    }]
+  }), 'GET');
+  workbox.registerRoute(({
+    url
+  }) => url.pathname.startsWith("/media/"), new workbox.CacheFirst({
+    "cacheName": "item-media-cache",
+    plugins: [new workbox.ExpirationPlugin({
+      maxEntries: 300,
+      maxAgeSeconds: 3600
+    }), new workbox.CacheableResponsePlugin({
+      statuses: [200]
+    })]
+  }), 'GET');
 
 }));

@@ -45,6 +45,8 @@ export interface FrameMetricsResult {
   detectedShape: DetectedShape;
   quality: FrameQuality;
   recommendedZoom: number;
+  /** A hand or finger reaches in from the frame edge beside the item. */
+  handInFrame: boolean;
 }
 
 const GLARE_LUMA_THRESHOLD = 246;
@@ -102,6 +104,36 @@ interface Component2D {
   touchesBorder: boolean;
 }
 
+/** A wide or tall band stuck to the frame edge is a wall, cable, or table lip. */
+function isEdgeSliver(c: Component2D, width: number, height: number): boolean {
+  const w = (c.maxX - c.minX + 1) / width;
+  const h = (c.maxY - c.minY + 1) / height;
+  const touchesTop = c.minY <= 1;
+  const touchesBottom = c.maxY >= height - 2;
+  const touchesLeft = c.minX <= 1;
+  const touchesRight = c.maxX >= width - 2;
+  if ((touchesTop || touchesBottom) && h <= 0.16 && w >= 0.4) return true;
+  if ((touchesLeft || touchesRight) && w <= 0.16 && h >= 0.4) return true;
+  return false;
+}
+
+/** A narrow reach in from the frame edge. A bill or card is too wide to be a finger. */
+function isFingerReach(c: Component2D, width: number, height: number): boolean {
+  if (!c.touchesBorder || isEdgeSliver(c, width, height)) return false;
+  const w = (c.maxX - c.minX + 1) / width;
+  const h = (c.maxY - c.minY + 1) / height;
+  const fromTop = c.minY <= 1;
+  const fromBottom = c.maxY >= height - 2;
+  const fromLeft = c.minX <= 1;
+  const fromRight = c.maxX >= width - 2;
+  // Fingers stop short of mid-frame. Power cords and desk edges often run farther.
+  if (fromTop && w <= 0.28 && h >= 0.12 && c.maxY / height <= 0.45) return true;
+  if (fromBottom && w <= 0.28 && h >= 0.12 && c.minY / height >= 0.55) return true;
+  if (fromLeft && h <= 0.28 && w >= 0.12 && w <= 0.40 && c.maxX / width <= 0.45) return true;
+  if (fromRight && h <= 0.28 && w >= 0.12 && w <= 0.40 && c.minX / width >= 0.55) return true;
+  return false;
+}
+
 function labelComponents2D(mask: Uint8Array, w: number, h: number, borderMargin: number): Component2D[] {
   const seen = new Uint8Array(w * h);
   const queue = new Int32Array(w * h);
@@ -155,6 +187,115 @@ function labelComponents2D(mask: Uint8Array, w: number, h: number, borderMargin:
 }
 
 /**
+ * A coin in a square flip is a dark disk inside a bright near-square holder.
+ * The holder otherwise measures as a slab and the lock never accepts it.
+ */
+function innerDarkDisk(
+  luma: Float32Array,
+  width: number,
+  height: number,
+  minCol: number,
+  maxCol: number,
+  minRow: number,
+  maxRow: number,
+): { minCol: number; maxCol: number; minRow: number; maxRow: number } | null {
+  const boxW = maxCol - minCol + 1;
+  const boxH = maxRow - minRow + 1;
+  if (boxW < 12 || boxH < 12) return null;
+  const samples: number[] = [];
+  for (let row = minRow; row <= maxRow; row++) {
+    for (let col = minCol; col <= maxCol; col++) samples.push(luma[row * width + col]);
+  }
+  samples.sort((a, b) => a - b);
+  const holder = samples[Math.floor(samples.length * 0.75)];
+  const cut = holder - 28;
+  if (!(cut > 20)) return null;
+
+  const mask = new Uint8Array(width * height);
+  for (let row = minRow; row <= maxRow; row++) {
+    for (let col = minCol; col <= maxCol; col++) {
+      if (luma[row * width + col] <= cut) mask[row * width + col] = 1;
+    }
+  }
+  const inset = Math.max(2, Math.floor(Math.min(boxW, boxH) * 0.08));
+  const boxArea = boxW * boxH;
+  const comps = labelComponents2D(mask, width, height, 0).filter((c) => {
+    if (c.area < boxArea * 0.1 || c.area > boxArea * 0.62) return false;
+    if (c.minX < minCol + inset || c.maxX > maxCol - inset) return false;
+    if (c.minY < minRow + inset || c.maxY > maxRow - inset) return false;
+    const dw = c.maxX - c.minX + 1;
+    const dh = c.maxY - c.minY + 1;
+    return Math.min(dw, dh) / Math.max(dw, dh) >= 0.72;
+  });
+  if (!comps.length) return null;
+  comps.sort((a, b) => b.area - a.area);
+  const best = comps[0];
+  return { minCol: best.minX, maxCol: best.maxX, minRow: best.minY, maxRow: best.maxY };
+}
+
+/**
+ * When the first mask swallows a lit tabletop, keep the brighter compact core.
+ * A trading card on a dark mat is much brighter than the glare around it.
+ */
+function brightCoreBounds(
+  luma: Float32Array,
+  width: number,
+  height: number,
+  bgLuma: number,
+): { minCol: number; maxCol: number; minRow: number; maxRow: number; areaRatio: number; mask: Uint8Array } | null {
+  const values: number[] = [];
+  for (let i = 0; i < luma.length; i++) values.push(luma[i]);
+  const brightP90 = sortedPercentile(values, 0.9);
+  const cut = bgLuma + 0.55 * (brightP90 - bgLuma);
+  if (!(cut > bgLuma + 24)) return null;
+
+  const mask = new Uint8Array(width * height);
+  let count = 0;
+  for (let row = 1; row < height - 1; row++) {
+    for (let col = 1; col < width - 1; col++) {
+      const p = row * width + col;
+      if (luma[p] < cut) continue;
+      let neighbors = 0;
+      for (let dr = -1; dr <= 1; dr++) {
+        for (let dc = -1; dc <= 1; dc++) {
+          if (dr === 0 && dc === 0) continue;
+          if (luma[(row + dr) * width + (col + dc)] >= cut) neighbors++;
+        }
+      }
+      if (neighbors >= 2) {
+        mask[p] = 1;
+        count++;
+      }
+    }
+  }
+  const interior = Math.max(1, (width - 2) * (height - 2));
+  if (count < interior * 0.03) return null;
+
+  const filled = fillHoles2D(mask, width, height);
+  const borderMargin = Math.max(1, Math.floor(Math.min(width, height) * 0.03));
+  const comps = labelComponents2D(filled, width, height, borderMargin).filter(
+    (c) =>
+      c.area >= interior * 0.03 &&
+      c.area <= interior * 0.55 &&
+      c.maxX > c.minX &&
+      c.maxY > c.minY,
+  );
+  if (!comps.length) return null;
+  comps.sort((a, b) => b.area - a.area);
+  const best = comps[0];
+  const normW = (best.maxX - best.minX + 1) / width;
+  const normH = (best.maxY - best.minY + 1) / height;
+  return {
+    minCol: best.minX,
+    maxCol: best.maxX,
+    minRow: best.minY,
+    maxRow: best.maxY,
+    areaRatio: normW * normH,
+    mask: filled,
+  };
+}
+
+/**
  * Detect the primary foreground subject bounding box and classify its geometry
  * ('coin' | 'card' | 'slab' | 'note') using border-background color/luma modeling,
  * morphological hole-filling, 2D connected-component grouping, and center weighting.
@@ -165,6 +306,7 @@ export function detectSubjectBox(
   height: number,
   rgbaData?: Uint8ClampedArray | null,
   viewfinderAspect = DEFAULT_VIEWFINDER_ASPECT,
+  hand?: { inFrame: boolean },
 ): SubjectBox | null {
   if (width < 12 || height < 12 || luma.length < width * height) {
     return null;
@@ -300,9 +442,12 @@ export function detectSubjectBox(
     return null;
   }
 
-  // Reject or heavily penalize components touching outer borders (hands/shadows)
-  const interiorComps = validComps.filter((c) => !c.touchesBorder);
-  const candidates = interiorComps.length > 0 ? interiorComps : validComps;
+  // A thin band on the frame edge is not the collectible. Drop it even when it
+  // is the only bright region, so the lock does not chase a wall or cable.
+  const bodyComps = validComps.filter((c) => !isEdgeSliver(c, width, height));
+  if (!bodyComps.length) return null;
+  const interiorComps = bodyComps.filter((c) => !c.touchesBorder);
+  const candidates = interiorComps.length > 0 ? interiorComps : bodyComps;
 
   let bestComp: Component2D | null = null;
   let bestScore = -1;
@@ -318,6 +463,13 @@ export function detectSubjectBox(
       bestScore = score;
       bestComp = c;
     }
+  }
+
+  if (hand) {
+    const fingerArea = Math.floor(interiorPixels * 0.02);
+    hand.inFrame = bodyComps.some(
+      (c) => c !== bestComp && c.area >= fingerArea && isFingerReach(c, width, height),
+    );
   }
 
   if (!bestComp || bestComp.maxX <= bestComp.minX || bestComp.maxY <= bestComp.minY) {
@@ -353,10 +505,50 @@ export function detectSubjectBox(
     }
   }
 
-  const boxW = maxCol - minCol + 1;
-  const boxH = maxRow - minRow + 1;
-  const x = minCol / width;
-  const y = minRow / height;
+  let minBoundCol = minCol;
+  let maxBoundCol = maxCol;
+  let minBoundRow = minRow;
+  let maxBoundRow = maxRow;
+  let salience = filled;
+  const looseArea =
+    ((maxCol - minCol + 1) / width) * ((maxRow - minRow + 1) / height);
+  // A card that fills under half the frame still grows a dim halo. That halo
+  // is tall enough to leave the card aspect band and get labeled a slab.
+  // A large lit mat (over half the frame) may hide a much smaller core.
+  // A smaller subject only tightens when the core is most of the loose box,
+  // so a slab's inner label is left alone.
+  if (looseArea >= 0.18) {
+    const tightened = brightCoreBounds(luma, width, height, bgLuma);
+    const coreIsMostOfBox =
+      tightened != null && tightened.areaRatio >= looseArea * 0.58;
+    const looseTouchesFrame =
+      minCol <= 1 || minRow <= 1 || maxCol >= width - 2 || maxRow >= height - 2;
+    const coreCentered =
+      tightened != null &&
+      (tightened.minCol + tightened.maxCol) / 2 / width >= 0.3 &&
+      (tightened.minCol + tightened.maxCol) / 2 / width <= 0.7 &&
+      (tightened.minRow + tightened.maxRow) / 2 / height >= 0.3 &&
+      (tightened.minRow + tightened.maxRow) / 2 / height <= 0.7;
+    // A blurry coin's box can run to the frame edge. Keep the bright centered
+    // core so the lock follows the coin instead of that edge.
+    if (
+      tightened &&
+      tightened.areaRatio < looseArea * 0.85 &&
+      tightened.areaRatio >= 0.04 &&
+      (looseArea > 0.5 || coreIsMostOfBox || (looseTouchesFrame && coreCentered))
+    ) {
+      minBoundCol = tightened.minCol;
+      maxBoundCol = tightened.maxCol;
+      minBoundRow = tightened.minRow;
+      maxBoundRow = tightened.maxRow;
+      salience = tightened.mask;
+    }
+  }
+
+  const boxW = maxBoundCol - minBoundCol + 1;
+  const boxH = maxBoundRow - minBoundRow + 1;
+  const x = minBoundCol / width;
+  const y = minBoundRow / height;
   const normW = boxW / width;
   const normH = boxH / height;
   const centerX = x + normW / 2;
@@ -367,15 +559,15 @@ export function detectSubjectBox(
   // Evaluate corner fill vs inscribed ellipse to distinguish round coins from square cards/slabs
   const halfW = Math.max(1, boxW / 2);
   const halfH = Math.max(1, boxH / 2);
-  const midC = (minCol + maxCol) / 2;
-  const midR = (minRow + maxRow) / 2;
+  const midC = (minBoundCol + maxBoundCol) / 2;
+  const midR = (minBoundRow + maxBoundRow) / 2;
   let cornerPixels = 0;
   let cornerFg = 0;
   let boxFg = 0;
 
-  for (let r = minRow; r <= maxRow; r++) {
-    for (let c = minCol; c <= maxCol; c++) {
-      const isFg = filled[r * width + c] === 1;
+  for (let r = minBoundRow; r <= maxBoundRow; r++) {
+    for (let c = minBoundCol; c <= maxBoundCol; c++) {
+      const isFg = salience[r * width + c] === 1;
       if (isFg) boxFg++;
       const nx = (c - midC) / halfW;
       const ny = (r - midR) / halfH;
@@ -393,11 +585,11 @@ export function detectSubjectBox(
   if (physicalAspect >= 1.58 || physicalAspect <= 0.48) {
     shape = 'note';
   } else if (
-    (physicalAspect >= 0.64 && physicalAspect <= 0.79) ||
-    (physicalAspect >= 1.27 && physicalAspect <= 1.56)
+    (physicalAspect >= 0.6 && physicalAspect <= 0.84) ||
+    (physicalAspect >= 1.19 && physicalAspect <= 1.56)
   ) {
     shape = 'card';
-  } else if (physicalAspect < 0.80 || physicalAspect > 1.25) {
+  } else if (physicalAspect < 0.8 || physicalAspect > 1.25) {
     shape = 'slab';
   } else if (boxW >= 18 && boxH >= 18 && cornerFillRatio > 0.68) {
     shape = 'slab';
@@ -407,16 +599,47 @@ export function detectSubjectBox(
 
   const confidence = Math.min(1, Math.max(0.25, boxFillRatio * 1.15));
 
+  let shapeOut = shape;
+  let boundMinCol = minBoundCol;
+  let boundMaxCol = maxBoundCol;
+  let boundMinRow = minBoundRow;
+  let boundMaxRow = maxBoundRow;
+  if (shape === 'slab' && physicalAspect >= 0.88 && physicalAspect <= 1.14) {
+    const disk = innerDarkDisk(
+      luma,
+      width,
+      height,
+      minBoundCol,
+      maxBoundCol,
+      minBoundRow,
+      maxBoundRow,
+    );
+    if (disk) {
+      boundMinCol = disk.minCol;
+      boundMaxCol = disk.maxCol;
+      boundMinRow = disk.minRow;
+      boundMaxRow = disk.maxRow;
+      shapeOut = 'coin';
+    }
+  }
+
+  const outW = boundMaxCol - boundMinCol + 1;
+  const outH = boundMaxRow - boundMinRow + 1;
+  const outX = boundMinCol / width;
+  const outY = boundMinRow / height;
+  const outNormW = outW / width;
+  const outNormH = outH / height;
+
   return {
-    x,
-    y,
-    width: normW,
-    height: normH,
-    centerX,
-    centerY,
-    areaRatio,
-    physicalAspect,
-    shape,
+    x: outX,
+    y: outY,
+    width: outNormW,
+    height: outNormH,
+    centerX: outX + outNormW / 2,
+    centerY: outY + outNormH / 2,
+    areaRatio: outNormW * outNormH,
+    physicalAspect: (outNormW * viewfinderAspect) / Math.max(0.01, outNormH),
+    shape: shapeOut,
     confidence,
   };
 }
@@ -489,12 +712,29 @@ export function computeSharpnessScore(
   luma: Float32Array,
   width: number,
   height: number,
+  region?: { x: number; y: number; width: number; height: number } | null,
 ): number {
   if (width < 3 || height < 3) return 0;
+  let x0 = 1;
+  let y0 = 1;
+  let x1 = width - 1;
+  let y1 = height - 1;
+  if (region && region.width > 0.04 && region.height > 0.04) {
+    x0 = Math.max(1, Math.floor(region.x * width));
+    y0 = Math.max(1, Math.floor(region.y * height));
+    x1 = Math.min(width - 1, Math.ceil((region.x + region.width) * width));
+    y1 = Math.min(height - 1, Math.ceil((region.y + region.height) * height));
+    if (x1 - x0 < 3 || y1 - y0 < 3) {
+      x0 = 1;
+      y0 = 1;
+      x1 = width - 1;
+      y1 = height - 1;
+    }
+  }
   let edgeSum = 0;
   let edgeCount = 0;
-  for (let row = 1; row < height - 1; row++) {
-    for (let col = 1; col < width - 1; col++) {
+  for (let row = y0; row < y1; row++) {
+    for (let col = x0; col < x1; col++) {
       const p = row * width + col;
       const gx = Math.max(Math.abs(luma[p + 1] - luma[p - 1]), Math.abs(luma[p + 1] - luma[p]));
       const gy = Math.max(
@@ -520,6 +760,7 @@ export function evaluateFrameMetrics(
   currentZoom: number,
   rgbaData?: Uint8ClampedArray | null,
   prevSubjectBox?: SubjectBox | null,
+  viewfinderAspect = DEFAULT_VIEWFINDER_ASPECT,
 ): FrameMetricsResult {
   const totalPixels = width * height;
   let sumLuma = 0;
@@ -538,7 +779,8 @@ export function evaluateFrameMetrics(
       ? sumDiff / totalPixels
       : Number.POSITIVE_INFINITY;
 
-  const rawSubjectBox = detectSubjectBox(luma, width, height, rgbaData);
+  const hand = { inFrame: false };
+  const rawSubjectBox = detectSubjectBox(luma, width, height, rgbaData, viewfinderAspect, hand);
   const subjectBox = smoothSubjectBox(prevSubjectBox ?? null, rawSubjectBox);
   const hasSubject = subjectBox !== null;
   const framingState = evaluateFramingState(subjectBox);
@@ -669,6 +911,7 @@ export function evaluateFrameMetrics(
     detectedShape,
     quality,
     recommendedZoom,
+    handInFrame: hand.inFrame,
   };
 }
 

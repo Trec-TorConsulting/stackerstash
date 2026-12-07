@@ -5,6 +5,8 @@ import {
   Briefcase,
   Camera,
   Check,
+  ChevronDown,
+  ClipboardList,
   Coins,
   Eye,
   EyeOff,
@@ -19,12 +21,13 @@ import {
   Shield,
   ShieldCheck,
   ShoppingCart,
-  ClipboardList,
   TrendingDown,
   Users,
   X,
+  type LucideIcon,
 } from "lucide-react";
-import { NavLink, Outlet } from "react-router-dom";
+import { useEffect, useMemo, useState } from "react";
+import { NavLink, Outlet, useLocation } from "react-router-dom";
 import {
   api,
   canEditWorkspace,
@@ -44,23 +47,294 @@ interface LayoutProps {
   onSwitchWorkspace?: (workspaceId: string) => Promise<void> | void;
 }
 
-const BASE_NAV_ITEMS = [
-  { to: "/", label: "Dashboard", icon: LayoutDashboard },
-  { to: "/collection", label: "Vault", icon: Coins },
-  { to: "/scan", label: "Scan / Add", icon: Camera, requiresEdit: true },
-  { to: "/containers", label: "Containers", icon: FolderTree },
-  { to: "/settings", label: "Settings", icon: Settings },
-  { to: "/alerts", label: "Alerts", icon: Bell },
-  { to: "/deals", label: "Deal Finder", icon: TrendingDown },
-  { to: "/submissions", label: "Submissions", icon: ClipboardList },
-  { to: "/group-grading", label: "Group Grading", icon: Users },
-  { to: "/insurance", label: "Insurance", icon: Shield },
-  { to: "/emergency", label: "Emergency", icon: KeyRound },
-  { to: "/verification", label: "Verify Lab", icon: Mic },
-  { to: "/tax", label: "Tax Center", icon: Receipt },
-  { to: "/albums", label: "Albums", icon: BookOpen },
-  { to: "/wantlist", label: "Want-List", icon: Heart },
+const SIDEBAR_COLLAPSED_KEY = "stackers.sidebar.collapsed";
+
+/** Secondary groups start closed so the sidebar opens on daily work, not every tool. */
+const DEFAULT_COLLAPSED_SECTIONS = ["sets", "market", "grading", "estate"];
+
+/** Bottom bar stays on the five everyday destinations. Alerts fills the fifth slot for view-only vaults. */
+const MOBILE_NAV_ORDER = ["/", "/collection", "/scan", "/containers", "/settings", "/alerts"];
+
+interface NavItem {
+  to: string;
+  label: string;
+  icon: LucideIcon;
+  requiresEdit?: boolean;
+  requiresDealer?: boolean;
+  requiresAdmin?: boolean;
+}
+
+interface NavSection {
+  id: string;
+  label: string;
+  items: NavItem[];
+}
+
+const NAV_SECTIONS: NavSection[] = [
+  {
+    id: "collection",
+    label: "Collection",
+    items: [
+      { to: "/", label: "Dashboard", icon: LayoutDashboard },
+      { to: "/collection", label: "Vault", icon: Coins },
+      { to: "/scan", label: "Scan / Add", icon: Camera, requiresEdit: true },
+      { to: "/containers", label: "Containers", icon: FolderTree },
+    ],
+  },
+  {
+    id: "sets",
+    label: "Sets",
+    items: [
+      { to: "/albums", label: "Albums", icon: BookOpen },
+      { to: "/wantlist", label: "Want-List", icon: Heart },
+    ],
+  },
+  {
+    id: "market",
+    label: "Market",
+    items: [
+      { to: "/alerts", label: "Alerts", icon: Bell },
+      { to: "/deals", label: "Deal Finder", icon: TrendingDown },
+    ],
+  },
+  {
+    id: "grading",
+    label: "Grading",
+    items: [
+      { to: "/submissions", label: "Submissions", icon: ClipboardList },
+      { to: "/group-grading", label: "Group Grading", icon: Users },
+      { to: "/verification", label: "Verify Lab", icon: Mic },
+    ],
+  },
+  {
+    id: "estate",
+    label: "Tax & Estate",
+    items: [
+      { to: "/tax", label: "Tax Center", icon: Receipt },
+      { to: "/insurance", label: "Insurance", icon: Shield },
+      { to: "/emergency", label: "Emergency", icon: KeyRound },
+    ],
+  },
+  {
+    id: "dealer",
+    label: "Dealer",
+    items: [
+      { to: "/dealer", label: "Dealer Desk", icon: Briefcase, requiresDealer: true },
+      { to: "/pos", label: "POS", icon: ShoppingCart, requiresDealer: true },
+    ],
+  },
+  {
+    id: "account",
+    label: "Account",
+    items: [
+      { to: "/settings", label: "Settings", icon: Settings },
+      { to: "/admin", label: "Admin", icon: ShieldCheck, requiresAdmin: true },
+    ],
+  },
 ];
+
+function readCollapsedSections(): Set<string> {
+  try {
+    const raw = localStorage.getItem(SIDEBAR_COLLAPSED_KEY);
+    if (raw == null) return new Set(DEFAULT_COLLAPSED_SECTIONS);
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return new Set(DEFAULT_COLLAPSED_SECTIONS);
+    return new Set(parsed.filter((id): id is string => typeof id === "string"));
+  } catch {
+    return new Set(DEFAULT_COLLAPSED_SECTIONS);
+  }
+}
+
+function isNavItemActive(pathname: string, to: string): boolean {
+  if (to === "/") return pathname === "/";
+  if (to === "/containers") {
+    return pathname === "/containers" || pathname.startsWith("/container/");
+  }
+  return pathname === to || pathname.startsWith(`${to}/`);
+}
+
+function useCollapsedSections(activeSectionId: string | null) {
+  const [collapsed, setCollapsed] = useState<Set<string>>(() => {
+    const initial = readCollapsedSections();
+    if (activeSectionId) initial.delete(activeSectionId);
+    return initial;
+  });
+
+  useEffect(() => {
+    if (!activeSectionId) return;
+    setCollapsed((prev) => {
+      if (!prev.has(activeSectionId)) return prev;
+      const next = new Set(prev);
+      next.delete(activeSectionId);
+      return next;
+    });
+  }, [activeSectionId]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(SIDEBAR_COLLAPSED_KEY, JSON.stringify([...collapsed]));
+    } catch {
+      /* Private browsing can reject storage writes. The menu still works for this visit. */
+    }
+  }, [collapsed]);
+
+  function toggle(id: string) {
+    setCollapsed((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
+
+  return { isOpen: (id: string) => !collapsed.has(id), toggle };
+}
+
+function useVisibleSections(user: AuthUser) {
+  const canEdit = canEditWorkspace(user.workspace);
+  const dealer = Boolean(user.plan?.dealer_suite);
+  const admin = Boolean(user.is_staff || user.is_superuser);
+
+  return useMemo(
+    () =>
+      NAV_SECTIONS.map((section) => ({
+        ...section,
+        items: section.items.filter((item) => {
+          if (item.requiresEdit && !canEdit) return false;
+          if (item.requiresDealer && !dealer) return false;
+          if (item.requiresAdmin && !admin) return false;
+          return true;
+        }),
+      })).filter((section) => section.items.length > 0),
+    [canEdit, dealer, admin],
+  );
+}
+
+function navLinkClass(isActive: boolean) {
+  return [
+    "group flex items-center gap-2.5 rounded-lg py-[7px] pl-7 pr-2.5 text-[13px] font-medium transition-colors",
+    isActive
+      ? "bg-amber-500/15 text-amber-100 ring-1 ring-inset ring-amber-500/30"
+      : "text-slate-400 hover:bg-slate-800/80 hover:text-slate-100",
+  ].join(" ");
+}
+
+function SidebarNav({ sections }: { sections: NavSection[] }) {
+  const location = useLocation();
+  const activeSectionId =
+    sections.find((section) =>
+      section.items.some((item) => isNavItemActive(location.pathname, item.to)),
+    )?.id ?? null;
+  const { isOpen, toggle } = useCollapsedSections(activeSectionId);
+
+  return (
+    <nav aria-label="Primary navigation" className="min-h-0 flex-1 overflow-y-auto px-3 pb-4">
+      <div className="space-y-3">
+        {sections.map((section) => {
+          const open = isOpen(section.id);
+          const buttonId = `nav-section-${section.id}-label`;
+          const panelId = `nav-section-${section.id}`;
+          const containsActive = section.id === activeSectionId;
+          return (
+            <div key={section.id}>
+              <button
+                id={buttonId}
+                type="button"
+                aria-expanded={open}
+                aria-controls={panelId}
+                onClick={() => toggle(section.id)}
+                className={`flex w-full cursor-pointer items-center gap-1.5 rounded-md px-1.5 py-1.5 text-left text-xs font-semibold transition-colors ${
+                  containsActive
+                    ? "text-amber-200/90 hover:bg-slate-800/60"
+                    : "text-slate-500 hover:bg-slate-800/50 hover:text-slate-300"
+                }`}
+              >
+                <ChevronDown
+                  className={`h-3.5 w-3.5 shrink-0 transition-transform ${open ? "" : "-rotate-90"}`}
+                  aria-hidden="true"
+                />
+                <span className="min-w-0 flex-1 truncate">{section.label}</span>
+                {containsActive && !open && (
+                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400" aria-hidden="true" />
+                )}
+                {containsActive && !open && <span className="sr-only">, current page</span>}
+              </button>
+              <div id={panelId} role="group" aria-labelledby={buttonId} hidden={!open} className="mt-0.5 space-y-0.5">
+                {section.items.map((item) => {
+                  const Icon = item.icon;
+                  const aliasActive =
+                    item.to === "/containers" && location.pathname.startsWith("/container/");
+                  return (
+                    <NavLink
+                      key={item.to}
+                      to={item.to}
+                      end={item.to === "/"}
+                      className={({ isActive }) => navLinkClass(isActive || aliasActive)}
+                    >
+                      {({ isActive }) => (
+                        <>
+                          <Icon
+                            className={`h-4 w-4 shrink-0 ${
+                              isActive || aliasActive
+                                ? "text-amber-300"
+                                : "text-slate-500 group-hover:text-slate-300"
+                            }`}
+                            aria-hidden="true"
+                          />
+                          <span className="truncate">{item.label}</span>
+                        </>
+                      )}
+                    </NavLink>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </nav>
+  );
+}
+
+function userInitials(user: AuthUser) {
+  const source = user.display_name?.trim() || user.email;
+  const parts = source.split(/[\s@._-]+/).filter(Boolean);
+  const letters = `${parts[0]?.[0] ?? ""}${parts[1]?.[0] ?? ""}`;
+  return (letters || "?").toUpperCase();
+}
+
+function AccountFooter({ user, onLogout }: { user: AuthUser; onLogout: () => void }) {
+  const name = user.display_name?.trim() || user.email;
+  const showEmail = Boolean(user.display_name?.trim());
+  return (
+    <div className="shrink-0 border-t border-slate-800/80 p-3">
+      <div className="mb-1 flex items-center gap-2.5 px-1.5 py-1.5">
+        <div
+          aria-hidden="true"
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-800 text-[11px] font-semibold tracking-wide text-slate-200"
+        >
+          {userInitials(user)}
+        </div>
+        <div className="min-w-0">
+          <div className="truncate text-sm font-medium text-slate-100">{name}</div>
+          {showEmail && (
+            <div className="truncate text-[11px] text-slate-500" title={user.email}>
+              {user.email}
+            </div>
+          )}
+        </div>
+      </div>
+      <button
+        type="button"
+        onClick={onLogout}
+        className="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2.5 py-2 text-sm font-medium text-slate-400 transition-colors hover:bg-rose-500/10 hover:text-rose-300"
+      >
+        <LogOut className="h-4 w-4" aria-hidden="true" />
+        Sign out
+      </button>
+    </div>
+  );
+}
 
 function PrivacyBlurToggle({ className = "" }: { className?: string }) {
   const { enabled, toggle } = usePrivacyBlur();
@@ -95,22 +369,13 @@ export function Layout(props: LayoutProps) {
 function LayoutShell({ user, onLogout, onSwitchWorkspace }: LayoutProps) {
   const qc = useQueryClient();
   const toast = useToast();
-  const canEdit = canEditWorkspace(user.workspace);
   const activeRole = getWorkspaceRole(user.workspace);
-  const isGlobalAdmin = user.is_staff || user.is_superuser;
-  const visibleBase = BASE_NAV_ITEMS.filter(
-    (item) => !item.requiresEdit || canEdit
-  );
-  const withDealer = user.plan?.dealer_suite
-    ? [
-        ...visibleBase,
-        { to: "/dealer", label: "Dealer Desk", icon: Briefcase },
-        { to: "/pos", label: "POS", icon: ShoppingCart },
-      ]
-    : visibleBase;
-  const navItems = isGlobalAdmin
-    ? [...withDealer, { to: "/admin", label: "Admin", icon: ShieldCheck }]
-    : withDealer;
+  const sections = useVisibleSections(user);
+  const visibleItems = sections.flatMap((section) => section.items);
+  const mobileItems = MOBILE_NAV_ORDER.flatMap((path) => {
+    const item = visibleItems.find((candidate) => candidate.to === path);
+    return item ? [item] : [];
+  }).slice(0, 5);
 
   const pendingInvitesQuery = useQuery({
     queryKey: ["pendingInvites", user.id],
@@ -155,60 +420,27 @@ function LayoutShell({ user, onLogout, onSwitchWorkspace }: LayoutProps) {
         Skip to main content
       </a>
       {/* Desktop Sidebar */}
-      <aside className="no-print hidden md:flex md:w-64 md:sticky md:top-0 md:h-screen md:overflow-y-auto md:flex-col md:border-r md:border-slate-800/80 md:bg-slate-900/60 p-4 justify-between">
-        <div>
-          <div className="px-2 py-3 mb-3">
+      <aside className="no-print hidden md:flex md:w-64 md:sticky md:top-0 md:h-screen md:flex-col md:border-r md:border-slate-800/80 md:bg-slate-900">
+        <div className="shrink-0 px-4 pb-3 pt-4">
+          <div className="mb-3 px-1 py-1">
             <BrandLogo size="md" subtitle={user.workspace.name} />
           </div>
-          <div className="mb-5 space-y-1.5">
+          <div className="space-y-1.5">
             <VaultSwitcher user={user} onSwitchWorkspace={onSwitchWorkspace} />
             <PrivacyBlurToggle className="w-full justify-center" />
             {user.workspace.is_shared && (
-              <div className="px-2 text-[11px] text-sky-300 flex items-center justify-between gap-1">
-                <span>
-                  Shared ({activeRole === "EDITOR" ? "Editor" : "Viewer"})
-                </span>
+              <div className="flex items-center justify-between gap-1 px-2 text-[11px] text-sky-300">
+                <span>Shared ({activeRole === "EDITOR" ? "Editor" : "Viewer"})</span>
                 {user.workspace.owner_email && (
-                  <span className="text-slate-400 truncate max-w-[115px]">
-                    {user.workspace.owner_email}
-                  </span>
+                  <span className="max-w-[115px] truncate text-slate-400">{user.workspace.owner_email}</span>
                 )}
               </div>
             )}
           </div>
-          <nav aria-label="Primary navigation" className="space-y-1">
-            {navItems.map(({ to, label, icon: Icon }) => (
-              <NavLink
-                key={to}
-                to={to}
-                end={to === "/"}
-                className={({ isActive }) =>
-                  `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition ${
-                    isActive
-                      ? "bg-amber-500/15 text-amber-300 border border-amber-500/30"
-                      : "text-slate-400 hover:text-slate-100 hover:bg-slate-800/60"
-                  }`
-                }
-              >
-                <Icon className="h-4 w-4" />
-                {label}
-              </NavLink>
-            ))}
-          </nav>
         </div>
 
-        <div className="border-t border-slate-800 pt-4">
-          <div className="px-2 mb-3">
-            <div className="text-xs font-medium text-slate-300 truncate">{user.email}</div>
-          </div>
-          <button
-            onClick={onLogout}
-            className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-sm text-slate-400 hover:text-rose-300 hover:bg-rose-500/10 transition"
-          >
-            <LogOut className="h-4 w-4" />
-            Sign out
-          </button>
-        </div>
+        <SidebarNav sections={sections} />
+        <AccountFooter user={user} onLogout={onLogout} />
       </aside>
 
       {/* Mobile Top Bar */}
@@ -300,7 +532,7 @@ function LayoutShell({ user, onLogout, onSwitchWorkspace }: LayoutProps) {
         className="no-print md:hidden fixed bottom-0 inset-x-0 bg-slate-900/95 backdrop-blur border-t border-slate-800 flex justify-around pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))] pl-[env(safe-area-inset-left,0px)] pr-[env(safe-area-inset-right,0px)] z-40 transform translate-z-0 will-change-transform"
         style={{ WebkitTransform: "translateZ(0)" }}
       >
-        {navItems.slice(0, 5).map(({ to, label, icon: Icon }) => (
+        {mobileItems.map(({ to, label, icon: Icon }) => (
           <NavLink
             key={to}
             to={to}

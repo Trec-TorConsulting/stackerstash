@@ -144,7 +144,7 @@ The mobile client SHALL allow users to trigger valuation appraisal requests dire
 - **THEN** the client refreshes the item valuation details, updates the market value and confidence display, and dismisses the progress banner with a success toast.
 
 ### Requirement: Complete Web/PWA Feature Parity on Native Mobile
-The system SHALL ship production-compliant iOS and Android binaries by signing Android Release builds with an external upload keystore (failing if `RELEASE_STORE_FILE`/credentials are absent rather than using `debug.keystore`), removing pre-built `main.jsbundle` from `Resources` and `AppDelegate.swift` debug overrides, populating `PrivacyInfo.xcprivacy` `NSPrivacyCollectedDataTypes`, setting `ITSAppUsesNonExemptEncryption: false` and `dwarf-with-dsym`, enabling `FLAG_SECURE` (Android) and a `SceneDelegate` blur curtain (iOS), encrypting local photo/CSV caches with `android:allowBackup="false"`, configuring `network_security_config.xml` and `NSPinnedDomains` (removing `NSAllowsLocalNetworking` in Release), and stripping unused permissions (`SYSTEM_ALERT_WINDOW`, `RECORD_AUDIO`, `NSMicrophoneUsageDescription`, `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE`).
+The system SHALL ship production-compliant iOS and Android binaries by signing Android Release builds with an external upload keystore (failing if `RELEASE_STORE_FILE`/credentials are absent rather than using `debug.keystore`), removing pre-built `main.jsbundle` from `Resources` and `AppDelegate.swift` debug overrides, populating `PrivacyInfo.xcprivacy` `NSPrivacyCollectedDataTypes`, setting `ITSAppUsesNonExemptEncryption: false` and `dwarf-with-dsym`, enabling `FLAG_SECURE` (Android) and a `SceneDelegate` blur curtain (iOS), encrypting local photo/CSV caches with `android:allowBackup="false"`, configuring `network_security_config.xml` and `NSPinnedDomains` (removing `NSAllowsLocalNetworking` in Release), and stripping unused permissions (`SYSTEM_ALERT_WINDOW`, `RECORD_AUDIO`, `NSMicrophoneUsageDescription`, `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE`). Beyond release hardening, the native client SHALL also match PWA authenticated feature surfaces listed under native PWA feature-surface parity, excluding only camera behavior and checkout rail.
 
 #### Scenario: Release builds enforce store signing, privacy manifest, and screen-capture protection
 - **WHEN** an Android or iOS Release build is archived and launched on a device
@@ -169,6 +169,10 @@ The system SHALL ship production-compliant iOS and Android binaries by signing A
 #### Scenario: User configures custom AI API keys (BYOK) on mobile
 - **WHEN** a user opens Settings in the mobile app and enters custom API keys (OpenAI, Anthropic, Gemini)
 - **THEN** the mobile app securely persists the keys to the user's workspace credentials on the backend
+
+#### Scenario: Newly required PWA surfaces are present on native
+- **WHEN** a user with sufficient role and tier navigates the native app
+- **THEN** Albums, Want List, Alerts, Deals, Dealer Desk, POS, Tax, Grading hubs, Emergency, Verification, and Syndication are available and functional against the shared backend APIs
 
 ### Requirement: Native soft-assist parity with PWA contracts
 The **PWA** guided camera SHALL keep soft-assist readiness contracts (green reticle, haptic on ready, on-green identify). The **current native Expo CameraView Scan Capture** SHALL NOT implement soft-assist via competing still sampling; framing chrome is corner brackets only until a frame-processor pipeline exists. Manual shutter remains the sole capture trigger on native Capture.
@@ -215,19 +219,23 @@ The mobile client SHALL support full item editing, photo management (add, delete
 - **THEN** the `OWNER` can share/copy `invite_path` (opening `InviteAcceptScreen` via deep link), while `VIEWER`s see fail-closed read-only UI with mutating actions disabled
 
 ### Requirement: Native StoreKit / Play Billing purchase and restore
-The mobile client SHALL offer Upgrade and Restore Purchases actions that use StoreKit 2 (iOS) and Google Play Billing (Android) for digital subscription SKUs mapped to backend product IDs, then call `verifyIapPurchase` before treating the user as upgraded. The client SHALL NOT claim a paid tier from a local-only status refetch that never contacted the store.
+The mobile client SHALL offer Upgrade and Restore Purchases actions that use StoreKit 2 (iOS) and Google Play Billing (Android) for digital subscription SKUs mapped to backend product IDs, then call `verifyIapPurchase` before treating the user as upgraded. The client SHALL NOT claim a paid tier from a local-only status refetch that never contacted the store. Purchase and restore MUST honor single paid-rail exclusivity from `GET /billing/status`: when `source` is `STRIPE` (active), Upgrade/Restore MUST NOT start a competing IAP path; when `source` is the device store rail, Upgrade/Restore remain available for same-rail renewals and restores.
 
 #### Scenario: Upgrade launches native product purchase
-- **WHEN** an eligible user taps Upgrade on `SettingsScreen`
+- **WHEN** an eligible user with no conflicting Stripe rail taps Upgrade on `SettingsScreen`
 - **THEN** the app loads store products for the configured Stacker Stash monthly SKUs and starts a native purchase sheet for the selected product
 
 #### Scenario: Restore contacts the store then the API
-- **WHEN** the user taps Restore App Store Purchases or Restore Play Purchases
+- **WHEN** the user taps Restore App Store Purchases or Restore Play Purchases and Stripe is not the locked active rail
 - **THEN** the app restores transactions from the platform billing library and posts each recoverable entitlement to `/billing/iap/verify` before showing success
 
 #### Scenario: Store unavailable fails closed
 - **WHEN** store products cannot be loaded (misconfigured Connect/Play, offline store, or unsupported simulator)
 - **THEN** the UI shows a clear error and does not locally grant a paid plan
+
+#### Scenario: Stripe-locked account cannot start native upgrade
+- **WHEN** `GET /billing/status` reports an active `STRIPE` source
+- **THEN** Upgrade presents manage-on-web / Billing Portal guidance instead of a StoreKit/Play purchase sheet, and a `409` from verify is shown as a conflict rather than success
 
 ### Requirement: Containers CRUD, offline scan queue, insurance report, Sentry, and mobile WCAG/Dynamic Type
 The mobile client SHALL provide Containers CRUD, photo crop/rotate, offline scan queue with `NetInfo` persistence, Insurance Replacement Report export, in-app Account Deletion, Sentry + `ErrorBoundary`, and WCAG/VoiceOver/TalkBack/Dynamic Type compliance.
@@ -239,6 +247,25 @@ The mobile client SHALL provide Containers CRUD, photo crop/rotate, offline scan
 #### Scenario: Sentry crash reporting, ErrorBoundary, and VoiceOver/TalkBack accessibility
 - **WHEN** an unhandled error occurs or a user enables VoiceOver/TalkBack and 200% Dynamic Type
 - **THEN** `ErrorBoundary` + `@sentry/react-native` capture the error with recovery UI, all controls have >=44×44pt targets, >=4.5:1 contrast (`#94A3B8`), `minHeight` containers, `KeyboardAvoidingView`, `useSafeAreaInsets`, and `onRequestClose`
+
+### Requirement: Native PWA feature-surface parity excluding camera and checkout rail
+The native mobile client SHALL expose the same authenticated product surfaces as the PWA, except guided camera behavior and the payment checkout rail, using the same backend APIs, RBAC, and tier gates.
+
+#### Scenario: Collector surfaces reachable from native navigation
+- **WHEN** an authenticated collector opens the native app
+- **THEN** they can navigate to Albums, Want List, Alerts, and Deal Finder screens that load and mutate data via the corresponding `/registry`, `/wantlist`, `/alerts`, and `/liquidity` APIs
+
+#### Scenario: Commercial and compliance surfaces respect tier gates
+- **WHEN** a `DEALER_PRO` or `DEDICATED` user opens Dealer Desk, POS, Tax, Grading, Group Grading, Emergency, Verification, or Syndication on native
+- **THEN** the screens load against the same backend endpoints and feature gates as the PWA; lower tiers receive the same HTTP `402` / upgrade UX
+
+#### Scenario: VIEWER role remains fail-closed on new surfaces
+- **WHEN** a `VIEWER` opens any newly added mutating surface
+- **THEN** create/update/delete actions are disabled or rejected consistently with existing mobile RBAC
+
+#### Scenario: Camera and billing rails remain the only intentional diffs
+- **WHEN** comparing PWA and native product capability matrices after this change
+- **THEN** the only intentional functional diffs are guided camera soft-assist vs native capture architecture, and Stripe Checkout/Portal vs StoreKit/Play purchase UI
 
 ### Requirement: Singular Stacker Stash display name on native clients
 The iOS and Android clients SHALL present the product name as singular `Stacker Stash` on the signed-out login badge, registration title, home-screen label, camera and photo permission prompts, and collaborator invite share text. Technical identifiers SHALL remain unchanged.
