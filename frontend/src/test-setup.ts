@@ -57,3 +57,15 @@ afterEach(() => {
   localStorageMock.clear();
   sessionStorageMock.clear();
 });
+
+// jsdom does not implement media playback; GuidedCameraModal calls play() on mount.
+Object.defineProperty(HTMLMediaElement.prototype, "play", {
+  configurable: true,
+  writable: true,
+  value: () => Promise.resolve(),
+});
+Object.defineProperty(HTMLMediaElement.prototype, "pause", {
+  configurable: true,
+  writable: true,
+  value: () => undefined,
+});

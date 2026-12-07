@@ -219,8 +219,8 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
           ? createInitialGuidedLockState()
           : next;
       const clipped =
-        sample.edgeClipped === true ||
-        (nextOverlay != null && subjectLeavesFrame(nextOverlay, sample.edgeClipped === true));
+        Boolean(sample.edgeClipped) ||
+        (nextOverlay != null && subjectLeavesFrame(nextOverlay, Boolean(sample.edgeClipped)));
       setOverlay(clipped ? null : nextOverlay);
       setGuideColor(next.lockReady || next.completed ? '#22C55E' : '#F59E0B');
       if (Date.now() >= zoomGuidanceUntil.current && next.guidance) setGuidanceText(next.guidance);

@@ -77,7 +77,7 @@ def resolve_payout_pcts(overrides: dict[str, Any] | None) -> dict[str, Decimal]:
     for key, raw in (overrides or {}).items():
         try:
             pct = Decimal(str(raw))
-        except Exception:  # noqa: BLE001, S112
+        except Exception:  # noqa: BLE001, S112  # nosec B112
             continue
         if Decimal("0") <= pct <= Decimal("200"):
             merged[str(key).upper()] = pct

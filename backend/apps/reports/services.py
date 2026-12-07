@@ -199,7 +199,7 @@ def build_insurance_packet_zip(workspace, profile: InsurancePolicyProfile | None
             try:
                 with photo.image.open("rb") as fh:
                     zf.writestr(candidate, fh.read())
-            except Exception:
+            except Exception:  # nosec B112
                 logger.debug("Skipping unreadable photo in insurance zip", exc_info=True)
                 continue
         zf.writestr(

@@ -47,7 +47,7 @@ export function bindFocusManagerToAppState(): () => void {
   };
   const sub = AppState.addEventListener('change', onChange);
   // Reflect current state immediately (cold start is already active).
-  onChange(AppState.currentState);
+  onChange(AppState.currentState as AppStateStatus);
   return () => sub.remove();
 }
 

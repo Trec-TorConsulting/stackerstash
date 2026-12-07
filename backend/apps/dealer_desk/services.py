@@ -8,7 +8,7 @@ import re
 from datetime import date, datetime, timedelta
 from decimal import Decimal
 from typing import Any
-from xml.sax.saxutils import escape
+from html import escape
 
 from django.conf import settings
 from django.db import transaction

@@ -61,7 +61,7 @@ export const linking: LinkingOptions<any> = {
         },
       },
     },
-  },
+  } as NonNullable<LinkingOptions<any>['config']>,
 };
 const Tab = createBottomTabNavigator();
 const VaultStackNav = createNativeStackNavigator();
