@@ -14,7 +14,6 @@ from apps.catalog.models import CollectionItem
 from .models import (
     DealAlertRule,
     DealerPriceOffer,
-    LiquidityQuoteRequest,
     VerifiedDealerListing,
 )
 

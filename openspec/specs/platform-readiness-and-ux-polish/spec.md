@@ -150,3 +150,14 @@ The frontend SHALL provide a one-tap Privacy Blur toggle in the persistent app h
 #### Scenario: Enabling Privacy Blur at a coin show
 - **WHEN** a user clicks the Privacy Blur toggle in the header
 - **THEN** all aggregate dollar balances, purchase prices, P&L figures, and container location notes immediately mask to `••••••` / `Hidden` and persist across route navigation until toggled off
+
+### Requirement: Singular product name on user-visible documents
+The PWA insurance report and generated document titles SHALL use the singular product name `Stacker Stash`.
+
+#### Scenario: Insurance report heading
+- **WHEN** a collector prints or views the vault inventory insurance report in the PWA
+- **THEN** the report heading names `Stacker Stash` and does not say `Stackers Stash`
+
+#### Scenario: Exported document metadata
+- **WHEN** the system generates a tax export, thermal label PDF, dealer packet, or listing vendor field
+- **THEN** the visible title, author, or vendor is `Stacker Stash`

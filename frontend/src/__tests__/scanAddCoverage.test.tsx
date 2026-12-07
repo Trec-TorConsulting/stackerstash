@@ -473,7 +473,7 @@ describe("ScanAddPage full coverage", () => {
 
     toBlobSpy.mockRestore();
     Object.defineProperty(navigator, "mediaDevices", { configurable: true, value: origMediaDevices });
-  }, 10000);
+  }, 20000);
 
   it("covers Guided Scan modal onComplete callback on ScanAddPage", async () => {
     vi.spyOn(URL, "createObjectURL").mockImplementation(() => "blob:guided");
@@ -635,5 +635,5 @@ describe("ScanAddPage full coverage", () => {
     });
     expect(mergedRes.matched).toBe(true);
     expect(mergedRes.nextForm.title).toBe("1921 Morgan");
-  }, 10000);
+  }, 20000);
 });

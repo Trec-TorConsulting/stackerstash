@@ -5,7 +5,7 @@ import { ParityListScreen } from '../screens/more/ParityListScreen';
 import { ApiError } from '../services/api';
 
 jest.mock('@react-navigation/native', () => ({
-  useFocusEffect: (cb) => {
+  useFocusEffect: (cb: () => void | (() => void)) => {
     const ReactMod = require('react');
     ReactMod.useEffect(() => {
       const cleanup = cb();

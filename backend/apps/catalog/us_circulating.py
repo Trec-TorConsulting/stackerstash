@@ -40,7 +40,8 @@ _MICRO_ROUND_RE = re.compile(r"\b(?:micro\s+gold|micro\s+silver|fractional\s+rou
 
 
 def _combined(*parts: str | None) -> str:
-    return " ".join(p for p in parts if p)
+    # Skip non-strings (MagicMock attrs on partial test doubles, etc.).
+    return " ".join(p for p in parts if isinstance(p, str) and p)
 
 
 def is_circulating_us_coin_context(*parts: str | None) -> bool:
@@ -118,12 +119,16 @@ def normalize_us_circulating_candidate(candidate: dict[str, Any]) -> dict[str, A
 
 def apply_emerging_liberty_specs_to_item(item: Any) -> bool:
     """Apply Emerging Liberty dime specs onto a CollectionItem. Returns True if changed."""
+    def _field(name: str) -> str:
+        value = getattr(item, name, "")
+        return value if isinstance(value, str) else ""
+
     parts = [
-        getattr(item, "title", "") or "",
-        getattr(item, "notes", "") or "",
-        getattr(item, "series", "") or "",
-        getattr(item, "denomination", "") or "",
-        getattr(item, "mint_or_refiner", "") or "",
+        _field("title"),
+        _field("notes"),
+        _field("series"),
+        _field("denomination"),
+        _field("mint_or_refiner"),
     ]
     if not is_emerging_liberty_dime(*parts):
         return False

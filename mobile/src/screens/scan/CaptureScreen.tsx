@@ -11,7 +11,24 @@ import {
   Image,
 } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
-import { CameraView, useCameraPermissions } from 'expo-camera';
+import { useCameraPermission } from 'react-native-vision-camera';
+import {
+  nearestZoomPreset,
+  recommendOpticalZoom,
+  type OpticalZoom,
+} from '../../scan/assist/captureZoom';
+import {
+  advanceGuidedLock,
+  createInitialGuidedLockState,
+  DEFAULT_GUIDED_LOCK_CONFIG,
+  subjectLeavesFrame,
+  type GuidedLockConfig,
+  type ScanShapeMode,
+  type SubjectBox,
+} from '../../scan/assist/guidedLock';
+import { subscribeLiveFrames } from '../../scan/assist/liveFrameBridge';
+import { GuidedFrameCamera, type GuidedCameraHandle } from '../../scan/camera/GuidedFrameCamera';
+import { ANALYSIS_FRAME_ASPECT, mapFrameBoxToView } from '../../scan/camera/previewMapping';
 import { useIsFocused } from '@react-navigation/native';
 import * as Haptics from 'expo-haptics';
 import * as ImagePicker from 'expo-image-picker';
@@ -25,10 +42,11 @@ import {
 } from 'lucide-react-native';
 import { registerTempFile } from '../../services/storage';
 import { normalizeImage } from '../../scan/normalizeImage';
+import { capturesAreSameSide } from '../../scan/sideDifference';
 import { useWorkspacePermissions } from '../../hooks/useWorkspacePermissions';
 import { ViewOnlyNotice } from '../../components/ViewOnlyNotice';
 
-export type ScanShapeMode = 'coin' | 'note' | 'slab' | 'card';
+export type { ScanShapeMode };
 
 export interface StagedCapture {
   obverseUri: string | null;
@@ -42,6 +60,14 @@ type CaptureScreenProps = {
   analyzer?: unknown;
 };
 
+/** Time to turn the item over before the back photo can arm. */
+const REVERSE_ARM_MS = 4000;
+/** The back must sit still longer than a hand passing through the frame. */
+const REVERSE_LOCK_CONFIG: GuidedLockConfig = {
+  ...DEFAULT_GUIDED_LOCK_CONFIG,
+  lockReadyMs: 1200,
+};
+
 /** Fail-closed RBAC gate: only OWNER / EDITOR may capture items. */
 export const CaptureScreen: React.FC<CaptureScreenProps> = (props) => {
   const { canEdit } = useWorkspacePermissions();
@@ -50,16 +76,21 @@ export const CaptureScreen: React.FC<CaptureScreenProps> = (props) => {
 };
 
 /**
- * Capture: live preview + corner-bracket framing + manual shutter only.
- * No soft-assist / Guided still loops; assist helpers live under scan/assist/.
+ * Capture: Vision Camera frame stream drives subject overlay, soft-assist, and
+ * subject-gated auto-snap. The shutter still takes one high-resolution photo.
  */
 const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => {
-  const { width: SCREEN_WIDTH } = useWindowDimensions();
+  const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const isFocused = useIsFocused();
-  const [permission, requestPermission] = useCameraPermissions();
+  const cameraPermission = useCameraPermission();
+  const permission = {
+    granted: cameraPermission.hasPermission,
+    canAskAgain: cameraPermission.canRequestPermission,
+  };
+  const requestPermission = cameraPermission.requestPermission;
   const [torch, setTorch] = useState(false);
-  const [zoomFactor, setZoomFactor] = useState(0);
+  const [opticalZoom, setOpticalZoom] = useState(1);
   const [step, setStep] = useState<'obverse' | 'reverse'>('obverse');
   const [stagedCaptures, setStagedCaptures] = useState<StagedCapture>({
     obverseUri: null,
@@ -68,14 +99,41 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
   const [isCapturing, setIsCapturing] = useState(false);
   const [guidanceText, setGuidanceText] = useState('Hold camera directly above the item');
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [autoSnap, setAutoSnap] = useState(true);
+  const [overlay, setOverlay] = useState<SubjectBox | null>(null);
+  const [guideColor, setGuideColor] = useState('#F59E0B');
+  const [detectedShape, setDetectedShape] = useState<ScanShapeMode>('coin');
+  const [frameAspect, setFrameAspect] = useState(ANALYSIS_FRAME_ASPECT);
 
-  const cameraRef = useRef<CameraView>(null);
+  const cameraRef = useRef<GuidedCameraHandle>(null);
+  const frameAspectRef = useRef(ANALYSIS_FRAME_ASPECT);
+  const viewSizeRef = useRef({ width: SCREEN_WIDTH, height: SCREEN_HEIGHT });
+  viewSizeRef.current = { width: SCREEN_WIDTH, height: SCREEN_HEIGHT };
   const capturingSessionRef = useRef(false);
   const stepRef = useRef(step);
   stepRef.current = step;
   const stagedCapturesRef = useRef(stagedCaptures);
   stagedCapturesRef.current = stagedCaptures;
   const normalizedObverseRef = useRef<string | null>(null);
+  const shapeRef = useRef<ScanShapeMode>('coin');
+  const frontShapeRef = useRef<ScanShapeMode | null>(null);
+  const autoSnapRef = useRef(true);
+  autoSnapRef.current = autoSnap;
+  const lockRef = useRef(createInitialGuidedLockState());
+  const snapCooldownUntil = useRef(0);
+  const lastFocusAt = useRef(0);
+  const opticalZoomRef = useRef(1);
+  const manualZoomRef = useRef(false);
+  const zoomHoldRef = useRef<{ target: OpticalZoom | null; count: number }>({
+    target: null,
+    count: 0,
+  });
+  const zoomRampToken = useRef(0);
+  const zoomRampingUntil = useRef(0);
+  const zoomGuidanceUntil = useRef(0);
+  const focusPointRef = useRef<{ x: number; y: number } | null>(null);
+  const wasLockReady = useRef(false);
+  const handleCaptureRef = useRef<() => Promise<void>>(async () => undefined);
   const resetToken = route?.params?.resetToken;
   const hasAutoRequestedRef = useRef(false);
 
@@ -97,6 +155,17 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
     capturingSessionRef.current = false;
     setErrorMessage(null);
     setTorch(false);
+    manualZoomRef.current = false;
+    opticalZoomRef.current = 1;
+    zoomRampToken.current += 1;
+    zoomHoldRef.current = { target: null, count: 0 };
+    setOpticalZoom(1);
+    lockRef.current = createInitialGuidedLockState();
+    setOverlay(null);
+    setDetectedShape('coin');
+    shapeRef.current = 'coin';
+    frontShapeRef.current = null;
+    wasLockReady.current = false;
   }, [resetToken]);
 
   useEffect(() => {
@@ -112,12 +181,125 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
   }, [permission, requestPermission]);
 
   useEffect(() => {
+    lockRef.current = createInitialGuidedLockState();
+    setOverlay(null);
+    wasLockReady.current = false;
+    setGuideColor('#F59E0B');
     setGuidanceText(
       step === 'reverse'
-        ? 'Flip item over • Tap shutter or Skip Back'
+        ? 'Flip item over • Hold steady for the back'
         : 'Hold camera directly above the item'
     );
   }, [step]);
+
+  useEffect(() => {
+    return subscribeLiveFrames((sample, shape, nextOverlay, nextAspect) => {
+      if (capturingSessionRef.current) return;
+      if (stepRef.current === 'reverse' && Date.now() < snapCooldownUntil.current) {
+        lockRef.current = createInitialGuidedLockState();
+        wasLockReady.current = false;
+        setOverlay(null);
+        setGuideColor('#F59E0B');
+        setGuidanceText('Flip the item over, then hold it steady');
+        return;
+      }
+      shapeRef.current = shape;
+      setDetectedShape(shape);
+      const aspect = nextAspect && nextAspect > 0 ? nextAspect : ANALYSIS_FRAME_ASPECT;
+      if (aspect !== frameAspectRef.current) {
+        frameAspectRef.current = aspect;
+        setFrameAspect(aspect);
+      }
+      const lockConfig = stepRef.current === 'reverse' ? REVERSE_LOCK_CONFIG : DEFAULT_GUIDED_LOCK_CONFIG;
+      const next = advanceGuidedLock(lockRef.current, sample, shape, lockConfig);
+      const holdReady = next.completed && !autoSnapRef.current;
+      lockRef.current = holdReady
+        ? { ...next, completed: false, progress: 0.9, lockReady: true }
+        : next.completed
+          ? createInitialGuidedLockState()
+          : next;
+      const clipped =
+        Boolean(sample.edgeClipped) ||
+        (nextOverlay != null && subjectLeavesFrame(nextOverlay, Boolean(sample.edgeClipped)));
+      setOverlay(clipped ? null : nextOverlay);
+      setGuideColor(next.lockReady || next.completed ? '#22C55E' : '#F59E0B');
+      if (Date.now() >= zoomGuidanceUntil.current && next.guidance) setGuidanceText(next.guidance);
+      applyAutoZoom(sample);
+      if ((next.lockReady || holdReady) && !wasLockReady.current) {
+        void Promise.resolve(
+          Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success),
+        ).catch(() => undefined);
+      }
+      wasLockReady.current = next.lockReady || holdReady;
+      if (Date.now() - lastFocusAt.current > 700) {
+        lastFocusAt.current = Date.now();
+        const view = viewSizeRef.current;
+        // A box cut by the frame is usually the table edge, not the coin in
+        // the brackets. Focus the bracket center so the lens can sharpen it.
+        const trustOverlay = Boolean(nextOverlay) && next.gates.framing && !sample.edgeClipped;
+        let cx = 0.5;
+        let cy = 0.5;
+        if (trustOverlay && nextOverlay) {
+          const mapped = mapFrameBoxToView(nextOverlay, view.width, view.height, frameAspectRef.current);
+          cx = (mapped.x + mapped.width / 2) / Math.max(1, view.width);
+          cy = (mapped.y + mapped.height / 2) / Math.max(1, view.height);
+        }
+        focusPointRef.current = { x: cx, y: cy };
+        void Promise.resolve(cameraRef.current?.focusToNormalized(cx, cy)).catch(() => undefined);
+      }
+      const backShapeMatches =
+        stepRef.current !== 'reverse' ||
+        frontShapeRef.current == null ||
+        shape === frontShapeRef.current;
+      if (
+        next.completed &&
+        autoSnapRef.current &&
+        backShapeMatches &&
+        Date.now() >= snapCooldownUntil.current
+      ) {
+        void handleCaptureRef.current();
+      }
+    });
+  }, []);
+
+  const applyAutoZoom = (sample: Parameters<typeof recommendOpticalZoom>[1]) => {
+    if (manualZoomRef.current || capturingSessionRef.current) return;
+    if (Date.now() < zoomRampingUntil.current) return;
+    const current = nearestZoomPreset(opticalZoomRef.current);
+    const nextZoom = recommendOpticalZoom(current, sample);
+    if (nextZoom == null || nextZoom === current) {
+      zoomHoldRef.current = { target: null, count: 0 };
+      return;
+    }
+    if (zoomHoldRef.current.target !== nextZoom) {
+      zoomHoldRef.current = { target: nextZoom, count: 1 };
+      return;
+    }
+    zoomHoldRef.current.count += 1;
+    const need = nextZoom < current ? 3 : 6;
+    if (zoomHoldRef.current.count < need) return;
+    zoomHoldRef.current = { target: null, count: 0 };
+    beginZoomRamp(current, nextZoom);
+  };
+
+  const beginZoomRamp = (from: number, to: OpticalZoom) => {
+    const token = ++zoomRampToken.current;
+    zoomRampingUntil.current = Date.now() + 400;
+    lockRef.current = createInitialGuidedLockState();
+    wasLockReady.current = false;
+    snapCooldownUntil.current = Date.now() + 900;
+    zoomGuidanceUntil.current = Date.now() + 900;
+    setGuidanceText(to > from ? 'Zooming in for a sharper photo' : 'Zooming out to fit the item');
+    const steps = 4;
+    for (let i = 1; i <= steps; i += 1) {
+      setTimeout(() => {
+        if (token !== zoomRampToken.current) return;
+        const value = i === steps ? to : from + ((to - from) * i) / steps;
+        opticalZoomRef.current = value;
+        setOpticalZoom(value);
+      }, i * 80);
+    }
+  };
 
   const handleCapture = useCallback(async () => {
     if (capturingSessionRef.current || !permission?.granted) return;
@@ -132,15 +314,11 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
 
       let rawPhotoUri: string | null = null;
       if (cameraRef.current) {
-        // skipProcessing:true skips iOS EXIF orientation bake — Vision + server cutouts
-        // then see sideways/raw stills and mis-ID / mis-crop. Keep processing on.
-        const photo = await cameraRef.current.takePictureAsync({
-          // 0.65 softens detail and (on Android) can drop capture resolution.
-          quality: 0.92,
-          skipProcessing: false,
-          exif: false,
-          shutterSound: true,
-        });
+        const point = focusPointRef.current;
+        if (point) {
+          await cameraRef.current.focusToNormalized(point.x, point.y, 'lock').catch(() => undefined);
+        }
+        const photo = await cameraRef.current.takePictureAsync();
         if (photo?.uri) {
           rawPhotoUri = photo.uri;
           registerTempFile(photo.uri);
@@ -159,6 +337,8 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
       const currentStep = stepRef.current;
 
       if (currentStep === 'obverse') {
+        snapCooldownUntil.current = Date.now() + REVERSE_ARM_MS;
+        frontShapeRef.current = shapeRef.current;
         normalizedObverseRef.current = null;
         setStagedCaptures((prev) => ({ ...prev, obverseUri: rawPhotoUri }));
         setStep('reverse');
@@ -181,6 +361,12 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
         const reverseUri = rawPhotoUri;
         const obverseUri =
           normalizedObverseRef.current || stagedCapturesRef.current.obverseUri || null;
+        if (obverseUri && (await capturesAreSameSide(obverseUri, reverseUri))) {
+          setErrorMessage('Flip the item. That photo matches the front.');
+          setGuidanceText('Flip the item — front and back must be different');
+          await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
+          return;
+        }
         const finalCaptures = { obverseUri, reverseUri };
 
         setStep('obverse');
@@ -189,7 +375,7 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
 
         navigation.navigate('ScanReview', {
           captures: finalCaptures,
-          shapeMode: 'coin' as ScanShapeMode,
+          shapeMode: shapeRef.current,
         });
       }
     } catch (err: any) {
@@ -201,6 +387,7 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
       capturingSessionRef.current = false;
     }
   }, [permission?.granted, navigation]);
+  handleCaptureRef.current = handleCapture;
 
   const handlePickFromLibrary = async () => {
     try {
@@ -222,13 +409,17 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
         if (result.assets.length >= 2) {
           const obverseNorm = await normalizeImage(result.assets[0].uri);
           const reverseNorm = await normalizeImage(result.assets[1].uri);
+          if (await capturesAreSameSide(obverseNorm, reverseNorm)) {
+            setErrorMessage('Those two photos match. Pick the front and the back.');
+            return;
+          }
 
           navigation.navigate('ScanReview', {
             captures: {
               obverseUri: obverseNorm,
               reverseUri: reverseNorm,
             },
-            shapeMode: 'coin' as ScanShapeMode,
+            shapeMode: shapeRef.current,
           });
         } else {
           const singleNorm = await normalizeImage(result.assets[0].uri);
@@ -236,12 +427,18 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
             setStagedCaptures((prev) => ({ ...prev, obverseUri: singleNorm }));
             setStep('reverse');
           } else {
+            const frontUri = stagedCaptures.obverseUri;
+            if (frontUri && (await capturesAreSameSide(frontUri, singleNorm))) {
+              setErrorMessage('Flip the item. That photo matches the front.');
+              setGuidanceText('Flip the item — front and back must be different');
+              return;
+            }
             const finalCaptures = { ...stagedCaptures, reverseUri: singleNorm };
             setStep('obverse');
             setStagedCaptures({ obverseUri: null, reverseUri: null });
             navigation.navigate('ScanReview', {
               captures: finalCaptures,
-              shapeMode: 'coin' as ScanShapeMode,
+              shapeMode: shapeRef.current,
             });
           }
         }
@@ -258,7 +455,7 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
     setStagedCaptures({ obverseUri: null, reverseUri: null });
     navigation.navigate('ScanReview', {
       captures: finalCaptures,
-      shapeMode: 'coin' as ScanShapeMode,
+      shapeMode: shapeRef.current,
     });
   };
 
@@ -266,6 +463,7 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
     setStep('obverse');
     setStagedCaptures({ obverseUri: null, reverseUri: null });
     normalizedObverseRef.current = null;
+    frontShapeRef.current = null;
     setIsCapturing(false);
     capturingSessionRef.current = false;
     setErrorMessage(null);
@@ -299,7 +497,7 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
           Camera Access Required
         </Text>
         <Text style={styles.permissionSubtitle}>
-          Stackers Stash uses your camera to capture high-detail photos of coins, currency, and slabs
+          Stacker Stash uses your camera to capture high-detail photos of coins, currency, and slabs
           for your vault.
         </Text>
 
@@ -342,21 +540,35 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
   // Soft corner brackets only — no dashed ring / pulse (Option B framing).
   const guideSize = SCREEN_WIDTH * 0.72;
   const guideStyle = { width: guideSize, height: guideSize };
-  const guideColor = '#F59E0B';
+  const mappedOverlay = overlay
+    ? mapFrameBoxToView(overlay, SCREEN_WIDTH, SCREEN_HEIGHT, frameAspect)
+    : null;
 
   return (
     <View style={styles.container}>
       <StatusBar barStyle="light-content" />
       {isFocused ? (
-        <CameraView
+        <GuidedFrameCamera
           ref={cameraRef}
-          style={StyleSheet.absoluteFill}
-          enableTorch={torch}
-          zoom={zoomFactor}
-          facing="back"
-          autofocus="on"
-          animateShutter={false}
-          testID="camera-viewfinder"
+          active={isFocused}
+          torch={torch}
+          zoom={opticalZoom}
+        />
+      ) : null}
+      {mappedOverlay ? (
+        <View
+          pointerEvents="none"
+          testID="subject-overlay"
+          style={{
+            position: 'absolute',
+            left: mappedOverlay.x,
+            top: mappedOverlay.y,
+            width: Math.max(8, mappedOverlay.width),
+            height: Math.max(8, mappedOverlay.height),
+            borderWidth: 2,
+            borderColor: guideColor,
+            borderRadius: detectedShape === 'coin' ? 999 : 10,
+          }}
         />
       ) : null}
 
@@ -379,7 +591,18 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
           </View>
 
           {/* Spacer mirrors torch button so the step badge stays centered */}
-          <View style={styles.iconButtonSpacer} />
+          <TouchableOpacity
+            style={styles.autoSnapButton}
+            onPress={() => setAutoSnap((on) => !on)}
+            accessibilityRole="button"
+            accessibilityLabel={autoSnap ? 'Auto-capture on' : 'Auto-capture off'}
+            accessibilityState={{ selected: autoSnap }}
+            testID="toggle-autosnap-btn"
+          >
+            <Text style={[styles.autoSnapText, autoSnap && styles.autoSnapTextOn]}>
+              {autoSnap ? 'Auto' : 'Manual'}
+            </Text>
+          </TouchableOpacity>
         </View>
 
         {errorMessage && (
@@ -395,7 +618,12 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
         )}
 
         <View style={styles.viewfinderContainer}>
-          <View style={[styles.guideFrame, guideStyle]} testID="camera-guide-brackets">
+          <View
+            style={[styles.guideFrame, guideStyle]}
+            testID="camera-guide-brackets"
+            accessibilityState={{ selected: guideColor === '#22C55E' }}
+            accessibilityLabel={guideColor === '#22C55E' ? 'Guide locked green' : 'Guide framing'}
+          >
             <View style={[styles.cornerBracket, styles.bracketTopLeft, { borderColor: guideColor }]} />
             <View style={[styles.cornerBracket, styles.bracketTopRight, { borderColor: guideColor }]} />
             <View style={[styles.cornerBracket, styles.bracketBottomLeft, { borderColor: guideColor }]} />
@@ -412,22 +640,24 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
           )}
 
           <View style={styles.zoomControlBar} testID="zoom-control-bar">
-            {[
-              { label: '1x', val: 0 },
-              { label: '2x', val: 0.2 },
-              { label: '3x', val: 0.4 },
-            ].map((z) => (
+            {([1, 2, 3] as const).map((z) => (
               <TouchableOpacity
-                key={z.label}
-                style={[styles.zoomPill, zoomFactor === z.val && styles.zoomPillActive]}
-                onPress={() => setZoomFactor(z.val)}
+                key={z}
+                style={[styles.zoomPill, nearestZoomPreset(opticalZoom) === z && styles.zoomPillActive]}
+                onPress={() => {
+                  manualZoomRef.current = true;
+                  zoomRampToken.current += 1;
+                  zoomHoldRef.current = { target: null, count: 0 };
+                  opticalZoomRef.current = z;
+                  setOpticalZoom(z);
+                }}
                 accessibilityRole="button"
-                accessibilityLabel={`Zoom ${z.label}`}
-                accessibilityState={{ selected: zoomFactor === z.val }}
-                testID={`zoom-btn-${z.label}`}
+                accessibilityLabel={`Zoom ${z}x`}
+                accessibilityState={{ selected: nearestZoomPreset(opticalZoom) === z }}
+                testID={`zoom-btn-${z}x`}
               >
-                <Text style={[styles.zoomPillText, zoomFactor === z.val && styles.zoomPillTextActive]}>
-                  {z.label}
+                <Text style={[styles.zoomPillText, nearestZoomPreset(opticalZoom) === z && styles.zoomPillTextActive]}>
+                  {z}x
                 </Text>
               </TouchableOpacity>
             ))}
@@ -595,6 +825,23 @@ const styles = StyleSheet.create({
   iconButtonSpacer: {
     width: 44,
     height: 44,
+  },
+  autoSnapButton: {
+    minWidth: 64,
+    minHeight: 44,
+    borderRadius: 22,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'rgba(15, 23, 42, 0.55)',
+    paddingHorizontal: 10,
+  },
+  autoSnapText: {
+    color: '#F8FAFC',
+    fontSize: 13,
+    fontWeight: '700',
+  },
+  autoSnapTextOn: {
+    color: '#22C55E',
   },
   stepBadge: {
     backgroundColor: '#000000A0',

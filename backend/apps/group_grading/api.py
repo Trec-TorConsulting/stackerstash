@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from datetime import datetime
 from decimal import Decimal
-from typing import Any
 from uuid import UUID
 
 from django.db import transaction
@@ -173,7 +172,7 @@ def get_batch(request, batch_id: UUID):
         raise HttpError(403, "Not a member of this group batch.")
     out = _batch_out(batch)
     if batch.organizer_id != request.user.id:
-        out.invite_token = ""
+        out.invite_token = ""  # nosec B105
     return out
 
 

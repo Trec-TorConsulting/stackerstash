@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter } from "react-router-dom";
 import { useState } from "react";
@@ -159,6 +159,49 @@ describe("Change 5: WCAG 2.1 AA Accessibility Remediation", () => {
     const mobileNav = screen.getByRole("navigation", { name: "Mobile navigation" });
     expect(desktopNav).toBeInTheDocument();
     expect(mobileNav.querySelectorAll("a").length).toBeLessThanOrEqual(5);
+  });
+
+  it("groups the sidebar into closeable sections and remembers which are closed", () => {
+    localStorage.clear();
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    const ui = (
+      <QueryClientProvider client={qc}>
+        <MemoryRouter>
+          <Layout user={TEST_USER} onLogout={vi.fn()} />
+        </MemoryRouter>
+      </QueryClientProvider>
+    );
+
+    const first = render(ui);
+    const desktopNav = screen.getByRole("navigation", { name: "Primary navigation" });
+    expect(within(desktopNav).getByRole("link", { name: "Vault" })).toBeInTheDocument();
+    expect(within(desktopNav).getByRole("link", { name: "Settings" })).toBeInTheDocument();
+    expect(within(desktopNav).queryByRole("link", { name: "Albums" })).not.toBeInTheDocument();
+    expect(within(desktopNav).queryByRole("link", { name: "Deal Finder" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Dealer" })).not.toBeInTheDocument();
+
+    const sets = within(desktopNav).getByRole("button", { name: "Sets" });
+    expect(sets).toHaveAttribute("aria-expanded", "false");
+    expect(sets).toHaveAttribute("aria-controls", "nav-section-sets");
+    fireEvent.click(sets);
+    expect(sets).toHaveAttribute("aria-expanded", "true");
+    expect(within(desktopNav).getByRole("link", { name: "Albums" })).toHaveAttribute("href", "/albums");
+    first.unmount();
+
+    const second = render(ui);
+    const reopened = screen.getByRole("navigation", { name: "Primary navigation" });
+    expect(within(reopened).getByRole("button", { name: "Sets" })).toHaveAttribute("aria-expanded", "true");
+    fireEvent.click(within(reopened).getByRole("button", { name: "Sets" }));
+    expect(within(reopened).queryByRole("link", { name: "Albums" })).not.toBeInTheDocument();
+    second.unmount();
+
+    render(ui);
+    expect(
+      within(screen.getByRole("navigation", { name: "Primary navigation" })).getByRole("button", {
+        name: "Sets",
+      }),
+    ).toHaveAttribute("aria-expanded", "false");
+    localStorage.clear();
   });
 
   it("CollectionItemCard renders selection button as sibling of Link (no nested button inside a)", () => {

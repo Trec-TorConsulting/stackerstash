@@ -168,8 +168,8 @@ def post_step_up_basis(request, payload: StepUpIn):
     require_tier(request.workspace.owner, PlanTier.UNLIMITED, feature="Step-up basis report")
     pdf, csv_bytes = build_step_up_basis_report(request.workspace, payload.valuation_date)
     # Multipart-ish ZIP of both
-    import zipfile
     import io
+    import zipfile
 
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_DEFLATED) as zf:

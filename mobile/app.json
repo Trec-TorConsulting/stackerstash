@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Stackers Stash",
+    "name": "Stacker Stash",
     "slug": "stackers-stash-mobile",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -11,10 +11,48 @@
       "deploymentTarget": "17.0",
       "supportsTablet": true,
       "bundleIdentifier": "com.stackerstash.mobile",
+      "config": {
+        "usesNonExemptEncryption": false
+      },
+      "privacyManifests": {
+        "NSPrivacyTracking": false,
+        "NSPrivacyAccessedAPITypes": [
+          {
+            "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategoryUserDefaults",
+            "NSPrivacyAccessedAPITypeReasons": ["CA92.1"]
+          },
+          {
+            "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategoryFileTimestamp",
+            "NSPrivacyAccessedAPITypeReasons": ["C617.1"]
+          },
+          {
+            "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategorySystemBootTime",
+            "NSPrivacyAccessedAPITypeReasons": ["35F9.1"]
+          }
+        ],
+        "NSPrivacyCollectedDataTypes": [
+          {
+            "NSPrivacyCollectedDataType": "NSPrivacyCollectedDataTypeEmailAddress",
+            "NSPrivacyCollectedDataTypeLinked": true,
+            "NSPrivacyCollectedDataTypeTracking": false,
+            "NSPrivacyCollectedDataTypePurposes": [
+              "NSPrivacyCollectedDataTypePurposeAppFunctionality"
+            ]
+          },
+          {
+            "NSPrivacyCollectedDataType": "NSPrivacyCollectedDataTypePhotosorVideos",
+            "NSPrivacyCollectedDataTypeLinked": true,
+            "NSPrivacyCollectedDataTypeTracking": false,
+            "NSPrivacyCollectedDataTypePurposes": [
+              "NSPrivacyCollectedDataTypePurposeAppFunctionality"
+            ]
+          }
+        ]
+      },
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
-        "NSCameraUsageDescription": "Allow Stackers Stash to access your camera to scan coins, currency, slabs, and collectibles.",
-        "NSPhotoLibraryUsageDescription": "Allow Stackers Stash to select collectible images from your library.",
+        "NSCameraUsageDescription": "Allow Stacker Stash to access your camera to scan coins, currency, slabs, and collectibles.",
+        "NSPhotoLibraryUsageDescription": "Allow Stacker Stash to select collectible images from your library.",
         "NSAppTransportSecurity": {
           "NSAllowsArbitraryLoads": false,
           "NSExceptionDomains": {
@@ -27,6 +65,7 @@
     },
     "android": {
       "package": "com.stackerstash.mobile",
+      "allowBackup": false,
       "adaptiveIcon": {
         "backgroundColor": "#0F172A",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -45,7 +84,7 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Allow Stackers Stash to access your camera to scan coins, currency, slabs, and collectibles.",
+          "cameraPermission": "Allow Stacker Stash to access your camera to scan coins, currency, slabs, and collectibles.",
           "recordAudioAndroid": false,
           "microphonePermission": false
         }
@@ -53,13 +92,16 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Allow Stackers Stash to select collectible images from your library.",
+          "photosPermission": "Allow Stacker Stash to select collectible images from your library.",
           "microphonePermission": false
         }
       ],
       "@sentry/react-native",
       "expo-sharing",
-      "expo-iap"
+      "expo-iap",
+      "./plugins/withStackersTlsPinning",
+      "./plugins/withStackersScreenSecurity",
+      "./plugins/withStackersReleaseSigning"
     ]
   }
 }

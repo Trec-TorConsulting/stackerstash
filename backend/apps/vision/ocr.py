@@ -217,8 +217,11 @@ def parse_ocr_numismatic_hints(
             if note_grade:
                 grade = re.sub(r"\s+", " ", note_grade.group(1)).strip()
 
-    # 3. Cert number
+    # 3. Cert number. PCGS labels print spec/cert (5875.64/53646429); store the cert only.
     cert_number = (barcode_hint or "").strip()
+    hinted_slash = re.fullmatch(r"\d{3,7}\.\d{1,2}/(\d{7,10})", cert_number)
+    if hinted_slash:
+        cert_number = hinted_slash.group(1)
     if not cert_number and grading_service != "NONE":
         pcgs_slash = re.search(r"\b\d{4,7}\.\d{1,2}/(\d{7,10})\b", upper)
         ngc_dash = re.search(r"\b(\d{7,10}-\d{3})\b", upper)

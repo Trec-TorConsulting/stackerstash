@@ -6,8 +6,8 @@ from decimal import Decimal
 
 import pytest
 
-from apps.accounts.models import AccountSubscription, PlanTier, User, create_default_workspace_for_user
 from apps.accounts.auth import issue_access_token
+from apps.accounts.models import AccountSubscription, PlanTier, User, create_default_workspace_for_user
 from apps.catalog.models import CollectionItem
 from apps.group_grading.allocator import allocate_shared_fees, apply_allocations
 from apps.group_grading.models import GroupSubmissionBatch, GroupSubmissionEntry

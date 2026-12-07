@@ -6,10 +6,10 @@ import csv
 import io
 import json
 import zipfile
-from uuid import uuid4
 from datetime import date, timedelta
 from decimal import Decimal
 from unittest.mock import patch
+from uuid import uuid4
 
 import httpx
 import pytest

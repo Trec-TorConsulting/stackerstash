@@ -1,4 +1,5 @@
 import io
+from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw
@@ -56,7 +57,8 @@ def test_detect_subject_crop_box_dark_slab_on_dark_mat():
     draw.rectangle((186, 156, 414, 240), fill=(230, 232, 236))
     draw.ellipse((220, 320, 380, 480), fill=(195, 198, 204), outline=(130, 134, 140), width=3)
 
-    box = detect_subject_crop_box(img, shape_hint="rect")
+    # Tall graded holders use the slab hint; rect is reserved for TCG ~2.5×3.5 cards.
+    box = detect_subject_crop_box(img, shape_hint="slab")
     assert box is not None
     left, top, right, bottom = box
     # Should capture the full slab height rather than cropping only the white label
@@ -1035,7 +1037,8 @@ def _synthetic_slab_with_inner_coin_window() -> Image.Image:
     """Tall grading slab with a high-contrast near-square inner coin window."""
     desk = _carbon_fiber_mat(720, 1100)
     draw = ImageDraw.Draw(desk)
-    ox, oy, ow, oh = 180, 90, 360, 900
+    # PCGS/NGC holders are about 0.55 wide. A 0.40 strip is an edge, not a slab.
+    ox, oy, ow, oh = 150, 80, 420, 780
     draw.rounded_rectangle(
         (ox, oy, ox + ow, oy + oh),
         radius=22,
@@ -1043,10 +1046,11 @@ def _synthetic_slab_with_inner_coin_window() -> Image.Image:
         outline=(170, 178, 188),
         width=4,
     )
-    draw.rectangle((ox + 22, oy + 36, ox + ow - 22, oy + 170), fill=(250, 250, 252), outline=(35, 35, 40), width=2)
-    wx, wy, ww = ox + 48, oy + 310, 264
+    draw.rectangle((ox + 22, oy + 36, ox + ow - 22, oy + 150), fill=(250, 250, 252), outline=(35, 35, 40), width=2)
+    ww = 230
+    wx, wy = ox + (ow - ww) // 2, oy + 340
     draw.rectangle((wx, wy, wx + ww, wy + ww), fill=(255, 255, 255), outline=(18, 18, 22), width=5)
-    cx, cy, r = wx + ww // 2, wy + ww // 2, 102
+    cx, cy, r = wx + ww // 2, wy + ww // 2, 95
     draw.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(168, 168, 174), outline=(45, 45, 50), width=3)
     return desk
 
@@ -1080,6 +1084,59 @@ def test_process_item_image_slab_cutout_keeps_tall_holder():
     assert w / h <= 0.75
 
 
+def test_psa_sports_card_slab_keeps_label_not_inner_card():
+    """Studio PSA card slabs must keep the grader label — not crop to the TCG window."""
+    from apps.catalog.image_processing import _source_has_grader_label
+
+    fixtures = Path(__file__).resolve().parent / "fixtures"
+    obverse = fixtures / "ohtani-psa-obverse.jpg"
+    reverse = fixtures / "ohtani-psa-reverse.jpg"
+    assert obverse.is_file() and reverse.is_file()
+
+    raw = Image.open(obverse)
+    assert _source_has_grader_label(raw)
+    assert raw.size[0] / raw.size[1] < 0.68
+
+    for path, hint in ((obverse, "slab"), (obverse, "rect"), (reverse, "slab")):
+        proc_bytes, w, h, ext = process_item_image(
+            path.read_bytes(),
+            clean_cutout=True,
+            enhance=False,
+            shape_hint=hint,
+        )
+        out = Image.open(io.BytesIO(proc_bytes))
+        assert h > w
+        # Full holder ~0.59; inner-card GrabCut was ~0.75 and dropped the label.
+        assert 0.50 <= (w / h) <= 0.68
+        if path == obverse:
+            assert _source_has_grader_label(out)
+            # Must not collapse to the PSA label strip alone.
+            assert h >= raw.size[1] * 0.85
+
+
+def test_slab_cutout_ignores_a_bright_edge_strip():
+    """A glare stripe down the holder edge must not become the slab crop."""
+    from apps.catalog.image_processing import extract_coin_and_slab_images
+
+    img = _synthetic_slab_with_inner_coin_window()
+    draw = ImageDraw.Draw(img)
+    # Bright vertical highlight, narrower than any real holder.
+    draw.rectangle((560, 80, 680, 860), fill=(250, 250, 252), outline=(20, 20, 20), width=6)
+    for y in range(120, 280, 10):
+        draw.rectangle((575, y, 665, y + 4), fill=(10, 10, 10))
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+    coin_res, slab_res = extract_coin_and_slab_images(buf.getvalue(), enhance=False)
+    assert slab_res is not None
+    _slab_bytes, sw, sh, _sext = slab_res
+    assert sh > sw
+    assert sw / sh >= 0.46
+    assert coin_res is not None
+    _coin_bytes, cw, ch, _cext = coin_res
+    assert abs(cw - ch) < 30
+    assert cw >= 120
+
+
 def test_extract_coin_and_slab_images_returns_both_layers():
     from apps.catalog.image_processing import extract_coin_and_slab_images
 
@@ -1100,6 +1157,100 @@ def test_extract_coin_and_slab_images_returns_both_layers():
         assert coin_img.getpixel((0, 0))[3] == 0
 
 
+def _synthetic_sports_card_with_tall_art_strip() -> Image.Image:
+    """Portrait TCG card with a tall high-contrast art strip that can steal the crop."""
+    desk = _carbon_fiber_mat(900, 1200)
+    draw = ImageDraw.Draw(desk)
+    # Full card ~2.5×3.5 (ratio ~0.71)
+    ox, oy, ow, oh = 220, 120, 460, 650
+    draw.rounded_rectangle(
+        (ox, oy, ox + ow, oy + oh),
+        radius=18,
+        fill=(245, 245, 248),
+        outline=(230, 230, 235),
+        width=8,
+    )
+    # Tall inner photo strip (~0.48) — the historical false winner that clips borders.
+    strip_w = int(ow * 0.48)
+    sx = ox + (ow - strip_w) // 2 + 40  # biased right like the Hurts crop
+    draw.rectangle((sx, oy + 40, sx + strip_w, oy + oh - 80), fill=(20, 90, 40))
+    draw.rectangle((ox + 30, oy + oh - 70, ox + ow - 30, oy + oh - 25), fill=(30, 30, 35))
+    return desk
+
+
+def test_rect_cutout_keeps_full_card_not_tall_art_strip():
+    from apps.catalog.image_processing import _oriented_rect_wh
+
+    img = _synthetic_sports_card_with_tall_art_strip()
+    rect = detect_card_rectangle(img, shape_hint="rect")
+    assert rect is not None
+    _cx, _cy, rw, rh, ang = rect
+    eff_w, eff_h = _oriented_rect_wh(rw, rh, ang)
+    ratio = min(eff_w, eff_h) / max(eff_w, eff_h)
+    assert eff_h >= eff_w * 0.95
+    assert ratio >= 0.55
+
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+    proc_bytes, w, h, ext = process_item_image(
+        buf.getvalue(),
+        clean_cutout=True,
+        enhance=False,
+        shape_hint="rect",
+    )
+    assert ext == "png"
+    assert h > w
+    assert w / h >= 0.55
+
+
+def test_rect_cutout_expands_hurts_desk_art_panel_to_tcg_outline():
+    """Real desk still where Canny only finds the tall art panel (~0.53)."""
+    from pathlib import Path
+
+    from apps.catalog.image_processing import _desk_texture_in_corners
+
+    fixture = Path(__file__).resolve().parent / "fixtures" / "hurts-card-desk.jpg"
+    assert fixture.is_file()
+    proc_bytes, w, h, ext = process_item_image(
+        fixture.read_bytes(),
+        clean_cutout=True,
+        enhance=False,
+        shape_hint="rect",
+    )
+    assert ext == "png"
+    assert h > w
+    # Full TCG outline is ~0.71; reject the historical skinny vault crop (~0.47)
+    # and the tall post-expand AABB that still kept carbon-mat wedges (~0.65).
+    assert 0.68 <= w / h <= 0.78
+    with Image.open(io.BytesIO(proc_bytes)) as opened:
+        # Deskew + pale trim must not leave carbon-mat wedges in the corners.
+        assert not _desk_texture_in_corners(opened.convert("RGBA"))
+
+
+def test_note_cutout_us100_desk_fixture_reads_upright():
+    """Desk $100 can deskew landscape with content inverted; OCR must win the flip."""
+    from pathlib import Path
+
+    fixture = Path(__file__).resolve().parent / "fixtures" / "us100-obverse-desk.jpg"
+    assert fixture.is_file()
+    proc_bytes, w, h, ext = process_item_image(
+        fixture.read_bytes(),
+        clean_cutout=True,
+        enhance=False,
+        shape_hint="note",
+    )
+    assert ext == "png"
+    assert w > h
+    assert w / h >= 1.8
+    # Franklin upright: left half should be darker on average than a 180° flip's left half
+    # is a weak cue; prefer OCR preference positive on the saved orientation.
+    from apps.catalog.image_processing import _ocr_note_orientation_preference
+
+    with Image.open(io.BytesIO(proc_bytes)) as opened:
+        pref = _ocr_note_orientation_preference(opened)
+    assert pref >= 0.0
+
+
 def test_process_item_image_rect_cutout_keeps_art_band_not_text_panel_only():
     img = _synthetic_pokemon_style_card_with_inner_panel()
     buf = io.BytesIO()
@@ -1112,6 +1263,7 @@ def test_process_item_image_rect_cutout_keeps_art_band_not_text_panel_only():
     )
     assert ext == "png"
     assert h > w  # portrait result
+    assert w / h >= 0.55
     with Image.open(io.BytesIO(proc_bytes)) as opened:
         arr = np.array(opened.convert("RGB"))
         # Upper fifth should still contain teal art pixels (not cream text-panel only)
@@ -1317,6 +1469,47 @@ def test_us_two_dollar_keeps_outer_border_not_inner_portrait():
             & (arr[:, :, 3] > 200)
         )
         assert greenish[:, : max(8, w // 6)].any() or greenish[:, -max(8, w // 6) :].any()
+
+
+def test_desk_texture_detects_carbon_corners_with_pale_bleed():
+    """Carbon mats stay desk even when pale bill paper bleeds into the corner patch mean."""
+    from apps.catalog.image_processing import _desk_texture_in_corners
+
+    img = _carbon_fiber_mat(800, 400).convert("RGBA")
+    draw = ImageDraw.Draw(img)
+    # Pale note inset so corners stay mostly mat, with a small white bleed.
+    draw.rounded_rectangle((90, 70, 710, 330), radius=6, fill=(230, 235, 225), outline=(60, 90, 70), width=3)
+    draw.rectangle((90, 70, 130, 100), fill=(220, 225, 215))
+    assert _desk_texture_in_corners(img) is True
+
+
+def test_note_cutout_strips_carbon_desk_margins():
+    """$100-style note on carbon fiber must not keep mat in the cutout corners."""
+    from apps.catalog.image_processing import (
+        _cutout_has_clean_transparent_margin,
+        _desk_texture_in_corners,
+    )
+
+    img = _carbon_fiber_mat(1600, 900)
+    draw = ImageDraw.Draw(img)
+    # Outer paper ~2.35:1 with generous mat margins (matches the vault $100 still).
+    draw.rounded_rectangle((180, 220, 1420, 680), radius=8, fill=(215, 228, 210), outline=(70, 110, 80), width=4)
+    draw.rectangle((210, 250, 360, 295), fill=(40, 90, 55))
+    draw.rectangle((1240, 600, 1390, 650), fill=(40, 90, 55))
+    draw.ellipse((520, 300, 780, 600), fill=(170, 190, 165), outline=(50, 80, 55), width=3)
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+    proc_bytes, w, h, ext = process_item_image(
+        buf.getvalue(), clean_cutout=True, enhance=False, shape_hint="note"
+    )
+    assert ext == "png"
+    assert w / max(1, h) >= 1.8, f"lost landscape note aspect: {w}x{h}"
+    with Image.open(io.BytesIO(proc_bytes)) as opened:
+        assert opened.mode == "RGBA"
+        assert _cutout_has_clean_transparent_margin(opened)
+        assert _desk_texture_in_corners(opened) is False
+        arr = np.array(opened)
+        assert arr[0, 0, 3] == 0
 
 
 def test_cutout_matrix_frack_keeps_metal_window():

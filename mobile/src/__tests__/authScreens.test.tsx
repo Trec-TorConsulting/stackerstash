@@ -15,6 +15,8 @@ describe('LoginScreen', () => {
 
   it('requires both email and password', async () => {
     await render(<LoginScreen navigation={{ navigate: jest.fn() }} />);
+    expect(screen.getByText('STACKER STASH')).toBeTruthy();
+    expect(screen.getByText('Welcome Back')).toBeTruthy();
     await fireEvent.press(screen.getByLabelText('Sign in to vault'));
     expect(screen.getByTestId('auth-error')).toHaveTextContent('Please enter both email and password.');
     expect(mockLogin).not.toHaveBeenCalled();

@@ -23,7 +23,7 @@ export function buildInviteMessage(
 ): string {
   const { webUrl, deepLink } = buildInviteLinks(invite);
   const lines = [
-    `You're invited to join the "${invite.workspace_name}" vault on Stackers Stash as ${invite.role}.`,
+    `You're invited to join the "${invite.workspace_name}" vault on Stacker Stash as ${invite.role}.`,
     webUrl ? `Accept here: ${webUrl}` : '',
     deepLink ? `Open in the app: ${deepLink}` : '',
   ];

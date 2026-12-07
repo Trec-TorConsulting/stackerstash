@@ -211,7 +211,7 @@ export const SettingsScreen: React.FC = () => {
         'Purchases Restored',
         result.verified > 0
           ? `Synced ${result.verified} store entitlement${result.verified === 1 ? '' : 's'}.`
-          : 'Store contacted. No matching Stackers Stash subscriptions were found to verify.'
+          : 'Store contacted. No matching Stacker Stash subscriptions were found to verify.'
       );
     } catch (err: any) {
       const conflict =

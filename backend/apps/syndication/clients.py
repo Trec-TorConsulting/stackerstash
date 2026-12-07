@@ -561,7 +561,7 @@ class ShopifyAdapter(ApiAdapter):
         product: dict[str, Any] = {
             "title": record.title,
             "body_html": "<p>" + record.description.replace("&", "&amp;").replace("<", "&lt;").replace("\n", "<br>") + "</p>",
-            "vendor": "Stackers Stash",
+            "vendor": "Stacker Stash",
             "product_type": record.item.get_category_display(),
             "tags": ", ".join(sorted({str(t) for t in (record.item.tags or [])})[:20]),
             "status": "active",

@@ -119,7 +119,7 @@ MICRO_FINE_OZT_MAX = Decimal("0.050000")
 
 
 def _combined_text(*parts: str | None) -> str:
-    return " ".join(p for p in parts if p)
+    return " ".join(p for p in parts if isinstance(p, str) and p)
 
 
 def is_goldback_context(*parts: str | None) -> bool:
@@ -201,6 +201,13 @@ def normalize_fractional_metal_candidate(candidate: dict[str, Any]) -> dict[str,
     if is_goldback_context(title, notes, series, denomination, mint):
         return candidate
     if _is_circulating_us_coin_text(title, notes, series, denomination, mint):
+        return candidate
+    # Trading / sports cards are not fractional rounds (card numbers like 4/102).
+    if category in {"CARD", "SLAB"} and (
+        str(candidate.get("card_game") or "").strip()
+        or str(candidate.get("card_number") or "").strip()
+        or str(candidate.get("set_name") or "").strip()
+    ):
         return candidate
 
     key = parse_fractional_metal_key(denomination, title, notes, series, mint)

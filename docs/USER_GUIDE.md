@@ -1,6 +1,6 @@
-# Stackers Stash User Guide & How-Tos
+# Stacker Stash User Guide & How-Tos
 
-Welcome to **Stackers Stash** — your self-hosted or SaaS vault for tracking coins, paper currency, bullion bars, rounds, and graded slabs.
+Welcome to **Stacker Stash** — your self-hosted or SaaS vault for tracking coins, paper currency, bullion bars, rounds, and graded slabs.
 
 ---
 
@@ -14,12 +14,12 @@ Welcome to **Stackers Stash** — your self-hosted or SaaS vault for tracking co
 7. [Multi-Vault Management, Shared Vaults & BYOK API Keys (Settings)](#7-multi-vault-management-shared-vaults--byok-api-keys-settings)
 8. [Operator Admin (`/super-admin/`) & Global Admin Portal (`/admin`)](#8-operator-admin-super-admin--global-admin-portal-admin)
 9. [Subscription Tiers, Billing & Dedicated Hosting](#9-subscription-tiers-billing--dedicated-hosting)
-10. [Stackers Stash Mobile App](#10-stackers-stash-mobile-app)
+10. [Stacker Stash Mobile App](#10-stacker-stash-mobile-app)
 
 ---
 
 ## 1. Quick Start: Creating Your Vault
-1. Open the Stackers Stash web app (`http://localhost:5173` in local dev, or `http://localhost:8080` via Docker Compose).
+1. Open the Stacker Stash web app (`http://localhost:5173` in local dev, or `http://localhost:8080` via Docker Compose).
 2. Click **Create Vault**, enter your email, password (8+ characters), and a workspace/vault name (e.g., `"Personal Stack"`).
 3. You are automatically signed into your isolated workspace.
 
@@ -30,7 +30,7 @@ Welcome to **Stackers Stash** — your self-hosted or SaaS vault for tracking co
 - **Automatic & Manual Refresh**:
   - The Dashboard automatically refreshes live spot prices when opened and every **5 minutes** while open.
   - Click the **refresh icon** next to the **Live Spot** header at any time to fetch fresh quotes immediately and recalculate melt values across all bullion items.
-- **Note on Copper (`HG`)**: COMEX copper futures are quoted in USD/lb; Stackers Stash automatically converts them to USD/troy oz (`÷ 14.583333`) so 1 kg copper bars and 1 avdp oz copper rounds calculate accurate melt values.
+- **Note on Copper (`HG`)**: COMEX copper futures are quoted in USD/lb; Stacker Stash automatically converts them to USD/troy oz (`÷ 14.583333`) so 1 kg copper bars and 1 avdp oz copper rounds calculate accurate melt values.
 
 ---
 
@@ -54,20 +54,20 @@ Welcome to **Stackers Stash** — your self-hosted or SaaS vault for tracking co
 ---
 
 ## 4. Migrating from CoinSnap, Numista, PCGS/NGC, or Spreadsheets
-Stackers Stash includes an **Import / Migrate** wizard on the **Collection** page so you can bring existing collections over in seconds:
+Stacker Stash includes an **Import / Migrate** wizard on the **Collection** page so you can bring existing collections over in seconds:
 
 1. Export your collection as a **CSV** from your current platform:
    - **CoinSnap**: Use CoinSnap's *Export Collection (CSV via email)* feature.
    - **Numista**: Go to *My Coins -> Export -> CSV*.
    - **PCGS / NGC Set Registry**: Export inventory table to CSV.
    - **Excel / Google Sheets**: Save or download as `.csv`.
-2. In Stackers Stash, open **Collection** and click **Import / Migrate CSV**.
+2. In Stacker Stash, open **Collection** and click **Import / Migrate CSV**.
 3. Select your `.csv` file:
-   - Stackers Stash **auto-detects** the source format (`CoinSnap Export`, `Numista Export`, `PCGS / NGC Registry`, `Stackers Stash Native`, or `Custom Spreadsheet`).
+   - Stacker Stash **auto-detects** the source format (`CoinSnap Export`, `Numista Export`, `PCGS / NGC Registry`, `Stacker Stash Native`, or `Custom Spreadsheet`).
    - Review or adjust any **Column Mapping** dropdowns (or set columns to `— Skip —`).
    - Check the **Sample Preview** table to verify synthesized titles, metals, grades, and values.
    - *(Optional)* If your CSV contains image URLs (such as CoinSnap's `Obverse Image` / `Reverse Image`), keep **Download and attach photos** checked to import them best-effort.
-4. Click **Import Items**. Stackers Stash strips currency formatting (`$1,250.00`), normalizes metal/composition strings (`"90% Silver"` → `SILVER`, `"Copper-Nickel Clad"` → `NONE`), cleans up item titles for vault uniformity, and automatically queues throttled background appraisals for newly imported items.
+4. Click **Import Items**. Stacker Stash strips currency formatting (`$1,250.00`), normalizes metal/composition strings (`"90% Silver"` → `SILVER`, `"Copper-Nickel Clad"` → `NONE`), cleans up item titles for vault uniformity, and automatically queues throttled background appraisals for newly imported items.
 
 ---
 
@@ -115,7 +115,7 @@ Stackers Stash includes an **Import / Migrate** wizard on the **Collection** pag
 ---
 
 ## 8. Operator Admin (`/super-admin/`) & Global Admin Portal (`/admin`)
-Stackers Stash has two distinct admin surfaces:
+Stacker Stash has two distinct admin surfaces:
 
 | Surface | URL | Who | Purpose |
 | :--- | :--- | :--- | :--- |
@@ -132,7 +132,7 @@ cd backend
 
 ## 9. Subscription Tiers, Billing & Dedicated Hosting
 
-Stackers Stash offers five transparent access plans while keeping **CSV import/export, BYOK AI, and Shared Vaults** enabled on every tier:
+Stacker Stash offers five transparent access plans while keeping **CSV import/export, BYOK AI, and Shared Vaults** enabled on every tier:
 
 | Plan | Monthly Price | Owned Vaults | Active Items | Hosting |
 | :--- | :--- | :--- | :--- | :--- |
@@ -152,7 +152,7 @@ Stackers Stash offers five transparent access plans while keeping **CSV import/e
 
 ---
 
-## 10. Stackers Stash Mobile App
+## 10. Stacker Stash Mobile App
 The native **iOS & Android** app (`mobile/`, Expo SDK 58 / React Native) is a full collection client for the same backend and vaults:
 - **Sign in / register / accept invites**, with sessions stored in iOS Keychain / Android Keystore and automatic `X-Workspace-Id` vault switching.
 - **Guided camera** with coin, banknote/Goldback, slab/bar, trading-card, and flip reticles, soft-assist haptics, and two-sided Front/Back intake that merges identification results before anything is saved.

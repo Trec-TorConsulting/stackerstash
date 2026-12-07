@@ -7,8 +7,8 @@ import io
 import re
 from datetime import date, datetime, timedelta
 from decimal import Decimal
+from html import escape
 from typing import Any
-from xml.sax.saxutils import escape
 
 from django.conf import settings
 from django.db import transaction
@@ -391,7 +391,7 @@ def build_statement_pdf(agreements: list[ConsignmentAgreement], *, shop_name: st
         topMargin=0.6 * inch,
         bottomMargin=0.6 * inch,
         title="Consignor Settlement Statement",
-        author="Stackers Stash",
+        author="Stacker Stash",
     )
     story = [
         Paragraph("Consignor Settlement Statement", styles["Title"]),

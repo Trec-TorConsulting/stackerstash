@@ -146,7 +146,7 @@ def render_pdf(size: str, items: list[dict[str, Any]], *, cipher: str | None, co
     page_w, page_h = w_dots * pt, h_dots * pt
     buf = io.BytesIO()
     pdf = canvas.Canvas(buf, pagesize=(page_w, page_h))
-    pdf.setTitle("Stackers Stash labels")
+    pdf.setTitle("Stacker Stash labels")
     copies = max(1, min(int(copies), 99))
     for data in items:
         f = prepare_fields(data, cipher)

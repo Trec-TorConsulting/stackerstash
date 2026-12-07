@@ -22,6 +22,13 @@ def test_parse_ocr_numismatic_hints_pcgs_slash_and_goldback():
     assert h2["year"] == "2023"
 
 
+def test_parse_ocr_reduces_pcgs_slash_barcode_hint():
+    h = parse_ocr_numismatic_hints("PCGS MS64\n1963-D 25C", barcode_hint="5875.64/53646429")
+    assert h["cert_number"] == "53646429"
+    assert h["grading_service"] == "PCGS"
+    assert h["grade"] == "MS64"
+
+
 def test_extract_barcode_hint_graceful_on_blank_image():
     img = Image.new("RGB", (120, 120), color=(240, 240, 240))
     buf = io.BytesIO()

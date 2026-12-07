@@ -51,8 +51,17 @@ export const linking: LinkingOptions<any> = {
   config: {
     screens: {
       InviteAccept: 'invite/:token',
+      Main: {
+        screens: {
+          ScanTab: {
+            screens: {
+              Capture: 'scan',
+            },
+          },
+        },
+      },
     },
-  },
+  } as NonNullable<LinkingOptions<any>['config']>,
 };
 const Tab = createBottomTabNavigator();
 const VaultStackNav = createNativeStackNavigator();

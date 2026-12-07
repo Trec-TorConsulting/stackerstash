@@ -12,13 +12,13 @@ from apps.catalog.api import catalog_router
 from apps.catalog.holds import HOLD_PERIOD_ACTIVE, HoldPeriodActive
 from apps.catalog.showcase_api import public_showcase_router
 from apps.dealer_desk.api import dealer_router
-from apps.pos.api import pos_router
-from apps.registry.api import registry_router, wantlist_router
 from apps.developer.api import developer_router, integrations_router, public_items_router
 from apps.emergency.api import emergency_public_router, emergency_router
 from apps.grading.api import grading_router
 from apps.group_grading.api import group_grading_router
 from apps.liquidity.api import liquidity_router
+from apps.pos.api import pos_router
+from apps.registry.api import registry_router, wantlist_router
 from apps.reports.api import reports_router
 from apps.syndication.api import syndication_router
 from apps.tax.api import tax_router

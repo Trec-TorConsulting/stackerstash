@@ -31,9 +31,42 @@ jest.mock('expo-camera', () => {
       }));
       return React.createElement(View, { testID: 'mock-camera-view', ...props });
     }),
-    useCameraPermissions: () => [{ granted: true }, jest.fn()],
+    useCameraPermissions: () => [{ granted: true, canAskAgain: true }, jest.fn()],
   };
 });
+
+jest.mock('react-native-vision-camera', () => {
+  const React = require('react');
+  const { View } = require('react-native');
+  const focusTo = jest.fn(async () => undefined);
+  global.__visionCameraFocusTo = focusTo;
+  return {
+    Camera: React.forwardRef((props, ref) => {
+      React.useImperativeHandle(ref, () => ({ focusTo }));
+      return React.createElement(View, { testID: 'mock-camera-view', ...props });
+    }),
+    useCameraPermission: () => ({
+      hasPermission: true,
+      canRequestPermission: true,
+      requestPermission: jest.fn(async () => true),
+    }),
+    useFrameOutput: () => ({ kind: 'frame' }),
+    usePhotoOutput: () => ({
+      capturePhotoToFile: jest.fn(async () => ({
+        filePath: '/tmp/mock_capture.jpg',
+        width: 1600,
+        height: 1600,
+      })),
+      prepareSettings: jest.fn(async () => undefined),
+    }),
+    CommonResolutions: { UHD_4_3: { width: 3024, height: 4032 } },
+    useCameraDevice: () => ({ id: 'back' }),
+  };
+});
+
+jest.mock('react-native-worklets', () => ({
+  scheduleOnRN: (fn, ...args) => fn(...args),
+}));
 
 jest.mock('expo-image-manipulator', () => ({
   manipulateAsync: jest.fn(async (uri, _actions, _saveOptions) => ({

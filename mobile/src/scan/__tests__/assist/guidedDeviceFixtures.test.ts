@@ -92,12 +92,22 @@ describe('Guided 4.3 device-photo fixtures', () => {
     expect(state.gates.presence || state.progress > 0 || state.completed).toBe(true);
   });
 
-  it('sports card on desk: card mode detects portrait subject', () => {
+  it('sports card on desk: card mode detects portrait subject and can lock green', () => {
     const b64 = deskCompositeBase64('score-obverse.jpg', 0.5);
-    const { state, last } = feedLock(b64, 'card', 12);
+    const { state, last } = feedLock(b64, 'card', 14);
     expect(last.box).not.toBeNull();
     expect(last.box!.height).toBeGreaterThan(last.box!.width * 0.95);
-    expect(state.gates.presence || state.progress > 0 || state.completed).toBe(true);
+    // Shape-aware card sharpness floor (0.32) lets a steady device still clear green.
+    expect(state.lockReady || state.completed || state.progress >= 0.85).toBe(true);
+  });
+
+  it('$100 note on desk: note mode detects landscape subject and can lock green', () => {
+    // Real vault still composited onto carbon fiber (device photo path without CoreDevice).
+    const b64 = readFixtureBase64('us100-obverse-desk.jpg');
+    const { state, last } = feedLock(b64, 'note', 14);
+    expect(last.box).not.toBeNull();
+    expect(last.box!.width).toBeGreaterThan(last.box!.height);
+    expect(state.lockReady || state.completed || state.progress >= 0.85).toBe(true);
   });
 
   it('raw empty-ish desk weave never completes', () => {

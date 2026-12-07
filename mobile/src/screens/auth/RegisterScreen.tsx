@@ -44,7 +44,7 @@ export const RegisterScreen: React.FC<{ navigation: any }> = ({ navigation }) =>
       <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
         <View style={styles.header}>
           <Text style={styles.badge}>CREATE VAULT</Text>
-          <Text style={styles.title} accessibilityRole="header">Join Stackers Stash</Text>
+          <Text style={styles.title} accessibilityRole="header">Join Stacker Stash</Text>
           <Text style={styles.subtitle}>Start scanning and tracking your collection</Text>
         </View>
 
