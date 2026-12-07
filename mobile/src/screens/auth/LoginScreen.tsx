@@ -42,7 +42,7 @@ export const LoginScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
     >
       <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
         <View style={styles.header}>
-          <Text style={styles.badge}>STACKERS STASH</Text>
+          <Text style={styles.badge}>STACKER STASH</Text>
           <Text style={styles.title} accessibilityRole="header">Welcome Back</Text>
           <Text style={styles.subtitle}>Sign in to manage your vault and scans</Text>
         </View>

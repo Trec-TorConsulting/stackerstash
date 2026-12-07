@@ -99,8 +99,8 @@ def build_schedule_d_pdf(allocations, *, year: int, summary: dict | None = None)
         rightMargin=0.5 * inch,
         topMargin=0.5 * inch,
         bottomMargin=0.5 * inch,
-        title=f"Stackers Stash Form 8949 / Schedule D {year}",
-        author="Stackers Stash",
+        title=f"Stacker Stash Form 8949 / Schedule D {year}",
+        author="Stacker Stash",
     )
     story = [
         Paragraph(f"Form 8949 / Schedule D Summary - Tax Year {year}", styles["Title"]),

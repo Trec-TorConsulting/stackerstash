@@ -182,7 +182,7 @@ export const VaultManagementModal: React.FC<VaultManagementModalProps> = ({
   const handleShareInvite = async (inv: WorkspaceInvitation) => {
     try {
       await Share.share({
-        title: `Join ${inv.workspace_name || currentWorkspace?.name || 'my vault'} on Stackers Stash`,
+        title: `Join ${inv.workspace_name || currentWorkspace?.name || 'my vault'} on Stacker Stash`,
         message: buildInviteMessage({
           ...inv,
           workspace_name: inv.workspace_name || currentWorkspace?.name || 'Vault',

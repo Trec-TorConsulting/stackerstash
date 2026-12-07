@@ -427,7 +427,7 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
     <div className="space-y-5">
       {/* Print-Only Insurance Summary Header */}
       <div className="hidden print-only border-b border-slate-300 pb-3 mb-4">
-        <h1 className="text-xl font-bold">Stackers Stash — Vault Inventory &amp; Insurance Report</h1>
+        <h1 className="text-xl font-bold">Stacker Stash — Vault Inventory &amp; Insurance Report</h1>
         <p className="text-xs mt-1">
           Vault: {workspace?.name || "Primary Vault"} • Entries: {items.length} of {totalCount} •
           Total Market Value: {maskMoney(formatUsd(totalPortfolioPrintValue.toFixed(2)))}

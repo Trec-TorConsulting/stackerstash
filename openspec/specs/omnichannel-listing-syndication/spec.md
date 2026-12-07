@@ -1,7 +1,7 @@
 # omnichannel-listing-syndication Specification
 
 ## Purpose
-Defines 1-click omnichannel listing export and API syndication from Stackers Stash vault items to eBay Seller Hub, Whatnot Bulk Auction CSV, HiBid/LiveAuctioneers, Shopify Metafields, and Reddit `r/pmsforsale` Markdown proof posts.
+Defines 1-click omnichannel listing export and API syndication from Stacker Stash vault items to eBay Seller Hub, Whatnot Bulk Auction CSV, HiBid/LiveAuctioneers, Shopify Metafields, and Reddit `r/pmsforsale` Markdown proof posts.
 
 ## Requirements
 

@@ -391,7 +391,7 @@ def build_statement_pdf(agreements: list[ConsignmentAgreement], *, shop_name: st
         topMargin=0.6 * inch,
         bottomMargin=0.6 * inch,
         title="Consignor Settlement Statement",
-        author="Stackers Stash",
+        author="Stacker Stash",
     )
     story = [
         Paragraph("Consignor Settlement Statement", styles["Title"]),

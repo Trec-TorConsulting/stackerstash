@@ -299,7 +299,7 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
           Camera Access Required
         </Text>
         <Text style={styles.permissionSubtitle}>
-          Stackers Stash uses your camera to capture high-detail photos of coins, currency, and slabs
+          Stacker Stash uses your camera to capture high-detail photos of coins, currency, and slabs
           for your vault.
         </Text>
 

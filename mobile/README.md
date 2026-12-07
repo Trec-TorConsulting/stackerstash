@@ -1,6 +1,6 @@
-# Stackers Stash Mobile (iOS & Android)
+# Stacker Stash Mobile (iOS & Android)
 
-Native companion and full collection client for **Stackers Stash**, built with **Expo SDK 58** and **React Native**.
+Native companion and full collection client for **Stacker Stash**, built with **Expo SDK 58** and **React Native**.
 
 ---
 

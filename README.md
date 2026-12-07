@@ -1,8 +1,8 @@
-# Stackers Stash — Coins, Paper Currency & Bullion Collection Tracker
+# Stacker Stash — Coins, Paper Currency & Bullion Collection Tracker
 
 An enterprise-grade, multi-tenant SaaS & self-hosted PWA for collectors and precious-metals stackers. Catalog coins, paper banknotes, 1 kg copper bars, Geiger silver slabs, rounds, coin flips, and PCGS/NGC/PMG graded slabs in one unified vault.
 
-> **New to Stackers Stash?** Read the [User Guide & Migration How-Tos](docs/USER_GUIDE.md) for step-by-step instructions on scanning items, configuring BYOK keys, and migrating from CoinSnap, Numista, or PCGS/NGC.
+> **New to Stacker Stash?** Read the [User Guide & Migration How-Tos](docs/USER_GUIDE.md) for step-by-step instructions on scanning items, configuring BYOK keys, and migrating from CoinSnap, Numista, or PCGS/NGC.
 
 ---
 
@@ -15,7 +15,7 @@ An enterprise-grade, multi-tenant SaaS & self-hosted PWA for collectors and prec
   - Auto-refreshes on the Dashboard (with a one-click inline refresh icon) and via Celery Beat every 5 minutes.
   - Supports troy ounces (`ozt`), grams (`g`), kilograms (`kg`), and avoirdupois ounces (`oz`).
 - **Multi-Platform CSV Migration Wizard**:
-  - Auto-detects exports from **CoinSnap**, **Numista**, **PCGS/NGC Set Registry**, **Stackers Stash**, or custom spreadsheets.
+  - Auto-detects exports from **CoinSnap**, **Numista**, **PCGS/NGC Set Registry**, **Stacker Stash**, or custom spreadsheets.
   - Interactive column mapper with live sample preview, currency/metal/grade normalization, title synthesis, and optional best-effort photo URL importing.
 - **Trading Cards & Collectible Cards**: First-class `CARD` category with card-specific specs (game, set, card number), PSA/BGS/CGC/SGC grading services and cert lookups, and card pricing sources (PriceCharting, Pokémon TCG API, TCGplayer, Collectr).
 - **Goldbacks & Silverbacks**: Dedicated currency taxonomy with all official Goldback denominations and states, 24K `.9999` purity (1 Goldback = 1/1000 ozt), and live-spot melt pricing.

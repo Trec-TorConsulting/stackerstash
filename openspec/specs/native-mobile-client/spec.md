@@ -219,7 +219,7 @@ The mobile client SHALL offer Upgrade and Restore Purchases actions that use Sto
 
 #### Scenario: Upgrade launches native product purchase
 - **WHEN** an eligible user taps Upgrade on `SettingsScreen`
-- **THEN** the app loads store products for the configured Stackers Stash monthly SKUs and starts a native purchase sheet for the selected product
+- **THEN** the app loads store products for the configured Stacker Stash monthly SKUs and starts a native purchase sheet for the selected product
 
 #### Scenario: Restore contacts the store then the API
 - **WHEN** the user taps Restore App Store Purchases or Restore Play Purchases
@@ -239,3 +239,22 @@ The mobile client SHALL provide Containers CRUD, photo crop/rotate, offline scan
 #### Scenario: Sentry crash reporting, ErrorBoundary, and VoiceOver/TalkBack accessibility
 - **WHEN** an unhandled error occurs or a user enables VoiceOver/TalkBack and 200% Dynamic Type
 - **THEN** `ErrorBoundary` + `@sentry/react-native` capture the error with recovery UI, all controls have >=44×44pt targets, >=4.5:1 contrast (`#94A3B8`), `minHeight` containers, `KeyboardAvoidingView`, `useSafeAreaInsets`, and `onRequestClose`
+
+### Requirement: Singular Stacker Stash display name on native clients
+The iOS and Android clients SHALL present the product name as singular `Stacker Stash` on the signed-out login badge, registration title, home-screen label, camera and photo permission prompts, and collaborator invite share text. Technical identifiers SHALL remain unchanged.
+
+#### Scenario: Welcome Back login shows the singular name
+- **WHEN** a signed-out user opens the native sign-in screen
+- **THEN** the badge reads `STACKER STASH` above the Welcome Back heading
+
+#### Scenario: Home screen and permission prompts use the singular name
+- **WHEN** the app is installed on iOS or Android and the system asks for camera or photo access
+- **THEN** the home-screen label and the permission copy say `Stacker Stash`
+
+#### Scenario: Invite share text uses the singular name
+- **WHEN** an owner shares a vault invite from the native client
+- **THEN** the share title and message name `Stacker Stash` and do not say `Stackers Stash`
+
+#### Scenario: Bundle identity stays stable
+- **WHEN** the display name is corrected
+- **THEN** the bundle id, URL scheme, and existing Xcode target name are not renamed

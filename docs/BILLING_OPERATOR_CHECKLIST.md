@@ -25,7 +25,7 @@ Use before enabling `BILLING_ENFORCE_TIERS=true` in production (`stackerstash.co
 
 ## Single-rail rules
 
-- One Stackers account may have **one** active paid rail: `STRIPE` **or** `APPLE_IAP` **or** `GOOGLE_PLAY`.
+- One Stacker Stash account may have **one** active paid rail: `STRIPE` **or** `APPLE_IAP` **or** `GOOGLE_PLAY`.
 - Cross-rail checkout/verify returns HTTP `409` `BILLING_RAIL_CONFLICT`.
 - Audit existing accounts for dual signals (`stripe_subscription_id` set **and** `source` in `APPLE_IAP`/`GOOGLE_PLAY`) and resolve manually before enforcement.
 

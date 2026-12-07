@@ -860,7 +860,7 @@ def _attempt_ocr_fallback(
                     images=None,
                     extra_headers={
                         "HTTP-Referer": "https://stackerstash.com",
-                        "X-Title": "Stackers Stash",
+                        "X-Title": "Stacker Stash",
                     },
                     timeout=_text_timeout(),
                 ),
@@ -1307,7 +1307,7 @@ def identify_images(
                         o_model,
                         prompt,
                         images=compact_vision_images,
-                        extra_headers={"HTTP-Referer": "https://stackerstash.com", "X-Title": "Stackers Stash"},
+                        extra_headers={"HTTP-Referer": "https://stackerstash.com", "X-Title": "Stacker Stash"},
                         timeout=min(25.0, remaining),
                     )
                     return _record_vision_success(
@@ -1861,7 +1861,7 @@ def estimate_item_value_with_ai(
                     o_model,
                     prompt,
                     images=raw_images_for_compat,
-                    extra_headers={"HTTP-Referer": "https://stackerstash.com", "X-Title": "Stackers Stash"},
+                    extra_headers={"HTTP-Referer": "https://stackerstash.com", "X-Title": "Stacker Stash"},
                     timeout=min(25.0, deadline - time.monotonic()),
                 )
                 val, normalized = _normalize_ai_appraisal(

@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Stackers Stash",
+    "name": "Stacker Stash",
     "slug": "stackers-stash-mobile",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -13,8 +13,8 @@
       "bundleIdentifier": "com.stackerstash.mobile",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
-        "NSCameraUsageDescription": "Allow Stackers Stash to access your camera to scan coins, currency, slabs, and collectibles.",
-        "NSPhotoLibraryUsageDescription": "Allow Stackers Stash to select collectible images from your library.",
+        "NSCameraUsageDescription": "Allow Stacker Stash to access your camera to scan coins, currency, slabs, and collectibles.",
+        "NSPhotoLibraryUsageDescription": "Allow Stacker Stash to select collectible images from your library.",
         "NSAppTransportSecurity": {
           "NSAllowsArbitraryLoads": false,
           "NSExceptionDomains": {
@@ -45,7 +45,7 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Allow Stackers Stash to access your camera to scan coins, currency, slabs, and collectibles.",
+          "cameraPermission": "Allow Stacker Stash to access your camera to scan coins, currency, slabs, and collectibles.",
           "recordAudioAndroid": false,
           "microphonePermission": false
         }
@@ -53,7 +53,7 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Allow Stackers Stash to select collectible images from your library.",
+          "photosPermission": "Allow Stacker Stash to select collectible images from your library.",
           "microphonePermission": false
         }
       ],

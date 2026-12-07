@@ -161,7 +161,7 @@ describe('VaultManagementModal: collaborators tab', () => {
 
     await fireEvent.press(screen.getByTestId('invite-share-btn'));
     await waitFor(() => expect(share).toHaveBeenCalled());
-    expect((share.mock.calls[0][0] as any).title).toBe('Join Main on Stackers Stash');
+    expect((share.mock.calls[0][0] as any).title).toBe('Join Main on Stacker Stash');
     await fireEvent.press(screen.getByTestId('invite-copy-btn'));
     expect(await screen.findByText('Copied!')).toBeTruthy();
     expect(Clipboard.setStringAsync).toHaveBeenCalledWith(expect.stringContaining('/invite/tok1'));
