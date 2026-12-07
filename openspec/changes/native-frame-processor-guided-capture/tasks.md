@@ -30,7 +30,7 @@
 
 1. Capture live iOS screenshots: note + card (and ideally coin) with **green** guide corners + Auto-Snap (`4.1`).
 2. Screenshot Scan Review with detected category **before** identify finishes (`4.2`).
-3. Harden live classifier so inset-coin novelty cards stay `card`/`slab`, not circular coin overlay.
+3. [x] Harden live classifier so inset-coin novelty cards stay `card`/`slab`, not circular coin overlay (`looseLooksLikeCard` / `insetCoinOnCard` in `cameraMetrics.ts`; Jest `insetCoinCard.test.ts`).
 4. Android device verification (deferred — no device).
 5. Archive `native-frame-processor-guided-capture` into main specs only after `4.1`/`4.2` are checked.
 6. Rebuild/install the native client with the latest JS bundle after any post-merge CaptureScreen changes (App Store / TestFlight is separate from K3s).

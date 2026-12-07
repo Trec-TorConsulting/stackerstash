@@ -510,8 +510,13 @@ export function detectSubjectBox(
   let minBoundRow = minRow;
   let maxBoundRow = maxRow;
   let salience = filled;
-  const looseArea =
-    ((maxCol - minCol + 1) / width) * ((maxRow - minRow + 1) / height);
+  const looseW = maxCol - minCol + 1;
+  const looseH = maxRow - minRow + 1;
+  const looseArea = (looseW / width) * (looseH / height);
+  const loosePhysAspect = (looseW * viewfinderAspect) / Math.max(0.01, looseH);
+  const looseLooksLikeCard =
+    (loosePhysAspect >= 0.6 && loosePhysAspect <= 0.84) ||
+    (loosePhysAspect >= 1.19 && loosePhysAspect <= 1.56);
   // A card that fills under half the frame still grows a dim halo. That halo
   // is tall enough to leave the card aspect band and get labeled a slab.
   // A large lit mat (over half the frame) may hide a much smaller core.
@@ -529,10 +534,25 @@ export function detectSubjectBox(
       (tightened.minCol + tightened.maxCol) / 2 / width <= 0.7 &&
       (tightened.minRow + tightened.maxRow) / 2 / height >= 0.3 &&
       (tightened.minRow + tightened.maxRow) / 2 / height <= 0.7;
+    const coreW = tightened ? tightened.maxCol - tightened.minCol + 1 : 0;
+    const coreH = tightened ? tightened.maxRow - tightened.minRow + 1 : 0;
+    const corePhysAspect =
+      tightened != null
+        ? (coreW * viewfinderAspect) / Math.max(0.01, coreH)
+        : 0;
+    const coreNearSquare = corePhysAspect >= 0.85 && corePhysAspect <= 1.18;
+    // Novelty cards / Halo slabs often print a bright round coin. Do not collapse
+    // a card-aspect outer box onto that inset disk — keep the outer collectible.
+    const insetCoinOnCard =
+      looseLooksLikeCard &&
+      tightened != null &&
+      coreNearSquare &&
+      tightened.areaRatio < looseArea * 0.72;
     // A blurry coin's box can run to the frame edge. Keep the bright centered
     // core so the lock follows the coin instead of that edge.
     if (
       tightened &&
+      !insetCoinOnCard &&
       tightened.areaRatio < looseArea * 0.85 &&
       tightened.areaRatio >= 0.04 &&
       (looseArea > 0.5 || coreIsMostOfBox || (looseTouchesFrame && coreCentered))
@@ -604,7 +624,14 @@ export function detectSubjectBox(
   let boundMaxCol = maxBoundCol;
   let boundMinRow = minBoundRow;
   let boundMaxRow = maxBoundRow;
-  if (shape === 'slab' && physicalAspect >= 0.88 && physicalAspect <= 1.14) {
+  // Only collapse a near-square slab window onto an inner coin when the outer
+  // silhouette was not already a trading-card aspect (inset-coin novelty cards).
+  if (
+    shape === 'slab' &&
+    physicalAspect >= 0.88 &&
+    physicalAspect <= 1.14 &&
+    !looseLooksLikeCard
+  ) {
     const disk = innerDarkDisk(
       luma,
       width,
