@@ -36,7 +36,7 @@ def sign_payload(secret: str, raw_body: bytes, *, timestamp: int | None = None) 
     ts = int(timestamp if timestamp is not None else time.time())
     digest = hmac.new(
         secret.encode("utf-8"),
-        f"{ts}.".encode("utf-8") + raw_body,
+        f"{ts}.".encode() + raw_body,
         hashlib.sha256,
     ).hexdigest()
     return f"t={ts},v1={digest}", ts

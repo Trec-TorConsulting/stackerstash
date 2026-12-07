@@ -9,8 +9,13 @@ from django.utils import timezone
 
 from apps.accounts.models import AccountSubscription, PlanTier
 from apps.catalog.models import CollectionItem
-from apps.liquidity.models import DealAlertRule, LiquidityQuoteRequest, VerifiedDealerListing
-from apps.liquidity.services import anonymized_item_snapshot, compute_premium, evaluate_deal_alerts, ingest_offers
+from apps.liquidity.models import DealAlertRule, VerifiedDealerListing
+from apps.liquidity.services import (
+    anonymized_item_snapshot,
+    compute_premium,
+    evaluate_deal_alerts,
+    ingest_offers,
+)
 
 BASE = "/api/v1/liquidity"
 

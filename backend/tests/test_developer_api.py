@@ -2,23 +2,17 @@
 
 from __future__ import annotations
 
-import hashlib
-import hmac
-import json
 from decimal import Decimal
-from unittest.mock import MagicMock
 
 import httpx
 import pytest
 from django.core.cache import cache
-from django.utils import timezone
 
 from apps.accounts.models import AccountSubscription, PlanTier
 from apps.catalog.models import CollectionItem
 from apps.developer import accounting, webhooks
 from apps.developer.models import (
     AccountingConnection,
-    ApiKey,
     CdnExchangeCredential,
     WebhookDeliveryLog,
     WebhookEndpoint,
@@ -170,12 +164,11 @@ def test_webhook_hmac_sign_verify_and_retry_on_500(dealer, monkeypatch):
 def test_webhook_ssrf_blocks_private_url(dealer):
     _, ws, token = dealer
     # use api via client
-    from django.test import Client
 
     # direct validate
-    with pytest.raises(Exception):
+    with pytest.raises(ValueError):
         webhooks.validate_webhook_url("http://127.0.0.1/hook")
-    with pytest.raises(Exception):
+    with pytest.raises(ValueError):
         webhooks.validate_webhook_url("https://localhost/hook")
 
 

@@ -5,7 +5,6 @@ from __future__ import annotations
 import re
 from datetime import date, datetime
 from decimal import Decimal
-from typing import Any
 from uuid import UUID
 
 from django.http import HttpResponse
@@ -151,7 +150,7 @@ def _batch_out(batch: GradingSubmissionBatch) -> BatchOut:
         handling_fee=batch.handling_fee,
         notes=batch.notes,
         created_at=batch.created_at,
-        lines=[_line_out(l) for l in lines],
+        lines=[_line_out(line) for line in lines],
     )
 
 
@@ -281,7 +280,7 @@ def packing_list(request, batch_id: UUID):
     ]
     body = "\n".join(
         [
-            f"Grading Submission Packing List",
+            "Grading Submission Packing List",
             f"Service: {batch.service}",
             f"Submission #: {batch.submission_number or '(none)'}",
             f"Tier: {batch.tier_name or '(none)'}",

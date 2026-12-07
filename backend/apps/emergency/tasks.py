@@ -19,8 +19,8 @@ def _notify_owner(request: EmergencyAccessRequest, subject: str, body: str) -> N
     owner = request.workspace.owner
     # Prefer Django email if configured; always stamp notified_at for audit.
     try:
-        from django.core.mail import send_mail
         from django.conf import settings
+        from django.core.mail import send_mail
 
         if owner.email:
             send_mail(

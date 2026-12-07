@@ -22,7 +22,6 @@ from .apikey_auth import ApiKeyAuth, require_api_scope
 from .cdn import sync_wholesale_benchmarks
 from .models import (
     ALL_SCOPES,
-    READ_SCOPES,
     WEBHOOK_EVENTS,
     WRITE_SCOPES,
     AccountingConnection,

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import io
+import logging
 import zipfile
 from datetime import date, timedelta
 from decimal import Decimal
@@ -18,6 +19,8 @@ from apps.valuation.models import SpotPriceSnapshot, VaultValuationSnapshot
 
 from .models import EstateContactSheet, InsurancePolicyProfile
 from .pdf import build_executor_guide_pdf, build_schedule_summary_pdf
+
+logger = logging.getLogger(__name__)
 
 
 def get_or_create_insurance_profile(workspace) -> InsurancePolicyProfile:
@@ -197,6 +200,7 @@ def build_insurance_packet_zip(workspace, profile: InsurancePolicyProfile | None
                 with photo.image.open("rb") as fh:
                     zf.writestr(candidate, fh.read())
             except Exception:
+                logger.debug("Skipping unreadable photo in insurance zip", exc_info=True)
                 continue
         zf.writestr(
             "manifest.json",
@@ -269,9 +273,9 @@ def build_step_up_basis_report(workspace, valuation_date: date) -> tuple[bytes, 
 
     # Minimal PDF
     from reportlab.lib.pagesizes import letter
+    from reportlab.lib.styles import getSampleStyleSheet
     from reportlab.lib.units import inch
     from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer
-    from reportlab.lib.styles import getSampleStyleSheet
 
     pdf_buf = io.BytesIO()
     doc = SimpleDocTemplate(pdf_buf, pagesize=letter, leftMargin=0.75 * inch, rightMargin=0.75 * inch)

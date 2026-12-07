@@ -157,7 +157,7 @@ def _deal_out(o: DealerPriceOffer) -> DealOut:
 
 @liquidity_router.get("/skus", response=list[SkuOut], auth=None)
 def list_skus(request):
-    return [SkuOut(code=c, label=l) for c, l in CANONICAL_SKUS]
+    return [SkuOut(code=c, label=label) for c, label in CANONICAL_SKUS]
 
 
 @liquidity_router.get("/deals", response=list[DealOut])
