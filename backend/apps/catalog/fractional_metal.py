@@ -211,7 +211,6 @@ def normalize_fractional_metal_candidate(candidate: dict[str, Any]) -> dict[str,
         return candidate
 
     key = parse_fractional_metal_key(denomination, title, notes, series, mint)
-    micro_ctx = is_micro_fractional_context(title, notes, series, denomination, mint)
     try:
         existing_weight = Decimal(str(candidate.get("weight_value") or 0))
     except Exception:
