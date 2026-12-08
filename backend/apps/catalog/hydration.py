@@ -59,13 +59,13 @@ def _set_if_allowed(item: CollectionItem, field: str, value: Any, source: str, p
     if provenance.get(field) == "USER":
         return False
     current = getattr(item, field, None)
-    if (
-        not _empty(current, field=field, provenance=provenance)
-        and provenance.get(field) not in (None, "AI", source)
+    # Only fill empties, or replace AI / same-source values — never clobber PCGS/STATIC/etc.
+    if not _empty(current, field=field, provenance=provenance) and provenance.get(field) not in (
+        None,
+        "AI",
+        source,
     ):
-        # Keep higher-priority non-USER sources unless AI / same source
-        if provenance.get(field) in {"STATIC", "PCGS", "NUMISTA", "TRANSITION"} and source == "AI":
-            return False
+        return False
     model_field = CollectionItem._meta.get_field(field)
     max_len = getattr(model_field, "max_length", None)
     if max_len and isinstance(value, str):

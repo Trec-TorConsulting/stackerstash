@@ -1,0 +1,10 @@
+# Allowlist static catalog ref_key fields — gitleaks generic-api-key matches "…_key": "…"
+title = "stackerstash"
+
+[allowlist]
+description = "Static reference catalog keys and fixtures"
+paths = [
+  '''backend/apps/catalog/fixtures/reference/packs/''',
+  '''backend/tests/test_complete_static_reference_catalog\.py''',
+  '''backend/tests/test_item_reference_hydration\.py''',
+]

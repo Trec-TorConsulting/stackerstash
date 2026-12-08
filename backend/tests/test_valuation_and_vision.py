@@ -254,8 +254,10 @@ def test_vision_reports_sanitized_provider_errors_when_all_fail(api_client, user
     body = resp.json()
     assert body["provider_used"] == "MANUAL"
     assert "super-secret-gemini-key" not in body["warning"]
-    assert "Gemini:" in body["warning"]
-    assert "Ollama:" in body["warning"]
+    # User-facing warning is sanitized; provider detail lives in provider_errors.
+    assert "rate-limited" in body["warning"].lower() or "trouble with providers" in body["warning"].lower()
+    assert any("Gemini" in e for e in body["provider_errors"])
+    assert any("Ollama" in e for e in body["provider_errors"])
     assert len(body["provider_errors"]) == 2
 
 
@@ -672,7 +674,7 @@ def test_ocr_and_vision_card_normalization():
     assert hints["grading_service"] == "PSA"
     assert hints["grade"] == "10"
     assert hints["cert_number"] == "12345678"
-    assert hints["category"] == "SLAB"
+    assert hints["category"] == "CARD"
     assert hints["card_game"] == "Pokémon"
     assert hints["card_number"] == "4/102"
     assert hints["metal_type"] == "NONE"

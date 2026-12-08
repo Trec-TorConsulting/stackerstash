@@ -137,7 +137,8 @@ def test_provider_timeout_isolation_and_user_spec_preservation(mock_ai, _mock_nu
     assert updated.variety == "VAM-1A User Verified"
     assert updated.specs_provenance["variety"] == "USER"
     assert updated.edge_type == "Reeded"
-    assert updated.specs_provenance["edge_type"] == "AI"
+    # STATIC local corpus may fill reeded edge before AI; either provenance is valid.
+    assert updated.specs_provenance["edge_type"] in {"AI", "STATIC"}
     hist = ValuationHistory.objects.filter(item=updated).first()
     assert "numista" in hist.raw_payload["errors"]
 

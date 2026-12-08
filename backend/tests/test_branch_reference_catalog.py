@@ -99,7 +99,14 @@ def test_builtin_catalog_ties_keep_first_entry(monkeypatch):
 @pytest.mark.django_db
 def test_seed_with_missing_fixtures_and_blank_remote_rows(tmp_path, settings):
     settings.BASE_DIR = tmp_path
-    assert reference_sync.seed_static_reference_catalog() == {"numismatics": 0, "banknotes": 0, "cards": 0, "grading": 0}
+    assert reference_sync.seed_static_reference_catalog() == {
+        "numismatics": 0,
+        "banknotes": 0,
+        "cards": 0,
+        "grading": 0,
+        "packs_loaded": 0,
+        "domains": {},
+    }
 
     def fake_fetch(client, url, *a, **k):
         if "ygoprodeck" in url:

@@ -808,7 +808,9 @@ def test_fractional_metal_normalization_branches():
             "weight_unit": "G",
         }
     )
-    assert cand2.get("fractional_metal_key") == "1/500_OZ_T"
+    # Candidate normalize refuses to invent 1/500 without a stamped troy legend;
+    # apply_fractional_specs_to_item still maps 420/cannabis micro context.
+    assert cand2.get("fractional_metal_key") is None
 
     stamped = normalize_fractional_metal_candidate(
         {
