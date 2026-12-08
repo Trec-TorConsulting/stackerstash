@@ -217,22 +217,18 @@ def normalize_fractional_metal_candidate(candidate: dict[str, Any]) -> dict[str,
     except Exception:
         existing_weight = Decimal("0")
 
-    # Infer common 1/500 ozt cannabis / capsule micro gold when context is strong but legend OCR missed.
-    # Allow near-zero / obviously wrong stored weights (e.g. 0.0001 g) to still trigger inference.
-    near_zero_or_missing = existing_weight <= Decimal("0.01")
-    if (
-        key is None
-        and micro_ctx
-        and metal in {"GOLD", "SILVER", ""}
-        and category in {"", "ROUND", "COIN", "OTHER", "FLIPPER"}
-        and near_zero_or_missing
-        and _PRECIOUS_METAL_RE.search(_combined_text(title, notes, series))
-    ):
-        # Default cannabis / Liquid Bullion micro gold to the common 1/500 ozt product.
-        if re.search(r"\b(420|cannabis)\b", _combined_text(title, notes, series), re.I):
-            key = "1/500_OZ_T"
-
-    if key is None:
+    # Do NOT invent 1/500 ozt for cannabis/novelty assay cards without a stamped troy legend.
+    # "12 BLARS", Dia de los Muertos assay cards, and gold-colored tokens were getting forced
+    # into micro-gold rounds and polluting metal/purity/weight.
+    novelty_assay = bool(
+        re.search(
+            r"\b(?:BLARS?|ASSAY\s+CARD|CERTIFICATE\s+OF\s+AUTHENTICITY|REPUBLIC\s+OF\s+UTOPIA|"
+            r"THEMED\s+ROUND|NOVELTY|TOKEN)\b",
+            _combined_text(title, notes, series, denomination),
+            re.I,
+        )
+    )
+    if key is None or novelty_assay:
         return candidate
 
     spec = get_fractional_spec(key)

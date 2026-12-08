@@ -425,7 +425,36 @@ def _determine_sort_category(item: CollectionItem) -> str:
 
     grading = (item.grading_service or "").upper()
     attrs = item.attributes if isinstance(item.attributes, dict) else {}
-    if grading in CollectionItem.CARD_GRADING_SERVICES or str(attrs.get("card_game") or "").strip():
+    card_game = str(attrs.get("card_game") or "").strip()
+    coin_text = " ".join(
+        filter(None, [item.title, item.denomination, item.series, item.notes])
+    ).lower()
+    looks_like_coin = any(
+        tok in coin_text
+        for tok in (
+            "cent",
+            "penny",
+            "nickel",
+            "dime",
+            "quarter",
+            "dollar",
+            "wheat",
+            "jefferson",
+            "lincoln",
+            "roosevelt",
+            "washington",
+            "sacagawea",
+            "5c",
+            "10c",
+            "25c",
+        )
+    )
+    # SGC/PSA also grade coins — don't route a Jefferson nickel to Trading Cards.
+    if card_game or (
+        grading in CollectionItem.CARD_GRADING_SERVICES
+        and not looks_like_coin
+        and (item.category or "").upper() not in {CollectionItem.Category.COIN, CollectionItem.Category.SLAB}
+    ):
         return CollectionItem.SortCategory.CARD
 
     if cat == CollectionItem.Category.SLAB and grading in (

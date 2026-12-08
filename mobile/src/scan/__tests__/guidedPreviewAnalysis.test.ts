@@ -83,7 +83,8 @@ describe('guidedPreviewAnalysis checklist scenarios', () => {
 
   it('large motion after lock resets progress (shake)', () => {
     let state = createInitialGuidedLockState();
-    for (let i = 0; i < 3; i++) {
+    // Two good samples at 10 Hz (~200ms) leave progress mid-window; a third would complete.
+    for (let i = 0; i < 2; i++) {
       state = advanceGuidedLock(state, lockReadySample('coin'), 'coin');
     }
     expect(state.progress).toBeGreaterThan(0.2);

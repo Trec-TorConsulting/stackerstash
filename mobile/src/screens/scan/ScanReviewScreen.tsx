@@ -309,7 +309,13 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
         setAiSuggestions(candidates);
         applyCandidate(candidates[0]);
         if (response.warning) {
-          setAiNotice(response.warning);
+          const w = String(response.warning);
+          // Cascade/OCR-skip telemetry is noisy — keep a short user-facing notice.
+          if (/OCR fallback skipped|time budget|quota|HTTP 429|Vision AI unavailable/i.test(w)) {
+            setAiNotice('AI identification had trouble just now. Please verify the details.');
+          } else {
+            setAiNotice(w);
+          }
         }
         await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       } else {
@@ -410,13 +416,18 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
     }
 
     // Coin/card graders must stay SLAB/CARD — never keep a mistaken PAPER category for cutouts.
+    // SGC/PSA also slab coins (Jefferson nickels, quarters) — only force CARD with card cues.
+    const coinCue = /cent|penny|nickel|dime|quarter|dollar|wheat|jefferson|lincoln|roosevelt|washington|sacagawea|5\s*c|10\s*c|25\s*c/i.test(
+      `${candidate.title || candidate.name || ''} ${candidate.denomination || ''} ${candidate.series || ''}`
+    );
+    const cardCue = Boolean(candidate.card_game || candidate.card_number || candidate.set_name);
     let nextCategory = normalizeIntakeCategory(candidate.category, category);
-    if (hasValidService && CARD_GRADING_SERVICES.has(rawService)) {
+    if (hasValidService && CARD_GRADING_SERVICES.has(rawService) && cardCue && !coinCue) {
       nextCategory = 'CARD';
-    } else if (hasValidService && !PAPER_GRADING_SERVICES.has(rawService)) {
-      nextCategory = 'SLAB';
     } else if (hasValidService && PAPER_GRADING_SERVICES.has(rawService)) {
       nextCategory = 'PAPER';
+    } else if (hasValidService && !PAPER_GRADING_SERVICES.has(rawService)) {
+      nextCategory = 'SLAB';
     }
     // Vision often returns OTHER for novelty foil notes while taxonomy is Paper Currency —
     // without this, upload shape_hint stays "coin" and circular-masks the bill.

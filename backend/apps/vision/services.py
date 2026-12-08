@@ -192,30 +192,109 @@ def _looks_like_precious_metal_card(candidate: dict[str, Any]) -> bool:
     return False
 
 
+_COIN_CONTEXT_RE = re.compile(
+    r"\b(?:cent|penny|nickel|dime|quarter|dollar|half\s*dollar|wheat|buffalo|jefferson|"
+    r"roosevelt|lincoln|sacagawea|kennedy|washington|5\s*c(?:ents?)?|10\s*c|25\s*c|50\s*c)\b",
+    re.I,
+)
+_PLATED_RE = re.compile(
+    r"\b(?:\d{1,2}\s*k(?:t|arat)?\s+)?gold[-\s]?plated\b|\bplated\b|\bgold\s+plate\b",
+    re.I,
+)
+_YEAR_RANGE_RE = re.compile(r"^\s*(1[7-9]\d{2}|20[0-3]\d)\s*[-–—/]\s*(1[7-9]\d{2}|20[0-3]\d)\s*$")
+
+
+def _looks_like_coin_context(raw: dict[str, Any]) -> bool:
+    text = " ".join(
+        str(raw.get(k) or "")
+        for k in ("title", "notes", "denomination", "series", "category")
+    )
+    return bool(_COIN_CONTEXT_RE.search(text))
+
+
+def _normalize_year_value(year: str, notes: str = "") -> tuple[str, str]:
+    """Collapse wartime ranges like 1942-1945 to the start year; keep notes."""
+    raw = str(year or "").strip()
+    if not raw:
+        return "", notes
+    m = _YEAR_RANGE_RE.match(raw)
+    if m:
+        start, end = m.group(1), m.group(2)
+        note_line = f"Date range on label: {start}-{end}."
+        merged = notes.strip()
+        if note_line.lower() not in merged.lower():
+            merged = f"{merged}\n{note_line}".strip() if merged else note_line
+        return start, merged
+    # Strip non-digits after first 4-digit year (avoid 19421945 from int(re.sub)).
+    m4 = re.search(r"(1[7-9]\d{2}|20[0-3]\d)", raw)
+    return (m4.group(1) if m4 else raw[:4] if raw[:4].isdigit() else raw), notes
+
+
+def _sanitize_identify_user_warning(warning: str | None, provider_errors: list[str] | None = None) -> str:
+    """Keep ID UI notices short — do not dump cascade/OCR-skip telemetry."""
+    text = str(warning or "").strip()
+    cascade_bits = provider_errors or []
+    looks_like_cascade = bool(
+        cascade_bits
+        or re.search(
+            r"OCR fallback skipped|time budget exhausted|quota cooldown|HTTP 429|Vision AI unavailable",
+            text,
+            re.I,
+        )
+    )
+    if not text:
+        return ""
+    if looks_like_cascade:
+        if re.search(r"manual|verify|complete item details", text, re.I):
+            return "AI identification is busy or rate-limited. Details were left for you to verify."
+        return "AI identification had trouble with providers just now. Please verify details."
+    # Truncate oversized joined error dumps
+    if len(text) > 180:
+        return text[:177].rstrip() + "…"
+    return text
+
+
 def _normalize_candidate(raw: dict[str, Any], barcode_hint: str | None = None) -> dict[str, Any]:
     grading_service = str(raw.get("grading_service") or "NONE").upper()
     card_game = str(raw.get("card_game") or "").strip()
+    coin_context = _looks_like_coin_context(raw)
     is_card = (
         str(raw.get("category") or "").upper() == "CARD"
-        or grading_service in {"PSA", "BGS", "CGC", "SGC", "TAG"}
         or bool(card_game)
+        or (
+            grading_service in {"PSA", "BGS", "CGC", "SGC", "TAG"}
+            and not coin_context
+            and str(raw.get("category") or "").upper() not in {"COIN", "SLAB", "FLIPPER"}
+        )
     )
 
     raw_cert = str(raw.get("cert_number") or (barcode_hint or "")).strip()
     safe_cert = _coerce_cert_number(raw_cert)
+    year_norm, notes_norm = _normalize_year_value(str(raw.get("year") or ""), str(raw.get("notes") or ""))
+
+    raw_category = str(raw.get("category") or "").upper()
+    # 2x2 flips are packaging — intake category is the coin inside.
+    if raw_category == "FLIPPER":
+        raw_category = "COIN"
+
+    purity_raw = raw.get("purity")
+    try:
+        purity_val = float(purity_raw) if purity_raw is not None else 0.0
+    except (TypeError, ValueError):
+        purity_val = 0.0
 
     candidate = {
-        "category": raw.get("category") or ("CARD" if is_card else "COIN"),
+        "category": raw_category or ("CARD" if is_card else "COIN"),
         "title": raw.get("title") or "",
         "country": raw.get("country") or "",
-        "year": str(raw.get("year") or ""),
+        "year": year_norm,
         "mint_or_refiner": raw.get("mint_or_refiner") or "",
         "denomination": raw.get("denomination") or "",
         "series": raw.get("series") or raw.get("set_name") or "",
         "metal_type": raw.get("metal_type") or "NONE",
         "weight_value": raw.get("weight_value") or 0,
         "weight_unit": raw.get("weight_unit") or "OZ_T",
-        "purity": raw.get("purity") if raw.get("purity") is not None else 0.999,
+        "purity": purity_val,
         "grading_service": grading_service,
         "cert_number": safe_cert,
         "grade": raw.get("grade") or "",
@@ -233,10 +312,43 @@ def _normalize_candidate(raw: dict[str, Any], barcode_hint: str | None = None) -
         "raw_condition": str(raw.get("raw_condition") or "").strip(),
         "estimated_value_usd": raw.get("estimated_value_usd") or 0,
         "ai_confidence": float(raw.get("ai_confidence") or 0.0),
-        "notes": raw.get("notes") or "",
+        "notes": notes_norm,
         "diameter_mm": raw.get("diameter_mm"),
         "gross_weight_grams": raw.get("gross_weight_grams"),
     }
+    # Align nickel titles that Vision mislabels as 25 Cents / quarters.
+    title_l = str(candidate["title"] or "")
+    denom_l = str(candidate["denomination"] or "")
+    if re.search(r"\bnickel\b", title_l, re.I) and re.search(r"\b25\s*c", denom_l, re.I):
+        candidate["denomination"] = "5 Cents"
+        candidate["title"] = re.sub(r"\b25\s*Cents?\b", "5 Cents", title_l, flags=re.I)
+    if re.search(r"\bnickel\b", title_l, re.I) and re.search(r"\b25\s*cents?\b", title_l, re.I):
+        candidate["title"] = re.sub(r"\b25\s*Cents?\b", "5 Cents", title_l, flags=re.I)
+        if not denom_l or re.search(r"\b25\s*c", denom_l, re.I):
+            candidate["denomination"] = "5 Cents"
+
+    # Gold-plated novelties / steel wartime cents are not bullion.
+    blob = " ".join(
+        str(candidate.get(k) or "") for k in ("title", "notes", "series", "denomination")
+    )
+    if _PLATED_RE.search(blob) or (
+        re.search(r"\bsteel\b", blob, re.I) and re.search(r"\b(?:cent|penny|wheat)\b", blob, re.I)
+    ):
+        if str(candidate.get("metal_type") or "").upper() in {"GOLD", "SILVER", "COPPER"}:
+            candidate["metal_type"] = "NONE"
+        candidate["purity"] = 0.0
+        if float(candidate.get("weight_value") or 0) <= 0:
+            candidate["weight_unit"] = "G"
+
+    # Circulating US nickels (Buffalo / Jefferson non-war) are cupronickel — not copper .75 / .999.
+    if re.search(r"\b(?:buffalo\s+nickel|jefferson\s+nickel|five\s+cents)\b", blob, re.I) and not re.search(
+        r"\b(?:war(?:time)?\s+nickel|35%|silver\s+nickel|1942|1943|1944|1945)\b", blob, re.I
+    ):
+        if str(candidate.get("metal_type") or "").upper() in {"COPPER", "GOLD", "SILVER"}:
+            candidate["metal_type"] = "NONE"
+        if float(candidate.get("purity") or 0) >= 0.5:
+            candidate["purity"] = 0.0
+
     from apps.catalog.fractional_metal import normalize_fractional_metal_candidate
     from apps.catalog.goldback import normalize_goldback_candidate
     from apps.catalog.us_circulating import normalize_us_circulating_candidate
@@ -249,6 +361,7 @@ def _normalize_candidate(raw: dict[str, Any], barcode_hint: str | None = None) -
     if is_card and not _looks_like_precious_metal_card(candidate):
         candidate["metal_type"] = "NONE"
         candidate["weight_value"] = 0
+        candidate["purity"] = 0.0
         candidate.pop("fractional_metal_key", None)
     base_conf = float(candidate.get("ai_confidence") or 0.0)
     raw_fc = raw.get("field_confidences") if isinstance(raw.get("field_confidences"), dict) else {}
@@ -969,8 +1082,10 @@ def _attempt_ocr_fallback(
     verification_status, verification_warnings = _run_image_verification(
         images, raw_parsed, intake_mode
     )
-    err_summary = f" ({'; '.join(provider_errors)})" if provider_errors else ""
-    warning = f"Vision AI unavailable{err_summary}; pre-filled using local OCR fallback ({provider_used})."
+    warning = _sanitize_identify_user_warning(
+        f"Vision AI unavailable; pre-filled using local OCR fallback ({provider_used}).",
+        provider_errors,
+    )
     return {
         "job_id": str(job.id),
         "provider_used": provider_used,
@@ -1485,10 +1600,9 @@ def identify_images(
     verification_status, verification_warnings = _run_image_verification(
         images, None, intake_mode
     )
-    warning_msg = (
-        f"No AI vision provider succeeded ({combined_error}). Complete item details manually or configure Gemini/Groq/OpenRouter/Ollama in Settings."
-        if combined_error
-        else "No AI vision provider succeeded. Complete item details manually or configure Gemini/Groq/OpenRouter/Ollama in Settings."
+    warning_msg = _sanitize_identify_user_warning(
+        "No AI vision provider succeeded. Complete item details manually or configure Gemini/Groq/OpenRouter/Ollama in Settings.",
+        provider_errors or ([combined_error] if combined_error else None),
     )
     return {
         "job_id": str(job.id),
