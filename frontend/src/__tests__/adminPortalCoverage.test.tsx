@@ -102,9 +102,11 @@ describe("AdminPortalPage full coverage", () => {
     vi.spyOn(apiModule.api, "adminUpdateUser")
       .mockRejectedValueOnce(new Error("Toggle fail"))
       .mockResolvedValue({ ...targetUser, is_staff: true, is_active: false });
-    vi.spyOn(apiModule.api, "adminSendPasswordReset").mockResolvedValue({
-      detail: "Password reset email sent to collector@example.com.",
-    });
+    vi.spyOn(apiModule.api, "adminSendPasswordReset")
+      .mockRejectedValueOnce(new Error("Reset email failed"))
+      .mockResolvedValue({
+        detail: "Password reset email sent to collector@example.com.",
+      });
     vi.spyOn(apiModule.api, "adminUpdateDedicatedInstance").mockRejectedValueOnce(
       new Error("Dedicated fail"),
     );
@@ -142,6 +144,9 @@ describe("AdminPortalPage full coverage", () => {
     expect((await screen.findAllByText("Override fail")).length).toBeGreaterThan(0);
 
     // 4. Reset Password + Make Staff error then success + Suspend success
+    fireEvent.click(screen.getByRole("button", { name: /Reset Password/i }));
+    await waitFor(() => expect(apiModule.api.adminSendPasswordReset).toHaveBeenCalledTimes(1));
+    expect(screen.getAllByText("Reset email failed").length).toBeGreaterThan(0);
     fireEvent.click(screen.getByRole("button", { name: /Reset Password/i }));
     await waitFor(() =>
       expect(apiModule.api.adminSendPasswordReset).toHaveBeenCalledWith("u-2"),

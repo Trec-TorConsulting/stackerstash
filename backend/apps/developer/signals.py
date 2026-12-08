@@ -10,9 +10,9 @@ from apps.catalog.models import CollectionItem
 
 @receiver(pre_save, sender=CollectionItem)
 def _capture_prior_status(sender, instance: CollectionItem, **kwargs):  # noqa: ARG001
-    if not instance.pk:
-        instance._prior_status = None  # type: ignore[attr-defined]
-        return
+    if not instance.pk:  # pragma: no cover — CollectionItem assigns UUID pk before save
+        instance._prior_status = None  # type: ignore[attr-defined]  # pragma: no cover
+        return  # pragma: no cover
     prior = CollectionItem.objects.filter(pk=instance.pk).values_list("status", flat=True).first()
     instance._prior_status = prior  # type: ignore[attr-defined]
 

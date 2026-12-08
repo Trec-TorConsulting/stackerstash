@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { CameraScanButton } from "../components/pos/CameraScanButton";
+import { CameraScanButton, detectBarcodeFromVideo } from "../components/pos/CameraScanButton";
 import { LabelStudio } from "../components/pos/LabelStudio";
 import { PosRegister } from "../components/pos/PosRegister";
 import { StaffGate } from "../components/pos/StaffGate";
@@ -325,6 +325,26 @@ describe("PosRegister", () => {
     await waitFor(() => expect(calls).toEqual(["", "Manager approved"]));
   });
 
+  it("includes rejected sales in the sync-complete toast", async () => {
+    vi.spyOn(posApi, "syncTransactions").mockImplementation(async (txs) => ({
+      results: txs.map((t) => ({
+        client_tx_id: t.client_tx_id,
+        status: "REJECTED" as const,
+        transaction_id: null,
+        transaction_status: "",
+        flags: [],
+        conflicts: [],
+        detail: "policy",
+      })),
+    }));
+    renderRegister();
+    await scan("SKU-1");
+    await screen.findByText("Coin 1");
+    fireEvent.click(screen.getByRole("button", { name: "+ Cash" }));
+    fireEvent.click(screen.getByRole("button", { name: "Complete sale" }));
+    expect(await screen.findByText(/Sync complete:.*1 rejected/)).toBeInTheDocument();
+  });
+
   it("reports offline and server errors from a manual sync", async () => {
     const sync = vi.spyOn(posApi, "syncTransactions");
     sync.mockRejectedValueOnce(new TypeError("network"));
@@ -386,6 +406,19 @@ describe("PosRegister", () => {
   });
 });
 
+describe("detectBarcodeFromVideo", () => {
+  it("returns null without a video element or when detection fails", async () => {
+    const detect = vi.fn();
+    expect(await detectBarcodeFromVideo(null, { detect })).toBeNull();
+    expect(detect).not.toHaveBeenCalled();
+    detect.mockRejectedValueOnce(new Error("transient"));
+    const video = document.createElement("video");
+    expect(await detectBarcodeFromVideo(video, { detect })).toBeNull();
+    detect.mockResolvedValueOnce([{ rawValue: "SKU-1" }]);
+    expect(await detectBarcodeFromVideo(video, { detect })).toBe("SKU-1");
+  });
+});
+
 describe("CameraScanButton", () => {
   it("renders nothing without BarcodeDetector support", () => {
     const { container } = render(<CameraScanButton onCode={vi.fn()} />);
@@ -423,6 +456,34 @@ describe("CameraScanButton", () => {
     const lateStop = vi.fn();
     resolve({ getTracks: () => [{ stop: lateStop }] });
     await waitFor(() => expect(lateStop).toHaveBeenCalled());
+  });
+
+  it("ignores detection ticks after the preview video unmounts", async () => {
+    vi.useFakeTimers();
+    const detect = vi.fn().mockResolvedValue([{ rawValue: "SKU-9" }]);
+    vi.stubGlobal(
+      "BarcodeDetector",
+      class {
+        detect = detect;
+      },
+    );
+    let resolveMedia!: (s: MediaStream) => void;
+    const getUserMedia = vi.fn(
+      () =>
+        new Promise<MediaStream>((resolve) => {
+          resolveMedia = resolve;
+        }),
+    );
+    vi.stubGlobal("navigator", { ...navigator, mediaDevices: { getUserMedia } });
+    const onCode = vi.fn();
+    render(<CameraScanButton onCode={onCode} />);
+    fireEvent.click(screen.getByRole("button", { name: /Scan with camera/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Stop camera/ }));
+    resolveMedia({ getTracks: () => [{ stop: vi.fn() }] } as unknown as MediaStream);
+    await vi.advanceTimersByTimeAsync(600);
+    expect(detect).not.toHaveBeenCalled();
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
   });
 });
 

@@ -600,7 +600,10 @@ describe("ScanAddPage full coverage", () => {
       categoryFromTaxonomyOrTitle("Other", "$100 Payboy 18+ Novelty Token", "OTHER"),
     ).toBe("PAPER");
     expect(gradedSlabUploadOptions("PAPER", "NONE", "OBVERSE").shapeHint).toBe("note");
+    expect(gradedSlabUploadOptions("CARD", "PSA", "OBVERSE").shapeHint).toBe("rect");
     expect(gradedSlabUploadOptions("SLAB", "NGC", "OBVERSE").shapeHint).toBe("slab");
+    expect(categoryFromTaxonomyOrTitle("Trading Card/baseball", "Rookie", "OTHER")).toBe("CARD");
+    expect(categoryFromTaxonomyOrTitle("Coins/slab", "PCGS holder", "OTHER")).toBe("SLAB");
 
     const baseForm = {
       title: "",

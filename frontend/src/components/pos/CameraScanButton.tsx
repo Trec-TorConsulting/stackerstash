@@ -12,6 +12,19 @@ function getDetectorCtor(): DetectorCtor | null {
   return typeof ctor === "function" ? ctor : null;
 }
 
+export async function detectBarcodeFromVideo(
+  video: HTMLVideoElement | null,
+  detector: DetectorLike,
+): Promise<string | null> {
+  if (!video) return null;
+  try {
+    const found = await detector.detect(video);
+    return found.length > 0 ? found[0].rawValue : null;
+  } catch {
+    return null;
+  }
+}
+
 /** Camera barcode/QR scanner (Barcode Detection API). Renders nothing where unsupported; USB scanners still type into the input. */
 export function CameraScanButton({ onCode }: { onCode: (code: string) => void }) {
   const [open, setOpen] = useState(false);
@@ -43,17 +56,13 @@ export function CameraScanButton({ onCode }: { onCode: (code: string) => void })
           void video.play?.();
         }
         const detector = new Ctor({ formats: ["qr_code", "code_128", "ean_13", "upc_a"] });
-        timer = setInterval(async () => {
-          if (!videoRef.current) return;
-          try {
-            const found = await detector.detect(videoRef.current);
-            if (found.length > 0 && !stopped) {
-              onCode(found[0].rawValue);
+        timer = setInterval(() => {
+          void detectBarcodeFromVideo(videoRef.current, detector).then((raw) => {
+            if (raw && !stopped) {
+              onCode(raw);
               setOpen(false);
             }
-          } catch {
-            // ignore transient detection errors
-          }
+          });
         }, 300);
       })
       .catch(() => setError("Camera unavailable. Use a USB scanner or type the SKU."));

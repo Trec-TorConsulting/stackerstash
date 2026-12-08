@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ToastProvider } from "../components/ToastProvider";
@@ -95,5 +95,16 @@ describe("ItemDetailPage remaining interactions", () => {
     fireEvent.click(await screen.findByRole("button", { name: "Save Changes" }));
     await waitFor(() => expect(screen.queryByRole("button", { name: "Save Changes" })).toBeNull());
     expect(update).not.toHaveBeenCalled();
+  });
+
+  it("opens and closes the get-quotes modal", async () => {
+    vi.spyOn(apiModule.api, "getItem").mockResolvedValue(ITEM);
+    mount();
+    await screen.findByText("Gap Coin");
+    fireEvent.click(screen.getByRole("button", { name: "Get 3 Quotes" }));
+    const dialog = await screen.findByRole("dialog");
+    fireEvent.click(within(dialog).getByRole("button", { name: "Close" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(dialog).toBeDefined();
   });
 });

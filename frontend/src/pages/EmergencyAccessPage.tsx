@@ -114,12 +114,9 @@ export function EmergencyAccessPage() {
       setLockMsg("WebAuthn unavailable — use device lock / PIN fallback.");
       return;
     }
-    try {
-      // Soft probe: publicKey get without registered creds will fail; surface as app-lock ready state.
-      setLockMsg("Biometric app lock available on this device. Register credentials in Settings → Security when prompted.");
-    } catch {
-      setLockMsg("Biometric lock not available.");
-    }
+    setLockMsg(
+      "Biometric app lock available on this device. Register credentials in Settings → Security when prompted.",
+    );
   }
 
   return (

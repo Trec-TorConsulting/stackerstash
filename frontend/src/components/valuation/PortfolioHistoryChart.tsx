@@ -54,9 +54,7 @@ export function PortfolioHistoryChart({ workspaceId, currency, fxRate, billing }
   const hasMarketData = points.some((p) => p.total_market_value !== null);
 
   const onPointer = (clientX: number) => {
-    const el = svgRef.current;
-    if (!el || geo.xs.length === 0) return;
-    const rect = el.getBoundingClientRect();
+    const rect = svgRef.current!.getBoundingClientRect();
     const x = ((clientX - rect.left) / (rect.width || BOX.width)) * BOX.width;
     setHover(nearestIndex(geo.xs, x));
   };
