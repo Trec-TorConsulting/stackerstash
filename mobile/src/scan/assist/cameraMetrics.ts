@@ -126,11 +126,12 @@ function isFingerReach(c: Component2D, width: number, height: number): boolean {
   const fromBottom = c.maxY >= height - 2;
   const fromLeft = c.minX <= 1;
   const fromRight = c.maxX >= width - 2;
-  // Fingers stop short of mid-frame. Power cords and desk edges often run farther.
-  if (fromTop && w <= 0.28 && h >= 0.12 && c.maxY / height <= 0.45) return true;
-  if (fromBottom && w <= 0.28 && h >= 0.12 && c.minY / height >= 0.55) return true;
-  if (fromLeft && h <= 0.28 && w >= 0.12 && w <= 0.40 && c.maxX / width <= 0.45) return true;
-  if (fromRight && h <= 0.28 && w >= 0.12 && w <= 0.40 && c.minX / width >= 0.55) return true;
+  // Keep this narrow — desk clutter / cables / box corners were false-positiving
+  // "Move your fingers out of the frame" and blocking green lock.
+  if (fromTop && w <= 0.16 && h >= 0.14 && h <= 0.42 && c.maxY / height <= 0.40) return true;
+  if (fromBottom && w <= 0.16 && h >= 0.14 && h <= 0.42 && c.minY / height >= 0.60) return true;
+  if (fromLeft && h <= 0.16 && w >= 0.14 && w <= 0.32 && c.maxX / width <= 0.40) return true;
+  if (fromRight && h <= 0.16 && w >= 0.14 && w <= 0.32 && c.minX / width >= 0.60) return true;
   return false;
 }
 
@@ -433,7 +434,8 @@ export function detectSubjectBox(
   const borderMargin = Math.max(1, Math.floor(Math.min(width, height) * 0.03));
   const comps = labelComponents2D(filled, width, height, borderMargin);
 
-  const minArea = Math.max(6, Math.floor(interiorPixels * 0.012));
+  // Desk cables / wall texture are tiny; collectibles cover more of the frame.
+  const minArea = Math.max(10, Math.floor(interiorPixels * 0.02));
   const maxArea = Math.floor(interiorPixels * 0.92);
   const validComps = comps.filter(
     (c) => c.area >= minArea && c.area <= maxArea && c.maxX > c.minX && c.maxY > c.minY,
@@ -466,7 +468,9 @@ export function detectSubjectBox(
   }
 
   if (hand) {
-    const fingerArea = Math.floor(interiorPixels * 0.02);
+    // Slightly above the old 2% floor so wall outlets / cables are less likely
+    // to steal the lock with a false hand block, without missing real fingers.
+    const fingerArea = Math.floor(interiorPixels * 0.025);
     hand.inFrame = bodyComps.some(
       (c) => c !== bestComp && c.area >= fingerArea && isFingerReach(c, width, height),
     );
@@ -524,6 +528,7 @@ export function detectSubjectBox(
   // A large lit mat (over half the frame) may hide a much smaller core.
   // A smaller subject only tightens when the core is most of the loose box,
   // so a slab's inner label is left alone.
+  let insetCoinOnCard = false;
   if (looseArea >= 0.18) {
     const tightened = brightCoreBounds(luma, width, height, bgLuma);
     const coreIsMostOfBox =
@@ -545,7 +550,7 @@ export function detectSubjectBox(
     const coreNearSquare = corePhysAspect >= 0.85 && corePhysAspect <= 1.18;
     // Novelty cards / Halo slabs often print a bright round coin. Do not collapse
     // a card-aspect outer box onto that inset disk — keep the outer collectible.
-    const insetCoinOnCard =
+    insetCoinOnCard =
       looseLooksLikeCard &&
       tightened != null &&
       coreNearSquare &&
@@ -602,6 +607,10 @@ export function detectSubjectBox(
 
   const cornerFillRatio = cornerPixels > 0 ? cornerFg / cornerPixels : 0;
   const boxFillRatio = boxFg / Math.max(1, boxW * boxH);
+  // Sparse boxes are cables, furniture edges, or wall clutter — not a collectible.
+  if (boxFillRatio < 0.42 || areaRatio < 0.035) {
+    return null;
+  }
 
   let shape: DetectedShape;
   if (physicalAspect >= 1.58 || physicalAspect <= 0.48) {
@@ -626,10 +635,16 @@ export function detectSubjectBox(
   let boundMaxCol = maxBoundCol;
   let boundMinRow = minBoundRow;
   let boundMaxRow = maxBoundRow;
+  // Outer card aspect + bright inset disk → keep the card (Halo / novelty coin-cards).
+  // Do not force every loose card-aspect halo onto "card" — a coin with a desk
+  // shadow can look loosely rectangular without being a trading card.
+  if (insetCoinOnCard && (shape === 'coin' || shape === 'slab')) {
+    shapeOut = 'card';
+  }
   // Only collapse a near-square slab window onto an inner coin when the outer
   // silhouette was not already a trading-card aspect (inset-coin novelty cards).
   if (
-    shape === 'slab' &&
+    shapeOut === 'slab' &&
     physicalAspect >= 0.88 &&
     physicalAspect <= 1.14 &&
     !looseLooksLikeCard

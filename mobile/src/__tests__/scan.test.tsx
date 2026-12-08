@@ -256,6 +256,42 @@ describe('Scan Section Tests', () => {
       });
     });
 
+    it('keeps PAPER when note shapeMode conflicts with trading-card AI taxonomy', async () => {
+      (api.identifyImages as jest.Mock).mockResolvedValue({
+        confidence: 0.7,
+        candidates: [
+          {
+            name: 'United States One Dollar',
+            category: 'OTHER',
+            year: 2025,
+            denomination: '$1',
+            taxonomy_path: 'Trading Cards/Trading/Football/2025',
+            country: 'United States',
+            confidence: 0.7,
+          },
+        ],
+      });
+
+      await render(
+        <QueryClientProvider client={queryClient}>
+          <ScanReviewScreen
+            {...defaultProps}
+            route={{
+              params: {
+                ...defaultProps.route.params,
+                shapeMode: 'note' as const,
+              },
+            }}
+          />
+        </QueryClientProvider>
+      );
+
+      await waitFor(() => {
+        expect(api.identifyImages).toHaveBeenCalled();
+        expect(screen.getByLabelText('Category PAPER').props.accessibilityState?.selected).toBe(true);
+      });
+    });
+
     it('seeds SLAB from a detected slab and uploads a slab shape hint', async () => {
       (api.createItem as jest.Mock).mockResolvedValue({ id: 'item_detected_slab', name: 'Slab' });
       (api.uploadPhoto as jest.Mock).mockResolvedValue({ id: 'photo_slab', is_primary: true });

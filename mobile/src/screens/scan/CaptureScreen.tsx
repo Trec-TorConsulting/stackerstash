@@ -62,10 +62,14 @@ type CaptureScreenProps = {
 
 /** Time to turn the item over before the back photo can arm. */
 const REVERSE_ARM_MS = 4000;
-/** The back must sit still longer than a hand passing through the frame. */
+/** Back needs a bit longer than the front so a flipping hand does not auto-snap. */
 const REVERSE_LOCK_CONFIG: GuidedLockConfig = {
   ...DEFAULT_GUIDED_LOCK_CONFIG,
-  lockReadyMs: 1200,
+  lockReadyMs: 450,
+  softFailTolerance: 6,
+  maxCenterDelta: 0.18,
+  minIoU: 0.28,
+  sharpnessMin: 0.28,
 };
 
 /** Fail-closed RBAC gate: only OWNER / EDITOR may capture items. */
@@ -203,15 +207,21 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
         setGuidanceText('Flip the item over, then hold it steady');
         return;
       }
-      shapeRef.current = shape;
-      setDetectedShape(shape);
+      // Stick to the front shape on reverse so coin-cards / soft reverses do not
+      // bounce coin↔card and stall Auto-Snap waiting for an exact rematch.
+      const lockShape =
+        stepRef.current === 'reverse' && frontShapeRef.current
+          ? frontShapeRef.current
+          : shape;
+      shapeRef.current = lockShape;
+      setDetectedShape(lockShape);
       const aspect = nextAspect && nextAspect > 0 ? nextAspect : ANALYSIS_FRAME_ASPECT;
       if (aspect !== frameAspectRef.current) {
         frameAspectRef.current = aspect;
         setFrameAspect(aspect);
       }
       const lockConfig = stepRef.current === 'reverse' ? REVERSE_LOCK_CONFIG : DEFAULT_GUIDED_LOCK_CONFIG;
-      const next = advanceGuidedLock(lockRef.current, sample, shape, lockConfig);
+      const next = advanceGuidedLock(lockRef.current, sample, lockShape, lockConfig);
       const holdReady = next.completed && !autoSnapRef.current;
       lockRef.current = holdReady
         ? { ...next, completed: false, progress: 0.9, lockReady: true }
@@ -222,6 +232,7 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
         Boolean(sample.edgeClipped) ||
         (nextOverlay != null && subjectLeavesFrame(nextOverlay, Boolean(sample.edgeClipped)));
       setOverlay(clipped ? null : nextOverlay);
+      // Green only when lock-ready — empty-room clutter must not flash green/Capturing.
       setGuideColor(next.lockReady || next.completed ? '#22C55E' : '#F59E0B');
       if (Date.now() >= zoomGuidanceUntil.current && next.guidance) setGuidanceText(next.guidance);
       applyAutoZoom(sample);
@@ -247,10 +258,15 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
         focusPointRef.current = { x: cx, y: cy };
         void Promise.resolve(cameraRef.current?.focusToNormalized(cx, cy)).catch(() => undefined);
       }
+      const frontShape = frontShapeRef.current;
       const backShapeMatches =
         stepRef.current !== 'reverse' ||
-        frontShapeRef.current == null ||
-        shape === frontShapeRef.current;
+        frontShape == null ||
+        shape === frontShape ||
+        // Novelty coin-cards often flip card↔coin between faces.
+        (frontShape === 'card' && (shape === 'coin' || shape === 'slab')) ||
+        (frontShape === 'coin' && (shape === 'card' || shape === 'slab')) ||
+        (frontShape === 'slab' && (shape === 'card' || shape === 'coin'));
       if (
         next.completed &&
         autoSnapRef.current &&
@@ -276,7 +292,8 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
       return;
     }
     zoomHoldRef.current.count += 1;
-    const need = nextZoom < current ? 3 : 6;
+    // Respond quickly — CoinSnap zooms without the user hunting distance.
+    const need = nextZoom < current ? 2 : 3;
     if (zoomHoldRef.current.count < need) return;
     zoomHoldRef.current = { target: null, count: 0 };
     beginZoomRamp(current, nextZoom);
@@ -284,20 +301,28 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
 
   const beginZoomRamp = (from: number, to: OpticalZoom) => {
     const token = ++zoomRampToken.current;
-    zoomRampingUntil.current = Date.now() + 400;
-    lockRef.current = createInitialGuidedLockState();
+    zoomRampingUntil.current = Date.now() + 280;
+    // Soften lock during zoom instead of wiping it — avoids the "touchy" feel
+    // where every zoom forces the user to re-settle from zero.
+    lockRef.current = {
+      ...lockRef.current,
+      progress: Math.min(lockRef.current.progress, 0.35),
+      lockReady: false,
+      completed: false,
+      softFailStreak: 0,
+    };
     wasLockReady.current = false;
-    snapCooldownUntil.current = Date.now() + 900;
-    zoomGuidanceUntil.current = Date.now() + 900;
-    setGuidanceText(to > from ? 'Zooming in for a sharper photo' : 'Zooming out to fit the item');
-    const steps = 4;
+    snapCooldownUntil.current = Date.now() + 450;
+    zoomGuidanceUntil.current = Date.now() + 700;
+    setGuidanceText(to > from ? 'Zooming in — hold steady' : 'Zooming out to fit the item');
+    const steps = 3;
     for (let i = 1; i <= steps; i += 1) {
       setTimeout(() => {
         if (token !== zoomRampToken.current) return;
         const value = i === steps ? to : from + ((to - from) * i) / steps;
         opticalZoomRef.current = value;
         setOpticalZoom(value);
-      }, i * 80);
+      }, i * 70);
     }
   };
 
@@ -537,11 +562,20 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
     );
   }
 
-  // Soft corner brackets only — no dashed ring / pulse (Option B framing).
-  const guideSize = SCREEN_WIDTH * 0.72;
-  const guideStyle = { width: guideSize, height: guideSize };
+  // CoinSnap-style: brackets track the detected subject (screen coords, same
+  // plane as the camera). Centered search guide only when nothing is found.
+  const searchGuideSize = SCREEN_WIDTH * 0.72;
   const mappedOverlay = overlay
     ? mapFrameBoxToView(overlay, SCREEN_WIDTH, SCREEN_HEIGHT, frameAspect)
+    : null;
+  const trackPad = 12;
+  const trackingGuide = mappedOverlay
+    ? {
+        left: Math.max(4, mappedOverlay.x - trackPad),
+        top: Math.max(4, mappedOverlay.y - trackPad),
+        width: Math.max(56, mappedOverlay.width + trackPad * 2),
+        height: Math.max(56, mappedOverlay.height + trackPad * 2),
+      }
     : null;
 
   return (
@@ -568,8 +602,31 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
             borderWidth: 2,
             borderColor: guideColor,
             borderRadius: detectedShape === 'coin' ? 999 : 10,
+            opacity: 0.7,
           }}
         />
+      ) : null}
+      {trackingGuide ? (
+        <View
+          pointerEvents="none"
+          testID="camera-guide-brackets"
+          accessibilityState={{ selected: guideColor === '#22C55E' }}
+          accessibilityLabel={
+            guideColor === '#22C55E' ? 'Guide locked green' : 'Guide tracking subject'
+          }
+          style={{
+            position: 'absolute',
+            left: trackingGuide.left,
+            top: trackingGuide.top,
+            width: trackingGuide.width,
+            height: trackingGuide.height,
+          }}
+        >
+          <View style={[styles.cornerBracket, styles.bracketTopLeft, { borderColor: guideColor }]} />
+          <View style={[styles.cornerBracket, styles.bracketTopRight, { borderColor: guideColor }]} />
+          <View style={[styles.cornerBracket, styles.bracketBottomLeft, { borderColor: guideColor }]} />
+          <View style={[styles.cornerBracket, styles.bracketBottomRight, { borderColor: guideColor }]} />
+        </View>
       ) : null}
 
       <SafeAreaView style={styles.overlay}>
@@ -618,17 +675,19 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
         )}
 
         <View style={styles.viewfinderContainer}>
-          <View
-            style={[styles.guideFrame, guideStyle]}
-            testID="camera-guide-brackets"
-            accessibilityState={{ selected: guideColor === '#22C55E' }}
-            accessibilityLabel={guideColor === '#22C55E' ? 'Guide locked green' : 'Guide framing'}
-          >
-            <View style={[styles.cornerBracket, styles.bracketTopLeft, { borderColor: guideColor }]} />
-            <View style={[styles.cornerBracket, styles.bracketTopRight, { borderColor: guideColor }]} />
-            <View style={[styles.cornerBracket, styles.bracketBottomLeft, { borderColor: guideColor }]} />
-            <View style={[styles.cornerBracket, styles.bracketBottomRight, { borderColor: guideColor }]} />
-          </View>
+          {!trackingGuide ? (
+            <View
+              style={[styles.guideFrame, { width: searchGuideSize, height: searchGuideSize }]}
+              testID="camera-guide-brackets"
+              accessibilityState={{ selected: false }}
+              accessibilityLabel="Guide framing"
+            >
+              <View style={[styles.cornerBracket, styles.bracketTopLeft, { borderColor: guideColor }]} />
+              <View style={[styles.cornerBracket, styles.bracketTopRight, { borderColor: guideColor }]} />
+              <View style={[styles.cornerBracket, styles.bracketBottomLeft, { borderColor: guideColor }]} />
+              <View style={[styles.cornerBracket, styles.bracketBottomRight, { borderColor: guideColor }]} />
+            </View>
+          ) : null}
 
           {step === 'reverse' && stagedCaptures.obverseUri && (
             <View style={styles.obverseRefCard} testID="obverse-thumbnail-ref">
@@ -638,7 +697,14 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
               </View>
             </View>
           )}
+        </View>
 
+        <View style={styles.bottomAssist} pointerEvents="box-none">
+          <View style={styles.guidanceBox} testID="capture-guidance-pill">
+            <Text style={styles.guidanceText} accessibilityLiveRegion="polite">
+              {guidanceText}
+            </Text>
+          </View>
           <View style={styles.zoomControlBar} testID="zoom-control-bar">
             {([1, 2, 3] as const).map((z) => (
               <TouchableOpacity
@@ -661,12 +727,6 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
                 </Text>
               </TouchableOpacity>
             ))}
-          </View>
-
-          <View style={styles.guidanceBox} testID="capture-guidance-pill">
-            <Text style={styles.guidanceText} accessibilityLiveRegion="polite">
-              {guidanceText}
-            </Text>
           </View>
         </View>
 
@@ -942,10 +1002,15 @@ const styles = StyleSheet.create({
     fontSize: 9,
     fontWeight: '700',
   },
+  bottomAssist: {
+    alignItems: 'center',
+    gap: 10,
+    paddingBottom: 10,
+    paddingHorizontal: 16,
+  },
   zoomControlBar: {
     flexDirection: 'row',
     gap: 8,
-    marginTop: 16,
     backgroundColor: '#00000080',
     paddingHorizontal: 10,
     paddingVertical: 5,
@@ -973,16 +1038,17 @@ const styles = StyleSheet.create({
     color: '#0B0F19',
   },
   guidanceBox: {
-    marginTop: 14,
     backgroundColor: '#000000B0',
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderRadius: 14,
+    maxWidth: '92%',
   },
   guidanceText: {
     color: '#F8FAFC',
     fontSize: 13,
     fontWeight: '600',
+    textAlign: 'center',
   },
   bottomBar: {
     flexDirection: 'row',
