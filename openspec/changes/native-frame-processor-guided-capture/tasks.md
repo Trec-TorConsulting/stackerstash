@@ -30,9 +30,10 @@
 
 1. Capture live iOS screenshots: note + card (and ideally coin) with **green** guide corners + Auto-Snap (`4.1`).
 2. Screenshot Scan Review with detected category **before** identify finishes (`4.2`).
-3. Harden live classifier so inset-coin novelty cards stay `card`/`slab`, not circular coin overlay.
+3. [x] Harden live classifier so inset-coin novelty cards stay `card`/`slab`, not circular coin overlay (`looseLooksLikeCard` / `insetCoinOnCard` in `cameraMetrics.ts`; Jest `insetCoinCard.test.ts`).
 4. Android device verification (deferred — no device).
 5. Archive `native-frame-processor-guided-capture` into main specs only after `4.1`/`4.2` are checked.
 6. Rebuild/install the native client with the latest JS bundle after any post-merge CaptureScreen changes (App Store / TestFlight is separate from K3s).
 7. Re-verify one live PSA sports-card slab + one desk Hurts card cutout on production after K3s rollout.
 8. Restore frontend vitest thresholds to 100/100/100/90 and backend `cov-fail-under` to 100; add coverage suites for App-imported pages/APIs near ~92% (Deal Finder, Emergency, Group Grading, Insurance, Submissions, Verification Lab, BLE scale, liquidity, etc.).
+9. [x] Publish multi-arch `stackerstash-frontend:0.1.13` via `FROM --platform=$BUILDPLATFORM` Vite build (avoids qemu EPIPE); removed temporary `kubernetes.io/arch=arm64` nodeSelector on frontend Deployment.
