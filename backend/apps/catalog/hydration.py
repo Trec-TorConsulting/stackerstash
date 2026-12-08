@@ -175,7 +175,6 @@ def hydrate_item_from_sources(
                 continue
             if provenance.get(field) == "USER":
                 continue
-            current = attrs.get(field) or getattr(item, field, None) if hasattr(item, field) else attrs.get(field)
             # card fields live in attributes; series may mirror set_name
             if field in attrs and not _empty(attrs.get(field)) and provenance.get(field) not in (None, "AI", source_tag):
                 continue
