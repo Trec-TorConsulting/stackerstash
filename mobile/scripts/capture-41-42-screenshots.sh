@@ -23,6 +23,15 @@ fi
 OUT_DIR="${STACKERS_SCREENSHOT_DIR:-$(cd "$(dirname "$0")/../.." && pwd)/docs/device-verify/ios-4x}"
 mkdir -p "$OUT_DIR"
 
+UIDN="$(id -u)"
+run_devicectl() {
+  if launchctl asuser "$UIDN" /usr/bin/true 2>/dev/null; then
+    launchctl asuser "$UIDN" /usr/bin/xcrun devicectl "$@"
+  else
+    xcrun devicectl "$@"
+  fi
+}
+
 echo "=== 4.1 / 4.2 capture checklist ==="
 echo "1. Run: mobile/scripts/install-staged-ios.sh"
 echo "2. On phone: open Scan alone (do not overlay another app)."
@@ -35,7 +44,7 @@ echo
 
 if [[ "$ACTION" != "snap" ]]; then
   echo "waiting for device $UDID…"
-  if ! xcrun devicectl list devices 2>/tmp/devicectl.err | tee /tmp/devicectl.out | grep -q "$UDID"; then
+  if ! run_devicectl list devices 2>/tmp/devicectl.err | tee /tmp/devicectl.out | grep -q "$UDID"; then
     echo "device not visible yet (CoreDevice / USB)." >&2
     cat /tmp/devicectl.err >&2 || true
     exit 2
@@ -47,6 +56,6 @@ fi
 ts=$(date +%Y%m%d-%H%M%S)
 dest="$OUT_DIR/${LABEL}-${ts}.png"
 echo "capturing → $dest"
-xcrun devicectl device info screenshots --device "$UDID" --output "$dest"
+run_devicectl device capture screenshot --device "$UDID" --destination "$dest"
 echo "SHOT_OK $dest"
 ls -la "$dest"

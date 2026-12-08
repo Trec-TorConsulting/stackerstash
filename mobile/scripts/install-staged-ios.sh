@@ -18,10 +18,20 @@ if [[ ! -f "$APP/main.jsbundle" ]]; then
   exit 1
 fi
 
+# Cursor/agent shells often lack the Aqua CoreDevice session; prefer launchctl asuser.
+UIDN="$(id -u)"
+run_devicectl() {
+  if launchctl asuser "$UIDN" /usr/bin/true 2>/dev/null; then
+    launchctl asuser "$UIDN" /usr/bin/xcrun devicectl "$@"
+  else
+    xcrun devicectl "$@"
+  fi
+}
+
 echo "waiting up to ${MAX_WAIT_SECS}s for CoreDevice (UDID=$UDID)…"
 deadline=$((SECONDS + MAX_WAIT_SECS))
 while (( SECONDS < deadline )); do
-  if xcrun devicectl list devices 2>/tmp/devicectl.err | tee /tmp/devicectl.out | grep -q "$UDID"; then
+  if run_devicectl list devices 2>/tmp/devicectl.err | tee /tmp/devicectl.out | grep -q "$UDID"; then
     break
   fi
   if grep -q "Timed out waiting for CoreDeviceService" /tmp/devicectl.err 2>/dev/null; then
@@ -40,7 +50,7 @@ if ! grep -q "$UDID" /tmp/devicectl.out 2>/dev/null; then
 fi
 
 echo "installing $APP → $UDID"
-xcrun devicectl device install app --device "$UDID" "$APP"
+run_devicectl device install app --device "$UDID" "$APP"
 echo "launching $BUNDLE_ID (do not open Scan over another app)"
-xcrun devicectl device process launch --device "$UDID" "$BUNDLE_ID" || true
+run_devicectl device process launch --device "$UDID" "$BUNDLE_ID" || true
 echo "INSTALL_OK"
