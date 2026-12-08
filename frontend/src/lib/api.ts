@@ -406,7 +406,18 @@ export interface CollectionItem {
   valued_at: string | null;
   mint_mark?: string;
   mintage?: number | null;
+  is_key_date?: boolean;
   variety?: string;
+  vam_number?: string;
+  fs_number?: string;
+  breen_number?: string;
+  overton_number?: string;
+  snow_number?: string;
+  error_type?: string;
+  pick_number?: string;
+  friedberg_number?: string;
+  fancy_serial_tags?: string[];
+  variety_candidates?: Array<Record<string, unknown>>;
   composition?: string;
   gross_weight_grams?: string | null;
   diameter_mm?: string | null;
@@ -1061,8 +1072,25 @@ export interface VisionCandidate {
   taxonomy_path?: string;
   taxonomy_path_grounded?: boolean;
   field_confidences?: Record<string, number>;
+  mint_mark?: string;
+  mintage?: number | null;
+  is_key_date?: boolean;
+  composition?: string;
+  diameter_mm?: number | string | null;
+  thickness_mm?: number | string | null;
+  edge_type?: string;
+  designer?: string;
+  variety?: string;
+  variety_candidates?: Array<Record<string, unknown>>;
+  friedberg_number?: string;
+  pick_number?: string;
+  fancy_serial_tags?: string[];
+  vam_number?: string;
+  fs_number?: string;
+  error_type?: string;
+  catalog_numbers?: Record<string, string>;
+  specs?: Record<string, unknown>;
 }
-
 export interface VisionIdentifyResponse {
   job_id: string;
   provider_used: string;

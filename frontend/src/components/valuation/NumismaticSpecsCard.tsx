@@ -10,7 +10,9 @@ interface NumismaticSpecsCardProps {
 
 const PROVENANCE_BADGE: Record<string, string> = {
   USER: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+  STATIC: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
   STATIC_CATALOG: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+  TRANSITION: "bg-teal-500/15 text-teal-300 border-teal-500/30",
   PCGS: "bg-amber-500/15 text-amber-300 border-amber-500/30",
   NUMISTA: "bg-sky-500/15 text-sky-300 border-sky-500/30",
   AI: "bg-indigo-500/15 text-indigo-300 border-indigo-500/30",
@@ -21,7 +23,11 @@ export function NumismaticSpecsCard({ item, onSaveSpecs, isSaving }: NumismaticS
   const [form, setForm] = useState({
     mint_mark: item.mint_mark || "",
     mintage: item.mintage ? String(item.mintage) : "",
+    is_key_date: Boolean(item.is_key_date),
     variety: item.variety || "",
+    vam_number: item.vam_number || "",
+    fs_number: item.fs_number || "",
+    error_type: item.error_type || "",
     composition: item.composition || "",
     gross_weight_grams: item.gross_weight_grams || "",
     diameter_mm: item.diameter_mm || "",
@@ -34,7 +40,11 @@ export function NumismaticSpecsCard({ item, onSaveSpecs, isSaving }: NumismaticS
     setForm({
       mint_mark: item.mint_mark || "",
       mintage: item.mintage ? String(item.mintage) : "",
+      is_key_date: Boolean(item.is_key_date),
       variety: item.variety || "",
+      vam_number: item.vam_number || "",
+      fs_number: item.fs_number || "",
+      error_type: item.error_type || "",
       composition: item.composition || "",
       gross_weight_grams: item.gross_weight_grams || "",
       diameter_mm: item.diameter_mm || "",
@@ -51,7 +61,11 @@ export function NumismaticSpecsCard({ item, onSaveSpecs, isSaving }: NumismaticS
       await onSaveSpecs!({
         mint_mark: form.mint_mark.trim(),
         mintage: form.mintage ? Number(form.mintage) : null,
+        is_key_date: form.is_key_date,
         variety: form.variety.trim(),
+        vam_number: form.vam_number.trim(),
+        fs_number: form.fs_number.trim(),
+        error_type: form.error_type.trim(),
         composition: form.composition.trim(),
         gross_weight_grams: form.gross_weight_grams || null,
         diameter_mm: form.diameter_mm || null,
@@ -79,7 +93,15 @@ export function NumismaticSpecsCard({ item, onSaveSpecs, isSaving }: NumismaticS
       label: "Mintage",
       value: item.mintage ? item.mintage.toLocaleString() : null,
     },
+    {
+      key: "is_key_date",
+      label: "Key Date",
+      value: item.is_key_date ? "Yes" : null,
+    },
     { key: "variety", label: "Variety / VAM", value: item.variety || null },
+    { key: "vam_number", label: "VAM #", value: item.vam_number || null },
+    { key: "fs_number", label: "FS #", value: item.fs_number || null },
+    { key: "error_type", label: "Error Type", value: item.error_type || null },
     { key: "composition", label: "Composition", value: item.composition || null },
     {
       key: "gross_weight_grams",
@@ -131,11 +153,24 @@ export function NumismaticSpecsCard({ item, onSaveSpecs, isSaving }: NumismaticS
 
       {editing ? (
         <form onSubmit={handleSubmit} className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <label className="block sm:col-span-2">
+            <span className="text-slate-400 block mb-1">Key Date</span>
+            <input
+              type="checkbox"
+              checked={form.is_key_date}
+              onChange={(e) => setForm((f) => ({ ...f, is_key_date: e.target.checked }))}
+              className="rounded border-slate-700 bg-slate-950 text-amber-500 focus:ring-amber-500/40"
+            />
+            <span className="ml-2 text-slate-300">Flag as key / semi-key date</span>
+          </label>
           {(
             [
               ["mint_mark", "Mint Mark", "text"],
               ["mintage", "Mintage", "number"],
               ["variety", "Variety / VAM", "text"],
+              ["vam_number", "VAM #", "text"],
+              ["fs_number", "FS #", "text"],
+              ["error_type", "Error Type", "text"],
               ["composition", "Composition", "text"],
               ["gross_weight_grams", "Gross Weight (g)", "number"],
               ["diameter_mm", "Diameter (mm)", "number"],
@@ -149,7 +184,7 @@ export function NumismaticSpecsCard({ item, onSaveSpecs, isSaving }: NumismaticS
               <input
                 type={type}
                 step={type === "number" ? "any" : undefined}
-                value={form[field]}
+                value={String(form[field] ?? "")}
                 onChange={(e) => setForm((f) => ({ ...f, [field]: e.target.value }))}
                 className="w-full rounded-lg bg-slate-950 border border-slate-800 px-2.5 py-1.5 text-slate-100 focus:border-amber-500/60 focus:outline-none"
               />

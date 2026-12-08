@@ -1,0 +1,1988 @@
+[
+  {
+    "ref_key": "us_roosevelt_1946",
+    "item_kind": "COIN",
+    "title": "1946 Roosevelt Dime",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1946,
+    "year_end": 1946,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 255250000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1946 ROOSEVELT DIME",
+      "1946 DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME",
+      "SILVER DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_roosevelt_1946_d",
+    "item_kind": "COIN",
+    "title": "1946-D Roosevelt Dime",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1946,
+    "year_end": 1946,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 61043500,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1946-D ROOSEVELT DIME",
+      "1946 D ROOSEVELT DIME",
+      "1946-D DIME",
+      "1946 D DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME",
+      "SILVER DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_roosevelt_1946_s",
+    "item_kind": "COIN",
+    "title": "1946-S Roosevelt Dime",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1946,
+    "year_end": 1946,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 27900000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1946-S ROOSEVELT DIME",
+      "1946 S ROOSEVELT DIME",
+      "1946-S DIME",
+      "1946 S DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME",
+      "SILVER DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_roosevelt_1947",
+    "item_kind": "COIN",
+    "title": "1947 Roosevelt Dime",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1947,
+    "year_end": 1947,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 121520000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1947 ROOSEVELT DIME",
+      "1947 DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME",
+      "SILVER DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_roosevelt_1947_d",
+    "item_kind": "COIN",
+    "title": "1947-D Roosevelt Dime",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1947,
+    "year_end": 1947,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 46835000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1947-D ROOSEVELT DIME",
+      "1947 D ROOSEVELT DIME",
+      "1947-D DIME",
+      "1947 D DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME",
+      "SILVER DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_roosevelt_1947_s",
+    "item_kind": "COIN",
+    "title": "1947-S Roosevelt Dime",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1947,
+    "year_end": 1947,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 34840000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1947-S ROOSEVELT DIME",
+      "1947 S ROOSEVELT DIME",
+      "1947-S DIME",
+      "1947 S DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME",
+      "SILVER DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_roosevelt_1948",
+    "item_kind": "COIN",
+    "title": "1948 Roosevelt Dime",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1948,
+    "year_end": 1948,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 74950000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1948 ROOSEVELT DIME",
+      "1948 DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME",
+      "SILVER DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_roosevelt_1948_d",
+    "item_kind": "COIN",
+    "title": "1948-D Roosevelt Dime",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1948,
+    "year_end": 1948,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 52841000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1948-D ROOSEVELT DIME",
+      "1948 D ROOSEVELT DIME",
+      "1948-D DIME",
+      "1948 D DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME",
+      "SILVER DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_roosevelt_1948_s",
+    "item_kind": "COIN",
+    "title": "1948-S Roosevelt Dime",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1948,
+    "year_end": 1948,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 35520000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1948-S ROOSEVELT DIME",
+      "1948 S ROOSEVELT DIME",
+      "1948-S DIME",
+      "1948 S DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME",
+      "SILVER DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_roosevelt_1949",
+    "item_kind": "COIN",
+    "title": "1949 Roosevelt Dime",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1949,
+    "year_end": 1949,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 30940000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1949 ROOSEVELT DIME",
+      "1949 DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME",
+      "SILVER DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_roosevelt_1949_d",
+    "item_kind": "COIN",
+    "title": "1949-D Roosevelt Dime",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1949,
+    "year_end": 1949,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 26034000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1949-D ROOSEVELT DIME",
+      "1949 D ROOSEVELT DIME",
+      "1949-D DIME",
+      "1949 D DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME",
+      "SILVER DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_roosevelt_1949_s",
+    "item_kind": "COIN",
+    "title": "1949-S Roosevelt Dime",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1949,
+    "year_end": 1949,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 13510000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1949-S ROOSEVELT DIME",
+      "1949 S ROOSEVELT DIME",
+      "1949-S DIME",
+      "1949 S DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME",
+      "SILVER DIME"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_roosevelt_1950",
+    "item_kind": "COIN",
+    "title": "1950 Roosevelt Dime",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1950,
+    "year_end": 1950,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 50181500,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1950 ROOSEVELT DIME",
+      "1950 DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME",
+      "SILVER DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_roosevelt_1950_d",
+    "item_kind": "COIN",
+    "title": "1950-D Roosevelt Dime",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1950,
+    "year_end": 1950,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 46803000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1950-D ROOSEVELT DIME",
+      "1950 D ROOSEVELT DIME",
+      "1950-D DIME",
+      "1950 D DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME",
+      "SILVER DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_roosevelt_1950_s",
+    "item_kind": "COIN",
+    "title": "1950-S Roosevelt Dime",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1950,
+    "year_end": 1950,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 20440000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1950-S ROOSEVELT DIME",
+      "1950 S ROOSEVELT DIME",
+      "1950-S DIME",
+      "1950 S DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME",
+      "SILVER DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_roosevelt_1951",
+    "item_kind": "COIN",
+    "title": "1951 Roosevelt Dime",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1951,
+    "year_end": 1951,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 102937602,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1951 ROOSEVELT DIME",
+      "1951 DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME",
+      "SILVER DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_roosevelt_1951_d",
+    "item_kind": "COIN",
+    "title": "1951-D Roosevelt Dime",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1951,
+    "year_end": 1951,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 56529000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1951-D ROOSEVELT DIME",
+      "1951 D ROOSEVELT DIME",
+      "1951-D DIME",
+      "1951 D DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME",
+      "SILVER DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_roosevelt_1951_s",
+    "item_kind": "COIN",
+    "title": "1951-S Roosevelt Dime",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1951,
+    "year_end": 1951,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 31630000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1951-S ROOSEVELT DIME",
+      "1951 S ROOSEVELT DIME",
+      "1951-S DIME",
+      "1951 S DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME",
+      "SILVER DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_roosevelt_1952",
+    "item_kind": "COIN",
+    "title": "1952 Roosevelt Dime",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1952,
+    "year_end": 1952,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 99122073,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1952 ROOSEVELT DIME",
+      "1952 DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME",
+      "SILVER DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_roosevelt_1952_d",
+    "item_kind": "COIN",
+    "title": "1952-D Roosevelt Dime",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1952,
+    "year_end": 1952,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 122100000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1952-D ROOSEVELT DIME",
+      "1952 D ROOSEVELT DIME",
+      "1952-D DIME",
+      "1952 D DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME",
+      "SILVER DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_roosevelt_1952_s",
+    "item_kind": "COIN",
+    "title": "1952-S Roosevelt Dime",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1952,
+    "year_end": 1952,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 44419500,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1952-S ROOSEVELT DIME",
+      "1952 S ROOSEVELT DIME",
+      "1952-S DIME",
+      "1952 S DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME",
+      "SILVER DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_roosevelt_1953",
+    "item_kind": "COIN",
+    "title": "1953 Roosevelt Dime",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1953,
+    "year_end": 1953,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 53618920,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1953 ROOSEVELT DIME",
+      "1953 DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME",
+      "SILVER DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_roosevelt_1953_d",
+    "item_kind": "COIN",
+    "title": "1953-D Roosevelt Dime",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1953,
+    "year_end": 1953,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 136433000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1953-D ROOSEVELT DIME",
+      "1953 D ROOSEVELT DIME",
+      "1953-D DIME",
+      "1953 D DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME",
+      "SILVER DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_roosevelt_1953_s",
+    "item_kind": "COIN",
+    "title": "1953-S Roosevelt Dime",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1953,
+    "year_end": 1953,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 39180000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1953-S ROOSEVELT DIME",
+      "1953 S ROOSEVELT DIME",
+      "1953-S DIME",
+      "1953 S DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME",
+      "SILVER DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_roosevelt_1954",
+    "item_kind": "COIN",
+    "title": "1954 Roosevelt Dime",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1954,
+    "year_end": 1954,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 114243503,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1954 ROOSEVELT DIME",
+      "1954 DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME",
+      "SILVER DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_roosevelt_1954_d",
+    "item_kind": "COIN",
+    "title": "1954-D Roosevelt Dime",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1954,
+    "year_end": 1954,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 106397000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1954-D ROOSEVELT DIME",
+      "1954 D ROOSEVELT DIME",
+      "1954-D DIME",
+      "1954 D DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME",
+      "SILVER DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_roosevelt_1954_s",
+    "item_kind": "COIN",
+    "title": "1954-S Roosevelt Dime",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1954,
+    "year_end": 1954,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 22860000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1954-S ROOSEVELT DIME",
+      "1954 S ROOSEVELT DIME",
+      "1954-S DIME",
+      "1954 S DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME",
+      "SILVER DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_roosevelt_1955",
+    "item_kind": "COIN",
+    "title": "1955 Roosevelt Dime",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1955,
+    "year_end": 1955,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 12828381,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1955 ROOSEVELT DIME",
+      "1955 DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME",
+      "SILVER DIME"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_roosevelt_1955_d",
+    "item_kind": "COIN",
+    "title": "1955-D Roosevelt Dime",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1955,
+    "year_end": 1955,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 13959000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1955-D ROOSEVELT DIME",
+      "1955 D ROOSEVELT DIME",
+      "1955-D DIME",
+      "1955 D DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME",
+      "SILVER DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_roosevelt_1955_s",
+    "item_kind": "COIN",
+    "title": "1955-S Roosevelt Dime",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1955,
+    "year_end": 1955,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 18510000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1955-S ROOSEVELT DIME",
+      "1955 S ROOSEVELT DIME",
+      "1955-S DIME",
+      "1955 S DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME",
+      "SILVER DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_roosevelt_1956",
+    "item_kind": "COIN",
+    "title": "1956 Roosevelt Dime",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1956,
+    "year_end": 1956,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 109309384,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1956 ROOSEVELT DIME",
+      "1956 DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME",
+      "SILVER DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_roosevelt_1956_d",
+    "item_kind": "COIN",
+    "title": "1956-D Roosevelt Dime",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1956,
+    "year_end": 1956,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 108015100,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1956-D ROOSEVELT DIME",
+      "1956 D ROOSEVELT DIME",
+      "1956-D DIME",
+      "1956 D DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME",
+      "SILVER DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_roosevelt_1957",
+    "item_kind": "COIN",
+    "title": "1957 Roosevelt Dime",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1957,
+    "year_end": 1957,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 161407952,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1957 ROOSEVELT DIME",
+      "1957 DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME",
+      "SILVER DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_roosevelt_1957_d",
+    "item_kind": "COIN",
+    "title": "1957-D Roosevelt Dime",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1957,
+    "year_end": 1957,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 113354330,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1957-D ROOSEVELT DIME",
+      "1957 D ROOSEVELT DIME",
+      "1957-D DIME",
+      "1957 D DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME",
+      "SILVER DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_roosevelt_1958",
+    "item_kind": "COIN",
+    "title": "1958 Roosevelt Dime",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1958,
+    "year_end": 1958,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 32785652,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1958 ROOSEVELT DIME",
+      "1958 DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME",
+      "SILVER DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_roosevelt_1958_d",
+    "item_kind": "COIN",
+    "title": "1958-D Roosevelt Dime",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1958,
+    "year_end": 1958,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 136564600,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1958-D ROOSEVELT DIME",
+      "1958 D ROOSEVELT DIME",
+      "1958-D DIME",
+      "1958 D DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME",
+      "SILVER DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_roosevelt_1959",
+    "item_kind": "COIN",
+    "title": "1959 Roosevelt Dime",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1959,
+    "year_end": 1959,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 86929291,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1959 ROOSEVELT DIME",
+      "1959 DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME",
+      "SILVER DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_roosevelt_1959_d",
+    "item_kind": "COIN",
+    "title": "1959-D Roosevelt Dime",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1959,
+    "year_end": 1959,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 164919790,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1959-D ROOSEVELT DIME",
+      "1959 D ROOSEVELT DIME",
+      "1959-D DIME",
+      "1959 D DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME",
+      "SILVER DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_roosevelt_1960",
+    "item_kind": "COIN",
+    "title": "1960 Roosevelt Dime",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1960,
+    "year_end": 1960,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 72081602,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1960 ROOSEVELT DIME",
+      "1960 DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME",
+      "SILVER DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_roosevelt_1960_d",
+    "item_kind": "COIN",
+    "title": "1960-D Roosevelt Dime",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1960,
+    "year_end": 1960,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 200160400,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1960-D ROOSEVELT DIME",
+      "1960 D ROOSEVELT DIME",
+      "1960-D DIME",
+      "1960 D DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME",
+      "SILVER DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_roosevelt_1961",
+    "item_kind": "COIN",
+    "title": "1961 Roosevelt Dime",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1961,
+    "year_end": 1961,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 96758244,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1961 ROOSEVELT DIME",
+      "1961 DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME",
+      "SILVER DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_roosevelt_1961_d",
+    "item_kind": "COIN",
+    "title": "1961-D Roosevelt Dime",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1961,
+    "year_end": 1961,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 209146550,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1961-D ROOSEVELT DIME",
+      "1961 D ROOSEVELT DIME",
+      "1961-D DIME",
+      "1961 D DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME",
+      "SILVER DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_roosevelt_1962",
+    "item_kind": "COIN",
+    "title": "1962 Roosevelt Dime",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1962,
+    "year_end": 1962,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 75668019,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1962 ROOSEVELT DIME",
+      "1962 DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME",
+      "SILVER DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_roosevelt_1962_d",
+    "item_kind": "COIN",
+    "title": "1962-D Roosevelt Dime",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1962,
+    "year_end": 1962,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 334948380,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1962-D ROOSEVELT DIME",
+      "1962 D ROOSEVELT DIME",
+      "1962-D DIME",
+      "1962 D DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME",
+      "SILVER DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_roosevelt_1963",
+    "item_kind": "COIN",
+    "title": "1963 Roosevelt Dime",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1963,
+    "year_end": 1963,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 126725645,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1963 ROOSEVELT DIME",
+      "1963 DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME",
+      "SILVER DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_roosevelt_1963_d",
+    "item_kind": "COIN",
+    "title": "1963-D Roosevelt Dime",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1963,
+    "year_end": 1963,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 421476530,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1963-D ROOSEVELT DIME",
+      "1963 D ROOSEVELT DIME",
+      "1963-D DIME",
+      "1963 D DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME",
+      "SILVER DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_roosevelt_1964",
+    "item_kind": "COIN",
+    "title": "1964 Roosevelt Dime",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1964,
+    "year_end": 1964,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 929360000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1964 ROOSEVELT DIME",
+      "1964 DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME",
+      "SILVER DIME"
+    ],
+    "extra_specs": {
+      "proof_mintage": 3950762,
+      "mintage_basis": "coins_bearing_the_date",
+      "alternate_calendar_1964_figure": 242720762,
+      "mintage_note": "929,360,000 business strikes bearing the date, including pieces struck in 1965-1966. A 1964 calendar-year pamphlet cell is 242,720,762. 933,310,762 dated coins including 3,950,762 proofs minus those proofs is 929,360,000."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_roosevelt_1964_d",
+    "item_kind": "COIN",
+    "title": "1964-D Roosevelt Dime",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1964,
+    "year_end": 1964,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 1357517180,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1964-D ROOSEVELT DIME",
+      "1964 D ROOSEVELT DIME",
+      "1964-D DIME",
+      "1964 D DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME",
+      "SILVER DIME"
+    ],
+    "extra_specs": {
+      "mintage_basis": "coins_bearing_the_date",
+      "alternate_calendar_1964_figure": 572154430,
+      "mintage_note": "1,357,517,180 coins bearing the 1964-D date. A smaller calendar-year cell of 572,154,430 is also published."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_roosevelt_clad",
+    "item_kind": "COIN",
+    "title": "Roosevelt Dime copper-nickel clad (1965 onward)",
+    "country": "United States",
+    "series": "Roosevelt Dime",
+    "denomination": "10 Cents",
+    "year_start": 1965,
+    "year_end": 2026,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      "P",
+      "D",
+      "S",
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1965 CLAD DIME",
+      "1965 ROOSEVELT DIME"
+    ],
+    "secondary_keywords": [
+      "ROOSEVELT DIME"
+    ],
+    "extra_specs": {
+      "composition_role": "Clad dime after the 1946-1964 silver years."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "2.2680",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.35",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  }
+]

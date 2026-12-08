@@ -1,0 +1,4392 @@
+[
+  {
+    "ref_key": "us_morgan_1878",
+    "item_kind": "COIN",
+    "title": "1878 Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1878,
+    "year_end": 1878,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 10508800,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1878 MORGAN",
+      "1878 MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "reverse_types": [
+        "8 tailfeathers",
+        "7 tailfeathers",
+        "7/8 tailfeathers"
+      ],
+      "mintage_note": "10,508,800 is the combined 1878 Philadelphia business-strike total. The 8TF variety is a separate row and is not additional production.",
+      "varieties": [
+        "us_variety_morgan_1878_8tf"
+      ],
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1878_s",
+    "item_kind": "COIN",
+    "title": "1878-S Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1878,
+    "year_end": 1878,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 9774000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1878-S MORGAN",
+      "1878 S MORGAN",
+      "1878-S MORGAN DOLLAR",
+      "1878 S MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1878_cc",
+    "item_kind": "COIN",
+    "title": "1878-CC Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1878,
+    "year_end": 1878,
+    "mint_or_refiner": "U.S. Mint (Carson City)",
+    "valid_mint_marks": [
+      "CC"
+    ],
+    "mintage": 2212000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1878-CC MORGAN",
+      "1878 CC MORGAN",
+      "1878-CC MORGAN DOLLAR",
+      "1878 CC MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1879",
+    "item_kind": "COIN",
+    "title": "1879 Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1879,
+    "year_end": 1879,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 14806000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1879 MORGAN",
+      "1879 MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "proof_mintage": 1100,
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1879_s",
+    "item_kind": "COIN",
+    "title": "1879-S Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1879,
+    "year_end": 1879,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 9110000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1879-S MORGAN",
+      "1879 S MORGAN",
+      "1879-S MORGAN DOLLAR",
+      "1879 S MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1879_o",
+    "item_kind": "COIN",
+    "title": "1879-O Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1879,
+    "year_end": 1879,
+    "mint_or_refiner": "U.S. Mint (New Orleans)",
+    "valid_mint_marks": [
+      "O"
+    ],
+    "mintage": 2887000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1879-O MORGAN",
+      "1879 O MORGAN",
+      "1879-O MORGAN DOLLAR",
+      "1879 O MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1879_cc",
+    "item_kind": "COIN",
+    "title": "1879-CC Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1879,
+    "year_end": 1879,
+    "mint_or_refiner": "U.S. Mint (Carson City)",
+    "valid_mint_marks": [
+      "CC"
+    ],
+    "mintage": 756000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1879-CC MORGAN",
+      "1879 CC MORGAN",
+      "1879-CC MORGAN DOLLAR",
+      "1879 CC MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY",
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1880",
+    "item_kind": "COIN",
+    "title": "1880 Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1880,
+    "year_end": 1880,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 12600000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1880 MORGAN",
+      "1880 MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "proof_mintage": 1355,
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1880_s",
+    "item_kind": "COIN",
+    "title": "1880-S Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1880,
+    "year_end": 1880,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 8900000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1880-S MORGAN",
+      "1880 S MORGAN",
+      "1880-S MORGAN DOLLAR",
+      "1880 S MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1880_o",
+    "item_kind": "COIN",
+    "title": "1880-O Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1880,
+    "year_end": 1880,
+    "mint_or_refiner": "U.S. Mint (New Orleans)",
+    "valid_mint_marks": [
+      "O"
+    ],
+    "mintage": 5305000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1880-O MORGAN",
+      "1880 O MORGAN",
+      "1880-O MORGAN DOLLAR",
+      "1880 O MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1880_cc",
+    "item_kind": "COIN",
+    "title": "1880-CC Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1880,
+    "year_end": 1880,
+    "mint_or_refiner": "U.S. Mint (Carson City)",
+    "valid_mint_marks": [
+      "CC"
+    ],
+    "mintage": 591000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1880-CC MORGAN",
+      "1880 CC MORGAN",
+      "1880-CC MORGAN DOLLAR",
+      "1880 CC MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY",
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1881",
+    "item_kind": "COIN",
+    "title": "1881 Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1881,
+    "year_end": 1881,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 9162991,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1881 MORGAN",
+      "1881 MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "proof_mintage": 984,
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1881_s",
+    "item_kind": "COIN",
+    "title": "1881-S Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1881,
+    "year_end": 1881,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 12760000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1881-S MORGAN",
+      "1881 S MORGAN",
+      "1881-S MORGAN DOLLAR",
+      "1881 S MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1881_o",
+    "item_kind": "COIN",
+    "title": "1881-O Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1881,
+    "year_end": 1881,
+    "mint_or_refiner": "U.S. Mint (New Orleans)",
+    "valid_mint_marks": [
+      "O"
+    ],
+    "mintage": 5708000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1881-O MORGAN",
+      "1881 O MORGAN",
+      "1881-O MORGAN DOLLAR",
+      "1881 O MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1881_cc",
+    "item_kind": "COIN",
+    "title": "1881-CC Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1881,
+    "year_end": 1881,
+    "mint_or_refiner": "U.S. Mint (Carson City)",
+    "valid_mint_marks": [
+      "CC"
+    ],
+    "mintage": 296000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1881-CC MORGAN",
+      "1881 CC MORGAN",
+      "1881-CC MORGAN DOLLAR",
+      "1881 CC MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "key_tier": "KEY_DATE",
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1882",
+    "item_kind": "COIN",
+    "title": "1882 Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1882,
+    "year_end": 1882,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 11100000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1882 MORGAN",
+      "1882 MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "proof_mintage": 1100,
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1882_s",
+    "item_kind": "COIN",
+    "title": "1882-S Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1882,
+    "year_end": 1882,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 9250000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1882-S MORGAN",
+      "1882 S MORGAN",
+      "1882-S MORGAN DOLLAR",
+      "1882 S MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1882_o",
+    "item_kind": "COIN",
+    "title": "1882-O Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1882,
+    "year_end": 1882,
+    "mint_or_refiner": "U.S. Mint (New Orleans)",
+    "valid_mint_marks": [
+      "O"
+    ],
+    "mintage": 6090000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1882-O MORGAN",
+      "1882 O MORGAN",
+      "1882-O MORGAN DOLLAR",
+      "1882 O MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1882_cc",
+    "item_kind": "COIN",
+    "title": "1882-CC Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1882,
+    "year_end": 1882,
+    "mint_or_refiner": "U.S. Mint (Carson City)",
+    "valid_mint_marks": [
+      "CC"
+    ],
+    "mintage": 1133000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1882-CC MORGAN",
+      "1882 CC MORGAN",
+      "1882-CC MORGAN DOLLAR",
+      "1882 CC MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1883",
+    "item_kind": "COIN",
+    "title": "1883 Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1883,
+    "year_end": 1883,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 12290000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1883 MORGAN",
+      "1883 MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "proof_mintage": 1039,
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1883_s",
+    "item_kind": "COIN",
+    "title": "1883-S Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1883,
+    "year_end": 1883,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 6250000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1883-S MORGAN",
+      "1883 S MORGAN",
+      "1883-S MORGAN DOLLAR",
+      "1883 S MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1883_o",
+    "item_kind": "COIN",
+    "title": "1883-O Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1883,
+    "year_end": 1883,
+    "mint_or_refiner": "U.S. Mint (New Orleans)",
+    "valid_mint_marks": [
+      "O"
+    ],
+    "mintage": 8725000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1883-O MORGAN",
+      "1883 O MORGAN",
+      "1883-O MORGAN DOLLAR",
+      "1883 O MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1883_cc",
+    "item_kind": "COIN",
+    "title": "1883-CC Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1883,
+    "year_end": 1883,
+    "mint_or_refiner": "U.S. Mint (Carson City)",
+    "valid_mint_marks": [
+      "CC"
+    ],
+    "mintage": 1204000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1883-CC MORGAN",
+      "1883 CC MORGAN",
+      "1883-CC MORGAN DOLLAR",
+      "1883 CC MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1884",
+    "item_kind": "COIN",
+    "title": "1884 Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1884,
+    "year_end": 1884,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 14070000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1884 MORGAN",
+      "1884 MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "proof_mintage": 875,
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1884_s",
+    "item_kind": "COIN",
+    "title": "1884-S Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1884,
+    "year_end": 1884,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 3200000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1884-S MORGAN",
+      "1884 S MORGAN",
+      "1884-S MORGAN DOLLAR",
+      "1884 S MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY",
+      "key_reason": "Condition rarity: common in low grades, scarce in Mint State.",
+      "counterfeit_target": true,
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1884_o",
+    "item_kind": "COIN",
+    "title": "1884-O Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1884,
+    "year_end": 1884,
+    "mint_or_refiner": "U.S. Mint (New Orleans)",
+    "valid_mint_marks": [
+      "O"
+    ],
+    "mintage": 9730000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1884-O MORGAN",
+      "1884 O MORGAN",
+      "1884-O MORGAN DOLLAR",
+      "1884 O MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1884_cc",
+    "item_kind": "COIN",
+    "title": "1884-CC Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1884,
+    "year_end": 1884,
+    "mint_or_refiner": "U.S. Mint (Carson City)",
+    "valid_mint_marks": [
+      "CC"
+    ],
+    "mintage": 1136000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1884-CC MORGAN",
+      "1884 CC MORGAN",
+      "1884-CC MORGAN DOLLAR",
+      "1884 CC MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1885",
+    "item_kind": "COIN",
+    "title": "1885 Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1885,
+    "year_end": 1885,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 17786837,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1885 MORGAN",
+      "1885 MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "proof_mintage": 930,
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1885_s",
+    "item_kind": "COIN",
+    "title": "1885-S Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1885,
+    "year_end": 1885,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 1497000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1885-S MORGAN",
+      "1885 S MORGAN",
+      "1885-S MORGAN DOLLAR",
+      "1885 S MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1885_o",
+    "item_kind": "COIN",
+    "title": "1885-O Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1885,
+    "year_end": 1885,
+    "mint_or_refiner": "U.S. Mint (New Orleans)",
+    "valid_mint_marks": [
+      "O"
+    ],
+    "mintage": 9185000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1885-O MORGAN",
+      "1885 O MORGAN",
+      "1885-O MORGAN DOLLAR",
+      "1885 O MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1885_cc",
+    "item_kind": "COIN",
+    "title": "1885-CC Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1885,
+    "year_end": 1885,
+    "mint_or_refiner": "U.S. Mint (Carson City)",
+    "valid_mint_marks": [
+      "CC"
+    ],
+    "mintage": 228000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1885-CC MORGAN",
+      "1885 CC MORGAN",
+      "1885-CC MORGAN DOLLAR",
+      "1885 CC MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "key_tier": "KEY_DATE",
+      "survival_note": "Many survived in Treasury bags, so Mint State coins are more available than the mintage suggests.",
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1886",
+    "item_kind": "COIN",
+    "title": "1886 Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1886,
+    "year_end": 1886,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 19963000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1886 MORGAN",
+      "1886 MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "proof_mintage": 886,
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1886_s",
+    "item_kind": "COIN",
+    "title": "1886-S Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1886,
+    "year_end": 1886,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 750000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1886-S MORGAN",
+      "1886 S MORGAN",
+      "1886-S MORGAN DOLLAR",
+      "1886 S MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY",
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1886_o",
+    "item_kind": "COIN",
+    "title": "1886-O Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1886,
+    "year_end": 1886,
+    "mint_or_refiner": "U.S. Mint (New Orleans)",
+    "valid_mint_marks": [
+      "O"
+    ],
+    "mintage": 10710000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1886-O MORGAN",
+      "1886 O MORGAN",
+      "1886-O MORGAN DOLLAR",
+      "1886 O MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY",
+      "key_reason": "Condition rarity: common in low grades, scarce in Mint State.",
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1887",
+    "item_kind": "COIN",
+    "title": "1887 Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1887,
+    "year_end": 1887,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 20290000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1887 MORGAN",
+      "1887 MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "proof_mintage": 710,
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1887_s",
+    "item_kind": "COIN",
+    "title": "1887-S Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1887,
+    "year_end": 1887,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 1771000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1887-S MORGAN",
+      "1887 S MORGAN",
+      "1887-S MORGAN DOLLAR",
+      "1887 S MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1887_o",
+    "item_kind": "COIN",
+    "title": "1887-O Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1887,
+    "year_end": 1887,
+    "mint_or_refiner": "U.S. Mint (New Orleans)",
+    "valid_mint_marks": [
+      "O"
+    ],
+    "mintage": 11550000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1887-O MORGAN",
+      "1887 O MORGAN",
+      "1887-O MORGAN DOLLAR",
+      "1887 O MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1888",
+    "item_kind": "COIN",
+    "title": "1888 Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1888,
+    "year_end": 1888,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 19183000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1888 MORGAN",
+      "1888 MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "proof_mintage": 833,
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1888_s",
+    "item_kind": "COIN",
+    "title": "1888-S Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1888,
+    "year_end": 1888,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 657000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1888-S MORGAN",
+      "1888 S MORGAN",
+      "1888-S MORGAN DOLLAR",
+      "1888 S MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY",
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1888_o",
+    "item_kind": "COIN",
+    "title": "1888-O Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1888,
+    "year_end": 1888,
+    "mint_or_refiner": "U.S. Mint (New Orleans)",
+    "valid_mint_marks": [
+      "O"
+    ],
+    "mintage": 12150000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1888-O MORGAN",
+      "1888 O MORGAN",
+      "1888-O MORGAN DOLLAR",
+      "1888 O MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1889",
+    "item_kind": "COIN",
+    "title": "1889 Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1889,
+    "year_end": 1889,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 21726000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1889 MORGAN",
+      "1889 MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "proof_mintage": 811,
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1889_s",
+    "item_kind": "COIN",
+    "title": "1889-S Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1889,
+    "year_end": 1889,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 700000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1889-S MORGAN",
+      "1889 S MORGAN",
+      "1889-S MORGAN DOLLAR",
+      "1889 S MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY",
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1889_o",
+    "item_kind": "COIN",
+    "title": "1889-O Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1889,
+    "year_end": 1889,
+    "mint_or_refiner": "U.S. Mint (New Orleans)",
+    "valid_mint_marks": [
+      "O"
+    ],
+    "mintage": 11875000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1889-O MORGAN",
+      "1889 O MORGAN",
+      "1889-O MORGAN DOLLAR",
+      "1889 O MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1889_cc",
+    "item_kind": "COIN",
+    "title": "1889-CC Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1889,
+    "year_end": 1889,
+    "mint_or_refiner": "U.S. Mint (Carson City)",
+    "valid_mint_marks": [
+      "CC"
+    ],
+    "mintage": 350000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1889-CC MORGAN",
+      "1889 CC MORGAN",
+      "1889-CC MORGAN DOLLAR",
+      "1889 CC MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "key_tier": "KEY_DATE",
+      "counterfeit_target": true,
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1890",
+    "item_kind": "COIN",
+    "title": "1890 Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1890,
+    "year_end": 1890,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 16802000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1890 MORGAN",
+      "1890 MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "proof_mintage": 590,
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1890_s",
+    "item_kind": "COIN",
+    "title": "1890-S Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1890,
+    "year_end": 1890,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 8230373,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1890-S MORGAN",
+      "1890 S MORGAN",
+      "1890-S MORGAN DOLLAR",
+      "1890 S MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1890_o",
+    "item_kind": "COIN",
+    "title": "1890-O Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1890,
+    "year_end": 1890,
+    "mint_or_refiner": "U.S. Mint (New Orleans)",
+    "valid_mint_marks": [
+      "O"
+    ],
+    "mintage": 10701000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1890-O MORGAN",
+      "1890 O MORGAN",
+      "1890-O MORGAN DOLLAR",
+      "1890 O MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1890_cc",
+    "item_kind": "COIN",
+    "title": "1890-CC Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1890,
+    "year_end": 1890,
+    "mint_or_refiner": "U.S. Mint (Carson City)",
+    "valid_mint_marks": [
+      "CC"
+    ],
+    "mintage": 2309041,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1890-CC MORGAN",
+      "1890 CC MORGAN",
+      "1890-CC MORGAN DOLLAR",
+      "1890 CC MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1891",
+    "item_kind": "COIN",
+    "title": "1891 Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1891,
+    "year_end": 1891,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 8693556,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1891 MORGAN",
+      "1891 MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "proof_mintage": 650,
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1891_s",
+    "item_kind": "COIN",
+    "title": "1891-S Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1891,
+    "year_end": 1891,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 5296000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1891-S MORGAN",
+      "1891 S MORGAN",
+      "1891-S MORGAN DOLLAR",
+      "1891 S MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1891_o",
+    "item_kind": "COIN",
+    "title": "1891-O Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1891,
+    "year_end": 1891,
+    "mint_or_refiner": "U.S. Mint (New Orleans)",
+    "valid_mint_marks": [
+      "O"
+    ],
+    "mintage": 7954529,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1891-O MORGAN",
+      "1891 O MORGAN",
+      "1891-O MORGAN DOLLAR",
+      "1891 O MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1891_cc",
+    "item_kind": "COIN",
+    "title": "1891-CC Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1891,
+    "year_end": 1891,
+    "mint_or_refiner": "U.S. Mint (Carson City)",
+    "valid_mint_marks": [
+      "CC"
+    ],
+    "mintage": 1618000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1891-CC MORGAN",
+      "1891 CC MORGAN",
+      "1891-CC MORGAN DOLLAR",
+      "1891 CC MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1892",
+    "item_kind": "COIN",
+    "title": "1892 Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1892,
+    "year_end": 1892,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 1036000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1892 MORGAN",
+      "1892 MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "proof_mintage": 1245,
+      "key_tier": "SEMI_KEY",
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1892_s",
+    "item_kind": "COIN",
+    "title": "1892-S Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1892,
+    "year_end": 1892,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 1200000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1892-S MORGAN",
+      "1892 S MORGAN",
+      "1892-S MORGAN DOLLAR",
+      "1892 S MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY",
+      "key_reason": "Condition rarity: common in low grades, scarce in Mint State.",
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1892_o",
+    "item_kind": "COIN",
+    "title": "1892-O Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1892,
+    "year_end": 1892,
+    "mint_or_refiner": "U.S. Mint (New Orleans)",
+    "valid_mint_marks": [
+      "O"
+    ],
+    "mintage": 2744000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1892-O MORGAN",
+      "1892 O MORGAN",
+      "1892-O MORGAN DOLLAR",
+      "1892 O MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1892_cc",
+    "item_kind": "COIN",
+    "title": "1892-CC Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1892,
+    "year_end": 1892,
+    "mint_or_refiner": "U.S. Mint (Carson City)",
+    "valid_mint_marks": [
+      "CC"
+    ],
+    "mintage": 1352000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1892-CC MORGAN",
+      "1892 CC MORGAN",
+      "1892-CC MORGAN DOLLAR",
+      "1892 CC MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY",
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1893",
+    "item_kind": "COIN",
+    "title": "1893 Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1893,
+    "year_end": 1893,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 378000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1893 MORGAN",
+      "1893 MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "proof_mintage": 792,
+      "key_tier": "KEY_DATE",
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1893_s",
+    "item_kind": "COIN",
+    "title": "1893-S Morgan Silver Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1893,
+    "year_end": 1893,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 100000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {
+      "PCGS": "7226",
+      "KM": "110"
+    },
+    "keywords": [
+      "1893-S MORGAN",
+      "1893 S MORGAN DOLLAR",
+      "1893 S MORGAN",
+      "1893-S MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR",
+      "KEY DATE"
+    ],
+    "extra_specs": {
+      "ping_hz": [
+        6220,
+        12440
+      ],
+      "key_tier": "KEY_DATE",
+      "diagnostics": [
+        "Slanted 1 over denticle",
+        "Die scratch in T of LIBERTY"
+      ],
+      "counterfeit_target": true,
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1893_o",
+    "item_kind": "COIN",
+    "title": "1893-O Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1893,
+    "year_end": 1893,
+    "mint_or_refiner": "U.S. Mint (New Orleans)",
+    "valid_mint_marks": [
+      "O"
+    ],
+    "mintage": 300000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1893-O MORGAN",
+      "1893 O MORGAN",
+      "1893-O MORGAN DOLLAR",
+      "1893 O MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "key_tier": "KEY_DATE",
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1893_cc",
+    "item_kind": "COIN",
+    "title": "1893-CC Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1893,
+    "year_end": 1893,
+    "mint_or_refiner": "U.S. Mint (Carson City)",
+    "valid_mint_marks": [
+      "CC"
+    ],
+    "mintage": 677000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1893-CC MORGAN",
+      "1893 CC MORGAN",
+      "1893-CC MORGAN DOLLAR",
+      "1893 CC MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "key_tier": "KEY_DATE",
+      "counterfeit_target": true,
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1894",
+    "item_kind": "COIN",
+    "title": "1894 Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1894,
+    "year_end": 1894,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 110000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1894 MORGAN",
+      "1894 MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "proof_mintage": 972,
+      "key_tier": "KEY_DATE",
+      "counterfeit_target": true,
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1894_s",
+    "item_kind": "COIN",
+    "title": "1894-S Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1894,
+    "year_end": 1894,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 1260000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1894-S MORGAN",
+      "1894 S MORGAN",
+      "1894-S MORGAN DOLLAR",
+      "1894 S MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1894_o",
+    "item_kind": "COIN",
+    "title": "1894-O Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1894,
+    "year_end": 1894,
+    "mint_or_refiner": "U.S. Mint (New Orleans)",
+    "valid_mint_marks": [
+      "O"
+    ],
+    "mintage": 1723000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1894-O MORGAN",
+      "1894 O MORGAN",
+      "1894-O MORGAN DOLLAR",
+      "1894 O MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1895",
+    "item_kind": "COIN",
+    "title": "1895 Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1895,
+    "year_end": 1895,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 880,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1895 MORGAN",
+      "1895 MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "proof_mintage": 880,
+      "key_tier": "KEY_DATE",
+      "proof_only": true,
+      "circulation_strike_note": "Mint records have been cited for 12,000 1895 Philadelphia circulation strikes. None are confirmed. The collectible 1895 Philadelphia dollar is the proof.",
+      "counterfeit_target": true,
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1895_s",
+    "item_kind": "COIN",
+    "title": "1895-S Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1895,
+    "year_end": 1895,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 400000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1895-S MORGAN",
+      "1895 S MORGAN",
+      "1895-S MORGAN DOLLAR",
+      "1895 S MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY",
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1895_o",
+    "item_kind": "COIN",
+    "title": "1895-O Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1895,
+    "year_end": 1895,
+    "mint_or_refiner": "U.S. Mint (New Orleans)",
+    "valid_mint_marks": [
+      "O"
+    ],
+    "mintage": 450000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1895-O MORGAN",
+      "1895 O MORGAN",
+      "1895-O MORGAN DOLLAR",
+      "1895 O MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY",
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1896",
+    "item_kind": "COIN",
+    "title": "1896 Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1896,
+    "year_end": 1896,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 9976000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1896 MORGAN",
+      "1896 MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "proof_mintage": 762,
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1896_s",
+    "item_kind": "COIN",
+    "title": "1896-S Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1896,
+    "year_end": 1896,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 5000000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1896-S MORGAN",
+      "1896 S MORGAN",
+      "1896-S MORGAN DOLLAR",
+      "1896 S MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1896_o",
+    "item_kind": "COIN",
+    "title": "1896-O Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1896,
+    "year_end": 1896,
+    "mint_or_refiner": "U.S. Mint (New Orleans)",
+    "valid_mint_marks": [
+      "O"
+    ],
+    "mintage": 4900000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1896-O MORGAN",
+      "1896 O MORGAN",
+      "1896-O MORGAN DOLLAR",
+      "1896 O MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1897",
+    "item_kind": "COIN",
+    "title": "1897 Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1897,
+    "year_end": 1897,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 2822000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1897 MORGAN",
+      "1897 MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "proof_mintage": 731,
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1897_s",
+    "item_kind": "COIN",
+    "title": "1897-S Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1897,
+    "year_end": 1897,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 5825000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1897-S MORGAN",
+      "1897 S MORGAN",
+      "1897-S MORGAN DOLLAR",
+      "1897 S MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1897_o",
+    "item_kind": "COIN",
+    "title": "1897-O Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1897,
+    "year_end": 1897,
+    "mint_or_refiner": "U.S. Mint (New Orleans)",
+    "valid_mint_marks": [
+      "O"
+    ],
+    "mintage": 4004000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1897-O MORGAN",
+      "1897 O MORGAN",
+      "1897-O MORGAN DOLLAR",
+      "1897 O MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1898",
+    "item_kind": "COIN",
+    "title": "1898 Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1898,
+    "year_end": 1898,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 5884000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1898 MORGAN",
+      "1898 MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "proof_mintage": 735,
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1898_s",
+    "item_kind": "COIN",
+    "title": "1898-S Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1898,
+    "year_end": 1898,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 4102000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1898-S MORGAN",
+      "1898 S MORGAN",
+      "1898-S MORGAN DOLLAR",
+      "1898 S MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1898_o",
+    "item_kind": "COIN",
+    "title": "1898-O Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1898,
+    "year_end": 1898,
+    "mint_or_refiner": "U.S. Mint (New Orleans)",
+    "valid_mint_marks": [
+      "O"
+    ],
+    "mintage": 4440000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1898-O MORGAN",
+      "1898 O MORGAN",
+      "1898-O MORGAN DOLLAR",
+      "1898 O MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1899",
+    "item_kind": "COIN",
+    "title": "1899 Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1899,
+    "year_end": 1899,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 330000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1899 MORGAN",
+      "1899 MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "proof_mintage": 846,
+      "key_tier": "SEMI_KEY",
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1899_s",
+    "item_kind": "COIN",
+    "title": "1899-S Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1899,
+    "year_end": 1899,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 2562000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1899-S MORGAN",
+      "1899 S MORGAN",
+      "1899-S MORGAN DOLLAR",
+      "1899 S MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1899_o",
+    "item_kind": "COIN",
+    "title": "1899-O Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1899,
+    "year_end": 1899,
+    "mint_or_refiner": "U.S. Mint (New Orleans)",
+    "valid_mint_marks": [
+      "O"
+    ],
+    "mintage": 12290000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1899-O MORGAN",
+      "1899 O MORGAN",
+      "1899-O MORGAN DOLLAR",
+      "1899 O MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1900",
+    "item_kind": "COIN",
+    "title": "1900 Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1900,
+    "year_end": 1900,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 8830000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1900 MORGAN",
+      "1900 MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "proof_mintage": 912,
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1900_s",
+    "item_kind": "COIN",
+    "title": "1900-S Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1900,
+    "year_end": 1900,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 3540000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1900-S MORGAN",
+      "1900 S MORGAN",
+      "1900-S MORGAN DOLLAR",
+      "1900 S MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1900_o",
+    "item_kind": "COIN",
+    "title": "1900-O Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1900,
+    "year_end": 1900,
+    "mint_or_refiner": "U.S. Mint (New Orleans)",
+    "valid_mint_marks": [
+      "O"
+    ],
+    "mintage": 12590000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1900-O MORGAN",
+      "1900 O MORGAN",
+      "1900-O MORGAN DOLLAR",
+      "1900 O MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1901",
+    "item_kind": "COIN",
+    "title": "1901 Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1901,
+    "year_end": 1901,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 6962000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1901 MORGAN",
+      "1901 MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "proof_mintage": 813,
+      "key_tier": "SEMI_KEY",
+      "key_reason": "Condition rarity: common in low grades, scarce in Mint State.",
+      "counterfeit_target": true,
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1901_s",
+    "item_kind": "COIN",
+    "title": "1901-S Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1901,
+    "year_end": 1901,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 2284000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1901-S MORGAN",
+      "1901 S MORGAN",
+      "1901-S MORGAN DOLLAR",
+      "1901 S MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1901_o",
+    "item_kind": "COIN",
+    "title": "1901-O Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1901,
+    "year_end": 1901,
+    "mint_or_refiner": "U.S. Mint (New Orleans)",
+    "valid_mint_marks": [
+      "O"
+    ],
+    "mintage": 13320000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1901-O MORGAN",
+      "1901 O MORGAN",
+      "1901-O MORGAN DOLLAR",
+      "1901 O MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1902",
+    "item_kind": "COIN",
+    "title": "1902 Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1902,
+    "year_end": 1902,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 7994000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1902 MORGAN",
+      "1902 MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "proof_mintage": 777,
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1902_s",
+    "item_kind": "COIN",
+    "title": "1902-S Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1902,
+    "year_end": 1902,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 1530000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1902-S MORGAN",
+      "1902 S MORGAN",
+      "1902-S MORGAN DOLLAR",
+      "1902 S MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1902_o",
+    "item_kind": "COIN",
+    "title": "1902-O Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1902,
+    "year_end": 1902,
+    "mint_or_refiner": "U.S. Mint (New Orleans)",
+    "valid_mint_marks": [
+      "O"
+    ],
+    "mintage": 8636000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1902-O MORGAN",
+      "1902 O MORGAN",
+      "1902-O MORGAN DOLLAR",
+      "1902 O MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1903",
+    "item_kind": "COIN",
+    "title": "1903 Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1903,
+    "year_end": 1903,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 4652000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1903 MORGAN",
+      "1903 MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "proof_mintage": 755,
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1903_s",
+    "item_kind": "COIN",
+    "title": "1903-S Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1903,
+    "year_end": 1903,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 1241000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1903-S MORGAN",
+      "1903 S MORGAN",
+      "1903-S MORGAN DOLLAR",
+      "1903 S MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY",
+      "key_reason": "Condition rarity: common in low grades, scarce in Mint State.",
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1903_o",
+    "item_kind": "COIN",
+    "title": "1903-O Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1903,
+    "year_end": 1903,
+    "mint_or_refiner": "U.S. Mint (New Orleans)",
+    "valid_mint_marks": [
+      "O"
+    ],
+    "mintage": 4450000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1903-O MORGAN",
+      "1903 O MORGAN",
+      "1903-O MORGAN DOLLAR",
+      "1903 O MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1904",
+    "item_kind": "COIN",
+    "title": "1904 Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1904,
+    "year_end": 1904,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 2788000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1904 MORGAN",
+      "1904 MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "proof_mintage": 650,
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1904_s",
+    "item_kind": "COIN",
+    "title": "1904-S Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1904,
+    "year_end": 1904,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 2304000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1904-S MORGAN",
+      "1904 S MORGAN",
+      "1904-S MORGAN DOLLAR",
+      "1904 S MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY",
+      "key_reason": "Condition rarity: common in low grades, scarce in Mint State.",
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1904_o",
+    "item_kind": "COIN",
+    "title": "1904-O Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1904,
+    "year_end": 1904,
+    "mint_or_refiner": "U.S. Mint (New Orleans)",
+    "valid_mint_marks": [
+      "O"
+    ],
+    "mintage": 3720000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1904-O MORGAN",
+      "1904 O MORGAN",
+      "1904-O MORGAN DOLLAR",
+      "1904 O MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1921",
+    "item_kind": "COIN",
+    "title": "1921 Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1921,
+    "year_end": 1921,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 44690000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1921 MORGAN",
+      "1921 MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "mintage_note": "Morgan-only count. The 1921 Mint dollar totals mix Morgan and Peace production.",
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1921_d",
+    "item_kind": "COIN",
+    "title": "1921-D Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1921,
+    "year_end": 1921,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 20345000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1921-D MORGAN",
+      "1921 D MORGAN",
+      "1921-D MORGAN DOLLAR",
+      "1921 D MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "mintage_note": "Morgan-only count. The 1921 Mint dollar totals mix Morgan and Peace production.",
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_1921_s",
+    "item_kind": "COIN",
+    "title": "1921-S Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1921,
+    "year_end": 1921,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 21695000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1921-S MORGAN",
+      "1921 S MORGAN",
+      "1921-S MORGAN DOLLAR",
+      "1921 S MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "mintage_note": "Morgan-only count. The 1921 Mint dollar totals mix Morgan and Peace production.",
+      "designer": "George T. Morgan"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_morgan_2021",
+    "item_kind": "COIN",
+    "title": "2021 Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 2021,
+    "year_end": 2021,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 175000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2021 MORGAN",
+      "2021 MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "2021 COMMEMORATIVE",
+      "999 SILVER"
+    ],
+    "extra_specs": {
+      "product_limit": 175000,
+      "mintage_note": "2021 Morgan dollar product authorization of 175,000 per finish/privy. .999 fine silver at the traditional 26.73 g gross weight."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "0.858530",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.858530",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_morgan_2021_d",
+    "item_kind": "COIN",
+    "title": "2021-D Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 2021,
+    "year_end": 2021,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 175000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2021-D MORGAN",
+      "2021 D MORGAN",
+      "2021-D MORGAN DOLLAR",
+      "2021 D MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "2021 COMMEMORATIVE",
+      "999 SILVER"
+    ],
+    "extra_specs": {
+      "product_limit": 175000,
+      "mintage_note": "2021 Morgan dollar product authorization of 175,000 per finish/privy. .999 fine silver at the traditional 26.73 g gross weight."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "0.858530",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.858530",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_morgan_2021_s",
+    "item_kind": "COIN",
+    "title": "2021-S Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 2021,
+    "year_end": 2021,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 175000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2021-S MORGAN",
+      "2021 S MORGAN",
+      "2021-S MORGAN DOLLAR",
+      "2021 S MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "2021 COMMEMORATIVE",
+      "999 SILVER"
+    ],
+    "extra_specs": {
+      "product_limit": 175000,
+      "mintage_note": "2021 Morgan dollar product authorization of 175,000 per finish/privy. .999 fine silver at the traditional 26.73 g gross weight."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "0.858530",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.858530",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_morgan_2021_cc_privy",
+    "item_kind": "COIN",
+    "title": "2021-CC Privy Morgan Silver Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 2021,
+    "year_end": 2021,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      "CC"
+    ],
+    "mintage": 175000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2021-CC MORGAN",
+      "2021 CC MORGAN",
+      "2021-CC PRIVY MORGAN",
+      "2021 CC PRIVY MORGAN"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "2021 COMMEMORATIVE",
+      "999 SILVER"
+    ],
+    "extra_specs": {
+      "product_limit": 175000,
+      "mintage_note": "2021 Morgan dollar product authorization of 175,000 per finish/privy. .999 fine silver at the traditional 26.73 g gross weight.",
+      "privy_mark": "CC",
+      "struck_at": "Philadelphia"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "0.858530",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.858530",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_morgan_2021_o_privy",
+    "item_kind": "COIN",
+    "title": "2021-O Privy Morgan Silver Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 2021,
+    "year_end": 2021,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      "O"
+    ],
+    "mintage": 175000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2021-O MORGAN",
+      "2021 O MORGAN",
+      "2021-O PRIVY MORGAN",
+      "2021 O PRIVY MORGAN"
+    ],
+    "secondary_keywords": [
+      "MORGAN",
+      "2021 COMMEMORATIVE",
+      "999 SILVER"
+    ],
+    "extra_specs": {
+      "product_limit": 175000,
+      "mintage_note": "2021 Morgan dollar product authorization of 175,000 per finish/privy. .999 fine silver at the traditional 26.73 g gross weight.",
+      "privy_mark": "O",
+      "struck_at": "Philadelphia"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "0.858530",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.858530",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  }
+]

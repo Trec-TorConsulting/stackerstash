@@ -315,6 +315,22 @@ def _normalize_candidate(raw: dict[str, Any], barcode_hint: str | None = None) -
         "notes": notes_norm,
         "diameter_mm": raw.get("diameter_mm"),
         "gross_weight_grams": raw.get("gross_weight_grams"),
+        "thickness_mm": raw.get("thickness_mm"),
+        "composition": raw.get("composition") or "",
+        "edge_type": raw.get("edge_type") or "",
+        "designer": raw.get("designer") or "",
+        "mint_mark": raw.get("mint_mark") or "",
+        "mintage": raw.get("mintage"),
+        "is_key_date": bool(raw.get("is_key_date") or False),
+        "variety": raw.get("variety") or "",
+        "variety_candidates": raw.get("variety_candidates") or [],
+        "friedberg_number": raw.get("friedberg_number") or "",
+        "pick_number": raw.get("pick_number") or "",
+        "fancy_serial_tags": raw.get("fancy_serial_tags") or [],
+        "vam_number": raw.get("vam_number") or "",
+        "fs_number": raw.get("fs_number") or "",
+        "error_type": raw.get("error_type") or "",
+        "catalog_numbers": raw.get("catalog_numbers") if isinstance(raw.get("catalog_numbers"), dict) else {},
     }
     # Align nickel titles that Vision mislabels as 25 Cents / quarters.
     title_l = str(candidate["title"] or "")
@@ -1300,10 +1316,36 @@ def identify_images(
 
     static_match = match_static_reference(ocr_text, hints)
     if static_match and static_match.get("candidate"):
+        merged_raw = dict(static_match["candidate"])
+        specs = dict(static_match.get("specs") or {})
+        for key in (
+            "mintage",
+            "mint_mark",
+            "composition",
+            "diameter_mm",
+            "thickness_mm",
+            "edge_type",
+            "is_key_date",
+            "variety_candidates",
+            "varieties",
+            "catalog_numbers",
+            "friedberg_number",
+            "pick_number",
+            "gross_weight_grams",
+        ):
+            if key in specs and specs.get(key) not in (None, "", [], {}):
+                if key == "varieties" and "variety_candidates" not in merged_raw:
+                    merged_raw["variety_candidates"] = specs.get(key)
+                else:
+                    merged_raw.setdefault(key, specs.get(key))
+        if specs.get("variety_candidates") and not merged_raw.get("variety_candidates"):
+            merged_raw["variety_candidates"] = specs["variety_candidates"]
         enriched = _enrich_candidate_from_catalog(
-            _normalize_candidate(static_match["candidate"], barcode_hint),
+            _normalize_candidate(merged_raw, barcode_hint),
             workspace,
         )
+        enriched["static_ref_key"] = static_match.get("key")
+        enriched["specs"] = specs
         return _record_vision_success(
             workspace,
             "LOCAL_CATALOG",
@@ -1313,7 +1355,6 @@ def identify_images(
             intake_mode,
             warning="Identified locally via OCR + static collectible catalog (0 AI tokens).",
         )
-
     if identify_mode == "fast_local":
         if hints.get("has_usable_hints"):
             return _record_vision_success(

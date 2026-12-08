@@ -129,79 +129,269 @@ class GradingReferenceSchema(BaseModel):
 
 
 # ---------------------------------------------------------------------------
-# Fixture Loader (Idempotent Seed)
+# Fixture Loader (Idempotent Seed) — root files + versioned packs/
 # ---------------------------------------------------------------------------
-def seed_static_reference_catalog() -> dict[str, int]:
-    """Load bundled JSON fixtures into static reference tables idempotently."""
-    fixtures_dir = Path(settings.BASE_DIR) / "apps" / "catalog" / "fixtures" / "reference"
-    counts: dict[str, int] = {"numismatics": 0, "banknotes": 0, "cards": 0, "grading": 0}
+def _reference_fixtures_dir() -> Path:
+    return Path(settings.BASE_DIR) / "apps" / "catalog" / "fixtures" / "reference"
 
-    # 1. Numismatics
-    num_path = fixtures_dir / "numismatics.json"
-    if num_path.exists():
-        with open(num_path, encoding="utf-8") as f:
-            items = json.load(f)
-        with transaction.atomic():
-            for raw in items:
-                spec = NumismaticSpecSchema.model_validate(raw)
-                StaticNumismaticSpec.objects.update_or_create(
-                    ref_key=spec.ref_key,
-                    defaults=spec.model_dump(exclude={"ref_key"}),
+
+def _packs_dir() -> Path:
+    return _reference_fixtures_dir() / "packs"
+
+
+# Completeness gates: demo-only DBs fail; post-pack load should pass CORE domains.
+COVERAGE_THRESHOLDS: dict[str, dict[str, Any]] = {
+    "us_coins": {"tier": "CORE", "min_rows": 200, "model": "numismatics"},
+    "varieties": {"tier": "EXTENDED", "min_rows": 10, "model": "numismatics_variety"},
+    "bullion": {"tier": "CORE", "min_rows": 30, "model": "numismatics_bullion"},
+    "banknotes": {"tier": "CORE", "min_rows": 20, "model": "banknotes"},
+    "star_runs": {"tier": "EXTENDED", "min_rows": 5, "model": "banknotes_star"},
+    "goldbacks": {"tier": "CORE", "min_rows": 20, "model": "banknotes_goldback"},
+    "cards": {"tier": "CORE", "min_rows": 10, "model": "cards"},
+    "grading": {"tier": "CORE", "min_rows": 5, "model": "grading"},
+}
+
+
+def list_reference_pack_files(*, include_legacy: bool = True) -> list[dict[str, Any]]:
+    """Discover legacy root fixtures and versioned pack files (dry-run friendly)."""
+    fixtures_dir = _reference_fixtures_dir()
+    packs_dir = _packs_dir()
+    discovered: list[dict[str, Any]] = []
+    if include_legacy:
+        for name, model in (
+            ("numismatics.json", "StaticNumismaticSpec"),
+            ("banknotes.json", "StaticBanknoteSpec"),
+            ("trading_cards.json", "StaticCardSpec"),
+            ("grading_reference.json", "StaticGradingReference"),
+        ):
+            path = fixtures_dir / name
+            if path.exists():
+                discovered.append(
+                    {
+                        "file": name,
+                        "path": str(path),
+                        "domain": "legacy",
+                        "tier": "CORE",
+                        "record_model": model,
+                        "source": "legacy_root",
+                    }
                 )
-                counts["numismatics"] += 1
 
-    # 2. Banknotes
-    note_path = fixtures_dir / "banknotes.json"
-    if note_path.exists():
-        with open(note_path, encoding="utf-8") as f:
-            items = json.load(f)
-        with transaction.atomic():
-            for raw in items:
-                spec = BanknoteSpecSchema.model_validate(raw)
-                StaticBanknoteSpec.objects.update_or_create(
-                    ref_key=spec.ref_key,
-                    defaults=spec.model_dump(exclude={"ref_key"}),
-                )
-                counts["banknotes"] += 1
+    manifest_path = packs_dir / "manifest.json"
+    if manifest_path.exists():
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        for pack in manifest.get("packs") or []:
+            rel = str(pack.get("file") or "")
+            path = packs_dir / rel
+            discovered.append(
+                {
+                    "file": rel,
+                    "path": str(path),
+                    "domain": pack.get("domain") or "unknown",
+                    "tier": pack.get("tier") or "CORE",
+                    "record_model": pack.get("record_model") or "",
+                    "source": "pack",
+                    "exists": path.exists(),
+                    "manifest_row_count": pack.get("row_count"),
+                }
+            )
+    else:
+        # Fallback: walk packs/**/*.json excluding manifest/generator helpers
+        for path in sorted(packs_dir.rglob("*.json")) if packs_dir.exists() else []:
+            if path.name in {"manifest.json"} or path.name.startswith("_"):
+                continue
+            rel = str(path.relative_to(packs_dir))
+            model = "StaticNumismaticSpec"
+            if rel.startswith("banknotes/"):
+                model = "StaticBanknoteSpec"
+            elif rel.startswith("cards/"):
+                model = "StaticCardSpec"
+            discovered.append(
+                {
+                    "file": rel,
+                    "path": str(path),
+                    "domain": rel.split("/", 1)[0],
+                    "tier": "CORE",
+                    "record_model": model,
+                    "source": "pack_walk",
+                    "exists": True,
+                }
+            )
+    return discovered
 
-    # 3. Trading Cards
-    card_path = fixtures_dir / "trading_cards.json"
-    if card_path.exists():
-        with open(card_path, encoding="utf-8") as f:
-            items = json.load(f)
-        with transaction.atomic():
-            for raw in items:
-                spec = CardSpecSchema.model_validate(raw)
-                StaticCardSpec.objects.update_or_create(
-                    ref_key=spec.ref_key,
-                    defaults=spec.model_dump(exclude={"ref_key"}),
-                )
-                counts["cards"] += 1
+def _upsert_json_array(path: Path, schema_cls: type[BaseModel], model_cls: type) -> int:
+    if not path.exists():
+        return 0
+    items = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(items, list):
+        raise ValueError(f"Fixture {path} must be a JSON array")
+    upserted = 0
+    with transaction.atomic():
+        for raw in items:
+            if not isinstance(raw, dict):
+                continue
+            if not str(raw.get("source_name") or "").strip():
+                raw = {**raw, "source_name": "STATIC_SEED"}
+            spec = schema_cls.model_validate(raw)
+            model_cls.objects.update_or_create(
+                ref_key=spec.ref_key,
+                defaults=spec.model_dump(exclude={"ref_key"}),
+            )
+            upserted += 1
+    return upserted
 
-    # 4. Grading Reference
-    grade_path = fixtures_dir / "grading_reference.json"
-    if grade_path.exists():
-        with open(grade_path, encoding="utf-8") as f:
-            items = json.load(f)
-        with transaction.atomic():
-            for raw in items:
-                spec = GradingReferenceSchema.model_validate(raw)
-                StaticGradingReference.objects.update_or_create(
-                    ref_key=spec.ref_key,
-                    defaults=spec.model_dump(exclude={"ref_key"}),
-                )
-                counts["grading"] += 1
 
-    total_upserted = sum(counts.values())
+def seed_static_reference_catalog(*, dry_run: bool = False) -> dict[str, Any]:
+    """Load bundled root fixtures + packs/ into static reference tables idempotently.
+
+    Operator usage (dev + prod)::
+
+        python manage.py seed_static_reference --tier=seed
+        python manage.py seed_static_reference --tier=seed --dry-run
+        python manage.py seed_static_reference --tier=weekly --offline
+    """
+    packs = list_reference_pack_files(include_legacy=True)
+    if dry_run:
+        return {
+            "dry_run": True,
+            "pack_count": len(packs),
+            "packs": packs,
+            "numismatics": 0,
+            "banknotes": 0,
+            "cards": 0,
+            "grading": 0,
+        }
+
+    counts: dict[str, int] = {
+        "numismatics": 0,
+        "banknotes": 0,
+        "cards": 0,
+        "grading": 0,
+        "packs_loaded": 0,
+    }
+    domain_counts: dict[str, int] = {}
+
+    fixtures_dir = _reference_fixtures_dir()
+    # Legacy root fixtures (kept for backward compatibility / demo seeds)
+    counts["numismatics"] += _upsert_json_array(
+        fixtures_dir / "numismatics.json", NumismaticSpecSchema, StaticNumismaticSpec
+    )
+    counts["banknotes"] += _upsert_json_array(
+        fixtures_dir / "banknotes.json", BanknoteSpecSchema, StaticBanknoteSpec
+    )
+    counts["cards"] += _upsert_json_array(
+        fixtures_dir / "trading_cards.json", CardSpecSchema, StaticCardSpec
+    )
+    counts["grading"] += _upsert_json_array(
+        fixtures_dir / "grading_reference.json",
+        GradingReferenceSchema,
+        StaticGradingReference,
+    )
+    schema_by_model = {
+        "StaticNumismaticSpec": (NumismaticSpecSchema, StaticNumismaticSpec, "numismatics"),
+        "StaticBanknoteSpec": (BanknoteSpecSchema, StaticBanknoteSpec, "banknotes"),
+        "StaticCardSpec": (CardSpecSchema, StaticCardSpec, "cards"),
+        "StaticGradingReference": (GradingReferenceSchema, StaticGradingReference, "grading"),
+    }
+
+    for pack in packs:
+        if pack.get("source") == "legacy_root":
+            continue
+        path = Path(pack["path"])
+        if not path.exists():
+            logger.warning("Reference pack missing: %s", path)
+            continue
+        model_name = pack.get("record_model") or ""
+        binding = schema_by_model.get(model_name)
+        if binding is None:
+            # Infer from path
+            if "banknote" in str(path):
+                binding = schema_by_model["StaticBanknoteSpec"]
+            elif "card" in str(path):
+                binding = schema_by_model["StaticCardSpec"]
+            else:
+                binding = schema_by_model["StaticNumismaticSpec"]
+        schema_cls, model_cls, count_key = binding
+        n = _upsert_json_array(path, schema_cls, model_cls)
+        counts[count_key] = counts.get(count_key, 0) + n
+        counts["packs_loaded"] += 1
+        domain = str(pack.get("domain") or "unknown")
+        domain_counts[domain] = domain_counts.get(domain, 0) + n
+
+    int_counts = {k: int(v) for k, v in counts.items()}
+    total_upserted = sum(v for k, v in int_counts.items() if k != "packs_loaded")
     ReferenceSyncLog.objects.create(
         sync_tier=ReferenceSyncLog.SyncTier.SEED,
-        source_name="JSON_FIXTURES",
+        source_name="JSON_FIXTURES_AND_PACKS",
         status=ReferenceSyncLog.Status.SUCCESS,
         records_upserted=total_upserted,
+        error_message=json.dumps({"domains": domain_counts, "packs_loaded": int_counts["packs_loaded"]}),
         completed_at=timezone.now(),
     )
-    return counts
+    return {**int_counts, "domains": domain_counts}
 
+def get_reference_coverage_status() -> dict[str, Any]:
+    """Report per-domain row counts, completeness tier, and last sync provenance."""
+    from django.db.models import Q
+
+    num_total = StaticNumismaticSpec.objects.count()
+    variety_n = StaticNumismaticSpec.objects.filter(item_kind="VARIETY").count()
+    bullion_n = StaticNumismaticSpec.objects.filter(
+        Q(item_kind="BULLION") | Q(item_kind="VINTAGE_BAR") | Q(series__icontains="Silver Eagle")
+    ).count()
+    # US circulating-ish coins: exclude pure variety-only if needed; use country US + COIN
+    us_coins_n = StaticNumismaticSpec.objects.filter(
+        country__icontains="United States", item_kind="COIN"
+    ).count()
+
+    bank_total = StaticBanknoteSpec.objects.count()
+    star_n = StaticBanknoteSpec.objects.filter(record_kind="STAR_RUN").count()
+    gb_n = StaticBanknoteSpec.objects.filter(record_kind="GOLDBACK").count()
+    banknote_n = StaticBanknoteSpec.objects.filter(record_kind="BANKNOTE").count()
+    cards_n = StaticCardSpec.objects.count()
+    grading_n = StaticGradingReference.objects.count()
+
+    measured = {
+        "us_coins": us_coins_n,
+        "varieties": variety_n,
+        "bullion": bullion_n,
+        "banknotes": banknote_n,
+        "star_runs": star_n,
+        "goldbacks": gb_n,
+        "cards": cards_n,
+        "grading": grading_n,
+    }
+
+    last_sync = ReferenceSyncLog.objects.order_by("-started_at").first()
+    domains: dict[str, Any] = {}
+    incomplete: list[str] = []
+    for domain, meta in COVERAGE_THRESHOLDS.items():
+        count = int(measured.get(domain, 0))
+        min_rows = int(meta["min_rows"])
+        complete = count >= min_rows
+        if not complete:
+            incomplete.append(domain)
+        domains[domain] = {
+            "tier": meta["tier"],
+            "count": count,
+            "min_rows": min_rows,
+            "complete": complete,
+        }
+
+    return {
+        "complete": len(incomplete) == 0,
+        "incomplete_domains": incomplete,
+        "domains": domains,
+        "totals": {
+            "numismatics": num_total,
+            "banknotes": bank_total,
+            "cards": cards_n,
+            "grading": grading_n,
+        },
+        "last_synced_at": last_sync.completed_at.isoformat() if last_sync and last_sync.completed_at else None,
+        "last_source_name": last_sync.source_name if last_sync else "",
+        "last_sync_status": last_sync.status if last_sync else "",
+    }
 
 # ---------------------------------------------------------------------------
 # Weekly Sync: Fixtures + Open TCG Set Indexes (Scryfall, Pokémon, Yugioh)
@@ -250,14 +440,13 @@ def run_weekly_static_sync(
     total_upserted = 0
     errors: list[str] = []
 
-    # Always re-sync bundled fixtures first
+    # Always re-sync bundled fixtures + packs first
     try:
         seed_counts = seed_static_reference_catalog()
-        total_upserted += sum(seed_counts.values())
+        total_upserted += sum(int(v) for k, v in seed_counts.items() if k != "domains" and isinstance(v, (int, float)))
     except Exception as exc:
         logger.warning("Fixture seed failed during weekly sync: %s", exc)
         errors.append(f"Fixture seed: {exc}")
-
     if not offline:
         http_client = client or httpx.Client(timeout=15.0)
         close_client = client is None

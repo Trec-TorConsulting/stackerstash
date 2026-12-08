@@ -1,0 +1,6090 @@
+[
+  {
+    "ref_key": "us_lincoln_1909",
+    "item_kind": "COIN",
+    "title": "1909 Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1909,
+    "year_end": 1909,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 72702618,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1909 WHEAT CENT",
+      "1909 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1909_vdb",
+    "item_kind": "COIN",
+    "title": "1909 VDB Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1909,
+    "year_end": 1909,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 27995000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1909 VDB",
+      "1909 VDB CENT",
+      "WHEAT CENT"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "initials": "V.D.B. on the reverse rim",
+      "mintage_note": "Collector-standard split of the 1909 cent. The Mint did not publish VDB and non-VDB as separate lines."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1909_s",
+    "item_kind": "COIN",
+    "title": "1909-S Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1909,
+    "year_end": 1909,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 1825000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1909-S WHEAT CENT",
+      "1909 S WHEAT CENT",
+      "1909-S LINCOLN",
+      "1909 S LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "key_tier": "KEY_DATE",
+      "counterfeit_target": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1909_s_vdb",
+    "item_kind": "COIN",
+    "title": "1909-S VDB Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1909,
+    "year_end": 1909,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 484000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {
+      "PCGS": "2428",
+      "KM": "132"
+    },
+    "keywords": [
+      "1909-S VDB",
+      "1909 S VDB CENT",
+      "WHEAT CENT"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "KEY DATE LINCOLN",
+      "VDB"
+    ],
+    "extra_specs": {
+      "diagnostics": [
+        "Genuine S mint mark has parallel serifs",
+        "Slanted crossbar on B in V.D.B."
+      ],
+      "key_tier": "KEY_DATE",
+      "counterfeit_target": true,
+      "initials": "V.D.B. on the reverse rim",
+      "mintage_note": "Collector-standard split of the 1909 cent. The Mint did not publish VDB and non-VDB as separate lines."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1910",
+    "item_kind": "COIN",
+    "title": "1910 Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1910,
+    "year_end": 1910,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 146801218,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1910 WHEAT CENT",
+      "1910 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1910_s",
+    "item_kind": "COIN",
+    "title": "1910-S Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1910,
+    "year_end": 1910,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 6045000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1910-S WHEAT CENT",
+      "1910 S WHEAT CENT",
+      "1910-S LINCOLN",
+      "1910 S LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1911",
+    "item_kind": "COIN",
+    "title": "1911 Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1911,
+    "year_end": 1911,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 101177787,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1911 WHEAT CENT",
+      "1911 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1911_d",
+    "item_kind": "COIN",
+    "title": "1911-D Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1911,
+    "year_end": 1911,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 12672000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1911-D WHEAT CENT",
+      "1911 D WHEAT CENT",
+      "1911-D LINCOLN",
+      "1911 D LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1911_s",
+    "item_kind": "COIN",
+    "title": "1911-S Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1911,
+    "year_end": 1911,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 4026000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1911-S WHEAT CENT",
+      "1911 S WHEAT CENT",
+      "1911-S LINCOLN",
+      "1911 S LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1912",
+    "item_kind": "COIN",
+    "title": "1912 Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1912,
+    "year_end": 1912,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 68153060,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1912 WHEAT CENT",
+      "1912 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1912_d",
+    "item_kind": "COIN",
+    "title": "1912-D Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1912,
+    "year_end": 1912,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 10411000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1912-D WHEAT CENT",
+      "1912 D WHEAT CENT",
+      "1912-D LINCOLN",
+      "1912 D LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1912_s",
+    "item_kind": "COIN",
+    "title": "1912-S Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1912,
+    "year_end": 1912,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 4431000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1912-S WHEAT CENT",
+      "1912 S WHEAT CENT",
+      "1912-S LINCOLN",
+      "1912 S LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1913",
+    "item_kind": "COIN",
+    "title": "1913 Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1913,
+    "year_end": 1913,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 76532352,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1913 WHEAT CENT",
+      "1913 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1913_d",
+    "item_kind": "COIN",
+    "title": "1913-D Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1913,
+    "year_end": 1913,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 15804000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1913-D WHEAT CENT",
+      "1913 D WHEAT CENT",
+      "1913-D LINCOLN",
+      "1913 D LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1913_s",
+    "item_kind": "COIN",
+    "title": "1913-S Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1913,
+    "year_end": 1913,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 6101000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1913-S WHEAT CENT",
+      "1913 S WHEAT CENT",
+      "1913-S LINCOLN",
+      "1913 S LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1914",
+    "item_kind": "COIN",
+    "title": "1914 Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1914,
+    "year_end": 1914,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 75238432,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1914 WHEAT CENT",
+      "1914 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1914_d",
+    "item_kind": "COIN",
+    "title": "1914-D Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1914,
+    "year_end": 1914,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 1193000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1914-D WHEAT CENT",
+      "1914 D WHEAT CENT",
+      "1914-D LINCOLN",
+      "1914 D LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "key_tier": "KEY_DATE",
+      "counterfeit_target": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1914_s",
+    "item_kind": "COIN",
+    "title": "1914-S Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1914,
+    "year_end": 1914,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 4137000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1914-S WHEAT CENT",
+      "1914 S WHEAT CENT",
+      "1914-S LINCOLN",
+      "1914 S LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1915",
+    "item_kind": "COIN",
+    "title": "1915 Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1915,
+    "year_end": 1915,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 29092120,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1915 WHEAT CENT",
+      "1915 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1915_d",
+    "item_kind": "COIN",
+    "title": "1915-D Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1915,
+    "year_end": 1915,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 22050000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1915-D WHEAT CENT",
+      "1915 D WHEAT CENT",
+      "1915-D LINCOLN",
+      "1915 D LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1915_s",
+    "item_kind": "COIN",
+    "title": "1915-S Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1915,
+    "year_end": 1915,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 4833000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1915-S WHEAT CENT",
+      "1915 S WHEAT CENT",
+      "1915-S LINCOLN",
+      "1915 S LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1916",
+    "item_kind": "COIN",
+    "title": "1916 Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1916,
+    "year_end": 1916,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 131832627,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1916 WHEAT CENT",
+      "1916 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1916_d",
+    "item_kind": "COIN",
+    "title": "1916-D Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1916,
+    "year_end": 1916,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 35956000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1916-D WHEAT CENT",
+      "1916 D WHEAT CENT",
+      "1916-D LINCOLN",
+      "1916 D LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1916_s",
+    "item_kind": "COIN",
+    "title": "1916-S Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1916,
+    "year_end": 1916,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 22510000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1916-S WHEAT CENT",
+      "1916 S WHEAT CENT",
+      "1916-S LINCOLN",
+      "1916 S LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1917",
+    "item_kind": "COIN",
+    "title": "1917 Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1917,
+    "year_end": 1917,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 196429785,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1917 WHEAT CENT",
+      "1917 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1917_d",
+    "item_kind": "COIN",
+    "title": "1917-D Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1917,
+    "year_end": 1917,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 55120000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1917-D WHEAT CENT",
+      "1917 D WHEAT CENT",
+      "1917-D LINCOLN",
+      "1917 D LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1917_s",
+    "item_kind": "COIN",
+    "title": "1917-S Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1917,
+    "year_end": 1917,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 32620000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1917-S WHEAT CENT",
+      "1917 S WHEAT CENT",
+      "1917-S LINCOLN",
+      "1917 S LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1918",
+    "item_kind": "COIN",
+    "title": "1918 Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1918,
+    "year_end": 1918,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 288104634,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1918 WHEAT CENT",
+      "1918 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1918_d",
+    "item_kind": "COIN",
+    "title": "1918-D Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1918,
+    "year_end": 1918,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 47830000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1918-D WHEAT CENT",
+      "1918 D WHEAT CENT",
+      "1918-D LINCOLN",
+      "1918 D LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1918_s",
+    "item_kind": "COIN",
+    "title": "1918-S Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1918,
+    "year_end": 1918,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 34680000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1918-S WHEAT CENT",
+      "1918 S WHEAT CENT",
+      "1918-S LINCOLN",
+      "1918 S LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1919",
+    "item_kind": "COIN",
+    "title": "1919 Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1919,
+    "year_end": 1919,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 392021000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1919 WHEAT CENT",
+      "1919 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1919_d",
+    "item_kind": "COIN",
+    "title": "1919-D Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1919,
+    "year_end": 1919,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 57154000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1919-D WHEAT CENT",
+      "1919 D WHEAT CENT",
+      "1919-D LINCOLN",
+      "1919 D LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1919_s",
+    "item_kind": "COIN",
+    "title": "1919-S Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1919,
+    "year_end": 1919,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 139760000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1919-S WHEAT CENT",
+      "1919 S WHEAT CENT",
+      "1919-S LINCOLN",
+      "1919 S LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1920",
+    "item_kind": "COIN",
+    "title": "1920 Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1920,
+    "year_end": 1920,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 310165000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1920 WHEAT CENT",
+      "1920 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1920_d",
+    "item_kind": "COIN",
+    "title": "1920-D Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1920,
+    "year_end": 1920,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 49280000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1920-D WHEAT CENT",
+      "1920 D WHEAT CENT",
+      "1920-D LINCOLN",
+      "1920 D LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1920_s",
+    "item_kind": "COIN",
+    "title": "1920-S Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1920,
+    "year_end": 1920,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 46220000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1920-S WHEAT CENT",
+      "1920 S WHEAT CENT",
+      "1920-S LINCOLN",
+      "1920 S LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1921",
+    "item_kind": "COIN",
+    "title": "1921 Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1921,
+    "year_end": 1921,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 39157000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1921 WHEAT CENT",
+      "1921 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1921_s",
+    "item_kind": "COIN",
+    "title": "1921-S Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1921,
+    "year_end": 1921,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 15274000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1921-S WHEAT CENT",
+      "1921 S WHEAT CENT",
+      "1921-S LINCOLN",
+      "1921 S LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1922_d",
+    "item_kind": "COIN",
+    "title": "1922-D Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1922,
+    "year_end": 1922,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 7160000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1922-D WHEAT CENT",
+      "1922 D WHEAT CENT",
+      "1922-D LINCOLN",
+      "1922 D LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY",
+      "varieties": [
+        "us_variety_lincoln_1922_plain"
+      ],
+      "mintage_note": "No Philadelphia cents were struck in 1922. The plain (no D) cent is a Denver die variety."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1923",
+    "item_kind": "COIN",
+    "title": "1923 Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1923,
+    "year_end": 1923,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 74723000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1923 WHEAT CENT",
+      "1923 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1923_s",
+    "item_kind": "COIN",
+    "title": "1923-S Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1923,
+    "year_end": 1923,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 8700000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1923-S WHEAT CENT",
+      "1923 S WHEAT CENT",
+      "1923-S LINCOLN",
+      "1923 S LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1924",
+    "item_kind": "COIN",
+    "title": "1924 Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1924,
+    "year_end": 1924,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 75178000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1924 WHEAT CENT",
+      "1924 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1924_d",
+    "item_kind": "COIN",
+    "title": "1924-D Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1924,
+    "year_end": 1924,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 2520000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1924-D WHEAT CENT",
+      "1924 D WHEAT CENT",
+      "1924-D LINCOLN",
+      "1924 D LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1924_s",
+    "item_kind": "COIN",
+    "title": "1924-S Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1924,
+    "year_end": 1924,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 11696000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1924-S WHEAT CENT",
+      "1924 S WHEAT CENT",
+      "1924-S LINCOLN",
+      "1924 S LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1925",
+    "item_kind": "COIN",
+    "title": "1925 Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1925,
+    "year_end": 1925,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 139949000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1925 WHEAT CENT",
+      "1925 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1925_d",
+    "item_kind": "COIN",
+    "title": "1925-D Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1925,
+    "year_end": 1925,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 22580000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1925-D WHEAT CENT",
+      "1925 D WHEAT CENT",
+      "1925-D LINCOLN",
+      "1925 D LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1925_s",
+    "item_kind": "COIN",
+    "title": "1925-S Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1925,
+    "year_end": 1925,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 26380000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1925-S WHEAT CENT",
+      "1925 S WHEAT CENT",
+      "1925-S LINCOLN",
+      "1925 S LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1926",
+    "item_kind": "COIN",
+    "title": "1926 Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1926,
+    "year_end": 1926,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 157088000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1926 WHEAT CENT",
+      "1926 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1926_d",
+    "item_kind": "COIN",
+    "title": "1926-D Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1926,
+    "year_end": 1926,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 28020000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1926-D WHEAT CENT",
+      "1926 D WHEAT CENT",
+      "1926-D LINCOLN",
+      "1926 D LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1926_s",
+    "item_kind": "COIN",
+    "title": "1926-S Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1926,
+    "year_end": 1926,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 4550000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1926-S WHEAT CENT",
+      "1926 S WHEAT CENT",
+      "1926-S LINCOLN",
+      "1926 S LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1927",
+    "item_kind": "COIN",
+    "title": "1927 Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1927,
+    "year_end": 1927,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 144440000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1927 WHEAT CENT",
+      "1927 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1927_d",
+    "item_kind": "COIN",
+    "title": "1927-D Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1927,
+    "year_end": 1927,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 27170000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1927-D WHEAT CENT",
+      "1927 D WHEAT CENT",
+      "1927-D LINCOLN",
+      "1927 D LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1927_s",
+    "item_kind": "COIN",
+    "title": "1927-S Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1927,
+    "year_end": 1927,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 14276000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1927-S WHEAT CENT",
+      "1927 S WHEAT CENT",
+      "1927-S LINCOLN",
+      "1927 S LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1928",
+    "item_kind": "COIN",
+    "title": "1928 Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1928,
+    "year_end": 1928,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 134116000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1928 WHEAT CENT",
+      "1928 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1928_d",
+    "item_kind": "COIN",
+    "title": "1928-D Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1928,
+    "year_end": 1928,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 31170000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1928-D WHEAT CENT",
+      "1928 D WHEAT CENT",
+      "1928-D LINCOLN",
+      "1928 D LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1928_s",
+    "item_kind": "COIN",
+    "title": "1928-S Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1928,
+    "year_end": 1928,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 17266000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1928-S WHEAT CENT",
+      "1928 S WHEAT CENT",
+      "1928-S LINCOLN",
+      "1928 S LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1929",
+    "item_kind": "COIN",
+    "title": "1929 Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1929,
+    "year_end": 1929,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 185262000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1929 WHEAT CENT",
+      "1929 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1929_d",
+    "item_kind": "COIN",
+    "title": "1929-D Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1929,
+    "year_end": 1929,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 41730000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1929-D WHEAT CENT",
+      "1929 D WHEAT CENT",
+      "1929-D LINCOLN",
+      "1929 D LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1929_s",
+    "item_kind": "COIN",
+    "title": "1929-S Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1929,
+    "year_end": 1929,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 50148000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1929-S WHEAT CENT",
+      "1929 S WHEAT CENT",
+      "1929-S LINCOLN",
+      "1929 S LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1930",
+    "item_kind": "COIN",
+    "title": "1930 Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1930,
+    "year_end": 1930,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 157415000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1930 WHEAT CENT",
+      "1930 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1930_d",
+    "item_kind": "COIN",
+    "title": "1930-D Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1930,
+    "year_end": 1930,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 40100000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1930-D WHEAT CENT",
+      "1930 D WHEAT CENT",
+      "1930-D LINCOLN",
+      "1930 D LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1930_s",
+    "item_kind": "COIN",
+    "title": "1930-S Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1930,
+    "year_end": 1930,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 24286000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1930-S WHEAT CENT",
+      "1930 S WHEAT CENT",
+      "1930-S LINCOLN",
+      "1930 S LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1931",
+    "item_kind": "COIN",
+    "title": "1931 Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1931,
+    "year_end": 1931,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 19396000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1931 WHEAT CENT",
+      "1931 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1931_d",
+    "item_kind": "COIN",
+    "title": "1931-D Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1931,
+    "year_end": 1931,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 4480000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1931-D WHEAT CENT",
+      "1931 D WHEAT CENT",
+      "1931-D LINCOLN",
+      "1931 D LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1931_s",
+    "item_kind": "COIN",
+    "title": "1931-S Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1931,
+    "year_end": 1931,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 866000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1931-S WHEAT CENT",
+      "1931 S WHEAT CENT",
+      "1931-S LINCOLN",
+      "1931 S LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "key_tier": "KEY_DATE"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1932",
+    "item_kind": "COIN",
+    "title": "1932 Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1932,
+    "year_end": 1932,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 9062000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1932 WHEAT CENT",
+      "1932 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1932_d",
+    "item_kind": "COIN",
+    "title": "1932-D Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1932,
+    "year_end": 1932,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 10500000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1932-D WHEAT CENT",
+      "1932 D WHEAT CENT",
+      "1932-D LINCOLN",
+      "1932 D LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1933",
+    "item_kind": "COIN",
+    "title": "1933 Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1933,
+    "year_end": 1933,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 14360000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1933 WHEAT CENT",
+      "1933 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1933_d",
+    "item_kind": "COIN",
+    "title": "1933-D Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1933,
+    "year_end": 1933,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 6200000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1933-D WHEAT CENT",
+      "1933 D WHEAT CENT",
+      "1933-D LINCOLN",
+      "1933 D LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1934",
+    "item_kind": "COIN",
+    "title": "1934 Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1934,
+    "year_end": 1934,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 219080000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1934 WHEAT CENT",
+      "1934 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1934_d",
+    "item_kind": "COIN",
+    "title": "1934-D Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1934,
+    "year_end": 1934,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 28446000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1934-D WHEAT CENT",
+      "1934 D WHEAT CENT",
+      "1934-D LINCOLN",
+      "1934 D LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1935",
+    "item_kind": "COIN",
+    "title": "1935 Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1935,
+    "year_end": 1935,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 245388000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1935 WHEAT CENT",
+      "1935 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1935_d",
+    "item_kind": "COIN",
+    "title": "1935-D Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1935,
+    "year_end": 1935,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 47000000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1935-D WHEAT CENT",
+      "1935 D WHEAT CENT",
+      "1935-D LINCOLN",
+      "1935 D LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1935_s",
+    "item_kind": "COIN",
+    "title": "1935-S Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1935,
+    "year_end": 1935,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 38702000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1935-S WHEAT CENT",
+      "1935 S WHEAT CENT",
+      "1935-S LINCOLN",
+      "1935 S LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1936",
+    "item_kind": "COIN",
+    "title": "1936 Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1936,
+    "year_end": 1936,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 309632000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1936 WHEAT CENT",
+      "1936 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1936_d",
+    "item_kind": "COIN",
+    "title": "1936-D Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1936,
+    "year_end": 1936,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 40620000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1936-D WHEAT CENT",
+      "1936 D WHEAT CENT",
+      "1936-D LINCOLN",
+      "1936 D LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1936_s",
+    "item_kind": "COIN",
+    "title": "1936-S Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1936,
+    "year_end": 1936,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 29130000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1936-S WHEAT CENT",
+      "1936 S WHEAT CENT",
+      "1936-S LINCOLN",
+      "1936 S LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1937",
+    "item_kind": "COIN",
+    "title": "1937 Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1937,
+    "year_end": 1937,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 309170000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1937 WHEAT CENT",
+      "1937 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1937_d",
+    "item_kind": "COIN",
+    "title": "1937-D Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1937,
+    "year_end": 1937,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 50430000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1937-D WHEAT CENT",
+      "1937 D WHEAT CENT",
+      "1937-D LINCOLN",
+      "1937 D LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1937_s",
+    "item_kind": "COIN",
+    "title": "1937-S Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1937,
+    "year_end": 1937,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 34500000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1937-S WHEAT CENT",
+      "1937 S WHEAT CENT",
+      "1937-S LINCOLN",
+      "1937 S LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1938",
+    "item_kind": "COIN",
+    "title": "1938 Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1938,
+    "year_end": 1938,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 156682000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1938 WHEAT CENT",
+      "1938 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1938_d",
+    "item_kind": "COIN",
+    "title": "1938-D Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1938,
+    "year_end": 1938,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 20010000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1938-D WHEAT CENT",
+      "1938 D WHEAT CENT",
+      "1938-D LINCOLN",
+      "1938 D LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1938_s",
+    "item_kind": "COIN",
+    "title": "1938-S Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1938,
+    "year_end": 1938,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 15180000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1938-S WHEAT CENT",
+      "1938 S WHEAT CENT",
+      "1938-S LINCOLN",
+      "1938 S LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1939",
+    "item_kind": "COIN",
+    "title": "1939 Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1939,
+    "year_end": 1939,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 316466000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1939 WHEAT CENT",
+      "1939 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1939_d",
+    "item_kind": "COIN",
+    "title": "1939-D Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1939,
+    "year_end": 1939,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 15160000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1939-D WHEAT CENT",
+      "1939 D WHEAT CENT",
+      "1939-D LINCOLN",
+      "1939 D LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1939_s",
+    "item_kind": "COIN",
+    "title": "1939-S Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1939,
+    "year_end": 1939,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 52070000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1939-S WHEAT CENT",
+      "1939 S WHEAT CENT",
+      "1939-S LINCOLN",
+      "1939 S LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1940",
+    "item_kind": "COIN",
+    "title": "1940 Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1940,
+    "year_end": 1940,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 586810000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1940 WHEAT CENT",
+      "1940 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1940_d",
+    "item_kind": "COIN",
+    "title": "1940-D Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1940,
+    "year_end": 1940,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 81390000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1940-D WHEAT CENT",
+      "1940 D WHEAT CENT",
+      "1940-D LINCOLN",
+      "1940 D LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1940_s",
+    "item_kind": "COIN",
+    "title": "1940-S Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1940,
+    "year_end": 1940,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 112940000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1940-S WHEAT CENT",
+      "1940 S WHEAT CENT",
+      "1940-S LINCOLN",
+      "1940 S LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1941",
+    "item_kind": "COIN",
+    "title": "1941 Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1941,
+    "year_end": 1941,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 887018000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1941 WHEAT CENT",
+      "1941 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1941_d",
+    "item_kind": "COIN",
+    "title": "1941-D Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1941,
+    "year_end": 1941,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 128700000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1941-D WHEAT CENT",
+      "1941 D WHEAT CENT",
+      "1941-D LINCOLN",
+      "1941 D LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1941_s",
+    "item_kind": "COIN",
+    "title": "1941-S Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1941,
+    "year_end": 1941,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 92360000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1941-S WHEAT CENT",
+      "1941 S WHEAT CENT",
+      "1941-S LINCOLN",
+      "1941 S LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1942",
+    "item_kind": "COIN",
+    "title": "1942 Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1942,
+    "year_end": 1942,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 657796000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1942 WHEAT CENT",
+      "1942 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1942_d",
+    "item_kind": "COIN",
+    "title": "1942-D Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1942,
+    "year_end": 1942,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 206698000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1942-D WHEAT CENT",
+      "1942 D WHEAT CENT",
+      "1942-D LINCOLN",
+      "1942 D LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1942_s",
+    "item_kind": "COIN",
+    "title": "1942-S Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1942,
+    "year_end": 1942,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 85590000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1942-S WHEAT CENT",
+      "1942 S WHEAT CENT",
+      "1942-S LINCOLN",
+      "1942 S LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1943",
+    "item_kind": "COIN",
+    "title": "1943 Lincoln Wheat Cent (zinc-coated steel)",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1943,
+    "year_end": 1943,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 684628670,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1943 WHEAT CENT",
+      "1943 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "magnetic": true,
+      "varieties": [
+        "us_variety_lincoln_1943_copper"
+      ],
+      "authentication": "Genuine 1943 cents are magnetic and weigh about 2.70 g. Replated steel cents are common. A non-magnetic copper example is the off-metal variety."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "STEEL",
+    "purity": "0.000000",
+    "weight_value": "0.086810",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "2.7000",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "Zinc-coated steel"
+  },
+  {
+    "ref_key": "us_lincoln_1943_d",
+    "item_kind": "COIN",
+    "title": "1943-D Lincoln Wheat Cent (zinc-coated steel)",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1943,
+    "year_end": 1943,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 217660000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1943-D WHEAT CENT",
+      "1943 D WHEAT CENT",
+      "1943-D LINCOLN",
+      "1943 D LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "magnetic": true,
+      "varieties": [
+        "us_variety_lincoln_1943_d_copper"
+      ],
+      "authentication": "Genuine 1943 cents are magnetic and weigh about 2.70 g. Replated steel cents are common. A non-magnetic copper example is the off-metal variety."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "STEEL",
+    "purity": "0.000000",
+    "weight_value": "0.086810",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "2.7000",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "Zinc-coated steel"
+  },
+  {
+    "ref_key": "us_lincoln_1943_s",
+    "item_kind": "COIN",
+    "title": "1943-S Lincoln Wheat Cent (zinc-coated steel)",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1943,
+    "year_end": 1943,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 191550000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1943-S WHEAT CENT",
+      "1943 S WHEAT CENT",
+      "1943-S LINCOLN",
+      "1943 S LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "magnetic": true,
+      "varieties": [
+        "us_variety_lincoln_1943_s_copper"
+      ],
+      "authentication": "Genuine 1943 cents are magnetic and weigh about 2.70 g. Replated steel cents are common. A non-magnetic copper example is the off-metal variety."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "STEEL",
+    "purity": "0.000000",
+    "weight_value": "0.086810",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "2.7000",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "Zinc-coated steel"
+  },
+  {
+    "ref_key": "us_lincoln_1944",
+    "item_kind": "COIN",
+    "title": "1944 Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1944,
+    "year_end": 1944,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 1435400000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1944 WHEAT CENT",
+      "1944 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
+      "planchet_note": "Shell-case brass was used. The published spec remains 95% copper, 3.11 g."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1944_d",
+    "item_kind": "COIN",
+    "title": "1944-D Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1944,
+    "year_end": 1944,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 430578000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1944-D WHEAT CENT",
+      "1944 D WHEAT CENT",
+      "1944-D LINCOLN",
+      "1944 D LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "planchet_note": "Shell-case brass was used. The published spec remains 95% copper, 3.11 g."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1944_s",
+    "item_kind": "COIN",
+    "title": "1944-S Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1944,
+    "year_end": 1944,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 282760000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1944-S WHEAT CENT",
+      "1944 S WHEAT CENT",
+      "1944-S LINCOLN",
+      "1944 S LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "planchet_note": "Shell-case brass was used. The published spec remains 95% copper, 3.11 g."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1945",
+    "item_kind": "COIN",
+    "title": "1945 Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1945,
+    "year_end": 1945,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 1040515000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1945 WHEAT CENT",
+      "1945 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
+      "planchet_note": "Shell-case brass was used. The published spec remains 95% copper, 3.11 g."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1945_d",
+    "item_kind": "COIN",
+    "title": "1945-D Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1945,
+    "year_end": 1945,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 226268000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1945-D WHEAT CENT",
+      "1945 D WHEAT CENT",
+      "1945-D LINCOLN",
+      "1945 D LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "planchet_note": "Shell-case brass was used. The published spec remains 95% copper, 3.11 g."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1945_s",
+    "item_kind": "COIN",
+    "title": "1945-S Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1945,
+    "year_end": 1945,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 181770000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1945-S WHEAT CENT",
+      "1945 S WHEAT CENT",
+      "1945-S LINCOLN",
+      "1945 S LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "planchet_note": "Shell-case brass was used. The published spec remains 95% copper, 3.11 g."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1946",
+    "item_kind": "COIN",
+    "title": "1946 Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1946,
+    "year_end": 1946,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 991655000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1946 WHEAT CENT",
+      "1946 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
+      "planchet_note": "Shell-case brass was used. The published spec remains 95% copper, 3.11 g."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1946_d",
+    "item_kind": "COIN",
+    "title": "1946-D Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1946,
+    "year_end": 1946,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 315690000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1946-D WHEAT CENT",
+      "1946 D WHEAT CENT",
+      "1946-D LINCOLN",
+      "1946 D LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "planchet_note": "Shell-case brass was used. The published spec remains 95% copper, 3.11 g."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1946_s",
+    "item_kind": "COIN",
+    "title": "1946-S Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1946,
+    "year_end": 1946,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 198100000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1946-S WHEAT CENT",
+      "1946 S WHEAT CENT",
+      "1946-S LINCOLN",
+      "1946 S LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "planchet_note": "Shell-case brass was used. The published spec remains 95% copper, 3.11 g."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1947",
+    "item_kind": "COIN",
+    "title": "1947 Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1947,
+    "year_end": 1947,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 190555000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1947 WHEAT CENT",
+      "1947 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1947_d",
+    "item_kind": "COIN",
+    "title": "1947-D Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1947,
+    "year_end": 1947,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 194750000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1947-D WHEAT CENT",
+      "1947 D WHEAT CENT",
+      "1947-D LINCOLN",
+      "1947 D LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1947_s",
+    "item_kind": "COIN",
+    "title": "1947-S Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1947,
+    "year_end": 1947,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 99000000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1947-S WHEAT CENT",
+      "1947 S WHEAT CENT",
+      "1947-S LINCOLN",
+      "1947 S LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1948",
+    "item_kind": "COIN",
+    "title": "1948 Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1948,
+    "year_end": 1948,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 317570000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1948 WHEAT CENT",
+      "1948 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1948_d",
+    "item_kind": "COIN",
+    "title": "1948-D Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1948,
+    "year_end": 1948,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 172637500,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1948-D WHEAT CENT",
+      "1948 D WHEAT CENT",
+      "1948-D LINCOLN",
+      "1948 D LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1948_s",
+    "item_kind": "COIN",
+    "title": "1948-S Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1948,
+    "year_end": 1948,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 81735000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1948-S WHEAT CENT",
+      "1948 S WHEAT CENT",
+      "1948-S LINCOLN",
+      "1948 S LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1949",
+    "item_kind": "COIN",
+    "title": "1949 Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1949,
+    "year_end": 1949,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 217775000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1949 WHEAT CENT",
+      "1949 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1949_d",
+    "item_kind": "COIN",
+    "title": "1949-D Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1949,
+    "year_end": 1949,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 153132500,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1949-D WHEAT CENT",
+      "1949 D WHEAT CENT",
+      "1949-D LINCOLN",
+      "1949 D LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1949_s",
+    "item_kind": "COIN",
+    "title": "1949-S Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1949,
+    "year_end": 1949,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 64290000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1949-S WHEAT CENT",
+      "1949 S WHEAT CENT",
+      "1949-S LINCOLN",
+      "1949 S LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1950",
+    "item_kind": "COIN",
+    "title": "1950 Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1950,
+    "year_end": 1950,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 272635000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1950 WHEAT CENT",
+      "1950 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1950_d",
+    "item_kind": "COIN",
+    "title": "1950-D Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1950,
+    "year_end": 1950,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 334950000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1950-D WHEAT CENT",
+      "1950 D WHEAT CENT",
+      "1950-D LINCOLN",
+      "1950 D LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1950_s",
+    "item_kind": "COIN",
+    "title": "1950-S Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1950,
+    "year_end": 1950,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 118505000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1950-S WHEAT CENT",
+      "1950 S WHEAT CENT",
+      "1950-S LINCOLN",
+      "1950 S LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1951",
+    "item_kind": "COIN",
+    "title": "1951 Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1951,
+    "year_end": 1951,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 284576000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1951 WHEAT CENT",
+      "1951 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1951_d",
+    "item_kind": "COIN",
+    "title": "1951-D Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1951,
+    "year_end": 1951,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 625355000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1951-D WHEAT CENT",
+      "1951 D WHEAT CENT",
+      "1951-D LINCOLN",
+      "1951 D LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1951_s",
+    "item_kind": "COIN",
+    "title": "1951-S Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1951,
+    "year_end": 1951,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 136010000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1951-S WHEAT CENT",
+      "1951 S WHEAT CENT",
+      "1951-S LINCOLN",
+      "1951 S LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1952",
+    "item_kind": "COIN",
+    "title": "1952 Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1952,
+    "year_end": 1952,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 186775000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1952 WHEAT CENT",
+      "1952 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1952_d",
+    "item_kind": "COIN",
+    "title": "1952-D Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1952,
+    "year_end": 1952,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 746130000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1952-D WHEAT CENT",
+      "1952 D WHEAT CENT",
+      "1952-D LINCOLN",
+      "1952 D LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1952_s",
+    "item_kind": "COIN",
+    "title": "1952-S Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1952,
+    "year_end": 1952,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 137800004,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1952-S WHEAT CENT",
+      "1952 S WHEAT CENT",
+      "1952-S LINCOLN",
+      "1952 S LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1953",
+    "item_kind": "COIN",
+    "title": "1953 Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1953,
+    "year_end": 1953,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 256755000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1953 WHEAT CENT",
+      "1953 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1953_d",
+    "item_kind": "COIN",
+    "title": "1953-D Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1953,
+    "year_end": 1953,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 700515000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1953-D WHEAT CENT",
+      "1953 D WHEAT CENT",
+      "1953-D LINCOLN",
+      "1953 D LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1953_s",
+    "item_kind": "COIN",
+    "title": "1953-S Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1953,
+    "year_end": 1953,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 181835000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1953-S WHEAT CENT",
+      "1953 S WHEAT CENT",
+      "1953-S LINCOLN",
+      "1953 S LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1954",
+    "item_kind": "COIN",
+    "title": "1954 Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1954,
+    "year_end": 1954,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 71640050,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1954 WHEAT CENT",
+      "1954 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1954_d",
+    "item_kind": "COIN",
+    "title": "1954-D Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1954,
+    "year_end": 1954,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 251552500,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1954-D WHEAT CENT",
+      "1954 D WHEAT CENT",
+      "1954-D LINCOLN",
+      "1954 D LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1954_s",
+    "item_kind": "COIN",
+    "title": "1954-S Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1954,
+    "year_end": 1954,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 96190000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1954-S WHEAT CENT",
+      "1954 S WHEAT CENT",
+      "1954-S LINCOLN",
+      "1954 S LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1955",
+    "item_kind": "COIN",
+    "title": "1955 Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1955,
+    "year_end": 1955,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 330580000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1955 WHEAT CENT",
+      "1955 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
+      "varieties": [
+        "us_variety_lincoln_1955_ddo"
+      ]
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1955_d",
+    "item_kind": "COIN",
+    "title": "1955-D Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1955,
+    "year_end": 1955,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 563257500,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1955-D WHEAT CENT",
+      "1955 D WHEAT CENT",
+      "1955-D LINCOLN",
+      "1955 D LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1955_s",
+    "item_kind": "COIN",
+    "title": "1955-S Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1955,
+    "year_end": 1955,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 44610000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1955-S WHEAT CENT",
+      "1955 S WHEAT CENT",
+      "1955-S LINCOLN",
+      "1955 S LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1956",
+    "item_kind": "COIN",
+    "title": "1956 Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1956,
+    "year_end": 1956,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 420745000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1956 WHEAT CENT",
+      "1956 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1956_d",
+    "item_kind": "COIN",
+    "title": "1956-D Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1956,
+    "year_end": 1956,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 1098201100,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1956-D WHEAT CENT",
+      "1956 D WHEAT CENT",
+      "1956-D LINCOLN",
+      "1956 D LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1957",
+    "item_kind": "COIN",
+    "title": "1957 Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1957,
+    "year_end": 1957,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 282540000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1957 WHEAT CENT",
+      "1957 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1957_d",
+    "item_kind": "COIN",
+    "title": "1957-D Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1957,
+    "year_end": 1957,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 1051342000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1957-D WHEAT CENT",
+      "1957 D WHEAT CENT",
+      "1957-D LINCOLN",
+      "1957 D LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1958",
+    "item_kind": "COIN",
+    "title": "1958 Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1958,
+    "year_end": 1958,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 252525000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1958 WHEAT CENT",
+      "1958 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1958_d",
+    "item_kind": "COIN",
+    "title": "1958-D Lincoln Wheat Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1958,
+    "year_end": 1958,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 800953300,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1958-D WHEAT CENT",
+      "1958 D WHEAT CENT",
+      "1958-D LINCOLN",
+      "1958 D LINCOLN"
+    ],
+    "secondary_keywords": [
+      "WHEAT CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1960",
+    "item_kind": "COIN",
+    "title": "1960 Lincoln Memorial Cent",
+    "country": "United States",
+    "series": "Lincoln Memorial Cent",
+    "denomination": "1 Cent",
+    "year_start": 1960,
+    "year_end": 1960,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 586405000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1960 MEMORIAL CENT",
+      "1960 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "MEMORIAL CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "role": "Host date for a major variety. Memorial cents are not expanded date-by-date in this pack.",
+      "varieties": [
+        "us_variety_lincoln_1960_small_date"
+      ]
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1960_d",
+    "item_kind": "COIN",
+    "title": "1960-D Lincoln Memorial Cent",
+    "country": "United States",
+    "series": "Lincoln Memorial Cent",
+    "denomination": "1 Cent",
+    "year_start": 1960,
+    "year_end": 1960,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 1580884000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1960-D MEMORIAL CENT",
+      "1960 D MEMORIAL CENT",
+      "1960-D LINCOLN",
+      "1960 D LINCOLN"
+    ],
+    "secondary_keywords": [
+      "MEMORIAL CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "role": "Host date for a major variety. Memorial cents are not expanded date-by-date in this pack.",
+      "varieties": [
+        "us_variety_lincoln_1960_d_small_date"
+      ]
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1970_s",
+    "item_kind": "COIN",
+    "title": "1970-S Lincoln Memorial Cent",
+    "country": "United States",
+    "series": "Lincoln Memorial Cent",
+    "denomination": "1 Cent",
+    "year_start": 1970,
+    "year_end": 1970,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 690560004,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1970-S MEMORIAL CENT",
+      "1970 S MEMORIAL CENT",
+      "1970-S LINCOLN",
+      "1970 S LINCOLN"
+    ],
+    "secondary_keywords": [
+      "MEMORIAL CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "role": "Host date for a major variety. Memorial cents are not expanded date-by-date in this pack.",
+      "varieties": [
+        "us_variety_lincoln_1970_s_small_date"
+      ]
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_1972",
+    "item_kind": "COIN",
+    "title": "1972 Lincoln Memorial Cent",
+    "country": "United States",
+    "series": "Lincoln Memorial Cent",
+    "denomination": "1 Cent",
+    "year_start": 1972,
+    "year_end": 1972,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 2933255000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1972 MEMORIAL CENT",
+      "1972 LINCOLN"
+    ],
+    "secondary_keywords": [
+      "MEMORIAL CENT",
+      "LINCOLN CENT"
+    ],
+    "extra_specs": {
+      "role": "Host date for a major variety. Memorial cents are not expanded date-by-date in this pack.",
+      "varieties": [
+        "us_variety_lincoln_1972_ddo"
+      ]
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_memorial_copper",
+    "item_kind": "COIN",
+    "title": "Lincoln Memorial Cent (copper, 1959-1982)",
+    "country": "United States",
+    "series": "Lincoln Memorial Cent",
+    "denomination": "1 Cent",
+    "year_start": 1959,
+    "year_end": 1982,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      "P",
+      "D",
+      "S",
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1959 MEMORIAL CENT",
+      "1959 LINCOLN COPPER"
+    ],
+    "secondary_keywords": [
+      "MEMORIAL CENT"
+    ],
+    "extra_specs": {
+      "composition_note": "95% copper through 1981. 1982 was struck in both copper and copper-plated zinc.",
+      "varieties": [
+        "us_variety_lincoln_1960_small_date",
+        "us_variety_lincoln_1960_d_small_date",
+        "us_variety_lincoln_1970_s_small_date",
+        "us_variety_lincoln_1972_ddo"
+      ]
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_lincoln_memorial_zinc",
+    "item_kind": "COIN",
+    "title": "Lincoln Memorial Cent (copper-plated zinc, 1982 onward)",
+    "country": "United States",
+    "series": "Lincoln Memorial Cent",
+    "denomination": "1 Cent",
+    "year_start": 1982,
+    "year_end": 2026,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      "P",
+      "D",
+      "S",
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1982 LINCOLN ZINC",
+      "1982 SHIELD CENT"
+    ],
+    "secondary_keywords": [
+      "LINCOLN CENT",
+      "ZINC CENT"
+    ],
+    "extra_specs": {
+      "composition_note": "Copper-plated zinc, about 2.50 g. 1982 is the transition year and exists in both alloys.",
+      "later_reverse": "The Shield reverse begins in 2010 and is not given its own date table here."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "COPPER",
+    "purity": "0.000000",
+    "weight_value": "0.080380",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+  }
+]

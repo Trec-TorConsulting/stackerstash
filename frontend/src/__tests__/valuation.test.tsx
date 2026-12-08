@@ -65,6 +65,7 @@ const SAMPLE_ITEM: CollectionItem = {
   valued_at: "2026-11-13T10:00:00Z",
   mint_mark: "S",
   mintage: 100000,
+  is_key_date: true,
   variety: "VAM-2",
   composition: "90% Silver, 10% Copper",
   gross_weight_grams: "26.7300",
@@ -205,6 +206,8 @@ describe("Valuation & Specs UI Components", () => {
     fireEvent.click(screen.getByText("Edit Specs"));
     const varietyInput = screen.getByDisplayValue("VAM-2");
     fireEvent.change(varietyInput, { target: { value: "VAM-2A" } });
+    const keyDate = screen.getByRole("checkbox", { name: /key date/i });
+    fireEvent.click(keyDate);
     fireEvent.click(screen.getByText("Save Specs"));
 
     await waitFor(() => {
@@ -212,6 +215,7 @@ describe("Valuation & Specs UI Components", () => {
         expect.objectContaining({
           variety: "VAM-2A",
           mintage: 100000,
+          is_key_date: false,
         })
       );
     });

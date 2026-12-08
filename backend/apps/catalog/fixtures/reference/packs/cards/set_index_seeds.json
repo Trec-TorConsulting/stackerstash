@@ -1,0 +1,376 @@
+[
+  {
+    "release_year": 1999,
+    "rarity": "Set index",
+    "card_finish": "",
+    "card_edition": "Index stub",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_code": "base1"
+    },
+    "keywords": [
+      "BASE SET",
+      "BASE1",
+      "SET INDEX"
+    ],
+    "extra_specs": {
+      "index_only": true,
+      "no_price_grid": true,
+      "also_known_as": "BS"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "set_index_pokemon_base",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "base1",
+    "card_number": "SET_INDEX",
+    "card_name": "Base Set"
+  },
+  {
+    "release_year": 2000,
+    "rarity": "Set index",
+    "card_finish": "",
+    "card_edition": "Index stub",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_code": "base2"
+    },
+    "keywords": [
+      "BASE SET 2",
+      "BASE2",
+      "SET INDEX"
+    ],
+    "extra_specs": {
+      "index_only": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "set_index_pokemon_base2",
+    "card_game": "Pokémon",
+    "set_name": "Base Set 2",
+    "set_code": "base2",
+    "card_number": "SET_INDEX",
+    "card_name": "Base Set 2"
+  },
+  {
+    "release_year": 1999,
+    "rarity": "Set index",
+    "card_finish": "",
+    "card_edition": "Index stub",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_code": "base3"
+    },
+    "keywords": [
+      "JUNGLE",
+      "BASE3",
+      "SET INDEX"
+    ],
+    "extra_specs": {
+      "index_only": true,
+      "no_price_grid": true,
+      "also_known_as": "JU"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "set_index_pokemon_jungle",
+    "card_game": "Pokémon",
+    "set_name": "Jungle",
+    "set_code": "base3",
+    "card_number": "SET_INDEX",
+    "card_name": "Jungle"
+  },
+  {
+    "release_year": 1993,
+    "rarity": "Set index",
+    "card_finish": "",
+    "card_edition": "Index stub",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_code": "lea"
+    },
+    "keywords": [
+      "LIMITED EDITION ALPHA",
+      "LEA",
+      "SET INDEX"
+    ],
+    "extra_specs": {
+      "index_only": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "set_index_mtg_lea",
+    "card_game": "Magic: The Gathering",
+    "set_name": "Limited Edition Alpha",
+    "set_code": "lea",
+    "card_number": "SET_INDEX",
+    "card_name": "Limited Edition Alpha"
+  },
+  {
+    "release_year": 1993,
+    "rarity": "Set index",
+    "card_finish": "",
+    "card_edition": "Index stub",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_code": "leb"
+    },
+    "keywords": [
+      "LIMITED EDITION BETA",
+      "LEB",
+      "SET INDEX"
+    ],
+    "extra_specs": {
+      "index_only": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "set_index_mtg_leb",
+    "card_game": "Magic: The Gathering",
+    "set_name": "Limited Edition Beta",
+    "set_code": "leb",
+    "card_number": "SET_INDEX",
+    "card_name": "Limited Edition Beta"
+  },
+  {
+    "release_year": 1993,
+    "rarity": "Set index",
+    "card_finish": "",
+    "card_edition": "Index stub",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_code": "2ed"
+    },
+    "keywords": [
+      "UNLIMITED EDITION",
+      "2ED",
+      "SET INDEX"
+    ],
+    "extra_specs": {
+      "index_only": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "set_index_mtg_2ed",
+    "card_game": "Magic: The Gathering",
+    "set_name": "Unlimited Edition",
+    "set_code": "2ed",
+    "card_number": "SET_INDEX",
+    "card_name": "Unlimited Edition"
+  },
+  {
+    "release_year": 1994,
+    "rarity": "Set index",
+    "card_finish": "",
+    "card_edition": "Index stub",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_code": "3ed"
+    },
+    "keywords": [
+      "REVISED EDITION",
+      "3ED",
+      "SET INDEX"
+    ],
+    "extra_specs": {
+      "index_only": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "set_index_mtg_3ed",
+    "card_game": "Magic: The Gathering",
+    "set_name": "Revised Edition",
+    "set_code": "3ed",
+    "card_number": "SET_INDEX",
+    "card_name": "Revised Edition"
+  },
+  {
+    "release_year": 2002,
+    "rarity": "Set index",
+    "card_finish": "",
+    "card_edition": "Index stub",
+    "language": "English",
+    "artist": "",
+    "width_mm": "59.00",
+    "height_mm": "86.00",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_code": "LOB"
+    },
+    "keywords": [
+      "LEGEND OF BLUE EYES WHITE DRAGON",
+      "LOB",
+      "SET INDEX"
+    ],
+    "extra_specs": {
+      "index_only": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "set_index_ygo_lob",
+    "card_game": "Yu-Gi-Oh!",
+    "set_name": "Legend of Blue Eyes White Dragon",
+    "set_code": "LOB",
+    "card_number": "SET_INDEX",
+    "card_name": "Legend of Blue Eyes White Dragon"
+  },
+  {
+    "release_year": 2023,
+    "rarity": "Set index",
+    "card_finish": "",
+    "card_edition": "Index stub",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_code": "TFC"
+    },
+    "keywords": [
+      "THE FIRST CHAPTER",
+      "TFC",
+      "SET INDEX"
+    ],
+    "extra_specs": {
+      "index_only": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "set_index_lorcana_tfc",
+    "card_game": "Disney Lorcana",
+    "set_name": "The First Chapter",
+    "set_code": "TFC",
+    "card_number": "SET_INDEX",
+    "card_name": "The First Chapter"
+  },
+  {
+    "release_year": 1952,
+    "rarity": "Set index",
+    "card_finish": "",
+    "card_edition": "Index stub",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_code": "1952T"
+    },
+    "keywords": [
+      "1952 TOPPS",
+      "1952T",
+      "SET INDEX"
+    ],
+    "extra_specs": {
+      "index_only": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "set_index_sports_1952_topps",
+    "card_game": "Sports — Baseball",
+    "set_name": "1952 Topps",
+    "set_code": "1952T",
+    "card_number": "SET_INDEX",
+    "card_name": "1952 Topps"
+  },
+  {
+    "release_year": 1986,
+    "rarity": "Set index",
+    "card_finish": "",
+    "card_edition": "Index stub",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_code": "1986F"
+    },
+    "keywords": [
+      "1986-87 FLEER",
+      "1986F",
+      "SET INDEX"
+    ],
+    "extra_specs": {
+      "index_only": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "set_index_sports_1986_fleer",
+    "card_game": "Sports — Basketball",
+    "set_name": "1986-87 Fleer",
+    "set_code": "1986F",
+    "card_number": "SET_INDEX",
+    "card_name": "1986-87 Fleer"
+  },
+  {
+    "release_year": 2011,
+    "rarity": "Set index",
+    "card_finish": "",
+    "card_edition": "Index stub",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_code": "2011TU"
+    },
+    "keywords": [
+      "2011 TOPPS UPDATE",
+      "2011TU",
+      "SET INDEX"
+    ],
+    "extra_specs": {
+      "index_only": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "set_index_sports_2011_topps_update",
+    "card_game": "Sports — Baseball",
+    "set_name": "2011 Topps Update",
+    "set_code": "2011TU",
+    "card_number": "SET_INDEX",
+    "card_name": "2011 Topps Update"
+  }
+]

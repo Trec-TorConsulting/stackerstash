@@ -1,0 +1,2633 @@
+[
+  {
+    "ref_key": "us_buffalo_1913_type1",
+    "item_kind": "COIN",
+    "title": "1913 Type 1 Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1913,
+    "year_end": 1913,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 30993520,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1913 BUFFALO",
+      "1913 BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {
+      "type_note": "Type 1 raised mound, FIVE CENTS on the mound.",
+      "design_family": "FIVE CENTS on raised mound"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1913_d_type1",
+    "item_kind": "COIN",
+    "title": "1913-D Type 1 Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1913,
+    "year_end": 1913,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 5337000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1913-D BUFFALO",
+      "1913 D BUFFALO",
+      "1913-D BUFFALO NICKEL",
+      "1913 D BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {
+      "type_note": "Type 1 raised mound, FIVE CENTS on the mound.",
+      "design_family": "FIVE CENTS on raised mound"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1913_s_type1",
+    "item_kind": "COIN",
+    "title": "1913-S Type 1 Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1913,
+    "year_end": 1913,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 2105000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1913-S BUFFALO",
+      "1913 S BUFFALO",
+      "1913-S BUFFALO NICKEL",
+      "1913 S BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {
+      "type_note": "Type 1 raised mound, FIVE CENTS on the mound.",
+      "design_family": "FIVE CENTS on raised mound"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1913_type2",
+    "item_kind": "COIN",
+    "title": "1913 Type 2 Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1913,
+    "year_end": 1913,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 29858700,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1913 BUFFALO",
+      "1913 BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {
+      "type_note": "Type 2, FIVE CENTS in recess, line under the buffalo."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1913_d_type2",
+    "item_kind": "COIN",
+    "title": "1913-D Type 2 Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1913,
+    "year_end": 1913,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 4156000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1913-D BUFFALO",
+      "1913 D BUFFALO",
+      "1913-D BUFFALO NICKEL",
+      "1913 D BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {
+      "type_note": "Type 2, FIVE CENTS in recess, line under the buffalo."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1913_s_type2",
+    "item_kind": "COIN",
+    "title": "1913-S Type 2 Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1913,
+    "year_end": 1913,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 1209000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1913-S BUFFALO",
+      "1913 S BUFFALO",
+      "1913-S BUFFALO NICKEL",
+      "1913 S BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {
+      "key_tier": "KEY_DATE",
+      "counterfeit_target": true,
+      "type_note": "Type 2 recessed FIVE CENTS. Lowest regular Buffalo mintage after the overdate and three-legged variety."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1914",
+    "item_kind": "COIN",
+    "title": "1914 Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1914,
+    "year_end": 1914,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 20665738,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1914 BUFFALO",
+      "1914 BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1914_d",
+    "item_kind": "COIN",
+    "title": "1914-D Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1914,
+    "year_end": 1914,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 3912000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1914-D BUFFALO",
+      "1914 D BUFFALO",
+      "1914-D BUFFALO NICKEL",
+      "1914 D BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1914_s",
+    "item_kind": "COIN",
+    "title": "1914-S Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1914,
+    "year_end": 1914,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 3470000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1914-S BUFFALO",
+      "1914 S BUFFALO",
+      "1914-S BUFFALO NICKEL",
+      "1914 S BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1915",
+    "item_kind": "COIN",
+    "title": "1915 Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1915,
+    "year_end": 1915,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 20987270,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1915 BUFFALO",
+      "1915 BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1915_d",
+    "item_kind": "COIN",
+    "title": "1915-D Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1915,
+    "year_end": 1915,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 7569500,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1915-D BUFFALO",
+      "1915 D BUFFALO",
+      "1915-D BUFFALO NICKEL",
+      "1915 D BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1915_s",
+    "item_kind": "COIN",
+    "title": "1915-S Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1915,
+    "year_end": 1915,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 1505000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1915-S BUFFALO",
+      "1915 S BUFFALO",
+      "1915-S BUFFALO NICKEL",
+      "1915 S BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1916",
+    "item_kind": "COIN",
+    "title": "1916 Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1916,
+    "year_end": 1916,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 63498066,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1916 BUFFALO",
+      "1916 BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1916_d",
+    "item_kind": "COIN",
+    "title": "1916-D Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1916,
+    "year_end": 1916,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 13333000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1916-D BUFFALO",
+      "1916 D BUFFALO",
+      "1916-D BUFFALO NICKEL",
+      "1916 D BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1916_s",
+    "item_kind": "COIN",
+    "title": "1916-S Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1916,
+    "year_end": 1916,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 11860000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1916-S BUFFALO",
+      "1916 S BUFFALO",
+      "1916-S BUFFALO NICKEL",
+      "1916 S BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1917",
+    "item_kind": "COIN",
+    "title": "1917 Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1917,
+    "year_end": 1917,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 51424029,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1917 BUFFALO",
+      "1917 BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1917_d",
+    "item_kind": "COIN",
+    "title": "1917-D Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1917,
+    "year_end": 1917,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 9910800,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1917-D BUFFALO",
+      "1917 D BUFFALO",
+      "1917-D BUFFALO NICKEL",
+      "1917 D BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1917_s",
+    "item_kind": "COIN",
+    "title": "1917-S Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1917,
+    "year_end": 1917,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 4193000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1917-S BUFFALO",
+      "1917 S BUFFALO",
+      "1917-S BUFFALO NICKEL",
+      "1917 S BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1918",
+    "item_kind": "COIN",
+    "title": "1918 Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1918,
+    "year_end": 1918,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 32086314,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1918 BUFFALO",
+      "1918 BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1918_d",
+    "item_kind": "COIN",
+    "title": "1918-D Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1918,
+    "year_end": 1918,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 8362000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1918-D BUFFALO",
+      "1918 D BUFFALO",
+      "1918-D BUFFALO NICKEL",
+      "1918 D BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {
+      "varieties": [
+        "us_variety_buffalo_1918_7_d"
+      ],
+      "mintage_note": "Business-strike figure 8,362,000. Includes the 1918/7-D overdate."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1918_s",
+    "item_kind": "COIN",
+    "title": "1918-S Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1918,
+    "year_end": 1918,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 4882000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1918-S BUFFALO",
+      "1918 S BUFFALO",
+      "1918-S BUFFALO NICKEL",
+      "1918 S BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1919",
+    "item_kind": "COIN",
+    "title": "1919 Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1919,
+    "year_end": 1919,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 60868000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1919 BUFFALO",
+      "1919 BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1919_d",
+    "item_kind": "COIN",
+    "title": "1919-D Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1919,
+    "year_end": 1919,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 8006000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1919-D BUFFALO",
+      "1919 D BUFFALO",
+      "1919-D BUFFALO NICKEL",
+      "1919 D BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1919_s",
+    "item_kind": "COIN",
+    "title": "1919-S Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1919,
+    "year_end": 1919,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 7521000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1919-S BUFFALO",
+      "1919 S BUFFALO",
+      "1919-S BUFFALO NICKEL",
+      "1919 S BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1920",
+    "item_kind": "COIN",
+    "title": "1920 Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1920,
+    "year_end": 1920,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 63093000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1920 BUFFALO",
+      "1920 BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1920_d",
+    "item_kind": "COIN",
+    "title": "1920-D Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1920,
+    "year_end": 1920,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 9418000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1920-D BUFFALO",
+      "1920 D BUFFALO",
+      "1920-D BUFFALO NICKEL",
+      "1920 D BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1920_s",
+    "item_kind": "COIN",
+    "title": "1920-S Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1920,
+    "year_end": 1920,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 9689000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1920-S BUFFALO",
+      "1920 S BUFFALO",
+      "1920-S BUFFALO NICKEL",
+      "1920 S BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1921",
+    "item_kind": "COIN",
+    "title": "1921 Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1921,
+    "year_end": 1921,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 10663000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1921 BUFFALO",
+      "1921 BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1921_s",
+    "item_kind": "COIN",
+    "title": "1921-S Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1921,
+    "year_end": 1921,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 1557000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1921-S BUFFALO",
+      "1921 S BUFFALO",
+      "1921-S BUFFALO NICKEL",
+      "1921 S BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1923",
+    "item_kind": "COIN",
+    "title": "1923 Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1923,
+    "year_end": 1923,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 35715000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1923 BUFFALO",
+      "1923 BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1923_s",
+    "item_kind": "COIN",
+    "title": "1923-S Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1923,
+    "year_end": 1923,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 6142000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1923-S BUFFALO",
+      "1923 S BUFFALO",
+      "1923-S BUFFALO NICKEL",
+      "1923 S BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1924",
+    "item_kind": "COIN",
+    "title": "1924 Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1924,
+    "year_end": 1924,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 21620000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1924 BUFFALO",
+      "1924 BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1924_d",
+    "item_kind": "COIN",
+    "title": "1924-D Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1924,
+    "year_end": 1924,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 5258000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1924-D BUFFALO",
+      "1924 D BUFFALO",
+      "1924-D BUFFALO NICKEL",
+      "1924 D BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1924_s",
+    "item_kind": "COIN",
+    "title": "1924-S Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1924,
+    "year_end": 1924,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 1437000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1924-S BUFFALO",
+      "1924 S BUFFALO",
+      "1924-S BUFFALO NICKEL",
+      "1924 S BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1925",
+    "item_kind": "COIN",
+    "title": "1925 Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1925,
+    "year_end": 1925,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 35565100,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1925 BUFFALO",
+      "1925 BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1925_d",
+    "item_kind": "COIN",
+    "title": "1925-D Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1925,
+    "year_end": 1925,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 4450000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1925-D BUFFALO",
+      "1925 D BUFFALO",
+      "1925-D BUFFALO NICKEL",
+      "1925 D BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1925_s",
+    "item_kind": "COIN",
+    "title": "1925-S Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1925,
+    "year_end": 1925,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 6256000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1925-S BUFFALO",
+      "1925 S BUFFALO",
+      "1925-S BUFFALO NICKEL",
+      "1925 S BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1926",
+    "item_kind": "COIN",
+    "title": "1926 Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1926,
+    "year_end": 1926,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 44693000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1926 BUFFALO",
+      "1926 BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1926_d",
+    "item_kind": "COIN",
+    "title": "1926-D Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1926,
+    "year_end": 1926,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 5638000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1926-D BUFFALO",
+      "1926 D BUFFALO",
+      "1926-D BUFFALO NICKEL",
+      "1926 D BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1926_s",
+    "item_kind": "COIN",
+    "title": "1926-S Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1926,
+    "year_end": 1926,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 970000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1926-S BUFFALO",
+      "1926 S BUFFALO",
+      "1926-S BUFFALO NICKEL",
+      "1926 S BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {
+      "key_tier": "KEY_DATE"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1927",
+    "item_kind": "COIN",
+    "title": "1927 Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1927,
+    "year_end": 1927,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 37981000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1927 BUFFALO",
+      "1927 BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1927_d",
+    "item_kind": "COIN",
+    "title": "1927-D Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1927,
+    "year_end": 1927,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 5730000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1927-D BUFFALO",
+      "1927 D BUFFALO",
+      "1927-D BUFFALO NICKEL",
+      "1927 D BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1927_s",
+    "item_kind": "COIN",
+    "title": "1927-S Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1927,
+    "year_end": 1927,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 3430000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1927-S BUFFALO",
+      "1927 S BUFFALO",
+      "1927-S BUFFALO NICKEL",
+      "1927 S BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1928",
+    "item_kind": "COIN",
+    "title": "1928 Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1928,
+    "year_end": 1928,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 23411000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1928 BUFFALO",
+      "1928 BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1928_d",
+    "item_kind": "COIN",
+    "title": "1928-D Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1928,
+    "year_end": 1928,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 6436000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1928-D BUFFALO",
+      "1928 D BUFFALO",
+      "1928-D BUFFALO NICKEL",
+      "1928 D BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1928_s",
+    "item_kind": "COIN",
+    "title": "1928-S Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1928,
+    "year_end": 1928,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 6936000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1928-S BUFFALO",
+      "1928 S BUFFALO",
+      "1928-S BUFFALO NICKEL",
+      "1928 S BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1929",
+    "item_kind": "COIN",
+    "title": "1929 Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1929,
+    "year_end": 1929,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 36446000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1929 BUFFALO",
+      "1929 BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1929_d",
+    "item_kind": "COIN",
+    "title": "1929-D Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1929,
+    "year_end": 1929,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 8370000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1929-D BUFFALO",
+      "1929 D BUFFALO",
+      "1929-D BUFFALO NICKEL",
+      "1929 D BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1929_s",
+    "item_kind": "COIN",
+    "title": "1929-S Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1929,
+    "year_end": 1929,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 7754000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1929-S BUFFALO",
+      "1929 S BUFFALO",
+      "1929-S BUFFALO NICKEL",
+      "1929 S BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1930",
+    "item_kind": "COIN",
+    "title": "1930 Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1930,
+    "year_end": 1930,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 22849000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1930 BUFFALO",
+      "1930 BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1930_s",
+    "item_kind": "COIN",
+    "title": "1930-S Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1930,
+    "year_end": 1930,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 5435000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1930-S BUFFALO",
+      "1930 S BUFFALO",
+      "1930-S BUFFALO NICKEL",
+      "1930 S BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1931_s",
+    "item_kind": "COIN",
+    "title": "1931-S Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1931,
+    "year_end": 1931,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 1200000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1931-S BUFFALO",
+      "1931 S BUFFALO",
+      "1931-S BUFFALO NICKEL",
+      "1931 S BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1934",
+    "item_kind": "COIN",
+    "title": "1934 Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1934,
+    "year_end": 1934,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 20213003,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1934 BUFFALO",
+      "1934 BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1934_d",
+    "item_kind": "COIN",
+    "title": "1934-D Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1934,
+    "year_end": 1934,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 7480000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1934-D BUFFALO",
+      "1934 D BUFFALO",
+      "1934-D BUFFALO NICKEL",
+      "1934 D BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1935",
+    "item_kind": "COIN",
+    "title": "1935 Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1935,
+    "year_end": 1935,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 58264000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1935 BUFFALO",
+      "1935 BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1935_d",
+    "item_kind": "COIN",
+    "title": "1935-D Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1935,
+    "year_end": 1935,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 12092000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1935-D BUFFALO",
+      "1935 D BUFFALO",
+      "1935-D BUFFALO NICKEL",
+      "1935 D BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1935_s",
+    "item_kind": "COIN",
+    "title": "1935-S Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1935,
+    "year_end": 1935,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 10300000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1935-S BUFFALO",
+      "1935 S BUFFALO",
+      "1935-S BUFFALO NICKEL",
+      "1935 S BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1936",
+    "item_kind": "COIN",
+    "title": "1936 Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1936,
+    "year_end": 1936,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 118997000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1936 BUFFALO",
+      "1936 BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {
+      "proof_mintage": 4420
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1936_d",
+    "item_kind": "COIN",
+    "title": "1936-D Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1936,
+    "year_end": 1936,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 24814000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1936-D BUFFALO",
+      "1936 D BUFFALO",
+      "1936-D BUFFALO NICKEL",
+      "1936 D BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {
+      "varieties": [
+        "1936-D 3-1/2 legs (die abrasion), not given its own row"
+      ]
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1936_s",
+    "item_kind": "COIN",
+    "title": "1936-S Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1936,
+    "year_end": 1936,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 14930000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1936-S BUFFALO",
+      "1936 S BUFFALO",
+      "1936-S BUFFALO NICKEL",
+      "1936 S BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1937",
+    "item_kind": "COIN",
+    "title": "1937 Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1937,
+    "year_end": 1937,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 79480000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1937 BUFFALO",
+      "1937 BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {
+      "proof_mintage": 5769
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1937_d",
+    "item_kind": "COIN",
+    "title": "1937-D Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1937,
+    "year_end": 1937,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 17826000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1937-D BUFFALO",
+      "1937 D BUFFALO",
+      "1937-D BUFFALO NICKEL",
+      "1937 D BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {
+      "varieties": [
+        "us_variety_buffalo_1937_d_three_leg"
+      ]
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1937_s",
+    "item_kind": "COIN",
+    "title": "1937-S Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1937,
+    "year_end": 1937,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 5635000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1937-S BUFFALO",
+      "1937 S BUFFALO",
+      "1937-S BUFFALO NICKEL",
+      "1937 S BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_buffalo_1938_d",
+    "item_kind": "COIN",
+    "title": "1938-D Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1938,
+    "year_end": 1938,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 7020000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1938-D BUFFALO",
+      "1938 D BUFFALO",
+      "1938-D BUFFALO NICKEL",
+      "1938 D BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "INDIAN HEAD NICKEL",
+      "FIVE CENTS"
+    ],
+    "extra_specs": {
+      "varieties": [
+        "us_variety_buffalo_1938_d_over_s"
+      ],
+      "series_note": "Final Buffalo nickel. Struck only at Denver. 1938 Philadelphia and San Francisco nickels are Jeffersons."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  }
+]

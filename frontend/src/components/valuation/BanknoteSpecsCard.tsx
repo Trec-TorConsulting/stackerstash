@@ -33,11 +33,13 @@ export function BanknoteSpecsCard({ item, onSaveSpecs, isSaving }: BanknoteSpecs
   const [editing, setEditing] = useState(false);
 
   const initialFriedberg =
+    item.friedberg_number ||
     item.catalog_numbers?.Fr ||
     item.catalog_numbers?.friedberg ||
     readBanknoteAttr(item, "friedberg_number") ||
     "";
   const initialPick =
+    item.pick_number ||
     item.catalog_numbers?.Pick ||
     item.catalog_numbers?.pick ||
     readBanknoteAttr(item, "pick_number") ||
@@ -121,6 +123,8 @@ export function BanknoteSpecsCard({ item, onSaveSpecs, isSaving }: BanknoteSpecs
         series: form.series.trim(),
         mint_or_refiner: form.mint_or_refiner.trim(),
         serial_number: form.serial_number.trim(),
+        friedberg_number: form.friedberg.trim(),
+        pick_number: form.pick.trim(),
         catalog_numbers: nextCatalog,
         attributes: nextAttrs,
       });
@@ -133,6 +137,7 @@ export function BanknoteSpecsCard({ item, onSaveSpecs, isSaving }: BanknoteSpecs
   const prov = item.specs_provenance || {};
   const serial = item.serial_number || readBanknoteAttr(item, "serial_number");
   const fancySerial = detectFancySerial(serial);
+  const storedFancyTags = Array.isArray(item.fancy_serial_tags) ? item.fancy_serial_tags : [];
 
   const attrs = (item.attributes || {}) as Record<string, unknown>;
   const storageFit =
@@ -157,6 +162,13 @@ export function BanknoteSpecsCard({ item, onSaveSpecs, isSaving }: BanknoteSpecs
       value: item.mint_or_refiner || readBanknoteAttr(item, "district"),
     },
     { key: "serial_number", label: "Serial Number", value: serial },
+    { key: "friedberg_number", label: "Friedberg #", value: initialFriedberg },
+    { key: "pick_number", label: "Pick #", value: initialPick },
+    {
+      key: "fancy_serial_tags",
+      label: "Fancy Serial Tags",
+      value: storedFancyTags.length ? storedFancyTags.join(", ") : null,
+    },
     { key: "signatures", label: "Signatures", value: initialSignatures },
     { key: "paper_quality", label: "Paper Quality", value: initialPaperQuality },
     { key: "holder_dimensions", label: "Holder Sizing & Fit", value: holderRecommendation },

@@ -253,45 +253,9 @@ def _merge_enriched_specs(
     spec_candidates: list[tuple[str, dict[str, Any]]],
 ) -> None:
     """Populate empty or non-USER specs in priority order without overwriting user edits."""
-    provenance = dict(item.specs_provenance or {})
-    spec_fields = (
-        "mint_mark",
-        "mintage",
-        "variety",
-        "composition",
-        "gross_weight_grams",
-        "diameter_mm",
-        "thickness_mm",
-        "edge_type",
-        "designer",
-        "catalog_numbers",
-    )
-    for source_tag, specs in spec_candidates:
-        if not specs:
-            continue
-        for field in spec_fields:
-            if provenance.get(field) == "USER":
-                continue
-            val = specs.get(field)
-            if val in (None, "", {}):
-                continue
-            current = getattr(item, field)
-            if current in (None, "", {}) or provenance.get(field) in (None, "AI", source_tag):
-                if field == "catalog_numbers" and isinstance(val, dict):
-                    merged_cats = dict(current or {})
-                    merged_cats.update({str(k): str(v) for k, v in val.items() if v})
-                    setattr(item, field, merged_cats)
-                else:
-                    model_field = CollectionItem._meta.get_field(field)
-                    max_len = getattr(model_field, "max_length", None)
-                    if max_len and isinstance(val, str):
-                        val = val.strip()[:max_len]
-                    elif model_field.get_internal_type() == "DecimalField" and not isinstance(val, Decimal):
-                        val = Decimal(str(val))
-                    setattr(item, field, val)
-                provenance[field] = source_tag
-    item.specs_provenance = provenance
+    from apps.catalog.hydration import hydrate_item_from_sources
 
+    hydrate_item_from_sources(item, spec_candidates, save=False)
 
 _HYPE_TOKENS = {"rare", "look", "l@@k", "wow", "nr", "estate", "unsearched", "must", "see"}
 _PRESERVE_ACRONYMS = {
@@ -1094,7 +1058,35 @@ def appraise_item(
         comps_res = ai_raw.get("grounded_comps")
         results["comps"] = comps_res
 
-    # 1. Enrich specs in priority order: PCGS > NUMISTA > AI (or card guides for cards)
+    # 1. Enrich specs: STATIC local reference first, then PCGS > NUMISTA > AI
+    from apps.catalog.hydration import build_query_for_item, hydrate_from_static_match
+    from apps.catalog.reference_catalog import match_static_reference
+    from apps.catalog.reference_data.banknote_guru import analyze_us_serial
+
+    static_match = match_static_reference(
+        build_query_for_item(item),
+        {
+            "year": item.year,
+            "catalog_number": item.friedberg_number or item.pick_number,
+            "serial_number": item.serial_number,
+            "set_code": (item.attributes or {}).get("set_code") if isinstance(item.attributes, dict) else "",
+            "card_number": (item.attributes or {}).get("card_number") if isinstance(item.attributes, dict) else "",
+        },
+    )
+    hydrate_from_static_match(item, static_match, save=False)
+
+    # Persist fancy-serial analysis for paper items
+    if item.category == CollectionItem.Category.PAPER and item.serial_number:
+        analysis = analyze_us_serial(item.serial_number)
+        if analysis:
+            paper_specs = {
+                "fancy_serial_tags": analysis.get("patterns") or [],
+                "serial_analysis": analysis,
+            }
+            if item.friedberg_number:
+                paper_specs["friedberg_number"] = item.friedberg_number
+            _merge_enriched_specs(item, [("STATIC", paper_specs)])
+
     spec_candidates: list[tuple[str, dict[str, Any]]] = []
     if cert_res and cert_res.get("specs"):
         spec_candidates.append((cert_res.get("source", "PCGS"), cert_res["specs"]))

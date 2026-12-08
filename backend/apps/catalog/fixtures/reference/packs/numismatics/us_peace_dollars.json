@@ -1,0 +1,1133 @@
+[
+  {
+    "ref_key": "us_peace_1921",
+    "item_kind": "COIN",
+    "title": "1921 Peace Dollar",
+    "country": "United States",
+    "series": "Peace Dollar",
+    "denomination": "$1",
+    "year_start": 1921,
+    "year_end": 1921,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 1006473,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1921 PEACE",
+      "1921 PEACE DOLLAR"
+    ],
+    "secondary_keywords": [
+      "PEACE DOLLAR",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "key_tier": "KEY_DATE",
+      "relief": "HIGH",
+      "type_note": "Only high-relief circulation issue of the series.",
+      "designer": "Anthony de Francisci"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_peace_1922",
+    "item_kind": "COIN",
+    "title": "1922 Peace Dollar",
+    "country": "United States",
+    "series": "Peace Dollar",
+    "denomination": "$1",
+    "year_start": 1922,
+    "year_end": 1922,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 51737000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1922 PEACE",
+      "1922 PEACE DOLLAR"
+    ],
+    "secondary_keywords": [
+      "PEACE DOLLAR",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "relief": "LOW",
+      "variety_note": "Circulation strikes are low relief. A few 1922 high-relief pieces exist.",
+      "designer": "Anthony de Francisci"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_peace_1922_d",
+    "item_kind": "COIN",
+    "title": "1922-D Peace Dollar",
+    "country": "United States",
+    "series": "Peace Dollar",
+    "denomination": "$1",
+    "year_start": 1922,
+    "year_end": 1922,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 15063000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1922-D PEACE",
+      "1922 D PEACE",
+      "1922-D PEACE DOLLAR",
+      "1922 D PEACE DOLLAR"
+    ],
+    "secondary_keywords": [
+      "PEACE DOLLAR",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "Anthony de Francisci",
+      "relief": "LOW"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_peace_1922_s",
+    "item_kind": "COIN",
+    "title": "1922-S Peace Dollar",
+    "country": "United States",
+    "series": "Peace Dollar",
+    "denomination": "$1",
+    "year_start": 1922,
+    "year_end": 1922,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 17475000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1922-S PEACE",
+      "1922 S PEACE",
+      "1922-S PEACE DOLLAR",
+      "1922 S PEACE DOLLAR"
+    ],
+    "secondary_keywords": [
+      "PEACE DOLLAR",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "Anthony de Francisci",
+      "relief": "LOW"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_peace_1923",
+    "item_kind": "COIN",
+    "title": "1923 Peace Dollar",
+    "country": "United States",
+    "series": "Peace Dollar",
+    "denomination": "$1",
+    "year_start": 1923,
+    "year_end": 1923,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 30800000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1923 PEACE",
+      "1923 PEACE DOLLAR"
+    ],
+    "secondary_keywords": [
+      "PEACE DOLLAR",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "Anthony de Francisci",
+      "relief": "LOW"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_peace_1923_d",
+    "item_kind": "COIN",
+    "title": "1923-D Peace Dollar",
+    "country": "United States",
+    "series": "Peace Dollar",
+    "denomination": "$1",
+    "year_start": 1923,
+    "year_end": 1923,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 6811000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1923-D PEACE",
+      "1923 D PEACE",
+      "1923-D PEACE DOLLAR",
+      "1923 D PEACE DOLLAR"
+    ],
+    "secondary_keywords": [
+      "PEACE DOLLAR",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "Anthony de Francisci",
+      "relief": "LOW"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_peace_1923_s",
+    "item_kind": "COIN",
+    "title": "1923-S Peace Dollar",
+    "country": "United States",
+    "series": "Peace Dollar",
+    "denomination": "$1",
+    "year_start": 1923,
+    "year_end": 1923,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 19020000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1923-S PEACE",
+      "1923 S PEACE",
+      "1923-S PEACE DOLLAR",
+      "1923 S PEACE DOLLAR"
+    ],
+    "secondary_keywords": [
+      "PEACE DOLLAR",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "Anthony de Francisci",
+      "relief": "LOW"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_peace_1924",
+    "item_kind": "COIN",
+    "title": "1924 Peace Dollar",
+    "country": "United States",
+    "series": "Peace Dollar",
+    "denomination": "$1",
+    "year_start": 1924,
+    "year_end": 1924,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 11811000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1924 PEACE",
+      "1924 PEACE DOLLAR"
+    ],
+    "secondary_keywords": [
+      "PEACE DOLLAR",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "Anthony de Francisci",
+      "relief": "LOW"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_peace_1924_s",
+    "item_kind": "COIN",
+    "title": "1924-S Peace Dollar",
+    "country": "United States",
+    "series": "Peace Dollar",
+    "denomination": "$1",
+    "year_start": 1924,
+    "year_end": 1924,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 1728000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1924-S PEACE",
+      "1924 S PEACE",
+      "1924-S PEACE DOLLAR",
+      "1924 S PEACE DOLLAR"
+    ],
+    "secondary_keywords": [
+      "PEACE DOLLAR",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "Anthony de Francisci",
+      "relief": "LOW"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_peace_1925",
+    "item_kind": "COIN",
+    "title": "1925 Peace Dollar",
+    "country": "United States",
+    "series": "Peace Dollar",
+    "denomination": "$1",
+    "year_start": 1925,
+    "year_end": 1925,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 10198000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1925 PEACE",
+      "1925 PEACE DOLLAR"
+    ],
+    "secondary_keywords": [
+      "PEACE DOLLAR",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "Anthony de Francisci",
+      "relief": "LOW"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_peace_1925_s",
+    "item_kind": "COIN",
+    "title": "1925-S Peace Dollar",
+    "country": "United States",
+    "series": "Peace Dollar",
+    "denomination": "$1",
+    "year_start": 1925,
+    "year_end": 1925,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 1610000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1925-S PEACE",
+      "1925 S PEACE",
+      "1925-S PEACE DOLLAR",
+      "1925 S PEACE DOLLAR"
+    ],
+    "secondary_keywords": [
+      "PEACE DOLLAR",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "Anthony de Francisci",
+      "relief": "LOW"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_peace_1926",
+    "item_kind": "COIN",
+    "title": "1926 Peace Dollar",
+    "country": "United States",
+    "series": "Peace Dollar",
+    "denomination": "$1",
+    "year_start": 1926,
+    "year_end": 1926,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 1939000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1926 PEACE",
+      "1926 PEACE DOLLAR"
+    ],
+    "secondary_keywords": [
+      "PEACE DOLLAR",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "Anthony de Francisci",
+      "relief": "LOW"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_peace_1926_d",
+    "item_kind": "COIN",
+    "title": "1926-D Peace Dollar",
+    "country": "United States",
+    "series": "Peace Dollar",
+    "denomination": "$1",
+    "year_start": 1926,
+    "year_end": 1926,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 2348700,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1926-D PEACE",
+      "1926 D PEACE",
+      "1926-D PEACE DOLLAR",
+      "1926 D PEACE DOLLAR"
+    ],
+    "secondary_keywords": [
+      "PEACE DOLLAR",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "Anthony de Francisci",
+      "relief": "LOW"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_peace_1926_s",
+    "item_kind": "COIN",
+    "title": "1926-S Peace Dollar",
+    "country": "United States",
+    "series": "Peace Dollar",
+    "denomination": "$1",
+    "year_start": 1926,
+    "year_end": 1926,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 6980000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1926-S PEACE",
+      "1926 S PEACE",
+      "1926-S PEACE DOLLAR",
+      "1926 S PEACE DOLLAR"
+    ],
+    "secondary_keywords": [
+      "PEACE DOLLAR",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "Anthony de Francisci",
+      "relief": "LOW"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_peace_1927",
+    "item_kind": "COIN",
+    "title": "1927 Peace Dollar",
+    "country": "United States",
+    "series": "Peace Dollar",
+    "denomination": "$1",
+    "year_start": 1927,
+    "year_end": 1927,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 848000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1927 PEACE",
+      "1927 PEACE DOLLAR"
+    ],
+    "secondary_keywords": [
+      "PEACE DOLLAR",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY",
+      "designer": "Anthony de Francisci",
+      "relief": "LOW"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_peace_1927_d",
+    "item_kind": "COIN",
+    "title": "1927-D Peace Dollar",
+    "country": "United States",
+    "series": "Peace Dollar",
+    "denomination": "$1",
+    "year_start": 1927,
+    "year_end": 1927,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 1268900,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1927-D PEACE",
+      "1927 D PEACE",
+      "1927-D PEACE DOLLAR",
+      "1927 D PEACE DOLLAR"
+    ],
+    "secondary_keywords": [
+      "PEACE DOLLAR",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "Anthony de Francisci",
+      "relief": "LOW"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_peace_1927_s",
+    "item_kind": "COIN",
+    "title": "1927-S Peace Dollar",
+    "country": "United States",
+    "series": "Peace Dollar",
+    "denomination": "$1",
+    "year_start": 1927,
+    "year_end": 1927,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 866000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1927-S PEACE",
+      "1927 S PEACE",
+      "1927-S PEACE DOLLAR",
+      "1927 S PEACE DOLLAR"
+    ],
+    "secondary_keywords": [
+      "PEACE DOLLAR",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY",
+      "designer": "Anthony de Francisci",
+      "relief": "LOW"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_peace_1928",
+    "item_kind": "COIN",
+    "title": "1928 Peace Dollar",
+    "country": "United States",
+    "series": "Peace Dollar",
+    "denomination": "$1",
+    "year_start": 1928,
+    "year_end": 1928,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 360649,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1928 PEACE",
+      "1928 PEACE DOLLAR"
+    ],
+    "secondary_keywords": [
+      "PEACE DOLLAR",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "key_tier": "KEY_DATE",
+      "designer": "Anthony de Francisci",
+      "relief": "LOW"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_peace_1928_s",
+    "item_kind": "COIN",
+    "title": "1928-S Peace Dollar",
+    "country": "United States",
+    "series": "Peace Dollar",
+    "denomination": "$1",
+    "year_start": 1928,
+    "year_end": 1928,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 1632000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1928-S PEACE",
+      "1928 S PEACE",
+      "1928-S PEACE DOLLAR",
+      "1928 S PEACE DOLLAR"
+    ],
+    "secondary_keywords": [
+      "PEACE DOLLAR",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "Anthony de Francisci",
+      "relief": "LOW"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_peace_1934",
+    "item_kind": "COIN",
+    "title": "1934 Peace Dollar",
+    "country": "United States",
+    "series": "Peace Dollar",
+    "denomination": "$1",
+    "year_start": 1934,
+    "year_end": 1934,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 954057,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1934 PEACE",
+      "1934 PEACE DOLLAR"
+    ],
+    "secondary_keywords": [
+      "PEACE DOLLAR",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY",
+      "designer": "Anthony de Francisci",
+      "relief": "LOW"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_peace_1934_d",
+    "item_kind": "COIN",
+    "title": "1934-D Peace Dollar",
+    "country": "United States",
+    "series": "Peace Dollar",
+    "denomination": "$1",
+    "year_start": 1934,
+    "year_end": 1934,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 1569500,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1934-D PEACE",
+      "1934 D PEACE",
+      "1934-D PEACE DOLLAR",
+      "1934 D PEACE DOLLAR"
+    ],
+    "secondary_keywords": [
+      "PEACE DOLLAR",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "Anthony de Francisci",
+      "relief": "LOW"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_peace_1934_s",
+    "item_kind": "COIN",
+    "title": "1934-S Peace Dollar",
+    "country": "United States",
+    "series": "Peace Dollar",
+    "denomination": "$1",
+    "year_start": 1934,
+    "year_end": 1934,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 1011000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1934-S PEACE",
+      "1934 S PEACE",
+      "1934-S PEACE DOLLAR",
+      "1934 S PEACE DOLLAR"
+    ],
+    "secondary_keywords": [
+      "PEACE DOLLAR",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "key_tier": "KEY_DATE",
+      "key_reason": "Condition rarity: common in low grades, scarce in Mint State.",
+      "designer": "Anthony de Francisci",
+      "relief": "LOW"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_peace_1935",
+    "item_kind": "COIN",
+    "title": "1935 Peace Dollar",
+    "country": "United States",
+    "series": "Peace Dollar",
+    "denomination": "$1",
+    "year_start": 1935,
+    "year_end": 1935,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 1576000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1935 PEACE",
+      "1935 PEACE DOLLAR"
+    ],
+    "secondary_keywords": [
+      "PEACE DOLLAR",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "Anthony de Francisci",
+      "relief": "LOW"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_peace_1935_s",
+    "item_kind": "COIN",
+    "title": "1935-S Peace Dollar",
+    "country": "United States",
+    "series": "Peace Dollar",
+    "denomination": "$1",
+    "year_start": 1935,
+    "year_end": 1935,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 1964000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1935-S PEACE",
+      "1935 S PEACE",
+      "1935-S PEACE DOLLAR",
+      "1935 S PEACE DOLLAR"
+    ],
+    "secondary_keywords": [
+      "PEACE DOLLAR",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "designer": "Anthony de Francisci",
+      "relief": "LOW"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_peace_1964_d",
+    "item_kind": "COIN",
+    "title": "1964-D (struck and melted) Peace Dollar",
+    "country": "United States",
+    "series": "Peace Dollar",
+    "denomination": "$1",
+    "year_start": 1964,
+    "year_end": 1964,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 316106,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1964-D PEACE",
+      "1964 D PEACE",
+      "1964-D PEACE DOLLAR",
+      "1964 D PEACE DOLLAR"
+    ],
+    "secondary_keywords": [
+      "PEACE DOLLAR",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "all_destroyed": true,
+      "match_policy": "Not a surviving issue. The entire production was melted.",
+      "mintage_note": "316,106 coins were struck at Denver and then melted. None were released."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_peace_2021",
+    "item_kind": "COIN",
+    "title": "2021 Peace Dollar",
+    "country": "United States",
+    "series": "Peace Dollar",
+    "denomination": "$1",
+    "year_start": 2021,
+    "year_end": 2021,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 200000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2021 PEACE",
+      "2021 PEACE DOLLAR"
+    ],
+    "secondary_keywords": [
+      "PEACE DOLLAR",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "design_note": "2021 commemorative Peace dollar in .999 silver at the traditional 26.73 g gross weight. Further .999 Peace dollars were struck in later years."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "0.858530",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.858530",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  }
+]

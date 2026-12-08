@@ -1,0 +1,578 @@
+[
+  {
+    "ref_key": "us_kennedy_1964",
+    "item_kind": "COIN",
+    "title": "1964 Kennedy Half Dollar",
+    "country": "United States",
+    "series": "Kennedy Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1964,
+    "year_end": 1964,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 273304004,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1964 KENNEDY",
+      "1964 HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "KENNEDY HALF"
+    ],
+    "extra_specs": {
+      "proof_mintage": 3950762,
+      "composition_role": "Last 90% silver Kennedy half struck for circulation.",
+      "alternate_combined_figure": 277254766,
+      "mintage_note": "Business strikes 273,304,004. Adding 3,950,762 proofs equals the often-quoted 277,254,766."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_kennedy_1964_d",
+    "item_kind": "COIN",
+    "title": "1964-D Kennedy Half Dollar",
+    "country": "United States",
+    "series": "Kennedy Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1964,
+    "year_end": 1964,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 156205446,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1964-D KENNEDY",
+      "1964 D KENNEDY",
+      "1964-D HALF DOLLAR",
+      "1964 D HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "KENNEDY HALF"
+    ],
+    "extra_specs": {
+      "composition_role": "90% silver."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_kennedy_1965",
+    "item_kind": "COIN",
+    "title": "1965 Kennedy Half Dollar",
+    "country": "United States",
+    "series": "Kennedy Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1965,
+    "year_end": 1965,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 65879366,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1965 KENNEDY",
+      "1965 HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "KENNEDY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.400000",
+    "weight_value": "0.147920",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.147920",
+    "gross_weight_grams": "11.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "40% Silver clad (net 0.14792 troy oz fine silver)"
+  },
+  {
+    "ref_key": "us_kennedy_1966",
+    "item_kind": "COIN",
+    "title": "1966 Kennedy Half Dollar",
+    "country": "United States",
+    "series": "Kennedy Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1966,
+    "year_end": 1966,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 108984932,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1966 KENNEDY",
+      "1966 HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "KENNEDY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.400000",
+    "weight_value": "0.147920",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.147920",
+    "gross_weight_grams": "11.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "40% Silver clad (net 0.14792 troy oz fine silver)"
+  },
+  {
+    "ref_key": "us_kennedy_1967",
+    "item_kind": "COIN",
+    "title": "1967 Kennedy Half Dollar",
+    "country": "United States",
+    "series": "Kennedy Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1967,
+    "year_end": 1967,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 295046978,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1967 KENNEDY",
+      "1967 HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "KENNEDY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.400000",
+    "weight_value": "0.147920",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.147920",
+    "gross_weight_grams": "11.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "40% Silver clad (net 0.14792 troy oz fine silver)"
+  },
+  {
+    "ref_key": "us_kennedy_1968_d",
+    "item_kind": "COIN",
+    "title": "1968-D Kennedy Half Dollar",
+    "country": "United States",
+    "series": "Kennedy Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1968,
+    "year_end": 1968,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 246951930,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1968-D KENNEDY",
+      "1968 D KENNEDY",
+      "1968-D HALF DOLLAR",
+      "1968 D HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "KENNEDY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.400000",
+    "weight_value": "0.147920",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.147920",
+    "gross_weight_grams": "11.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "40% Silver clad (net 0.14792 troy oz fine silver)"
+  },
+  {
+    "ref_key": "us_kennedy_1968_s",
+    "item_kind": "COIN",
+    "title": "1968-S Proof Kennedy Half Dollar",
+    "country": "United States",
+    "series": "Kennedy Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1968,
+    "year_end": 1968,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 3041506,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1968-S KENNEDY",
+      "1968 S KENNEDY",
+      "1968-S HALF DOLLAR",
+      "1968 S HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "KENNEDY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.400000",
+    "weight_value": "0.147920",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.147920",
+    "gross_weight_grams": "11.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "40% Silver clad (net 0.14792 troy oz fine silver)"
+  },
+  {
+    "ref_key": "us_kennedy_1969_d",
+    "item_kind": "COIN",
+    "title": "1969-D Kennedy Half Dollar",
+    "country": "United States",
+    "series": "Kennedy Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1969,
+    "year_end": 1969,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 129881800,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1969-D KENNEDY",
+      "1969 D KENNEDY",
+      "1969-D HALF DOLLAR",
+      "1969 D HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "KENNEDY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.400000",
+    "weight_value": "0.147920",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.147920",
+    "gross_weight_grams": "11.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "40% Silver clad (net 0.14792 troy oz fine silver)"
+  },
+  {
+    "ref_key": "us_kennedy_1969_s",
+    "item_kind": "COIN",
+    "title": "1969-S Proof Kennedy Half Dollar",
+    "country": "United States",
+    "series": "Kennedy Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1969,
+    "year_end": 1969,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 2934731,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1969-S KENNEDY",
+      "1969 S KENNEDY",
+      "1969-S HALF DOLLAR",
+      "1969 S HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "KENNEDY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.400000",
+    "weight_value": "0.147920",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.147920",
+    "gross_weight_grams": "11.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "40% Silver clad (net 0.14792 troy oz fine silver)"
+  },
+  {
+    "ref_key": "us_kennedy_1970_d",
+    "item_kind": "COIN",
+    "title": "1970-D Kennedy Half Dollar",
+    "country": "United States",
+    "series": "Kennedy Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1970,
+    "year_end": 1970,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 2150000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1970-D KENNEDY",
+      "1970 D KENNEDY",
+      "1970-D HALF DOLLAR",
+      "1970 D HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "KENNEDY HALF"
+    ],
+    "extra_specs": {
+      "key_tier": "KEY_DATE",
+      "counterfeit_target": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.400000",
+    "weight_value": "0.147920",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.147920",
+    "gross_weight_grams": "11.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "40% Silver clad (net 0.14792 troy oz fine silver)"
+  },
+  {
+    "ref_key": "us_kennedy_1970_s",
+    "item_kind": "COIN",
+    "title": "1970-S Proof Kennedy Half Dollar",
+    "country": "United States",
+    "series": "Kennedy Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1970,
+    "year_end": 1970,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 2632810,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1970-S KENNEDY",
+      "1970 S KENNEDY",
+      "1970-S HALF DOLLAR",
+      "1970 S HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "KENNEDY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.400000",
+    "weight_value": "0.147920",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.147920",
+    "gross_weight_grams": "11.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "40% Silver clad (net 0.14792 troy oz fine silver)"
+  },
+  {
+    "ref_key": "us_kennedy_clad_circulation",
+    "item_kind": "COIN",
+    "title": "Kennedy Half Dollar copper-nickel clad (1971 onward)",
+    "country": "United States",
+    "series": "Kennedy Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1971,
+    "year_end": 2026,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      "P",
+      "D",
+      "S",
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1971 CLAD KENNEDY",
+      "1971 KENNEDY HALF"
+    ],
+    "secondary_keywords": [
+      "KENNEDY HALF",
+      "CLAD"
+    ],
+    "extra_specs": {
+      "composition_role": "Circulation clad half after the 40% silver years.",
+      "bicentennial_reverse": "1975-1976 coins are dated 1776-1976."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "11.3400",
+    "diameter_mm": "30.60",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad (75% copper, 25% nickel outer layers)"
+  },
+  {
+    "ref_key": "us_kennedy_bicentennial_clad",
+    "item_kind": "COIN",
+    "title": "1776-1976 Kennedy Half Dollar Bicentennial clad",
+    "country": "United States",
+    "series": "Kennedy Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1976,
+    "year_end": 1976,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      "P",
+      "D",
+      "S",
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1976 BICENTENNIAL HALF",
+      "1976 1776-1976"
+    ],
+    "secondary_keywords": [
+      "KENNEDY HALF"
+    ],
+    "extra_specs": {
+      "reverse": "Independence Hall",
+      "dated": "1776-1976",
+      "silver_clad_collector_issue": "A 40% silver collector issue also exists."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "11.3400",
+    "diameter_mm": "30.60",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad (75% copper, 25% nickel outer layers)"
+  },
+  {
+    "ref_key": "us_kennedy_silver_proof",
+    "item_kind": "COIN",
+    "title": "Kennedy Half Dollar silver proof (1992 onward)",
+    "country": "United States",
+    "series": "Kennedy Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1992,
+    "year_end": 2026,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      "P",
+      "D",
+      "S",
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1992 SILVER PROOF KENNEDY",
+      "1992 KENNEDY HALF"
+    ],
+    "secondary_keywords": [
+      "PROOF HALF"
+    ],
+    "extra_specs": {
+      "finish": "Proof",
+      "composition_note": "90% silver proofs from 1992. From 2019 the silver proof half is .999 fine."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  }
+]

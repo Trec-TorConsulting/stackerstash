@@ -142,7 +142,18 @@ class ItemIn(Schema):
     is_estimate: bool = False
     mint_mark: str = ""
     mintage: int | None = None
+    is_key_date: bool = False
     variety: str = ""
+    vam_number: str = ""
+    fs_number: str = ""
+    breen_number: str = ""
+    overton_number: str = ""
+    snow_number: str = ""
+    error_type: str = ""
+    pick_number: str = ""
+    friedberg_number: str = ""
+    fancy_serial_tags: list[str] = []
+    variety_candidates: list[dict[str, Any]] = []
     composition: str = ""
     gross_weight_grams: Decimal | None = None
     diameter_mm: Decimal | None = None
@@ -207,7 +218,18 @@ class ItemPatch(Schema):
     is_estimate: bool | None = None
     mint_mark: str | None = None
     mintage: int | None = None
+    is_key_date: bool | None = None
     variety: str | None = None
+    vam_number: str | None = None
+    fs_number: str | None = None
+    breen_number: str | None = None
+    overton_number: str | None = None
+    snow_number: str | None = None
+    error_type: str | None = None
+    pick_number: str | None = None
+    friedberg_number: str | None = None
+    fancy_serial_tags: list[str] | None = None
+    variety_candidates: list[dict[str, Any]] | None = None
     composition: str | None = None
     gross_weight_grams: Decimal | None = None
     diameter_mm: Decimal | None = None
@@ -288,7 +310,18 @@ class ItemOut(Schema):
     valued_at: datetime | None
     mint_mark: str
     mintage: int | None
+    is_key_date: bool = False
     variety: str
+    vam_number: str = ""
+    fs_number: str = ""
+    breen_number: str = ""
+    overton_number: str = ""
+    snow_number: str = ""
+    error_type: str = ""
+    pick_number: str = ""
+    friedberg_number: str = ""
+    fancy_serial_tags: list[str] = []
+    variety_candidates: list[dict[str, Any]] = []
     composition: str
     gross_weight_grams: Decimal | None
     diameter_mm: Decimal | None
@@ -538,7 +571,18 @@ def _item_to_out(
         valued_at=item.valued_at,
         mint_mark=item.mint_mark,
         mintage=item.mintage,
+        is_key_date=bool(item.is_key_date),
         variety=item.variety,
+        vam_number=item.vam_number,
+        fs_number=item.fs_number,
+        breen_number=item.breen_number,
+        overton_number=item.overton_number,
+        snow_number=item.snow_number,
+        error_type=item.error_type,
+        pick_number=item.pick_number,
+        friedberg_number=item.friedberg_number,
+        fancy_serial_tags=list(item.fancy_serial_tags or []),
+        variety_candidates=list(attrs.get("variety_candidates") or []),
         composition=item.composition,
         gross_weight_grams=item.gross_weight_grams,
         diameter_mm=item.diameter_mm,
@@ -974,7 +1018,17 @@ _EDITABLE_ITEM_FIELDS = {
     "buyback_spread_pct",
     "mint_mark",
     "mintage",
+    "is_key_date",
     "variety",
+    "vam_number",
+    "fs_number",
+    "breen_number",
+    "overton_number",
+    "snow_number",
+    "error_type",
+    "pick_number",
+    "friedberg_number",
+    "fancy_serial_tags",
     "composition",
     "gross_weight_grams",
     "diameter_mm",
@@ -1087,7 +1141,17 @@ def create_item(request, payload: ItemIn):
     item.photo_verification_notes = payload.photo_verification_notes
     item.mint_mark = payload.mint_mark
     item.mintage = payload.mintage
+    item.is_key_date = bool(payload.is_key_date)
     item.variety = payload.variety
+    item.vam_number = payload.vam_number
+    item.fs_number = payload.fs_number
+    item.breen_number = payload.breen_number
+    item.overton_number = payload.overton_number
+    item.snow_number = payload.snow_number
+    item.error_type = payload.error_type
+    item.pick_number = payload.pick_number
+    item.friedberg_number = payload.friedberg_number
+    item.fancy_serial_tags = list(payload.fancy_serial_tags or [])
     item.composition = payload.composition
     item.gross_weight_grams = payload.gross_weight_grams
     item.diameter_mm = payload.diameter_mm
@@ -1095,7 +1159,81 @@ def create_item(request, payload: ItemIn):
     item.edge_type = payload.edge_type
     item.designer = payload.designer
     item.catalog_numbers = payload.catalog_numbers
+    if payload.variety_candidates:
+        attrs = dict(item.attributes or {})
+        attrs["variety_candidates"] = payload.variety_candidates
+        item.attributes = attrs
     _apply_card_fields(item, payload.dict())
+
+    # Hydrate empty factual fields from local static reference + candidate specs
+    from apps.catalog.hydration import hydrate_from_static_match, hydrate_item_from_sources
+    from apps.catalog.reference_catalog import match_static_reference
+
+    candidate_specs = {
+        "mintage": payload.mintage,
+        "mint_mark": payload.mint_mark,
+        "composition": payload.composition,
+        "diameter_mm": payload.diameter_mm,
+        "thickness_mm": payload.thickness_mm,
+        "edge_type": payload.edge_type,
+        "designer": payload.designer,
+        "variety": payload.variety,
+        "is_key_date": payload.is_key_date,
+        "friedberg_number": payload.friedberg_number,
+        "pick_number": payload.pick_number,
+        "fancy_serial_tags": payload.fancy_serial_tags,
+        "variety_candidates": payload.variety_candidates,
+        "catalog_numbers": payload.catalog_numbers,
+        "vam_number": payload.vam_number,
+        "fs_number": payload.fs_number,
+        "error_type": payload.error_type,
+    }
+    # Mark explicitly provided create fields as USER when non-empty so later AI cannot clobber
+    prov = dict(item.specs_provenance or {})
+    for field, val in candidate_specs.items():
+        if val not in (None, "", [], {}, False) or (field == "is_key_date" and payload.is_key_date):
+            if field in {
+                "mintage",
+                "mint_mark",
+                "composition",
+                "diameter_mm",
+                "thickness_mm",
+                "edge_type",
+                "designer",
+                "variety",
+                "friedberg_number",
+                "pick_number",
+                "vam_number",
+                "fs_number",
+                "error_type",
+                "is_key_date",
+                "fancy_serial_tags",
+                "catalog_numbers",
+            }:
+                # Intake-provided values are treated as USER when the client sent them
+                if field == "is_key_date":
+                    if payload.is_key_date:
+                        prov[field] = "USER"
+                elif val not in (None, "", [], {}):
+                    prov[field] = "USER"
+    item.specs_provenance = prov
+
+    query = " ".join(
+        p
+        for p in [
+            payload.year,
+            payload.mint_mark,
+            payload.series,
+            payload.title,
+            payload.denomination,
+            payload.friedberg_number,
+        ]
+        if p
+    )
+    static_match = match_static_reference(query, {"year": payload.year, "catalog_number": payload.friedberg_number})
+    hydrate_from_static_match(item, static_match, save=False)
+    if any(v not in (None, "", [], {}) for v in candidate_specs.values()):
+        hydrate_item_from_sources(item, [("STATIC", candidate_specs)], save=False)
 
     taxonomy_path = (payload.taxonomy_path or "").strip()
     if taxonomy_path:
@@ -1288,7 +1426,17 @@ SPEC_FIELDS = {
     "estimated_grade",
     "mint_mark",
     "mintage",
+    "is_key_date",
     "variety",
+    "vam_number",
+    "fs_number",
+    "breen_number",
+    "overton_number",
+    "snow_number",
+    "error_type",
+    "pick_number",
+    "friedberg_number",
+    "fancy_serial_tags",
     "composition",
     "gross_weight_grams",
     "diameter_mm",
@@ -1336,6 +1484,7 @@ def update_item(request, item_id: UUID, payload: ItemPatch):
         item.container = _validate_container(request.workspace, data.pop("container_id"))
     taxonomy_path = data.pop("taxonomy_path", None)
     lock_market_value = data.pop("lock_market_value", None)
+    variety_candidates = data.pop("variety_candidates", None)
     prev_market_value_unit = item.market_value_unit
     provenance = dict(item.specs_provenance or {})
     card_updates = {f: data.pop(f) for f in CARD_ATTRIBUTE_FIELDS if f in data}
@@ -1345,10 +1494,18 @@ def update_item(request, item_id: UUID, payload: ItemPatch):
             continue
         setattr(item, field, value)
         if field in SPEC_FIELDS:
-            if value not in (None, "", {}):
-                provenance[field] = "USER"
+            if value not in (None, "", {}, False) or (field == "is_key_date" and value is False):
+                # Empty false key-date clears USER lock only when explicitly null-cleared elsewhere
+                if value not in (None, "", {}):
+                    provenance[field] = "USER"
+                else:
+                    provenance.pop(field, None)
             else:
                 provenance.pop(field, None)
+    if variety_candidates is not None:
+        attrs = dict(item.attributes or {})
+        attrs["variety_candidates"] = variety_candidates
+        item.attributes = attrs
     if card_updates:
         _apply_card_fields(item, card_updates, provenance=provenance)
     if lock_market_value is True:

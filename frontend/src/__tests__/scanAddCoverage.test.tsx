@@ -156,6 +156,12 @@ describe("ScanAddPage full coverage", () => {
         grading_service: "NONE",
         cert_number: "",
         grade: "",
+        mint_mark: "D",
+        mintage: 20522000,
+        is_key_date: false,
+        composition: "90% Silver, 10% Copper",
+        diameter_mm: "38.10",
+        variety_candidates: [{ title: "VAM-1", ref_key: "us_morgan_1921_vam1" }],
       },
     } as unknown as apiModule.VisionIdentifyResponse);
 
@@ -308,6 +314,22 @@ describe("ScanAddPage full coverage", () => {
 
     await waitFor(() => expect(autoCrop.harmonizeCropPair).toHaveBeenCalled());
     await waitFor(() => expect(apiModule.api.identifyImages).toHaveBeenCalled());
+
+    // Enriched reference specs panel (mint mark / mintage / key date / composition / diameter)
+    expect(await screen.findByText(/Enriched reference specs/i)).toBeInTheDocument();
+    fireEvent.change(screen.getByDisplayValue("D"), { target: { value: "S" } });
+    fireEvent.change(screen.getByDisplayValue("20522000"), { target: { value: "100000" } });
+    fireEvent.click(screen.getByRole("checkbox", { name: /key date/i }));
+    fireEvent.change(screen.getByDisplayValue(/90% Silver/), {
+      target: { value: "90% Ag" },
+    });
+    fireEvent.change(screen.getByDisplayValue("38.10"), { target: { value: "38.1" } });
+    expect(screen.getByText(/Variety candidates/i)).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText(/Category/i), { target: { value: "PAPER" } });
+    const frLabel = await screen.findByText(/Friedberg #/i);
+    const frInput = frLabel.parentElement?.querySelector("input");
+    expect(frInput).toBeTruthy();
+    fireEvent.change(frInput!, { target: { value: "Fr. 1600" } });
 
     // Upload a 3rd photo (re-harmonizes existing OBVERSE+REVERSE pair so b.preview is revoked on line 430)
     // AND pick a non-image file (line 310)

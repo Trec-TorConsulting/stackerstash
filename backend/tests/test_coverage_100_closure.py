@@ -724,7 +724,8 @@ def test_ocr_emerging_and_flipper_category():
     hints = parse_ocr_numismatic_hints("ONE DIME UNITED STATES 1776 2026 LIBERTY")
     assert hints.get("series") == "Emerging Liberty"
     flip = parse_ocr_numismatic_hints("2x2 COIN FLIP HOLDER")
-    assert flip.get("category") == "FLIPPER"
+    # Packaging 2x2 flips are treated as coin-in-holder intake (FLIPPER remapped at normalize).
+    assert flip.get("category") == "COIN"
 
 
 def test_vision_precious_metal_card_units():

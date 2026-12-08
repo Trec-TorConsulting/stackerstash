@@ -1,0 +1,841 @@
+[
+  {
+    "ref_key": "us_variety_lincoln_1955_ddo",
+    "item_kind": "VARIETY",
+    "title": "1955 Doubled Die Obverse Lincoln Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1955,
+    "year_end": 1955,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 24000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {
+      "FS": "FS-101",
+      "CONECA": "DDO-001",
+      "PCGS": "2825"
+    },
+    "keywords": [
+      "1955 DOUBLED DIE OBVERSE LINCOLN CENT",
+      "1955 LINCOLN WHEAT CENT"
+    ],
+    "secondary_keywords": [
+      "VARIETY",
+      "ERROR"
+    ],
+    "extra_specs": {
+      "parent_ref_key": "us_lincoln_1955",
+      "diagnostics": [
+        "Strong spread on LIBERTY, IN GOD WE TRUST, and the date, all in the same direction.",
+        "Not machine doubling: the secondary letters are raised and rounded, not a flat shelf."
+      ],
+      "error_type": "doubled_die_obverse",
+      "mintage_is_estimate": true,
+      "mintage_note": "About 20,000 to 24,000 pieces are the usual estimate. They are included in the 1955 Philadelphia business-strike total.",
+      "key_tier": "KEY_DATE"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_variety_lincoln_1972_ddo",
+    "item_kind": "VARIETY",
+    "title": "1972 Doubled Die Obverse Lincoln Cent",
+    "country": "United States",
+    "series": "Lincoln Memorial Cent",
+    "denomination": "1 Cent",
+    "year_start": 1972,
+    "year_end": 1972,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 250000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {
+      "FS": "FS-101",
+      "CONECA": "1-O-I"
+    },
+    "keywords": [
+      "1972 DOUBLED DIE OBVERSE LINCOLN CENT",
+      "1972 LINCOLN MEMORIAL CENT"
+    ],
+    "secondary_keywords": [
+      "VARIETY",
+      "ERROR"
+    ],
+    "extra_specs": {
+      "parent_ref_key": "us_lincoln_1972",
+      "diagnostics": [
+        "The strong FS-101 doubling shows a wide spread on LIBERTY and IN GOD WE TRUST.",
+        "Lesser 1972 doubled dies (FS-102, FS-103, and others) exist and are much less dramatic."
+      ],
+      "error_type": "doubled_die_obverse",
+      "mintage_is_estimate": true,
+      "key_tier": "KEY_DATE"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_variety_lincoln_1960_small_date",
+    "item_kind": "VARIETY",
+    "title": "1960 Small Date Lincoln Memorial Cent",
+    "country": "United States",
+    "series": "Lincoln Memorial Cent",
+    "denomination": "1 Cent",
+    "year_start": 1960,
+    "year_end": 1960,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {
+      "variety": "Small Date"
+    },
+    "keywords": [
+      "1960 SMALL DATE LINCOLN MEMORIAL CENT",
+      "1960 LINCOLN MEMORIAL CENT"
+    ],
+    "secondary_keywords": [
+      "VARIETY",
+      "ERROR"
+    ],
+    "extra_specs": {
+      "parent_ref_key": "us_lincoln_1960",
+      "diagnostics": [
+        "Small Date has a delicate date. The 6 has a shorter tail than the Large Date.",
+        "The Mint did not publish a small-date versus large-date split."
+      ],
+      "error_type": "date_size",
+      "mintage_note": "No official mintage. The small date is the scarcer 1960 Philadelphia variety.",
+      "key_tier": "KEY_DATE"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_variety_lincoln_1960_d_small_date",
+    "item_kind": "VARIETY",
+    "title": "1960-D Small Date Lincoln Memorial Cent",
+    "country": "United States",
+    "series": "Lincoln Memorial Cent",
+    "denomination": "1 Cent",
+    "year_start": 1960,
+    "year_end": 1960,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {
+      "variety": "Small Date"
+    },
+    "keywords": [
+      "1960-D SMALL DATE LINCOLN MEMORIAL CENT",
+      "1960-D 1960-D SMALL DATE LINCOLN MEMORIAL CENT",
+      "1960 D 1960-D SMALL DATE LINCOLN MEMORIAL CENT",
+      "1960-D LINCOLN MEMORIAL CENT",
+      "1960 D LINCOLN MEMORIAL CENT"
+    ],
+    "secondary_keywords": [
+      "VARIETY",
+      "ERROR"
+    ],
+    "extra_specs": {
+      "parent_ref_key": "us_lincoln_1960_d",
+      "diagnostics": [
+        "Same small-date diagnostics as the Philadelphia coin, with a D mint mark.",
+        "More available than the 1960 Philadelphia small date."
+      ],
+      "error_type": "date_size",
+      "key_tier": "SEMI_KEY"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_variety_lincoln_1970_s_small_date",
+    "item_kind": "VARIETY",
+    "title": "1970-S Small Date Lincoln Memorial Cent",
+    "country": "United States",
+    "series": "Lincoln Memorial Cent",
+    "denomination": "1 Cent",
+    "year_start": 1970,
+    "year_end": 1970,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {
+      "variety": "Small Date"
+    },
+    "keywords": [
+      "1970-S SMALL DATE LINCOLN MEMORIAL CENT",
+      "1970-S 1970-S SMALL DATE LINCOLN MEMORIAL CENT",
+      "1970 S 1970-S SMALL DATE LINCOLN MEMORIAL CENT",
+      "1970-S LINCOLN MEMORIAL CENT",
+      "1970 S LINCOLN MEMORIAL CENT"
+    ],
+    "secondary_keywords": [
+      "VARIETY",
+      "ERROR"
+    ],
+    "extra_specs": {
+      "parent_ref_key": "us_lincoln_1970_s",
+      "diagnostics": [
+        "Small Date sits level, and the top of the 7 lines up with the 9 and 0.",
+        "Large Date sits lower, and the 7 has a longer crossbar.",
+        "This is the business-strike small date, the scarce 1970-S variety."
+      ],
+      "error_type": "date_size",
+      "mintage_note": "The Mint did not publish a small-date split of the 1970-S cent.",
+      "key_tier": "KEY_DATE"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_variety_buffalo_1937_d_three_leg",
+    "item_kind": "VARIETY",
+    "title": "1937-D Three-Legged Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1937,
+    "year_end": 1937,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 20000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {
+      "FS": "FS-901",
+      "PCGS": "3982"
+    },
+    "keywords": [
+      "1937-D THREE-LEGGED BUFFALO NICKEL",
+      "1937-D 1937-D THREE-LEGGED BUFFALO NICKEL",
+      "1937 D 1937-D THREE-LEGGED BUFFALO NICKEL",
+      "1937-D BUFFALO NICKEL",
+      "1937 D BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "VARIETY",
+      "ERROR"
+    ],
+    "extra_specs": {
+      "parent_ref_key": "us_buffalo_1937_d",
+      "diagnostics": [
+        "The foreleg is missing because the die was over-polished. The hind leg is weak but present.",
+        "Must be a genuine 1937-D. A removed leg on a normal coin leaves a scar or a tooled field."
+      ],
+      "error_type": "die_abrasion",
+      "mintage_is_estimate": true,
+      "mintage_note": "No official split. Often estimated around 20,000. Included in the 17,826,000 1937-D total.",
+      "key_tier": "KEY_DATE"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_variety_morgan_1878_8tf",
+    "item_kind": "VARIETY",
+    "title": "1878 8 Tailfeathers Morgan Dollar",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1878,
+    "year_end": 1878,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 750000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "VAM": "8TF",
+      "PCGS": "7072"
+    },
+    "keywords": [
+      "1878 8 TAILFEATHERS MORGAN DOLLAR",
+      "1878 MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "VARIETY",
+      "ERROR"
+    ],
+    "extra_specs": {
+      "parent_ref_key": "us_morgan_1878",
+      "diagnostics": [
+        "The eagle has eight tail feathers. Later 1878 dies show seven, or a 7/8 tailfeather overlay.",
+        "Representative 8TF VAMs include the VAM-9 and VAM-14 family. This row is the major reverse type, not one VAM."
+      ],
+      "error_type": "major_design_variety",
+      "vam": "8TF family (VAM-9, VAM-14, and others)",
+      "mintage_is_estimate": true,
+      "mintage_note": "Traditional catalog split of about 750,000. The parent row holds the combined 10,508,800 Philadelphia total.",
+      "key_tier": "KEY_DATE"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_variety_lincoln_1922_plain",
+    "item_kind": "VARIETY",
+    "title": "1922 No D Lincoln Cent (Plain)",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1922,
+    "year_end": 1922,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {
+      "FS": "FS-401",
+      "PCGS": "3285",
+      "die_pair": "2"
+    },
+    "keywords": [
+      "1922 NO D LINCOLN CENT (PLAIN)",
+      "1922 LINCOLN WHEAT CENT"
+    ],
+    "secondary_keywords": [
+      "VARIETY",
+      "ERROR"
+    ],
+    "extra_specs": {
+      "parent_ref_key": "us_lincoln_1922_d",
+      "diagnostics": [
+        "Strong reverse (Die Pair 2) shows sharp wheat lines and no D. That is the scarce plain cent.",
+        "Weak-reverse pairs are often a worn or grease-filled D and are worth much less.",
+        "There is no 1922 Philadelphia cent. A missing mint mark is a Denver die variety, not a removed mark."
+      ],
+      "error_type": "missing_mintmark",
+      "mintage_note": "No separate Mint figure. The host 1922-D mintage is 7,160,000.",
+      "key_tier": "KEY_DATE"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_variety_lincoln_1943_copper",
+    "item_kind": "VARIETY",
+    "title": "1943 Copper Lincoln Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1943,
+    "year_end": 1943,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 20,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {
+      "error": "off-metal bronze"
+    },
+    "keywords": [
+      "1943 COPPER LINCOLN CENT",
+      "1943 LINCOLN WHEAT CENT"
+    ],
+    "secondary_keywords": [
+      "VARIETY",
+      "ERROR"
+    ],
+    "extra_specs": {
+      "parent_ref_key": "us_lincoln_1943",
+      "diagnostics": [
+        "Non-magnetic. Weight near 3.11 g, not the 2.70 g steel cent.",
+        "The date style must match 1943. Altered 1948 cents are the usual fake."
+      ],
+      "error_type": "off_metal",
+      "mintage_meaning": "approximate known genuine population, not a Mint production figure",
+      "mintage_is_estimate": true,
+      "key_tier": "KEY_DATE"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_variety_lincoln_1943_d_copper",
+    "item_kind": "VARIETY",
+    "title": "1943-D Copper Lincoln Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1943,
+    "year_end": 1943,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 1,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {
+      "error": "off-metal bronze"
+    },
+    "keywords": [
+      "1943-D COPPER LINCOLN CENT",
+      "1943-D 1943-D COPPER LINCOLN CENT",
+      "1943 D 1943-D COPPER LINCOLN CENT",
+      "1943-D LINCOLN WHEAT CENT",
+      "1943 D LINCOLN WHEAT CENT"
+    ],
+    "secondary_keywords": [
+      "VARIETY",
+      "ERROR"
+    ],
+    "extra_specs": {
+      "parent_ref_key": "us_lincoln_1943_d",
+      "diagnostics": [
+        "Non-magnetic Denver off-metal cent. A genuine D mint mark must remain.",
+        "Weight near 3.11 g. Extremely few genuine examples are known."
+      ],
+      "error_type": "off_metal",
+      "mintage_meaning": "approximate known genuine population",
+      "mintage_is_estimate": true,
+      "key_tier": "KEY_DATE"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_variety_lincoln_1943_s_copper",
+    "item_kind": "VARIETY",
+    "title": "1943-S Copper Lincoln Cent",
+    "country": "United States",
+    "series": "Lincoln Wheat Cent",
+    "denomination": "1 Cent",
+    "year_start": 1943,
+    "year_end": 1943,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 5,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {
+      "error": "off-metal bronze"
+    },
+    "keywords": [
+      "1943-S COPPER LINCOLN CENT",
+      "1943-S 1943-S COPPER LINCOLN CENT",
+      "1943 S 1943-S COPPER LINCOLN CENT",
+      "1943-S LINCOLN WHEAT CENT",
+      "1943 S LINCOLN WHEAT CENT"
+    ],
+    "secondary_keywords": [
+      "VARIETY",
+      "ERROR"
+    ],
+    "extra_specs": {
+      "parent_ref_key": "us_lincoln_1943_s",
+      "diagnostics": [
+        "Non-magnetic San Francisco off-metal cent with a genuine S mint mark.",
+        "Weight near 3.11 g. A handful of genuine pieces are known."
+      ],
+      "error_type": "off_metal",
+      "mintage_meaning": "approximate known genuine population",
+      "mintage_is_estimate": true,
+      "key_tier": "KEY_DATE"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "19.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_variety_mercury_1942_1",
+    "item_kind": "VARIETY",
+    "title": "1942/1 Mercury Dime Overdate",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1942,
+    "year_end": 1942,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {
+      "overdate": "1942/1"
+    },
+    "keywords": [
+      "1942/1 MERCURY DIME OVERDATE",
+      "1942 1942/1 MERCURY DIME OVERDATE",
+      "1942 MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "VARIETY",
+      "ERROR"
+    ],
+    "extra_specs": {
+      "parent_ref_key": "us_mercury_1942",
+      "diagnostics": [
+        "A 1 shows under the 2 of the date. The underlying digit is visible at the front of the 2.",
+        "Philadelphia issue, no mint mark. The Denver overdate is a different row."
+      ],
+      "error_type": "overdate",
+      "fs_note": "Cataloged as the 1942/1 overdate.",
+      "key_tier": "KEY_DATE"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_variety_mercury_1942_1_d",
+    "item_kind": "VARIETY",
+    "title": "1942/1-D Mercury Dime Overdate",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1942,
+    "year_end": 1942,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {
+      "overdate": "1942/1-D"
+    },
+    "keywords": [
+      "1942/1-D MERCURY DIME OVERDATE",
+      "1942-D 1942/1-D MERCURY DIME OVERDATE",
+      "1942 D 1942/1-D MERCURY DIME OVERDATE",
+      "1942-D MERCURY DIME",
+      "1942 D MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "VARIETY",
+      "ERROR"
+    ],
+    "extra_specs": {
+      "parent_ref_key": "us_mercury_1942_d",
+      "diagnostics": [
+        "Same 1942/1 overdate with a D mint mark on the reverse.",
+        "Check that the D is genuine and that the 1 is under the 2, not damage."
+      ],
+      "error_type": "overdate",
+      "key_tier": "KEY_DATE"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_variety_buffalo_1938_d_over_s",
+    "item_kind": "VARIETY",
+    "title": "1938-D/S Buffalo Nickel",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1938,
+    "year_end": 1938,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "overmintmark": "D/S"
+    },
+    "keywords": [
+      "1938-D/S BUFFALO NICKEL",
+      "1938-D 1938-D/S BUFFALO NICKEL",
+      "1938 D 1938-D/S BUFFALO NICKEL",
+      "1938-D BUFFALO NICKEL",
+      "1938 D BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "VARIETY",
+      "ERROR"
+    ],
+    "extra_specs": {
+      "parent_ref_key": "us_buffalo_1938_d",
+      "diagnostics": [
+        "An S shows under the D mint mark.",
+        "1938 Buffalo nickels were struck only at Denver, so a plain S Buffalo nickel is not a normal issue."
+      ],
+      "error_type": "overmintmark",
+      "key_tier": "KEY_DATE"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_variety_buffalo_1918_7_d",
+    "item_kind": "VARIETY",
+    "title": "1918/7-D Buffalo Nickel Overdate",
+    "country": "United States",
+    "series": "Buffalo Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1918,
+    "year_end": 1918,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {
+      "overdate": "1918/7-D"
+    },
+    "keywords": [
+      "1918/7-D BUFFALO NICKEL OVERDATE",
+      "1918-D 1918/7-D BUFFALO NICKEL OVERDATE",
+      "1918 D 1918/7-D BUFFALO NICKEL OVERDATE",
+      "1918-D BUFFALO NICKEL",
+      "1918 D BUFFALO NICKEL"
+    ],
+    "secondary_keywords": [
+      "VARIETY",
+      "ERROR"
+    ],
+    "extra_specs": {
+      "parent_ref_key": "us_buffalo_1918_d",
+      "diagnostics": [
+        "A 7 shows under the 8 of the date, with the D mint mark.",
+        "The overdate is included in the 8,362,000 1918-D mintage."
+      ],
+      "error_type": "overdate",
+      "key_tier": "KEY_DATE"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NICKEL",
+    "purity": "0.000000",
+    "weight_value": "0.160750",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_variety_slq_1918_7_s",
+    "item_kind": "VARIETY",
+    "title": "1918/7-S Standing Liberty Quarter Overdate",
+    "country": "United States",
+    "series": "Standing Liberty Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1918,
+    "year_end": 1918,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {
+      "overdate": "1918/7-S"
+    },
+    "keywords": [
+      "1918/7-S STANDING LIBERTY QUARTER OVERDATE",
+      "1918-S 1918/7-S STANDING LIBERTY QUARTER OVERDATE",
+      "1918 S 1918/7-S STANDING LIBERTY QUARTER OVERDATE",
+      "1918-S STANDING LIBERTY QUARTER",
+      "1918 S STANDING LIBERTY QUARTER"
+    ],
+    "secondary_keywords": [
+      "VARIETY",
+      "ERROR"
+    ],
+    "extra_specs": {
+      "parent_ref_key": "us_slq_1918_s",
+      "diagnostics": [
+        "A 7 shows under the final 8 of the date. The S mint mark is on the obverse.",
+        "Included in the 11,072,000 1918-S mintage. Full Head examples are a strike designation on top of the overdate."
+      ],
+      "error_type": "overdate",
+      "key_tier": "KEY_DATE"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  }
+]

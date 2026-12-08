@@ -1,0 +1,2611 @@
+[
+  {
+    "ref_key": "us_walking_1916",
+    "item_kind": "COIN",
+    "title": "1916 Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1916,
+    "year_end": 1916,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 608000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1916 WALKING LIBERTY",
+      "1916 HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {
+      "key_tier": "KEY_DATE"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1916_d",
+    "item_kind": "COIN",
+    "title": "1916-D Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1916,
+    "year_end": 1916,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 1014400,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1916-D WALKING LIBERTY",
+      "1916 D WALKING LIBERTY",
+      "1916-D HALF DOLLAR",
+      "1916 D HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1916_s",
+    "item_kind": "COIN",
+    "title": "1916-S Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1916,
+    "year_end": 1916,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 508000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1916-S WALKING LIBERTY",
+      "1916 S WALKING LIBERTY",
+      "1916-S HALF DOLLAR",
+      "1916 S HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {
+      "key_tier": "KEY_DATE",
+      "counterfeit_target": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1917",
+    "item_kind": "COIN",
+    "title": "1917 Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1917,
+    "year_end": 1917,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 12292000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1917 WALKING LIBERTY",
+      "1917 HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {
+      "mintmark_location": "Philadelphia coins have no mint mark. 1917 branch-mint coins exist with the mark on the obverse and, later, on the reverse."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1917_d_obverse",
+    "item_kind": "COIN",
+    "title": "1917-D Obverse Mint Mark Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1917,
+    "year_end": 1917,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 765400,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1917-D WALKING LIBERTY",
+      "1917 D WALKING LIBERTY",
+      "1917-D HALF DOLLAR",
+      "1917 D HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1917_s_obverse",
+    "item_kind": "COIN",
+    "title": "1917-S Obverse Mint Mark Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1917,
+    "year_end": 1917,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 952000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1917-S WALKING LIBERTY",
+      "1917 S WALKING LIBERTY",
+      "1917-S HALF DOLLAR",
+      "1917 S HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1917_d_reverse",
+    "item_kind": "COIN",
+    "title": "1917-D Reverse Mint Mark Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1917,
+    "year_end": 1917,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 1940000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1917-D WALKING LIBERTY",
+      "1917 D WALKING LIBERTY",
+      "1917-D HALF DOLLAR",
+      "1917 D HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1917_s_reverse",
+    "item_kind": "COIN",
+    "title": "1917-S Reverse Mint Mark Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1917,
+    "year_end": 1917,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 5554000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1917-S WALKING LIBERTY",
+      "1917 S WALKING LIBERTY",
+      "1917-S HALF DOLLAR",
+      "1917 S HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1918",
+    "item_kind": "COIN",
+    "title": "1918 Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1918,
+    "year_end": 1918,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 6634000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1918 WALKING LIBERTY",
+      "1918 HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1918_d",
+    "item_kind": "COIN",
+    "title": "1918-D Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1918,
+    "year_end": 1918,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 3853040,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1918-D WALKING LIBERTY",
+      "1918 D WALKING LIBERTY",
+      "1918-D HALF DOLLAR",
+      "1918 D HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1918_s",
+    "item_kind": "COIN",
+    "title": "1918-S Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1918,
+    "year_end": 1918,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 10282000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1918-S WALKING LIBERTY",
+      "1918 S WALKING LIBERTY",
+      "1918-S HALF DOLLAR",
+      "1918 S HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1919",
+    "item_kind": "COIN",
+    "title": "1919 Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1919,
+    "year_end": 1919,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 962000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1919 WALKING LIBERTY",
+      "1919 HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1919_d",
+    "item_kind": "COIN",
+    "title": "1919-D Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1919,
+    "year_end": 1919,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 1165000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1919-D WALKING LIBERTY",
+      "1919 D WALKING LIBERTY",
+      "1919-D HALF DOLLAR",
+      "1919 D HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1919_s",
+    "item_kind": "COIN",
+    "title": "1919-S Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1919,
+    "year_end": 1919,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 1552000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1919-S WALKING LIBERTY",
+      "1919 S WALKING LIBERTY",
+      "1919-S HALF DOLLAR",
+      "1919 S HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1920",
+    "item_kind": "COIN",
+    "title": "1920 Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1920,
+    "year_end": 1920,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 6372000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1920 WALKING LIBERTY",
+      "1920 HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1920_d",
+    "item_kind": "COIN",
+    "title": "1920-D Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1920,
+    "year_end": 1920,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 1551000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1920-D WALKING LIBERTY",
+      "1920 D WALKING LIBERTY",
+      "1920-D HALF DOLLAR",
+      "1920 D HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1920_s",
+    "item_kind": "COIN",
+    "title": "1920-S Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1920,
+    "year_end": 1920,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 4624000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1920-S WALKING LIBERTY",
+      "1920 S WALKING LIBERTY",
+      "1920-S HALF DOLLAR",
+      "1920 S HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1921",
+    "item_kind": "COIN",
+    "title": "1921 Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1921,
+    "year_end": 1921,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 246000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1921 WALKING LIBERTY",
+      "1921 HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {
+      "key_tier": "KEY_DATE"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1921_d",
+    "item_kind": "COIN",
+    "title": "1921-D Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1921,
+    "year_end": 1921,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 208000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1921-D WALKING LIBERTY",
+      "1921 D WALKING LIBERTY",
+      "1921-D HALF DOLLAR",
+      "1921 D HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {
+      "key_tier": "KEY_DATE",
+      "counterfeit_target": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1921_s",
+    "item_kind": "COIN",
+    "title": "1921-S Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1921,
+    "year_end": 1921,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 548000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1921-S WALKING LIBERTY",
+      "1921 S WALKING LIBERTY",
+      "1921-S HALF DOLLAR",
+      "1921 S HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {
+      "key_tier": "KEY_DATE"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1923_s",
+    "item_kind": "COIN",
+    "title": "1923-S Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1923,
+    "year_end": 1923,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 2178000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1923-S WALKING LIBERTY",
+      "1923 S WALKING LIBERTY",
+      "1923-S HALF DOLLAR",
+      "1923 S HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1927_s",
+    "item_kind": "COIN",
+    "title": "1927-S Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1927,
+    "year_end": 1927,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 2392000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1927-S WALKING LIBERTY",
+      "1927 S WALKING LIBERTY",
+      "1927-S HALF DOLLAR",
+      "1927 S HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1928_s",
+    "item_kind": "COIN",
+    "title": "1928-S Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1928,
+    "year_end": 1928,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 1940000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1928-S WALKING LIBERTY",
+      "1928 S WALKING LIBERTY",
+      "1928-S HALF DOLLAR",
+      "1928 S HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1929_d",
+    "item_kind": "COIN",
+    "title": "1929-D Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1929,
+    "year_end": 1929,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 1001200,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1929-D WALKING LIBERTY",
+      "1929 D WALKING LIBERTY",
+      "1929-D HALF DOLLAR",
+      "1929 D HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1929_s",
+    "item_kind": "COIN",
+    "title": "1929-S Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1929,
+    "year_end": 1929,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 1902000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1929-S WALKING LIBERTY",
+      "1929 S WALKING LIBERTY",
+      "1929-S HALF DOLLAR",
+      "1929 S HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1933_s",
+    "item_kind": "COIN",
+    "title": "1933-S Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1933,
+    "year_end": 1933,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 1786000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1933-S WALKING LIBERTY",
+      "1933 S WALKING LIBERTY",
+      "1933-S HALF DOLLAR",
+      "1933 S HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1934",
+    "item_kind": "COIN",
+    "title": "1934 Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1934,
+    "year_end": 1934,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 6964000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1934 WALKING LIBERTY",
+      "1934 HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1934_d",
+    "item_kind": "COIN",
+    "title": "1934-D Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1934,
+    "year_end": 1934,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 2361400,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1934-D WALKING LIBERTY",
+      "1934 D WALKING LIBERTY",
+      "1934-D HALF DOLLAR",
+      "1934 D HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1934_s",
+    "item_kind": "COIN",
+    "title": "1934-S Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1934,
+    "year_end": 1934,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 3652000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1934-S WALKING LIBERTY",
+      "1934 S WALKING LIBERTY",
+      "1934-S HALF DOLLAR",
+      "1934 S HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1935",
+    "item_kind": "COIN",
+    "title": "1935 Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1935,
+    "year_end": 1935,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 9162000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1935 WALKING LIBERTY",
+      "1935 HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1935_d",
+    "item_kind": "COIN",
+    "title": "1935-D Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1935,
+    "year_end": 1935,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 3003800,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1935-D WALKING LIBERTY",
+      "1935 D WALKING LIBERTY",
+      "1935-D HALF DOLLAR",
+      "1935 D HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1935_s",
+    "item_kind": "COIN",
+    "title": "1935-S Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1935,
+    "year_end": 1935,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 3854000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1935-S WALKING LIBERTY",
+      "1935 S WALKING LIBERTY",
+      "1935-S HALF DOLLAR",
+      "1935 S HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1936",
+    "item_kind": "COIN",
+    "title": "1936 Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1936,
+    "year_end": 1936,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 12614000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1936 WALKING LIBERTY",
+      "1936 HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {
+      "proof_mintage": 3901
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1936_d",
+    "item_kind": "COIN",
+    "title": "1936-D Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1936,
+    "year_end": 1936,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 4252400,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1936-D WALKING LIBERTY",
+      "1936 D WALKING LIBERTY",
+      "1936-D HALF DOLLAR",
+      "1936 D HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1936_s",
+    "item_kind": "COIN",
+    "title": "1936-S Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1936,
+    "year_end": 1936,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 3884000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1936-S WALKING LIBERTY",
+      "1936 S WALKING LIBERTY",
+      "1936-S HALF DOLLAR",
+      "1936 S HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1937",
+    "item_kind": "COIN",
+    "title": "1937 Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1937,
+    "year_end": 1937,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 9522000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1937 WALKING LIBERTY",
+      "1937 HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {
+      "proof_mintage": 5728
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1937_d",
+    "item_kind": "COIN",
+    "title": "1937-D Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1937,
+    "year_end": 1937,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 1676000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1937-D WALKING LIBERTY",
+      "1937 D WALKING LIBERTY",
+      "1937-D HALF DOLLAR",
+      "1937 D HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1937_s",
+    "item_kind": "COIN",
+    "title": "1937-S Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1937,
+    "year_end": 1937,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 2090000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1937-S WALKING LIBERTY",
+      "1937 S WALKING LIBERTY",
+      "1937-S HALF DOLLAR",
+      "1937 S HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1938",
+    "item_kind": "COIN",
+    "title": "1938 Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1938,
+    "year_end": 1938,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 4110000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1938 WALKING LIBERTY",
+      "1938 HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {
+      "proof_mintage": 8152
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1938_d",
+    "item_kind": "COIN",
+    "title": "1938-D Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1938,
+    "year_end": 1938,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 491600,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1938-D WALKING LIBERTY",
+      "1938 D WALKING LIBERTY",
+      "1938-D HALF DOLLAR",
+      "1938 D HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {
+      "key_tier": "KEY_DATE",
+      "counterfeit_target": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1939",
+    "item_kind": "COIN",
+    "title": "1939 Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1939,
+    "year_end": 1939,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 6812000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1939 WALKING LIBERTY",
+      "1939 HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {
+      "proof_mintage": 8808
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1939_d",
+    "item_kind": "COIN",
+    "title": "1939-D Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1939,
+    "year_end": 1939,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 4267800,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1939-D WALKING LIBERTY",
+      "1939 D WALKING LIBERTY",
+      "1939-D HALF DOLLAR",
+      "1939 D HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1939_s",
+    "item_kind": "COIN",
+    "title": "1939-S Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1939,
+    "year_end": 1939,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 2552000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1939-S WALKING LIBERTY",
+      "1939 S WALKING LIBERTY",
+      "1939-S HALF DOLLAR",
+      "1939 S HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1940",
+    "item_kind": "COIN",
+    "title": "1940 Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1940,
+    "year_end": 1940,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 9156000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1940 WALKING LIBERTY",
+      "1940 HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {
+      "proof_mintage": 11279
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1940_s",
+    "item_kind": "COIN",
+    "title": "1940-S Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1940,
+    "year_end": 1940,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 4550000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1940-S WALKING LIBERTY",
+      "1940 S WALKING LIBERTY",
+      "1940-S HALF DOLLAR",
+      "1940 S HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1941",
+    "item_kind": "COIN",
+    "title": "1941 Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1941,
+    "year_end": 1941,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 24192000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1941 WALKING LIBERTY",
+      "1941 HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {
+      "proof_mintage": 15412
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1941_d",
+    "item_kind": "COIN",
+    "title": "1941-D Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1941,
+    "year_end": 1941,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 11248400,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1941-D WALKING LIBERTY",
+      "1941 D WALKING LIBERTY",
+      "1941-D HALF DOLLAR",
+      "1941 D HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1941_s",
+    "item_kind": "COIN",
+    "title": "1941-S Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1941,
+    "year_end": 1941,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 8098000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1941-S WALKING LIBERTY",
+      "1941 S WALKING LIBERTY",
+      "1941-S HALF DOLLAR",
+      "1941 S HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1942",
+    "item_kind": "COIN",
+    "title": "1942 Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1942,
+    "year_end": 1942,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 47818000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1942 WALKING LIBERTY",
+      "1942 HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {
+      "proof_mintage": 21120
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1942_d",
+    "item_kind": "COIN",
+    "title": "1942-D Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1942,
+    "year_end": 1942,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 10973800,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1942-D WALKING LIBERTY",
+      "1942 D WALKING LIBERTY",
+      "1942-D HALF DOLLAR",
+      "1942 D HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1942_s",
+    "item_kind": "COIN",
+    "title": "1942-S Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1942,
+    "year_end": 1942,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 12708000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1942-S WALKING LIBERTY",
+      "1942 S WALKING LIBERTY",
+      "1942-S HALF DOLLAR",
+      "1942 S HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1943",
+    "item_kind": "COIN",
+    "title": "1943 Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1943,
+    "year_end": 1943,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 53190000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1943 WALKING LIBERTY",
+      "1943 HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1943_d",
+    "item_kind": "COIN",
+    "title": "1943-D Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1943,
+    "year_end": 1943,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 11346000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1943-D WALKING LIBERTY",
+      "1943 D WALKING LIBERTY",
+      "1943-D HALF DOLLAR",
+      "1943 D HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1943_s",
+    "item_kind": "COIN",
+    "title": "1943-S Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1943,
+    "year_end": 1943,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 13450000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1943-S WALKING LIBERTY",
+      "1943 S WALKING LIBERTY",
+      "1943-S HALF DOLLAR",
+      "1943 S HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1944",
+    "item_kind": "COIN",
+    "title": "1944 Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1944,
+    "year_end": 1944,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 28206000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1944 WALKING LIBERTY",
+      "1944 HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1944_d",
+    "item_kind": "COIN",
+    "title": "1944-D Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1944,
+    "year_end": 1944,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 9769000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1944-D WALKING LIBERTY",
+      "1944 D WALKING LIBERTY",
+      "1944-D HALF DOLLAR",
+      "1944 D HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1944_s",
+    "item_kind": "COIN",
+    "title": "1944-S Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1944,
+    "year_end": 1944,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 8904000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1944-S WALKING LIBERTY",
+      "1944 S WALKING LIBERTY",
+      "1944-S HALF DOLLAR",
+      "1944 S HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1945",
+    "item_kind": "COIN",
+    "title": "1945 Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1945,
+    "year_end": 1945,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 31502000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1945 WALKING LIBERTY",
+      "1945 HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1945_d",
+    "item_kind": "COIN",
+    "title": "1945-D Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1945,
+    "year_end": 1945,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 9966800,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1945-D WALKING LIBERTY",
+      "1945 D WALKING LIBERTY",
+      "1945-D HALF DOLLAR",
+      "1945 D HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1945_s",
+    "item_kind": "COIN",
+    "title": "1945-S Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1945,
+    "year_end": 1945,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 10156000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1945-S WALKING LIBERTY",
+      "1945 S WALKING LIBERTY",
+      "1945-S HALF DOLLAR",
+      "1945 S HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1946",
+    "item_kind": "COIN",
+    "title": "1946 Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1946,
+    "year_end": 1946,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 12118000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1946 WALKING LIBERTY",
+      "1946 HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1946_d",
+    "item_kind": "COIN",
+    "title": "1946-D Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1946,
+    "year_end": 1946,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 2151000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1946-D WALKING LIBERTY",
+      "1946 D WALKING LIBERTY",
+      "1946-D HALF DOLLAR",
+      "1946 D HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1946_s",
+    "item_kind": "COIN",
+    "title": "1946-S Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1946,
+    "year_end": 1946,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 3724000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1946-S WALKING LIBERTY",
+      "1946 S WALKING LIBERTY",
+      "1946-S HALF DOLLAR",
+      "1946 S HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1947",
+    "item_kind": "COIN",
+    "title": "1947 Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1947,
+    "year_end": 1947,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 4094000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1947 WALKING LIBERTY",
+      "1947 HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_walking_1947_d",
+    "item_kind": "COIN",
+    "title": "1947-D Walking Liberty Half Dollar",
+    "country": "United States",
+    "series": "Walking Liberty Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1947,
+    "year_end": 1947,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 3900600,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1947-D WALKING LIBERTY",
+      "1947 D WALKING LIBERTY",
+      "1947-D HALF DOLLAR",
+      "1947 D HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "WALKING LIBERTY HALF"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  }
+]

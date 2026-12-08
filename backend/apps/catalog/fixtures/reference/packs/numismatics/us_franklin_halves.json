@@ -1,0 +1,1443 @@
+[
+  {
+    "ref_key": "us_franklin_1948",
+    "item_kind": "COIN",
+    "title": "1948 Franklin Half Dollar",
+    "country": "United States",
+    "series": "Franklin Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1948,
+    "year_end": 1948,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 3006814,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1948 FRANKLIN",
+      "1948 HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "FRANKLIN HALF",
+      "LIBERTY BELL"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_franklin_1948_d",
+    "item_kind": "COIN",
+    "title": "1948-D Franklin Half Dollar",
+    "country": "United States",
+    "series": "Franklin Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1948,
+    "year_end": 1948,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 4028600,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1948-D FRANKLIN",
+      "1948 D FRANKLIN",
+      "1948-D HALF DOLLAR",
+      "1948 D HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "FRANKLIN HALF",
+      "LIBERTY BELL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_franklin_1949",
+    "item_kind": "COIN",
+    "title": "1949 Franklin Half Dollar",
+    "country": "United States",
+    "series": "Franklin Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1949,
+    "year_end": 1949,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 5614000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1949 FRANKLIN",
+      "1949 HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "FRANKLIN HALF",
+      "LIBERTY BELL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_franklin_1949_d",
+    "item_kind": "COIN",
+    "title": "1949-D Franklin Half Dollar",
+    "country": "United States",
+    "series": "Franklin Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1949,
+    "year_end": 1949,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 4120600,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1949-D FRANKLIN",
+      "1949 D FRANKLIN",
+      "1949-D HALF DOLLAR",
+      "1949 D HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "FRANKLIN HALF",
+      "LIBERTY BELL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_franklin_1949_s",
+    "item_kind": "COIN",
+    "title": "1949-S Franklin Half Dollar",
+    "country": "United States",
+    "series": "Franklin Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1949,
+    "year_end": 1949,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 3744000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1949-S FRANKLIN",
+      "1949 S FRANKLIN",
+      "1949-S HALF DOLLAR",
+      "1949 S HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "FRANKLIN HALF",
+      "LIBERTY BELL"
+    ],
+    "extra_specs": {
+      "key_tier": "KEY_DATE",
+      "key_reason": "Series key. Lowest San Francisco mintage and the toughest Franklin in Mint State."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_franklin_1950",
+    "item_kind": "COIN",
+    "title": "1950 Franklin Half Dollar",
+    "country": "United States",
+    "series": "Franklin Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1950,
+    "year_end": 1950,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 7742123,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1950 FRANKLIN",
+      "1950 HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "FRANKLIN HALF",
+      "LIBERTY BELL"
+    ],
+    "extra_specs": {
+      "proof_mintage": 51386
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_franklin_1950_d",
+    "item_kind": "COIN",
+    "title": "1950-D Franklin Half Dollar",
+    "country": "United States",
+    "series": "Franklin Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1950,
+    "year_end": 1950,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 8031600,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1950-D FRANKLIN",
+      "1950 D FRANKLIN",
+      "1950-D HALF DOLLAR",
+      "1950 D HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "FRANKLIN HALF",
+      "LIBERTY BELL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_franklin_1951",
+    "item_kind": "COIN",
+    "title": "1951 Franklin Half Dollar",
+    "country": "United States",
+    "series": "Franklin Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1951,
+    "year_end": 1951,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 16802102,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1951 FRANKLIN",
+      "1951 HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "FRANKLIN HALF",
+      "LIBERTY BELL"
+    ],
+    "extra_specs": {
+      "proof_mintage": 57500
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_franklin_1951_d",
+    "item_kind": "COIN",
+    "title": "1951-D Franklin Half Dollar",
+    "country": "United States",
+    "series": "Franklin Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1951,
+    "year_end": 1951,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 9475200,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1951-D FRANKLIN",
+      "1951 D FRANKLIN",
+      "1951-D HALF DOLLAR",
+      "1951 D HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "FRANKLIN HALF",
+      "LIBERTY BELL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_franklin_1951_s",
+    "item_kind": "COIN",
+    "title": "1951-S Franklin Half Dollar",
+    "country": "United States",
+    "series": "Franklin Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1951,
+    "year_end": 1951,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 13696000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1951-S FRANKLIN",
+      "1951 S FRANKLIN",
+      "1951-S HALF DOLLAR",
+      "1951 S HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "FRANKLIN HALF",
+      "LIBERTY BELL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_franklin_1952",
+    "item_kind": "COIN",
+    "title": "1952 Franklin Half Dollar",
+    "country": "United States",
+    "series": "Franklin Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1952,
+    "year_end": 1952,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 21192093,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1952 FRANKLIN",
+      "1952 HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "FRANKLIN HALF",
+      "LIBERTY BELL"
+    ],
+    "extra_specs": {
+      "proof_mintage": 81980
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_franklin_1952_d",
+    "item_kind": "COIN",
+    "title": "1952-D Franklin Half Dollar",
+    "country": "United States",
+    "series": "Franklin Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1952,
+    "year_end": 1952,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 25395600,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1952-D FRANKLIN",
+      "1952 D FRANKLIN",
+      "1952-D HALF DOLLAR",
+      "1952 D HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "FRANKLIN HALF",
+      "LIBERTY BELL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_franklin_1952_s",
+    "item_kind": "COIN",
+    "title": "1952-S Franklin Half Dollar",
+    "country": "United States",
+    "series": "Franklin Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1952,
+    "year_end": 1952,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 5526000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1952-S FRANKLIN",
+      "1952 S FRANKLIN",
+      "1952-S HALF DOLLAR",
+      "1952 S HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "FRANKLIN HALF",
+      "LIBERTY BELL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_franklin_1953",
+    "item_kind": "COIN",
+    "title": "1953 Franklin Half Dollar",
+    "country": "United States",
+    "series": "Franklin Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1953,
+    "year_end": 1953,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 2668120,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1953 FRANKLIN",
+      "1953 HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "FRANKLIN HALF",
+      "LIBERTY BELL"
+    ],
+    "extra_specs": {
+      "proof_mintage": 128800,
+      "key_tier": "SEMI_KEY"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_franklin_1953_d",
+    "item_kind": "COIN",
+    "title": "1953-D Franklin Half Dollar",
+    "country": "United States",
+    "series": "Franklin Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1953,
+    "year_end": 1953,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 20900400,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1953-D FRANKLIN",
+      "1953 D FRANKLIN",
+      "1953-D HALF DOLLAR",
+      "1953 D HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "FRANKLIN HALF",
+      "LIBERTY BELL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_franklin_1953_s",
+    "item_kind": "COIN",
+    "title": "1953-S Franklin Half Dollar",
+    "country": "United States",
+    "series": "Franklin Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1953,
+    "year_end": 1953,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 4148000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1953-S FRANKLIN",
+      "1953 S FRANKLIN",
+      "1953-S HALF DOLLAR",
+      "1953 S HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "FRANKLIN HALF",
+      "LIBERTY BELL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_franklin_1954",
+    "item_kind": "COIN",
+    "title": "1954 Franklin Half Dollar",
+    "country": "United States",
+    "series": "Franklin Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1954,
+    "year_end": 1954,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 13188203,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1954 FRANKLIN",
+      "1954 HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "FRANKLIN HALF",
+      "LIBERTY BELL"
+    ],
+    "extra_specs": {
+      "proof_mintage": 233300
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_franklin_1954_d",
+    "item_kind": "COIN",
+    "title": "1954-D Franklin Half Dollar",
+    "country": "United States",
+    "series": "Franklin Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1954,
+    "year_end": 1954,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 25445580,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1954-D FRANKLIN",
+      "1954 D FRANKLIN",
+      "1954-D HALF DOLLAR",
+      "1954 D HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "FRANKLIN HALF",
+      "LIBERTY BELL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_franklin_1954_s",
+    "item_kind": "COIN",
+    "title": "1954-S Franklin Half Dollar",
+    "country": "United States",
+    "series": "Franklin Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1954,
+    "year_end": 1954,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 4993400,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1954-S FRANKLIN",
+      "1954 S FRANKLIN",
+      "1954-S HALF DOLLAR",
+      "1954 S HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "FRANKLIN HALF",
+      "LIBERTY BELL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_franklin_1955",
+    "item_kind": "COIN",
+    "title": "1955 Franklin Half Dollar",
+    "country": "United States",
+    "series": "Franklin Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1955,
+    "year_end": 1955,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 2498181,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1955 FRANKLIN",
+      "1955 HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "FRANKLIN HALF",
+      "LIBERTY BELL"
+    ],
+    "extra_specs": {
+      "proof_mintage": 378200,
+      "key_tier": "SEMI_KEY",
+      "varieties": [
+        "Bugs Bunny clash: Franklin's mouth shows a die-clash fang from the eagle reverse."
+      ]
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_franklin_1956",
+    "item_kind": "COIN",
+    "title": "1956 Franklin Half Dollar",
+    "country": "United States",
+    "series": "Franklin Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1956,
+    "year_end": 1956,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 4032000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1956 FRANKLIN",
+      "1956 HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "FRANKLIN HALF",
+      "LIBERTY BELL"
+    ],
+    "extra_specs": {
+      "proof_mintage": 669384
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_franklin_1957",
+    "item_kind": "COIN",
+    "title": "1957 Franklin Half Dollar",
+    "country": "United States",
+    "series": "Franklin Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1957,
+    "year_end": 1957,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 5114000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1957 FRANKLIN",
+      "1957 HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "FRANKLIN HALF",
+      "LIBERTY BELL"
+    ],
+    "extra_specs": {
+      "proof_mintage": 1247952
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_franklin_1957_d",
+    "item_kind": "COIN",
+    "title": "1957-D Franklin Half Dollar",
+    "country": "United States",
+    "series": "Franklin Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1957,
+    "year_end": 1957,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 19966850,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1957-D FRANKLIN",
+      "1957 D FRANKLIN",
+      "1957-D HALF DOLLAR",
+      "1957 D HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "FRANKLIN HALF",
+      "LIBERTY BELL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_franklin_1958",
+    "item_kind": "COIN",
+    "title": "1958 Franklin Half Dollar",
+    "country": "United States",
+    "series": "Franklin Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1958,
+    "year_end": 1958,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 4042000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1958 FRANKLIN",
+      "1958 HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "FRANKLIN HALF",
+      "LIBERTY BELL"
+    ],
+    "extra_specs": {
+      "proof_mintage": 875652
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_franklin_1958_d",
+    "item_kind": "COIN",
+    "title": "1958-D Franklin Half Dollar",
+    "country": "United States",
+    "series": "Franklin Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1958,
+    "year_end": 1958,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 23962412,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1958-D FRANKLIN",
+      "1958 D FRANKLIN",
+      "1958-D HALF DOLLAR",
+      "1958 D HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "FRANKLIN HALF",
+      "LIBERTY BELL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_franklin_1959",
+    "item_kind": "COIN",
+    "title": "1959 Franklin Half Dollar",
+    "country": "United States",
+    "series": "Franklin Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1959,
+    "year_end": 1959,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 6200000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1959 FRANKLIN",
+      "1959 HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "FRANKLIN HALF",
+      "LIBERTY BELL"
+    ],
+    "extra_specs": {
+      "proof_mintage": 1149291
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_franklin_1959_d",
+    "item_kind": "COIN",
+    "title": "1959-D Franklin Half Dollar",
+    "country": "United States",
+    "series": "Franklin Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1959,
+    "year_end": 1959,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 13053750,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1959-D FRANKLIN",
+      "1959 D FRANKLIN",
+      "1959-D HALF DOLLAR",
+      "1959 D HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "FRANKLIN HALF",
+      "LIBERTY BELL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_franklin_1960",
+    "item_kind": "COIN",
+    "title": "1960 Franklin Half Dollar",
+    "country": "United States",
+    "series": "Franklin Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1960,
+    "year_end": 1960,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 6024000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1960 FRANKLIN",
+      "1960 HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "FRANKLIN HALF",
+      "LIBERTY BELL"
+    ],
+    "extra_specs": {
+      "proof_mintage": 1691602
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_franklin_1960_d",
+    "item_kind": "COIN",
+    "title": "1960-D Franklin Half Dollar",
+    "country": "United States",
+    "series": "Franklin Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1960,
+    "year_end": 1960,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 18215812,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1960-D FRANKLIN",
+      "1960 D FRANKLIN",
+      "1960-D HALF DOLLAR",
+      "1960 D HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "FRANKLIN HALF",
+      "LIBERTY BELL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_franklin_1961",
+    "item_kind": "COIN",
+    "title": "1961 Franklin Half Dollar",
+    "country": "United States",
+    "series": "Franklin Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1961,
+    "year_end": 1961,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 8290000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1961 FRANKLIN",
+      "1961 HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "FRANKLIN HALF",
+      "LIBERTY BELL"
+    ],
+    "extra_specs": {
+      "proof_mintage": 3028244
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_franklin_1962",
+    "item_kind": "COIN",
+    "title": "1962 Franklin Half Dollar",
+    "country": "United States",
+    "series": "Franklin Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1962,
+    "year_end": 1962,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 9714000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1962 FRANKLIN",
+      "1962 HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "FRANKLIN HALF",
+      "LIBERTY BELL"
+    ],
+    "extra_specs": {
+      "proof_mintage": 3218019
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_franklin_1961_d",
+    "item_kind": "COIN",
+    "title": "1961-D Franklin Half Dollar",
+    "country": "United States",
+    "series": "Franklin Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1961,
+    "year_end": 1961,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 20276442,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1961-D FRANKLIN",
+      "1961 D FRANKLIN",
+      "1961-D HALF DOLLAR",
+      "1961 D HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "FRANKLIN HALF",
+      "LIBERTY BELL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_franklin_1962_d",
+    "item_kind": "COIN",
+    "title": "1962-D Franklin Half Dollar",
+    "country": "United States",
+    "series": "Franklin Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1962,
+    "year_end": 1962,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 35473281,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1962-D FRANKLIN",
+      "1962 D FRANKLIN",
+      "1962-D HALF DOLLAR",
+      "1962 D HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "FRANKLIN HALF",
+      "LIBERTY BELL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_franklin_1963",
+    "item_kind": "COIN",
+    "title": "1963 Franklin Half Dollar",
+    "country": "United States",
+    "series": "Franklin Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1963,
+    "year_end": 1963,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 22164000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1963 FRANKLIN",
+      "1963 HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "FRANKLIN HALF",
+      "LIBERTY BELL"
+    ],
+    "extra_specs": {
+      "proof_mintage": 3075645
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_franklin_1963_d",
+    "item_kind": "COIN",
+    "title": "1963-D Franklin Half Dollar",
+    "country": "United States",
+    "series": "Franklin Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1963,
+    "year_end": 1963,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 67069292,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1963-D FRANKLIN",
+      "1963 D FRANKLIN",
+      "1963-D HALF DOLLAR",
+      "1963 D HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "FRANKLIN HALF",
+      "LIBERTY BELL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.60",
+    "thickness_mm": "1.80",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  }
+]
