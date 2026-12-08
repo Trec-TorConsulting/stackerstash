@@ -67,18 +67,39 @@ describe('recommendOpticalZoom', () => {
     expect(
       recommendOpticalZoom(
         1,
-        sample({ box: { x: 0.25, y: 0.3, width: 0.5, height: 0.4 }, sharpness: 0.6 }),
+        sample({ box: { x: 0.22, y: 0.26, width: 0.56, height: 0.48 }, sharpness: 0.6 }),
       ),
     ).toBeNull();
   });
 
-  it('does not zoom into an off-center subject', () => {
+  it('zooms a small subject that is only mildly off-center', () => {
     expect(
       recommendOpticalZoom(
         1,
-        sample({ box: { x: 0.08, y: 0.4, width: 0.18, height: 0.18 }, sharpness: 0.1 }),
+        sample({ box: { x: 0.14, y: 0.4, width: 0.22, height: 0.2 }, sharpness: 0.5 }),
+      ),
+    ).toBe(2);
+  });
+
+  it('does not zoom a subject that is nearly off the frame', () => {
+    expect(
+      recommendOpticalZoom(
+        1,
+        sample({ box: { x: 0.02, y: 0.4, width: 0.14, height: 0.14 }, sharpness: 0.1 }),
       ),
     ).toBeNull();
+  });
+
+  it('zooms a small trading card so the user does not walk the phone closer', () => {
+    expect(
+      recommendOpticalZoom(
+        1,
+        sample({
+          box: { x: 0.32, y: 0.28, width: 0.28, height: 0.4 },
+          sharpness: 0.55,
+        }),
+      ),
+    ).toBe(2);
   });
 
   it('tries 2x when a soft centered coin is marked as cut off', () => {
@@ -107,13 +128,22 @@ describe('recommendOpticalZoom', () => {
     ).toBe(1);
   });
 
-  it('uses 3x only when 2x still leaves the item tiny', () => {
+  it('uses 3x only when a tiny coin-like subject is still tiny at 2x', () => {
     expect(
       recommendOpticalZoom(
         2,
-        sample({ box: { x: 0.4, y: 0.42, width: 0.2, height: 0.16 }, sharpness: 0.5 }),
+        sample({ box: { x: 0.4, y: 0.42, width: 0.2, height: 0.18 }, sharpness: 0.5 }),
       ),
     ).toBe(3);
+  });
+
+  it('does not push a small card to 3x', () => {
+    expect(
+      recommendOpticalZoom(
+        2,
+        sample({ box: { x: 0.38, y: 0.35, width: 0.22, height: 0.32 }, sharpness: 0.5 }),
+      ),
+    ).toBeNull();
   });
 
   it('does not go to 3x just because 2x is soft', () => {

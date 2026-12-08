@@ -50,14 +50,14 @@ describe('guidedLock', () => {
     });
     const state = advanceGuidedLock(createInitialGuidedLockState(), close, 'coin');
     expect(state.completed).toBe(false);
-    expect(state.guidance).toMatch(/move back/i);
+    expect(state.guidance).toMatch(/farther back/i);
   });
 
   it('keeps a smaller soft coin on the hold-steady prompt', () => {
     const soft = lockReadySample('coin', { sharpness: 0.2 });
     const state = advanceGuidedLock(createInitialGuidedLockState(), soft, 'coin');
     expect(state.completed).toBe(false);
-    expect(state.guidance).toMatch(/soft/i);
+    expect(state.guidance).toMatch(/sharpening|hold steady/i);
   });
 
   it('never completes on empty frames', () => {
@@ -70,10 +70,12 @@ describe('guidedLock', () => {
     expect(state.gates.presence).toBe(false);
   });
 
-  it('resets progress on large motion after acquiring lock', () => {
+  it('hard-resets only after substantial progress when the subject jumps', () => {
     let state = createInitialGuidedLockState();
-    state = feed(state, 3, () => lockReadySample('coin'), 'coin');
-    expect(state.progress).toBeGreaterThan(0.2);
+    // Two samples → progress ~0.67 (300ms lock / 10Hz), above the 0.55 hard-reset floor.
+    state = feed(state, 2, () => lockReadySample('coin'), 'coin');
+    expect(state.progress).toBeGreaterThan(0.55);
+    expect(state.completed).toBe(false);
 
     const moved = lockReadySample('coin', {
       box: { x: 0.55, y: 0.55, width: 0.4, height: 0.4 },
@@ -81,6 +83,20 @@ describe('guidedLock', () => {
     state = advanceGuidedLock(state, moved, 'coin');
     expect(state.progress).toBeLessThan(0.2);
     expect(state.completed).toBe(false);
+  });
+
+  it('decays instead of hard-resetting early wobble', () => {
+    let state = createInitialGuidedLockState();
+    state = feed(state, 1, () => lockReadySample('coin'), 'coin');
+    expect(state.progress).toBeGreaterThan(0);
+    expect(state.progress).toBeLessThanOrEqual(0.55);
+    const before = state.progress;
+    const moved = lockReadySample('coin', {
+      box: { x: 0.55, y: 0.55, width: 0.4, height: 0.4 },
+    });
+    // softFailTolerance is 5 — one wobble keeps progress
+    state = advanceGuidedLock(state, moved, 'coin');
+    expect(state.progress).toBe(before);
   });
 
   it('tolerates brief soft flicker without hard reset', () => {
@@ -157,7 +173,7 @@ describe('guidedLock', () => {
       'coin'
     );
     expect(state.gates.shapeFit).toBe(false);
-    expect(state.guidance.toLowerCase()).toContain('reframe');
+    expect(state.guidance.toLowerCase()).toMatch(/finding the item|hold steady/);
     expect(state.guidance.toLowerCase()).not.toMatch(/switch.*mode|shape mode/);
   });
 
@@ -192,7 +208,8 @@ describe('guidedLock', () => {
   it('uses the preview box for fill so a portrait card is not marked too small', () => {
     const sample = {
       timestampMs: 1,
-      box: { x: 0.22, y: 0.2, width: 0.34, height: 0.46 },
+      // Physical lock box is small in square space; preview fill is what matters.
+      box: { x: 0.28, y: 0.28, width: 0.22, height: 0.28 },
       previewBox: { x: 0.2, y: 0.18, width: 0.46, height: 0.62 },
       shapeConfidence: 0.9,
       sharpness: 0.7,

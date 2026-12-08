@@ -75,13 +75,15 @@ describe('analyzeDownsampledLuma', () => {
 
   it('does not lock while fingers reach in from the frame edge', () => {
     const values = new Array<number>(WIDTH * HEIGHT).fill(30);
+    // Coin sits lower so a top-edge finger stays a separate component.
     for (let y = 0; y < HEIGHT; y += 1) {
       for (let x = 0; x < WIDTH; x += 1) {
-        if ((x - 48) ** 2 + (y - 40) ** 2 <= 16 ** 2) values[y * WIDTH + x] = 200;
+        if ((x - 48) ** 2 + (y - 50) ** 2 <= 14 ** 2) values[y * WIDTH + x] = 200;
       }
     }
-    for (let y = 0; y < 18; y += 1) {
-      for (let x = 42; x <= 47; x += 1) values[y * WIDTH + x] = 170;
+    // Narrow finger from the top edge — clears the raised hand-area floor.
+    for (let y = 0; y < 20; y += 1) {
+      for (let x = 38; x <= 46; x += 1) values[y * WIDTH + x] = 170;
     }
     const analyzed = analyzeDownsampledLuma(values, WIDTH, HEIGHT, null, 1_000);
     expect(analyzed.sample.handInFrame).toBe(true);
@@ -99,6 +101,19 @@ describe('analyzeDownsampledLuma', () => {
     expect(analyzed.overlay).toBeNull();
     expect(analyzed.sample.box).toBeNull();
     expect(analyzed.shape).toBe('coin');
+  });
+
+  it('ignores sparse cable-like clutter that would false-lock green', () => {
+    const values = new Array(WIDTH * HEIGHT).fill(36);
+    // Thin diagonal streak — high bbox, low fill (desk cable / wall cord).
+    for (let i = 0; i < 70; i += 1) {
+      const x = 20 + Math.floor(i * 0.7);
+      const y = 10 + Math.floor(i * 0.55);
+      if (x >= 0 && x < WIDTH && y >= 0 && y < HEIGHT) values[y * WIDTH + x] = 180;
+    }
+    const analyzed = analyzeDownsampledLuma(values, WIDTH, HEIGHT, null, 1);
+    expect(analyzed.overlay).toBeNull();
+    expect(analyzed.sample.box).toBeNull();
   });
 
   it.each([

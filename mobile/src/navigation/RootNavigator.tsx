@@ -54,8 +54,12 @@ export const linking: LinkingOptions<any> = {
       Main: {
         screens: {
           ScanTab: {
+            // `stackerstash://scan` focuses the tab without wiping ScanReview.
+            // `stackerstash://scan/capture` forces a fresh Capture (tooling / Scan Next).
+            path: 'scan',
             screens: {
-              Capture: 'scan',
+              Capture: 'capture',
+              ScanReview: 'review',
             },
           },
         },

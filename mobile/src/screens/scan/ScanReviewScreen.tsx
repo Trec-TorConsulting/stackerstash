@@ -420,14 +420,37 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
     }
     // Vision often returns OTHER for novelty foil notes while taxonomy is Paper Currency —
     // without this, upload shape_hint stays "coin" and circular-masks the bill.
+    // Do not let a bad trading-card taxonomy wipe a Capture shapeMode of note/card.
     const inferred = categoryFromTaxonomyOrTitle(
       candidate.taxonomy_path || taxonomyPath,
       candidate.title || candidate.name || name
     );
-    if (inferred && (nextCategory === 'OTHER' || nextCategory === 'COIN' || !candidate.category)) {
+    const shapeSeed = initialCategoryForShapeMode(shapeMode);
+    const inferredConflictsWithShape =
+      (shapeSeed === 'PAPER' && inferred === 'CARD') ||
+      (shapeSeed === 'CARD' && inferred === 'PAPER');
+    if (
+      inferred &&
+      !inferredConflictsWithShape &&
+      (nextCategory === 'OTHER' || nextCategory === 'COIN' || !candidate.category)
+    ) {
       nextCategory = inferred;
     }
-    if (candidate.category || hasValidService || inferred) {
+    // Prefer Capture geometry over a conflicting / vague AI category.
+    if (
+      !hasValidService &&
+      shapeSeed === 'PAPER' &&
+      (nextCategory === 'CARD' || nextCategory === 'OTHER' || inferredConflictsWithShape)
+    ) {
+      nextCategory = 'PAPER';
+    } else if (
+      !hasValidService &&
+      shapeSeed === 'CARD' &&
+      (nextCategory === 'PAPER' || nextCategory === 'OTHER' || inferredConflictsWithShape)
+    ) {
+      nextCategory = 'CARD';
+    }
+    if (candidate.category || hasValidService || inferred || shapeSeed) {
       setCategory(nextCategory);
     }
 

@@ -122,11 +122,12 @@ export function analyzeDownsampledLuma(
   const edgeClipped =
     rawCut && (rawCx < 0.28 || rawCx > 0.72 || rawCy < 0.28 || rawCy > 0.72);
   // Fingers on a centered coin stretch the box to the frame edge. A round
-  // coin that merely fills the brackets does not.
+  // coin that merely fills the brackets does not. Require a clearly elongated
+  // stretch so desk clutter does not false-trigger the hand gate.
   const centerInFrame = rawCx >= 0.28 && rawCx <= 0.72 && rawCy >= 0.28 && rawCy <= 0.72;
   const boxAspect = imageBox.width / Math.max(0.01, imageBox.height);
   const stretchedToEdge =
-    shape === 'coin' && rawCut && centerInFrame && (boxAspect < 0.75 || boxAspect > 1.35);
+    shape === 'coin' && rawCut && centerInFrame && (boxAspect < 0.62 || boxAspect > 1.55);
   const handInFrame = metrics.handInFrame || stretchedToEdge;
   let lockBox = toLockBox(imageBox, width, height);
   if (shape === 'coin' && !edgeClipped) {

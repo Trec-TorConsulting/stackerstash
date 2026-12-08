@@ -82,18 +82,19 @@ export type GuidedLockConfig = {
 
 export const DEFAULT_GUIDED_LOCK_CONFIG: GuidedLockConfig = {
   sampleHz: 10,
-  lockReadyMs: 400,
-  decayPerFail: 0.12,
-  softFailTolerance: 2,
-  sharpnessMin: 0.4,
-  lumaMin: 0.12,
-  lumaMax: 0.92,
-  glareMax: 0.55,
-  fillMin: 0.18,
-  fillMax: 0.92,
-  maxCenterDelta: 0.06,
-  minIoU: 0.58,
-  shapeConfidenceMin: 0.45,
+  // ~3 good samples at 10 Hz — reachable without empty-room false greens.
+  lockReadyMs: 300,
+  decayPerFail: 0.05,
+  softFailTolerance: 5,
+  sharpnessMin: 0.32,
+  lumaMin: 0.10,
+  lumaMax: 0.95,
+  glareMax: 0.70,
+  fillMin: 0.10,
+  fillMax: 0.95,
+  maxCenterDelta: 0.15,
+  minIoU: 0.32,
+  shapeConfidenceMin: 0.38,
 };
 
 export type GuidedLockState = {
@@ -228,28 +229,38 @@ export function evaluateGuidedGates(
   }
 
   const box = sample.box;
+  // Coin-card faces often look round while we lock as card — accept coin aspect
+  // under card/slab mode so the reverse of a novelty coin-card can still green.
   const shapeFit =
-    sample.shapeConfidence >= config.shapeConfidenceMin && shapeAspectOk(mode, box);
+    sample.shapeConfidence >= config.shapeConfidenceMin &&
+    (shapeAspectOk(mode, box) ||
+      ((mode === 'card' || mode === 'slab') && shapeAspectOk('coin', box)));
 
   const frameBox = sample.previewBox ?? box;
   const fill = frameBox.width * frameBox.height;
   const { cx, cy } = boxCenter(frameBox);
   const nearEdge = subjectLeavesFrame(frameBox, sample.edgeClipped === true);
+  // Wide in-frame band: the guide tracks the subject (CoinSnap-style). Do not
+  // force the user to walk the phone until the item sits in a tight bullseye.
   const framing =
     !sample.handInFrame &&
     !nearEdge &&
     fill >= config.fillMin &&
     fill <= config.fillMax &&
-    cx >= 0.2 &&
-    cx <= 0.8 &&
-    cy >= 0.2 &&
-    cy <= 0.8;
+    cx >= 0.1 &&
+    cx <= 0.9 &&
+    cy >= 0.1 &&
+    cy <= 0.9;
 
   // Downsampled luma sharpness under-scores smooth paper and glossy cards
   // relative to coin rims. Soft-only optical zoom is coin-shaped only, so
-  // notes/cards must clear green at 1x without that boost.
+  // notes/cards/slabs must clear green at 1x without that boost.
   const sharpnessFloor =
-    mode === 'note' ? Math.min(config.sharpnessMin, 0.28) : mode === 'card' ? Math.min(config.sharpnessMin, 0.32) : config.sharpnessMin;
+    mode === 'note'
+      ? Math.min(config.sharpnessMin, 0.22)
+      : mode === 'card' || mode === 'slab'
+        ? Math.min(config.sharpnessMin, 0.24)
+        : config.sharpnessMin;
   const sharpness = sample.sharpness >= sharpnessFloor;
   const glare = sample.glareFraction ?? 0;
   const exposure =
@@ -287,17 +298,22 @@ function guidanceFor(
 ): string {
   if (!gates.presence) return 'Center the item in the frame';
   if (sample.handInFrame) return 'Move your fingers out of the frame';
-  if (suggestTorch) return 'Too dark — enable torch';
+  if (suggestTorch) return 'Too dark — try the torch button';
   if (sample.edgeClipped || subjectNearFrameEdge(sample)) {
     return 'Keep the whole item inside the frame';
   }
-  if (!gates.shapeFit) return 'Reframe the item in the guide';
-  if (!gates.framing) return 'Move closer or center the item';
+  if (!gates.shapeFit) return 'Hold steady — finding the item';
+  if (!gates.framing) {
+    const box = sample.previewBox ?? sample.box;
+    const fill = box ? box.width * box.height : 0;
+    if (fill > 0 && fill < 0.22) return 'Hold steady — zooming in';
+    return 'Hold steady — tracking the item';
+  }
   if (!gates.sharpness) {
     const box = sample.previewBox ?? sample.box;
     const fill = box ? box.width * box.height : 0;
-    if (fill >= 0.32) return 'Move back — the item is too close';
-    return 'Hold steady — image is soft';
+    if (fill >= 0.32) return 'Hold a little farther back';
+    return 'Hold steady — sharpening';
   }
   if (!gates.exposure) return 'Reduce glare or adjust lighting';
   if (!gates.steadiness) return 'Hold steady';
@@ -351,8 +367,9 @@ export function advanceGuidedLock(
       progress = 1;
     }
   } else {
-    // Large motion while we had progress → hard reset
-    if (state.previousBox && !gates.steadiness && state.progress > 0.15) {
+    // Only hard-reset on large motion once we were nearly locked — early wobble
+    // should decay, not wipe progress (desk hand tremor / reverse flip settle).
+    if (state.previousBox && !gates.steadiness && state.progress > 0.55) {
       return {
         ...createInitialGuidedLockState(),
         gates,
@@ -368,7 +385,7 @@ export function advanceGuidedLock(
     }
   }
 
-  const lockReady = ready && progress >= 0.85;
+  const lockReady = ready && progress >= 0.55;
   return {
     progress,
     lockReady,

@@ -57,7 +57,8 @@ describe('RootNavigator', () => {
   it('exposes deep link configuration for invitations', () => {
     expect(linking.prefixes).toEqual(['stackerstash://', 'https://stackerstash.com']);
     expect((linking.config as any).screens.InviteAccept).toBe('invite/:token');
-    expect((linking.config as any).screens.Main.screens.ScanTab.screens.Capture).toBe('scan');
+    expect((linking.config as any).screens.Main.screens.ScanTab.path).toBe('scan');
+    expect((linking.config as any).screens.Main.screens.ScanTab.screens.Capture).toBe('capture');
   });
 
   it('shows a spinner while auth state loads', async () => {

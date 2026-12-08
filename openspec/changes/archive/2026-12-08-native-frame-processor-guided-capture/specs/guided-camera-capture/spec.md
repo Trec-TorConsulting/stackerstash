@@ -3,15 +3,23 @@
 ## MODIFIED Requirements
 
 ### Requirement: Live alignment reticle and zoom controls
-The system (PWA and native mobile clients) SHALL provide a live camera viewfinder with alignment reticles and hardware zoom controls (1x, 2x, 3x presets and continuous zoom fallback). The **PWA** SHALL use category-adaptive reticles (circular for coins/rounds, 5:7 rounded rectangle for trading cards, vertical rectangle for slabs/bars, and wide rectangle for paper currency). The **native mobile** Scan Capture screen SHALL keep corner brackets as the static guide and SHALL NOT show a Coin / Note / Slab / Card shape-mode switcher. When the frame stream detects a subject, the native overlay SHALL follow that subject's geometry (circle, card, slab, or note). Torch and step controls SHALL remain tappable.
+The system (PWA and native mobile clients) SHALL provide a live camera viewfinder with alignment reticles and hardware zoom controls (1x, 2x, 3x presets and continuous zoom fallback). The **PWA** SHALL use category-adaptive reticles (circular for coins/rounds, 5:7 rounded rectangle for trading cards, vertical rectangle for slabs/bars, and wide rectangle for paper currency). The **native mobile** Scan Capture screen SHALL use corner brackets that track the detected subject when one is present (CoinSnap-style hold-still framing), fall back to a centered search guide when none is detected, and SHALL NOT show a Coin / Note / Slab / Card shape-mode switcher. When the frame stream detects a subject, the native overlay SHALL follow that subject's geometry (circle, card, slab, or note), and auto-zoom SHALL enlarge a too-small subject of any shape so the user is not required to walk the phone closer. Torch and step controls SHALL remain tappable.
 
 #### Scenario: Opening guided camera for a coin
 - **WHEN** a user selects "Take Photo" or "Guided Scan" for a coin
 - **THEN** the live viewfinder opens with a centered circular reticle, zoom slider/presets, and torch toggle (when supported by device hardware)
 
-#### Scenario: Native fixed coin reticle without mode pills
-- **WHEN** a user opens native Scan Capture
-- **THEN** framing uses corner brackets (no dashed ring), no Coin / Note / Slab / Card shape-mode pills appear, and torch / step badge controls remain tappable
+#### Scenario: Native tracking reticle without mode pills
+- **WHEN** a user opens native Scan Capture with no subject
+- **THEN** framing shows centered corner brackets (no dashed ring), no Coin / Note / Slab / Card shape-mode pills appear, and torch / step badge controls remain tappable
+
+#### Scenario: Native brackets follow the subject
+- **WHEN** the frame stream detects a collectible while the user holds the phone still
+- **THEN** the corner brackets move to the detected subject (tracking guide) instead of requiring the user to walk the phone until the item sits in a fixed center box
+
+#### Scenario: Too-small card or note auto-zooms
+- **WHEN** native Scan Capture sees a centered or mildly off-center card or note that fills too little of the frame
+- **THEN** the camera eases toward 2x on its own so the user does not need to move closer
 
 #### Scenario: User switches zoom level in viewfinder
 - **WHEN** a user taps the 2x zoom button in the viewfinder
