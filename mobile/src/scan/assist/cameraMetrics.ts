@@ -513,10 +513,12 @@ export function detectSubjectBox(
   const looseW = maxCol - minCol + 1;
   const looseH = maxRow - minRow + 1;
   const looseArea = (looseW / width) * (looseH / height);
-  const loosePhysAspect = (looseW * viewfinderAspect) / Math.max(0.01, looseH);
+  // Use pixel aspect (not viewfinder-corrected) so a square holder at 4:3 vf
+  // (physicalAspect ≈ 1.33) is not mistaken for a landscape trading card.
+  const loosePixelAspect = looseW / Math.max(0.01, looseH);
   const looseLooksLikeCard =
-    (loosePhysAspect >= 0.6 && loosePhysAspect <= 0.84) ||
-    (loosePhysAspect >= 1.19 && loosePhysAspect <= 1.56);
+    (loosePixelAspect >= 0.45 && loosePixelAspect <= 0.75) ||
+    (loosePixelAspect >= 1.35 && loosePixelAspect <= 2.2);
   // A card that fills under half the frame still grows a dim halo. That halo
   // is tall enough to leave the card aspect band and get labeled a slab.
   // A large lit mat (over half the frame) may hide a much smaller core.
