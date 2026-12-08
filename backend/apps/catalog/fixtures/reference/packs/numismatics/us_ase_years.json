@@ -1,0 +1,2019 @@
+[
+  {
+    "ref_key": "us_ase_1986",
+    "item_kind": "BULLION",
+    "title": "1986 American Silver Eagle",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 1986,
+    "year_end": 1986,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W",
+      "S",
+      "P"
+    ],
+    "mintage": 5393005,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1986 SILVER EAGLE",
+      "1986 ASE"
+    ],
+    "secondary_keywords": [
+      "AMERICAN SILVER EAGLE",
+      "1 OZ FINE SILVER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 1446778,
+      "design_type": "Type 1",
+      "reverse": "John Mercanti heraldic eagle",
+      "bullion_mintage": 5393005
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_ase_1987",
+    "item_kind": "BULLION",
+    "title": "1987 American Silver Eagle",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 1987,
+    "year_end": 1987,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W",
+      "S",
+      "P"
+    ],
+    "mintage": 11442335,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1987 SILVER EAGLE",
+      "1987 ASE"
+    ],
+    "secondary_keywords": [
+      "AMERICAN SILVER EAGLE",
+      "1 OZ FINE SILVER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 904732,
+      "design_type": "Type 1",
+      "reverse": "John Mercanti heraldic eagle",
+      "bullion_mintage": 11442335
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_ase_1988",
+    "item_kind": "BULLION",
+    "title": "1988 American Silver Eagle",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 1988,
+    "year_end": 1988,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W",
+      "S",
+      "P"
+    ],
+    "mintage": 5004646,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1988 SILVER EAGLE",
+      "1988 ASE"
+    ],
+    "secondary_keywords": [
+      "AMERICAN SILVER EAGLE",
+      "1 OZ FINE SILVER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 557370,
+      "design_type": "Type 1",
+      "reverse": "John Mercanti heraldic eagle",
+      "bullion_mintage": 5004646
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_ase_1989",
+    "item_kind": "BULLION",
+    "title": "1989 American Silver Eagle",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 1989,
+    "year_end": 1989,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W",
+      "S",
+      "P"
+    ],
+    "mintage": 5203327,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1989 SILVER EAGLE",
+      "1989 ASE"
+    ],
+    "secondary_keywords": [
+      "AMERICAN SILVER EAGLE",
+      "1 OZ FINE SILVER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 617694,
+      "design_type": "Type 1",
+      "reverse": "John Mercanti heraldic eagle",
+      "bullion_mintage": 5203327
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_ase_1990",
+    "item_kind": "BULLION",
+    "title": "1990 American Silver Eagle",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 1990,
+    "year_end": 1990,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W",
+      "S",
+      "P"
+    ],
+    "mintage": 5840110,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1990 SILVER EAGLE",
+      "1990 ASE"
+    ],
+    "secondary_keywords": [
+      "AMERICAN SILVER EAGLE",
+      "1 OZ FINE SILVER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 695510,
+      "design_type": "Type 1",
+      "reverse": "John Mercanti heraldic eagle",
+      "bullion_mintage": 5840110
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_ase_1991",
+    "item_kind": "BULLION",
+    "title": "1991 American Silver Eagle",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 1991,
+    "year_end": 1991,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W",
+      "S",
+      "P"
+    ],
+    "mintage": 7191066,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1991 SILVER EAGLE",
+      "1991 ASE"
+    ],
+    "secondary_keywords": [
+      "AMERICAN SILVER EAGLE",
+      "1 OZ FINE SILVER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 511924,
+      "design_type": "Type 1",
+      "reverse": "John Mercanti heraldic eagle",
+      "bullion_mintage": 7191066
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_ase_1992",
+    "item_kind": "BULLION",
+    "title": "1992 American Silver Eagle",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 1992,
+    "year_end": 1992,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W",
+      "S",
+      "P"
+    ],
+    "mintage": 5540068,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1992 SILVER EAGLE",
+      "1992 ASE"
+    ],
+    "secondary_keywords": [
+      "AMERICAN SILVER EAGLE",
+      "1 OZ FINE SILVER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 498543,
+      "design_type": "Type 1",
+      "reverse": "John Mercanti heraldic eagle",
+      "bullion_mintage": 5540068
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_ase_1993",
+    "item_kind": "BULLION",
+    "title": "1993 American Silver Eagle",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 1993,
+    "year_end": 1993,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W",
+      "S",
+      "P"
+    ],
+    "mintage": 6763762,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1993 SILVER EAGLE",
+      "1993 ASE"
+    ],
+    "secondary_keywords": [
+      "AMERICAN SILVER EAGLE",
+      "1 OZ FINE SILVER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 405913,
+      "design_type": "Type 1",
+      "reverse": "John Mercanti heraldic eagle",
+      "bullion_mintage": 6763762
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_ase_1994",
+    "item_kind": "BULLION",
+    "title": "1994 American Silver Eagle",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 1994,
+    "year_end": 1994,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W",
+      "S",
+      "P"
+    ],
+    "mintage": 4227319,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1994 SILVER EAGLE",
+      "1994 ASE"
+    ],
+    "secondary_keywords": [
+      "AMERICAN SILVER EAGLE",
+      "1 OZ FINE SILVER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 372168,
+      "design_type": "Type 1",
+      "reverse": "John Mercanti heraldic eagle",
+      "bullion_mintage": 4227319
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_ase_1995",
+    "item_kind": "BULLION",
+    "title": "1995 American Silver Eagle",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 1995,
+    "year_end": 1995,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W",
+      "S",
+      "P"
+    ],
+    "mintage": 4672051,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1995 SILVER EAGLE",
+      "1995 ASE"
+    ],
+    "secondary_keywords": [
+      "AMERICAN SILVER EAGLE",
+      "1 OZ FINE SILVER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 407822,
+      "design_type": "Type 1",
+      "reverse": "John Mercanti heraldic eagle",
+      "bullion_mintage": 4672051,
+      "mintage_note": "Bullion proof total excludes the 1995-W anniversary proof."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_ase_1995_w",
+    "item_kind": "BULLION",
+    "title": "1995-W American Silver Eagle Proof",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 1995,
+    "year_end": 1995,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      "W"
+    ],
+    "mintage": 30125,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1995-W 1995-W SILVER EAGLE",
+      "1995 W 1995-W SILVER EAGLE",
+      "1995-W ASE PROOF",
+      "1995 W ASE PROOF"
+    ],
+    "secondary_keywords": [
+      "KEY DATE SILVER EAGLE",
+      "10TH ANNIVERSARY"
+    ],
+    "extra_specs": {
+      "proof_mintage": 30125,
+      "key_tier": "KEY_DATE",
+      "counterfeit_target": true,
+      "finish": "Proof",
+      "key_reason": "Sold only in the 1995 10th Anniversary Gold Eagle set. Lowest mintage Silver Eagle."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_ase_1996",
+    "item_kind": "BULLION",
+    "title": "1996 American Silver Eagle",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 1996,
+    "year_end": 1996,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W",
+      "S",
+      "P"
+    ],
+    "mintage": 3603386,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1996 SILVER EAGLE",
+      "1996 ASE"
+    ],
+    "secondary_keywords": [
+      "AMERICAN SILVER EAGLE",
+      "1 OZ FINE SILVER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 498293,
+      "key_tier": "SEMI_KEY",
+      "design_type": "Type 1",
+      "reverse": "John Mercanti heraldic eagle",
+      "bullion_mintage": 3603386,
+      "mintage_note": "Lowest regular-issue bullion mintage.",
+      "key_reason": "Lowest mintage regular bullion Silver Eagle."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_ase_1997",
+    "item_kind": "BULLION",
+    "title": "1997 American Silver Eagle",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 1997,
+    "year_end": 1997,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W",
+      "S",
+      "P"
+    ],
+    "mintage": 4295004,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1997 SILVER EAGLE",
+      "1997 ASE"
+    ],
+    "secondary_keywords": [
+      "AMERICAN SILVER EAGLE",
+      "1 OZ FINE SILVER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 440315,
+      "design_type": "Type 1",
+      "reverse": "John Mercanti heraldic eagle",
+      "bullion_mintage": 4295004
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_ase_1998",
+    "item_kind": "BULLION",
+    "title": "1998 American Silver Eagle",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 1998,
+    "year_end": 1998,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W",
+      "S",
+      "P"
+    ],
+    "mintage": 4847549,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1998 SILVER EAGLE",
+      "1998 ASE"
+    ],
+    "secondary_keywords": [
+      "AMERICAN SILVER EAGLE",
+      "1 OZ FINE SILVER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 450728,
+      "design_type": "Type 1",
+      "reverse": "John Mercanti heraldic eagle",
+      "bullion_mintage": 4847549
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_ase_1999",
+    "item_kind": "BULLION",
+    "title": "1999 American Silver Eagle",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 1999,
+    "year_end": 1999,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W",
+      "S",
+      "P"
+    ],
+    "mintage": 7408640,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1999 SILVER EAGLE",
+      "1999 ASE"
+    ],
+    "secondary_keywords": [
+      "AMERICAN SILVER EAGLE",
+      "1 OZ FINE SILVER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 549330,
+      "design_type": "Type 1",
+      "reverse": "John Mercanti heraldic eagle",
+      "bullion_mintage": 7408640
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_ase_2000",
+    "item_kind": "BULLION",
+    "title": "2000 American Silver Eagle",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 2000,
+    "year_end": 2000,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W",
+      "S",
+      "P"
+    ],
+    "mintage": 9239132,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2000 SILVER EAGLE",
+      "2000 ASE"
+    ],
+    "secondary_keywords": [
+      "AMERICAN SILVER EAGLE",
+      "1 OZ FINE SILVER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 600743,
+      "design_type": "Type 1",
+      "reverse": "John Mercanti heraldic eagle",
+      "bullion_mintage": 9239132
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_ase_2001",
+    "item_kind": "BULLION",
+    "title": "2001 American Silver Eagle",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 2001,
+    "year_end": 2001,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W",
+      "S",
+      "P"
+    ],
+    "mintage": 9001711,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2001 SILVER EAGLE",
+      "2001 ASE"
+    ],
+    "secondary_keywords": [
+      "AMERICAN SILVER EAGLE",
+      "1 OZ FINE SILVER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 746398,
+      "design_type": "Type 1",
+      "reverse": "John Mercanti heraldic eagle",
+      "bullion_mintage": 9001711
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_ase_2002",
+    "item_kind": "BULLION",
+    "title": "2002 American Silver Eagle",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 2002,
+    "year_end": 2002,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W",
+      "S",
+      "P"
+    ],
+    "mintage": 10539026,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2002 SILVER EAGLE",
+      "2002 ASE"
+    ],
+    "secondary_keywords": [
+      "AMERICAN SILVER EAGLE",
+      "1 OZ FINE SILVER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 647342,
+      "design_type": "Type 1",
+      "reverse": "John Mercanti heraldic eagle",
+      "bullion_mintage": 10539026
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_ase_2003",
+    "item_kind": "BULLION",
+    "title": "2003 American Silver Eagle",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 2003,
+    "year_end": 2003,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W",
+      "S",
+      "P"
+    ],
+    "mintage": 8495008,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2003 SILVER EAGLE",
+      "2003 ASE"
+    ],
+    "secondary_keywords": [
+      "AMERICAN SILVER EAGLE",
+      "1 OZ FINE SILVER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 747831,
+      "design_type": "Type 1",
+      "reverse": "John Mercanti heraldic eagle",
+      "bullion_mintage": 8495008
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_ase_2004",
+    "item_kind": "BULLION",
+    "title": "2004 American Silver Eagle",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 2004,
+    "year_end": 2004,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W",
+      "S",
+      "P"
+    ],
+    "mintage": 8882754,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2004 SILVER EAGLE",
+      "2004 ASE"
+    ],
+    "secondary_keywords": [
+      "AMERICAN SILVER EAGLE",
+      "1 OZ FINE SILVER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 801602,
+      "design_type": "Type 1",
+      "reverse": "John Mercanti heraldic eagle",
+      "bullion_mintage": 8882754
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_ase_2005",
+    "item_kind": "BULLION",
+    "title": "2005 American Silver Eagle",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 2005,
+    "year_end": 2005,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W",
+      "S",
+      "P"
+    ],
+    "mintage": 8891025,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2005 SILVER EAGLE",
+      "2005 ASE"
+    ],
+    "secondary_keywords": [
+      "AMERICAN SILVER EAGLE",
+      "1 OZ FINE SILVER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 816663,
+      "design_type": "Type 1",
+      "reverse": "John Mercanti heraldic eagle",
+      "bullion_mintage": 8891025
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_ase_2006",
+    "item_kind": "BULLION",
+    "title": "2006 American Silver Eagle",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 2006,
+    "year_end": 2006,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W",
+      "S",
+      "P"
+    ],
+    "mintage": 10676522,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2006 SILVER EAGLE",
+      "2006 ASE"
+    ],
+    "secondary_keywords": [
+      "AMERICAN SILVER EAGLE",
+      "1 OZ FINE SILVER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 1092477,
+      "design_type": "Type 1",
+      "reverse": "John Mercanti heraldic eagle",
+      "bullion_mintage": 10676522,
+      "burnished_mintage": 466573
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_ase_2007",
+    "item_kind": "BULLION",
+    "title": "2007 American Silver Eagle",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 2007,
+    "year_end": 2007,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W",
+      "S",
+      "P"
+    ],
+    "mintage": 9028036,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2007 SILVER EAGLE",
+      "2007 ASE"
+    ],
+    "secondary_keywords": [
+      "AMERICAN SILVER EAGLE",
+      "1 OZ FINE SILVER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 821759,
+      "design_type": "Type 1",
+      "reverse": "John Mercanti heraldic eagle",
+      "bullion_mintage": 9028036,
+      "burnished_mintage": 621333
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_ase_2008",
+    "item_kind": "BULLION",
+    "title": "2008 American Silver Eagle",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 2008,
+    "year_end": 2008,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W",
+      "S",
+      "P"
+    ],
+    "mintage": 20583000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2008 SILVER EAGLE",
+      "2008 ASE"
+    ],
+    "secondary_keywords": [
+      "AMERICAN SILVER EAGLE",
+      "1 OZ FINE SILVER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 700979,
+      "design_type": "Type 1",
+      "reverse": "John Mercanti heraldic eagle",
+      "bullion_mintage": 20583000,
+      "burnished_mintage": 533757
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_ase_2009",
+    "item_kind": "BULLION",
+    "title": "2009 American Silver Eagle",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 2009,
+    "year_end": 2009,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W",
+      "S",
+      "P"
+    ],
+    "mintage": 30459000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2009 SILVER EAGLE",
+      "2009 ASE"
+    ],
+    "secondary_keywords": [
+      "AMERICAN SILVER EAGLE",
+      "1 OZ FINE SILVER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 0,
+      "design_type": "Type 1",
+      "reverse": "John Mercanti heraldic eagle",
+      "bullion_mintage": 30459000,
+      "burnished_mintage": 0,
+      "mintage_note": "No proof and no burnished Silver Eagles were struck in 2009."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_ase_2010",
+    "item_kind": "BULLION",
+    "title": "2010 American Silver Eagle",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 2010,
+    "year_end": 2010,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W",
+      "S",
+      "P"
+    ],
+    "mintage": 34764500,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2010 SILVER EAGLE",
+      "2010 ASE"
+    ],
+    "secondary_keywords": [
+      "AMERICAN SILVER EAGLE",
+      "1 OZ FINE SILVER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 849861,
+      "design_type": "Type 1",
+      "reverse": "John Mercanti heraldic eagle",
+      "bullion_mintage": 34764500,
+      "burnished_mintage": 0
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_ase_2011",
+    "item_kind": "BULLION",
+    "title": "2011 American Silver Eagle",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 2011,
+    "year_end": 2011,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W",
+      "S",
+      "P"
+    ],
+    "mintage": 40020000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2011 SILVER EAGLE",
+      "2011 ASE"
+    ],
+    "secondary_keywords": [
+      "AMERICAN SILVER EAGLE",
+      "1 OZ FINE SILVER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 847473,
+      "design_type": "Type 1",
+      "reverse": "John Mercanti heraldic eagle",
+      "bullion_mintage": 40020000,
+      "burnished_mintage": 409766,
+      "mintage_note": "An additional 2011-S burnished issue is about 99,882."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_ase_2012",
+    "item_kind": "BULLION",
+    "title": "2012 American Silver Eagle",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 2012,
+    "year_end": 2012,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W",
+      "S",
+      "P"
+    ],
+    "mintage": 33742500,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2012 SILVER EAGLE",
+      "2012 ASE"
+    ],
+    "secondary_keywords": [
+      "AMERICAN SILVER EAGLE",
+      "1 OZ FINE SILVER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 832779,
+      "design_type": "Type 1",
+      "reverse": "John Mercanti heraldic eagle",
+      "bullion_mintage": 33742500,
+      "burnished_mintage": 226120
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_ase_2013",
+    "item_kind": "BULLION",
+    "title": "2013 American Silver Eagle",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 2013,
+    "year_end": 2013,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W",
+      "S",
+      "P"
+    ],
+    "mintage": 42675000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2013 SILVER EAGLE",
+      "2013 ASE"
+    ],
+    "secondary_keywords": [
+      "AMERICAN SILVER EAGLE",
+      "1 OZ FINE SILVER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 934331,
+      "design_type": "Type 1",
+      "reverse": "John Mercanti heraldic eagle",
+      "bullion_mintage": 42675000,
+      "burnished_mintage": 221981
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_ase_2014",
+    "item_kind": "BULLION",
+    "title": "2014 American Silver Eagle",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 2014,
+    "year_end": 2014,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W",
+      "S",
+      "P"
+    ],
+    "mintage": 44006000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2014 SILVER EAGLE",
+      "2014 ASE"
+    ],
+    "secondary_keywords": [
+      "AMERICAN SILVER EAGLE",
+      "1 OZ FINE SILVER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 894614,
+      "design_type": "Type 1",
+      "reverse": "John Mercanti heraldic eagle",
+      "bullion_mintage": 44006000,
+      "burnished_mintage": 253169
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_ase_2015",
+    "item_kind": "BULLION",
+    "title": "2015 American Silver Eagle",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 2015,
+    "year_end": 2015,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W",
+      "S",
+      "P"
+    ],
+    "mintage": 47000000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2015 SILVER EAGLE",
+      "2015 ASE"
+    ],
+    "secondary_keywords": [
+      "AMERICAN SILVER EAGLE",
+      "1 OZ FINE SILVER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 696001,
+      "design_type": "Type 1",
+      "reverse": "John Mercanti heraldic eagle",
+      "bullion_mintage": 47000000,
+      "burnished_mintage": 200016
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_ase_2016",
+    "item_kind": "BULLION",
+    "title": "2016 American Silver Eagle",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 2016,
+    "year_end": 2016,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W",
+      "S",
+      "P"
+    ],
+    "mintage": 37701500,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2016 SILVER EAGLE",
+      "2016 ASE"
+    ],
+    "secondary_keywords": [
+      "AMERICAN SILVER EAGLE",
+      "1 OZ FINE SILVER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 595664,
+      "design_type": "Type 1",
+      "reverse": "John Mercanti heraldic eagle",
+      "bullion_mintage": 37701500,
+      "burnished_mintage": 216422
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_ase_2017",
+    "item_kind": "BULLION",
+    "title": "2017 American Silver Eagle",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 2017,
+    "year_end": 2017,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W",
+      "S",
+      "P"
+    ],
+    "mintage": 18065500,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2017 SILVER EAGLE",
+      "2017 ASE"
+    ],
+    "secondary_keywords": [
+      "AMERICAN SILVER EAGLE",
+      "1 OZ FINE SILVER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 513900,
+      "design_type": "Type 1",
+      "reverse": "John Mercanti heraldic eagle",
+      "bullion_mintage": 18065500,
+      "burnished_mintage": 176739,
+      "mintage_note": "Proofs were struck at West Point and San Francisco (about 389,994 W and 123,906 S)."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_ase_2018",
+    "item_kind": "BULLION",
+    "title": "2018 American Silver Eagle",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 2018,
+    "year_end": 2018,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W",
+      "S",
+      "P"
+    ],
+    "mintage": 15700000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2018 SILVER EAGLE",
+      "2018 ASE"
+    ],
+    "secondary_keywords": [
+      "AMERICAN SILVER EAGLE",
+      "1 OZ FINE SILVER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 510902,
+      "design_type": "Type 1",
+      "reverse": "John Mercanti heraldic eagle",
+      "bullion_mintage": 15700000,
+      "burnished_mintage": 138947,
+      "mintage_note": "Proof split about 352,141 W and 158,761 S."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_ase_2019",
+    "item_kind": "BULLION",
+    "title": "2019 American Silver Eagle",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 2019,
+    "year_end": 2019,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W",
+      "S",
+      "P"
+    ],
+    "mintage": 14863500,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2019 SILVER EAGLE",
+      "2019 ASE"
+    ],
+    "secondary_keywords": [
+      "AMERICAN SILVER EAGLE",
+      "1 OZ FINE SILVER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 465821,
+      "design_type": "Type 1",
+      "reverse": "John Mercanti heraldic eagle",
+      "bullion_mintage": 14863500,
+      "burnished_mintage": 138140,
+      "mintage_note": "Proof split about 319,086 W and 146,735 S."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_ase_2020",
+    "item_kind": "BULLION",
+    "title": "2020 American Silver Eagle",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 2020,
+    "year_end": 2020,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W",
+      "S",
+      "P"
+    ],
+    "mintage": 30089500,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2020 SILVER EAGLE",
+      "2020 ASE"
+    ],
+    "secondary_keywords": [
+      "AMERICAN SILVER EAGLE",
+      "1 OZ FINE SILVER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 578777,
+      "design_type": "Type 1",
+      "reverse": "John Mercanti heraldic eagle",
+      "bullion_mintage": 30089500,
+      "burnished_mintage": 154261,
+      "mintage_note": "Includes the emergency Philadelphia no-mint-mark bullion run of about 240,000, identified by monster-box numbers."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_ase_2021_type1",
+    "item_kind": "BULLION",
+    "title": "2021 Type 1 American Silver Eagle 1 oz",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 2021,
+    "year_end": 2021,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W",
+      "S",
+      "P"
+    ],
+    "mintage": 13306500,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2021 TYPE 1 SILVER EAGLE",
+      "2021 ASE"
+    ],
+    "secondary_keywords": [
+      "AMERICAN SILVER EAGLE",
+      "TYPE 1"
+    ],
+    "extra_specs": {
+      "proof_mintage": 299509,
+      "design_type": "Type 1",
+      "mint_breakdown": {
+        "P": 495500,
+        "S": 1000000,
+        "W": 11811000
+      },
+      "combined_2021_bullion": 28275000,
+      "mintage_note": "Mint-level 2021 split that totals the widely published 28,275,000 bullion coins. Other compilations assign more of that total to Type 1. Both types share the 1 oz spec.",
+      "reverse": "John Mercanti heraldic eagle"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_ase_2021_type2",
+    "item_kind": "BULLION",
+    "title": "2021 Type 2 American Silver Eagle 1 oz",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 2021,
+    "year_end": 2021,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W",
+      "S",
+      "P"
+    ],
+    "mintage": 14968500,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2021 TYPE 2 SILVER EAGLE",
+      "2021 ASE"
+    ],
+    "secondary_keywords": [
+      "AMERICAN SILVER EAGLE",
+      "TYPE 2"
+    ],
+    "extra_specs": {
+      "design_type": "Type 2",
+      "mint_breakdown": {
+        "S": 1000000,
+        "W": 13968500
+      },
+      "combined_2021_bullion": 28275000,
+      "mintage_note": "Mint-level 2021 split that totals the widely published 28,275,000 bullion coins. Other compilations assign more of that total to Type 1. Both types share the 1 oz spec.",
+      "reverse": "Emily Damstra eagle landing"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_ase_2022",
+    "item_kind": "BULLION",
+    "title": "2022 American Silver Eagle",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 2022,
+    "year_end": 2022,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W",
+      "S",
+      "P"
+    ],
+    "mintage": 15963500,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2022 SILVER EAGLE",
+      "2022 ASE"
+    ],
+    "secondary_keywords": [
+      "AMERICAN SILVER EAGLE",
+      "1 OZ FINE SILVER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 700007,
+      "design_type": "Type 2",
+      "reverse": "Emily Damstra eagle landing",
+      "bullion_mintage": 15963500,
+      "burnished_mintage": 160025,
+      "mintage_note": "Type 2 reverse. Proof split about 499,070 W and 200,937 S."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_ase_2023",
+    "item_kind": "BULLION",
+    "title": "2023 American Silver Eagle",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 2023,
+    "year_end": 2023,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W",
+      "S",
+      "P"
+    ],
+    "mintage": 24750000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2023 SILVER EAGLE",
+      "2023 ASE"
+    ],
+    "secondary_keywords": [
+      "AMERICAN SILVER EAGLE",
+      "1 OZ FINE SILVER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 614022,
+      "design_type": "Type 2",
+      "reverse": "Emily Damstra eagle landing",
+      "bullion_mintage": 24750000,
+      "burnished_mintage": 137018,
+      "mintage_note": "Type 2 reverse."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_ase_2024",
+    "item_kind": "BULLION",
+    "title": "2024 American Silver Eagle",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 2024,
+    "year_end": 2024,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W",
+      "S",
+      "P"
+    ],
+    "mintage": 24862000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2024 SILVER EAGLE",
+      "2024 ASE"
+    ],
+    "secondary_keywords": [
+      "AMERICAN SILVER EAGLE",
+      "1 OZ FINE SILVER"
+    ],
+    "extra_specs": {
+      "design_type": "Type 2",
+      "reverse": "Emily Damstra eagle landing",
+      "bullion_mintage": 24862000,
+      "burnished_mintage": 85905,
+      "mintage_note": "Later 2026 sales compilations cite 24,862,000 bullion coins. An earlier snapshot cited 14,250,000.",
+      "alternate_published_mintage": 14250000
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_ase_2025",
+    "item_kind": "BULLION",
+    "title": "2025 American Silver Eagle",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 2025,
+    "year_end": 2025,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W",
+      "S",
+      "P"
+    ],
+    "mintage": 11568000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2025 SILVER EAGLE",
+      "2025 ASE"
+    ],
+    "secondary_keywords": [
+      "AMERICAN SILVER EAGLE",
+      "1 OZ FINE SILVER"
+    ],
+    "extra_specs": {
+      "design_type": "Type 2",
+      "reverse": "Emily Damstra eagle landing",
+      "bullion_mintage": 11568000,
+      "burnished_mintage": 71011,
+      "mintage_note": "Bullion sales figure published in 2026 compilations (about 11,568,000) and still worth checking against the final Mint audit.",
+      "provisional": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  }
+]

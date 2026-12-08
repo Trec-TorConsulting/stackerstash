@@ -443,6 +443,23 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
     language: "",
     raw_condition: "",
     taxonomy_path: "",
+    mint_mark: "",
+    mintage: null as number | null,
+    is_key_date: false,
+    composition: "",
+    diameter_mm: null as string | null,
+    thickness_mm: null as string | null,
+    edge_type: "",
+    designer: "",
+    variety: "",
+    variety_candidates: [] as Array<Record<string, unknown>>,
+    friedberg_number: "",
+    pick_number: "",
+    fancy_serial_tags: [] as string[],
+    vam_number: "",
+    fs_number: "",
+    error_type: "",
+    catalog_numbers: {} as Record<string, string>,
   });
 
   // Pre-fill from the Junk Silver calculator ("X × Face" intake preset) passed via router state.
@@ -871,6 +888,30 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
         language: String(c.language || f.language || ""),
         raw_condition: String(c.raw_condition || f.raw_condition || ""),
         taxonomy_path: taxPath,
+        mint_mark: String(c.mint_mark || f.mint_mark || ""),
+        mintage: c.mintage ?? f.mintage,
+        is_key_date: Boolean(c.is_key_date || f.is_key_date),
+        composition: String(c.composition || f.composition || ""),
+        diameter_mm: c.diameter_mm != null ? String(c.diameter_mm) : f.diameter_mm,
+        thickness_mm: c.thickness_mm != null ? String(c.thickness_mm) : f.thickness_mm,
+        edge_type: String(c.edge_type || f.edge_type || ""),
+        designer: String(c.designer || f.designer || ""),
+        variety: String(c.variety || f.variety || ""),
+        variety_candidates: Array.isArray(c.variety_candidates)
+          ? c.variety_candidates
+          : f.variety_candidates,
+        friedberg_number: String(c.friedberg_number || f.friedberg_number || ""),
+        pick_number: String(c.pick_number || f.pick_number || ""),
+        fancy_serial_tags: Array.isArray(c.fancy_serial_tags)
+          ? c.fancy_serial_tags
+          : f.fancy_serial_tags,
+        vam_number: String(c.vam_number || f.vam_number || ""),
+        fs_number: String(c.fs_number || f.fs_number || ""),
+        error_type: String(c.error_type || f.error_type || ""),
+        catalog_numbers:
+          c.catalog_numbers && typeof c.catalog_numbers === "object"
+            ? c.catalog_numbers
+            : f.catalog_numbers,
       };
       });
       if (hasIdentifiedCandidateInfo(c)) {
@@ -1740,6 +1781,86 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
               className="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm"
             />
           </div>
+
+          {(form.mintage ||
+            form.is_key_date ||
+            form.composition ||
+            form.diameter_mm ||
+            form.mint_mark ||
+            form.variety_candidates.length > 0 ||
+            form.friedberg_number) && (
+            <div className="sm:col-span-2 rounded-xl border border-amber-500/20 bg-amber-500/5 p-3 space-y-2">
+              <p className="text-xs font-semibold uppercase tracking-wide text-amber-300">
+                Enriched reference specs
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+                <label>
+                  <span className="text-slate-400 block mb-1">Mint Mark</span>
+                  <input
+                    value={form.mint_mark}
+                    onChange={(e) => setForm({ ...form, mint_mark: e.target.value })}
+                    className="w-full px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-800 font-mono"
+                  />
+                </label>
+                <label>
+                  <span className="text-slate-400 block mb-1">Mintage</span>
+                  <input
+                    type="number"
+                    value={form.mintage ?? ""}
+                    onChange={(e) =>
+                      setForm({
+                        ...form,
+                        mintage: e.target.value ? Number(e.target.value) : null,
+                      })
+                    }
+                    className="w-full px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-800 font-mono"
+                  />
+                </label>
+                <label className="flex items-end gap-2 pb-1">
+                  <input
+                    type="checkbox"
+                    checked={form.is_key_date}
+                    onChange={(e) => setForm({ ...form, is_key_date: e.target.checked })}
+                  />
+                  <span className="text-slate-300">Key date</span>
+                </label>
+                <label className="sm:col-span-2">
+                  <span className="text-slate-400 block mb-1">Composition</span>
+                  <input
+                    value={form.composition}
+                    onChange={(e) => setForm({ ...form, composition: e.target.value })}
+                    className="w-full px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-800"
+                  />
+                </label>
+                <label>
+                  <span className="text-slate-400 block mb-1">Diameter (mm)</span>
+                  <input
+                    value={form.diameter_mm ?? ""}
+                    onChange={(e) => setForm({ ...form, diameter_mm: e.target.value || null })}
+                    className="w-full px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-800 font-mono"
+                  />
+                </label>
+                {form.category === "PAPER" && (
+                  <label>
+                    <span className="text-slate-400 block mb-1">Friedberg #</span>
+                    <input
+                      value={form.friedberg_number}
+                      onChange={(e) => setForm({ ...form, friedberg_number: e.target.value })}
+                      className="w-full px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-800 font-mono"
+                    />
+                  </label>
+                )}
+              </div>
+              {form.variety_candidates.length > 0 && (
+                <div className="text-xs text-slate-300">
+                  <span className="text-slate-400">Variety candidates: </span>
+                  {form.variety_candidates
+                    .map((v) => String(v.title || v.ref_key || "variety"))
+                    .join(" · ")}
+                </div>
+              )}
+            </div>
+          )}
 
           {form.category !== "CARD" &&
             form.category !== "BAR" &&

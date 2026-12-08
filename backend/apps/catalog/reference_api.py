@@ -14,6 +14,7 @@ from apps.catalog.reference_catalog import match_static_reference
 from apps.catalog.reference_data.banknote_guru import analyze_us_serial
 from apps.catalog.reference_data.grading import lookup_glossary_term
 from apps.catalog.reference_data.storage_fit import recommend_storage_fit
+from apps.catalog.reference_sync import get_reference_coverage_status
 from apps.valuation.services import compute_grading_roi_usd
 
 logger = logging.getLogger(__name__)
@@ -170,3 +171,10 @@ def reference_sync_status(request: Any) -> list[dict[str, Any]]:
         }
         for log in logs
     ]
+
+
+@reference_router.get("/coverage")
+def reference_coverage(request: Any) -> dict[str, Any]:
+    """Return per-domain factual corpus coverage counts and completeness gates."""
+    _rl(request, "reference_coverage")
+    return get_reference_coverage_status()

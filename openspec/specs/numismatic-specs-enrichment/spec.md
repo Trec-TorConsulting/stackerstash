@@ -13,7 +13,7 @@ The system SHALL persist structured numismatic specification attributes on `Coll
 - **THEN** the system validates and persists those fields and returns them in `ItemOut`
 
 ### Requirement: Automatic spec enrichment during appraisal
-The system SHALL return matched `StaticNumismaticSpec` database records from `match_static_reference` without raising `AttributeError` on `varieties`, preserve `VINTAGE_BAR` as `"BAR"`, and search beyond the first 200 database rows.
+The system SHALL populate empty non-USER specification fields during appraisal from local static reference first when matched, then PCGS/Numista (when configured), then AI `inferred_specs`, preserve USER variety/mintage/attributions, return matched static records without `AttributeError` on varieties, preserve `VINTAGE_BAR` as `"BAR"`, and search beyond the first 200 database rows.
 
 #### Scenario: Auto-populating specs for a coin missing mintage and diameter
 - **WHEN** an appraisal runs for a coin whose `mintage` and `diameter_mm` are empty and Numista or PCGS returns matching catalog specs
@@ -30,6 +30,10 @@ The system SHALL return matched `StaticNumismaticSpec` database records from `ma
 #### Scenario: Vintage bullion bar item kind preserved
 - **WHEN** `match_static_reference` matches a `StaticNumismaticSpec` with `item_kind == "VINTAGE_BAR"`
 - **THEN** the returned category is `"BAR"` rather than `"COIN"`
+
+#### Scenario: Static match applied before external catalogs
+- **WHEN** appraisal has both a confident static match and Numista data for different empty fields
+- **THEN** empty fields present on the static match are filled from static provenance and remaining empties may still be filled from Numista
 
 ### Requirement: Physical verification context for collectors
 The system SHALL apply word-boundary country matching, exact fractional-dollar denomination precedence, denomination-gated Canadian silver rules, complete Air-Tite capsule tiers, and all mint security feature mappings.
@@ -56,3 +60,25 @@ The system SHALL persist structured variety and error attribution fields on coin
 #### Scenario: Attributing a Morgan Dollar VAM and Cherrypicker FS number
 - **WHEN** a user enters `vam_number = "VAM-14A"` and `fs_number = "FS-101"` on a Morgan Dollar
 - **THEN** the system persists both attribution fields, displays them in the Numismatic Specs panel, and preserves them on subsequent appraisals
+
+### Requirement: Local static reference is a first-class spec enrichment source
+The system SHALL merge specs from a confident local static reference match (including transition-year metal resolution) into `CollectionItem` specification fields during create/update hydration and appraisal, with provenance distinct from `USER`, `AI`, `PCGS`, and `NUMISTA`, without overwriting USER fields.
+
+#### Scenario: Appraisal fills diameter from static match when Numista absent
+- **WHEN** appraisal runs for a coin with empty `diameter_mm`, no Numista/PCGS specs, and a confident static match that includes diameter
+- **THEN** `diameter_mm` is set from the static match and provenance records the static source
+
+#### Scenario: Transition-year composition written to the item
+- **WHEN** enrichment resolves a US transition-year alloy (for example 1964 quarter silver) via local rules
+- **THEN** empty `composition` (and related fine-metal fields when applicable) are persisted on the item rather than left only on a transient match blob
+
+### Requirement: Variety and error attributions participate in enrichment display and merge
+The system SHALL treat structured variety/error fields (`vam_number`, `fs_number`, `breen_number`, `overton_number`, `snow_number`, `error_type`, and free-text `variety`) as part of the thorough numismatic record: accept them on item read/write paths used by collectors, preserve USER values, and allow hydration to suggest or fill empty attributions from local variety candidates when unambiguous.
+
+#### Scenario: Unambiguous famous error attribution hydrated
+- **WHEN** an item matches a single cataloged famous error (for example 1955 DDO Lincoln) and `error_type` / variety fields are empty
+- **THEN** hydration may set the corresponding attribution fields with static provenance
+
+#### Scenario: Ambiguous VAM candidates do not overwrite empty variety with a guess
+- **WHEN** a date/mint has multiple major VAM candidates and no single variety is confirmed
+- **THEN** the system does not invent a single `vam_number` on the item; it may expose candidates for user selection without marking a false attribution

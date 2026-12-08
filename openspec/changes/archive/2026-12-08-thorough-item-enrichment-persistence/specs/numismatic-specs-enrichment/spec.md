@@ -1,0 +1,50 @@
+# Spec Delta
+
+## ADDED Requirements
+
+### Requirement: Local static reference is a first-class spec enrichment source
+The system SHALL merge specs from a confident local static reference match (including transition-year metal resolution) into `CollectionItem` specification fields during create/update hydration and appraisal, with provenance distinct from `USER`, `AI`, `PCGS`, and `NUMISTA`, without overwriting USER fields.
+
+#### Scenario: Appraisal fills diameter from static match when Numista absent
+- **WHEN** appraisal runs for a coin with empty `diameter_mm`, no Numista/PCGS specs, and a confident static match that includes diameter
+- **THEN** `diameter_mm` is set from the static match and provenance records the static source
+
+#### Scenario: Transition-year composition written to the item
+- **WHEN** enrichment resolves a US transition-year alloy (for example 1964 quarter silver) via local rules
+- **THEN** empty `composition` (and related fine-metal fields when applicable) are persisted on the item rather than left only on a transient match blob
+
+### Requirement: Variety and error attributions participate in enrichment display and merge
+The system SHALL treat structured variety/error fields (`vam_number`, `fs_number`, `breen_number`, `overton_number`, `snow_number`, `error_type`, and free-text `variety`) as part of the thorough numismatic record: accept them on item read/write paths used by collectors, preserve USER values, and allow hydration to suggest or fill empty attributions from local variety candidates when unambiguous.
+
+#### Scenario: Unambiguous famous error attribution hydrated
+- **WHEN** an item matches a single cataloged famous error (for example 1955 DDO Lincoln) and `error_type` / variety fields are empty
+- **THEN** hydration may set the corresponding attribution fields with static provenance
+
+#### Scenario: Ambiguous VAM candidates do not overwrite empty variety with a guess
+- **WHEN** a date/mint has multiple major VAM candidates and no single variety is confirmed
+- **THEN** the system does not invent a single `vam_number` on the item; it may expose candidates for user selection without marking a false attribution
+
+## MODIFIED Requirements
+
+### Requirement: Automatic spec enrichment during appraisal
+The system SHALL populate empty non-USER specification fields during appraisal from local static reference first when matched, then PCGS/Numista (when configured), then AI `inferred_specs`, preserve USER variety/mintage/attributions, return matched static records without `AttributeError` on varieties, preserve `VINTAGE_BAR` as `"BAR"`, and search beyond the first 200 database rows.
+
+#### Scenario: Auto-populating specs for a coin missing mintage and diameter
+- **WHEN** an appraisal runs for a coin whose `mintage` and `diameter_mm` are empty and Numista or PCGS returns matching catalog specs
+- **THEN** the system populates the empty specification fields and marks their provenance in the item's spec metadata
+
+#### Scenario: Preserving user-entered variety or mintage
+- **WHEN** a user has manually entered a `variety` (e.g., `VAM-14A`) or `mintage` on an item and runs an appraisal
+- **THEN** the system preserves the user's manually entered value instead of overwriting it with external catalog data
+
+#### Scenario: Seeded Mercury Dime DB record matched
+- **WHEN** `match_static_reference` is called for `"1916-D Mercury Dime"`
+- **THEN** it reads `varieties` safely from `extra_specs`, returns the `StaticNumismaticSpec` record with `diameter_mm` and `composition`, and does not swallow `AttributeError`
+
+#### Scenario: Vintage bullion bar item kind preserved
+- **WHEN** `match_static_reference` matches a `StaticNumismaticSpec` with `item_kind == "VINTAGE_BAR"`
+- **THEN** the returned category is `"BAR"` rather than `"COIN"`
+
+#### Scenario: Static match applied before external catalogs
+- **WHEN** appraisal has both a confident static match and Numista data for different empty fields
+- **THEN** empty fields present on the static match are filled from static provenance and remaining empties may still be filled from Numista

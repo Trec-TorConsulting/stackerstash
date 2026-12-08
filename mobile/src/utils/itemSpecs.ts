@@ -56,6 +56,10 @@ export function buildSpecCards(item: CollectionItem): SpecCard[] {
     ['Mint / Refiner', item.mint_or_refiner],
     ['Series', item.series],
     ['Variety', item.variety],
+    ['VAM #', item.vam_number],
+    ['FS #', item.fs_number],
+    ['Error Type', item.error_type],
+    ['Key Date', item.is_key_date ? 'Yes' : null],
     ['Mintage', item.mintage, (v) => Number(v).toLocaleString('en-US')],
     ['Quantity', item.quantity && Number(item.quantity) > 1 ? item.quantity : null],
   ]);
@@ -83,7 +87,17 @@ export function buildSpecCards(item: CollectionItem): SpecCard[] {
   }
 
   if (category === 'PAPER') {
-    const paper = rows([['Serial Number', item.serial_number]]);
+    const paper = rows([
+      ['Serial Number', item.serial_number],
+      ['Friedberg #', item.friedberg_number],
+      ['Pick #', item.pick_number],
+      [
+        'Fancy Serial Tags',
+        Array.isArray(item.fancy_serial_tags) && item.fancy_serial_tags.length
+          ? item.fancy_serial_tags.join(', ')
+          : null,
+      ],
+    ]);
     if (paper.length) cards.push({ key: 'paper', title: 'PAPER CURRENCY', rows: paper });
   }
 

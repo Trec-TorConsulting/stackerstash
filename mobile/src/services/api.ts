@@ -268,7 +268,18 @@ export interface CollectionItem {
   serial_number?: string | null;
   vendor?: string | null;
   mintage?: number | null;
+  is_key_date?: boolean;
   variety?: string | null;
+  vam_number?: string | null;
+  fs_number?: string | null;
+  breen_number?: string | null;
+  overton_number?: string | null;
+  snow_number?: string | null;
+  error_type?: string | null;
+  pick_number?: string | null;
+  friedberg_number?: string | null;
+  fancy_serial_tags?: string[] | null;
+  variety_candidates?: Array<Record<string, unknown>> | null;
   composition?: string | null;
   gross_weight_grams?: number | string | null;
   diameter_mm?: number | string | null;

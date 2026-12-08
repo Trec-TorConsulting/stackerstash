@@ -1,0 +1,1159 @@
+[
+  {
+    "ref_key": "us_fr_237_1899_silver_cert",
+    "record_kind": "BANKNOTE",
+    "country": "United States",
+    "title": "1899 $1 Silver Certificate 'Black Eagle'",
+    "series": "1899",
+    "denomination": "$1",
+    "friedberg_number": "Fr. 237",
+    "seal_color": "Blue",
+    "size_class": "LARGE",
+    "width_mm": "187.00",
+    "height_mm": "79.00",
+    "signatures": [
+      "Lyons",
+      "Roberts"
+    ],
+    "keywords": [
+      "1899 $1",
+      "BLACK EAGLE",
+      "SILVER CERTIFICATE 1899"
+    ],
+    "extra_specs": {
+      "obverse_vignette": "American Bald Eagle perched on flag above Lincoln & Grant",
+      "popular_name": "Black Eagle"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STATIC_SEED"
+  },
+  {
+    "ref_key": "us_fr_1600_1928_red_seal",
+    "record_kind": "BANKNOTE",
+    "country": "United States",
+    "title": "1928 $1 United States Note (Red Seal)",
+    "series": "1928",
+    "denomination": "$1",
+    "friedberg_number": "Fr. 1600",
+    "seal_color": "Red",
+    "size_class": "SMALL",
+    "width_mm": "156.00",
+    "height_mm": "66.30",
+    "signatures": [
+      "Woods",
+      "Mellon"
+    ],
+    "keywords": [
+      "1928 RED SEAL $1",
+      "1928 UNITED STATES NOTE",
+      "WOODS MELLON $1"
+    ],
+    "extra_specs": {
+      "popular_name": "1928 Red Seal Dollar",
+      "mintage": 1656000
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STATIC_SEED"
+  },
+  {
+    "country": "United States",
+    "series": "1928",
+    "denomination": "$1",
+    "friedberg_number": "Fr. 1500",
+    "pick_number": "",
+    "charter_number": null,
+    "frb_district": "",
+    "seal_color": "Red",
+    "size_class": "SMALL",
+    "width_mm": "156.00",
+    "height_mm": "66.30",
+    "signatures": [
+      "Woods",
+      "Woodin"
+    ],
+    "serial_range_start": null,
+    "serial_range_end": null,
+    "print_run_size": 1872012,
+    "is_scarce_run": false,
+    "keywords": [
+      "1928 RED SEAL $1",
+      "FR 1500",
+      "FUNNYBACK",
+      "UNITED STATES NOTE"
+    ],
+    "extra_specs": {
+      "popular_name": "Funnyback",
+      "obligation": "United States Note",
+      "print_note": "About 1,872,012 printed. Most were released in Puerto Rico in 1948-1949 rather than in the initial U.S. release.",
+      "correction_note": "The root demo row us_fr_1600_1928_red_seal assigns Fr. 1600 to this red-seal note. Friedberg Fr. 1500 is the 1928 $1 United States Note. Fr. 1600 is the silver certificate."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "us_fr_1500_1928_us_note",
+    "record_kind": "BANKNOTE",
+    "title": "1928 $1 United States Note (Red Seal)"
+  },
+  {
+    "country": "United States",
+    "series": "1928",
+    "denomination": "$1",
+    "friedberg_number": "Fr. 1600",
+    "pick_number": "",
+    "charter_number": null,
+    "frb_district": "",
+    "seal_color": "Blue",
+    "size_class": "SMALL",
+    "width_mm": "156.00",
+    "height_mm": "66.30",
+    "signatures": [
+      "Tate",
+      "Mellon"
+    ],
+    "serial_range_start": null,
+    "serial_range_end": null,
+    "print_run_size": 638296908,
+    "is_scarce_run": false,
+    "keywords": [
+      "1928 $1 SILVER CERTIFICATE",
+      "FR 1600",
+      "FUNNYBACK",
+      "TATE MELLON"
+    ],
+    "extra_specs": {
+      "popular_name": "Funnyback",
+      "obligation": "Silver Certificate",
+      "correction_note": "Authoritative Fr. 1600 row. Do not use the root demo key us_fr_1600_1928_red_seal for this Friedberg number."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "us_fr_1600_1928_silver_cert",
+    "record_kind": "BANKNOTE",
+    "title": "1928 $1 Silver Certificate (Funnyback)"
+  },
+  {
+    "country": "United States",
+    "series": "1928A",
+    "denomination": "$1",
+    "friedberg_number": "Fr. 1601",
+    "pick_number": "",
+    "charter_number": null,
+    "frb_district": "",
+    "seal_color": "Blue",
+    "size_class": "SMALL",
+    "width_mm": "156.00",
+    "height_mm": "66.30",
+    "signatures": [
+      "Woods",
+      "Mellon"
+    ],
+    "serial_range_start": null,
+    "serial_range_end": null,
+    "print_run_size": 226780950,
+    "is_scarce_run": false,
+    "keywords": [
+      "1928A $1",
+      "FR 1601",
+      "SILVER CERTIFICATE"
+    ],
+    "extra_specs": {
+      "obligation": "Silver Certificate",
+      "popular_name": "Funnyback"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "us_fr_1601_1928a_silver_cert",
+    "record_kind": "BANKNOTE",
+    "title": "1928A $1 Silver Certificate"
+  },
+  {
+    "country": "United States",
+    "series": "1928B",
+    "denomination": "$1",
+    "friedberg_number": "Fr. 1602",
+    "pick_number": "",
+    "charter_number": null,
+    "frb_district": "",
+    "seal_color": "Blue",
+    "size_class": "SMALL",
+    "width_mm": "156.00",
+    "height_mm": "66.30",
+    "signatures": [
+      "Woods",
+      "Mills"
+    ],
+    "serial_range_start": null,
+    "serial_range_end": null,
+    "print_run_size": null,
+    "is_scarce_run": false,
+    "keywords": [
+      "1928B $1",
+      "FR 1602",
+      "SILVER CERTIFICATE"
+    ],
+    "extra_specs": {
+      "obligation": "Silver Certificate"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "us_fr_1602_1928b_silver_cert",
+    "record_kind": "BANKNOTE",
+    "title": "1928B $1 Silver Certificate"
+  },
+  {
+    "country": "United States",
+    "series": "1928C",
+    "denomination": "$1",
+    "friedberg_number": "Fr. 1603",
+    "pick_number": "",
+    "charter_number": null,
+    "frb_district": "",
+    "seal_color": "Blue",
+    "size_class": "SMALL",
+    "width_mm": "156.00",
+    "height_mm": "66.30",
+    "signatures": [
+      "Woods",
+      "Woodin"
+    ],
+    "serial_range_start": null,
+    "serial_range_end": null,
+    "print_run_size": 5364348,
+    "is_scarce_run": true,
+    "keywords": [
+      "1928C $1",
+      "FR 1603",
+      "SCARCE SILVER CERTIFICATE"
+    ],
+    "extra_specs": {
+      "scarce": true,
+      "obligation": "Silver Certificate"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "us_fr_1603_1928c_silver_cert",
+    "record_kind": "BANKNOTE",
+    "title": "1928C $1 Silver Certificate"
+  },
+  {
+    "country": "United States",
+    "series": "1928D",
+    "denomination": "$1",
+    "friedberg_number": "Fr. 1604",
+    "pick_number": "",
+    "charter_number": null,
+    "frb_district": "",
+    "seal_color": "Blue",
+    "size_class": "SMALL",
+    "width_mm": "156.00",
+    "height_mm": "66.30",
+    "signatures": [
+      "Julian",
+      "Woodin"
+    ],
+    "serial_range_start": null,
+    "serial_range_end": null,
+    "print_run_size": null,
+    "is_scarce_run": false,
+    "keywords": [
+      "1928D $1",
+      "FR 1604"
+    ],
+    "extra_specs": {
+      "scarce": true,
+      "obligation": "Silver Certificate"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "us_fr_1604_1928d_silver_cert",
+    "record_kind": "BANKNOTE",
+    "title": "1928D $1 Silver Certificate"
+  },
+  {
+    "country": "United States",
+    "series": "1928E",
+    "denomination": "$1",
+    "friedberg_number": "Fr. 1605",
+    "pick_number": "",
+    "charter_number": null,
+    "frb_district": "",
+    "seal_color": "Blue",
+    "size_class": "SMALL",
+    "width_mm": "156.00",
+    "height_mm": "66.30",
+    "signatures": [
+      "Julian",
+      "Morgenthau"
+    ],
+    "serial_range_start": null,
+    "serial_range_end": null,
+    "print_run_size": null,
+    "is_scarce_run": true,
+    "keywords": [
+      "1928E $1",
+      "FR 1605",
+      "KEY SILVER CERTIFICATE"
+    ],
+    "extra_specs": {
+      "scarce": true,
+      "key_small_size_note": true,
+      "obligation": "Silver Certificate"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "us_fr_1605_1928e_silver_cert",
+    "record_kind": "BANKNOTE",
+    "title": "1928E $1 Silver Certificate"
+  },
+  {
+    "country": "United States",
+    "series": "1934",
+    "denomination": "$1",
+    "friedberg_number": "Fr. 1606",
+    "pick_number": "",
+    "charter_number": null,
+    "frb_district": "",
+    "seal_color": "Blue",
+    "size_class": "SMALL",
+    "width_mm": "156.00",
+    "height_mm": "66.30",
+    "signatures": [
+      "Julian",
+      "Morgenthau"
+    ],
+    "serial_range_start": null,
+    "serial_range_end": null,
+    "print_run_size": null,
+    "is_scarce_run": false,
+    "keywords": [
+      "1934 $1 SILVER CERTIFICATE",
+      "FR 1606"
+    ],
+    "extra_specs": {
+      "obligation": "Silver Certificate"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "us_fr_1606_1934_silver_cert",
+    "record_kind": "BANKNOTE",
+    "title": "1934 $1 Silver Certificate"
+  },
+  {
+    "country": "United States",
+    "series": "1935",
+    "denomination": "$1",
+    "friedberg_number": "Fr. 1607",
+    "pick_number": "",
+    "charter_number": null,
+    "frb_district": "",
+    "seal_color": "Blue",
+    "size_class": "SMALL",
+    "width_mm": "156.00",
+    "height_mm": "66.30",
+    "signatures": [
+      "Julian",
+      "Morgenthau"
+    ],
+    "serial_range_start": null,
+    "serial_range_end": null,
+    "print_run_size": null,
+    "is_scarce_run": false,
+    "keywords": [
+      "1935 $1",
+      "FR 1607",
+      "SILVER CERTIFICATE"
+    ],
+    "extra_specs": {
+      "obligation": "Silver Certificate"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "us_fr_1607_1935_silver_cert",
+    "record_kind": "BANKNOTE",
+    "title": "1935 $1 Silver Certificate"
+  },
+  {
+    "country": "United States",
+    "series": "1935A",
+    "denomination": "$1",
+    "friedberg_number": "Fr. 1608",
+    "pick_number": "",
+    "charter_number": null,
+    "frb_district": "",
+    "seal_color": "Blue",
+    "size_class": "SMALL",
+    "width_mm": "156.00",
+    "height_mm": "66.30",
+    "signatures": [
+      "Julian",
+      "Morgenthau"
+    ],
+    "serial_range_start": null,
+    "serial_range_end": null,
+    "print_run_size": null,
+    "is_scarce_run": false,
+    "keywords": [
+      "1935A $1",
+      "FR 1608",
+      "SILVER CERTIFICATE"
+    ],
+    "extra_specs": {
+      "obligation": "Silver Certificate",
+      "related": [
+        "Fr. 2300 Hawaii",
+        "Fr. 2306 North Africa"
+      ]
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "us_fr_1608_1935a_silver_cert",
+    "record_kind": "BANKNOTE",
+    "title": "1935A $1 Silver Certificate"
+  },
+  {
+    "country": "United States",
+    "series": "1957",
+    "denomination": "$1",
+    "friedberg_number": "Fr. 1619",
+    "pick_number": "",
+    "charter_number": null,
+    "frb_district": "",
+    "seal_color": "Blue",
+    "size_class": "SMALL",
+    "width_mm": "156.00",
+    "height_mm": "66.30",
+    "signatures": [
+      "Priest",
+      "Anderson"
+    ],
+    "serial_range_start": null,
+    "serial_range_end": null,
+    "print_run_size": null,
+    "is_scarce_run": false,
+    "keywords": [
+      "1957 $1",
+      "FR 1619",
+      "SILVER CERTIFICATE"
+    ],
+    "extra_specs": {
+      "obligation": "Silver Certificate",
+      "index_note": "Late small-size $1 silver certificate. Confirm the series letter before using a narrower Friedberg suffix."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "us_fr_1619_1957_silver_cert",
+    "record_kind": "BANKNOTE",
+    "title": "1957 $1 Silver Certificate"
+  },
+  {
+    "country": "United States",
+    "series": "1935A",
+    "denomination": "$1",
+    "friedberg_number": "Fr. 2300",
+    "pick_number": "",
+    "charter_number": null,
+    "frb_district": "",
+    "seal_color": "Brown",
+    "size_class": "SMALL",
+    "width_mm": "156.00",
+    "height_mm": "66.30",
+    "signatures": [
+      "Julian",
+      "Morgenthau"
+    ],
+    "serial_range_start": null,
+    "serial_range_end": null,
+    "print_run_size": null,
+    "is_scarce_run": false,
+    "keywords": [
+      "HAWAII $1",
+      "FR 2300",
+      "1935A HAWAII",
+      "BROWN SEAL"
+    ],
+    "extra_specs": {
+      "overprint": "HAWAII",
+      "wwii_emergency": true,
+      "popular_name": "Hawaii overprint"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "us_fr_2300_1935a_hawaii",
+    "record_kind": "BANKNOTE",
+    "title": "1935A $1 Hawaii Silver Certificate"
+  },
+  {
+    "country": "United States",
+    "series": "1935A",
+    "denomination": "$1",
+    "friedberg_number": "Fr. 2306",
+    "pick_number": "",
+    "charter_number": null,
+    "frb_district": "",
+    "seal_color": "Yellow",
+    "size_class": "SMALL",
+    "width_mm": "156.00",
+    "height_mm": "66.30",
+    "signatures": [
+      "Julian",
+      "Morgenthau"
+    ],
+    "serial_range_start": null,
+    "serial_range_end": null,
+    "print_run_size": null,
+    "is_scarce_run": false,
+    "keywords": [
+      "NORTH AFRICA $1",
+      "FR 2306",
+      "YELLOW SEAL"
+    ],
+    "extra_specs": {
+      "overprint": "None on the face beyond the yellow seal",
+      "wwii_emergency": true,
+      "popular_name": "North Africa yellow seal"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "us_fr_2306_1935a_north_africa",
+    "record_kind": "BANKNOTE",
+    "title": "1935A $1 North Africa Silver Certificate"
+  },
+  {
+    "country": "United States",
+    "series": "1923",
+    "denomination": "$1",
+    "friedberg_number": "Fr. 40",
+    "pick_number": "",
+    "charter_number": null,
+    "frb_district": "",
+    "seal_color": "Red",
+    "size_class": "LARGE",
+    "width_mm": "187.00",
+    "height_mm": "79.00",
+    "signatures": [
+      "Speelman",
+      "White"
+    ],
+    "serial_range_start": null,
+    "serial_range_end": null,
+    "print_run_size": null,
+    "is_scarce_run": false,
+    "keywords": [
+      "1923 $1 RED SEAL",
+      "FR 40",
+      "LARGE SIZE $1"
+    ],
+    "extra_specs": {
+      "obligation": "United States Note",
+      "size": "Large"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "us_fr_40_1923_legal_tender",
+    "record_kind": "BANKNOTE",
+    "title": "1923 $1 Legal Tender Note"
+  },
+  {
+    "country": "United States",
+    "series": "1901",
+    "denomination": "$10",
+    "friedberg_number": "Fr. 122",
+    "pick_number": "",
+    "charter_number": null,
+    "frb_district": "",
+    "seal_color": "Red",
+    "size_class": "LARGE",
+    "width_mm": "187.00",
+    "height_mm": "79.00",
+    "signatures": [
+      "Speelman",
+      "White"
+    ],
+    "serial_range_start": null,
+    "serial_range_end": null,
+    "print_run_size": null,
+    "is_scarce_run": false,
+    "keywords": [
+      "1901 $10 BISON",
+      "FR 122",
+      "BISON NOTE"
+    ],
+    "extra_specs": {
+      "popular_name": "Bison",
+      "signature_note": "Fr. 122 is the common Speelman-White signature combination of the 1901 $10."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "us_fr_122_1901_bison",
+    "record_kind": "BANKNOTE",
+    "title": "1901 $10 Legal Tender Note (Bison)"
+  },
+  {
+    "country": "United States",
+    "series": "1899",
+    "denomination": "$5",
+    "friedberg_number": "Fr. 281",
+    "pick_number": "",
+    "charter_number": null,
+    "frb_district": "",
+    "seal_color": "Blue",
+    "size_class": "LARGE",
+    "width_mm": "187.00",
+    "height_mm": "79.00",
+    "signatures": [
+      "Speelman",
+      "White"
+    ],
+    "serial_range_start": null,
+    "serial_range_end": null,
+    "print_run_size": null,
+    "is_scarce_run": false,
+    "keywords": [
+      "1899 $5 CHIEF",
+      "FR 281",
+      "CHIEF ONEPAPA"
+    ],
+    "extra_specs": {
+      "popular_name": "Chief",
+      "portrait": "Chief Running Antelope",
+      "signature_note": "Fr. 281 is the common Speelman-White $5 Chief."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "us_fr_281_1899_chief",
+    "record_kind": "BANKNOTE",
+    "title": "1899 $5 Silver Certificate (Chief)"
+  },
+  {
+    "country": "United States",
+    "series": "1896",
+    "denomination": "$1",
+    "friedberg_number": "Fr. 224",
+    "pick_number": "",
+    "charter_number": null,
+    "frb_district": "",
+    "seal_color": "Blue",
+    "size_class": "LARGE",
+    "width_mm": "187.00",
+    "height_mm": "79.00",
+    "signatures": [],
+    "serial_range_start": null,
+    "serial_range_end": null,
+    "print_run_size": null,
+    "is_scarce_run": false,
+    "keywords": [
+      "1896 $1 EDUCATIONAL",
+      "FR 224",
+      "EDUCATIONAL NOTE"
+    ],
+    "extra_specs": {
+      "popular_name": "Educational",
+      "signature_note": "Fr. 224 is one signature variety of the 1896 $1. Fr. 225 is the other."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "us_fr_224_1896_educational",
+    "record_kind": "BANKNOTE",
+    "title": "1896 $1 Silver Certificate (Educational)"
+  },
+  {
+    "country": "United States",
+    "series": "1922",
+    "denomination": "$10",
+    "friedberg_number": "Fr. 1173",
+    "pick_number": "",
+    "charter_number": null,
+    "frb_district": "",
+    "seal_color": "Gold",
+    "size_class": "LARGE",
+    "width_mm": "187.00",
+    "height_mm": "79.00",
+    "signatures": [
+      "Speelman",
+      "White"
+    ],
+    "serial_range_start": null,
+    "serial_range_end": null,
+    "print_run_size": null,
+    "is_scarce_run": false,
+    "keywords": [
+      "1922 $10 GOLD CERTIFICATE",
+      "FR 1173"
+    ],
+    "extra_specs": {
+      "obligation": "Gold Certificate"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "us_fr_1173_1922_gold_cert",
+    "record_kind": "BANKNOTE",
+    "title": "1922 $10 Gold Certificate"
+  },
+  {
+    "country": "United States",
+    "series": "1928",
+    "denomination": "$10",
+    "friedberg_number": "Fr. 2400",
+    "pick_number": "",
+    "charter_number": null,
+    "frb_district": "",
+    "seal_color": "Gold",
+    "size_class": "SMALL",
+    "width_mm": "156.00",
+    "height_mm": "66.30",
+    "signatures": [
+      "Woods",
+      "Mellon"
+    ],
+    "serial_range_start": null,
+    "serial_range_end": null,
+    "print_run_size": null,
+    "is_scarce_run": false,
+    "keywords": [
+      "1928 $10 GOLD CERTIFICATE",
+      "FR 2400"
+    ],
+    "extra_specs": {
+      "obligation": "Gold Certificate"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "us_fr_2400_1928_10_gold",
+    "record_kind": "BANKNOTE",
+    "title": "1928 $10 Gold Certificate"
+  },
+  {
+    "country": "United States",
+    "series": "1928",
+    "denomination": "$20",
+    "friedberg_number": "Fr. 2402",
+    "pick_number": "",
+    "charter_number": null,
+    "frb_district": "",
+    "seal_color": "Gold",
+    "size_class": "SMALL",
+    "width_mm": "156.00",
+    "height_mm": "66.30",
+    "signatures": [
+      "Woods",
+      "Mellon"
+    ],
+    "serial_range_start": null,
+    "serial_range_end": null,
+    "print_run_size": null,
+    "is_scarce_run": false,
+    "keywords": [
+      "1928 $20 GOLD CERTIFICATE",
+      "FR 2402"
+    ],
+    "extra_specs": {
+      "obligation": "Gold Certificate"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "us_fr_2402_1928_20_gold",
+    "record_kind": "BANKNOTE",
+    "title": "1928 $20 Gold Certificate"
+  },
+  {
+    "country": "United States",
+    "series": "1928",
+    "denomination": "$50",
+    "friedberg_number": "Fr. 2404",
+    "pick_number": "",
+    "charter_number": null,
+    "frb_district": "",
+    "seal_color": "Gold",
+    "size_class": "SMALL",
+    "width_mm": "156.00",
+    "height_mm": "66.30",
+    "signatures": [
+      "Woods",
+      "Mellon"
+    ],
+    "serial_range_start": null,
+    "serial_range_end": null,
+    "print_run_size": null,
+    "is_scarce_run": false,
+    "keywords": [
+      "1928 $50 GOLD CERTIFICATE",
+      "FR 2404"
+    ],
+    "extra_specs": {
+      "obligation": "Gold Certificate"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "us_fr_2404_1928_50_gold",
+    "record_kind": "BANKNOTE",
+    "title": "1928 $50 Gold Certificate"
+  },
+  {
+    "country": "United States",
+    "series": "1928",
+    "denomination": "$100",
+    "friedberg_number": "Fr. 2405",
+    "pick_number": "",
+    "charter_number": null,
+    "frb_district": "",
+    "seal_color": "Gold",
+    "size_class": "SMALL",
+    "width_mm": "156.00",
+    "height_mm": "66.30",
+    "signatures": [
+      "Woods",
+      "Mellon"
+    ],
+    "serial_range_start": null,
+    "serial_range_end": null,
+    "print_run_size": null,
+    "is_scarce_run": false,
+    "keywords": [
+      "1928 $100 GOLD CERTIFICATE",
+      "FR 2405"
+    ],
+    "extra_specs": {
+      "obligation": "Gold Certificate"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "us_fr_2405_1928_100_gold",
+    "record_kind": "BANKNOTE",
+    "title": "1928 $100 Gold Certificate"
+  },
+  {
+    "country": "United States",
+    "series": "1928",
+    "denomination": "$2",
+    "friedberg_number": "Fr. 1501",
+    "pick_number": "",
+    "charter_number": null,
+    "frb_district": "",
+    "seal_color": "Red",
+    "size_class": "SMALL",
+    "width_mm": "156.00",
+    "height_mm": "66.30",
+    "signatures": [
+      "Tate",
+      "Mellon"
+    ],
+    "serial_range_start": null,
+    "serial_range_end": null,
+    "print_run_size": null,
+    "is_scarce_run": false,
+    "keywords": [
+      "1928 $2 RED SEAL",
+      "FR 1501"
+    ],
+    "extra_specs": {
+      "obligation": "United States Note",
+      "portrait": "Thomas Jefferson"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "us_fr_1501_1928_2_us_note",
+    "record_kind": "BANKNOTE",
+    "title": "1928 $2 United States Note"
+  },
+  {
+    "country": "United States",
+    "series": "1928",
+    "denomination": "$5",
+    "friedberg_number": "Fr. 1525",
+    "pick_number": "",
+    "charter_number": null,
+    "frb_district": "",
+    "seal_color": "Red",
+    "size_class": "SMALL",
+    "width_mm": "156.00",
+    "height_mm": "66.30",
+    "signatures": [
+      "Tate",
+      "Mellon"
+    ],
+    "serial_range_start": null,
+    "serial_range_end": null,
+    "print_run_size": null,
+    "is_scarce_run": false,
+    "keywords": [
+      "1928 $5 RED SEAL",
+      "FR 1525"
+    ],
+    "extra_specs": {
+      "obligation": "United States Note"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "us_fr_1525_1928_5_us_note",
+    "record_kind": "BANKNOTE",
+    "title": "1928 $5 United States Note"
+  },
+  {
+    "country": "United States",
+    "series": "1963",
+    "denomination": "$2",
+    "friedberg_number": "Fr. 1513",
+    "pick_number": "",
+    "charter_number": null,
+    "frb_district": "",
+    "seal_color": "Red",
+    "size_class": "SMALL",
+    "width_mm": "156.00",
+    "height_mm": "66.30",
+    "signatures": [],
+    "serial_range_start": null,
+    "serial_range_end": null,
+    "print_run_size": null,
+    "is_scarce_run": false,
+    "keywords": [
+      "1963 $2 RED SEAL",
+      "FR 1513"
+    ],
+    "extra_specs": {
+      "obligation": "United States Note",
+      "index_note": "Last red-seal $2 before the 1976 Federal Reserve Note."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "us_fr_1513_1963_2_us_note",
+    "record_kind": "BANKNOTE",
+    "title": "1963 $2 United States Note"
+  },
+  {
+    "country": "United States",
+    "series": "1963",
+    "denomination": "$1",
+    "friedberg_number": "Fr. 1900",
+    "pick_number": "",
+    "charter_number": null,
+    "frb_district": "",
+    "seal_color": "Green",
+    "size_class": "SMALL",
+    "width_mm": "156.00",
+    "height_mm": "66.30",
+    "signatures": [],
+    "serial_range_start": null,
+    "serial_range_end": null,
+    "print_run_size": null,
+    "is_scarce_run": false,
+    "keywords": [
+      "1963 $1 FRN",
+      "FR 1900",
+      "FIRST SMALL $1 FEDERAL RESERVE NOTE"
+    ],
+    "extra_specs": {
+      "districts": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J",
+        "K",
+        "L"
+      ],
+      "friedberg_form": "Fr. 1900 with a district letter, for example Fr. 1900-B",
+      "signatures_typical": [
+        "Granahan",
+        "Dillon"
+      ]
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "us_fr_1900_1963_1_frn",
+    "record_kind": "BANKNOTE",
+    "title": "1963 $1 Federal Reserve Note"
+  },
+  {
+    "country": "Canada",
+    "series": "1954",
+    "denomination": "$1",
+    "friedberg_number": "",
+    "pick_number": "P-74",
+    "charter_number": null,
+    "frb_district": "",
+    "seal_color": "",
+    "size_class": "SMALL",
+    "width_mm": "156.00",
+    "height_mm": "66.30",
+    "signatures": [],
+    "serial_range_start": null,
+    "serial_range_end": null,
+    "print_run_size": null,
+    "is_scarce_run": false,
+    "keywords": [
+      "CANADA $1 1954",
+      "PICK 74"
+    ],
+    "extra_specs": {
+      "index_stub": true,
+      "review_pick_number": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "world_pick_ca_1954_1",
+    "record_kind": "BANKNOTE",
+    "title": "1954 Canada $1 (Modified Portrait index stub)"
+  },
+  {
+    "country": "China",
+    "series": "1999",
+    "denomination": "1 Yuan",
+    "friedberg_number": "",
+    "pick_number": "P-895",
+    "charter_number": null,
+    "frb_district": "",
+    "seal_color": "",
+    "size_class": "SMALL",
+    "width_mm": "156.00",
+    "height_mm": "66.30",
+    "signatures": [],
+    "serial_range_start": null,
+    "serial_range_end": null,
+    "print_run_size": null,
+    "is_scarce_run": false,
+    "keywords": [
+      "CHINA 1 YUAN",
+      "PICK 895",
+      "MAO"
+    ],
+    "extra_specs": {
+      "index_stub": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "world_pick_cn_1999_1",
+    "record_kind": "BANKNOTE",
+    "title": "1999 China 1 Yuan"
+  },
+  {
+    "country": "Japan",
+    "series": "2004",
+    "denomination": "1000 Yen",
+    "friedberg_number": "",
+    "pick_number": "P-104",
+    "charter_number": null,
+    "frb_district": "",
+    "seal_color": "",
+    "size_class": "SMALL",
+    "width_mm": "156.00",
+    "height_mm": "66.30",
+    "signatures": [],
+    "serial_range_start": null,
+    "serial_range_end": null,
+    "print_run_size": null,
+    "is_scarce_run": false,
+    "keywords": [
+      "JAPAN 1000 YEN",
+      "PICK 104",
+      "NOGUCHI"
+    ],
+    "extra_specs": {
+      "index_stub": true,
+      "portrait": "Hideyo Noguchi"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "world_pick_jp_2004_1000",
+    "record_kind": "BANKNOTE",
+    "title": "2004 Japan 1000 Yen"
+  },
+  {
+    "country": "United Kingdom",
+    "series": "Polymer",
+    "denomination": "£5",
+    "friedberg_number": "",
+    "pick_number": "P-394",
+    "charter_number": null,
+    "frb_district": "",
+    "seal_color": "",
+    "size_class": "SMALL",
+    "width_mm": "156.00",
+    "height_mm": "66.30",
+    "signatures": [],
+    "serial_range_start": null,
+    "serial_range_end": null,
+    "print_run_size": null,
+    "is_scarce_run": false,
+    "keywords": [
+      "UK 5 POUND",
+      "POLYMER £5",
+      "PICK 394"
+    ],
+    "extra_specs": {
+      "index_stub": true,
+      "review_pick_number": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "world_pick_gb_polymer_5",
+    "record_kind": "BANKNOTE",
+    "title": "Bank of England £5 polymer (index stub)"
+  },
+  {
+    "country": "Australia",
+    "series": "1992",
+    "denomination": "$5",
+    "friedberg_number": "",
+    "pick_number": "P-50",
+    "charter_number": null,
+    "frb_district": "",
+    "seal_color": "",
+    "size_class": "SMALL",
+    "width_mm": "156.00",
+    "height_mm": "66.30",
+    "signatures": [],
+    "serial_range_start": null,
+    "serial_range_end": null,
+    "print_run_size": null,
+    "is_scarce_run": false,
+    "keywords": [
+      "AUSTRALIA $5",
+      "PICK 50",
+      "POLYMER"
+    ],
+    "extra_specs": {
+      "index_stub": true,
+      "review_pick_number": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "world_pick_au_1992_5",
+    "record_kind": "BANKNOTE",
+    "title": "Australia $5 polymer (index stub)"
+  },
+  {
+    "country": "Switzerland",
+    "series": "8th series",
+    "denomination": "10 Francs",
+    "friedberg_number": "",
+    "pick_number": "P-53",
+    "charter_number": null,
+    "frb_district": "",
+    "seal_color": "",
+    "size_class": "SMALL",
+    "width_mm": "156.00",
+    "height_mm": "66.30",
+    "signatures": [],
+    "serial_range_start": null,
+    "serial_range_end": null,
+    "print_run_size": null,
+    "is_scarce_run": false,
+    "keywords": [
+      "SWITZERLAND 10 FRANCS",
+      "PICK 53"
+    ],
+    "extra_specs": {
+      "index_stub": true,
+      "review_pick_number": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "world_pick_ch_10_francs",
+    "record_kind": "BANKNOTE",
+    "title": "Switzerland 10 Francs (index stub)"
+  }
+]

@@ -1,0 +1,370 @@
+[
+  {
+    "ref_key": "us_star_run_2013_1_b_scarce",
+    "record_kind": "STAR_RUN",
+    "country": "United States",
+    "title": "2013 $1 Federal Reserve Star Note (B - New York, Run 1)",
+    "series": "2013",
+    "denomination": "$1",
+    "frb_district": "B",
+    "seal_color": "Green",
+    "size_class": "SMALL",
+    "width_mm": "156.00",
+    "height_mm": "66.30",
+    "serial_range_start": 1,
+    "serial_range_end": 250000,
+    "print_run_size": 250000,
+    "is_scarce_run": true,
+    "keywords": [
+      "2013 $1 STAR B",
+      "NEW YORK STAR RUN 1"
+    ],
+    "extra_specs": {
+      "facility": "FW",
+      "duplicate_run_alert": true,
+      "scarcity_rank": "HIGHLY_SCARCE"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STATIC_SEED"
+  },
+  {
+    "country": "United States",
+    "series": "1928",
+    "denomination": "$1",
+    "friedberg_number": "Fr. 1500*",
+    "pick_number": "",
+    "charter_number": null,
+    "frb_district": "",
+    "seal_color": "Red",
+    "size_class": "SMALL",
+    "width_mm": "156.00",
+    "height_mm": "66.30",
+    "signatures": [],
+    "serial_range_start": null,
+    "serial_range_end": null,
+    "print_run_size": 8000,
+    "is_scarce_run": true,
+    "keywords": [
+      "1928 $1 STAR",
+      "FR 1500 STAR",
+      "RED SEAL STAR"
+    ],
+    "extra_specs": {
+      "scarcity_rank": "RARE",
+      "release_note": "The star notes of this series were released in Puerto Rico."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "us_star_fr_1500_1928_1",
+    "record_kind": "STAR_RUN",
+    "title": "1928 $1 United States Note Star (Fr. 1500*)"
+  },
+  {
+    "country": "United States",
+    "series": "1928C",
+    "denomination": "$1",
+    "friedberg_number": "Fr. 1603*",
+    "pick_number": "",
+    "charter_number": null,
+    "frb_district": "",
+    "seal_color": "Blue",
+    "size_class": "SMALL",
+    "width_mm": "156.00",
+    "height_mm": "66.30",
+    "signatures": [],
+    "serial_range_start": null,
+    "serial_range_end": null,
+    "print_run_size": null,
+    "is_scarce_run": true,
+    "keywords": [
+      "1928C STAR",
+      "FR 1603 STAR"
+    ],
+    "extra_specs": {
+      "scarcity_rank": "SCARCE",
+      "serial_note": "Exact serial block is not restated here. Match on series, blue seal, and star suffix."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "us_star_fr_1603_1928c",
+    "record_kind": "STAR_RUN",
+    "title": "1928C $1 Silver Certificate Star (Fr. 1603*)"
+  },
+  {
+    "country": "United States",
+    "series": "1928E",
+    "denomination": "$1",
+    "friedberg_number": "Fr. 1605*",
+    "pick_number": "",
+    "charter_number": null,
+    "frb_district": "",
+    "seal_color": "Blue",
+    "size_class": "SMALL",
+    "width_mm": "156.00",
+    "height_mm": "66.30",
+    "signatures": [],
+    "serial_range_start": null,
+    "serial_range_end": null,
+    "print_run_size": null,
+    "is_scarce_run": true,
+    "keywords": [
+      "1928E STAR",
+      "FR 1605 STAR"
+    ],
+    "extra_specs": {
+      "scarcity_rank": "RARE"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "us_star_fr_1605_1928e",
+    "record_kind": "STAR_RUN",
+    "title": "1928E $1 Silver Certificate Star (Fr. 1605*)"
+  },
+  {
+    "country": "United States",
+    "series": "1935A",
+    "denomination": "$1",
+    "friedberg_number": "Fr. 2300*",
+    "pick_number": "",
+    "charter_number": null,
+    "frb_district": "",
+    "seal_color": "Brown",
+    "size_class": "SMALL",
+    "width_mm": "156.00",
+    "height_mm": "66.30",
+    "signatures": [],
+    "serial_range_start": null,
+    "serial_range_end": null,
+    "print_run_size": null,
+    "is_scarce_run": true,
+    "keywords": [
+      "HAWAII STAR",
+      "FR 2300 STAR"
+    ],
+    "extra_specs": {
+      "overprint": "HAWAII",
+      "scarcity_rank": "SCARCE"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "us_star_fr_2300_hawaii",
+    "record_kind": "STAR_RUN",
+    "title": "1935A $1 Hawaii Star (Fr. 2300*)"
+  },
+  {
+    "country": "United States",
+    "series": "1935A",
+    "denomination": "$1",
+    "friedberg_number": "Fr. 2306*",
+    "pick_number": "",
+    "charter_number": null,
+    "frb_district": "",
+    "seal_color": "Yellow",
+    "size_class": "SMALL",
+    "width_mm": "156.00",
+    "height_mm": "66.30",
+    "signatures": [],
+    "serial_range_start": null,
+    "serial_range_end": null,
+    "print_run_size": null,
+    "is_scarce_run": true,
+    "keywords": [
+      "NORTH AFRICA STAR",
+      "FR 2306 STAR",
+      "YELLOW SEAL STAR"
+    ],
+    "extra_specs": {
+      "scarcity_rank": "SCARCE"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "us_star_fr_2306_north_africa",
+    "record_kind": "STAR_RUN",
+    "title": "1935A $1 North Africa Star (Fr. 2306*)"
+  },
+  {
+    "country": "United States",
+    "series": "1963",
+    "denomination": "$2",
+    "friedberg_number": "Fr. 1513*",
+    "pick_number": "",
+    "charter_number": null,
+    "frb_district": "",
+    "seal_color": "Red",
+    "size_class": "SMALL",
+    "width_mm": "156.00",
+    "height_mm": "66.30",
+    "signatures": [],
+    "serial_range_start": null,
+    "serial_range_end": null,
+    "print_run_size": null,
+    "is_scarce_run": true,
+    "keywords": [
+      "1963 $2 STAR",
+      "RED SEAL $2 STAR"
+    ],
+    "extra_specs": {
+      "scarcity_rank": "SCARCE"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "us_star_fr_1513_1963_2",
+    "record_kind": "STAR_RUN",
+    "title": "1963 $2 United States Note Star"
+  },
+  {
+    "country": "United States",
+    "series": "1953",
+    "denomination": "$2",
+    "friedberg_number": "Fr. 1509*",
+    "pick_number": "",
+    "charter_number": null,
+    "frb_district": "",
+    "seal_color": "Red",
+    "size_class": "SMALL",
+    "width_mm": "156.00",
+    "height_mm": "66.30",
+    "signatures": [],
+    "serial_range_start": null,
+    "serial_range_end": null,
+    "print_run_size": null,
+    "is_scarce_run": true,
+    "keywords": [
+      "1953 $2 STAR",
+      "RED SEAL STAR"
+    ],
+    "extra_specs": {
+      "scarcity_rank": "BETTER",
+      "friedberg_note": "Fr. 1509 is the 1953 $2 United States Note. The star is Fr. 1509*."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "us_star_fr_1528_1953_2",
+    "record_kind": "STAR_RUN",
+    "title": "1953 $2 United States Note Star"
+  },
+  {
+    "country": "United States",
+    "series": "2003A",
+    "denomination": "$2",
+    "friedberg_number": "",
+    "pick_number": "",
+    "charter_number": null,
+    "frb_district": "",
+    "seal_color": "Green",
+    "size_class": "SMALL",
+    "width_mm": "156.00",
+    "height_mm": "66.30",
+    "signatures": [],
+    "serial_range_start": null,
+    "serial_range_end": null,
+    "print_run_size": null,
+    "is_scarce_run": true,
+    "keywords": [
+      "2003A $2 STAR",
+      "TWO DOLLAR STAR"
+    ],
+    "extra_specs": {
+      "scarcity_rank": "SCARCE",
+      "serial_note": "Several districts were printed in short star runs. Match series 2003A, $2, and a star suffix. Serial blocks are not invented here."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "us_star_2003a_2_frn",
+    "record_kind": "STAR_RUN",
+    "title": "2003A $2 Federal Reserve Star Note"
+  },
+  {
+    "country": "United States",
+    "series": "2009",
+    "denomination": "$100",
+    "friedberg_number": "",
+    "pick_number": "",
+    "charter_number": null,
+    "frb_district": "",
+    "seal_color": "Green",
+    "size_class": "SMALL",
+    "width_mm": "156.00",
+    "height_mm": "66.30",
+    "signatures": [],
+    "serial_range_start": null,
+    "serial_range_end": null,
+    "print_run_size": null,
+    "is_scarce_run": true,
+    "keywords": [
+      "2009 $100 STAR",
+      "COLORIZED $100 STAR"
+    ],
+    "extra_specs": {
+      "scarcity_rank": "DISTRICT_DEPENDENT",
+      "serial_note": "Some districts of the 2009 $100 star were short runs. Confirm the district before treating a note as scarce."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "us_star_2009_100_early",
+    "record_kind": "STAR_RUN",
+    "title": "2009 $100 Federal Reserve Star Note (early small runs)"
+  },
+  {
+    "country": "United States",
+    "series": "2013",
+    "denomination": "$5",
+    "friedberg_number": "",
+    "pick_number": "",
+    "charter_number": null,
+    "frb_district": "",
+    "seal_color": "Green",
+    "size_class": "SMALL",
+    "width_mm": "156.00",
+    "height_mm": "66.30",
+    "signatures": [],
+    "serial_range_start": null,
+    "serial_range_end": null,
+    "print_run_size": 640000,
+    "is_scarce_run": true,
+    "keywords": [
+      "2013 $5 STAR",
+      "FIVE DOLLAR STAR"
+    ],
+    "extra_specs": {
+      "scarcity_rank": "SCARCE",
+      "print_run_note": "640,000 is a best-known small-run size cited for scarce 2013 $5 star blocks, not every district."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "us_star_2013_5_small_runs",
+    "record_kind": "STAR_RUN",
+    "title": "2013 $5 Federal Reserve Star Note (small district runs)"
+  },
+  {
+    "country": "United States",
+    "series": "2017A",
+    "denomination": "$1",
+    "friedberg_number": "",
+    "pick_number": "",
+    "charter_number": null,
+    "frb_district": "",
+    "seal_color": "Green",
+    "size_class": "SMALL",
+    "width_mm": "156.00",
+    "height_mm": "66.30",
+    "signatures": [],
+    "serial_range_start": null,
+    "serial_range_end": null,
+    "print_run_size": null,
+    "is_scarce_run": true,
+    "keywords": [
+      "2017A $1 STAR",
+      "SERIES 2017A STAR"
+    ],
+    "extra_specs": {
+      "scarcity_rank": "DISTRICT_DEPENDENT",
+      "serial_note": "Match series, district, and star. Not every 2017A star block is scarce."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "ref_key": "us_star_2017a_1_small_runs",
+    "record_kind": "STAR_RUN",
+    "title": "2017A $1 Federal Reserve Star Note (small district runs)"
+  }
+]

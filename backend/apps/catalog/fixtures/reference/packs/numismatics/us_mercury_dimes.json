@@ -1,0 +1,3144 @@
+[
+  {
+    "ref_key": "us_mercury_1916",
+    "item_kind": "COIN",
+    "title": "1916 Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1916,
+    "year_end": 1916,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 22180080,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1916 MERCURY",
+      "1916 MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1916_d",
+    "item_kind": "COIN",
+    "title": "1916-D Mercury Winged Liberty Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1916,
+    "year_end": 1916,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 264000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {
+      "PCGS": "4906",
+      "KM": "140"
+    },
+    "keywords": [
+      "1916-D MERCURY",
+      "1916 D DIME",
+      "1916 D MERCURY",
+      "1916-D MERCURY DIME",
+      "1916 D MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "KEY DATE DIME",
+      "DIME"
+    ],
+    "extra_specs": {
+      "diagnostics": [
+        "Triangular inner opening on genuine D mint mark"
+      ],
+      "key_tier": "KEY_DATE",
+      "counterfeit_target": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1916_s",
+    "item_kind": "COIN",
+    "title": "1916-S Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1916,
+    "year_end": 1916,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 10450000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1916-S MERCURY",
+      "1916 S MERCURY",
+      "1916-S MERCURY DIME",
+      "1916 S MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1917",
+    "item_kind": "COIN",
+    "title": "1917 Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1917,
+    "year_end": 1917,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 55230000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1917 MERCURY",
+      "1917 MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1917_d",
+    "item_kind": "COIN",
+    "title": "1917-D Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1917,
+    "year_end": 1917,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 9402000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1917-D MERCURY",
+      "1917 D MERCURY",
+      "1917-D MERCURY DIME",
+      "1917 D MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1917_s",
+    "item_kind": "COIN",
+    "title": "1917-S Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1917,
+    "year_end": 1917,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 27330000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1917-S MERCURY",
+      "1917 S MERCURY",
+      "1917-S MERCURY DIME",
+      "1917 S MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1918",
+    "item_kind": "COIN",
+    "title": "1918 Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1918,
+    "year_end": 1918,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 26680000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1918 MERCURY",
+      "1918 MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1918_d",
+    "item_kind": "COIN",
+    "title": "1918-D Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1918,
+    "year_end": 1918,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 22674800,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1918-D MERCURY",
+      "1918 D MERCURY",
+      "1918-D MERCURY DIME",
+      "1918 D MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1918_s",
+    "item_kind": "COIN",
+    "title": "1918-S Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1918,
+    "year_end": 1918,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 19300000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1918-S MERCURY",
+      "1918 S MERCURY",
+      "1918-S MERCURY DIME",
+      "1918 S MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1919",
+    "item_kind": "COIN",
+    "title": "1919 Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1919,
+    "year_end": 1919,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 35740000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1919 MERCURY",
+      "1919 MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1919_d",
+    "item_kind": "COIN",
+    "title": "1919-D Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1919,
+    "year_end": 1919,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 9939000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1919-D MERCURY",
+      "1919 D MERCURY",
+      "1919-D MERCURY DIME",
+      "1919 D MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1919_s",
+    "item_kind": "COIN",
+    "title": "1919-S Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1919,
+    "year_end": 1919,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 8850000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1919-S MERCURY",
+      "1919 S MERCURY",
+      "1919-S MERCURY DIME",
+      "1919 S MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1920",
+    "item_kind": "COIN",
+    "title": "1920 Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1920,
+    "year_end": 1920,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 59030000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1920 MERCURY",
+      "1920 MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1920_d",
+    "item_kind": "COIN",
+    "title": "1920-D Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1920,
+    "year_end": 1920,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 19171000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1920-D MERCURY",
+      "1920 D MERCURY",
+      "1920-D MERCURY DIME",
+      "1920 D MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1920_s",
+    "item_kind": "COIN",
+    "title": "1920-S Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1920,
+    "year_end": 1920,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 13820000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1920-S MERCURY",
+      "1920 S MERCURY",
+      "1920-S MERCURY DIME",
+      "1920 S MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1921",
+    "item_kind": "COIN",
+    "title": "1921 Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1921,
+    "year_end": 1921,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 1230000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1921 MERCURY",
+      "1921 MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1921_d",
+    "item_kind": "COIN",
+    "title": "1921-D Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1921,
+    "year_end": 1921,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 1080000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1921-D MERCURY",
+      "1921 D MERCURY",
+      "1921-D MERCURY DIME",
+      "1921 D MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1923",
+    "item_kind": "COIN",
+    "title": "1923 Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1923,
+    "year_end": 1923,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 50130000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1923 MERCURY",
+      "1923 MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1923_s",
+    "item_kind": "COIN",
+    "title": "1923-S Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1923,
+    "year_end": 1923,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 6440000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1923-S MERCURY",
+      "1923 S MERCURY",
+      "1923-S MERCURY DIME",
+      "1923 S MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1924",
+    "item_kind": "COIN",
+    "title": "1924 Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1924,
+    "year_end": 1924,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 24010000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1924 MERCURY",
+      "1924 MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1924_d",
+    "item_kind": "COIN",
+    "title": "1924-D Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1924,
+    "year_end": 1924,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 6810000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1924-D MERCURY",
+      "1924 D MERCURY",
+      "1924-D MERCURY DIME",
+      "1924 D MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1924_s",
+    "item_kind": "COIN",
+    "title": "1924-S Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1924,
+    "year_end": 1924,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 7120000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1924-S MERCURY",
+      "1924 S MERCURY",
+      "1924-S MERCURY DIME",
+      "1924 S MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1925",
+    "item_kind": "COIN",
+    "title": "1925 Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1925,
+    "year_end": 1925,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 25610000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1925 MERCURY",
+      "1925 MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1925_d",
+    "item_kind": "COIN",
+    "title": "1925-D Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1925,
+    "year_end": 1925,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 5117000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1925-D MERCURY",
+      "1925 D MERCURY",
+      "1925-D MERCURY DIME",
+      "1925 D MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1925_s",
+    "item_kind": "COIN",
+    "title": "1925-S Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1925,
+    "year_end": 1925,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 5850000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1925-S MERCURY",
+      "1925 S MERCURY",
+      "1925-S MERCURY DIME",
+      "1925 S MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1926",
+    "item_kind": "COIN",
+    "title": "1926 Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1926,
+    "year_end": 1926,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 32160000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1926 MERCURY",
+      "1926 MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1926_d",
+    "item_kind": "COIN",
+    "title": "1926-D Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1926,
+    "year_end": 1926,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 6828000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1926-D MERCURY",
+      "1926 D MERCURY",
+      "1926-D MERCURY DIME",
+      "1926 D MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1926_s",
+    "item_kind": "COIN",
+    "title": "1926-S Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1926,
+    "year_end": 1926,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 1520000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1926-S MERCURY",
+      "1926 S MERCURY",
+      "1926-S MERCURY DIME",
+      "1926 S MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1927",
+    "item_kind": "COIN",
+    "title": "1927 Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1927,
+    "year_end": 1927,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 28080000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1927 MERCURY",
+      "1927 MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1927_d",
+    "item_kind": "COIN",
+    "title": "1927-D Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1927,
+    "year_end": 1927,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 4812000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1927-D MERCURY",
+      "1927 D MERCURY",
+      "1927-D MERCURY DIME",
+      "1927 D MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1927_s",
+    "item_kind": "COIN",
+    "title": "1927-S Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1927,
+    "year_end": 1927,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 4770000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1927-S MERCURY",
+      "1927 S MERCURY",
+      "1927-S MERCURY DIME",
+      "1927 S MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1928",
+    "item_kind": "COIN",
+    "title": "1928 Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1928,
+    "year_end": 1928,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 19480000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1928 MERCURY",
+      "1928 MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1928_d",
+    "item_kind": "COIN",
+    "title": "1928-D Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1928,
+    "year_end": 1928,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 4161000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1928-D MERCURY",
+      "1928 D MERCURY",
+      "1928-D MERCURY DIME",
+      "1928 D MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1928_s",
+    "item_kind": "COIN",
+    "title": "1928-S Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1928,
+    "year_end": 1928,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 7400000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1928-S MERCURY",
+      "1928 S MERCURY",
+      "1928-S MERCURY DIME",
+      "1928 S MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1929",
+    "item_kind": "COIN",
+    "title": "1929 Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1929,
+    "year_end": 1929,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 25970000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1929 MERCURY",
+      "1929 MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1929_d",
+    "item_kind": "COIN",
+    "title": "1929-D Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1929,
+    "year_end": 1929,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 5034000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1929-D MERCURY",
+      "1929 D MERCURY",
+      "1929-D MERCURY DIME",
+      "1929 D MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1929_s",
+    "item_kind": "COIN",
+    "title": "1929-S Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1929,
+    "year_end": 1929,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 4730000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1929-S MERCURY",
+      "1929 S MERCURY",
+      "1929-S MERCURY DIME",
+      "1929 S MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1930",
+    "item_kind": "COIN",
+    "title": "1930 Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1930,
+    "year_end": 1930,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 6770000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1930 MERCURY",
+      "1930 MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1930_s",
+    "item_kind": "COIN",
+    "title": "1930-S Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1930,
+    "year_end": 1930,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 1843000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1930-S MERCURY",
+      "1930 S MERCURY",
+      "1930-S MERCURY DIME",
+      "1930 S MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1931",
+    "item_kind": "COIN",
+    "title": "1931 Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1931,
+    "year_end": 1931,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 3150000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1931 MERCURY",
+      "1931 MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1931_d",
+    "item_kind": "COIN",
+    "title": "1931-D Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1931,
+    "year_end": 1931,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 1260000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1931-D MERCURY",
+      "1931 D MERCURY",
+      "1931-D MERCURY DIME",
+      "1931 D MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1931_s",
+    "item_kind": "COIN",
+    "title": "1931-S Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1931,
+    "year_end": 1931,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 1800000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1931-S MERCURY",
+      "1931 S MERCURY",
+      "1931-S MERCURY DIME",
+      "1931 S MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1934",
+    "item_kind": "COIN",
+    "title": "1934 Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1934,
+    "year_end": 1934,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 24080000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1934 MERCURY",
+      "1934 MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1934_d",
+    "item_kind": "COIN",
+    "title": "1934-D Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1934,
+    "year_end": 1934,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 6772000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1934-D MERCURY",
+      "1934 D MERCURY",
+      "1934-D MERCURY DIME",
+      "1934 D MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1935",
+    "item_kind": "COIN",
+    "title": "1935 Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1935,
+    "year_end": 1935,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 58830000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1935 MERCURY",
+      "1935 MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1935_d",
+    "item_kind": "COIN",
+    "title": "1935-D Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1935,
+    "year_end": 1935,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 10477000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1935-D MERCURY",
+      "1935 D MERCURY",
+      "1935-D MERCURY DIME",
+      "1935 D MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1935_s",
+    "item_kind": "COIN",
+    "title": "1935-S Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1935,
+    "year_end": 1935,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 15840000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1935-S MERCURY",
+      "1935 S MERCURY",
+      "1935-S MERCURY DIME",
+      "1935 S MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1936",
+    "item_kind": "COIN",
+    "title": "1936 Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1936,
+    "year_end": 1936,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 87500000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1936 MERCURY",
+      "1936 MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {
+      "proof_mintage": 4130
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1936_d",
+    "item_kind": "COIN",
+    "title": "1936-D Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1936,
+    "year_end": 1936,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 16132000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1936-D MERCURY",
+      "1936 D MERCURY",
+      "1936-D MERCURY DIME",
+      "1936 D MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1936_s",
+    "item_kind": "COIN",
+    "title": "1936-S Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1936,
+    "year_end": 1936,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 9210000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1936-S MERCURY",
+      "1936 S MERCURY",
+      "1936-S MERCURY DIME",
+      "1936 S MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1937",
+    "item_kind": "COIN",
+    "title": "1937 Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1937,
+    "year_end": 1937,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 56860000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1937 MERCURY",
+      "1937 MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {
+      "proof_mintage": 5756
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1937_d",
+    "item_kind": "COIN",
+    "title": "1937-D Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1937,
+    "year_end": 1937,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 14146000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1937-D MERCURY",
+      "1937 D MERCURY",
+      "1937-D MERCURY DIME",
+      "1937 D MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1937_s",
+    "item_kind": "COIN",
+    "title": "1937-S Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1937,
+    "year_end": 1937,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 9740000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1937-S MERCURY",
+      "1937 S MERCURY",
+      "1937-S MERCURY DIME",
+      "1937 S MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1938",
+    "item_kind": "COIN",
+    "title": "1938 Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1938,
+    "year_end": 1938,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 22190000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1938 MERCURY",
+      "1938 MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {
+      "proof_mintage": 8728
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1938_d",
+    "item_kind": "COIN",
+    "title": "1938-D Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1938,
+    "year_end": 1938,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 5537000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1938-D MERCURY",
+      "1938 D MERCURY",
+      "1938-D MERCURY DIME",
+      "1938 D MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1938_s",
+    "item_kind": "COIN",
+    "title": "1938-S Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1938,
+    "year_end": 1938,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 8090000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1938-S MERCURY",
+      "1938 S MERCURY",
+      "1938-S MERCURY DIME",
+      "1938 S MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1939",
+    "item_kind": "COIN",
+    "title": "1939 Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1939,
+    "year_end": 1939,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 67740000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1939 MERCURY",
+      "1939 MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {
+      "proof_mintage": 9321
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1939_d",
+    "item_kind": "COIN",
+    "title": "1939-D Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1939,
+    "year_end": 1939,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 24394000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1939-D MERCURY",
+      "1939 D MERCURY",
+      "1939-D MERCURY DIME",
+      "1939 D MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1939_s",
+    "item_kind": "COIN",
+    "title": "1939-S Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1939,
+    "year_end": 1939,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 10540000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1939-S MERCURY",
+      "1939 S MERCURY",
+      "1939-S MERCURY DIME",
+      "1939 S MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1940",
+    "item_kind": "COIN",
+    "title": "1940 Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1940,
+    "year_end": 1940,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 65350000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1940 MERCURY",
+      "1940 MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1940_d",
+    "item_kind": "COIN",
+    "title": "1940-D Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1940,
+    "year_end": 1940,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 21198000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1940-D MERCURY",
+      "1940 D MERCURY",
+      "1940-D MERCURY DIME",
+      "1940 D MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1940_s",
+    "item_kind": "COIN",
+    "title": "1940-S Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1940,
+    "year_end": 1940,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 21560000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1940-S MERCURY",
+      "1940 S MERCURY",
+      "1940-S MERCURY DIME",
+      "1940 S MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1941",
+    "item_kind": "COIN",
+    "title": "1941 Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1941,
+    "year_end": 1941,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 175090000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1941 MERCURY",
+      "1941 MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1941_d",
+    "item_kind": "COIN",
+    "title": "1941-D Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1941,
+    "year_end": 1941,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 45634000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1941-D MERCURY",
+      "1941 D MERCURY",
+      "1941-D MERCURY DIME",
+      "1941 D MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1941_s",
+    "item_kind": "COIN",
+    "title": "1941-S Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1941,
+    "year_end": 1941,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 43090000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1941-S MERCURY",
+      "1941 S MERCURY",
+      "1941-S MERCURY DIME",
+      "1941 S MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1942",
+    "item_kind": "COIN",
+    "title": "1942 Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1942,
+    "year_end": 1942,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 205410000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1942 MERCURY",
+      "1942 MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {
+      "varieties": [
+        "us_variety_mercury_1942_1"
+      ]
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1942_d",
+    "item_kind": "COIN",
+    "title": "1942-D Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1942,
+    "year_end": 1942,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 60740000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1942-D MERCURY",
+      "1942 D MERCURY",
+      "1942-D MERCURY DIME",
+      "1942 D MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {
+      "varieties": [
+        "us_variety_mercury_1942_1_d"
+      ]
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1942_s",
+    "item_kind": "COIN",
+    "title": "1942-S Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1942,
+    "year_end": 1942,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 49300000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1942-S MERCURY",
+      "1942 S MERCURY",
+      "1942-S MERCURY DIME",
+      "1942 S MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1943",
+    "item_kind": "COIN",
+    "title": "1943 Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1943,
+    "year_end": 1943,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 191710000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1943 MERCURY",
+      "1943 MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1943_d",
+    "item_kind": "COIN",
+    "title": "1943-D Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1943,
+    "year_end": 1943,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 71949000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1943-D MERCURY",
+      "1943 D MERCURY",
+      "1943-D MERCURY DIME",
+      "1943 D MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1943_s",
+    "item_kind": "COIN",
+    "title": "1943-S Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1943,
+    "year_end": 1943,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 60400000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1943-S MERCURY",
+      "1943 S MERCURY",
+      "1943-S MERCURY DIME",
+      "1943 S MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1944",
+    "item_kind": "COIN",
+    "title": "1944 Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1944,
+    "year_end": 1944,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 231410000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1944 MERCURY",
+      "1944 MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1944_d",
+    "item_kind": "COIN",
+    "title": "1944-D Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1944,
+    "year_end": 1944,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 62224000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1944-D MERCURY",
+      "1944 D MERCURY",
+      "1944-D MERCURY DIME",
+      "1944 D MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1944_s",
+    "item_kind": "COIN",
+    "title": "1944-S Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1944,
+    "year_end": 1944,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 49490000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1944-S MERCURY",
+      "1944 S MERCURY",
+      "1944-S MERCURY DIME",
+      "1944 S MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1945",
+    "item_kind": "COIN",
+    "title": "1945 Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1945,
+    "year_end": 1945,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 159130000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1945 MERCURY",
+      "1945 MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1945_d",
+    "item_kind": "COIN",
+    "title": "1945-D Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1945,
+    "year_end": 1945,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 40245000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1945-D MERCURY",
+      "1945 D MERCURY",
+      "1945-D MERCURY DIME",
+      "1945 D MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mercury_1945_s",
+    "item_kind": "COIN",
+    "title": "1945-S Mercury Dime",
+    "country": "United States",
+    "series": "Mercury Dime",
+    "denomination": "10 Cents",
+    "year_start": 1945,
+    "year_end": 1945,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 41290000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1945-S MERCURY",
+      "1945 S MERCURY",
+      "1945-S MERCURY DIME",
+      "1945 S MERCURY DIME"
+    ],
+    "secondary_keywords": [
+      "WINGED LIBERTY",
+      "DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  }
+]

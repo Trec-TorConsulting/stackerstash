@@ -1,0 +1,1614 @@
+[
+  {
+    "ref_key": "us_slq_1916_type1",
+    "item_kind": "COIN",
+    "title": "1916 Type 1 Standing Liberty Quarter",
+    "country": "United States",
+    "series": "Standing Liberty Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1916,
+    "year_end": 1916,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 52000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {
+      "PCGS": "5704"
+    },
+    "keywords": [
+      "1916 STANDING LIBERTY",
+      "1916 QUARTER"
+    ],
+    "secondary_keywords": [
+      "STANDING LIBERTY QUARTER"
+    ],
+    "extra_specs": {
+      "key_tier": "KEY_DATE",
+      "counterfeit_target": true,
+      "type_note": "Type 1 bare breast, no stars under the eagle.",
+      "date_style": "pedestal",
+      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_slq_1917_type1",
+    "item_kind": "COIN",
+    "title": "1917 Type 1 Standing Liberty Quarter",
+    "country": "United States",
+    "series": "Standing Liberty Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1917,
+    "year_end": 1917,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 8740000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1917 STANDING LIBERTY",
+      "1917 QUARTER"
+    ],
+    "secondary_keywords": [
+      "STANDING LIBERTY QUARTER"
+    ],
+    "extra_specs": {
+      "type_note": "Type 1 bare breast, no stars under the eagle.",
+      "date_style": "pedestal",
+      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_slq_1917_d_type1",
+    "item_kind": "COIN",
+    "title": "1917-D Type 1 Standing Liberty Quarter",
+    "country": "United States",
+    "series": "Standing Liberty Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1917,
+    "year_end": 1917,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 1509200,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1917-D STANDING LIBERTY",
+      "1917 D STANDING LIBERTY",
+      "1917-D QUARTER",
+      "1917 D QUARTER"
+    ],
+    "secondary_keywords": [
+      "STANDING LIBERTY QUARTER"
+    ],
+    "extra_specs": {
+      "type_note": "Type 1 bare breast, no stars under the eagle.",
+      "date_style": "pedestal",
+      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_slq_1917_s_type1",
+    "item_kind": "COIN",
+    "title": "1917-S Type 1 Standing Liberty Quarter",
+    "country": "United States",
+    "series": "Standing Liberty Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1917,
+    "year_end": 1917,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 1952000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1917-S STANDING LIBERTY",
+      "1917 S STANDING LIBERTY",
+      "1917-S QUARTER",
+      "1917 S QUARTER"
+    ],
+    "secondary_keywords": [
+      "STANDING LIBERTY QUARTER"
+    ],
+    "extra_specs": {
+      "type_note": "Type 1 bare breast, no stars under the eagle.",
+      "date_style": "pedestal",
+      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_slq_1917_type2",
+    "item_kind": "COIN",
+    "title": "1917 Type 2 Standing Liberty Quarter",
+    "country": "United States",
+    "series": "Standing Liberty Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1917,
+    "year_end": 1917,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 13880000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1917 STANDING LIBERTY",
+      "1917 QUARTER"
+    ],
+    "secondary_keywords": [
+      "STANDING LIBERTY QUARTER"
+    ],
+    "extra_specs": {
+      "type_note": "Type 2 chain mail and stars under the eagle.",
+      "date_style": "pedestal",
+      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_slq_1917_d_type2",
+    "item_kind": "COIN",
+    "title": "1917-D Type 2 Standing Liberty Quarter",
+    "country": "United States",
+    "series": "Standing Liberty Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1917,
+    "year_end": 1917,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 6224400,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1917-D STANDING LIBERTY",
+      "1917 D STANDING LIBERTY",
+      "1917-D QUARTER",
+      "1917 D QUARTER"
+    ],
+    "secondary_keywords": [
+      "STANDING LIBERTY QUARTER"
+    ],
+    "extra_specs": {
+      "type_note": "Type 2 chain mail and stars under the eagle.",
+      "date_style": "pedestal",
+      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_slq_1917_s_type2",
+    "item_kind": "COIN",
+    "title": "1917-S Type 2 Standing Liberty Quarter",
+    "country": "United States",
+    "series": "Standing Liberty Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1917,
+    "year_end": 1917,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 5552000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1917-S STANDING LIBERTY",
+      "1917 S STANDING LIBERTY",
+      "1917-S QUARTER",
+      "1917 S QUARTER"
+    ],
+    "secondary_keywords": [
+      "STANDING LIBERTY QUARTER"
+    ],
+    "extra_specs": {
+      "type_note": "Type 2 chain mail and stars under the eagle.",
+      "date_style": "pedestal",
+      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_slq_1918",
+    "item_kind": "COIN",
+    "title": "1918 Standing Liberty Quarter",
+    "country": "United States",
+    "series": "Standing Liberty Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1918,
+    "year_end": 1918,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 14240000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1918 STANDING LIBERTY",
+      "1918 QUARTER"
+    ],
+    "secondary_keywords": [
+      "STANDING LIBERTY QUARTER"
+    ],
+    "extra_specs": {
+      "type_note": "Type 2 chain mail and stars under the eagle.",
+      "date_style": "pedestal",
+      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_slq_1918_d",
+    "item_kind": "COIN",
+    "title": "1918-D Standing Liberty Quarter",
+    "country": "United States",
+    "series": "Standing Liberty Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1918,
+    "year_end": 1918,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 7380800,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1918-D STANDING LIBERTY",
+      "1918 D STANDING LIBERTY",
+      "1918-D QUARTER",
+      "1918 D QUARTER"
+    ],
+    "secondary_keywords": [
+      "STANDING LIBERTY QUARTER"
+    ],
+    "extra_specs": {
+      "type_note": "Type 2 chain mail and stars under the eagle.",
+      "date_style": "pedestal",
+      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_slq_1918_s",
+    "item_kind": "COIN",
+    "title": "1918-S Standing Liberty Quarter",
+    "country": "United States",
+    "series": "Standing Liberty Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1918,
+    "year_end": 1918,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 11072000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1918-S STANDING LIBERTY",
+      "1918 S STANDING LIBERTY",
+      "1918-S QUARTER",
+      "1918 S QUARTER"
+    ],
+    "secondary_keywords": [
+      "STANDING LIBERTY QUARTER"
+    ],
+    "extra_specs": {
+      "varieties": [
+        "us_variety_slq_1918_7_s"
+      ],
+      "type_note": "Type 2 chain mail and stars under the eagle.",
+      "date_style": "pedestal",
+      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_slq_1919",
+    "item_kind": "COIN",
+    "title": "1919 Standing Liberty Quarter",
+    "country": "United States",
+    "series": "Standing Liberty Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1919,
+    "year_end": 1919,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 11324000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1919 STANDING LIBERTY",
+      "1919 QUARTER"
+    ],
+    "secondary_keywords": [
+      "STANDING LIBERTY QUARTER"
+    ],
+    "extra_specs": {
+      "type_note": "Type 2 chain mail and stars under the eagle.",
+      "date_style": "pedestal",
+      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_slq_1919_d",
+    "item_kind": "COIN",
+    "title": "1919-D Standing Liberty Quarter",
+    "country": "United States",
+    "series": "Standing Liberty Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1919,
+    "year_end": 1919,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 1944000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1919-D STANDING LIBERTY",
+      "1919 D STANDING LIBERTY",
+      "1919-D QUARTER",
+      "1919 D QUARTER"
+    ],
+    "secondary_keywords": [
+      "STANDING LIBERTY QUARTER"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY",
+      "type_note": "Type 2 chain mail and stars under the eagle.",
+      "date_style": "pedestal",
+      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_slq_1919_s",
+    "item_kind": "COIN",
+    "title": "1919-S Standing Liberty Quarter",
+    "country": "United States",
+    "series": "Standing Liberty Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1919,
+    "year_end": 1919,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 1836000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1919-S STANDING LIBERTY",
+      "1919 S STANDING LIBERTY",
+      "1919-S QUARTER",
+      "1919 S QUARTER"
+    ],
+    "secondary_keywords": [
+      "STANDING LIBERTY QUARTER"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY",
+      "type_note": "Type 2 chain mail and stars under the eagle.",
+      "date_style": "pedestal",
+      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_slq_1920",
+    "item_kind": "COIN",
+    "title": "1920 Standing Liberty Quarter",
+    "country": "United States",
+    "series": "Standing Liberty Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1920,
+    "year_end": 1920,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 27860000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1920 STANDING LIBERTY",
+      "1920 QUARTER"
+    ],
+    "secondary_keywords": [
+      "STANDING LIBERTY QUARTER"
+    ],
+    "extra_specs": {
+      "type_note": "Type 2 chain mail and stars under the eagle.",
+      "date_style": "pedestal",
+      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_slq_1920_d",
+    "item_kind": "COIN",
+    "title": "1920-D Standing Liberty Quarter",
+    "country": "United States",
+    "series": "Standing Liberty Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1920,
+    "year_end": 1920,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 3586400,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1920-D STANDING LIBERTY",
+      "1920 D STANDING LIBERTY",
+      "1920-D QUARTER",
+      "1920 D QUARTER"
+    ],
+    "secondary_keywords": [
+      "STANDING LIBERTY QUARTER"
+    ],
+    "extra_specs": {
+      "type_note": "Type 2 chain mail and stars under the eagle.",
+      "date_style": "pedestal",
+      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_slq_1920_s",
+    "item_kind": "COIN",
+    "title": "1920-S Standing Liberty Quarter",
+    "country": "United States",
+    "series": "Standing Liberty Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1920,
+    "year_end": 1920,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 6380000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1920-S STANDING LIBERTY",
+      "1920 S STANDING LIBERTY",
+      "1920-S QUARTER",
+      "1920 S QUARTER"
+    ],
+    "secondary_keywords": [
+      "STANDING LIBERTY QUARTER"
+    ],
+    "extra_specs": {
+      "type_note": "Type 2 chain mail and stars under the eagle.",
+      "date_style": "pedestal",
+      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_slq_1921",
+    "item_kind": "COIN",
+    "title": "1921 Standing Liberty Quarter",
+    "country": "United States",
+    "series": "Standing Liberty Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1921,
+    "year_end": 1921,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 1916000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1921 STANDING LIBERTY",
+      "1921 QUARTER"
+    ],
+    "secondary_keywords": [
+      "STANDING LIBERTY QUARTER"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY",
+      "type_note": "Type 2 chain mail and stars under the eagle.",
+      "date_style": "pedestal",
+      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_slq_1923",
+    "item_kind": "COIN",
+    "title": "1923 Standing Liberty Quarter",
+    "country": "United States",
+    "series": "Standing Liberty Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1923,
+    "year_end": 1923,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 9716000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1923 STANDING LIBERTY",
+      "1923 QUARTER"
+    ],
+    "secondary_keywords": [
+      "STANDING LIBERTY QUARTER"
+    ],
+    "extra_specs": {
+      "type_note": "Type 2 chain mail and stars under the eagle.",
+      "date_style": "pedestal",
+      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_slq_1923_s",
+    "item_kind": "COIN",
+    "title": "1923-S Standing Liberty Quarter",
+    "country": "United States",
+    "series": "Standing Liberty Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1923,
+    "year_end": 1923,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 1360000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1923-S STANDING LIBERTY",
+      "1923 S STANDING LIBERTY",
+      "1923-S QUARTER",
+      "1923 S QUARTER"
+    ],
+    "secondary_keywords": [
+      "STANDING LIBERTY QUARTER"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY",
+      "type_note": "Type 2 chain mail and stars under the eagle.",
+      "date_style": "pedestal",
+      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_slq_1924",
+    "item_kind": "COIN",
+    "title": "1924 Standing Liberty Quarter",
+    "country": "United States",
+    "series": "Standing Liberty Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1924,
+    "year_end": 1924,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 10920000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1924 STANDING LIBERTY",
+      "1924 QUARTER"
+    ],
+    "secondary_keywords": [
+      "STANDING LIBERTY QUARTER"
+    ],
+    "extra_specs": {
+      "type_note": "Type 2 chain mail and stars under the eagle.",
+      "date_style": "pedestal",
+      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_slq_1924_d",
+    "item_kind": "COIN",
+    "title": "1924-D Standing Liberty Quarter",
+    "country": "United States",
+    "series": "Standing Liberty Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1924,
+    "year_end": 1924,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 3112000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1924-D STANDING LIBERTY",
+      "1924 D STANDING LIBERTY",
+      "1924-D QUARTER",
+      "1924 D QUARTER"
+    ],
+    "secondary_keywords": [
+      "STANDING LIBERTY QUARTER"
+    ],
+    "extra_specs": {
+      "type_note": "Type 2 chain mail and stars under the eagle.",
+      "date_style": "pedestal",
+      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_slq_1924_s",
+    "item_kind": "COIN",
+    "title": "1924-S Standing Liberty Quarter",
+    "country": "United States",
+    "series": "Standing Liberty Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1924,
+    "year_end": 1924,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 2860000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1924-S STANDING LIBERTY",
+      "1924 S STANDING LIBERTY",
+      "1924-S QUARTER",
+      "1924 S QUARTER"
+    ],
+    "secondary_keywords": [
+      "STANDING LIBERTY QUARTER"
+    ],
+    "extra_specs": {
+      "type_note": "Type 2 chain mail and stars under the eagle.",
+      "date_style": "pedestal",
+      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_slq_1925",
+    "item_kind": "COIN",
+    "title": "1925 Standing Liberty Quarter",
+    "country": "United States",
+    "series": "Standing Liberty Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1925,
+    "year_end": 1925,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 12280000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1925 STANDING LIBERTY",
+      "1925 QUARTER"
+    ],
+    "secondary_keywords": [
+      "STANDING LIBERTY QUARTER"
+    ],
+    "extra_specs": {
+      "type_note": "Type 2 chain mail and stars under the eagle.",
+      "date_style": "recessed",
+      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_slq_1926",
+    "item_kind": "COIN",
+    "title": "1926 Standing Liberty Quarter",
+    "country": "United States",
+    "series": "Standing Liberty Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1926,
+    "year_end": 1926,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 11316000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1926 STANDING LIBERTY",
+      "1926 QUARTER"
+    ],
+    "secondary_keywords": [
+      "STANDING LIBERTY QUARTER"
+    ],
+    "extra_specs": {
+      "type_note": "Type 2 chain mail and stars under the eagle.",
+      "date_style": "recessed",
+      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_slq_1926_d",
+    "item_kind": "COIN",
+    "title": "1926-D Standing Liberty Quarter",
+    "country": "United States",
+    "series": "Standing Liberty Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1926,
+    "year_end": 1926,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 1716000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1926-D STANDING LIBERTY",
+      "1926 D STANDING LIBERTY",
+      "1926-D QUARTER",
+      "1926 D QUARTER"
+    ],
+    "secondary_keywords": [
+      "STANDING LIBERTY QUARTER"
+    ],
+    "extra_specs": {
+      "type_note": "Type 2 chain mail and stars under the eagle.",
+      "date_style": "recessed",
+      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_slq_1926_s",
+    "item_kind": "COIN",
+    "title": "1926-S Standing Liberty Quarter",
+    "country": "United States",
+    "series": "Standing Liberty Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1926,
+    "year_end": 1926,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 2700000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1926-S STANDING LIBERTY",
+      "1926 S STANDING LIBERTY",
+      "1926-S QUARTER",
+      "1926 S QUARTER"
+    ],
+    "secondary_keywords": [
+      "STANDING LIBERTY QUARTER"
+    ],
+    "extra_specs": {
+      "type_note": "Type 2 chain mail and stars under the eagle.",
+      "date_style": "recessed",
+      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_slq_1927",
+    "item_kind": "COIN",
+    "title": "1927 Standing Liberty Quarter",
+    "country": "United States",
+    "series": "Standing Liberty Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1927,
+    "year_end": 1927,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 11912000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1927 STANDING LIBERTY",
+      "1927 QUARTER"
+    ],
+    "secondary_keywords": [
+      "STANDING LIBERTY QUARTER"
+    ],
+    "extra_specs": {
+      "type_note": "Type 2 chain mail and stars under the eagle.",
+      "date_style": "recessed",
+      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_slq_1927_d",
+    "item_kind": "COIN",
+    "title": "1927-D Standing Liberty Quarter",
+    "country": "United States",
+    "series": "Standing Liberty Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1927,
+    "year_end": 1927,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 976000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1927-D STANDING LIBERTY",
+      "1927 D STANDING LIBERTY",
+      "1927-D QUARTER",
+      "1927 D QUARTER"
+    ],
+    "secondary_keywords": [
+      "STANDING LIBERTY QUARTER"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY",
+      "type_note": "Type 2 chain mail and stars under the eagle.",
+      "date_style": "recessed",
+      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_slq_1927_s",
+    "item_kind": "COIN",
+    "title": "1927-S Standing Liberty Quarter",
+    "country": "United States",
+    "series": "Standing Liberty Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1927,
+    "year_end": 1927,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 396000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1927-S STANDING LIBERTY",
+      "1927 S STANDING LIBERTY",
+      "1927-S QUARTER",
+      "1927 S QUARTER"
+    ],
+    "secondary_keywords": [
+      "STANDING LIBERTY QUARTER"
+    ],
+    "extra_specs": {
+      "key_tier": "KEY_DATE",
+      "counterfeit_target": true,
+      "type_note": "Type 2 chain mail and stars under the eagle.",
+      "date_style": "recessed",
+      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_slq_1928",
+    "item_kind": "COIN",
+    "title": "1928 Standing Liberty Quarter",
+    "country": "United States",
+    "series": "Standing Liberty Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1928,
+    "year_end": 1928,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 6336000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1928 STANDING LIBERTY",
+      "1928 QUARTER"
+    ],
+    "secondary_keywords": [
+      "STANDING LIBERTY QUARTER"
+    ],
+    "extra_specs": {
+      "type_note": "Type 2 chain mail and stars under the eagle.",
+      "date_style": "recessed",
+      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_slq_1928_d",
+    "item_kind": "COIN",
+    "title": "1928-D Standing Liberty Quarter",
+    "country": "United States",
+    "series": "Standing Liberty Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1928,
+    "year_end": 1928,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 1627600,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1928-D STANDING LIBERTY",
+      "1928 D STANDING LIBERTY",
+      "1928-D QUARTER",
+      "1928 D QUARTER"
+    ],
+    "secondary_keywords": [
+      "STANDING LIBERTY QUARTER"
+    ],
+    "extra_specs": {
+      "type_note": "Type 2 chain mail and stars under the eagle.",
+      "date_style": "recessed",
+      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_slq_1928_s",
+    "item_kind": "COIN",
+    "title": "1928-S Standing Liberty Quarter",
+    "country": "United States",
+    "series": "Standing Liberty Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1928,
+    "year_end": 1928,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 2644000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1928-S STANDING LIBERTY",
+      "1928 S STANDING LIBERTY",
+      "1928-S QUARTER",
+      "1928 S QUARTER"
+    ],
+    "secondary_keywords": [
+      "STANDING LIBERTY QUARTER"
+    ],
+    "extra_specs": {
+      "type_note": "Type 2 chain mail and stars under the eagle.",
+      "date_style": "recessed",
+      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_slq_1929",
+    "item_kind": "COIN",
+    "title": "1929 Standing Liberty Quarter",
+    "country": "United States",
+    "series": "Standing Liberty Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1929,
+    "year_end": 1929,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 11140000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1929 STANDING LIBERTY",
+      "1929 QUARTER"
+    ],
+    "secondary_keywords": [
+      "STANDING LIBERTY QUARTER"
+    ],
+    "extra_specs": {
+      "type_note": "Type 2 chain mail and stars under the eagle.",
+      "date_style": "recessed",
+      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_slq_1929_d",
+    "item_kind": "COIN",
+    "title": "1929-D Standing Liberty Quarter",
+    "country": "United States",
+    "series": "Standing Liberty Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1929,
+    "year_end": 1929,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 1358000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1929-D STANDING LIBERTY",
+      "1929 D STANDING LIBERTY",
+      "1929-D QUARTER",
+      "1929 D QUARTER"
+    ],
+    "secondary_keywords": [
+      "STANDING LIBERTY QUARTER"
+    ],
+    "extra_specs": {
+      "type_note": "Type 2 chain mail and stars under the eagle.",
+      "date_style": "recessed",
+      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_slq_1929_s",
+    "item_kind": "COIN",
+    "title": "1929-S Standing Liberty Quarter",
+    "country": "United States",
+    "series": "Standing Liberty Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1929,
+    "year_end": 1929,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 1764000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1929-S STANDING LIBERTY",
+      "1929 S STANDING LIBERTY",
+      "1929-S QUARTER",
+      "1929 S QUARTER"
+    ],
+    "secondary_keywords": [
+      "STANDING LIBERTY QUARTER"
+    ],
+    "extra_specs": {
+      "type_note": "Type 2 chain mail and stars under the eagle.",
+      "date_style": "recessed",
+      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_slq_1930",
+    "item_kind": "COIN",
+    "title": "1930 Standing Liberty Quarter",
+    "country": "United States",
+    "series": "Standing Liberty Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1930,
+    "year_end": 1930,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 5632000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1930 STANDING LIBERTY",
+      "1930 QUARTER"
+    ],
+    "secondary_keywords": [
+      "STANDING LIBERTY QUARTER"
+    ],
+    "extra_specs": {
+      "type_note": "Type 2 chain mail and stars under the eagle.",
+      "date_style": "recessed",
+      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_slq_1930_s",
+    "item_kind": "COIN",
+    "title": "1930-S Standing Liberty Quarter",
+    "country": "United States",
+    "series": "Standing Liberty Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1930,
+    "year_end": 1930,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 1556000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1930-S STANDING LIBERTY",
+      "1930 S STANDING LIBERTY",
+      "1930-S QUARTER",
+      "1930 S QUARTER"
+    ],
+    "secondary_keywords": [
+      "STANDING LIBERTY QUARTER"
+    ],
+    "extra_specs": {
+      "type_note": "Type 2 chain mail and stars under the eagle.",
+      "date_style": "recessed",
+      "strike_note": "Full Head is a strike designation, not a separate date or mint."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  }
+]

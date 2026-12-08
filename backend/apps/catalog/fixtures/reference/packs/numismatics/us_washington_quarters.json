@@ -1,0 +1,3454 @@
+[
+  {
+    "ref_key": "us_washington_1932",
+    "item_kind": "COIN",
+    "title": "1932 Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1932,
+    "year_end": 1932,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 5404000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "PCGS": "5794"
+    },
+    "keywords": [
+      "1932 WASHINGTON QUARTER",
+      "1932 QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1932_d",
+    "item_kind": "COIN",
+    "title": "1932-D Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1932,
+    "year_end": 1932,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 436800,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {
+      "PCGS": "5795"
+    },
+    "keywords": [
+      "1932-D WASHINGTON QUARTER",
+      "1932 D WASHINGTON QUARTER",
+      "1932-D QUARTER",
+      "1932 D QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {
+      "key_tier": "KEY_DATE",
+      "counterfeit_target": true,
+      "series_keys": "1932-D and 1932-S are the two mintage keys of the silver Washington quarter."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1932_s",
+    "item_kind": "COIN",
+    "title": "1932-S Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1932,
+    "year_end": 1932,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 408000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {
+      "PCGS": "5796"
+    },
+    "keywords": [
+      "1932-S WASHINGTON QUARTER",
+      "1932 S WASHINGTON QUARTER",
+      "1932-S QUARTER",
+      "1932 S QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {
+      "key_tier": "KEY_DATE",
+      "counterfeit_target": true,
+      "series_keys": "1932-D and 1932-S are the two mintage keys of the silver Washington quarter."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1934",
+    "item_kind": "COIN",
+    "title": "1934 Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1934,
+    "year_end": 1934,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 31912052,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1934 WASHINGTON QUARTER",
+      "1934 QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1934_d",
+    "item_kind": "COIN",
+    "title": "1934-D Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1934,
+    "year_end": 1934,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 3527200,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1934-D WASHINGTON QUARTER",
+      "1934 D WASHINGTON QUARTER",
+      "1934-D QUARTER",
+      "1934 D QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1935",
+    "item_kind": "COIN",
+    "title": "1935 Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1935,
+    "year_end": 1935,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 32484000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1935 WASHINGTON QUARTER",
+      "1935 QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1935_d",
+    "item_kind": "COIN",
+    "title": "1935-D Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1935,
+    "year_end": 1935,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 5780000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1935-D WASHINGTON QUARTER",
+      "1935 D WASHINGTON QUARTER",
+      "1935-D QUARTER",
+      "1935 D QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1935_s",
+    "item_kind": "COIN",
+    "title": "1935-S Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1935,
+    "year_end": 1935,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 5660000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1935-S WASHINGTON QUARTER",
+      "1935 S WASHINGTON QUARTER",
+      "1935-S QUARTER",
+      "1935 S QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1936",
+    "item_kind": "COIN",
+    "title": "1936 Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1936,
+    "year_end": 1936,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 41300000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1936 WASHINGTON QUARTER",
+      "1936 QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 3837
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1936_d",
+    "item_kind": "COIN",
+    "title": "1936-D Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1936,
+    "year_end": 1936,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 5374000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1936-D WASHINGTON QUARTER",
+      "1936 D WASHINGTON QUARTER",
+      "1936-D QUARTER",
+      "1936 D QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1936_s",
+    "item_kind": "COIN",
+    "title": "1936-S Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1936,
+    "year_end": 1936,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 3828000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1936-S WASHINGTON QUARTER",
+      "1936 S WASHINGTON QUARTER",
+      "1936-S QUARTER",
+      "1936 S QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1937",
+    "item_kind": "COIN",
+    "title": "1937 Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1937,
+    "year_end": 1937,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 19696000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1937 WASHINGTON QUARTER",
+      "1937 QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 5542
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1937_d",
+    "item_kind": "COIN",
+    "title": "1937-D Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1937,
+    "year_end": 1937,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 7189600,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1937-D WASHINGTON QUARTER",
+      "1937 D WASHINGTON QUARTER",
+      "1937-D QUARTER",
+      "1937 D QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1937_s",
+    "item_kind": "COIN",
+    "title": "1937-S Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1937,
+    "year_end": 1937,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 1652000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1937-S WASHINGTON QUARTER",
+      "1937 S WASHINGTON QUARTER",
+      "1937-S QUARTER",
+      "1937 S QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1938",
+    "item_kind": "COIN",
+    "title": "1938 Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1938,
+    "year_end": 1938,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 9472000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1938 WASHINGTON QUARTER",
+      "1938 QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 8045
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1938_s",
+    "item_kind": "COIN",
+    "title": "1938-S Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1938,
+    "year_end": 1938,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 2832000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1938-S WASHINGTON QUARTER",
+      "1938 S WASHINGTON QUARTER",
+      "1938-S QUARTER",
+      "1938 S QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1939",
+    "item_kind": "COIN",
+    "title": "1939 Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1939,
+    "year_end": 1939,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 33540000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1939 WASHINGTON QUARTER",
+      "1939 QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 8795
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1939_d",
+    "item_kind": "COIN",
+    "title": "1939-D Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1939,
+    "year_end": 1939,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 7092000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1939-D WASHINGTON QUARTER",
+      "1939 D WASHINGTON QUARTER",
+      "1939-D QUARTER",
+      "1939 D QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1939_s",
+    "item_kind": "COIN",
+    "title": "1939-S Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1939,
+    "year_end": 1939,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 2628000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1939-S WASHINGTON QUARTER",
+      "1939 S WASHINGTON QUARTER",
+      "1939-S QUARTER",
+      "1939 S QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1940",
+    "item_kind": "COIN",
+    "title": "1940 Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1940,
+    "year_end": 1940,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 35704000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1940 WASHINGTON QUARTER",
+      "1940 QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 11246
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1940_d",
+    "item_kind": "COIN",
+    "title": "1940-D Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1940,
+    "year_end": 1940,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 2797600,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1940-D WASHINGTON QUARTER",
+      "1940 D WASHINGTON QUARTER",
+      "1940-D QUARTER",
+      "1940 D QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1940_s",
+    "item_kind": "COIN",
+    "title": "1940-S Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1940,
+    "year_end": 1940,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 8244000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1940-S WASHINGTON QUARTER",
+      "1940 S WASHINGTON QUARTER",
+      "1940-S QUARTER",
+      "1940 S QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1941",
+    "item_kind": "COIN",
+    "title": "1941 Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1941,
+    "year_end": 1941,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 79032000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1941 WASHINGTON QUARTER",
+      "1941 QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 15287
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1941_d",
+    "item_kind": "COIN",
+    "title": "1941-D Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1941,
+    "year_end": 1941,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 16714800,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1941-D WASHINGTON QUARTER",
+      "1941 D WASHINGTON QUARTER",
+      "1941-D QUARTER",
+      "1941 D QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1941_s",
+    "item_kind": "COIN",
+    "title": "1941-S Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1941,
+    "year_end": 1941,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 16080000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1941-S WASHINGTON QUARTER",
+      "1941 S WASHINGTON QUARTER",
+      "1941-S QUARTER",
+      "1941 S QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1942",
+    "item_kind": "COIN",
+    "title": "1942 Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1942,
+    "year_end": 1942,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 102096000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1942 WASHINGTON QUARTER",
+      "1942 QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 21123
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1942_d",
+    "item_kind": "COIN",
+    "title": "1942-D Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1942,
+    "year_end": 1942,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 17487200,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1942-D WASHINGTON QUARTER",
+      "1942 D WASHINGTON QUARTER",
+      "1942-D QUARTER",
+      "1942 D QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1942_s",
+    "item_kind": "COIN",
+    "title": "1942-S Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1942,
+    "year_end": 1942,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 19384000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1942-S WASHINGTON QUARTER",
+      "1942 S WASHINGTON QUARTER",
+      "1942-S QUARTER",
+      "1942 S QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1943",
+    "item_kind": "COIN",
+    "title": "1943 Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1943,
+    "year_end": 1943,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 99700000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1943 WASHINGTON QUARTER",
+      "1943 QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1943_d",
+    "item_kind": "COIN",
+    "title": "1943-D Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1943,
+    "year_end": 1943,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 16095600,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1943-D WASHINGTON QUARTER",
+      "1943 D WASHINGTON QUARTER",
+      "1943-D QUARTER",
+      "1943 D QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1943_s",
+    "item_kind": "COIN",
+    "title": "1943-S Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1943,
+    "year_end": 1943,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 21700000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1943-S WASHINGTON QUARTER",
+      "1943 S WASHINGTON QUARTER",
+      "1943-S QUARTER",
+      "1943 S QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1944",
+    "item_kind": "COIN",
+    "title": "1944 Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1944,
+    "year_end": 1944,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 104956000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1944 WASHINGTON QUARTER",
+      "1944 QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1944_d",
+    "item_kind": "COIN",
+    "title": "1944-D Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1944,
+    "year_end": 1944,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 14600800,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1944-D WASHINGTON QUARTER",
+      "1944 D WASHINGTON QUARTER",
+      "1944-D QUARTER",
+      "1944 D QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1944_s",
+    "item_kind": "COIN",
+    "title": "1944-S Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1944,
+    "year_end": 1944,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 12560000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1944-S WASHINGTON QUARTER",
+      "1944 S WASHINGTON QUARTER",
+      "1944-S QUARTER",
+      "1944 S QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1945",
+    "item_kind": "COIN",
+    "title": "1945 Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1945,
+    "year_end": 1945,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 74372000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1945 WASHINGTON QUARTER",
+      "1945 QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1945_d",
+    "item_kind": "COIN",
+    "title": "1945-D Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1945,
+    "year_end": 1945,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 12341600,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1945-D WASHINGTON QUARTER",
+      "1945 D WASHINGTON QUARTER",
+      "1945-D QUARTER",
+      "1945 D QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1945_s",
+    "item_kind": "COIN",
+    "title": "1945-S Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1945,
+    "year_end": 1945,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 17004001,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1945-S WASHINGTON QUARTER",
+      "1945 S WASHINGTON QUARTER",
+      "1945-S QUARTER",
+      "1945 S QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1946",
+    "item_kind": "COIN",
+    "title": "1946 Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1946,
+    "year_end": 1946,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 53436000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1946 WASHINGTON QUARTER",
+      "1946 QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1946_d",
+    "item_kind": "COIN",
+    "title": "1946-D Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1946,
+    "year_end": 1946,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 9072800,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1946-D WASHINGTON QUARTER",
+      "1946 D WASHINGTON QUARTER",
+      "1946-D QUARTER",
+      "1946 D QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1946_s",
+    "item_kind": "COIN",
+    "title": "1946-S Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1946,
+    "year_end": 1946,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 4204000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1946-S WASHINGTON QUARTER",
+      "1946 S WASHINGTON QUARTER",
+      "1946-S QUARTER",
+      "1946 S QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1947",
+    "item_kind": "COIN",
+    "title": "1947 Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1947,
+    "year_end": 1947,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 22556000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1947 WASHINGTON QUARTER",
+      "1947 QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1947_d",
+    "item_kind": "COIN",
+    "title": "1947-D Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1947,
+    "year_end": 1947,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 15338400,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1947-D WASHINGTON QUARTER",
+      "1947 D WASHINGTON QUARTER",
+      "1947-D QUARTER",
+      "1947 D QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {
+      "alternate_published_mintage": 15388000,
+      "mintage_note": "15,338,400 is the standard date-table figure. One compilation prints 15,388,000."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1947_s",
+    "item_kind": "COIN",
+    "title": "1947-S Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1947,
+    "year_end": 1947,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 5532000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1947-S WASHINGTON QUARTER",
+      "1947 S WASHINGTON QUARTER",
+      "1947-S QUARTER",
+      "1947 S QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1948",
+    "item_kind": "COIN",
+    "title": "1948 Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1948,
+    "year_end": 1948,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 35196000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1948 WASHINGTON QUARTER",
+      "1948 QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1948_d",
+    "item_kind": "COIN",
+    "title": "1948-D Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1948,
+    "year_end": 1948,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 16766800,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1948-D WASHINGTON QUARTER",
+      "1948 D WASHINGTON QUARTER",
+      "1948-D QUARTER",
+      "1948 D QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1948_s",
+    "item_kind": "COIN",
+    "title": "1948-S Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1948,
+    "year_end": 1948,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 15960000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1948-S WASHINGTON QUARTER",
+      "1948 S WASHINGTON QUARTER",
+      "1948-S QUARTER",
+      "1948 S QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1949",
+    "item_kind": "COIN",
+    "title": "1949 Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1949,
+    "year_end": 1949,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 9312000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1949 WASHINGTON QUARTER",
+      "1949 QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1949_d",
+    "item_kind": "COIN",
+    "title": "1949-D Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1949,
+    "year_end": 1949,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 10068400,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1949-D WASHINGTON QUARTER",
+      "1949 D WASHINGTON QUARTER",
+      "1949-D QUARTER",
+      "1949 D QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1950",
+    "item_kind": "COIN",
+    "title": "1950 Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1950,
+    "year_end": 1950,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 24920126,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1950 WASHINGTON QUARTER",
+      "1950 QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 51386
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1950_d",
+    "item_kind": "COIN",
+    "title": "1950-D Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1950,
+    "year_end": 1950,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 21075600,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1950-D WASHINGTON QUARTER",
+      "1950 D WASHINGTON QUARTER",
+      "1950-D QUARTER",
+      "1950 D QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1950_s",
+    "item_kind": "COIN",
+    "title": "1950-S Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1950,
+    "year_end": 1950,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 10284004,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1950-S WASHINGTON QUARTER",
+      "1950 S WASHINGTON QUARTER",
+      "1950-S QUARTER",
+      "1950 S QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1951",
+    "item_kind": "COIN",
+    "title": "1951 Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1951,
+    "year_end": 1951,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 43448102,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1951 WASHINGTON QUARTER",
+      "1951 QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 57500
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1951_d",
+    "item_kind": "COIN",
+    "title": "1951-D Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1951,
+    "year_end": 1951,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 35354800,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1951-D WASHINGTON QUARTER",
+      "1951 D WASHINGTON QUARTER",
+      "1951-D QUARTER",
+      "1951 D QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1951_s",
+    "item_kind": "COIN",
+    "title": "1951-S Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1951,
+    "year_end": 1951,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 9048000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1951-S WASHINGTON QUARTER",
+      "1951 S WASHINGTON QUARTER",
+      "1951-S QUARTER",
+      "1951 S QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1952",
+    "item_kind": "COIN",
+    "title": "1952 Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1952,
+    "year_end": 1952,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 38780093,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1952 WASHINGTON QUARTER",
+      "1952 QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 81980
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1952_d",
+    "item_kind": "COIN",
+    "title": "1952-D Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1952,
+    "year_end": 1952,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 49795200,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1952-D WASHINGTON QUARTER",
+      "1952 D WASHINGTON QUARTER",
+      "1952-D QUARTER",
+      "1952 D QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1952_s",
+    "item_kind": "COIN",
+    "title": "1952-S Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1952,
+    "year_end": 1952,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 13707800,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1952-S WASHINGTON QUARTER",
+      "1952 S WASHINGTON QUARTER",
+      "1952-S QUARTER",
+      "1952 S QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1953",
+    "item_kind": "COIN",
+    "title": "1953 Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1953,
+    "year_end": 1953,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 18536120,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1953 WASHINGTON QUARTER",
+      "1953 QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 128800
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1953_d",
+    "item_kind": "COIN",
+    "title": "1953-D Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1953,
+    "year_end": 1953,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 56112400,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1953-D WASHINGTON QUARTER",
+      "1953 D WASHINGTON QUARTER",
+      "1953-D QUARTER",
+      "1953 D QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1953_s",
+    "item_kind": "COIN",
+    "title": "1953-S Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1953,
+    "year_end": 1953,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 14016000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1953-S WASHINGTON QUARTER",
+      "1953 S WASHINGTON QUARTER",
+      "1953-S QUARTER",
+      "1953 S QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1954",
+    "item_kind": "COIN",
+    "title": "1954 Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1954,
+    "year_end": 1954,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 54412203,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1954 WASHINGTON QUARTER",
+      "1954 QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 233300
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1954_d",
+    "item_kind": "COIN",
+    "title": "1954-D Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1954,
+    "year_end": 1954,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 42305500,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1954-D WASHINGTON QUARTER",
+      "1954 D WASHINGTON QUARTER",
+      "1954-D QUARTER",
+      "1954 D QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1954_s",
+    "item_kind": "COIN",
+    "title": "1954-S Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1954,
+    "year_end": 1954,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": 11834722,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1954-S WASHINGTON QUARTER",
+      "1954 S WASHINGTON QUARTER",
+      "1954-S QUARTER",
+      "1954 S QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1955",
+    "item_kind": "COIN",
+    "title": "1955 Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1955,
+    "year_end": 1955,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 18180181,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1955 WASHINGTON QUARTER",
+      "1955 QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 378200
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1955_d",
+    "item_kind": "COIN",
+    "title": "1955-D Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1955,
+    "year_end": 1955,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 3182400,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1955-D WASHINGTON QUARTER",
+      "1955 D WASHINGTON QUARTER",
+      "1955-D QUARTER",
+      "1955 D QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {
+      "key_tier": "SEMI_KEY"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1956",
+    "item_kind": "COIN",
+    "title": "1956 Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1956,
+    "year_end": 1956,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 44144000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1956 WASHINGTON QUARTER",
+      "1956 QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 669384
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1956_d",
+    "item_kind": "COIN",
+    "title": "1956-D Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1956,
+    "year_end": 1956,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 32334500,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1956-D WASHINGTON QUARTER",
+      "1956 D WASHINGTON QUARTER",
+      "1956-D QUARTER",
+      "1956 D QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1957",
+    "item_kind": "COIN",
+    "title": "1957 Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1957,
+    "year_end": 1957,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 46532000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1957 WASHINGTON QUARTER",
+      "1957 QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 1247952
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1957_d",
+    "item_kind": "COIN",
+    "title": "1957-D Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1957,
+    "year_end": 1957,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 77924160,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1957-D WASHINGTON QUARTER",
+      "1957 D WASHINGTON QUARTER",
+      "1957-D QUARTER",
+      "1957 D QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1958",
+    "item_kind": "COIN",
+    "title": "1958 Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1958,
+    "year_end": 1958,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 6360000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1958 WASHINGTON QUARTER",
+      "1958 QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 875652
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1958_d",
+    "item_kind": "COIN",
+    "title": "1958-D Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1958,
+    "year_end": 1958,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 78124900,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1958-D WASHINGTON QUARTER",
+      "1958 D WASHINGTON QUARTER",
+      "1958-D QUARTER",
+      "1958 D QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1959",
+    "item_kind": "COIN",
+    "title": "1959 Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1959,
+    "year_end": 1959,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 24384000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1959 WASHINGTON QUARTER",
+      "1959 QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 1149291
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1959_d",
+    "item_kind": "COIN",
+    "title": "1959-D Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1959,
+    "year_end": 1959,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 62054232,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1959-D WASHINGTON QUARTER",
+      "1959 D WASHINGTON QUARTER",
+      "1959-D QUARTER",
+      "1959 D QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1960",
+    "item_kind": "COIN",
+    "title": "1960 Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1960,
+    "year_end": 1960,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 29164000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1960 WASHINGTON QUARTER",
+      "1960 QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 1691602
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1960_d",
+    "item_kind": "COIN",
+    "title": "1960-D Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1960,
+    "year_end": 1960,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 63000324,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1960-D WASHINGTON QUARTER",
+      "1960 D WASHINGTON QUARTER",
+      "1960-D QUARTER",
+      "1960 D QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1961",
+    "item_kind": "COIN",
+    "title": "1961 Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1961,
+    "year_end": 1961,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 37036000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1961 WASHINGTON QUARTER",
+      "1961 QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 3028244
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1961_d",
+    "item_kind": "COIN",
+    "title": "1961-D Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1961,
+    "year_end": 1961,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 83656928,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1961-D WASHINGTON QUARTER",
+      "1961 D WASHINGTON QUARTER",
+      "1961-D QUARTER",
+      "1961 D QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1962",
+    "item_kind": "COIN",
+    "title": "1962 Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1962,
+    "year_end": 1962,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 36156000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1962 WASHINGTON QUARTER",
+      "1962 QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 3218019
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1962_d",
+    "item_kind": "COIN",
+    "title": "1962-D Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1962,
+    "year_end": 1962,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 127554756,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1962-D WASHINGTON QUARTER",
+      "1962 D WASHINGTON QUARTER",
+      "1962-D QUARTER",
+      "1962 D QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1963",
+    "item_kind": "COIN",
+    "title": "1963 Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1963,
+    "year_end": 1963,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 74316000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1963 WASHINGTON QUARTER",
+      "1963 QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 3075645
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1963_d",
+    "item_kind": "COIN",
+    "title": "1963-D Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1963,
+    "year_end": 1963,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 135288184,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1963-D WASHINGTON QUARTER",
+      "1963 D WASHINGTON QUARTER",
+      "1963-D QUARTER",
+      "1963 D QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1964",
+    "item_kind": "COIN",
+    "title": "1964 Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1964,
+    "year_end": 1964,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": 560390585,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1964 WASHINGTON QUARTER",
+      "1964 QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {
+      "proof_mintage": 3950762,
+      "mintage_note": "1964-dated silver quarters continued to be struck into 1966."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_1964_d",
+    "item_kind": "COIN",
+    "title": "1964-D Washington Quarter",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1964,
+    "year_end": 1964,
+    "mint_or_refiner": "U.S. Mint (Denver)",
+    "valid_mint_marks": [
+      "D"
+    ],
+    "mintage": 704135528,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1964-D WASHINGTON QUARTER",
+      "1964 D WASHINGTON QUARTER",
+      "1964-D QUARTER",
+      "1964 D QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER",
+      "SILVER QUARTER"
+    ],
+    "extra_specs": {
+      "mintage_note": "1964-dated silver quarters continued to be struck into 1966."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_washington_clad_eagle",
+    "item_kind": "COIN",
+    "title": "Washington Quarter copper-nickel clad (eagle reverse, 1965-1998)",
+    "country": "United States",
+    "series": "Washington Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1965,
+    "year_end": 1998,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      "P",
+      "D",
+      "S",
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1965 CLAD QUARTER",
+      "1965 WASHINGTON QUARTER"
+    ],
+    "secondary_keywords": [
+      "WASHINGTON QUARTER"
+    ],
+    "extra_specs": {
+      "composition_role": "Clad eagle-reverse quarter after the 1932-1964 silver years. State quarters begin in 1999."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.6700",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  }
+]

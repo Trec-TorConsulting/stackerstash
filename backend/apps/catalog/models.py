@@ -332,6 +332,7 @@ class CollectionItem(models.Model):
     # Numismatic & Physical Specifications
     mint_mark = models.CharField(max_length=16, blank=True, default="")
     mintage = models.PositiveBigIntegerField(null=True, blank=True)
+    is_key_date = models.BooleanField(default=False)
     variety = models.CharField(max_length=120, blank=True, default="")
     vam_number = models.CharField(max_length=32, blank=True, default="")
     fs_number = models.CharField(max_length=32, blank=True, default="")

@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "description": "Versioned Stacker Stash static reference packs. Upsert by ref_key. Root fixture files remain in the parent directory.",
+  "source_names": [
+    "STACKER_STASH_CURATED",
+    "STATIC_SEED",
+    "US_MINT_PUBLISHED"
+  ],
+  "packs": [
+    {
+      "file": "numismatics/us_morgan_dollars.json",
+      "domain": "us_coins",
+      "tier": "CORE",
+      "record_model": "StaticNumismaticSpec",
+      "row_count": 101,
+      "summary": "Morgan Dollar date and mint, plus 2021 privy issues"
+    },
+    {
+      "file": "numismatics/us_peace_dollars.json",
+      "domain": "us_coins",
+      "tier": "CORE",
+      "record_model": "StaticNumismaticSpec",
+      "row_count": 26,
+      "summary": "Peace Dollar 1921-1935, 2021, and the melted 1964-D"
+    },
+    {
+      "file": "numismatics/us_mercury_dimes.json",
+      "domain": "us_coins",
+      "tier": "CORE",
+      "record_model": "StaticNumismaticSpec",
+      "row_count": 77,
+      "summary": "Mercury dime 1916-1945"
+    },
+    {
+      "file": "numismatics/us_buffalo_nickels.json",
+      "domain": "us_coins",
+      "tier": "CORE",
+      "record_model": "StaticNumismaticSpec",
+      "row_count": 64,
+      "summary": "Buffalo nickel 1913-1938 including 1913 types"
+    },
+    {
+      "file": "numismatics/us_walking_halves.json",
+      "domain": "us_coins",
+      "tier": "CORE",
+      "record_model": "StaticNumismaticSpec",
+      "row_count": 65,
+      "summary": "Walking Liberty half 1916-1947 including 1917 mint-mark move"
+    },
+    {
+      "file": "numismatics/us_franklin_halves.json",
+      "domain": "us_coins",
+      "tier": "CORE",
+      "record_model": "StaticNumismaticSpec",
+      "row_count": 35,
+      "summary": "Franklin half 1948-1963"
+    },
+    {
+      "file": "numismatics/us_kennedy_halves.json",
+      "domain": "us_coins",
+      "tier": "CORE",
+      "record_model": "StaticNumismaticSpec",
+      "row_count": 14,
+      "summary": "Kennedy 1964-1970 silver plus clad type rows"
+    },
+    {
+      "file": "numismatics/us_washington_quarters.json",
+      "domain": "us_coins",
+      "tier": "CORE",
+      "record_model": "StaticNumismaticSpec",
+      "row_count": 84,
+      "summary": "Washington quarter silver 1932-1964 plus clad type"
+    },
+    {
+      "file": "numismatics/us_standing_liberty_quarters.json",
+      "domain": "us_coins",
+      "tier": "CORE",
+      "record_model": "StaticNumismaticSpec",
+      "row_count": 37,
+      "summary": "Standing Liberty quarter 1916-1930"
+    },
+    {
+      "file": "numismatics/us_roosevelt_dimes.json",
+      "domain": "us_coins",
+      "tier": "CORE",
+      "record_model": "StaticNumismaticSpec",
+      "row_count": 49,
+      "summary": "Roosevelt silver 1946-1964 plus clad type"
+    },
+    {
+      "file": "numismatics/us_lincoln_cents.json",
+      "domain": "us_coins",
+      "tier": "CORE",
+      "record_model": "StaticNumismaticSpec",
+      "row_count": 146,
+      "summary": "Lincoln wheat 1909-1958 plus memorial hosts and type rows"
+    },
+    {
+      "file": "numismatics/us_ase_years.json",
+      "domain": "bullion",
+      "tier": "CORE",
+      "record_model": "StaticNumismaticSpec",
+      "row_count": 42,
+      "summary": "American Silver Eagle bullion years 1986-2025"
+    },
+    {
+      "file": "numismatics/varieties_major.json",
+      "domain": "varieties",
+      "tier": "EXTENDED",
+      "record_model": "StaticNumismaticSpec",
+      "row_count": 16,
+      "summary": "Major varieties and famous errors"
+    },
+    {
+      "file": "numismatics/bullion_and_hallmarks.json",
+      "domain": "bullion",
+      "tier": "EXTENDED",
+      "record_model": "StaticNumismaticSpec",
+      "row_count": 42,
+      "summary": "Sovereign bullion fractionals and vintage hallmarks"
+    },
+    {
+      "file": "banknotes/us_friedberg_core.json",
+      "domain": "banknotes",
+      "tier": "CORE",
+      "record_model": "StaticBanknoteSpec",
+      "row_count": 34,
+      "summary": "Friedberg core plus a few world Pick stubs"
+    },
+    {
+      "file": "banknotes/us_star_runs.json",
+      "domain": "star_runs",
+      "tier": "EXTENDED",
+      "record_model": "StaticBanknoteSpec",
+      "row_count": 12,
+      "summary": "Scarce star notes and the seeded 2013 $1 B run"
+    },
+    {
+      "file": "banknotes/goldbacks.json",
+      "domain": "goldbacks",
+      "tier": "CORE",
+      "record_model": "StaticBanknoteSpec",
+      "row_count": 61,
+      "summary": "Goldback state and denomination matrix"
+    },
+    {
+      "file": "cards/iconic_seeds.json",
+      "domain": "cards",
+      "tier": "CORE",
+      "record_model": "StaticCardSpec",
+      "row_count": 13,
+      "summary": "Curated iconic cards, including the original demo seeds"
+    },
+    {
+      "file": "cards/set_index_seeds.json",
+      "domain": "cards",
+      "tier": "INDEX",
+      "record_model": "StaticCardSpec",
+      "row_count": 12,
+      "summary": "Durable set-index stubs"
+    }
+  ]
+}

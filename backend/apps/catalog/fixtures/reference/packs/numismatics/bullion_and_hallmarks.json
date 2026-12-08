@@ -1,0 +1,2034 @@
+[
+  {
+    "ref_key": "us_ase_1oz",
+    "item_kind": "BULLION",
+    "title": "American Silver Eagle 1 oz",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 1986,
+    "year_end": 2030,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "W",
+      "S",
+      "P",
+      ""
+    ],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver",
+    "catalog_numbers": {
+      "US_MINT": "ASE",
+      "KM": "273"
+    },
+    "keywords": [
+      "AMERICAN SILVER EAGLE",
+      "WALKING LIBERTY 1 OZ",
+      "1 OZ FINE SILVER"
+    ],
+    "secondary_keywords": [
+      "ONE DOLLAR",
+      "E PLURIBUS UNUM"
+    ],
+    "extra_specs": {
+      "ping_hz": [
+        5920,
+        11850,
+        16400
+      ],
+      "tube_capacity": 20,
+      "capsule_code": "H40.6"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STATIC_SEED"
+  },
+  {
+    "ref_key": "ca_silver_maple_1oz",
+    "item_kind": "BULLION",
+    "title": "Canadian Silver Maple Leaf 1 oz",
+    "country": "Canada",
+    "series": "Silver Maple Leaf",
+    "denomination": "$5",
+    "year_start": 1988,
+    "year_end": 2030,
+    "mint_or_refiner": "Royal Canadian Mint",
+    "valid_mint_marks": [
+      ""
+    ],
+    "metal_type": "SILVER",
+    "purity": "0.999900",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "38.00",
+    "thickness_mm": "3.29",
+    "edge_type": "Reeded",
+    "composition": "99.99% Silver",
+    "catalog_numbers": {
+      "RCM": "SML",
+      "KM": "187"
+    },
+    "keywords": [
+      "CANADIAN SILVER MAPLE",
+      "FINE SILVER 1 OZ ARGENT PUR",
+      "MAPLE LEAF 9999"
+    ],
+    "secondary_keywords": [
+      "5 DOLLARS",
+      "ELIZABETH II",
+      "CHARLES III"
+    ],
+    "extra_specs": {
+      "ping_hz": [
+        6450,
+        12900,
+        17800
+      ],
+      "tube_capacity": 25,
+      "capsule_code": "H38"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STATIC_SEED"
+  },
+  {
+    "ref_key": "vintage_engelhard_10oz_p_series",
+    "item_kind": "VINTAGE_BAR",
+    "title": "Engelhard 10 oz Silver Poured Bar (P-Series)",
+    "country": "United States",
+    "series": "P-Series Poured 10 oz",
+    "denomination": "",
+    "year_start": 1980,
+    "year_end": 1986,
+    "mint_or_refiner": "Engelhard",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "10.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "10.000000",
+    "gross_weight_grams": "311.0350",
+    "composition": "99.9% Fine Silver",
+    "is_key_date": true,
+    "catalog_numbers": {
+      "ALLENGELHARD": "10OZ-P"
+    },
+    "keywords": [
+      "ENGELHARD 10 OZ",
+      "P SERIES POURED",
+      "ENGELHARD POURED"
+    ],
+    "secondary_keywords": [
+      "999+ FINE SILVER",
+      "P LOAF"
+    ],
+    "extra_specs": {
+      "refiner": "Engelhard",
+      "vintage_premium_tier": "HIGH",
+      "estimated_mintage": 25000
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STATIC_SEED"
+  },
+  {
+    "ref_key": "us_ase_type2_1oz",
+    "item_kind": "BULLION",
+    "title": "American Silver Eagle Type 2 1 oz",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 2021,
+    "year_end": 2030,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "AMERICAN SILVER EAGLE TYPE 2",
+      "ASE TYPE 2",
+      "1 OZ FINE SILVER"
+    ],
+    "secondary_keywords": [
+      "DAMSTRA REVERSE",
+      "WALKING LIBERTY"
+    ],
+    "extra_specs": {
+      "design_type": "Type 2",
+      "reverse_designer": "Emily Damstra",
+      "security_note": "Type 2 is the 2021 reverse change. Later years add further anti-counterfeit devices; confirm the dated coin.",
+      "parent_type_ref_key": "us_ase_1oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_age_1oz",
+    "item_kind": "BULLION",
+    "title": "American Gold Eagle 1 oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "50 Dollars",
+    "year_start": 1986,
+    "year_end": 2030,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "AMERICAN GOLD EAGLE 1 OZ",
+      "AMERICAN GOLD EAGLE",
+      "1.000000 OZ FINE GOLD"
+    ],
+    "secondary_keywords": [
+      "GOLD EAGLE",
+      "22K"
+    ],
+    "extra_specs": {
+      "family": "Saint-Gaudens obverse, family of eagles reverse",
+      "fine_troy_oz_stated": "1.000000"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "33.9310",
+    "diameter_mm": "32.70",
+    "thickness_mm": null,
+    "edge_type": "Reeded",
+    "composition": "91.67% Gold, 3% Silver, 5.33% Copper"
+  },
+  {
+    "ref_key": "us_age_1_2oz",
+    "item_kind": "BULLION",
+    "title": "American Gold Eagle 1/2 oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "25 Dollars",
+    "year_start": 1986,
+    "year_end": 2030,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "AMERICAN GOLD EAGLE 1/2 OZ",
+      "AMERICAN GOLD EAGLE",
+      "0.500000 OZ FINE GOLD"
+    ],
+    "secondary_keywords": [
+      "GOLD EAGLE",
+      "22K"
+    ],
+    "extra_specs": {
+      "family": "Saint-Gaudens obverse, family of eagles reverse",
+      "fine_troy_oz_stated": "0.500000"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "16.9650",
+    "diameter_mm": "27.00",
+    "thickness_mm": null,
+    "edge_type": "Reeded",
+    "composition": "91.67% Gold, 3% Silver, 5.33% Copper"
+  },
+  {
+    "ref_key": "us_age_1_4oz",
+    "item_kind": "BULLION",
+    "title": "American Gold Eagle 1/4 oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "10 Dollars",
+    "year_start": 1986,
+    "year_end": 2030,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "AMERICAN GOLD EAGLE 1/4 OZ",
+      "AMERICAN GOLD EAGLE",
+      "0.250000 OZ FINE GOLD"
+    ],
+    "secondary_keywords": [
+      "GOLD EAGLE",
+      "22K"
+    ],
+    "extra_specs": {
+      "family": "Saint-Gaudens obverse, family of eagles reverse",
+      "fine_troy_oz_stated": "0.250000"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "8.4830",
+    "diameter_mm": "22.00",
+    "thickness_mm": null,
+    "edge_type": "Reeded",
+    "composition": "91.67% Gold, 3% Silver, 5.33% Copper"
+  },
+  {
+    "ref_key": "us_age_1_10oz",
+    "item_kind": "BULLION",
+    "title": "American Gold Eagle 1/10 oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "5 Dollars",
+    "year_start": 1986,
+    "year_end": 2030,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "AMERICAN GOLD EAGLE 1/10 OZ",
+      "AMERICAN GOLD EAGLE",
+      "0.100000 OZ FINE GOLD"
+    ],
+    "secondary_keywords": [
+      "GOLD EAGLE",
+      "22K"
+    ],
+    "extra_specs": {
+      "family": "Saint-Gaudens obverse, family of eagles reverse",
+      "fine_troy_oz_stated": "0.100000"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.3930",
+    "diameter_mm": "16.50",
+    "thickness_mm": null,
+    "edge_type": "Reeded",
+    "composition": "91.67% Gold, 3% Silver, 5.33% Copper"
+  },
+  {
+    "ref_key": "us_gold_buffalo_1oz",
+    "item_kind": "BULLION",
+    "title": "American Gold Buffalo 1 oz",
+    "country": "United States",
+    "series": "American Buffalo",
+    "denomination": "50 Dollars",
+    "year_start": 2006,
+    "year_end": 2030,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "W",
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "AMERICAN GOLD BUFFALO",
+      "24K BUFFALO",
+      "1 OZ 9999 GOLD"
+    ],
+    "secondary_keywords": [
+      "GOLD BUFFALO",
+      "INDIAN HEAD"
+    ],
+    "extra_specs": {
+      "design": "James Earle Fraser buffalo nickel devices, 24 karat"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1035",
+    "diameter_mm": "32.70",
+    "thickness_mm": "2.95",
+    "edge_type": "Reeded",
+    "composition": "99.99% Gold"
+  },
+  {
+    "ref_key": "ca_gold_maple_1oz",
+    "item_kind": "BULLION",
+    "title": "Canadian Gold Maple Leaf 1 oz",
+    "country": "Canada",
+    "series": "Gold Maple Leaf",
+    "denomination": "50 Dollars",
+    "year_start": 1979,
+    "year_end": 2030,
+    "mint_or_refiner": "Royal Canadian Mint",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "CANADIAN GOLD MAPLE LEAF 1 OZ",
+      "MAPLE LEAF",
+      "9999 GOLD"
+    ],
+    "secondary_keywords": [
+      "RCM",
+      "FINE GOLD"
+    ],
+    "extra_specs": {
+      "security_features": [
+        "radial lines",
+        "micro-engraved maple leaf on later issues",
+        "Bullion DNA on recent coins"
+      ],
+      "fineness_note": "The 1 oz gold Maple moved from .999 to .9999. This row uses the .9999 spec."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1035",
+    "diameter_mm": "30.00",
+    "thickness_mm": null,
+    "edge_type": "Reeded",
+    "composition": "99.99% Gold"
+  },
+  {
+    "ref_key": "ca_gold_maple_1_2oz",
+    "item_kind": "BULLION",
+    "title": "Canadian Gold Maple Leaf 1/2 oz",
+    "country": "Canada",
+    "series": "Gold Maple Leaf",
+    "denomination": "20 Dollars",
+    "year_start": 1979,
+    "year_end": 2030,
+    "mint_or_refiner": "Royal Canadian Mint",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "CANADIAN GOLD MAPLE LEAF 1/2 OZ",
+      "MAPLE LEAF",
+      "9999 GOLD"
+    ],
+    "secondary_keywords": [
+      "RCM",
+      "FINE GOLD"
+    ],
+    "extra_specs": {
+      "security_features": [
+        "radial lines",
+        "micro-engraved maple leaf on later issues",
+        "Bullion DNA on recent coins"
+      ],
+      "fineness_note": "The 1 oz gold Maple moved from .999 to .9999. This row uses the .9999 spec."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "15.5518",
+    "diameter_mm": "25.00",
+    "thickness_mm": null,
+    "edge_type": "Reeded",
+    "composition": "99.99% Gold"
+  },
+  {
+    "ref_key": "ca_gold_maple_1_4oz",
+    "item_kind": "BULLION",
+    "title": "Canadian Gold Maple Leaf 1/4 oz",
+    "country": "Canada",
+    "series": "Gold Maple Leaf",
+    "denomination": "10 Dollars",
+    "year_start": 1979,
+    "year_end": 2030,
+    "mint_or_refiner": "Royal Canadian Mint",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "CANADIAN GOLD MAPLE LEAF 1/4 OZ",
+      "MAPLE LEAF",
+      "9999 GOLD"
+    ],
+    "secondary_keywords": [
+      "RCM",
+      "FINE GOLD"
+    ],
+    "extra_specs": {
+      "security_features": [
+        "radial lines",
+        "micro-engraved maple leaf on later issues",
+        "Bullion DNA on recent coins"
+      ],
+      "fineness_note": "The 1 oz gold Maple moved from .999 to .9999. This row uses the .9999 spec."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "7.7759",
+    "diameter_mm": "20.00",
+    "thickness_mm": null,
+    "edge_type": "Reeded",
+    "composition": "99.99% Gold"
+  },
+  {
+    "ref_key": "ca_gold_maple_1_10oz",
+    "item_kind": "BULLION",
+    "title": "Canadian Gold Maple Leaf 1/10 oz",
+    "country": "Canada",
+    "series": "Gold Maple Leaf",
+    "denomination": "5 Dollars",
+    "year_start": 1979,
+    "year_end": 2030,
+    "mint_or_refiner": "Royal Canadian Mint",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "CANADIAN GOLD MAPLE LEAF 1/10 OZ",
+      "MAPLE LEAF",
+      "9999 GOLD"
+    ],
+    "secondary_keywords": [
+      "RCM",
+      "FINE GOLD"
+    ],
+    "extra_specs": {
+      "security_features": [
+        "radial lines",
+        "micro-engraved maple leaf on later issues",
+        "Bullion DNA on recent coins"
+      ],
+      "fineness_note": "The 1 oz gold Maple moved from .999 to .9999. This row uses the .9999 spec."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.1103",
+    "diameter_mm": "16.00",
+    "thickness_mm": null,
+    "edge_type": "Reeded",
+    "composition": "99.99% Gold"
+  },
+  {
+    "ref_key": "ca_gold_maple_1_20oz",
+    "item_kind": "BULLION",
+    "title": "Canadian Gold Maple Leaf 1/20 oz",
+    "country": "Canada",
+    "series": "Gold Maple Leaf",
+    "denomination": "1 Dollar",
+    "year_start": 1979,
+    "year_end": 2030,
+    "mint_or_refiner": "Royal Canadian Mint",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "CANADIAN GOLD MAPLE LEAF 1/20 OZ",
+      "MAPLE LEAF",
+      "9999 GOLD"
+    ],
+    "secondary_keywords": [
+      "RCM",
+      "FINE GOLD"
+    ],
+    "extra_specs": {
+      "security_features": [
+        "radial lines",
+        "micro-engraved maple leaf on later issues",
+        "Bullion DNA on recent coins"
+      ],
+      "fineness_note": "The 1 oz gold Maple moved from .999 to .9999. This row uses the .9999 spec."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "0.050000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.050000",
+    "gross_weight_grams": "1.5552",
+    "diameter_mm": "14.00",
+    "thickness_mm": null,
+    "edge_type": "Reeded",
+    "composition": "99.99% Gold"
+  },
+  {
+    "ref_key": "gb_silver_britannia_1oz",
+    "item_kind": "BULLION",
+    "title": "British Silver Britannia 1 oz",
+    "country": "United Kingdom",
+    "series": "Silver Britannia",
+    "denomination": "2 Pounds",
+    "year_start": 1997,
+    "year_end": 2030,
+    "mint_or_refiner": "The Royal Mint",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "SILVER BRITANNIA",
+      "BRITANNIA 1 OZ",
+      "1 OZ FINE SILVER"
+    ],
+    "secondary_keywords": [
+      "ELIZABETH II",
+      "CHARLES III"
+    ],
+    "extra_specs": {
+      "security_features": [
+        "latent image",
+        "microtext",
+        "surface animation on recent issues"
+      ],
+      "fineness_note": "Early silver Britannias are .958 or .999. Recent 1 oz coins are .999 or .9999. Confirm the dated inscription."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.2100",
+    "diameter_mm": "38.61",
+    "thickness_mm": "3.00",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver (later issues 99.99%)"
+  },
+  {
+    "ref_key": "gb_gold_britannia_1oz",
+    "item_kind": "BULLION",
+    "title": "British Gold Britannia 1 oz",
+    "country": "United Kingdom",
+    "series": "Gold Britannia",
+    "denomination": "100 Pounds",
+    "year_start": 1987,
+    "year_end": 2030,
+    "mint_or_refiner": "The Royal Mint",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "BRITISH GOLD BRITANNIA 1 OZ",
+      "GOLD BRITANNIA",
+      "9999"
+    ],
+    "secondary_keywords": [
+      "BRITANNIA",
+      "ROYAL MINT"
+    ],
+    "extra_specs": {
+      "fineness_note": "1987-2012 gold Britannias are 22 karat. From 2013 the gold Britannia is .9999. This row uses the current .9999 spec.",
+      "security_features": [
+        "latent image",
+        "microtext",
+        "surface animation on recent issues"
+      ]
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1040",
+    "diameter_mm": "32.69",
+    "thickness_mm": null,
+    "edge_type": "Reeded",
+    "composition": "99.99% Gold"
+  },
+  {
+    "ref_key": "gb_gold_britannia_1_2oz",
+    "item_kind": "BULLION",
+    "title": "British Gold Britannia 1/2 oz",
+    "country": "United Kingdom",
+    "series": "Gold Britannia",
+    "denomination": "50 Pounds",
+    "year_start": 1987,
+    "year_end": 2030,
+    "mint_or_refiner": "The Royal Mint",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "BRITISH GOLD BRITANNIA 1/2 OZ",
+      "GOLD BRITANNIA",
+      "9999"
+    ],
+    "secondary_keywords": [
+      "BRITANNIA",
+      "ROYAL MINT"
+    ],
+    "extra_specs": {
+      "fineness_note": "1987-2012 gold Britannias are 22 karat. From 2013 the gold Britannia is .9999. This row uses the current .9999 spec.",
+      "security_features": [
+        "latent image",
+        "microtext",
+        "surface animation on recent issues"
+      ]
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "15.5520",
+    "diameter_mm": "27.00",
+    "thickness_mm": null,
+    "edge_type": "Reeded",
+    "composition": "99.99% Gold"
+  },
+  {
+    "ref_key": "gb_gold_britannia_1_4oz",
+    "item_kind": "BULLION",
+    "title": "British Gold Britannia 1/4 oz",
+    "country": "United Kingdom",
+    "series": "Gold Britannia",
+    "denomination": "25 Pounds",
+    "year_start": 1987,
+    "year_end": 2030,
+    "mint_or_refiner": "The Royal Mint",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "BRITISH GOLD BRITANNIA 1/4 OZ",
+      "GOLD BRITANNIA",
+      "9999"
+    ],
+    "secondary_keywords": [
+      "BRITANNIA",
+      "ROYAL MINT"
+    ],
+    "extra_specs": {
+      "fineness_note": "1987-2012 gold Britannias are 22 karat. From 2013 the gold Britannia is .9999. This row uses the current .9999 spec.",
+      "security_features": [
+        "latent image",
+        "microtext",
+        "surface animation on recent issues"
+      ]
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "7.7760",
+    "diameter_mm": "22.00",
+    "thickness_mm": null,
+    "edge_type": "Reeded",
+    "composition": "99.99% Gold"
+  },
+  {
+    "ref_key": "gb_gold_britannia_1_10oz",
+    "item_kind": "BULLION",
+    "title": "British Gold Britannia 1/10 oz",
+    "country": "United Kingdom",
+    "series": "Gold Britannia",
+    "denomination": "10 Pounds",
+    "year_start": 1987,
+    "year_end": 2030,
+    "mint_or_refiner": "The Royal Mint",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "BRITISH GOLD BRITANNIA 1/10 OZ",
+      "GOLD BRITANNIA",
+      "9999"
+    ],
+    "secondary_keywords": [
+      "BRITANNIA",
+      "ROYAL MINT"
+    ],
+    "extra_specs": {
+      "fineness_note": "1987-2012 gold Britannias are 22 karat. From 2013 the gold Britannia is .9999. This row uses the current .9999 spec.",
+      "security_features": [
+        "latent image",
+        "microtext",
+        "surface animation on recent issues"
+      ]
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.1100",
+    "diameter_mm": "16.50",
+    "thickness_mm": null,
+    "edge_type": "Reeded",
+    "composition": "99.99% Gold"
+  },
+  {
+    "ref_key": "za_krugerrand_1oz",
+    "item_kind": "BULLION",
+    "title": "South African Krugerrand 1 oz",
+    "country": "South Africa",
+    "series": "Krugerrand",
+    "denomination": "",
+    "year_start": 1967,
+    "year_end": 2030,
+    "mint_or_refiner": "South African Mint / Rand Refinery",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "KRUGERRAND",
+      "KRUGERRAND",
+      "FYNGOUD",
+      "SPRINGBOK"
+    ],
+    "secondary_keywords": [
+      "1 OZ FINE GOLD",
+      "22K"
+    ],
+    "extra_specs": {
+      "obverse": "Paul Kruger",
+      "reverse": "Springbok",
+      "face_value": "None on the classic issues"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "33.9300",
+    "diameter_mm": "32.70",
+    "thickness_mm": null,
+    "edge_type": "Reeded",
+    "composition": "91.67% Gold, 8.33% Copper"
+  },
+  {
+    "ref_key": "za_krugerrand_1_2oz",
+    "item_kind": "BULLION",
+    "title": "South African Krugerrand 1/2 oz",
+    "country": "South Africa",
+    "series": "Krugerrand",
+    "denomination": "",
+    "year_start": 1980,
+    "year_end": 2030,
+    "mint_or_refiner": "South African Mint / Rand Refinery",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "HALF KRUGERRAND",
+      "KRUGERRAND",
+      "FYNGOUD",
+      "SPRINGBOK"
+    ],
+    "secondary_keywords": [
+      "1/2 OZ FINE GOLD",
+      "22K"
+    ],
+    "extra_specs": {
+      "obverse": "Paul Kruger",
+      "reverse": "Springbok",
+      "face_value": "None on the classic issues"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "16.9650",
+    "diameter_mm": "27.00",
+    "thickness_mm": null,
+    "edge_type": "Reeded",
+    "composition": "91.67% Gold, 8.33% Copper"
+  },
+  {
+    "ref_key": "za_krugerrand_1_4oz",
+    "item_kind": "BULLION",
+    "title": "South African Krugerrand 1/4 oz",
+    "country": "South Africa",
+    "series": "Krugerrand",
+    "denomination": "",
+    "year_start": 1980,
+    "year_end": 2030,
+    "mint_or_refiner": "South African Mint / Rand Refinery",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "QUARTER KRUGERRAND",
+      "KRUGERRAND",
+      "FYNGOUD",
+      "SPRINGBOK"
+    ],
+    "secondary_keywords": [
+      "1/4 OZ FINE GOLD",
+      "22K"
+    ],
+    "extra_specs": {
+      "obverse": "Paul Kruger",
+      "reverse": "Springbok",
+      "face_value": "None on the classic issues"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "8.4820",
+    "diameter_mm": "22.00",
+    "thickness_mm": null,
+    "edge_type": "Reeded",
+    "composition": "91.67% Gold, 8.33% Copper"
+  },
+  {
+    "ref_key": "za_krugerrand_1_10oz",
+    "item_kind": "BULLION",
+    "title": "South African Krugerrand 1/10 oz",
+    "country": "South Africa",
+    "series": "Krugerrand",
+    "denomination": "",
+    "year_start": 1980,
+    "year_end": 2030,
+    "mint_or_refiner": "South African Mint / Rand Refinery",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1/10 KRUGERRAND",
+      "KRUGERRAND",
+      "FYNGOUD",
+      "SPRINGBOK"
+    ],
+    "secondary_keywords": [
+      "1/10 OZ FINE GOLD",
+      "22K"
+    ],
+    "extra_specs": {
+      "obverse": "Paul Kruger",
+      "reverse": "Springbok",
+      "face_value": "None on the classic issues"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.3930",
+    "diameter_mm": "16.50",
+    "thickness_mm": null,
+    "edge_type": "Reeded",
+    "composition": "91.67% Gold, 8.33% Copper"
+  },
+  {
+    "ref_key": "mx_libertad_silver_1oz",
+    "item_kind": "BULLION",
+    "title": "Mexican Libertad 1 oz Silver",
+    "country": "Mexico",
+    "series": "Libertad",
+    "denomination": "1 Onza",
+    "year_start": 1982,
+    "year_end": 2030,
+    "mint_or_refiner": "Casa de Moneda de México",
+    "valid_mint_marks": [
+      "Mo",
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "MEXICAN LIBERTAD 1 OZ SILVER",
+      "LIBERTAD",
+      "ONZA"
+    ],
+    "secondary_keywords": [
+      "WINGED VICTORY",
+      "SILVER"
+    ],
+    "extra_specs": {
+      "reverse": "Winged Victory (Angel of Independence)",
+      "mint_mark": "Mo on many issues"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.00",
+    "thickness_mm": null,
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "mx_libertad_silver_1_2oz",
+    "item_kind": "BULLION",
+    "title": "Mexican Libertad 1/2 oz Silver",
+    "country": "Mexico",
+    "series": "Libertad",
+    "denomination": "",
+    "year_start": 1991,
+    "year_end": 2030,
+    "mint_or_refiner": "Casa de Moneda de México",
+    "valid_mint_marks": [
+      "Mo",
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "MEXICAN LIBERTAD 1/2 OZ SILVER",
+      "LIBERTAD",
+      "ONZA"
+    ],
+    "secondary_keywords": [
+      "WINGED VICTORY",
+      "SILVER"
+    ],
+    "extra_specs": {
+      "reverse": "Winged Victory (Angel of Independence)",
+      "mint_mark": "Mo on many issues"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "15.5515",
+    "diameter_mm": "33.00",
+    "thickness_mm": null,
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "mx_libertad_silver_1_4oz",
+    "item_kind": "BULLION",
+    "title": "Mexican Libertad 1/4 oz Silver",
+    "country": "Mexico",
+    "series": "Libertad",
+    "denomination": "",
+    "year_start": 1991,
+    "year_end": 2030,
+    "mint_or_refiner": "Casa de Moneda de México",
+    "valid_mint_marks": [
+      "Mo",
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "MEXICAN LIBERTAD 1/4 OZ SILVER",
+      "LIBERTAD",
+      "ONZA"
+    ],
+    "secondary_keywords": [
+      "WINGED VICTORY",
+      "SILVER"
+    ],
+    "extra_specs": {
+      "reverse": "Winged Victory (Angel of Independence)",
+      "mint_mark": "Mo on many issues"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "7.7758",
+    "diameter_mm": "27.00",
+    "thickness_mm": null,
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "mx_libertad_silver_1_10oz",
+    "item_kind": "BULLION",
+    "title": "Mexican Libertad 1/10 oz Silver",
+    "country": "Mexico",
+    "series": "Libertad",
+    "denomination": "",
+    "year_start": 1991,
+    "year_end": 2030,
+    "mint_or_refiner": "Casa de Moneda de México",
+    "valid_mint_marks": [
+      "Mo",
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "MEXICAN LIBERTAD 1/10 OZ SILVER",
+      "LIBERTAD",
+      "ONZA"
+    ],
+    "secondary_keywords": [
+      "WINGED VICTORY",
+      "SILVER"
+    ],
+    "extra_specs": {
+      "reverse": "Winged Victory (Angel of Independence)",
+      "mint_mark": "Mo on many issues"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.1103",
+    "diameter_mm": "20.00",
+    "thickness_mm": null,
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "mx_libertad_silver_1_20oz",
+    "item_kind": "BULLION",
+    "title": "Mexican Libertad 1/20 oz Silver",
+    "country": "Mexico",
+    "series": "Libertad",
+    "denomination": "",
+    "year_start": 1991,
+    "year_end": 2030,
+    "mint_or_refiner": "Casa de Moneda de México",
+    "valid_mint_marks": [
+      "Mo",
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "MEXICAN LIBERTAD 1/20 OZ SILVER",
+      "LIBERTAD",
+      "ONZA"
+    ],
+    "secondary_keywords": [
+      "WINGED VICTORY",
+      "SILVER"
+    ],
+    "extra_specs": {
+      "reverse": "Winged Victory (Angel of Independence)",
+      "mint_mark": "Mo on many issues"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "0.050000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.050000",
+    "gross_weight_grams": "1.5552",
+    "diameter_mm": "16.00",
+    "thickness_mm": null,
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "mx_libertad_gold_1oz",
+    "item_kind": "BULLION",
+    "title": "Mexican Libertad 1 oz Gold",
+    "country": "Mexico",
+    "series": "Libertad",
+    "denomination": "1 Onza",
+    "year_start": 1981,
+    "year_end": 2030,
+    "mint_or_refiner": "Casa de Moneda de México",
+    "valid_mint_marks": [
+      "Mo",
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "MEXICAN LIBERTAD 1 OZ GOLD",
+      "LIBERTAD",
+      "ONZA"
+    ],
+    "secondary_keywords": [
+      "WINGED VICTORY",
+      "GOLD"
+    ],
+    "extra_specs": {
+      "reverse": "Winged Victory (Angel of Independence)",
+      "mint_mark": "Mo on many issues"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "GOLD",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1035",
+    "diameter_mm": "34.50",
+    "thickness_mm": null,
+    "edge_type": "Reeded",
+    "composition": "99.9% Gold"
+  },
+  {
+    "ref_key": "mx_libertad_gold_1_2oz",
+    "item_kind": "BULLION",
+    "title": "Mexican Libertad 1/2 oz Gold",
+    "country": "Mexico",
+    "series": "Libertad",
+    "denomination": "",
+    "year_start": 1991,
+    "year_end": 2030,
+    "mint_or_refiner": "Casa de Moneda de México",
+    "valid_mint_marks": [
+      "Mo",
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "MEXICAN LIBERTAD 1/2 OZ GOLD",
+      "LIBERTAD",
+      "ONZA"
+    ],
+    "secondary_keywords": [
+      "WINGED VICTORY",
+      "GOLD"
+    ],
+    "extra_specs": {
+      "reverse": "Winged Victory (Angel of Independence)",
+      "mint_mark": "Mo on many issues"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "GOLD",
+    "purity": "0.999000",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "15.5518",
+    "diameter_mm": "29.00",
+    "thickness_mm": null,
+    "edge_type": "Reeded",
+    "composition": "99.9% Gold"
+  },
+  {
+    "ref_key": "mx_libertad_gold_1_4oz",
+    "item_kind": "BULLION",
+    "title": "Mexican Libertad 1/4 oz Gold",
+    "country": "Mexico",
+    "series": "Libertad",
+    "denomination": "",
+    "year_start": 1991,
+    "year_end": 2030,
+    "mint_or_refiner": "Casa de Moneda de México",
+    "valid_mint_marks": [
+      "Mo",
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "MEXICAN LIBERTAD 1/4 OZ GOLD",
+      "LIBERTAD",
+      "ONZA"
+    ],
+    "secondary_keywords": [
+      "WINGED VICTORY",
+      "GOLD"
+    ],
+    "extra_specs": {
+      "reverse": "Winged Victory (Angel of Independence)",
+      "mint_mark": "Mo on many issues"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "GOLD",
+    "purity": "0.999000",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "7.7759",
+    "diameter_mm": "23.00",
+    "thickness_mm": null,
+    "edge_type": "Reeded",
+    "composition": "99.9% Gold"
+  },
+  {
+    "ref_key": "mx_libertad_gold_1_10oz",
+    "item_kind": "BULLION",
+    "title": "Mexican Libertad 1/10 oz Gold",
+    "country": "Mexico",
+    "series": "Libertad",
+    "denomination": "",
+    "year_start": 1991,
+    "year_end": 2030,
+    "mint_or_refiner": "Casa de Moneda de México",
+    "valid_mint_marks": [
+      "Mo",
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "MEXICAN LIBERTAD 1/10 OZ GOLD",
+      "LIBERTAD",
+      "ONZA"
+    ],
+    "secondary_keywords": [
+      "WINGED VICTORY",
+      "GOLD"
+    ],
+    "extra_specs": {
+      "reverse": "Winged Victory (Angel of Independence)",
+      "mint_mark": "Mo on many issues"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "GOLD",
+    "purity": "0.999000",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.1103",
+    "diameter_mm": "16.00",
+    "thickness_mm": null,
+    "edge_type": "Reeded",
+    "composition": "99.9% Gold"
+  },
+  {
+    "ref_key": "vintage_engelhard_1oz_p_series",
+    "item_kind": "VINTAGE_BAR",
+    "title": "Engelhard 1 oz Silver Poured Bar (P-Series)",
+    "country": "United States",
+    "series": "P-Series Poured 1 oz",
+    "denomination": "",
+    "year_start": 1980,
+    "year_end": 1986,
+    "mint_or_refiner": "Engelhard",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "ENGELHARD 1 OZ SILVER POURED BAR (P-SERIES)",
+      "ENGELHARD",
+      "999 FINE SILVER",
+      "999+",
+      "P SERIES",
+      "P PREFIX",
+      "POURED",
+      "P LOAF"
+    ],
+    "secondary_keywords": [
+      "VINTAGE BAR",
+      "HALLMARK"
+    ],
+    "extra_specs": {
+      "refiner": "Engelhard",
+      "serial_prefix": "P",
+      "match_hints": [
+        "ENGELHARD 1 OZ SILVER POURED BAR (P-SERIES)",
+        "ENGELHARD",
+        "999 FINE SILVER",
+        "999+",
+        "P SERIES",
+        "P PREFIX"
+      ],
+      "security_features": [
+        "Raised refiner name and purity stamp",
+        "Weight and serial number",
+        "Prefix P is the early poured loaf; prefix C is the later poured serial series"
+      ]
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1035",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "99.9% Fine Silver"
+  },
+  {
+    "ref_key": "vintage_engelhard_5oz_p_series",
+    "item_kind": "VINTAGE_BAR",
+    "title": "Engelhard 5 oz Silver Poured Bar (P-Series)",
+    "country": "United States",
+    "series": "P-Series Poured 5 oz",
+    "denomination": "",
+    "year_start": 1980,
+    "year_end": 1986,
+    "mint_or_refiner": "Engelhard",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "ENGELHARD 5 OZ SILVER POURED BAR (P-SERIES)",
+      "ENGELHARD",
+      "999 FINE SILVER",
+      "999+",
+      "P SERIES",
+      "P PREFIX",
+      "POURED",
+      "P LOAF"
+    ],
+    "secondary_keywords": [
+      "VINTAGE BAR",
+      "HALLMARK"
+    ],
+    "extra_specs": {
+      "refiner": "Engelhard",
+      "serial_prefix": "P",
+      "match_hints": [
+        "ENGELHARD 5 OZ SILVER POURED BAR (P-SERIES)",
+        "ENGELHARD",
+        "999 FINE SILVER",
+        "999+",
+        "P SERIES",
+        "P PREFIX"
+      ],
+      "security_features": [
+        "Raised refiner name and purity stamp",
+        "Weight and serial number",
+        "Prefix P is the early poured loaf; prefix C is the later poured serial series"
+      ]
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "5.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "5.000000",
+    "gross_weight_grams": "155.5175",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "99.9% Fine Silver"
+  },
+  {
+    "ref_key": "vintage_engelhard_100oz_p_series",
+    "item_kind": "VINTAGE_BAR",
+    "title": "Engelhard 100 oz Silver Poured Bar (P-Series)",
+    "country": "United States",
+    "series": "P-Series Poured 100 oz",
+    "denomination": "",
+    "year_start": 1970,
+    "year_end": 1986,
+    "mint_or_refiner": "Engelhard",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "ENGELHARD 100 OZ SILVER POURED BAR (P-SERIES)",
+      "ENGELHARD",
+      "999 FINE SILVER",
+      "999+",
+      "P SERIES",
+      "P PREFIX",
+      "POURED",
+      "P LOAF"
+    ],
+    "secondary_keywords": [
+      "VINTAGE BAR",
+      "HALLMARK"
+    ],
+    "extra_specs": {
+      "refiner": "Engelhard",
+      "serial_prefix": "P",
+      "match_hints": [
+        "ENGELHARD 100 OZ SILVER POURED BAR (P-SERIES)",
+        "ENGELHARD",
+        "999 FINE SILVER",
+        "999+",
+        "P SERIES",
+        "P PREFIX"
+      ],
+      "security_features": [
+        "Raised refiner name and purity stamp",
+        "Weight and serial number",
+        "Prefix P is the early poured loaf; prefix C is the later poured serial series"
+      ]
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "100.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "100.000000",
+    "gross_weight_grams": "3110.3500",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "99.9% Fine Silver"
+  },
+  {
+    "ref_key": "vintage_engelhard_10oz_c_series",
+    "item_kind": "VINTAGE_BAR",
+    "title": "Engelhard 10 oz Silver Poured Bar (C-Series)",
+    "country": "United States",
+    "series": "C-Series Poured 10 oz",
+    "denomination": "",
+    "year_start": 1984,
+    "year_end": 1988,
+    "mint_or_refiner": "Engelhard",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "ENGELHARD 10 OZ SILVER POURED BAR (C-SERIES)",
+      "ENGELHARD",
+      "999 FINE SILVER",
+      "999+",
+      "C SERIES",
+      "C PREFIX",
+      "POURED"
+    ],
+    "secondary_keywords": [
+      "VINTAGE BAR",
+      "HALLMARK"
+    ],
+    "extra_specs": {
+      "refiner": "Engelhard",
+      "serial_prefix": "C",
+      "match_hints": [
+        "ENGELHARD 10 OZ SILVER POURED BAR (C-SERIES)",
+        "ENGELHARD",
+        "999 FINE SILVER",
+        "999+",
+        "C SERIES",
+        "C PREFIX"
+      ],
+      "security_features": [
+        "Raised refiner name and purity stamp",
+        "Weight and serial number",
+        "Prefix P is the early poured loaf; prefix C is the later poured serial series"
+      ]
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "10.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "10.000000",
+    "gross_weight_grams": "311.0350",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "99.9% Fine Silver"
+  },
+  {
+    "ref_key": "vintage_engelhard_10oz_extruded",
+    "item_kind": "VINTAGE_BAR",
+    "title": "Engelhard 10 oz Silver Extruded Bar",
+    "country": "United States",
+    "series": "Extruded 10 oz",
+    "denomination": "",
+    "year_start": 1986,
+    "year_end": 1999,
+    "mint_or_refiner": "Engelhard",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "ENGELHARD 10 OZ SILVER EXTRUDED BAR",
+      "ENGELHARD",
+      "999 FINE SILVER",
+      "999+",
+      "EXTRUDED",
+      "PRESSED BAR"
+    ],
+    "secondary_keywords": [
+      "VINTAGE BAR",
+      "HALLMARK"
+    ],
+    "extra_specs": {
+      "refiner": "Engelhard",
+      "serial_prefix": null,
+      "match_hints": [
+        "ENGELHARD 10 OZ SILVER EXTRUDED BAR",
+        "ENGELHARD",
+        "999 FINE SILVER",
+        "999+",
+        "EXTRUDED",
+        "PRESSED BAR"
+      ],
+      "security_features": [
+        "Raised refiner name and purity stamp",
+        "Weight and serial number",
+        "Prefix P is the early poured loaf; prefix C is the later poured serial series"
+      ]
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "10.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "10.000000",
+    "gross_weight_grams": "311.0350",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "99.9% Fine Silver"
+  },
+  {
+    "ref_key": "vintage_jm_1oz_bar",
+    "item_kind": "VINTAGE_BAR",
+    "title": "Johnson Matthey 1 oz Silver Bar",
+    "country": "United States",
+    "series": "JM Vintage 1 oz",
+    "denomination": "",
+    "year_start": 1970,
+    "year_end": 1995,
+    "mint_or_refiner": "Johnson Matthey",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "JOHNSON MATTHEY 1 OZ SILVER BAR",
+      "JOHNSON MATTHEY",
+      "999 FINE SILVER",
+      "999+",
+      "JOHNSON MATTHEY",
+      "JM ASSAY",
+      "JM BAR"
+    ],
+    "secondary_keywords": [
+      "VINTAGE BAR",
+      "HALLMARK"
+    ],
+    "extra_specs": {
+      "refiner": "Johnson Matthey",
+      "serial_prefix": "JM",
+      "match_hints": [
+        "JOHNSON MATTHEY 1 OZ SILVER BAR",
+        "JOHNSON MATTHEY",
+        "999 FINE SILVER",
+        "999+",
+        "JOHNSON MATTHEY",
+        "JM ASSAY"
+      ],
+      "security_features": [
+        "Raised refiner name and purity stamp",
+        "Weight and serial number",
+        "Prefix P is the early poured loaf; prefix C is the later poured serial series"
+      ]
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1035",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "99.9% Fine Silver"
+  },
+  {
+    "ref_key": "vintage_jm_5oz_bar",
+    "item_kind": "VINTAGE_BAR",
+    "title": "Johnson Matthey 5 oz Silver Bar",
+    "country": "United States",
+    "series": "JM Vintage 5 oz",
+    "denomination": "",
+    "year_start": 1970,
+    "year_end": 1995,
+    "mint_or_refiner": "Johnson Matthey",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "JOHNSON MATTHEY 5 OZ SILVER BAR",
+      "JOHNSON MATTHEY",
+      "999 FINE SILVER",
+      "999+",
+      "JOHNSON MATTHEY",
+      "JM ASSAY",
+      "JM BAR"
+    ],
+    "secondary_keywords": [
+      "VINTAGE BAR",
+      "HALLMARK"
+    ],
+    "extra_specs": {
+      "refiner": "Johnson Matthey",
+      "serial_prefix": "JM",
+      "match_hints": [
+        "JOHNSON MATTHEY 5 OZ SILVER BAR",
+        "JOHNSON MATTHEY",
+        "999 FINE SILVER",
+        "999+",
+        "JOHNSON MATTHEY",
+        "JM ASSAY"
+      ],
+      "security_features": [
+        "Raised refiner name and purity stamp",
+        "Weight and serial number",
+        "Prefix P is the early poured loaf; prefix C is the later poured serial series"
+      ]
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "5.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "5.000000",
+    "gross_weight_grams": "155.5175",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "99.9% Fine Silver"
+  },
+  {
+    "ref_key": "vintage_jm_10oz_bar",
+    "item_kind": "VINTAGE_BAR",
+    "title": "Johnson Matthey 10 oz Silver Bar",
+    "country": "United States",
+    "series": "JM Vintage 10 oz",
+    "denomination": "",
+    "year_start": 1970,
+    "year_end": 1995,
+    "mint_or_refiner": "Johnson Matthey",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "JOHNSON MATTHEY 10 OZ SILVER BAR",
+      "JOHNSON MATTHEY",
+      "999 FINE SILVER",
+      "999+",
+      "JOHNSON MATTHEY",
+      "JM ASSAY",
+      "JM BAR"
+    ],
+    "secondary_keywords": [
+      "VINTAGE BAR",
+      "HALLMARK"
+    ],
+    "extra_specs": {
+      "refiner": "Johnson Matthey",
+      "serial_prefix": "JM",
+      "match_hints": [
+        "JOHNSON MATTHEY 10 OZ SILVER BAR",
+        "JOHNSON MATTHEY",
+        "999 FINE SILVER",
+        "999+",
+        "JOHNSON MATTHEY",
+        "JM ASSAY"
+      ],
+      "security_features": [
+        "Raised refiner name and purity stamp",
+        "Weight and serial number",
+        "Prefix P is the early poured loaf; prefix C is the later poured serial series"
+      ]
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "10.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "10.000000",
+    "gross_weight_grams": "311.0350",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "99.9% Fine Silver"
+  },
+  {
+    "ref_key": "vintage_jm_100oz_bar",
+    "item_kind": "VINTAGE_BAR",
+    "title": "Johnson Matthey 100 oz Silver Bar",
+    "country": "United States",
+    "series": "JM Vintage 100 oz",
+    "denomination": "",
+    "year_start": 1960,
+    "year_end": 1995,
+    "mint_or_refiner": "Johnson Matthey",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "JOHNSON MATTHEY 100 OZ SILVER BAR",
+      "JOHNSON MATTHEY",
+      "999 FINE SILVER",
+      "999+",
+      "JOHNSON MATTHEY",
+      "JM ASSAY",
+      "JM BAR"
+    ],
+    "secondary_keywords": [
+      "VINTAGE BAR",
+      "HALLMARK"
+    ],
+    "extra_specs": {
+      "refiner": "Johnson Matthey",
+      "serial_prefix": "JM",
+      "match_hints": [
+        "JOHNSON MATTHEY 100 OZ SILVER BAR",
+        "JOHNSON MATTHEY",
+        "999 FINE SILVER",
+        "999+",
+        "JOHNSON MATTHEY",
+        "JM ASSAY"
+      ],
+      "security_features": [
+        "Raised refiner name and purity stamp",
+        "Weight and serial number",
+        "Prefix P is the early poured loaf; prefix C is the later poured serial series"
+      ]
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "100.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "100.000000",
+    "gross_weight_grams": "3110.3500",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "99.9% Fine Silver"
+  },
+  {
+    "ref_key": "vintage_jm_prospector_1oz",
+    "item_kind": "VINTAGE_BAR",
+    "title": "Johnson Matthey Prospector 1 oz Silver Round",
+    "country": "United States",
+    "series": "JM Prospector",
+    "denomination": "",
+    "year_start": 1982,
+    "year_end": 1990,
+    "mint_or_refiner": "Johnson Matthey",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "JOHNSON MATTHEY PROSPECTOR 1 OZ SILVER ROUND",
+      "JOHNSON MATTHEY",
+      "999 FINE SILVER",
+      "999+",
+      "PROSPECTOR",
+      "JM ROUND"
+    ],
+    "secondary_keywords": [
+      "VINTAGE BAR",
+      "HALLMARK"
+    ],
+    "extra_specs": {
+      "refiner": "Johnson Matthey",
+      "serial_prefix": null,
+      "match_hints": [
+        "JOHNSON MATTHEY PROSPECTOR 1 OZ SILVER ROUND",
+        "JOHNSON MATTHEY",
+        "999 FINE SILVER",
+        "999+",
+        "PROSPECTOR",
+        "JM ROUND"
+      ],
+      "security_features": [
+        "Raised refiner name and purity stamp",
+        "Weight and serial number",
+        "Prefix P is the early poured loaf; prefix C is the later poured serial series"
+      ]
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "99.9% Fine Silver"
+  }
+]
