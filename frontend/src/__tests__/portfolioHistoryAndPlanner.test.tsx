@@ -16,6 +16,8 @@ import {
   linePath,
   nearestIndex,
   pctDiff,
+  formatChartDate,
+  formatCompactMoney,
   sumTargets,
   targetsAreValid,
 } from "../lib/portfolioChart";
@@ -124,6 +126,8 @@ describe("portfolioChart helpers", () => {
     expect(targetsAreValid({ GOLD: "150", SILVER: "-50" })).toBe(false);
     expect(pctDiff(22, 20)).toBeCloseTo(10);
     expect(pctDiff(1, 0)).toBeNull();
+    expect(formatChartDate("not-a-date")).toBe("not-a-date");
+    expect(formatCompactMoney(1200, "INVALID_CURRENCY_XYZ")).toMatch(/1200/);
   });
 });
 
@@ -140,10 +144,15 @@ describe("PortfolioHistoryChart", () => {
     expect(within(legend).getByText("Melt Value")).toBeInTheDocument();
 
     fireEvent.mouseMove(chart, { clientX: 640 });
-    const tip = await screen.findByTestId("history-tooltip");
-    expect(tip).toHaveTextContent("Dec 1, 2026");
-    expect(tip).toHaveTextContent("$1,100.00");
-    expect(tip).toHaveTextContent("$900.00");
+    expect(await screen.findByTestId("history-tooltip")).toHaveTextContent("Dec 1, 2026");
+    fireEvent.mouseLeave(chart);
+    fireEvent.touchMove(chart, { touches: [{ clientX: 320 }] });
+    fireEvent.touchMove(chart, { touches: [] });
+    fireEvent.touchStart(chart, { touches: [] });
+    const tip = screen.getByTestId("history-tooltip");
+    expect(tip).toHaveTextContent("Nov 15, 2026");
+    expect(tip).toHaveTextContent("$1,200.00");
+    expect(tip).toHaveTextContent("$950.00");
 
     fireEvent.click(screen.getByRole("button", { name: "Melt vs. Premium" }));
     expect(await screen.findByRole("img", { name: /Melt vs. Premium chart/ })).toBeInTheDocument();
@@ -327,6 +336,10 @@ describe("AllocationPlannerDrawer", () => {
     renderWith(<AllocationPlannerDrawer {...baseProps} />);
     await screen.findByTestId("drift-GOLD");
 
+    fireEvent.change(screen.getByLabelText("Dealer buy spread %"), { target: { value: "4" } });
+    fireEvent.change(screen.getByLabelText("Dealer sell spread %"), { target: { value: "5" } });
+    fireEvent.change(screen.getByLabelText("Swap from"), { target: { value: "GOLD" } });
+    fireEvent.change(screen.getByLabelText("Swap from"), { target: { value: "SILVER" } });
     fireEvent.change(screen.getByLabelText("Ounces to swap (ozt)"), { target: { value: "500" } });
     fireEvent.click(screen.getByRole("button", { name: "Simulate swap" }));
     await waitFor(() =>
@@ -334,8 +347,8 @@ describe("AllocationPlannerDrawer", () => {
         from_metal: "SILVER",
         to_metal: "GOLD",
         oz_to_swap: "500",
-        dealer_buy_spread_pct: "3",
-        dealer_sell_spread_pct: "3",
+        dealer_buy_spread_pct: "4",
+        dealer_sell_spread_pct: "5",
       }),
     );
     expect(await screen.findByTestId("swap-net-oz")).toHaveTextContent("5.8859 ozt");

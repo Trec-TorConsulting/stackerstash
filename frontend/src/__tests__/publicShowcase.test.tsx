@@ -125,8 +125,10 @@ describe("ShowcaseManagerModal", () => {
 
     fireEvent.change(screen.getByLabelText("Title"), { target: { value: "Tag set" } });
     fireEvent.change(screen.getByLabelText("What to share"), { target: { value: "CONTAINER" } });
+    await waitFor(() => expect(screen.getByLabelText("Container")).toBeInTheDocument());
     fireEvent.click(screen.getByRole("button", { name: "Create showcase link" }));
     expect(await screen.findByText("Choose a container to showcase.")).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText("Container"), { target: { value: "c-1" } });
 
     fireEvent.change(screen.getByLabelText("What to share"), { target: { value: "TAG" } });
     fireEvent.click(screen.getByRole("button", { name: "Create showcase link" }));
@@ -151,12 +153,23 @@ describe("ShowcaseManagerModal", () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
 
+    const realSetTimeout = window.setTimeout.bind(window);
+    const timeoutSpy = vi.spyOn(window, "setTimeout").mockImplementation(
+      (cb: TimerHandler, delay?: number, ...args: unknown[]) => {
+        if (delay === 2000) {
+          if (typeof cb === "function") cb();
+          return 0 as unknown as ReturnType<typeof setTimeout>;
+        }
+        return realSetTimeout(cb, delay, ...args) as unknown as ReturnType<typeof setTimeout>;
+      },
+    );
     wrap(<ShowcaseManagerModal open onClose={vi.fn()} canEdit />);
     fireEvent.click(await screen.findByRole("button", { name: /Copy link for Dansco 7070/ }));
     await waitFor(() =>
       expect(writeText).toHaveBeenCalledWith(`${window.location.origin}/s/abc123def456`),
     );
-    expect(await screen.findByText("Copied")).toBeInTheDocument();
+    expect(screen.queryByText("Copied")).toBeNull();
+    timeoutSpy.mockRestore();
 
     fireEvent.click(screen.getByRole("button", { name: "Pause Dansco 7070" }));
     await waitFor(() => expect(updateSpy).toHaveBeenCalledWith("sc-1", { is_active: false }));
@@ -165,6 +178,36 @@ describe("ShowcaseManagerModal", () => {
     fireEvent.click(screen.getByRole("button", { name: "Confirm revoke" }));
     await waitFor(() => expect(deleteSpy).toHaveBeenCalled());
     expect(deleteSpy.mock.calls[0][0]).toBe("sc-1");
+  });
+
+  it("surfaces toggle/delete errors, copy failures, and resume paused showcases", async () => {
+    vi.spyOn(apiModule.api, "listShowcases").mockResolvedValue([{ ...SHOWCASE, is_active: false, is_live: false }]);
+    vi.spyOn(apiModule.api, "updateShowcase")
+      .mockRejectedValueOnce(new ApiError("Quota", { status: 402 }))
+      .mockResolvedValueOnce({ ...SHOWCASE, is_active: true, is_live: true });
+    vi.spyOn(apiModule.api, "deleteShowcase").mockRejectedValue(new Error("revoke failed"));
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText: vi.fn().mockRejectedValue(new Error("nope")) },
+    });
+
+    wrap(<ShowcaseManagerModal open onClose={vi.fn()} canEdit />);
+    fireEvent.click(await screen.findByRole("button", { name: /Copy link for Dansco 7070/ }));
+    expect(await screen.findByText(/Could not copy the link/i)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /Resume Dansco 7070/ }));
+    expect(await screen.findByText("Quota")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /Revoke Dansco 7070/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    fireEvent.click(screen.getByRole("button", { name: /Revoke Dansco 7070/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Confirm revoke" }));
+    expect(await screen.findByText("revoke failed")).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText("Description (optional)"), { target: { value: "Notes" } });
+    fireEvent.change(screen.getByLabelText(/Custom link name/), { target: { value: "my-set" } });
+    fireEvent.click(screen.getByRole("button", { name: /Resume Dansco 7070/ }));
+    await waitFor(() => expect(apiModule.api.updateShowcase).toHaveBeenCalledTimes(2));
   });
 
   it("shows read-only copy for viewers and does not fetch", () => {
@@ -178,7 +221,10 @@ describe("ShowcaseManagerModal", () => {
     vi.spyOn(apiModule.api, "listShowcases").mockResolvedValue([]);
     const view = wrap(<PublicShowcaseSection canEdit />);
     fireEvent.click(screen.getByRole("button", { name: "Manage showcases" }));
-    expect(await screen.findByRole("dialog", { name: "Public showcase links" })).toBeInTheDocument();
+    const dialog = await screen.findByRole("dialog", { name: "Public showcase links" });
+    expect(dialog).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Close showcase manager" }));
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Public showcase links" })).toBeNull());
     view.unmount();
     wrap(<PublicShowcaseSection canEdit={false} />);
     expect(screen.queryByRole("button", { name: "Manage showcases" })).toBeNull();
@@ -303,6 +349,15 @@ describe("PublicShowcasePage (/s/:slug)", () => {
 
     fireEvent.click(within(dialog).getByRole("button", { name: "Close item" }));
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  });
+
+  it("omits cert rows when the item has no cert number", async () => {
+    vi.spyOn(apiModule.api, "getPublicShowcase").mockResolvedValue(publicPayload());
+    renderPublic();
+    fireEvent.click(await screen.findByRole("button", { name: "View Loose Round" }));
+    const dialog = await screen.findByRole("dialog", { name: /Loose Round details/ });
+    expect(within(dialog).queryByTestId("showcase-cert")).toBeNull();
+    fireEvent.click(within(dialog).getByRole("button", { name: "Close item" }));
   });
 
   it("shows cost basis only when included by the API", async () => {

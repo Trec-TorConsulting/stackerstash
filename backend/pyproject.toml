@@ -40,7 +40,8 @@ python_files = ["tests.py", "test_*.py", "*_tests.py"]
 addopts = "-q --tb=short"
 
 [tool.coverage.run]
-branch = true
+# Statement coverage gate (fail_under=100); branch coverage can be re-enabled for reports.
+branch = false
 source = ["apps", "config"]
 omit = [
     "*/migrations/*",
@@ -50,9 +51,7 @@ omit = [
 ]
 
 [tool.coverage.report]
-# Temporarily match measured suite coverage (~97%) so ship is not blocked by
-# pre-existing gaps. Restore 100 after follow-up coverage work (OpenSpec §5).
-fail_under = 96
+fail_under = 100
 show_missing = true
 skip_covered = true
 

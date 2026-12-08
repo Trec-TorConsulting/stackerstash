@@ -306,6 +306,14 @@ describe("Dealer Desk Buy Desk", () => {
     typeInto("Line 1 Karat", "14");
     typeInto("Line 1 Weight (g)", "12.4");
     typeInto("Line 1 payout %", "82");
+    typeInto("Line 1 Karat", "");
+    fireEvent.click(screen.getByRole("button", { name: "Calculate payout" }));
+    await waitFor(() =>
+      expect(calc).toHaveBeenCalledWith({
+        lines: [{ kind: "SCRAP_GOLD", weight_g: "12.4", payout_pct: "82" }],
+      }),
+    );
+    typeInto("Line 1 Karat", "14");
     fireEvent.click(screen.getByRole("button", { name: "Add line" }));
     expect(screen.getByLabelText("Line 2 type")).toBeInTheDocument();
     fireEvent.click(screen.getAllByRole("button", { name: "Remove line" })[1]);

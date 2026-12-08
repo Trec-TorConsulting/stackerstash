@@ -278,5 +278,36 @@ describe("CollectionPage full coverage", () => {
     expect(await screen.findByText(/Successfully imported/i)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Close import modal" }));
     expect(await screen.findByText("Imported 1 items.")).toBeInTheDocument();
+
+    vi.spyOn(apiModule.api, "listShowcases").mockResolvedValue([]);
+    fireEvent.click(screen.getByRole("button", { name: /Share Showcase/i }));
+    fireEvent.click(await screen.findByRole("button", { name: "Close showcase manager" }));
+
+    fireEvent.click(screen.getByRole("button", { name: "Table view" }));
+    fireEvent.click(screen.getByLabelText("Select 1921 Morgan Dollar"));
+    const syndicationApiMod = await import("../lib/syndicationApi");
+    vi.spyOn(syndicationApiMod.syndicationApi, "listChannels").mockResolvedValue({
+      channels: [
+        {
+          code: "WHATNOT_CSV",
+          label: "Whatnot",
+          kind: "FILE",
+          min_tier: "UNLIMITED",
+          required_plan: "Unlimited",
+          accessible: true,
+          fee_pct: "0",
+          fee_fixed: "0",
+          fee_note: "",
+          connected: null,
+          needs_reauth: false,
+        },
+      ],
+      shipping_presets: {},
+      payment_presets: {},
+      default_shipping_preset: "",
+      default_payment_presets: [],
+    });
+    fireEvent.click(screen.getByRole("button", { name: /Export \/ List/i }));
+    fireEvent.click(await screen.findByRole("button", { name: "Close" }));
   });
 });

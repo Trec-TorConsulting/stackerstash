@@ -245,6 +245,7 @@ describe("AlertsPage", () => {
     fireEvent.click(screen.getByRole("button", { name: "Create alert" }));
     expect(await screen.findByText("Enter a valid threshold.")).toBeInTheDocument();
 
+    fireEvent.change(screen.getByLabelText("Currency"), { target: { value: "EUR" } });
     fireEvent.change(screen.getByLabelText("Metric"), { target: { value: "GSR" } });
     fireEvent.change(screen.getByLabelText("Condition"), { target: { value: "CROSSES_ABOVE" } });
     fireEvent.change(screen.getByLabelText("Threshold"), { target: { value: "85" } });
@@ -266,6 +267,10 @@ describe("AlertsPage", () => {
 
     fireEvent.click(screen.getByRole("button", { name: /Delete Silver spot/ }));
     await waitFor(() => expect(del.mock.calls[0][0]).toBe("r1"));
+
+    del.mockRejectedValueOnce(new Error("delete failed"));
+    fireEvent.click(screen.getByRole("button", { name: /Delete Silver spot/ }));
+    expect(await screen.findByText("delete failed")).toBeInTheDocument();
   });
 
   it("requires webhook url, channels, and surfaces the 402 upgrade prompt", async () => {
@@ -276,6 +281,7 @@ describe("AlertsPage", () => {
 
     renderWithProviders(<AlertsPage activeWorkspace={WS} />);
     expect(await screen.findByText(/No alert rules yet/)).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText("Currency"), { target: { value: "EUR" } });
     fireEvent.change(screen.getByLabelText("Threshold"), { target: { value: "28" } });
 
     fireEvent.click(screen.getByLabelText("Web Push"));
@@ -300,6 +306,53 @@ describe("AlertsPage", () => {
     vi.spyOn(apiModule.api, "listAlertRules").mockRejectedValue(new Error("boom"));
     renderWithProviders(<AlertsPage activeWorkspace={WS} />);
     expect(await screen.findByText("Unable to load alert rules.")).toBeInTheDocument();
+  });
+
+  it("disables currency for GSR and accepts webhook URL when webhook channel is on", async () => {
+    vi.spyOn(apiModule.api, "listAlertRules").mockResolvedValue([]);
+    const create = vi.spyOn(apiModule.api, "createAlertRule").mockResolvedValue(rule);
+    renderWithProviders(<AlertsPage activeWorkspace={WS} />);
+    fireEvent.change(screen.getByLabelText("Metric"), { target: { value: "GSR" } });
+    expect(screen.getByLabelText("Currency")).toBeDisabled();
+    fireEvent.change(screen.getByLabelText("Threshold"), { target: { value: "85" } });
+    fireEvent.change(screen.getByLabelText("Cooldown (minutes)"), { target: { value: "120" } });
+    fireEvent.click(screen.getByLabelText("Web Push"));
+    fireEvent.click(screen.getByLabelText("Webhook"));
+    fireEvent.change(screen.getByPlaceholderText(/discord.com\/api\/webhooks/), {
+      target: { value: "https://discord.com/api/webhooks/1/token" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Create alert" }));
+    await waitFor(() => expect(create).toHaveBeenCalled());
+    expect(create.mock.calls[0][0]).toMatchObject({
+      metric: "GSR",
+      cooldown_minutes: 120,
+      webhook_url: "https://discord.com/api/webhooks/1/token",
+    });
+  });
+
+  it("enables push notifications and maps failure reasons to toasts", async () => {
+    vi.spyOn(apiModule.api, "listAlertRules").mockResolvedValue([]);
+    const pushMod = await import("../lib/pushSubscription");
+    const enableSpy = vi.spyOn(pushMod, "enablePushNotifications");
+    enableSpy.mockResolvedValueOnce({ ok: true });
+    enableSpy.mockResolvedValueOnce({ ok: false, reason: "denied" });
+    enableSpy.mockResolvedValueOnce({ ok: false, reason: "not-configured" });
+    enableSpy.mockResolvedValueOnce({ ok: false, reason: "unsupported" });
+    enableSpy.mockResolvedValueOnce({ ok: false, reason: "error", message: "boom" });
+    vi.spyOn(pushMod, "isPushSupported").mockReturnValue(true);
+
+    renderWithProviders(<AlertsPage activeWorkspace={WS} />);
+    const btn = await screen.findByRole("button", { name: /Enable push on this device/i });
+    fireEvent.click(btn);
+    expect(await screen.findByText(/Push notifications enabled/i)).toBeInTheDocument();
+    fireEvent.click(btn);
+    expect(await screen.findByText(/permission was denied/i)).toBeInTheDocument();
+    fireEvent.click(btn);
+    expect(await screen.findByText(/not configured on this server/i)).toBeInTheDocument();
+    fireEvent.click(btn);
+    expect(await screen.findByText(/does not support push/i)).toBeInTheDocument();
+    fireEvent.click(btn);
+    expect(await screen.findByText("boom")).toBeInTheDocument();
   });
 
   it("explains push support limits when the browser lacks PushManager", async () => {

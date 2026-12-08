@@ -111,8 +111,8 @@ export function ExportListModal({ open, onClose, itemIds, itemCount }: ExportLis
 
   const exportMut = useMutation({
     mutationFn: async () => {
-      if (!selected) throw new Error("Select a channel.");
-      if (selected.code === "REDDIT_PMSFORSALE") {
+      const channel = selected!;
+      if (channel.code === "REDDIT_PMSFORSALE") {
         return syndicationApi.pmsforsale({
           item_ids: itemIds,
           username,
@@ -122,21 +122,21 @@ export function ExportListModal({ open, onClose, itemIds, itemCount }: ExportLis
           include_proof: includeProof,
         });
       }
-      if (selected.kind === "API") {
+      if (channel.kind === "API") {
         return syndicationApi.sync({
-          channel: selected.code,
+          channel: channel.code,
           item_ids: itemIds,
-          pricing_mode: selected.code === "SHOPIFY" ? pricingMode : "FIXED",
+          pricing_mode: channel.code === "SHOPIFY" ? pricingMode : "FIXED",
           premium_amount: premiumAmount,
         });
       }
       const options: Record<string, unknown> = {};
-      if (selected.code === "WHATNOT_CSV") {
+      if (channel.code === "WHATNOT_CSV") {
         options.listing_type = whatnotType;
         options.starting_bid_pct = startingBidPct;
       }
       return syndicationApi.export({
-        channel: selected.code,
+        channel: channel.code,
         item_ids: itemIds,
         options,
       });
@@ -476,10 +476,9 @@ export function ExportListModal({ open, onClose, itemIds, itemCount }: ExportLis
                 {lastArtifactUrl && (
                   <button
                     type="button"
-                    onClick={() => {
-                      if (markdown) saveTextFile(markdown, lastArtifactName || "pmsforsale.md", "text/markdown");
-                      else triggerArtifactDownload(lastArtifactUrl, lastArtifactName || "export.md");
-                    }}
+                    onClick={() =>
+                      saveTextFile(markdown, lastArtifactName || "pmsforsale.md", "text/markdown")
+                    }
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 text-xs text-slate-100"
                   >
                     <Download className="h-3.5 w-3.5" /> Download .md

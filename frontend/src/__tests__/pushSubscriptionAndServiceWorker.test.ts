@@ -50,6 +50,31 @@ describe("push subscription helpers", () => {
     await expect(disablePushNotifications()).resolves.toBeUndefined();
   });
 
+  it("registers push keys even when getKey returns null buffers", async () => {
+    const subscription = {
+      endpoint: "https://push.example.com/null",
+      getKey: () => null,
+      unsubscribe: vi.fn().mockResolvedValue(true),
+    };
+    Object.defineProperty(navigator, "serviceWorker", {
+      configurable: true,
+      value: {
+        ready: Promise.resolve({
+          pushManager: {
+            getSubscription: vi.fn().mockResolvedValue(subscription),
+            subscribe: vi.fn().mockResolvedValue(subscription),
+          },
+        }),
+      },
+    });
+    vi.stubGlobal("PushManager", class {});
+    vi.stubGlobal("Notification", { requestPermission: vi.fn().mockResolvedValue("granted") });
+    vi.spyOn(api, "getPushPublicKey").mockResolvedValue({ public_key: "AQID", enabled: true });
+    const sub = vi.spyOn(api, "pushSubscribe").mockResolvedValue({ id: "1", endpoint: "x" });
+    expect((await enablePushNotifications()).ok).toBe(true);
+    expect(sub).toHaveBeenCalledWith(expect.objectContaining({ p256dh: "", auth: "" }));
+  });
+
   it("subscribes and registers the subscription with the API", async () => {
     const { pushManager } = installPushEnv({});
     vi.spyOn(api, "getPushPublicKey").mockResolvedValue({ public_key: "AQID", enabled: true });

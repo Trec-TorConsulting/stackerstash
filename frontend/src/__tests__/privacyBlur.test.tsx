@@ -117,6 +117,7 @@ describe("PrivacyBlurContext", () => {
     expect(screen.getByTestId("state")).toHaveTextContent("false");
     expect(screen.getByTestId("money")).toHaveTextContent("$5.00");
     fireEvent.click(screen.getByText("toggle")); // no-op outside a provider
+    fireEvent.click(screen.getByText("off"));
     expect(screen.getByTestId("state")).toHaveTextContent("false");
   });
 
@@ -329,5 +330,40 @@ describe("Item Detail masking", () => {
     // Single-item appraisal and cert details stay usable.
     expect(screen.getByText("$3,333.00")).toBeInTheDocument();
     expect(screen.getAllByText(/12345678/).length).toBeGreaterThan(0);
+  });
+});
+
+describe("privacyBlur storage guards", () => {
+  it("tolerates localStorage read/write failures", () => {
+    vi.stubGlobal("localStorage", {
+      getItem: () => {
+        throw new Error("blocked");
+      },
+      setItem: () => {
+        throw new Error("blocked");
+      },
+      removeItem: () => undefined,
+    });
+    qcWrap(
+      <PrivacyBlurProvider>
+        <Probe />
+      </PrivacyBlurProvider>,
+    );
+    expect(screen.getByTestId("state")).toHaveTextContent("false");
+    fireEvent.click(screen.getByText("toggle"));
+    expect(screen.getByTestId("state")).toHaveTextContent("true");
+    vi.unstubAllGlobals();
+  });
+
+  it("skips persisting when localStorage is undefined", () => {
+    qcWrap(
+      <PrivacyBlurProvider>
+        <Probe />
+      </PrivacyBlurProvider>,
+    );
+    vi.stubGlobal("localStorage", undefined);
+    fireEvent.click(screen.getByText("toggle"));
+    expect(screen.getByTestId("state")).toHaveTextContent("true");
+    vi.unstubAllGlobals();
   });
 });
