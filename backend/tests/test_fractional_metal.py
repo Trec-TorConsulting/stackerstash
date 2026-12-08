@@ -24,23 +24,23 @@ def test_parse_fractional_metal_key_reads_stamped_legends():
     assert parse_fractional_metal_key("Utah 5 Goldback", "1/500") is None  # goldback skip
 
 
-def test_normalize_fractional_candidate_cannabis_micro_gold():
+def test_normalize_fractional_candidate_cannabis_without_stamp_is_left_alone():
+    """Novelty cannabis tokens without a stamped troy legend must not invent 1/500 ozt."""
     cand = normalize_fractional_metal_candidate(
         {
             "category": "ROUND",
-            "title": "420 Cannabis Gold Coin",
-            "notes": "Small gold-colored token in capsule with cannabis leaf",
+            "title": "2026 Cannabis Themed Round",
+            "notes": "Republic of Utopia assay card, denom 12 BLARS",
+            "denomination": "12 BLARS",
             "metal_type": "GOLD",
-            "weight_value": 0.0001,
-            "weight_unit": "G",
+            "weight_value": 0.001,
+            "weight_unit": "OZ_T",
             "purity": 0.999,
         }
     )
-    assert cand["weight_unit"] == "OZ_T"
-    assert Decimal(str(cand["weight_value"])) == Decimal("0.002")
-    assert cand["fractional_metal_key"] == "1/500_OZ_T"
-    assert cand["diameter_mm"] == 8.0
-    assert cand["denomination"] == "1/500 ozt"
+    assert "fractional_metal_key" not in cand
+    assert cand["weight_value"] == 0.001
+    assert cand["denomination"] == "12 BLARS"
 
 
 def test_normalize_fractional_candidate_respects_stamped_1_500():

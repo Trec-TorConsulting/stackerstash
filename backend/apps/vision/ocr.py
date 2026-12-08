@@ -296,21 +296,26 @@ def parse_ocr_numismatic_hints(
                 break
 
     # 7. Metal, purity, weight
+    # Circulating / plated novelty must not inherit bullion defaults.
+    plated = bool(re.search(r"\b(?:\d{1,2}\s*K(?:T|ARAT)?\s+)?GOLD[-\s]?PLATED\b|\bPLATED\b|\bGOLD\s+PLATE\b", upper))
     metal_type = "NONE"
-    if "PLATINUM" in upper:
+    if "PLATINUM" in upper and not plated:
         metal_type = "PLATINUM"
-    elif "PALLADIUM" in upper:
+    elif "PALLADIUM" in upper and not plated:
         metal_type = "PALLADIUM"
-    elif "GOLD" in upper and "CERTIFICATE" not in upper:
+    elif re.search(r"\bSTEEL\b", upper) and re.search(r"\b(?:CENT|PENNY|WHEAT)\b", upper):
+        metal_type = "NONE"  # wartime steel cent — not gold/copper bullion
+    elif "GOLD" in upper and "CERTIFICATE" not in upper and not plated:
         metal_type = "GOLD"
-    elif "SILVER" in upper and "CERTIFICATE" not in upper:
+    elif "SILVER" in upper and "CERTIFICATE" not in upper and not plated:
         metal_type = "SILVER"
-    elif "COPPER" in upper:
+    elif "COPPER" in upper and not plated:
         metal_type = "COPPER"
 
-    purity = 0.999
+    # Only claim purity when a fineness stamp is visible — never default to .999.
+    purity = 0.0
     purity_match = re.search(r"(?:^|\s|\.)(9999|999|995|925|900)\b", upper)
-    if purity_match:
+    if purity_match and not plated:
         raw_p = purity_match.group(1)
         purity = float(f"0.{raw_p}")
 
@@ -363,9 +368,13 @@ def parse_ocr_numismatic_hints(
                 series = "Lincoln Wheat Cent"
             else:
                 series = series or "Lincoln Cent"
-        if metal_type in ("NONE", "SILVER", "GOLD") and "CERTIFICATE" not in upper:
+        if metal_type in ("NONE", "SILVER", "GOLD") and "CERTIFICATE" not in upper and not plated:
             # Circulating cents are copper / copper-plated zinc, never fine silver/gold
-            if not re.search(r"\b(?:FINE|MEDAL|BULLION|\.999|999\+|TROY|OZ)\b", upper):
+            # Wartime steel + novelty gold-plated pieces stay metal NONE (not bullion).
+            if re.search(r"\bSTEEL\b", upper):
+                metal_type = "NONE"
+                purity = 0.0
+            elif not re.search(r"\b(?:FINE|MEDAL|BULLION|\.999|999\+|TROY|OZ)\b", upper):
                 metal_type = "COPPER"
         category_force_coin = True
     elif denomination == "10 Cents" or re.search(r"\bONE\s+DIME\b", upper):
@@ -454,26 +463,44 @@ def parse_ocr_numismatic_hints(
     card_num_match = re.search(r"\b(\d{1,3}/\d{1,3})\b", upper)
     if card_num_match and (card_game or card_stat_match or grading_service in {"PSA", "BGS", "CGC", "SGC", "TAG"}):
         card_number = card_num_match.group(1)
-    is_card = bool(card_game) or card_stat_match or grading_service in {"PSA", "BGS", "CGC", "SGC", "TAG"}
+    coinish_denom = bool(
+        re.search(
+            r"\b(?:CENT|PENNY|NICKEL|DIME|QUARTER|DOLLAR|HALF\s*DOLLAR|5\s*C(?:ENTS?)?|10\s*C|25\s*C|50\s*C)\b",
+            upper,
+        )
+        or denomination
+        in {"1 Cent", "5 Cents", "10 Cents", "25 Cents", "50 Cents", "1 Dollar", "$1", "$5", "$10", "$20", "$50", "$100"}
+    )
+    # SGC/PSA also slab coins — only treat as trading-card when card cues beat coin cues.
+    is_card = bool(card_game) or card_stat_match or (
+        grading_service in {"PSA", "BGS", "CGC", "SGC", "TAG"} and not coinish_denom
+    )
+    in_flip_2x2 = bool(re.search(r"\b(?:2\s*[xX]\s*2|COIN\s+FLIP|FLIPPER|IN\s+FLIP)\b", upper))
 
     # 9. Category
-    if grading_service != "NONE":
-        category = "SLAB"
+    if grading_service != "NONE" and not (is_card and not coinish_denom):
+        # Graded coin/slab unless clearly a trading card.
+        category = "CARD" if is_card else "SLAB"
     elif is_card:
         category = "CARD"
-    elif category_force_coin:
+    elif category_force_coin or (in_flip_2x2 and (coinish_denom or category_force_coin)):
+        # Cardboard 2x2 is packaging — vault category stays COIN.
         category = "COIN"
     elif is_paper:
         category = "PAPER"
     elif any(kw in upper for kw in ("BAR", "INGOT", "GEIGER", "FINE SILVER", "FINE GOLD")) and weight_value > 0:
         category = "BAR"
-    elif re.search(r"\b(?:2\s*[xX]\s*2|COIN\s+FLIP|FLIPPER|IN\s+FLIP)\b", upper):
-        # Packaging in a cardboard flip — keep metal/weight from stamps; category is Flipper
-        category = "FLIPPER"
+    elif in_flip_2x2:
+        category = "COIN"
     elif "ROUND" in upper:
         category = "ROUND"
     else:
         category = "COIN"
+
+    if is_card and not re.search(r"\b(?:\.9999?|TROY|OZT|FINE\s+GOLD|FINE\s+SILVER|MINTED\s+METAL)\b", upper):
+        metal_type = "NONE"
+        weight_value = 0.0
+        purity = 0.0
 
     # 10. Construct title
     title_parts: list[str] = []
