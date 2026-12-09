@@ -32,12 +32,31 @@ The system SHALL build `backend` and `frontend` container images from Dockerfile
 - **THEN** the container runs as non-root UID `101` listening on port `8080` with `readOnlyRootFilesystem: true` and `emptyDir` mounts for `/var/cache/nginx` and `/var/run`
 
 #### Scenario: Image push from the product checkout
-- **WHEN** a developer builds both Dockerfiles for `linux/amd64,linux/arm64`
+- **WHEN** a developer builds both Dockerfiles for `linux/amd64` and `linux/arm64`
 - **THEN** both tags on `registry.maddscientist.com` include amd64 and arm64 manifests
 
 #### Scenario: Buildx cannot reach the registry VIP
 - **WHEN** `docker buildx --push` cannot connect to `192.168.4.7:443`
 - **THEN** the operator exports an OCI archive and pushes it with `skopeo` from the Mac
+
+### Requirement: Check Colima before image builds
+Before building or pushing an image from the Mac, the operator SHALL run `colima list` and `colima status` and SHALL confirm the VM that owns `DOCKER_HOST` is running.
+
+The default Colima profile is an aarch64 VM (`vmType: vz`, `rosetta: true`). Host binfmt `rosetta` is enabled and `qemu-x86_64` is disabled. `linux/arm64` builds SHALL run natively on that VM. `linux/amd64` builds SHALL use the default Docker driver (`docker buildx build --builder default --platform linux/amd64`) so Rosetta translates x86_64. Operators MUST NOT build amd64 with the `multiarch` buildx builder, or any builder that executes `/dev/.buildkit_qemu_emulator`. `uv` segfaults under that emulator, and backend pods schedule onto amd64 nodes (`node07`–`node09`).
+
+After both platform tags exist, the operator SHALL publish one multi-arch tag with `docker buildx imagetools create` before `helm upgrade`.
+
+#### Scenario: Colima is inspected before a rollout build
+- **WHEN** an operator is about to build a backend or frontend image for the cluster
+- **THEN** they run `colima list` and `colima status` first, and they start the build only when the default profile is running, its arch is aarch64, and Rosetta is enabled
+
+#### Scenario: amd64 build does not use the multiarch QEMU builder
+- **WHEN** a developer builds `linux/amd64`
+- **THEN** the build uses `--builder default` and does not select the `multiarch` buildx builder
+
+#### Scenario: Both platforms are published before upgrade
+- **WHEN** the arm64 and amd64 pushes finish
+- **THEN** `registry.maddscientist.com` has both manifests on the release tag before `helm upgrade`
 
 ### Requirement: Gateway, hosts, and TLS
 The system SHALL configure `Certificate` and `HTTPRoute` for both `stackerstash.com` and `www.stackerstash.com` (with 301 HTTP-to-HTTPS and `www`-to-apex canonical redirects), restrict `/super-admin` to internal/VPN or Zero-Trust policy rather than open public ingress, and remove `/healthz` and `/readyz` from the public `HTTPRoute`.

@@ -155,7 +155,10 @@ Stacker Stash offers five transparent access plans while keeping **CSV import/ex
 ## 10. Stacker Stash Mobile App
 The native **iOS & Android** app (`mobile/`, Expo SDK 58 / React Native) is a full collection client for the same backend and vaults:
 - **Sign in / register / accept invites**, with sessions stored in iOS Keychain / Android Keystore and automatic `X-Workspace-Id` vault switching.
-- **Guided camera** with coin, banknote/Goldback, slab/bar, trading-card, and flip reticles, soft-assist haptics, and two-sided Front/Back intake that merges identification results before anything is saved.
+- **Guided camera** (Vision Camera) with corner brackets that follow the coin, note, slab, or card. There is no shape switcher. **Auto-Snap** is on by default: hold the phone still until the brackets turn green and the photo takes itself. The manual shutter is always there.
+  - The front starts at **1x**. Auto-zoom moves to **2x** or **3x** when the item is small. You can tap a zoom pill to pin **1x**, **2x**, or **3x** for that side.
+  - After the front photo, zoom returns to **1x** for the back. Flip the item during the short pause, hold still until the brackets turn green, and the back photo takes itself. **Skip Back** leaves the item single-sided.
+  - Identification runs on the review screen after both photos (or after you skip the back), and nothing is saved until you confirm.
 - **Vault parity**: search/filter (Coins, Bullion, Currency, Cards), item detail with photo galleries and valuation breakdown, CSV import, containers, vault management (create, edit, default, delete), shared-vault roles, and Settings for BYOK keys and billing status.
 - **Offline-friendly**: an offline queue and cached queries keep the app usable at coin shows.
 - **Production API**: `https://stackerstash.com` (set under **Settings → Backend Server**). For local development use your Mac's LAN address, e.g. `http://192.168.1.xxx:8000`. See [`mobile/README.md`](../mobile/README.md) for build and test instructions.

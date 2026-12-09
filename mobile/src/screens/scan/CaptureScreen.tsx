@@ -71,6 +71,31 @@ const REVERSE_LOCK_CONFIG: GuidedLockConfig = {
   minIoU: 0.28,
   sharpnessMin: 0.28,
 };
+/**
+ * Locked AF on a steady front shot is quick. Cap it anyway so a hunting lens
+ * cannot hold the shutter. The back skips this pass — continuous AF already
+ * ran while the guide turned green, and a new lock there waits 10–20s.
+ */
+const FOCUS_BEFORE_SHUTTER_MS = 400;
+/** Same-side compare resizes both stills. A slow decode must not hold the shutter. */
+const SAME_SIDE_CHECK_MS = 1500;
+
+function withTimeout<T>(work: Promise<T>, ms: number, fallback: T): Promise<T> {
+  return new Promise((resolve) => {
+    let settled = false;
+    const finish = (value: T) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      resolve(value);
+    };
+    const timer = setTimeout(() => finish(fallback), ms);
+    work.then(
+      (value) => finish(value),
+      () => finish(fallback),
+    );
+  });
+}
 
 /** Fail-closed RBAC gate: only OWNER / EDITOR may capture items. */
 export const CaptureScreen: React.FC<CaptureScreenProps> = (props) => {
@@ -189,6 +214,14 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
     setOverlay(null);
     wasLockReady.current = false;
     setGuideColor('#F59E0B');
+    // Back starts at 1x, same as the front. Inherited 2x/3x hunts focus and
+    // holds the shutter long after the guide turns green.
+    manualZoomRef.current = false;
+    opticalZoomRef.current = 1;
+    zoomRampToken.current += 1;
+    zoomHoldRef.current = { target: null, count: 0 };
+    zoomRampingUntil.current = 0;
+    setOpticalZoom(1);
     setGuidanceText(
       step === 'reverse'
         ? 'Flip item over • Hold steady for the back'
@@ -235,7 +268,18 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
       // Green only when lock-ready — empty-room clutter must not flash green/Capturing.
       setGuideColor(next.lockReady || next.completed ? '#22C55E' : '#F59E0B');
       if (Date.now() >= zoomGuidanceUntil.current && next.guidance) setGuidanceText(next.guidance);
-      applyAutoZoom(sample);
+      // Green already means "Capturing". On the back, snap then — don't wait
+      // for another progress climb or for the live label to rematch the front.
+      // The lock itself already used the front shape.
+      const reverseGreen = stepRef.current === 'reverse' && (next.lockReady || next.completed);
+      const frontDone = stepRef.current !== 'reverse' && next.completed;
+      const aboutToSnap =
+        (reverseGreen || frontDone) &&
+        autoSnapRef.current &&
+        Date.now() >= snapCooldownUntil.current;
+      // A zoom ramp on this same frame arms a cooldown and drops the lock,
+      // so a green back sits there instead of taking the photo.
+      if (!aboutToSnap) applyAutoZoom(sample);
       if ((next.lockReady || holdReady) && !wasLockReady.current) {
         void Promise.resolve(
           Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success),
@@ -258,21 +302,7 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
         focusPointRef.current = { x: cx, y: cy };
         void Promise.resolve(cameraRef.current?.focusToNormalized(cx, cy)).catch(() => undefined);
       }
-      const frontShape = frontShapeRef.current;
-      const backShapeMatches =
-        stepRef.current !== 'reverse' ||
-        frontShape == null ||
-        shape === frontShape ||
-        // Novelty coin-cards often flip card↔coin between faces.
-        (frontShape === 'card' && (shape === 'coin' || shape === 'slab')) ||
-        (frontShape === 'coin' && (shape === 'card' || shape === 'slab')) ||
-        (frontShape === 'slab' && (shape === 'card' || shape === 'coin'));
-      if (
-        next.completed &&
-        autoSnapRef.current &&
-        backShapeMatches &&
-        Date.now() >= snapCooldownUntil.current
-      ) {
+      if (aboutToSnap) {
         void handleCaptureRef.current();
       }
     });
@@ -281,6 +311,13 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
   const applyAutoZoom = (sample: Parameters<typeof recommendOpticalZoom>[1]) => {
     if (manualZoomRef.current || capturingSessionRef.current) return;
     if (Date.now() < zoomRampingUntil.current) return;
+    // Once the back is green, hold the zoom and take the photo.
+    if (
+      stepRef.current === 'reverse' &&
+      (lockRef.current.lockReady || lockRef.current.progress >= 0.55)
+    ) {
+      return;
+    }
     const current = nearestZoomPreset(opticalZoomRef.current);
     const nextZoom = recommendOpticalZoom(current, sample);
     if (nextZoom == null || nextZoom === current) {
@@ -340,8 +377,16 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
       let rawPhotoUri: string | null = null;
       if (cameraRef.current) {
         const point = focusPointRef.current;
-        if (point) {
-          await cameraRef.current.focusToNormalized(point.x, point.y, 'lock').catch(() => undefined);
+        // Reverse already had continuous AF while the guide turned green.
+        // A fresh locked-focus pass waits for the lens to settle and is the
+        // long gap after the green lock. The front still locks focus; that
+        // pass is quick once the shot is already steady.
+        if (point && stepRef.current !== 'reverse') {
+          await withTimeout(
+            cameraRef.current.focusToNormalized(point.x, point.y, 'lock').catch(() => undefined),
+            FOCUS_BEFORE_SHUTTER_MS,
+            undefined,
+          );
         }
         const photo = await cameraRef.current.takePictureAsync();
         if (photo?.uri) {
@@ -386,7 +431,14 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
         const reverseUri = rawPhotoUri;
         const obverseUri =
           normalizedObverseRef.current || stagedCapturesRef.current.obverseUri || null;
-        if (obverseUri && (await capturesAreSameSide(obverseUri, reverseUri))) {
+        const sameSide =
+          obverseUri != null &&
+          (await withTimeout(
+            capturesAreSameSide(obverseUri, reverseUri),
+            SAME_SIDE_CHECK_MS,
+            false,
+          ));
+        if (sameSide) {
           setErrorMessage('Flip the item. That photo matches the front.');
           setGuidanceText('Flip the item — front and back must be different');
           await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);

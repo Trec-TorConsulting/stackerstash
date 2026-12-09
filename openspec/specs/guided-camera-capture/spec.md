@@ -26,7 +26,15 @@ The system (PWA and native mobile clients) SHALL provide a live camera viewfinde
 
 #### Scenario: User switches zoom level in viewfinder
 - **WHEN** a user taps the 2x zoom button in the viewfinder
-- **THEN** the camera viewfinder applies 2x zoom smoothly without shifting reticle center, and automatic zoom stays off for the rest of that scan
+- **THEN** the camera viewfinder applies 2x zoom smoothly without shifting reticle center, and automatic zoom stays off for the rest of that side (Front or Back)
+
+#### Scenario: Native back capture starts at 1x
+- **WHEN** native Scan Capture finishes the front photo and advances to the back
+- **THEN** optical zoom resets to 1x, a manual zoom pin from the front does not carry over, and auto-zoom may step in again on the back the same way it does on the front
+
+#### Scenario: Native green lock on the back takes the photo
+- **WHEN** Auto-Snap is on and the back guide turns green after the post-front flip pause
+- **THEN** the app takes the still without another focus-lock wait, without requiring the live shape label to rematch the front, and without holding the shutter for a same-side compare longer than a short bound (the compare fails open)
 
 #### Scenario: Camera zooms in for a small or soft coin
 - **WHEN** native Scan Capture sees a centered near-square (coin-like) item that is too small, or still soft while it does not fill the frame

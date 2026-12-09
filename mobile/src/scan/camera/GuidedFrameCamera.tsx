@@ -62,7 +62,9 @@ export const GuidedFrameCamera = forwardRef<GuidedCameraHandle, GuidedFrameCamer
     const photoOutput = usePhotoOutput({
       targetResolution: CommonResolutions.UHD_4_3,
       quality: 0.95,
-      qualityPrioritization: 'quality',
+      // 'quality' waits until the lens and exposure fully settle. After a flip
+      // that wait is the long pause between a green lock and the shutter.
+      qualityPrioritization: 'balanced',
     });
     useEffect(() => {
       void photoOutput.prepareSettings([{ flashMode: 'off' }]).catch(() => undefined);

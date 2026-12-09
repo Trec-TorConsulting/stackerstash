@@ -6,13 +6,15 @@ Native companion and full collection client for **Stacker Stash**, built with **
 
 ## Features
 
-- **Native Scan Capture (Expo CameraView):**
-  - Full-bleed preview with **soft corner-bracket** framing (no dashed lock ring / no live CV on the capture session).
-  - Manual shutter Front→Back flow, torch, zoom presets, and photo-library import.
-  - Scan tab / Scan Next always resets to a fresh Capture screen.
-  - Identify + category editing happen on **Scan Review** (not during preview).
-  - Assist/CV helpers live under `src/scan/assist/` for a future Vision Camera path and are not imported by Capture.
-  - Tactile native haptic feedback (`expo-haptics`).
+- **Native Scan Capture (Vision Camera frame stream):**
+  - Full-bleed preview with **soft corner brackets** that follow the subject. A centered search guide shows when nothing is detected. There is no dashed lock ring and no Coin / Note / Slab / Card switcher.
+  - **Auto-Snap** is on by default. The guide turns green when the item is steady, framed, and sharp, then the shutter fires. The manual shutter, torch, and photo-library import stay available. Turn Auto-Snap off from the **Auto** control if you want to tap the shutter yourself.
+  - **Zoom** pills are **1x**, **2x**, and **3x**. The front starts at 1x. Auto-zoom steps in when the item is too small (and when a coin is still soft) and steps back out when the item is cut off. Tapping a pill pins that zoom for the current side only.
+  - **Back (reverse) starts at 1x again**, the same way the front did. A 2x or 3x choice from the front does not carry over. Auto-zoom can step in again after you flip the item. There is a short pause after the front photo so a hand turning the piece is not photographed.
+  - Once the back guide is **green**, Auto-Snap takes the photo. It does not wait on another focus lock or a long same-side compare. If that photo still matches the front, the app asks you to flip the item.
+  - **Skip Back** is available for a single-sided piece. Scan tab / Scan Next always opens a fresh Front capture.
+  - Identify and category editing happen on **Scan Review**, not during preview.
+  - Tactile native haptic feedback (`expo-haptics`) when the guide locks and when the shutter fires.
 - **AI Smart Attribution & Intake Staging:**
   - Fast client-side review before vault ingestion (identify never auto-creates vault items).
   - Multi-image multipart upload to `/catalog/items/<id>/photos`.
@@ -79,18 +81,30 @@ When running on your iPhone, `localhost:8000` refers to the phone itself. To con
 
 ---
 
-## Capture vs assist helpers
+## Capture
 
-Expo Camera SDK 58 does **not** expose a continuous preview frame-processor API. **Capture** (`CaptureScreen`) is preview + shutter only.
+`CaptureScreen` uses `react-native-vision-camera` (`GuidedFrameCamera`): a live preview plus a luma frame stream at about 10 Hz. That stream drives the subject overlay, Guided lock, and Auto-Snap. The shutter takes one still. It does not poll stills for analysis.
 
-- Assist prototypes live under `mobile/src/scan/assist/` and are **not** wired into Capture (competing `takePictureAsync` loops hurt shutter latency).
-- **Native Vision / Vision Camera:** preferred long-term path for soft-assist / lock; rebuild the custom dev client if you add one — Expo Go will not pick up new native code:
+- Lock and zoom logic live under `mobile/src/scan/assist/` (`guidedLock.ts`, `captureZoom.ts`) and are wired into Capture.
+- The back step resets optical zoom to 1x, re-enables auto-zoom, and snaps when the guide turns green. Photo output uses balanced quality so a green lock is not held for a maximum-quality lens settle. The same-side check is time-bounded and fails open.
+- Expo Go does not include this native camera module. Use a dev build:
 
 ```bash
 cd mobile
 npx expo run:ios --device
 # or open mobile/ios/*.xcworkspace and Run from Xcode
 ```
+
+To install an already staged `StackersStash.app` (with a fresh Hermes bundle) onto a connected iPhone:
+
+```bash
+cd mobile && npx expo export:embed --platform ios --dev false --bytecode \
+  --bundle-output /tmp/StackersStash.app/main.jsbundle \
+  --assets-dest /tmp/StackersStash.app
+mobile/scripts/install-staged-ios.sh
+```
+
+The script defaults to Tobey’s iPhone (`00008120-001831A621EB401E`). Pass another UDID as the first argument if needed.
 
 ---
 

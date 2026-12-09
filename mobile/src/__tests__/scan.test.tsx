@@ -829,6 +829,33 @@ describe('Scan Section Tests', () => {
       expect(screen.queryByLabelText('Select trading card shape mode')).toBeNull();
     });
 
+    it('resets zoom to 1x when the capture flips to the back', async () => {
+      render(
+        <NavigationContainer>
+          <CaptureScreen navigation={mockNavigation} />
+        </NavigationContainer>
+      );
+
+      await waitFor(() => {
+        expect(screen.getByTestId('zoom-btn-2x')).toBeTruthy();
+      });
+
+      await act(async () => {
+        fireEvent.press(screen.getByTestId('zoom-btn-2x'));
+      });
+      expect(screen.getByTestId('zoom-btn-2x').props.accessibilityState?.selected).toBe(true);
+
+      await act(async () => {
+        fireEvent.press(screen.getByTestId('camera-shutter-btn'));
+      });
+
+      await waitFor(() => {
+        expect(screen.getByText('STEP 2: BACK (REVERSE)')).toBeTruthy();
+        expect(screen.getByTestId('zoom-btn-1x').props.accessibilityState?.selected).toBe(true);
+        expect(screen.getByTestId('zoom-btn-2x').props.accessibilityState?.selected).toBe(false);
+      });
+    });
+
     it('provides photo library import button and opens media picker', async () => {
       render(
         <NavigationContainer>
@@ -924,6 +951,55 @@ describe('Scan Section Tests', () => {
         expect(screen.getByText('STEP 2: BACK (REVERSE)')).toBeTruthy();
       } finally {
         nowSpy.mockRestore();
+      }
+    });
+
+    it('snaps the back on green lock even if focus never settles', async () => {
+      let now = 1_700_000_000_000;
+      const nowSpy = jest.spyOn(Date, 'now').mockImplementation(() => now);
+      const focusTo = (global as { __visionCameraFocusTo?: jest.Mock }).__visionCameraFocusTo;
+      const originalImpl = focusTo?.getMockImplementation();
+      focusTo?.mockImplementation(() => new Promise(() => undefined));
+      try {
+        render(
+          <NavigationContainer>
+            <CaptureScreen navigation={mockNavigation} />
+          </NavigationContainer>
+        );
+        await waitFor(() => {
+          expect(screen.getByTestId('camera-shutter-btn')).toBeTruthy();
+        });
+
+        const sample = lockReadySample('coin');
+        await act(async () => {
+          for (let i = 0; i < 6; i += 1) {
+            publishLiveFrame(sample, 'coin', sample.box);
+          }
+        });
+        await waitFor(() => {
+          expect(screen.getByText('STEP 2: BACK (REVERSE)')).toBeTruthy();
+        });
+
+        now += 5000;
+        await act(async () => {
+          for (let i = 0; i < 4; i += 1) {
+            publishLiveFrame({ ...sample, timestampMs: now + i }, 'coin', sample.box);
+          }
+        });
+
+        await waitFor(() => {
+          expect(mockNavigation.navigate).toHaveBeenCalledWith(
+            'ScanReview',
+            expect.objectContaining({
+              captures: expect.objectContaining({
+                reverseUri: expect.any(String),
+              }),
+            }),
+          );
+        });
+      } finally {
+        nowSpy.mockRestore();
+        focusTo?.mockImplementation(originalImpl ?? (async () => undefined));
       }
     });
 
