@@ -292,7 +292,7 @@ def _remove_background_grabcut(img: Image.Image) -> Image.Image:
     arr = np.array(rgba)
     has_alpha = img.mode in ("RGBA", "LA") and bool((arr[:, :, 3] < 240).any())
 
-    work_max = 560
+    work_max = 360
     scale = min(1.0, work_max / max(orig_w, orig_h))
     work_w = max(16, int(round(orig_w * scale)))
     work_h = max(16, int(round(orig_h * scale)))
@@ -358,7 +358,7 @@ def _remove_background_grabcut(img: Image.Image) -> Image.Image:
         fgd_model = np.zeros((1, 65), np.float64)
         if not (gc_mask == cv2.GC_FGD).any():
             gc_mask[work_h // 2, work_w // 2] = cv2.GC_FGD
-        cv2.grabCut(work_bgr, gc_mask, None, bgd_model, fgd_model, 5, cv2.GC_INIT_WITH_MASK)
+        cv2.grabCut(work_bgr, gc_mask, None, bgd_model, fgd_model, 3, cv2.GC_INIT_WITH_MASK)
         fg_mask = np.where((gc_mask == cv2.GC_FGD) | (gc_mask == cv2.GC_PR_FGD), 255, 0).astype(
             np.uint8
         )
@@ -392,7 +392,7 @@ def _remove_background_grabcut(img: Image.Image) -> Image.Image:
             retry_mask[cy1:cy2, cx1:cx2] = cv2.GC_FGD
             bgd_model2 = np.zeros((1, 65), np.float64)
             fgd_model2 = np.zeros((1, 65), np.float64)
-            cv2.grabCut(work_bgr, retry_mask, None, bgd_model2, fgd_model2, 5, cv2.GC_INIT_WITH_MASK)
+            cv2.grabCut(work_bgr, retry_mask, None, bgd_model2, fgd_model2, 3, cv2.GC_INIT_WITH_MASK)
             retry_fg = np.where(
                 (retry_mask == cv2.GC_FGD) | (retry_mask == cv2.GC_PR_FGD), 255, 0
             ).astype(np.uint8)
@@ -446,7 +446,7 @@ def detect_coin_in_slab(rgba: Image.Image) -> tuple[int, int, int] | None:
     gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
 
     crop = gray[y0:y1, x0:x1]
-    target_w = 400.0
+    target_w = 260.0
     scale = min(1.0, target_w / slab_w)
     sw = max(32, int(round(slab_w * scale)))
     sh = max(32, int(round(slab_h * scale)))
@@ -461,10 +461,14 @@ def detect_coin_in_slab(rgba: Image.Image) -> tuple[int, int, int] | None:
     min_r = max(8, int(sw * 0.11))
     max_r = max(min_r + 4, int(sw * 0.43))
 
+    # Skip the top label/barcode band (circles with cy - r < 0.24 * sh are rejected below).
+    y_hough = int(sh * 0.22)
+    hough_roi = blurred[y_hough:, :]
+
     candidates: list[tuple[float, float, float]] = []
     for p1, p2 in ((90, 24), (80, 18)):
         circles = cv2.HoughCircles(
-            blurred,
+            hough_roi,
             cv2.HOUGH_GRADIENT,
             dp=1.2,
             minDist=sw * 0.08,
@@ -475,7 +479,7 @@ def detect_coin_in_slab(rgba: Image.Image) -> tuple[int, int, int] | None:
         )
         if circles is not None:
             for c in circles[0]:
-                candidates.append((float(c[0]), float(c[1]), float(c[2])))
+                candidates.append((float(c[0]), float(c[1]) + y_hough, float(c[2])))
 
     # Concentric sweep in lower-half slab region so outer plastic rings never suppress inner small coins
     for cy_grid in np.linspace(0.54 * sh, 0.74 * sh, 7):
@@ -3731,6 +3735,13 @@ def _detect_coin_ellipse_in_slab(
     roi_rgb = arr[y0:, :, :3]
     roi_a = arr[y0:, :, 3]
     rh, rw = roi_rgb.shape[:2]
+    scale = min(1.0, 320.0 / max(1, rw))
+    if scale < 1.0:
+        sw = max(32, int(round(rw * scale)))
+        sh = max(32, int(round(rh * scale)))
+        roi_rgb = cv2.resize(roi_rgb, (sw, sh), interpolation=cv2.INTER_AREA)
+        roi_a = cv2.resize(roi_a, (sw, sh), interpolation=cv2.INTER_NEAREST)
+        rh, rw = sh, sw
     gray = cv2.cvtColor(roi_rgb, cv2.COLOR_RGB2GRAY)
     gray = gray.copy()
     gray[roi_a < 24] = 255
@@ -3796,8 +3807,9 @@ def _detect_coin_ellipse_in_slab(
     if not candidates:
         return None
     candidates.sort(key=lambda t: t[0], reverse=True)
-    (cx, cy), axes, ang = candidates[0][1]
-    return (cx, cy + y0), axes, ang
+    (cx, cy), (aw, ah), ang = candidates[0][1]
+    inv = 1.0 / scale
+    return (cx * inv, cy * inv + y0), (aw * inv, ah * inv), ang
 
 
 def _extract_circularized_ellipse_coin(

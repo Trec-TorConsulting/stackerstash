@@ -1670,3 +1670,30 @@ def test_item_shape_hint_taxonomy_and_card_slab_guards(db):
     )
 
 
+def test_detect_coin_ellipse_in_slab_downscales_high_res():
+    """High-res slab images must downscale before HoughCircles/contours so uploads never time out."""
+    import cv2
+
+    from apps.catalog.image_processing import _detect_coin_ellipse_in_slab, detect_coin_in_slab
+
+    w, h = 640, 1100
+    arr = np.full((h, w, 4), (235, 235, 238, 255), dtype=np.uint8)
+    # Dark gasket ring around a silver coin in the lower half of the slab
+    cv2.circle(arr, (w // 2, int(h * 0.65)), 125, (35, 35, 38, 255), -1)
+    cv2.circle(arr, (w // 2, int(h * 0.65)), 105, (205, 200, 192, 255), -1)
+    slab = Image.fromarray(arr, mode="RGBA")
+
+    ell = _detect_coin_ellipse_in_slab(slab)
+    assert ell is not None
+    (cx, cy), (aw, ah), _ = ell
+    assert abs(cx - w / 2) < 25
+    assert abs(cy - h * 0.65) < 25
+    assert 150 <= max(aw, ah) <= 280
+
+    circ = detect_coin_in_slab(slab)
+    assert circ is not None
+    assert abs(circ[0] - w // 2) < 25
+    assert abs(circ[1] - int(h * 0.65)) < 25
+
+
+
