@@ -29,6 +29,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useWorkspacePermissions } from '../../hooks/useWorkspacePermissions';
 import { useNetworkStatus } from '../../hooks/useNetworkStatus';
 import { ZoomableImage } from '../../components/ZoomableImage';
+import { CachedMediaImage } from '../../components/CachedMediaImage';
 import { PhotoCropModal } from '../../components/PhotoCropModal';
 import { ValuationBreakdownCard } from '../../components/ValuationBreakdownCard';
 import { ItemFormModal } from './ItemFormModal';
@@ -490,6 +491,7 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
         >
           {validPhotos.map((p, idx) => {
             const photoUri = resolveMediaUrl(p.url || p.image_url || p.thumbnail_url);
+            const thumbUri = resolveMediaUrl(p.thumbnail_url);
             return (
               <TouchableOpacity
                 key={p.id || idx}
@@ -504,7 +506,14 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
                 testID={`photo-slide-${idx}`}
               >
                 {photoUri ? (
-                  <Image source={{ uri: photoUri }} style={styles.heroImage} resizeMode="cover" />
+                  <CachedMediaImage
+                    uri={photoUri}
+                    placeholderUri={thumbUri}
+                    style={styles.heroImage}
+                    contentFit="cover"
+                    recyclingKey={p.id || `${id}-${idx}`}
+                    invalidateQueryKeys={[itemKey, ['items']]}
+                  />
                 ) : null}
                 {p.label ? (
                   <View style={styles.labelBadge}>
@@ -531,7 +540,14 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
             accessibilityLabel="Item photo. Double tap to enlarge."
             testID="photo-slide-fallback"
           >
-            <Image source={{ uri: fallbackPhoto }} style={styles.heroImage} resizeMode="cover" />
+            <CachedMediaImage
+              uri={fallbackPhoto}
+              placeholderUri={resolveMediaUrl(item.primary_thumbnail_url)}
+              style={styles.heroImage}
+              contentFit="cover"
+              recyclingKey={`fallback-${id}`}
+              invalidateQueryKeys={[itemKey, ['items']]}
+            />
           </TouchableOpacity>
         </View>
       ) : (
@@ -871,6 +887,7 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
                 height={lightboxImageHeight}
                 testID="lightbox-active-image"
                 accessibilityLabel={`${currentLightboxPhoto.label || 'Item'} photo. Pinch or double tap to zoom.`}
+                invalidateQueryKeys={[itemKey, ['items']]}
               />
             ) : null}
           </View>

@@ -14,6 +14,7 @@ import {
 import { useFocusEffect } from '@react-navigation/native';
 import { useInfiniteQuery, useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { api, CollectionItem, ContainerNode, resolveMediaUrl } from '../../services/api';
+import { CachedMediaImage } from '../../components/CachedMediaImage';
 import { formatVaultWeight } from '../../utils/itemSpecs';
 import { useAuth } from '../../context/AuthContext';
 import { useWorkspacePermissions } from '../../hooks/useWorkspacePermissions';
@@ -238,7 +239,14 @@ export const VaultHomeScreen: React.FC<{ navigation: any }> = ({ navigation }) =
         accessibilityHint="Opens item details"
       >
         {photoUrl ? (
-          <Image source={{ uri: photoUrl }} style={styles.thumbnail} resizeMode="contain" />
+          <CachedMediaImage
+            uri={photoUrl}
+            style={styles.thumbnail}
+            fallbackStyle={styles.thumbnailPlaceholder}
+            contentFit="contain"
+            recyclingKey={item.id}
+            invalidateQueryKeys={[['items']]}
+          />
         ) : (
           <View style={styles.thumbnailPlaceholder}>
             <Coins color="#94A3B8" size={24} />

@@ -105,6 +105,18 @@ jest.mock('expo-image-picker', () => ({
   },
 }));
 
+jest.mock('expo-image', () => {
+  const React = require('react');
+  const { Image: RNImg } = require('react-native');
+  const ExpoImage = React.forwardRef((props, ref) =>
+    React.createElement(RNImg, { ref, ...props })
+  );
+  ExpoImage.prefetch = jest.fn(async () => true);
+  ExpoImage.clearDiskCache = jest.fn(async () => true);
+  ExpoImage.clearMemoryCache = jest.fn(async () => true);
+  return { Image: ExpoImage };
+});
+
 jest.mock('expo-document-picker', () => ({
   getDocumentAsync: jest.fn(async () => ({
     canceled: false,
