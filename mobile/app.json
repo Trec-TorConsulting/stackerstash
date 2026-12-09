@@ -101,7 +101,8 @@
       "expo-iap",
       "./plugins/withStackersTlsPinning",
       "./plugins/withStackersScreenSecurity",
-      "./plugins/withStackersReleaseSigning"
+      "./plugins/withStackersReleaseSigning",
+      "expo-image"
     ]
   }
 }

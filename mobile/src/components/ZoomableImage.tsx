@@ -6,6 +6,7 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated';
+import { CachedMediaImage } from './CachedMediaImage';
 
 interface ZoomableImageProps {
   uri: string;
@@ -14,12 +15,14 @@ interface ZoomableImageProps {
   testID?: string;
   accessibilityLabel?: string;
   maxScale?: number;
+  invalidateQueryKeys?: readonly (readonly unknown[])[];
 }
 
 /**
  * Cross-platform (iOS + Android) pinch-to-zoom, pan, and double-tap-to-zoom image.
  * RN's ScrollView `maximumZoomScale` only works on iOS, so this uses
  * react-native-gesture-handler + react-native-reanimated instead.
+ * The photo itself renders through CachedMediaImage (expo-image disk/memory cache).
  */
 export const ZoomableImage: React.FC<ZoomableImageProps> = ({
   uri,
@@ -28,6 +31,7 @@ export const ZoomableImage: React.FC<ZoomableImageProps> = ({
   testID,
   accessibilityLabel,
   maxScale = 4,
+  invalidateQueryKeys,
 }) => {
   const scale = useSharedValue(1);
   const savedScale = useSharedValue(1);
@@ -99,15 +103,21 @@ export const ZoomableImage: React.FC<ZoomableImageProps> = ({
   return (
     <GestureHandlerRootView style={{ width, height }}>
       <GestureDetector gesture={composed}>
-        <Animated.Image
-          source={{ uri }}
-          style={[{ width, height }, styles.image, animatedStyle]}
-          resizeMode="contain"
+        <Animated.View
           testID={testID}
           accessible
           accessibilityRole="image"
           accessibilityLabel={accessibilityLabel || 'Zoomable photo. Pinch or double tap to zoom.'}
-        />
+          style={[{ width, height }, styles.image, animatedStyle]}
+        >
+          <CachedMediaImage
+            uri={uri}
+            style={StyleSheet.absoluteFill}
+            contentFit="contain"
+            recyclingKey={uri}
+            invalidateQueryKeys={invalidateQueryKeys}
+          />
+        </Animated.View>
       </GestureDetector>
     </GestureHandlerRootView>
   );
