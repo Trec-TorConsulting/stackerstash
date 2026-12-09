@@ -1,3 +1,4 @@
+import { findHelpArticle } from "../content/helpCatalog";
 import {
   BRAND_NAME,
   FAQ_ITEMS,
@@ -119,6 +120,39 @@ export function resolveSeoConfig(pathname: string): SeoConfig {
       twitterCard: "summary_large_image",
       jsonLd: [],
     };
+  }
+
+  if (path === "/docs" || path.startsWith("/docs/")) {
+    const slug = path === "/docs" ? "" : path.slice("/docs/".length);
+    const article = slug ? findHelpArticle(slug) : undefined;
+    if (path === "/docs" || article) {
+      const title = article
+        ? `${article.title} — Help — ${BRAND_NAME}`
+        : `Help — ${BRAND_NAME}`;
+      const description = article
+        ? article.summary
+        : "Guides for creating a vault, scanning coins and notes, and using Stacker Stash.";
+      return {
+        title,
+        description,
+        canonical: `${SITE_ORIGIN}${path}`,
+        robots: "index, follow",
+        ogType: "website" as const,
+        ogImage: DEFAULT_IMAGE,
+        ogImageAlt: DEFAULT_IMAGE_ALT,
+        twitterCard: "summary_large_image" as const,
+        jsonLd: [
+          buildOrganizationSchema(),
+          {
+            "@context": "https://schema.org",
+            "@type": "TechArticle",
+            headline: title,
+            description,
+            author: { "@type": "Organization", name: BRAND_NAME },
+          },
+        ],
+      };
+    }
   }
 
   switch (path) {

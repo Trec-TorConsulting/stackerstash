@@ -8,6 +8,7 @@ const NAV_LINKS = [
   { to: "/features", label: "Features" },
   { to: "/specifications", label: "Specifications" },
   { to: "/pricing", label: "Pricing" },
+  { to: "/docs", label: "Docs" },
   { to: "/security", label: "Security" },
 ];
 
