@@ -1495,11 +1495,8 @@ def update_item(request, item_id: UUID, payload: ItemPatch):
         setattr(item, field, value)
         if field in SPEC_FIELDS:
             if value not in (None, "", {}, False) or (field == "is_key_date" and value is False):
-                # Empty false key-date clears USER lock only when explicitly null-cleared elsewhere
-                if value not in (None, "", {}):
-                    provenance[field] = "USER"
-                else:
-                    provenance.pop(field, None)
+                # Any value that gets here (including an explicit false key-date flag) locks the field.
+                provenance[field] = "USER"
             else:
                 provenance.pop(field, None)
     if variety_candidates is not None:
