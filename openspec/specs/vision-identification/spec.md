@@ -117,6 +117,10 @@ The system SHALL provide an optional hands-free Auto-Capture mode in the guided 
 - **WHEN** the front (obverse) photo is captured and the modal advances to Step 2 (Back / Reverse)
 - **THEN** Auto-Capture pauses briefly so the user has time to flip the item before evaluating frames for the second shot
 
+#### Scenario: Native reverse starts at 1x and snaps on green
+- **WHEN** native Scan Capture advances from the front photo to the back with Auto-Snap on
+- **THEN** zoom resets to 1x for the back, and once the guide is green the still is taken without a locking autofocus wait or a long same-side compare
+
 #### Scenario: User can toggle Auto-Capture off for manual shutter
 - **WHEN** the user disables Auto-Capture in the camera controls
 - **THEN** the system never fires the shutter automatically and waits for the user's manual capture tap
@@ -130,7 +134,11 @@ The system SHALL provide an optional Auto-Zoom mode that detects when a centered
 
 #### Scenario: Manual zoom slider overrides auto-zoom
 - **WHEN** the user adjusts the zoom slider manually while Auto-Zoom is active
-- **THEN** the system yields to the user's chosen zoom level and disables Auto-Zoom for the current session so it does not fight manual adjustment
+- **THEN** the system yields to the user's chosen zoom level and disables Auto-Zoom for the current side so it does not fight manual adjustment
+
+#### Scenario: Native manual zoom does not carry onto the back
+- **WHEN** the user pins 2x or 3x on the front and the native app advances to the back
+- **THEN** the back opens at 1x and auto-zoom is allowed to run again for that side
 
 ### Requirement: Gemini quota resilience and payload optimization
 The system SHALL authenticate Gemini requests using the `x-goog-api-key` HTTP header (never `?key=` URL query parameters), configure `httpx`/`httpcore` loggers at `WARNING` with log-record secret redaction, include all 1 to 4 uploaded photos in `_build_vision_composite()` (using a 2x2 grid for 3-4 images), and bypass `ImageIdentificationCache` persistence whenever `gemini_quota_hit` is true or `ai_confidence < 0.70`.

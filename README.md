@@ -127,16 +127,35 @@ Local dev stays on SQLite or Docker Compose. Production data is database `stacke
 
 The installed chart is `~/Projects/Personal/HomeLab-Redo/stackerstash`. Build the images here, then upgrade that release. `deploy/chart/` still points at `registry.homelab.local`, `traefik/traefik-gateway`, and `redis.redis.svc`.
 
+Check Colima before building. The default profile is an aarch64 VM with Rosetta. Build arm64 natively and amd64 with `--builder default` so Rosetta translates x86_64. Do not use the `multiarch` buildx builder: its QEMU emulator segfaults `uv`, and the backend pods run on amd64 nodes.
+
 ```bash
+colima list
+colima status
+
 cd ~/Projects/Personal/Stackers-coins-paper-collection-tracking
 
-docker buildx build --platform linux/amd64,linux/arm64 --push \
-  -t registry.maddscientist.com/stackerstash-backend:0.1.0 \
+docker buildx build --builder default --platform linux/arm64 --push \
+  -t registry.maddscientist.com/stackerstash-backend:0.1.0-arm64 \
   -f backend/Dockerfile backend
+docker buildx build --builder default --platform linux/amd64 --push \
+  -t registry.maddscientist.com/stackerstash-backend:0.1.0-amd64 \
+  -f backend/Dockerfile backend
+docker buildx imagetools create \
+  -t registry.maddscientist.com/stackerstash-backend:0.1.0 \
+  registry.maddscientist.com/stackerstash-backend:0.1.0-arm64 \
+  registry.maddscientist.com/stackerstash-backend:0.1.0-amd64
 
-docker buildx build --platform linux/amd64,linux/arm64 --push \
-  -t registry.maddscientist.com/stackerstash-frontend:0.1.0 \
+docker buildx build --builder default --platform linux/arm64 --push \
+  -t registry.maddscientist.com/stackerstash-frontend:0.1.0-arm64 \
   -f frontend/Dockerfile frontend
+docker buildx build --builder default --platform linux/amd64 --push \
+  -t registry.maddscientist.com/stackerstash-frontend:0.1.0-amd64 \
+  -f frontend/Dockerfile frontend
+docker buildx imagetools create \
+  -t registry.maddscientist.com/stackerstash-frontend:0.1.0 \
+  registry.maddscientist.com/stackerstash-frontend:0.1.0-arm64 \
+  registry.maddscientist.com/stackerstash-frontend:0.1.0-amd64
 
 helm upgrade --install stackerstash ~/Projects/Personal/HomeLab-Redo/stackerstash -n stackerstash
 kubectl rollout status deployment/stackerstash-backend -n stackerstash

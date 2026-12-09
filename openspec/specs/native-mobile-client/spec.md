@@ -22,18 +22,26 @@ The mobile client SHALL provide a full-screen native camera viewfinder utilizing
 
 #### Scenario: User toggles camera hardware zoom preset
 - **WHEN** the user taps the 2x or 3x zoom pill on the live viewfinder
-- **THEN** the camera stream adjusts its zoom factor immediately while maintaining guide alignment
+- **THEN** the camera stream adjusts its zoom factor immediately while maintaining guide alignment, and auto-zoom stays off for that side only
+
+#### Scenario: Reverse capture resets zoom to 1x
+- **WHEN** the front photo completes and the screen advances to the back
+- **THEN** zoom returns to 1x before auto-zoom evaluates the back, and the front thumbnail stays visible
 
 #### Scenario: Capturing reverse with obverse reference thumbnail
 - **WHEN** the user completes the obverse capture and proceeds to the reverse step
-- **THEN** the viewfinder renders a thumbnail preview of the captured obverse photo in an unobtrusive corner pill
+- **THEN** the viewfinder renders a thumbnail preview of the captured obverse photo in an unobtrusive corner pill and the zoom pill selection is 1x
 
 ### Requirement: Auto-Shutter Capture with Native Haptic Feedback
-The mobile client SHALL automatically trigger photo capture and fire a haptic pulse when Auto-Snap is enabled and the detected collectible remains stable, centered, shape-compatible, and sharply focused for the lock window (subject-gated, not a blind timer). The lock window target remains on the order of a few hundred milliseconds of sustained good frames once gates pass. Auto-Snap SHALL be on by default and SHALL be turnable off. The manual shutter SHALL remain available.
+The mobile client SHALL automatically trigger photo capture and fire a haptic pulse when Auto-Snap is enabled and the detected collectible remains stable, centered, and sharply focused for the lock window (subject-gated, not a blind timer). The lock window target remains on the order of a few hundred milliseconds of sustained good frames once gates pass. On the back, a green lock SHALL take the photo: the client SHALL NOT wait out a locking autofocus pass, a live shape rematch against the front, or a same-side image compare longer than a short bound (that compare fails open). Still capture SHALL use balanced quality prioritization so the shutter is not held for a maximum-quality lens settle. Auto-Snap SHALL be on by default and SHALL be turnable off. The manual shutter SHALL remain available. A short pause after the front photo SHALL keep the back from arming while the item is being flipped. The back SHALL start at 1x optical zoom.
 
 #### Scenario: Steady subject triggers auto-snap
 - **WHEN** Auto-Snap is enabled and the collectible is positioned steadily within the target framing without motion blur for the lock-ready window
 - **THEN** the camera executes a high-resolution still capture, plays a native haptic success tap, and proceeds through the guided front/back flow
+
+#### Scenario: Green back lock snaps without a focus hunt
+- **WHEN** Auto-Snap is enabled, the flip pause has elapsed, and the back guide turns green
+- **THEN** the still is captured without waiting for a locking autofocus settle or for the detected shape label to equal the front shape
 
 #### Scenario: Empty frame does not auto-snap on elapsed time
 - **WHEN** Auto-Snap is enabled over an empty or invalid scene long enough that a timer-only implementation would have fired
