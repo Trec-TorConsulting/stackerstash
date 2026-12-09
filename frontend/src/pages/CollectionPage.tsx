@@ -49,6 +49,7 @@ import {
   SORT_CATEGORY_LABELS,
   SORT_CATEGORY_ORDER,
   STATUS_LABELS,
+  formatEnteredWeight,
   formatUsd,
   isCardItem,
 } from "../lib/format";
@@ -1114,6 +1115,11 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
                       <Link to={`/items/${item.id}`} className="hover:text-amber-300">
                         {item.title}
                       </Link>
+                      {formatEnteredWeight(item) && (
+                        <div className="text-[11px] text-slate-400" data-testid="item-weight">
+                          {formatEnteredWeight(item)}
+                        </div>
+                      )}
                     </td>
                     <td className="py-3 px-4 text-slate-400">{CATEGORY_LABELS[item.category]}</td>
                     <td className="py-3 px-4 text-slate-400 font-mono text-xs">
@@ -1124,7 +1130,7 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
                     <td className="py-3 px-4 text-slate-400">{item.container_name ? maskLocation(item.container_name) : "—"}</td>
                     <td className="py-3 px-4 text-right font-mono">{item.quantity}</td>
                     <td className="py-3 px-4 text-right font-mono text-slate-300">
-                      {maskMoney(formatUsd(item.total_melt_value))}
+                      {item.melt_incomplete ? "Melt incomplete" : maskMoney(formatUsd(item.total_melt_value))}
                     </td>
                     <td className="py-3 px-4 text-right font-mono font-semibold text-amber-300">
                       {maskMoney(formatUsd(item.total_market_value))}

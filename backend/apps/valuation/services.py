@@ -1462,7 +1462,10 @@ def compute_portfolio_summary(
         Decimal("0.00"),
     )
     total_market = total_liquidation if liquidation else total_retail
-    total_melt = sum((i.total_melt_value for i in active_items), Decimal("0.00"))
+    total_melt = sum((i.vault_melt_value for i in active_items), Decimal("0.00"))
+    missing_metal_weight_count = sum(
+        1 for i in active_items if not i.melt_weight_complete()
+    )
     total_cost = sum(
         (i.purchase_price for i in active_items if i.purchase_price is not None),
         Decimal("0.00"),
@@ -1486,6 +1489,8 @@ def compute_portfolio_summary(
     metal_stats: dict[str, dict[str, Decimal]] = {}
     for item in active_items:
         if item.metal_type == CollectionItem.MetalType.NONE:
+            continue
+        if not item.melt_weight_complete():
             continue
         bucket = metal_stats.setdefault(
             item.metal_type,
@@ -1575,6 +1580,7 @@ def compute_portfolio_summary(
         "total_retail_value": fx(total_retail),
         "total_liquidation_value": fx(total_liquidation),
         "total_melt_value": fx(total_melt),
+        "missing_metal_weight_count": missing_metal_weight_count,
         "total_cost_basis": fx(total_cost),
         "consigned_in_count": len(consigned_items),
         "consigned_in_value": fx(sum((total_val(i) for i in consigned_items), Decimal("0.00"))),

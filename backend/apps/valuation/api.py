@@ -25,6 +25,7 @@ from .entitlements import assert_can_use_allocation_planner, assert_can_view_his
 from .fx import get_fx_payload, get_fx_rate
 from .models import AppraisalJob, ValuationHistory
 from .providers import build_cert_verification_url
+from .reports import build_vault_reports
 from .services import (
     compute_portfolio_summary,
     get_latest_spot_map,
@@ -345,6 +346,12 @@ def gsr_swap_simulate(request, payload: GsrSwapIn):
     result["held_fine_troy_oz"] = held_oz.get(from_metal, Decimal("0")).quantize(Decimal("0.0001"))
     result["exceeds_holdings"] = payload.oz_to_swap > held_oz.get(from_metal, Decimal("0"))
     return result
+
+
+@valuation_router.get("/reports")
+def vault_reports(request):
+    """Read-only vault reports for every signed-in member, including viewers."""
+    return build_vault_reports(request.workspace)
 
 
 @analytics_router.get("/summary")

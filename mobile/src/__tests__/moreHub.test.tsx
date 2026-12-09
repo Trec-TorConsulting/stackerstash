@@ -30,6 +30,7 @@ const PARITY_SURFACES: { testId: string; screen: string }[] = [
   { testId: 'more-hub-deals', screen: 'DealFinder' },
   { testId: 'more-hub-dealer', screen: 'DealerDesk' },
   { testId: 'more-hub-pos', screen: 'Pos' },
+  { testId: 'more-hub-reports', screen: 'Reports' },
   { testId: 'more-hub-tax', screen: 'TaxCenter' },
   { testId: 'more-hub-grading', screen: 'Grading' },
   { testId: 'more-hub-group', screen: 'GroupGrading' },

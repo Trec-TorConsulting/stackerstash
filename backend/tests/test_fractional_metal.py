@@ -97,6 +97,44 @@ def test_lookup_fractional_metal_benchmark_band():
 
 
 @pytest.mark.django_db
+def test_one_two_thousandth_ounce_and_kilogram_weights_are_kept(user_a):
+    _, ws, _ = user_a
+    grain = CollectionItem.objects.create(
+        workspace=ws,
+        title="Micro Gold",
+        category="ROUND",
+        metal_type="GOLD",
+        weight_value=Decimal("0"),
+        weight_unit="OZ_T",
+        purity=Decimal("0"),
+        notes="1/2000 oz gold",
+    )
+    assert apply_fractional_specs_to_item(grain) is True
+    grain.save()
+    grain.refresh_from_db()
+    assert grain.weight_unit == "OZ_T"
+    assert grain.weight_value == Decimal("0.000500")
+    assert grain.fine_troy_oz == Decimal("0.000500")
+
+    bar = CollectionItem.objects.create(
+        workspace=ws,
+        title="1 Kilogram Silver Bar",
+        category="BAR",
+        metal_type="SILVER",
+        weight_value=Decimal("1"),
+        weight_unit="KG",
+        purity=Decimal("0.999"),
+        notes="1 kilogram .999 fine silver",
+    )
+    assert apply_fractional_specs_to_item(bar) is False
+    bar.save()
+    bar.refresh_from_db()
+    assert bar.weight_value == Decimal("1.000000")
+    assert bar.weight_unit == "KG"
+    assert bar.fine_troy_oz > Decimal("30")
+
+
+@pytest.mark.django_db
 def test_apply_fractional_specs_fixes_wrong_gram_weight(user_a):
     _, ws, _ = user_a
     item = CollectionItem.objects.create(

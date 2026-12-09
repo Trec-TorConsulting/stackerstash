@@ -293,6 +293,7 @@ class ItemOut(Schema):
     market_value_low: Decimal | None
     market_value_high: Decimal | None
     total_melt_value: Decimal
+    melt_incomplete: bool = False
     total_market_value: Decimal
     buyback_spread_pct: Decimal | None = None
     liquidation_value_unit: Decimal = Decimal("0.00")
@@ -555,6 +556,7 @@ def _item_to_out(
         market_value_low=item.market_value_low,
         market_value_high=item.market_value_high,
         total_melt_value=item.total_melt_value,
+        melt_incomplete=not item.melt_weight_complete(),
         total_market_value=item.total_market_value,
         buyback_spread_pct=item.buyback_spread_pct,
         liquidation_value_unit=liq_unit,
@@ -686,7 +688,7 @@ def _build_container_tree(workspace) -> list[ContainerOut]:
             st = direct_stats[item.container_id]
             st["count"] += item.quantity
             st["market"] += item.total_market_value
-            st["melt"] += item.total_melt_value
+            st["melt"] += item.vault_melt_value
 
     children_map: dict[UUID | None, list[Container]] = {}
     for c in containers:
@@ -1164,6 +1166,9 @@ def create_item(request, payload: ItemIn):
         attrs["variety_candidates"] = payload.variety_candidates
         item.attributes = attrs
     _apply_card_fields(item, payload.dict())
+    from apps.catalog.silverback import apply_published_silverback_weight
+
+    apply_published_silverback_weight(item)
 
     # Hydrate empty factual fields from local static reference + candidate specs
     from apps.catalog.hydration import hydrate_from_static_match, hydrate_item_from_sources
@@ -2331,7 +2336,7 @@ def export_insurance_report(request):
         .order_by("-market_value_unit")
     )
     total_market = sum((i.total_market_value for i in items), Decimal("0.00"))
-    total_melt = sum((i.total_melt_value for i in items), Decimal("0.00"))
+    total_melt = sum((i.vault_melt_value for i in items), Decimal("0.00"))
     return {
         "generated_at": timezone.now().isoformat(),
         "workspace_name": request.workspace.name,

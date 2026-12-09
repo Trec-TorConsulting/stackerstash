@@ -766,6 +766,12 @@ export const api = {
 
   getSummary: () => apiFetch<PortfolioSummary>('/analytics/summary'),
 
+  getVaultReports: () =>
+    apiFetch<{
+      comparison_label: string;
+      sell_comparison: Array<{ id: string; title: string }>;
+    }>('/valuation/reports'),
+
   refreshSpots: () =>
     apiFetch<Record<string, string>>('/valuation/spots/refresh', {
       method: 'POST',

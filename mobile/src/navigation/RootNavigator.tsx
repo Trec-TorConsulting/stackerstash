@@ -26,6 +26,7 @@ import { ScanReviewScreen } from '../screens/scan/ScanReviewScreen';
 import { PortfolioScreen } from '../screens/portfolio/PortfolioScreen';
 import { SettingsScreen } from '../screens/settings/SettingsScreen';
 import { MoreHubScreen } from '../screens/more/MoreHubScreen';
+import { ReportsScreen } from '../screens/more/ReportsScreen';
 import {
   AlbumsScreen,
   WantListScreen,
@@ -144,6 +145,7 @@ function MoreStack() {
       <MoreStackNav.Screen name="DealFinder" component={DealFinderScreen} options={{ title: 'Deal Finder' }} />
       <MoreStackNav.Screen name="DealerDesk" component={DealerDeskScreen} options={{ title: 'Dealer Desk' }} />
       <MoreStackNav.Screen name="Pos" component={PosScreen} options={{ title: 'POS' }} />
+      <MoreStackNav.Screen name="Reports" component={ReportsScreen} options={{ title: 'Reports' }} />
       <MoreStackNav.Screen name="TaxCenter" component={TaxCenterScreen} options={{ title: 'Tax Center' }} />
       <MoreStackNav.Screen name="Grading" component={GradingScreen} options={{ title: 'Grading' }} />
       <MoreStackNav.Screen

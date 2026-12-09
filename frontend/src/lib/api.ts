@@ -369,6 +369,7 @@ export interface CollectionItem {
   weight_unit: string;
   purity: string;
   fine_troy_oz: string;
+  melt_incomplete?: boolean;
   grading_service: string;
   cert_number: string;
   grade: string;
@@ -520,6 +521,25 @@ export interface ContainerNode {
   total_market_value: string;
   total_melt_value: string;
   children: ContainerNode[];
+}
+
+export interface VaultReports {
+  comparison_label: string;
+  sell_comparison: Array<{
+    id: string;
+    title: string;
+    metal_type: string;
+    liquidation_vs_cost: string;
+    retail_vs_cost: string;
+    rank_score: string;
+  }>;
+  metal_allocation: Array<{ metal_type: string; fine_troy_oz: string; melt_value: string }>;
+  missing_weight: Array<{ id: string; title: string; metal_type: string }>;
+  premium_gaps: Array<{ id: string; title: string; gap: string; kind: string }>;
+  cost_basis_gaps: Array<{ id: string; title: string }>;
+  containers: Array<{ container: string; count: number; market_value: string }>;
+  tax_export_path: string;
+  insurance_packet_path: string;
 }
 
 export interface PortfolioSummaryParams {
@@ -1469,6 +1489,7 @@ export const api = {
       body: JSON.stringify({ password }),
     }),
 
+  getVaultReports: () => apiFetch<VaultReports>("/valuation/reports"),
   getSummary: (params?: PortfolioSummaryParams) => {
     const qs = new URLSearchParams();
     if (params?.currency && params.currency !== "USD") qs.set("currency", params.currency);

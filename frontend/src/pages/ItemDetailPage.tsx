@@ -54,6 +54,7 @@ import {
   SORT_CATEGORY_LABELS,
   SORT_CATEGORY_ORDER,
   STATUS_LABELS,
+  formatEnteredWeight,
   formatOz,
   formatUsd,
   hasPreciousMetal,
@@ -984,7 +985,7 @@ function ItemDetailContent({
               <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800">
                 <div className="text-xs text-slate-400">Melt Value</div>
                 <div className="text-2xl font-mono font-bold text-slate-100 mt-1">
-                  {formatUsd(item.total_melt_value)}
+                  {item.melt_incomplete ? "Melt incomplete" : formatUsd(item.total_melt_value)}
                 </div>
                 <div className="text-xs text-slate-500 mt-1">
                   Premium: {formatUsd(item.collector_premium_total)}
@@ -1099,6 +1100,14 @@ function ItemDetailContent({
                 <span className="text-slate-400">Metal &amp; Fine Weight</span>
                 <span className="font-mono">
                   {METAL_LABELS[item.metal_type]} ({formatOz(Number(item.fine_troy_oz) * item.quantity)})
+                </span>
+              </div>
+            )}
+            {formatEnteredWeight(item) && (
+              <div className="flex justify-between">
+                <span className="text-slate-400">Weight</span>
+                <span className="font-mono" data-testid="item-weight">
+                  {formatEnteredWeight(item)}
                 </span>
               </div>
             )}

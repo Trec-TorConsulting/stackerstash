@@ -1,0 +1,123 @@
+"""Read-only vault reports. Nothing here is a sell instruction."""
+
+from __future__ import annotations
+
+from decimal import Decimal
+from typing import Any
+
+from apps.catalog.models import CollectionItem
+from apps.valuation.valuation_math import liquidation_value_unit, quantize_money
+
+COMPARISON_LABEL = "This is a comparison, not a sell instruction."
+
+
+def build_vault_reports(workspace) -> dict[str, Any]:
+    spreads = workspace.buyback_spreads or {}
+    items = list(
+        CollectionItem.objects.filter(workspace=workspace)
+        .exclude(status=CollectionItem.Status.SOLD)
+        .exclude(ownership_type=CollectionItem.OwnershipType.CONSIGNED_IN)
+        .select_related("container")
+    )
+
+    cost_by_metal: dict[str, Decimal] = {}
+    oz_by_metal: dict[str, Decimal] = {}
+    for item in items:
+        if not item.melt_weight_complete():
+            continue
+        lot_oz = item.fine_troy_oz * item.quantity
+        if item.purchase_price is not None and lot_oz > 0:
+            cost_by_metal[item.metal_type] = cost_by_metal.get(item.metal_type, Decimal("0")) + item.purchase_price
+            oz_by_metal[item.metal_type] = oz_by_metal.get(item.metal_type, Decimal("0")) + lot_oz
+    avg_cost = {
+        metal: (cost_by_metal[metal] / oz_by_metal[metal])
+        for metal in oz_by_metal
+        if oz_by_metal[metal] > 0
+    }
+
+    sell: list[dict[str, Any]] = []
+    missing_weight: list[dict[str, Any]] = []
+    cost_basis_gaps: list[dict[str, Any]] = []
+    premium_gaps: list[dict[str, Any]] = []
+    allocation: dict[str, dict[str, Decimal]] = {}
+    containers: dict[str, dict[str, Any]] = {}
+
+    for item in items:
+        container_name = item.container.name if item.container else "Unassigned"
+        bucket = containers.setdefault(
+            container_name,
+            {"container": container_name, "count": 0, "market_value": Decimal("0.00")},
+        )
+        bucket["count"] += item.quantity
+        bucket["market_value"] += item.total_market_value
+
+        if item.requires_fine_weight() and not item.melt_weight_complete():
+            missing_weight.append({"id": str(item.id), "title": item.title, "metal_type": item.metal_type})
+            continue
+
+        if item.purchase_price is None:
+            cost_basis_gaps.append({"id": str(item.id), "title": item.title})
+
+        if item.metal_type != CollectionItem.MetalType.NONE and item.melt_weight_complete():
+            metal = allocation.setdefault(
+                item.metal_type,
+                {"metal_type": item.metal_type, "fine_troy_oz": Decimal("0"), "melt_value": Decimal("0.00")},
+            )
+            metal["fine_troy_oz"] += item.fine_troy_oz * item.quantity
+            metal["melt_value"] += item.vault_melt_value
+            gap = (item.total_market_value - item.vault_melt_value).quantize(Decimal("0.01"))
+            premium_gaps.append(
+                {
+                    "id": str(item.id),
+                    "title": item.title,
+                    "gap": str(gap),
+                    "kind": "under_melt" if gap < 0 else "premium",
+                }
+            )
+
+        if item.melt_weight_complete() and item.purchase_price is not None and item.fine_troy_oz > 0:
+            liq = quantize_money(liquidation_value_unit(item, spreads) * item.quantity)
+            retail = item.total_market_value
+            cost = item.purchase_price
+            lot_oz = item.fine_troy_oz * item.quantity
+            avg = avg_cost.get(item.metal_type)
+            liq_vs_cost = (liq - cost).quantize(Decimal("0.01"))
+            retail_vs_cost = (retail - cost).quantize(Decimal("0.01"))
+            liq_vs_avg = None
+            retail_vs_avg = None
+            rank = liq_vs_cost + retail_vs_cost
+            if avg is not None and lot_oz > 0:
+                liq_vs_avg = (liq - (avg * lot_oz)).quantize(Decimal("0.01"))
+                retail_vs_avg = (retail - (avg * lot_oz)).quantize(Decimal("0.01"))
+                rank += liq_vs_avg + retail_vs_avg
+            sell.append(
+                {
+                    "id": str(item.id),
+                    "title": item.title,
+                    "metal_type": item.metal_type,
+                    "liquidation_vs_cost": str(liq_vs_cost),
+                    "retail_vs_cost": str(retail_vs_cost),
+                    "liquidation_vs_avg_cost": str(liq_vs_avg) if liq_vs_avg is not None else None,
+                    "retail_vs_avg_cost": str(retail_vs_avg) if retail_vs_avg is not None else None,
+                    "rank_score": str(rank),
+                }
+            )
+
+    sell.sort(key=lambda row: Decimal(row["rank_score"]), reverse=True)
+    for row in allocation.values():
+        row["fine_troy_oz"] = str(row["fine_troy_oz"].quantize(Decimal("0.0001")))
+        row["melt_value"] = str(row["melt_value"].quantize(Decimal("0.01")))
+    for row in containers.values():
+        row["market_value"] = str(row["market_value"].quantize(Decimal("0.01")))
+
+    return {
+        "comparison_label": COMPARISON_LABEL,
+        "sell_comparison": sell,
+        "metal_allocation": list(allocation.values()),
+        "missing_weight": missing_weight,
+        "premium_gaps": premium_gaps,
+        "cost_basis_gaps": cost_basis_gaps,
+        "containers": sorted(containers.values(), key=lambda row: row["container"]),
+        "tax_export_path": "/tax",
+        "insurance_packet_path": "/insurance",
+    }

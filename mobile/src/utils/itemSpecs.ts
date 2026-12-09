@@ -26,6 +26,20 @@ export const WEIGHT_UNIT_LABELS: Record<string, string> = {
   OZ_AVDP: 'oz',
 };
 
+export function formatVaultWeight(item: {
+  weight_value?: number | string | null;
+  weight_unit?: string | null;
+  fine_troy_oz?: number | string | null;
+}): string | null {
+  const entered = num(item.weight_value);
+  if (entered === null || entered <= 0) return null;
+  const unit = WEIGHT_UNIT_LABELS[String(item.weight_unit || '')] || item.weight_unit || '';
+  const enteredLabel = `${entered} ${unit}`.trim();
+  const fine = num(item.fine_troy_oz);
+  if (fine !== null && fine > 0) return `${enteredLabel} · ${fine} ozt fine`;
+  return enteredLabel;
+}
+
 export const fmtMoney = (v: unknown): string | null => {
   const n = num(typeof v === 'string' ? v.replace(/[$,]/g, '') : v);
   if (n === null) return null;

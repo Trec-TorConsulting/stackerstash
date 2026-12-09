@@ -23,6 +23,7 @@ jest.mock('../screens/scan/ScanReviewScreen', () => ({ ScanReviewScreen: mockStu
 jest.mock('../screens/portfolio/PortfolioScreen', () => ({ PortfolioScreen: mockStub('Portfolio') }));
 jest.mock('../screens/settings/SettingsScreen', () => ({ SettingsScreen: mockStub('Settings') }));
 jest.mock('../screens/more/MoreHubScreen', () => ({ MoreHubScreen: mockStub('MoreHub') }));
+jest.mock('../screens/more/ReportsScreen', () => ({ ReportsScreen: mockStub('Reports') }));
 jest.mock('../screens/more/parityScreens', () => ({
   AlbumsScreen: mockStub('Albums'),
   WantListScreen: mockStub('WantList'),

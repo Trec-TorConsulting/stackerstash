@@ -14,6 +14,7 @@ import {
 import { useFocusEffect } from '@react-navigation/native';
 import { useInfiniteQuery, useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { api, CollectionItem, ContainerNode, resolveMediaUrl } from '../../services/api';
+import { formatVaultWeight } from '../../utils/itemSpecs';
 import { useAuth } from '../../context/AuthContext';
 import { useWorkspacePermissions } from '../../hooks/useWorkspacePermissions';
 import { ItemFormModal } from './ItemFormModal';
@@ -248,6 +249,11 @@ export const VaultHomeScreen: React.FC<{ navigation: any }> = ({ navigation }) =
           <Text style={styles.itemName} numberOfLines={1}>
             {itemName}
           </Text>
+          {formatVaultWeight(item) ? (
+            <Text style={styles.metaBadge} testID="vault-item-weight">
+              {formatVaultWeight(item)}
+            </Text>
+          ) : null}
           <View style={styles.metaRow}>
             {item.year && <Text style={styles.metaBadge}>{String(item.year)}</Text>}
             <Text style={styles.metaBadge}>{item.category}</Text>

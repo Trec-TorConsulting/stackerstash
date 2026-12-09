@@ -10,6 +10,30 @@ export function formatUsd(value: string | number | null | undefined): string {
   }).format(num);
 }
 
+const WEIGHT_UNIT_SHORT: Record<string, string> = {
+  OZ_T: "ozt",
+  G: "g",
+  KG: "kg",
+  OZ_AVDP: "oz",
+};
+
+export function formatEnteredWeight(
+  item: {
+    weight_value?: string | number | null;
+    weight_unit?: string | null;
+    fine_troy_oz?: string | number | null;
+  } | null | undefined,
+): string | null {
+  if (!item) return null;
+  const entered = Number(item.weight_value);
+  if (!(entered > 0)) return null;
+  const unit = WEIGHT_UNIT_SHORT[item.weight_unit || ""] || item.weight_unit || "";
+  const enteredLabel = `${entered} ${unit}`.trim();
+  const fine = Number(item.fine_troy_oz);
+  if (fine > 0) return `${enteredLabel} · ${formatOz(fine)} fine`;
+  return enteredLabel;
+}
+
 export function formatOz(value: string | number | null | undefined): string {
   if (value === null || value === undefined || value === "") return "0 ozt";
   const num = typeof value === "string" ? Number(value) : value;
