@@ -50,6 +50,20 @@ def compute_fine_troy_oz(
     return fine.quantize(Decimal("0.000001"), rounding=ROUND_HALF_UP)
 
 
+def backfill_fine_troy_ounces() -> int:
+    """Recompute fine weight from a stored weight or gross grams. Never guess from a title."""
+    from django.db.models import Q
+
+    updated = 0
+    qs = CollectionItem.objects.filter(Q(weight_value__gt=0) | Q(gross_weight_grams__gt=0))
+    for item in qs.iterator(chunk_size=200):
+        before = item.fine_troy_oz
+        item.save()
+        if item.fine_troy_oz != before:
+            updated += 1
+    return updated
+
+
 class Container(models.Model):
     """Hierarchical physical storage container (Safe -> Box -> Tube / Binder)."""
 
@@ -434,9 +448,38 @@ class CollectionItem(models.Model):
 
         return self.hold_until is not None and self.hold_until > timezone.now()
 
+    def requires_fine_weight(self) -> bool:
+        """Priced metals, Goldbacks, and Silverbacks need a positive fine weight."""
+        if self.metal_type in {
+            self.MetalType.GOLD,
+            self.MetalType.SILVER,
+            self.MetalType.PLATINUM,
+            self.MetalType.PALLADIUM,
+            self.MetalType.COPPER,
+        }:
+            return True
+        haystack = " ".join(
+            part
+            for part in (self.title, self.series, self.denomination, self.taxonomy_path)
+            if part
+        ).lower()
+        return "goldback" in haystack or "silverback" in haystack
+
+    def melt_weight_complete(self) -> bool:
+        if not self.requires_fine_weight():
+            return True
+        return self.fine_troy_oz is not None and self.fine_troy_oz > Decimal("0")
+
     @property
     def total_melt_value(self) -> Decimal:
         return (self.melt_value_unit * self.quantity).quantize(Decimal("0.01"))
+
+    @property
+    def vault_melt_value(self) -> Decimal:
+        """Melt that belongs in vault totals. Missing fine weight contributes nothing."""
+        if not self.melt_weight_complete():
+            return Decimal("0.00")
+        return self.total_melt_value
 
     @property
     def is_graded(self) -> bool:

@@ -32,7 +32,7 @@ import { ZoomableImage } from '../../components/ZoomableImage';
 import { PhotoCropModal } from '../../components/PhotoCropModal';
 import { ValuationBreakdownCard } from '../../components/ValuationBreakdownCard';
 import { ItemFormModal } from './ItemFormModal';
-import { buildSpecCards } from '../../utils/itemSpecs';
+import { buildSpecCards, formatVaultWeight } from '../../utils/itemSpecs';
 import {
   Trash2,
   Sparkles,
@@ -653,6 +653,11 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
               {itemName}
             </Text>
             <Text style={styles.category}>{item.category}</Text>
+            {formatVaultWeight(item) ? (
+              <Text style={styles.containerText} testID="item-weight">
+                {formatVaultWeight(item)}
+              </Text>
+            ) : null}
             {item.container_name ? (
               <Text style={styles.containerText}>In: {item.container_name}</Text>
             ) : null}

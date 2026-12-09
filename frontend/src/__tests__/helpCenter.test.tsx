@@ -70,6 +70,8 @@ describe("help center", () => {
     expect(iphone?.steps.join(" ")).toMatch(/returns to 1x/i);
     expect(iphone?.steps.join(" ")).toMatch(/brackets turn green/i);
     expect(blob).toContain("Guided Scan");
+    expect(searchHelpArticles("weight").some((article) => article.slug === "metal-weight")).toBe(true);
+    expect(searchHelpArticles("sell").some((article) => article.slug === "vault-reports")).toBe(true);
     expect(blob).not.toMatch(/localhost/);
     expect(blob).not.toMatch(/Take Photo/);
   });

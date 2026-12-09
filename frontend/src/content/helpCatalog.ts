@@ -443,6 +443,34 @@ export const HELP_ARTICLES: HelpArticle[] = [
     image: "/help/api.png",
     alt: "Developer and integrations settings with no active API keys",
   },
+  {
+    slug: "metal-weight",
+    title: "Metal weight",
+    summary: "Gold, silver, platinum, palladium, copper, Goldbacks, and Silverbacks keep a weight. Ordinary paper does not.",
+    group: "Collection",
+    headings: ["Weight", "Goldbacks", "Silverbacks"],
+    steps: [
+      "Open the vault. A metal item shows its entered weight and fine troy ounces.",
+      "Goldbacks and Silverbacks are paper with metal, so they keep a weight. A fiat note does not.",
+      "A priced metal with no fine weight is marked melt incomplete instead of adding $0.00.",
+    ],
+    image: "/help/vault.png",
+    alt: "Vault collection list with search and category filters",
+  },
+  {
+    slug: "vault-reports",
+    title: "Vault reports",
+    summary: "Compare what you paid with the live market. This is a comparison, not a sell instruction.",
+    group: "Tax & Estate",
+    headings: ["Reports", "Sell"],
+    steps: [
+      "Open Reports. Every signed-in member can read them.",
+      "The sell comparison ranks weighted items that have a purchase price against the liquidation bid and the retail market.",
+      "Use the links on that page for the tax export and the insurance packet. Those exports are unchanged.",
+    ],
+    image: "/help/dashboard.png",
+    alt: "Dashboard with live spot prices and vault totals",
+  },
 ];
 
 export const HELP_GROUPS: HelpGroup[] = [

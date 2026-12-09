@@ -32,6 +32,7 @@ const HUB_ITEMS: HubItem[] = [
     dealerOnly: true,
   },
   { key: 'pos', title: 'POS', subtitle: 'Counter sales & labels', screen: 'Pos', dealerOnly: true },
+  { key: 'reports', title: 'Reports', subtitle: 'Sell comparison and allocation', screen: 'Reports' },
   { key: 'tax', title: 'Tax Center', subtitle: 'Lots & Form 8949', screen: 'TaxCenter' },
   { key: 'grading', title: 'Grading', subtitle: 'Submission batches', screen: 'Grading' },
   {

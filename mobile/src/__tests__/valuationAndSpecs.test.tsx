@@ -1,7 +1,7 @@
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react-native';
 import { ValuationBreakdownCard, getValuationFreshness } from '../components/ValuationBreakdownCard';
-import { buildSpecCards, fmtMoney } from '../utils/itemSpecs';
+import { buildSpecCards, fmtMoney, formatVaultWeight } from '../utils/itemSpecs';
 import * as api from '../services/api';
 
 describe('buildSpecCards / fmtMoney', () => {
@@ -32,6 +32,9 @@ describe('buildSpecCards / fmtMoney', () => {
     expect(byKey.identity.rows).toContainEqual({ label: 'Mintage', value: '20,345,000' });
     expect(byKey.identity.rows).toContainEqual({ label: 'Quantity', value: '3' });
     expect(byKey.metal.rows).toContainEqual({ label: 'Weight', value: '26.73 g' });
+    expect(formatVaultWeight({ weight_value: '26.73', weight_unit: 'G', fine_troy_oz: '0.77344' })).toBe(
+      '26.73 g · 0.77344 ozt fine',
+    );
     expect(byKey.metal.rows).toContainEqual({ label: 'Purity', value: '90.00%' });
     expect(byKey.metal.rows).toContainEqual({ label: 'Fine Troy Oz', value: '0.77344 ozt' });
     expect(byKey.physical.rows).toContainEqual({ label: 'Diameter', value: '38.1 mm' });

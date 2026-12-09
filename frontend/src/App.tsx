@@ -79,6 +79,9 @@ const SettingsPage = lazy(() =>
 const SpecificationsPage = lazy(() =>
   import("./pages/SpecificationsPage").then((m) => ({ default: m.SpecificationsPage }))
 );
+const ReportsPage = lazy(() =>
+  import("./pages/ReportsPage").then((m) => ({ default: m.ReportsPage }))
+);
 const TaxCenterPage = lazy(() =>
   import("./pages/TaxCenterPage").then((m) => ({ default: m.TaxCenterPage }))
 );
@@ -266,7 +269,7 @@ export function AppRoutes() {
             <Route path="/verify-email" element={<VerifyEmailPage />} />
             <Route path="/reset-password" element={<ResetPasswordPage />} />
             <Route path="/s/:slug" element={<PublicShowcasePage />} />
-            {["/collection", "/scan", "/containers", "/albums", "/wantlist", "/alerts", "/deals", "/submissions", "/group-grading", "/insurance", "/emergency", "/verification", "/tax", "/items/*", "/settings", "/admin"].map((privatePath) => (
+            {["/collection", "/scan", "/containers", "/albums", "/wantlist", "/alerts", "/deals", "/submissions", "/group-grading", "/insurance", "/emergency", "/verification", "/reports", "/tax", "/items/*", "/settings", "/admin"].map((privatePath) => (
               <Route key={privatePath} path={privatePath} element={<Navigate to="/login" replace />} />
             ))}
             <Route path="*" element={<NotFoundPage />} />
@@ -325,6 +328,7 @@ export function AppRoutes() {
         <Route path="/insurance" element={<InsuranceEstatePage />} />
         <Route path="/emergency" element={<EmergencyAccessPage />} />
         <Route path="/verification" element={<VerificationLabPage />} />
+        <Route path="/reports" element={<ReportsPage />} />
         <Route path="/tax" element={<TaxCenterPage />} />
         <Route path="/dealer" element={<DealerDeskPage plan={user.plan} />} />
         <Route path="/pos" element={<PosPage plan={user.plan} />} />

@@ -367,9 +367,11 @@ def _normalize_candidate(raw: dict[str, Any], barcode_hint: str | None = None) -
 
     from apps.catalog.fractional_metal import normalize_fractional_metal_candidate
     from apps.catalog.goldback import normalize_goldback_candidate
+    from apps.catalog.silverback import normalize_silverback_candidate
     from apps.catalog.us_circulating import normalize_us_circulating_candidate
 
     candidate = normalize_goldback_candidate(candidate)
+    candidate = normalize_silverback_candidate(candidate)
     candidate = normalize_us_circulating_candidate(candidate)
     candidate = normalize_fractional_metal_candidate(candidate)
     # Paper/cardstock TCG & sports cards default to no metal. Keep bullion only when
@@ -855,10 +857,13 @@ def _enrich_candidate_from_catalog(
                 candidate["weight_unit"] = "G"
     from apps.catalog.fractional_metal import normalize_fractional_metal_candidate
     from apps.catalog.goldback import normalize_goldback_candidate
+    from apps.catalog.silverback import normalize_silverback_candidate
     from apps.catalog.us_circulating import normalize_us_circulating_candidate
 
     return normalize_fractional_metal_candidate(
-        normalize_us_circulating_candidate(normalize_goldback_candidate(candidate))
+        normalize_us_circulating_candidate(
+            normalize_silverback_candidate(normalize_goldback_candidate(candidate))
+        )
     )
 
 

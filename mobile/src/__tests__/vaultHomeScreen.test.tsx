@@ -88,6 +88,25 @@ describe('VaultHomeScreen', () => {
     expect(nav.navigate).toHaveBeenCalledWith('ImportCsv');
   });
 
+  it('shows fine weight on a metal item in the vault list', async () => {
+    (api.getItemsPage as jest.Mock).mockResolvedValue(
+      page([
+        mk({
+          id: 'weighed',
+          title: 'Weighed Silver',
+          metal_type: 'SILVER',
+          weight_value: '1',
+          weight_unit: 'OZ_T',
+          fine_troy_oz: '0.999',
+          market_value: '30',
+        }),
+      ]),
+    );
+    await mount();
+    expect(await screen.findByTestId('vault-item-weight')).toHaveTextContent(/1 ozt/);
+    expect(screen.getByTestId('vault-item-weight')).toHaveTextContent(/0\.999 ozt fine/);
+  });
+
   it('debounces search and filters by category pill, sending both to the API', async () => {
     await mount();
     await screen.findByText('Gold Eagle');

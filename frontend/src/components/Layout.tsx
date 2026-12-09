@@ -17,6 +17,7 @@ import {
   LayoutDashboard,
   LogOut,
   Mic,
+  PieChart,
   Receipt,
   Settings,
   Shield,
@@ -111,6 +112,7 @@ const NAV_SECTIONS: NavSection[] = [
     id: "estate",
     label: "Tax & Estate",
     items: [
+      { to: "/reports", label: "Reports", icon: PieChart },
       { to: "/tax", label: "Tax Center", icon: Receipt },
       { to: "/insurance", label: "Insurance", icon: Shield },
       { to: "/emergency", label: "Emergency", icon: KeyRound },

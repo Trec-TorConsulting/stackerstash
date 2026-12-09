@@ -1,7 +1,7 @@
 import { CheckSquare, Square } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { CollectionItem } from "../../lib/api";
-import { CATEGORY_LABELS, METAL_BADGE_COLORS, formatUsd } from "../../lib/format";
+import { CATEGORY_LABELS, METAL_BADGE_COLORS, formatEnteredWeight, formatUsd } from "../../lib/format";
 import { usePrivacyBlur } from "../../lib/privacyBlur";
 import { SignedImage } from "../SignedImage";
 import { getValuationFreshness } from "../valuation/ValuationBreakdownCard";
@@ -102,6 +102,11 @@ export function CollectionItemCard({
           <h3 className="font-semibold text-sm text-slate-100 line-clamp-1 group-hover:text-amber-300 transition">
             {item.title}
           </h3>
+          {formatEnteredWeight(item) && (
+            <p className="text-[11px] text-slate-400 mt-0.5" data-testid="item-weight">
+              {formatEnteredWeight(item)}
+            </p>
+          )}
           <div className="text-xs text-slate-400 mt-0.5 flex flex-wrap items-center gap-1.5">
             {item.year && <span>{item.year}</span>}
             {isGraded && (
@@ -134,7 +139,9 @@ export function CollectionItemCard({
             >
               {freshness.isStale ? freshness.label : "Melt Value"}
             </span>
-            <span className="font-mono text-slate-300">{maskMoney(formatUsd(item.total_melt_value))}</span>
+            <span className="font-mono text-slate-300">
+              {item.melt_incomplete ? "Melt incomplete" : maskMoney(formatUsd(item.total_melt_value))}
+            </span>
           </div>
         </div>
       </div>
