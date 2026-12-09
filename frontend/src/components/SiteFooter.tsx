@@ -45,6 +45,9 @@ export function SiteFooter({ compact = false }: SiteFooterProps) {
           <Link to="/pricing" className="hover:text-amber-400 transition">
             Pricing
           </Link>
+          <Link to="/docs" className="hover:text-amber-400 transition">
+            Docs
+          </Link>
           <Link to="/security" className="hover:text-amber-400 transition">
             Security
           </Link>

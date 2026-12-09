@@ -587,6 +587,9 @@ describe("Marketing & Specifications Uplift", () => {
     const lastmods = sitemap.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) ?? [];
     expect(lastmods.length).toBe(locCount);
     expect(sitemap).not.toContain("/specs<");
+    expect(sitemap).toContain("<loc>https://stackerstash.com/docs</loc>");
+    expect(sitemap).toContain("<loc>https://stackerstash.com/docs/import-csv</loc>");
+    expect(renderRouteHtml("/docs/import-csv").appHtml).toContain("Import a CSV");
 
     const robots = fs.readFileSync(path.join(FRONTEND_DIR, "public/robots.txt"), "utf8");
     expect(robots).toContain("Disallow: /login");

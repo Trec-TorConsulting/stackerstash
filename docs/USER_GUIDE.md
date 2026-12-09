@@ -1,5 +1,7 @@
 # Stacker Stash User Guide & How-Tos
 
+Customer how-tos live at https://stackerstash.com/docs. This file is the developer copy of the same product.
+
 Welcome to **Stacker Stash** — your self-hosted or SaaS vault for tracking coins, paper currency, bullion bars, rounds, and graded slabs.
 
 ---

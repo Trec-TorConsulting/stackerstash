@@ -5,6 +5,7 @@ import {
   Briefcase,
   Camera,
   Check,
+  CircleHelp,
   ChevronDown,
   ClipboardList,
   Coins,
@@ -128,6 +129,7 @@ const NAV_SECTIONS: NavSection[] = [
     label: "Account",
     items: [
       { to: "/settings", label: "Settings", icon: Settings },
+      { to: "/docs", label: "Help", icon: CircleHelp },
       { to: "/admin", label: "Admin", icon: ShieldCheck, requiresAdmin: true },
     ],
   },

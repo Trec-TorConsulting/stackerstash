@@ -18,6 +18,7 @@ import {
 } from "./lib/api";
 import { clearOfflineCache, setActiveOfflineUserId } from "./lib/offlineCache";
 import { ComingSoonPage } from "./pages/ComingSoonPage";
+import { HelpCenterPage } from "./pages/HelpCenterPage";
 import { MarketingPage } from "./pages/MarketingPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 
@@ -246,6 +247,8 @@ export function AppRoutes() {
             <Route path="/terms" element={<MarketingPage section="terms" />} />
             <Route path="/specifications" element={<SpecificationsPage />} />
             <Route path="/specs" element={<SpecificationsPage />} />
+            <Route path="/docs" element={<HelpCenterPage />} />
+            <Route path="/docs/:slug" element={<HelpCenterPage />} />
             <Route
               path="/login"
               element={<AuthPage onAuth={handleAuthenticated} initialMode="login" />}
@@ -338,6 +341,8 @@ export function AppRoutes() {
           }
         />
         <Route path="/admin" element={<AdminPortalPage currentUser={user} />} />
+        <Route path="/docs" element={<HelpCenterPage shell="app" />} />
+        <Route path="/docs/:slug" element={<HelpCenterPage shell="app" />} />
         <Route
           path="/invite/:token"
           element={
