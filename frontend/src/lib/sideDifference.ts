@@ -143,7 +143,6 @@ function correlation(
       n += 1;
     }
   }
-  if (n < (size * size) / 2) return 0;
   const meanA = sumA / n;
   const meanB = sumB / n;
   const varA = sumAA / n - meanA * meanA;
@@ -226,14 +225,12 @@ export async function capturesAreSameSide(
   })().catch(() => false);
 
   return new Promise<boolean>((resolve) => {
-    let settled = false;
-    const finish = (v: boolean) => {
-      if (settled) return;
-      settled = true;
+    // Whichever settles first wins: the timer clears itself when the work finishes,
+    // and a late resolution after the timeout is ignored by the already-settled promise.
+    const timer = setTimeout(() => resolve(false), timeoutMs);
+    void work.then((same) => {
       clearTimeout(timer);
-      resolve(v);
-    };
-    const timer = setTimeout(() => finish(false), timeoutMs);
-    work.then(finish, () => finish(false));
+      resolve(same);
+    });
   });
 }

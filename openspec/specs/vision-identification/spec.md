@@ -112,7 +112,7 @@ The system SHALL extract certification numbers from slab barcodes/QR codes and v
 
 #### Scenario: Bounded identification deadline and OCR fallback guard
 - **WHEN** upstream vision providers fail or cascade near the request budget
-- **THEN** `identify_images` enforces a `48.0s` total deadline (safely below Gunicorn's `60s` production worker timeout), preprocesses local `RapidOCR` inputs at `800px` max dimension, and skips `RapidOCR` when fewer than `10.0s` remain—returning a structured `MANUAL_FALLBACK` response instead of a worker-timeout `500`
+- **THEN** `identify_images` enforces a `35.0s` total deadline (safely below Gunicorn's `60s` production worker timeout), preprocesses local `RapidOCR` inputs at `800px` max dimension, and skips `RapidOCR` when fewer than `10.0s` remain—returning a structured `MANUAL_FALLBACK` response instead of a worker-timeout `500`
 
 ### Requirement: Hands-free auto-capture on steady, well-framed shots
 The system SHALL provide an optional hands-free Auto-Capture mode in the guided camera viewfinder that automatically captures a photo once consecutive live frames are well-lit, sharp, and physically steady, with clear countdown feedback and a flip delay between obverse and reverse steps.
@@ -422,7 +422,7 @@ When identification recognizes a Silverback, the system SHALL apply the publishe
 - **THEN** the candidate metal is silver and the weight is that published silver weight
 
 ### Requirement: Skip Back option for single-sided photo upload intake
-The system SHALL allow users uploading a single Front (Obverse) photo in the Scan & Add upload flow to skip adding a Back (Reverse) photo for any collectible category (coins, paper notes, slabs, cards, bars, rounds, or other items), unlocking AI identification and item saving without requiring a second photo.
+The system SHALL allow users uploading a single Front (Obverse) photo in the Scan & Add upload flow to skip adding a Back (Reverse) photo for Coins and Paper Notes, the two categories whose Web upload flow requires a Back (Reverse) photo, unlocking AI identification and item saving without requiring a second photo.
 
 #### Scenario: Prompt for Back photo with Skip Back action on single-sided upload
 - **WHEN** a user uploads a single Front (Obverse) photo of a Coin or Paper Note in the Web Scan & Add upload flow
@@ -431,6 +431,10 @@ The system SHALL allow users uploading a single Front (Obverse) photo in the Sca
 #### Scenario: Clicking Skip Back triggers identification and unlocks Save
 - **WHEN** a user with only a Front (Obverse) photo staged on upload clicks **Skip Back**
 - **THEN** the system clears the missing-back gate, triggers AI identification on the staged Front photo (when not already identifying), and enables saving the item with a single photo
+
+#### Scenario: Other categories are not gated by a Back photo
+- **WHEN** a user uploads a single photo of a slab, card, bar, round, or other item in the Web Scan & Add upload flow
+- **THEN** the system shows no Back (Reverse) prompt or Skip Back button, and **Identify with AI** is not blocked by a missing Back photo
 
 #### Scenario: Adding a Back photo or clearing photos resets Skip Back state
 - **WHEN** a user who clicked **Skip Back** later uploads a Back (Reverse) photo or removes all staged photos

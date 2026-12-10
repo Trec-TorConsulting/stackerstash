@@ -18,6 +18,7 @@ vi.mock("../pages/SpecificationsPage", () => ({ SpecificationsPage: pageMock("Sp
 vi.mock("../pages/SettingsPage", () => ({ SettingsPage: pageMock("Settings") }));
 vi.mock("../pages/InviteAcceptPage", () => ({ InviteAcceptPage: pageMock("InviteAccept") }));
 vi.mock("../pages/AuthPage", () => ({ AuthPage: pageMock("Auth") }));
+vi.mock("../pages/ReportsPage", () => ({ ReportsPage: pageMock("Reports") }));
 
 const USER: apiModule.AuthUser = {
   id: "u1",
@@ -48,6 +49,7 @@ beforeEach(() => {
 describe("AppRoutes lazy route table", () => {
   it.each([
     ["/collection", "page:Collection"],
+    ["/reports", "page:Reports"],
     ["/scan", "page:ScanAdd"],
     ["/containers", "page:Containers"],
     ["/items/9", "page:ItemDetail"],
