@@ -6,8 +6,12 @@ from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from .models import (
     AccountSubscription,
     DedicatedServerInstance,
+    ExternalIdentity,
+    NewsletterSubscriber,
+    ProductFeedback,
     ProviderCredential,
     User,
+    WebAuthnCredential,
     Workspace,
     WorkspaceInvitation,
     WorkspaceMembership,
@@ -93,4 +97,36 @@ class DedicatedServerInstanceAdmin(admin.ModelAdmin):
     )
     list_filter = ("status",)
     search_fields = ("user__email", "requested_subdomain", "dedicated_url")
+
+
+@admin.register(ProductFeedback)
+class ProductFeedbackAdmin(admin.ModelAdmin):
+    list_display = ("user", "route", "reply_email", "created_at")
+    search_fields = ("user__email", "route", "message")
+    readonly_fields = ("user", "route", "reply_email", "message", "created_at")
+
+
+@admin.register(NewsletterSubscriber)
+class NewsletterSubscriberAdmin(admin.ModelAdmin):
+    list_display = ("email", "status", "confirmed_at", "unsubscribed_at", "created_at")
+    list_filter = ("status",)
+    search_fields = ("email",)
+    readonly_fields = ("created_at", "updated_at", "confirmed_at", "unsubscribed_at")
+
+
+@admin.register(ExternalIdentity)
+class ExternalIdentityAdmin(admin.ModelAdmin):
+    list_display = ("user", "provider", "subject", "email", "created_at")
+    list_filter = ("provider",)
+    search_fields = ("user__email", "email", "subject")
+    readonly_fields = ("created_at",)
+
+
+@admin.register(WebAuthnCredential)
+class WebAuthnCredentialAdmin(admin.ModelAdmin):
+    list_display = ("user", "label", "sign_count", "created_at", "last_used_at")
+    search_fields = ("user__email", "label")
+    readonly_fields = ("credential_id", "created_at", "last_used_at")
+
+
 

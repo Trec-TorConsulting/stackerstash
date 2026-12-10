@@ -30,16 +30,48 @@ export function encodePathSegment(seg: string): string {
   return encodeURIComponent(seg);
 }
 
+let memoryAccessToken: string | null = null;
+let refreshInFlight: Promise<string | null> | null = null;
+
 export function getAuthToken(): string | null {
-  return localStorage.getItem(TOKEN_KEY);
+  return memoryAccessToken;
 }
 
 export function setAuthToken(token: string | null): void {
-  if (token) {
-    localStorage.setItem(TOKEN_KEY, token);
-  } else {
+  memoryAccessToken = token;
+  if (typeof localStorage !== "undefined") {
     localStorage.removeItem(TOKEN_KEY);
   }
+}
+
+export async function refreshAccessToken(): Promise<string | null> {
+  if (refreshInFlight) return refreshInFlight;
+  refreshInFlight = (async () => {
+    try {
+      const resp = await fetch("/api/v1/auth/refresh", {
+        method: "POST",
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Stacker-Client": "web",
+        },
+        body: "{}",
+      });
+      if (!resp.ok) {
+        setAuthToken(null);
+        return null;
+      }
+      const data = (await resp.json()) as { access_token?: string };
+      const next = data?.access_token || null;
+      setAuthToken(next);
+      return next;
+    } catch {
+      return null;
+    } finally {
+      refreshInFlight = null;
+    }
+  })();
+  return refreshInFlight;
 }
 
 export function getActiveWorkspaceId(): string | null {
@@ -259,12 +291,23 @@ export interface WorkspaceMember {
   created_at: string;
 }
 
+export interface OnboardingSteps {
+  has_items: boolean;
+  has_import: boolean;
+  has_vision_key: boolean;
+  has_sample_items: boolean;
+}
+
 export interface AuthUser {
   id: string;
   email: string;
   display_name: string;
+  email_verified?: boolean;
   is_staff: boolean;
   is_superuser: boolean;
+  onboarding_dismissed_at?: string | null;
+  pending_checkout_tier?: string;
+  onboarding_steps?: OnboardingSteps | null;
   workspace: UserWorkspace;
   workspaces?: UserWorkspace[];
   plan?: PlanSummary | null;
@@ -1149,7 +1192,8 @@ function composeFetchSignal(
 async function _authorizedFetch(
   path: string,
   init: ApiFetchOptions = {},
-  allowStaleWorkspaceRetry = true
+  allowStaleWorkspaceRetry = true,
+  allowRefreshRetry = true
 ): Promise<Response> {
   const { auth = true, workspace = true, timeoutMs, signal: callerSignal, ...fetchInit } = init;
   const effectiveTimeoutMs =
@@ -1159,6 +1203,7 @@ async function _authorizedFetch(
   const token = auth ? getAuthToken() : null;
   const activeWorkspaceId = workspace ? getActiveWorkspaceId() : null;
   const headers = new Headers(fetchInit.headers);
+  headers.set("X-Stacker-Client", "web");
   if (token) {
     headers.set("Authorization", `Bearer ${token}`);
   }
@@ -1169,7 +1214,12 @@ async function _authorizedFetch(
     headers.set("Content-Type", "application/json");
   }
 
-  const resp = await fetch(`/api/v1${path}`, { ...fetchInit, headers, signal });
+  const resp = await fetch(`/api/v1${path}`, {
+    ...fetchInit,
+    credentials: "include",
+    headers,
+    signal,
+  });
   if (!resp.ok) {
     let detail = `Request failed (${resp.status})`;
     let code: string | undefined;
@@ -1199,12 +1249,14 @@ async function _authorizedFetch(
       setActiveWorkspaceId(null);
       if (allowStaleWorkspaceRetry && path.startsWith("/auth/me")) {
         const retryHeaders = new Headers(fetchInit.headers);
+        retryHeaders.set("X-Stacker-Client", "web");
         if (token) retryHeaders.set("Authorization", `Bearer ${token}`);
         if (!(fetchInit.body instanceof FormData) && !retryHeaders.has("Content-Type")) {
           retryHeaders.set("Content-Type", "application/json");
         }
         const retryResp = await fetch(`/api/v1${path}`, {
           ...fetchInit,
+          credentials: "include",
           headers: retryHeaders,
           signal: composeFetchSignal(callerSignal, effectiveTimeoutMs),
         });
@@ -1216,6 +1268,12 @@ async function _authorizedFetch(
     }
 
     if (resp.status === 401 && auth) {
+      if (allowRefreshRetry && !path.startsWith("/auth/refresh")) {
+        const nextToken = await refreshAccessToken();
+        if (nextToken) {
+          return _authorizedFetch(path, init, allowStaleWorkspaceRetry, false);
+        }
+      }
       setAuthToken(null);
       setActiveWorkspaceId(null);
       authEvents.emit("unauthorized");
@@ -1349,8 +1407,25 @@ export interface ShowcaseInquiryInput {
   message: string;
 }
 
+export interface SessionInfo {
+  id: string;
+  created_at: string;
+  last_used_at: string | null;
+  expires_at: string;
+  user_agent: string;
+  ip_address: string;
+  is_current: boolean;
+}
+
 export const api = {
-  register: (payload: { email: string; password: string; display_name?: string }) =>
+  register: (payload: {
+    email: string;
+    password: string;
+    display_name?: string;
+    terms_accepted: boolean;
+    privacy_accepted: boolean;
+    plan?: string;
+  }) =>
     apiFetch<{ access_token: string; user: AuthUser }>("/auth/register", {
       method: "POST",
       body: JSON.stringify(payload),
@@ -1363,6 +1438,101 @@ export const api = {
       body: JSON.stringify(payload),
       auth: false,
       workspace: false,
+    }),
+  refresh: () =>
+    apiFetch<{ access_token: string; user: AuthUser }>("/auth/refresh", {
+      method: "POST",
+      body: JSON.stringify({}),
+      auth: false,
+      workspace: false,
+    }),
+  logout: () =>
+    apiFetch<{ detail: string }>("/auth/logout", {
+      method: "POST",
+      body: JSON.stringify({}),
+    }),
+  logoutAll: () =>
+    apiFetch<{ detail: string }>("/auth/logout-all", {
+      method: "POST",
+    }),
+  getSessions: () => apiFetch<SessionInfo[]>("/auth/sessions"),
+  revokeSession: (sessionId: string) =>
+    apiFetch<{ detail: string; is_current: boolean }>(
+      `/auth/sessions/${encodePathSegment(sessionId)}`,
+      { method: "DELETE" }
+    ),
+  getAuthProviders: () =>
+    apiFetch<{ google_client_id: string; apple_client_id: string; passkeys_enabled: boolean }>(
+      "/auth/providers"
+    ),
+  oauthGoogle: (payload: {
+    id_token: string;
+    display_name?: string;
+    terms_accepted?: boolean;
+    privacy_accepted?: boolean;
+  }) =>
+    apiFetch<{ access_token?: string; refresh_token?: string; user?: AuthUser; mfa_required?: boolean; mfa_token?: string; detail?: string }>("/auth/oauth/google", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+  oauthApple: (payload: {
+    id_token: string;
+    display_name?: string;
+    terms_accepted?: boolean;
+    privacy_accepted?: boolean;
+  }) =>
+    apiFetch<{ access_token?: string; refresh_token?: string; user?: AuthUser; mfa_required?: boolean; mfa_token?: string; detail?: string }>("/auth/oauth/apple", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+  listPasskeys: () =>
+    apiFetch<
+      { id: string; label: string; sign_count: number; created_at: string; last_used_at: string | null }[]
+    >("/auth/passkeys"),
+  passkeyRegisterOptions: (label: string) =>
+    apiFetch<{ challenge_id: string; options: Record<string, unknown> }>(
+      "/auth/passkeys/register/options",
+      { method: "POST", body: JSON.stringify({ label }) }
+    ),
+  passkeyRegisterVerify: (payload: {
+    challenge_id: string;
+    credential: unknown;
+    label: string;
+  }) =>
+    apiFetch<{ id: string; label: string; sign_count: number; created_at: string; last_used_at: string | null }>(
+      "/auth/passkeys/register/verify",
+      { method: "POST", body: JSON.stringify(payload) }
+    ),
+  passkeyLoginOptions: (email?: string) =>
+    apiFetch<{ challenge_id: string; options: Record<string, unknown> }>(
+      "/auth/passkeys/login/options",
+      { method: "POST", body: JSON.stringify({ email: email || "" }) }
+    ),
+  passkeyLoginVerify: (payload: { challenge_id: string; credential: unknown }) =>
+    apiFetch<{ access_token?: string; refresh_token?: string; user?: AuthUser; mfa_required?: boolean; mfa_token?: string; detail?: string }>("/auth/passkeys/login/verify", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+  deletePasskey: (passkeyId: string) =>
+    apiFetch<{ detail: string }>(`/auth/passkeys/${encodePathSegment(passkeyId)}`, {
+      method: "DELETE",
+    }),
+  dismissOnboarding: () =>
+    apiFetch<AuthUser>("/auth/onboarding/dismiss", { method: "POST" }),
+  clearPendingCheckout: () =>
+    apiFetch<AuthUser>("/auth/pending-checkout/clear", { method: "POST" }),
+  insertSampleItems: () =>
+    apiFetch<{ created_count: number; item_ids: string[] }>("/catalog/items/samples", {
+      method: "POST",
+    }),
+  deleteSampleItems: () =>
+    apiFetch<{ deleted_count: number }>("/catalog/items/samples", {
+      method: "DELETE",
+    }),
+  submitFeedback: (payload: { message: string; route?: string; reply_email?: string }) =>
+    apiFetch<{ id: string; detail: string }>("/feedback", {
+      method: "POST",
+      body: JSON.stringify(payload),
     }),
   forgotPassword: (payload: { email: string }) =>
     apiFetch<{ detail: string }>("/auth/forgot-password", {
@@ -1479,7 +1649,7 @@ export const api = {
       body: JSON.stringify(payload),
     }),
   changePassword: (payload: { current_password: string; new_password: string }) =>
-    apiFetch<{ detail: string }>("/auth/change-password", {
+    apiFetch<{ detail: string; access_token?: string }>("/auth/change-password", {
       method: "POST",
       body: JSON.stringify(payload),
     }),

@@ -199,7 +199,7 @@ CORS_ALLOWED_ORIGINS = [
     if o.strip()
 ]
 CORS_ALLOW_CREDENTIALS = True
-CORS_ALLOW_HEADERS = [*default_headers, "x-workspace-id"]
+CORS_ALLOW_HEADERS = [*default_headers, "x-workspace-id", "x-stacker-client"]
 SECURE_HSTS_PRELOAD = not DEBUG
 # TLS is terminated at Traefik/Nginx; SECURE_PROXY_SSL_HEADER handles HTTPS detection
 SILENCED_SYSTEM_CHECKS = ["security.W008", "security.W021"]
@@ -239,9 +239,9 @@ READY_CHECK_REDIS = os.getenv("READY_CHECK_REDIS", "false" if DEBUG else "true")
     "yes",
 }
 READYZ_CACHE_TTL = float(os.getenv("READYZ_CACHE_TTL", "0.0" if DEBUG else "2.0"))
-# Master switch for MFA challenges/enforcement. Leave MFA routes/models in place;
-# set MFA_ENABLED=true (and optionally ADMIN_REQUIRE_MFA=true) to turn it back on.
-MFA_ENABLED = os.getenv("MFA_ENABLED", "false").lower() in {
+# Master switch for MFA challenges/enforcement. Enabled by default in production
+# (DJANGO_DEBUG=false) and disabled in local debug unless explicitly configured.
+MFA_ENABLED = os.getenv("MFA_ENABLED", "false" if DEBUG else "true").lower() in {
     "1",
     "true",
     "yes",
@@ -284,9 +284,10 @@ TRUSTED_PROXY_CIDRS = [
     if cidr.strip()
 ]
 
-# JWT config (24h access tokens, rotating refresh sessions, dedicated signing keys with kid)
-JWT_ACCESS_TTL_SECONDS = int(os.getenv("JWT_ACCESS_TTL_SECONDS", str(24 * 86400)))
+# JWT config (15m access tokens, rotating refresh sessions, dedicated signing keys with kid)
+JWT_ACCESS_TTL_SECONDS = int(os.getenv("JWT_ACCESS_TTL_SECONDS", "900"))
 JWT_REFRESH_TTL_SECONDS = int(os.getenv("JWT_REFRESH_TTL_SECONDS", str(30 * 86400)))
+REFRESH_COOKIE_NAME = "stackerstash_refresh"
 JWT_ISSUER = os.getenv("JWT_ISSUER", "stackerstash").strip()
 JWT_AUDIENCE = os.getenv("JWT_AUDIENCE", "stackerstash-api").strip()
 
@@ -394,6 +395,10 @@ CELERY_TASK_ALWAYS_EAGER = os.getenv(
 }
 
 CELERY_BEAT_SCHEDULE = {
+    "record-jobs-heartbeat-every-minute": {
+        "task": "config.celery.record_heartbeat",
+        "schedule": 60.0,
+    },
     "refresh-spot-prices-every-5-minutes": {
         "task": "apps.valuation.tasks.refresh_spot_prices_task",
         "schedule": 300.0,
@@ -538,4 +543,23 @@ if MEDIA_STORAGE_BACKEND == "s3":
             "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
         },
     }
+
+GOOGLE_OAUTH_CLIENT_IDS = [
+    c.strip() for c in os.getenv("GOOGLE_OAUTH_CLIENT_IDS", "").split(",") if c.strip()
+]
+APPLE_OAUTH_CLIENT_IDS = [
+    c.strip() for c in os.getenv("APPLE_OAUTH_CLIENT_IDS", "").split(",") if c.strip()
+]
+WEBAUTHN_RP_ID = os.getenv("WEBAUTHN_RP_ID", "localhost" if DEBUG else "stackerstash.com").strip()
+WEBAUTHN_RP_NAME = os.getenv("WEBAUTHN_RP_NAME", "Stacker Stash").strip()
+WEBAUTHN_ORIGINS = [
+    o.strip()
+    for o in os.getenv(
+        "WEBAUTHN_ORIGINS",
+        "http://localhost:5173,http://127.0.0.1:5173,https://stackerstash.com,https://www.stackerstash.com",
+    ).split(",")
+    if o.strip()
+]
+STEP_UP_TTL_SECONDS = int(os.getenv("STEP_UP_TTL_SECONDS", "300"))
+
 

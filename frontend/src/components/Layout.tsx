@@ -16,9 +16,11 @@ import {
   KeyRound,
   LayoutDashboard,
   LogOut,
+  MessageSquarePlus,
   Mic,
   PieChart,
   Receipt,
+  Search,
   Settings,
   Shield,
   ShieldCheck,
@@ -39,9 +41,12 @@ import {
 import { PrivacyBlurProvider, usePrivacyBlur } from "../lib/privacyBlur";
 import { WorkspaceProvider } from "../lib/workspaceContext";
 import { BrandLogo } from "./BrandLogo";
+import { CommandPalette } from "./CommandPalette";
+import { FeedbackDialog } from "./FeedbackDialog";
 import { SiteFooter } from "./SiteFooter";
 import { useToast } from "./ToastProvider";
 import { VaultSwitcher } from "./VaultSwitcher";
+import { WhatsNewDialog } from "./WhatsNewDialog";
 
 interface LayoutProps {
   user: AuthUser;
@@ -373,9 +378,33 @@ export function Layout(props: LayoutProps) {
 function LayoutShell({ user, onLogout, onSwitchWorkspace }: LayoutProps) {
   const qc = useQueryClient();
   const toast = useToast();
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
   const activeRole = getWorkspaceRole(user.workspace);
   const sections = useVisibleSections(user);
   const visibleItems = sections.flatMap((section) => section.items);
+  const paletteDestinations = useMemo(
+    () =>
+      sections.flatMap((section) =>
+        section.items.map((item) => ({
+          to: item.to,
+          label: item.label,
+          section: section.label,
+        }))
+      ),
+    [sections]
+  );
+
+  useEffect(() => {
+    function onKeyDown(e: KeyboardEvent) {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setPaletteOpen((prev) => !prev);
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
   const mobileItems = MOBILE_NAV_ORDER.flatMap((path) => {
     const item = visibleItems.find((candidate) => candidate.to === path);
     return item ? [item] : [];
@@ -431,7 +460,29 @@ function LayoutShell({ user, onLogout, onSwitchWorkspace }: LayoutProps) {
           </div>
           <div className="space-y-1.5">
             <VaultSwitcher user={user} onSwitchWorkspace={onSwitchWorkspace} />
+            <button
+              type="button"
+              onClick={() => setPaletteOpen(true)}
+              aria-label="Open command palette"
+              className="w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-amber-500/40 text-xs text-slate-400 hover:text-slate-200 transition"
+            >
+              <span className="inline-flex items-center gap-1.5">
+                <Search className="h-3.5 w-3.5" />
+                Search...
+              </span>
+              <kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-[10px] text-slate-400">
+                ⌘K
+              </kbd>
+            </button>
             <PrivacyBlurToggle className="w-full justify-center" />
+            <button
+              type="button"
+              onClick={() => setFeedbackOpen(true)}
+              className="w-full flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-800 hover:bg-slate-800/60 text-xs text-slate-400 hover:text-slate-200 transition"
+            >
+              <MessageSquarePlus className="h-3.5 w-3.5" />
+              Send Feedback
+            </button>
             {user.workspace.is_shared && (
               <div className="flex items-center justify-between gap-1 px-2 text-[11px] text-sky-300">
                 <span>Shared ({activeRole === "EDITOR" ? "Editor" : "Viewer"})</span>
@@ -451,6 +502,14 @@ function LayoutShell({ user, onLogout, onSwitchWorkspace }: LayoutProps) {
       <header className="no-print md:hidden flex items-center justify-between gap-2 px-4 py-3 pt-[calc(0.75rem+env(safe-area-inset-top,0px))] border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-30">
         <BrandLogo size="sm" />
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setPaletteOpen(true)}
+            aria-label="Search"
+            className="p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-amber-300"
+          >
+            <Search className="h-4 w-4" />
+          </button>
           <PrivacyBlurToggle />
           <VaultSwitcher user={user} onSwitchWorkspace={onSwitchWorkspace} compact />
           <button
@@ -552,6 +611,18 @@ function LayoutShell({ user, onLogout, onSwitchWorkspace }: LayoutProps) {
           </NavLink>
         ))}
       </nav>
+
+      <CommandPalette
+        open={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        destinations={paletteDestinations}
+      />
+      <FeedbackDialog
+        open={feedbackOpen}
+        onClose={() => setFeedbackOpen(false)}
+        defaultEmail={user.email}
+      />
+      <WhatsNewDialog />
     </div>
   );
 }

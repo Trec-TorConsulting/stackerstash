@@ -15,6 +15,12 @@
 ### Media Restore Drill
 1. Sync from off-site S3/R2 bucket to target PVC or verify S3 bucket object versioning and presigned URL retrieval via `/media/s/<exp>/<sig>/...`.
 
+### Restore Drill Log
+Add a row only after a human operator runs and verifies a real restore drill against a scratch environment.
+
+| Date | Operator | Scope | Result |
+| --- | --- | --- | --- |
+
 ## 3. Secret & Key Rotation (`FIELD_ENCRYPTION_KEY`, `JWT_SIGNING_KEYS`, `MEDIA_SIGNING_KEY`)
 - **Zero-Downtime Fernet (`FIELD_ENCRYPTION_KEY`) Rotation:**
   1. Prepend the new Fernet key to `FIELD_ENCRYPTION_KEYS` (`<new_key>,<old_key>`).

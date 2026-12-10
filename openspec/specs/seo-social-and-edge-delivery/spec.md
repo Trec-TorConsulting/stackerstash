@@ -111,3 +111,25 @@ The PWA service-worker configuration SHALL exclude `/robots.txt`, `/sitemap.xml`
 #### Scenario: Crawler or backend path bypasses PWA HTML fallback
 - **WHEN** a client or crawler requests `/robots.txt`, `/sitemap.xml`, or `/api/`
 - **THEN** the service worker navigation fallback does not intercept the request or substitute `/index.html`
+
+### Requirement: Public collector tools are crawlable
+The production build SHALL prerender `/tools/melt`, `/tools/junk-silver`, and `/tools/gsr` with a unique `h1`, description, canonical URL, and social tags. `/robots.txt` SHALL allow those paths. `/sitemap.xml` SHALL list each of them. The service worker SHALL NOT substitute the app shell for those paths in a way that hides the prerendered content from a no-JS crawler.
+
+#### Scenario: Crawler fetches the melt tool without JavaScript
+- **WHEN** a crawler requests the built HTML for `/tools/melt`
+- **THEN** the HTML contains the melt calculator heading and a canonical URL of `https://stackerstash.com/tools/melt`
+
+#### Scenario: Sitemap lists the three tools
+- **WHEN** a crawler requests `/sitemap.xml`
+- **THEN** the sitemap contains locations for `/tools/melt`, `/tools/junk-silver`, and `/tools/gsr`
+
+### Requirement: Sign-in provider origins in the document policy
+When Google or Apple sign-in is enabled, HTML document responses SHALL allow the script, connect, and frame origins those buttons require (`accounts.google.com`, `apis.google.com`, and `appleid.apple.com`) in `Content-Security-Policy`. Those origins SHALL NOT be added to API responses, whose policy remains `default-src 'none'`. The policy SHALL NOT add `unsafe-inline` to `script-src`. Passkey ceremonies SHALL remain same-origin and SHALL NOT require a third-party script.
+
+#### Scenario: Configured Google button is not blocked by CSP
+- **WHEN** Google sign-in is configured and a browser loads `/login`
+- **THEN** the document CSP allows the Google sign-in script and connection endpoints used by that button, and an API response does not
+
+#### Scenario: Passkey registration does not widen script-src
+- **WHEN** a user registers a passkey
+- **THEN** the ceremony uses the same-origin WebAuthn API and the document policy does not grant `script-src 'unsafe-inline'`

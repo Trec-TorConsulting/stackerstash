@@ -5,6 +5,8 @@ export const GITHUB_REPO_URL = "https://github.com/Trec-TorConsulting/stackersta
 export const SUPPORT_EMAIL = "support@stackerstash.com";
 export const GITHUB_RELEASES_URL = `${GITHUB_REPO_URL}/releases`;
 export const GITHUB_MOBILE_URL = `${GITHUB_REPO_URL}/tree/main/mobile`;
+export const APP_STORE_URL = "";
+export const PLAY_STORE_URL = "";
 export const DEDICATED_INQUIRY_MAILTO = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(
   "Dedicated Server inquiry",
 )}&body=${encodeURIComponent(
@@ -29,7 +31,7 @@ export const LEGAL_VENUE = "state and federal courts located in Delaware";
 export interface SubProcessor {
   id: string;
   name: string;
-  category: "Infrastructure" | "Billing" | "Email" | "AI" | "Market Data";
+  category: "Infrastructure" | "Billing" | "Email" | "Authentication" | "AI" | "Market Data";
   purpose: string;
   location: string;
   optional: boolean;
@@ -59,6 +61,14 @@ export const SUBPROCESSORS: SubProcessor[] = [
     purpose: "Account verification, invitations, billing receipts, and operational notifications",
     location: "United States / EU (provider-dependent)",
     optional: false,
+  },
+  {
+    id: "google-apple-signin",
+    name: "Google Sign-In & Sign in with Apple",
+    category: "Authentication",
+    purpose: "Optional federated sign-in identity verification when configured by the operator and chosen by the collector",
+    location: "United States / global",
+    optional: true,
   },
   {
     id: "google-gemini",
@@ -125,6 +135,8 @@ export interface ShowcaseTab {
   summary: string;
   steps: string[];
   metrics: { label: string; value: string }[];
+  screenshotSrc: string;
+  screenshotAlt: string;
 }
 
 export interface PricingTier {
@@ -349,6 +361,8 @@ export const SHOWCASE_TABS: ShowcaseTab[] = [
       { label: "Grading Services", value: `${GRADING_SERVICES_COUNT} Numismatic + Card` },
       { label: "Bulk Workflow", value: "Fast Bulk Pairing" },
     ],
+    screenshotSrc: "/help/web-scan.png",
+    screenshotAlt: "Demo vault screenshot showing Stacker Stash guided camera capture and AI scan results",
   },
   {
     id: "valuation",
@@ -366,6 +380,8 @@ export const SHOWCASE_TABS: ShowcaseTab[] = [
       { label: "Goldback Support", value: "1/4 to 100 24K" },
       { label: "Manual Control", value: "Per-Item Value Locks" },
     ],
+    screenshotSrc: "/help/appraisals.png",
+    screenshotAlt: "Demo vault screenshot showing precious metal melt floors and multi-source appraisal valuation",
   },
   {
     id: "vaults",
@@ -383,6 +399,8 @@ export const SHOWCASE_TABS: ShowcaseTab[] = [
       { label: "Key Storage", value: "Fernet Encrypted BYOK" },
       { label: "Platforms", value: "iOS + Android + Web PWA" },
     ],
+    screenshotSrc: "/help/share-vault.png",
+    screenshotAlt: "Demo vault screenshot showing multi-vault workspace switching and role-based access control",
   },
 ];
 

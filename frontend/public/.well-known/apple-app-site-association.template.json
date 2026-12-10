@@ -1,0 +1,14 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "${APPLE_TEAM_ID}.com.stackerstash.mobile",
+        "paths": ["/invite/*", "/items/*"]
+      }
+    ]
+  },
+  "webcredentials": {
+    "apps": ["${APPLE_TEAM_ID}.com.stackerstash.mobile"]
+  }
+}

@@ -13,7 +13,7 @@ from django.conf import settings
 from apps.accounts.email import send_email
 from config.safe_http import SSRFBlockedError, create_safe_httpx_client, validate_and_resolve_host
 
-from .models import AlertDeliveryLog, AlertRule, PushSubscription
+from .models import AlertDeliveryLog, AlertRule, DevicePushToken, PushSubscription
 
 logger = logging.getLogger(__name__)
 
@@ -173,6 +173,59 @@ def dispatch_webhook(rule: AlertRule, value: Decimal, message: dict[str, str]) -
     except Exception as exc:
         logger.warning("Alert webhook dispatch failed for rule %s: %s", rule.id, exc)
         return _log(rule, "WEBHOOK", "FAILED", f"Delivery error: {exc}", value)
+
+
+EXPO_PUSH_URL = "https://exp.host/--/api/v2/push/send"
+
+
+def send_expo_push_for_user(
+    user_id,
+    title: str,
+    body: str,
+    data: dict[str, Any] | None = None,
+) -> int:
+    """Fan out a native push notification to all enabled Expo push tokens for `user_id`."""
+    import httpx
+
+    tokens = list(DevicePushToken.objects.filter(user_id=user_id, enabled=True))
+    if not tokens:
+        return 0
+    messages = [
+        {
+            "to": t.token,
+            "sound": "default",
+            "title": title,
+            "body": body,
+            "data": data or {},
+        }
+        for t in tokens
+    ]
+    try:
+        resp = httpx.post(
+            EXPO_PUSH_URL,
+            json=messages,
+            headers={"Accept": "application/json", "Content-Type": "application/json"},
+            timeout=10.0,
+        )
+        if resp.status_code >= 400:
+            logger.warning("Expo push HTTP %s for user %s", resp.status_code, user_id)
+            return 0
+        payload = resp.json()
+        tickets = payload.get("data", []) if isinstance(payload, dict) else []
+        sent = 0
+        for tok, ticket in zip(tokens, tickets, strict=False):
+            if isinstance(ticket, dict) and ticket.get("status") == "ok":
+                sent += 1
+            elif (
+                isinstance(ticket, dict)
+                and isinstance(ticket.get("details"), dict)
+                and ticket["details"].get("error") == "DeviceNotRegistered"
+            ):
+                tok.delete()
+        return sent if tickets else len(tokens)
+    except Exception as exc:
+        logger.warning("Expo push delivery failed for user %s: %s", user_id, exc)
+        return 0
 
 
 DISPATCHERS = {

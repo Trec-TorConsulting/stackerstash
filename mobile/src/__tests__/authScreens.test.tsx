@@ -56,8 +56,14 @@ describe('LoginScreen', () => {
 describe('RegisterScreen', () => {
   beforeEach(() => jest.clearAllMocks());
 
-  it('requires email and password', async () => {
+  it('requires legal acceptance, email, and password', async () => {
     await render(<RegisterScreen navigation={{ navigate: jest.fn() }} />);
+    const checkbox = screen.getByTestId('legal-accept-checkbox');
+    expect(checkbox.props.accessibilityState.checked).toBe(false);
+    expect(screen.getByLabelText('Create free vault').props.accessibilityState.disabled).toBe(true);
+
+    await fireEvent.press(checkbox);
+    expect(checkbox.props.accessibilityState.checked).toBe(true);
     await fireEvent.press(screen.getByLabelText('Create free vault'));
     expect(screen.getByTestId('auth-error')).toHaveTextContent('Email and password are required.');
   });
@@ -65,20 +71,22 @@ describe('RegisterScreen', () => {
   it('registers with an optional display name (trimmed, or undefined when blank)', async () => {
     mockRegister.mockResolvedValue(undefined);
     await render(<RegisterScreen navigation={{ navigate: jest.fn() }} />);
+    await fireEvent.press(screen.getByTestId('legal-accept-checkbox'));
     await fireEvent.changeText(screen.getByLabelText('Email address'), ' c@d.com ');
     await fireEvent.changeText(screen.getByLabelText('Password'), 'pw');
     await fireEvent.press(screen.getByLabelText('Create free vault'));
-    await waitFor(() => expect(mockRegister).toHaveBeenCalledWith('c@d.com', 'pw', undefined));
+    await waitFor(() => expect(mockRegister).toHaveBeenCalledWith('c@d.com', 'pw', undefined, true));
 
     await fireEvent.changeText(screen.getByLabelText('Display name (optional)'), '  Coin Fan ');
     await fireEvent.press(screen.getByLabelText('Create free vault'));
-    await waitFor(() => expect(mockRegister).toHaveBeenLastCalledWith('c@d.com', 'pw', 'Coin Fan'));
+    await waitFor(() => expect(mockRegister).toHaveBeenLastCalledWith('c@d.com', 'pw', 'Coin Fan', true));
   });
 
   it('shows registration failures and links back to sign in', async () => {
     const navigate = jest.fn();
     mockRegister.mockRejectedValueOnce(new Error('Email taken'));
     await render(<RegisterScreen navigation={{ navigate }} />);
+    await fireEvent.press(screen.getByTestId('legal-accept-checkbox'));
     await fireEvent.changeText(screen.getByLabelText('Email address'), 'c@d.com');
     await fireEvent.changeText(screen.getByLabelText('Password'), 'pw');
     await fireEvent.press(screen.getByLabelText('Create free vault'));

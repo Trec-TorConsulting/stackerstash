@@ -811,6 +811,30 @@ def get_item_presets(request):
     return ITEM_PRESETS
 
 
+@catalog_router.post("/items/samples", response={201: dict})
+def create_sample_items(request):
+    require_editor(request)
+    from .samples import insert_sample_items
+
+    created = insert_sample_items(request.workspace)
+    return Status(
+        201,
+        {
+            "created_count": len(created),
+            "item_ids": [str(item.id) for item in created],
+        },
+    )
+
+
+@catalog_router.delete("/items/samples")
+def remove_sample_items(request):
+    require_editor(request)
+    from .samples import delete_sample_items
+
+    deleted_count = delete_sample_items(request.workspace)
+    return {"deleted_count": deleted_count}
+
+
 class TaxonomyNodeOut(Schema):
     id: str
     name: str

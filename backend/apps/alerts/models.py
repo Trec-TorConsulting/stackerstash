@@ -84,6 +84,30 @@ class PushSubscription(models.Model):
         return f"PushSubscription({self.user_id})"
 
 
+class DevicePushToken(models.Model):
+    """Native Expo push notification token owned by a signed-in user."""
+
+    class Platform(models.TextChoices):
+        IOS = "ios", "iOS"
+        ANDROID = "android", "Android"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="device_push_tokens"
+    )
+    token = models.CharField(max_length=255, unique=True)
+    platform = models.CharField(max_length=16, choices=Platform.choices, default=Platform.IOS)
+    enabled = models.BooleanField(default=True, db_index=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self) -> str:
+        return f"DevicePushToken({self.platform}, {self.user_id})"
+
+
 class AlertDeliveryLog(models.Model):
     """Audit record of each alert delivery attempt."""
 

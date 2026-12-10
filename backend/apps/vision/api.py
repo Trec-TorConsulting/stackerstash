@@ -79,10 +79,19 @@ def identify_item_from_photos(
             raise HttpError(400, "Each uploaded image must be non-empty and at most 10 MB.")
         content_type = _infer_image_mime(raw_bytes, getattr(f, "content_type", None))
         image_tuples.append((raw_bytes, content_type))
-    return identify_images(
-        image_tuples,
-        request.workspace,
-        barcode_hint=cleaned_barcode,
-        intake_mode=intake_mode,
-        identify_mode=identify_mode,
-    )
+    from config.metrics import record_vision_outcome
+
+    try:
+        result = identify_images(
+            image_tuples,
+            request.workspace,
+            barcode_hint=cleaned_barcode,
+            intake_mode=intake_mode,
+            identify_mode=identify_mode,
+        )
+    except Exception:
+        record_vision_outcome("error")
+        raise
+    outcome = "identified" if result.get("provider") else "fallback"
+    record_vision_outcome(outcome)
+    return result

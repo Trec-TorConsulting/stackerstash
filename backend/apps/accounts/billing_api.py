@@ -510,6 +510,9 @@ def create_checkout_session(request, payload: CheckoutIn):
         diff={"tier": tier, "billing_interval": interval},
         request=request,
     )
+    if request.user.pending_checkout_tier:
+        request.user.pending_checkout_tier = ""
+        request.user.save(update_fields=["pending_checkout_tier"])
     return CheckoutSessionOut(url=str(session["url"]), session_id=str(session["id"]))
 
 

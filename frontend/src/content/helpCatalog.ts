@@ -96,13 +96,13 @@ export const HELP_ARTICLES: HelpArticle[] = [
   {
     slug: "presets",
     title: "Add an item from a preset",
-    summary: "Start from a coin-type preset instead of a blank form.",
+    summary: "Start from a one-tap stacker preset, first-run checklist, or Junk Silver calculator.",
     group: "Collection",
-    headings: ["Presets"],
+    headings: ["Presets", "First-run checklist", "Theme"],
     steps: [
-      "On the Dashboard, open Junk Silver.",
-      "Pick a coin type, such as US 90% circulated, and a face value.",
-      "Choose Pre-fill intake form. Weight and metal fill in. A 1 oz American Silver Eagle can be named and saved from that same form.",
+      "On an empty Dashboard, use the first-run checklist to add an item, import a CSV, add an optional vision key, or load the 5-item sample set.",
+      "On Scan / Add, pick a one-tap preset such as 1 oz American Silver Eagle, 1 oz Canadian Silver Maple, 10 oz Silver Bar, $10 Face 90% Constitutional Silver, 1/10 oz Gold Eagle, or 1 Goldback.",
+      "Weight, metal, and purity prefill automatically — review and save when ready. You can also switch between Light, Dark, and System appearance in Settings.",
     ],
     image: "/help/presets.png",
     alt: "Junk Silver calculator with a coin-type preset and pre-fill intake",

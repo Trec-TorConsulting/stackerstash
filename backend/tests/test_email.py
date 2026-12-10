@@ -126,6 +126,8 @@ def test_register_forgot_and_invite_call_resend(api_client, user_a, settings):
                     "email": "newmail@example.com",
                     "password": "StrongPass123!",
                     "display_name": "New",
+                    "terms_accepted": True,
+                    "privacy_accepted": True,
                 }
             ),
             content_type="application/json",

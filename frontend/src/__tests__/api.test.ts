@@ -77,8 +77,9 @@ describe("api helpers and client methods", () => {
       .mockResolvedValueOnce(new Response(null, { status: 204 }))
       // 3. Blob response
       .mockResolvedValueOnce(new Response(new Blob(["csv"]), { status: 200 }))
-      // 4. 401 Unauthorized clears token & falls back when JSON fails
+      // 4. 401 Unauthorized attempts cookie refresh, fails, clears token & falls back when JSON fails
       .mockResolvedValueOnce(new Response("bad gateway", { status: 401 }))
+      .mockResolvedValueOnce(new Response("no cookie", { status: 401 }))
       // 5. 402 JSON error populates ApiError metadata
       .mockResolvedValueOnce(
         new Response(
@@ -121,8 +122,18 @@ describe("api helpers and client methods", () => {
 
     const dummyFile = new File([new Uint8Array([1, 2, 3])], "coin.jpg", { type: "image/jpeg" });
 
-    await api.register({ email: "a@b.com", password: "Password123!" });
+    await api.register({
+      email: "a@b.com",
+      password: "Password123!",
+      terms_accepted: true,
+      privacy_accepted: true,
+    });
     await api.login({ email: "a@b.com", password: "Password123!" });
+    await api.refresh();
+    await api.logout();
+    await api.logoutAll();
+    await api.getSessions();
+    await api.revokeSession("s1");
     await api.me();
     await api.getWorkspaces();
     await api.createWorkspace({ name: "Main" });
@@ -213,7 +224,7 @@ describe("api helpers and client methods", () => {
     await api.convertImageToJpeg(dummyFile);
     await api.convertImageToJpeg(new Blob(["raw"]), "raw.heic");
 
-    expect(fetchMock).toHaveBeenCalledTimes(79);
+    expect(fetchMock).toHaveBeenCalledTimes(84);
   });
 });
 

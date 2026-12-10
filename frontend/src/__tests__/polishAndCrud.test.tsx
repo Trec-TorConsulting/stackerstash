@@ -103,12 +103,23 @@ describe("Enterprise Polish & Full CRUD", () => {
     expect(pwInput.type).toBe("text");
 
     fireEvent.click(screen.getByRole("button", { name: "Create Vault" }));
+    const submitBtn = screen.getByRole("button", { name: "Create Account" });
+    const legalCheckbox = screen.getByLabelText(/I agree to the/i) as HTMLInputElement;
+    expect(legalCheckbox.checked).toBe(false);
+    expect(submitBtn).toBeDisabled();
+    expect(screen.getByRole("link", { name: "Terms of Service" })).toHaveAttribute("href", "/terms");
+    expect(screen.getByRole("link", { name: "Privacy Policy" })).toHaveAttribute("href", "/privacy");
+
+    fireEvent.click(legalCheckbox);
+    expect(legalCheckbox.checked).toBe(true);
+    expect(submitBtn).not.toBeDisabled();
+
     fireEvent.change(screen.getByLabelText(/Email/i), { target: { value: "new@example.com" } });
     fireEvent.change(pwInput, { target: { value: "StrongPass123!" } });
     fireEvent.change(screen.getByLabelText(/Confirm Password/i), {
       target: { value: "DifferentPass!" },
     });
-    fireEvent.click(screen.getByRole("button", { name: "Create Account" }));
+    fireEvent.click(submitBtn);
 
     expect(screen.getByText("Passwords do not match.")).toBeInTheDocument();
     expect(regSpy).not.toHaveBeenCalled();

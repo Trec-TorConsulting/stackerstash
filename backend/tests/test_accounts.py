@@ -15,6 +15,8 @@ def test_register_login_and_me(api_client):
             "email": "stacker@example.com",
             "password": "Password123!",
             "display_name": "Stacker",
+            "terms_accepted": True,
+            "privacy_accepted": True,
         }),
         content_type="application/json",
     )
@@ -291,7 +293,12 @@ def test_self_service_account_crud_and_deletion_cleanup(api_client, user_a, djan
 
     common_reg = api_client.post(
         "/api/v1/auth/register",
-        data=json.dumps({"email": "commonpw@example.com", "password": "password123"}),
+        data=json.dumps({
+            "email": "commonpw@example.com",
+            "password": "password123",
+            "terms_accepted": True,
+            "privacy_accepted": True,
+        }),
         content_type="application/json",
     )
     assert common_reg.status_code == 400
@@ -299,7 +306,12 @@ def test_self_service_account_crud_and_deletion_cleanup(api_client, user_a, djan
 
     numeric_reg = api_client.post(
         "/api/v1/auth/register",
-        data=json.dumps({"email": "numpw@example.com", "password": "123456789"}),
+        data=json.dumps({
+            "email": "numpw@example.com",
+            "password": "123456789",
+            "terms_accepted": True,
+            "privacy_accepted": True,
+        }),
         content_type="application/json",
     )
     assert numeric_reg.status_code == 400
@@ -619,7 +631,12 @@ def test_accounts_error_and_edge_branches(api_client):
     assert (
         api_client.post(
             "/api/v1/auth/register",
-            data=json.dumps({"email": "invalid-email", "password": "Password123!"}),
+            data=json.dumps({
+                "email": "invalid-email",
+                "password": "Password123!",
+                "terms_accepted": True,
+                "privacy_accepted": True,
+            }),
             content_type="application/json",
         ).status_code
         == 400
@@ -627,14 +644,24 @@ def test_accounts_error_and_edge_branches(api_client):
     assert (
         api_client.post(
             "/api/v1/auth/register",
-            data=json.dumps({"email": "dup@example.com", "password": "Password123!"}),
+            data=json.dumps({
+                "email": "dup@example.com",
+                "password": "Password123!",
+                "terms_accepted": True,
+                "privacy_accepted": True,
+            }),
             content_type="application/json",
         ).status_code
         == 201
     )
     dup_resp = api_client.post(
         "/api/v1/auth/register",
-        data=json.dumps({"email": "dup@example.com", "password": "Password123!"}),
+        data=json.dumps({
+            "email": "dup@example.com",
+            "password": "Password123!",
+            "terms_accepted": True,
+            "privacy_accepted": True,
+        }),
         content_type="application/json",
     )
     assert dup_resp.status_code == 201
@@ -948,7 +975,12 @@ def test_auth_hardening_mfa_refresh_reset_and_rate_limits(api_client, settings):
     # 2. Register unverified -> blocked from /invites/pending -> verify email -> allowed
     reg = api_client.post(
         "/api/v1/auth/register",
-        data=json.dumps({"email": "verifyme@example.com", "password": "Password123!"}),
+        data=json.dumps({
+            "email": "verifyme@example.com",
+            "password": "Password123!",
+            "terms_accepted": True,
+            "privacy_accepted": True,
+        }),
         content_type="application/json",
     )
     assert reg.status_code == 201
@@ -1102,5 +1134,324 @@ def test_auth_hardening_mfa_refresh_reset_and_rate_limits(api_client, settings):
         )
         assert throttled.status_code == 429
         assert throttled["Retry-After"] == "45"
+
+
+@pytest.mark.django_db
+def test_harden_production_sessions_cookies_sessions_legal_and_defaults(api_client, monkeypatch):
+    import importlib
+    import re
+    import time
+    import uuid
+    from datetime import timedelta
+    from pathlib import Path
+
+    from django.conf import settings as django_settings
+    from django.test import override_settings
+    from django.utils import timezone
+
+    from apps.accounts.api import _truncate_ip
+    from apps.accounts.auth import decode_access_token
+    from apps.accounts.legal import POLICY_VERSION
+    from apps.accounts.models import User, UserSession
+    from apps.accounts.totp import _totp_at, hash_token
+
+    # 1. Legal policy version in Python matches frontend LEGAL_POLICY_VERSION
+    catalog_path = Path(django_settings.BASE_DIR).parent / "frontend" / "src" / "data" / "marketingCatalog.ts"
+    catalog_text = catalog_path.read_text(encoding="utf-8")
+    match = re.search(r'export const LEGAL_POLICY_VERSION\s*=\s*"([^"]+)"', catalog_text)
+    assert match is not None
+    assert match.group(1) == POLICY_VERSION
+
+    # 2. Settings defaults: 900s access TTL & MFA_ENABLED defaults on when DEBUG=false, off when DEBUG=true
+    import config.settings as cfg_mod
+
+    monkeypatch.delenv("JWT_ACCESS_TTL_SECONDS", raising=False)
+    monkeypatch.delenv("MFA_ENABLED", raising=False)
+    monkeypatch.delenv("ADMIN_REQUIRE_MFA", raising=False)
+    monkeypatch.setenv("DJANGO_DEBUG", "true")
+    importlib.reload(cfg_mod)
+    assert cfg_mod.JWT_ACCESS_TTL_SECONDS == 900
+    assert cfg_mod.MFA_ENABLED is False
+
+    from cryptography.fernet import Fernet
+
+    monkeypatch.setenv("DJANGO_DEBUG", "false")
+    monkeypatch.setenv("DJANGO_SECRET_KEY", "x" * 64)
+    monkeypatch.setenv("FIELD_ENCRYPTION_KEY", Fernet.generate_key().decode())
+    monkeypatch.setenv("DJANGO_ALLOWED_HOSTS", "stackerstash.com")
+    monkeypatch.setenv("DATABASE_URL", "postgres://u:p@localhost:5432/stackerstash")
+    monkeypatch.setenv("REDIS_URL", "redis://localhost:6379/0")
+    importlib.reload(cfg_mod)
+    assert cfg_mod.JWT_ACCESS_TTL_SECONDS == 900
+    assert cfg_mod.MFA_ENABLED is True
+    assert cfg_mod.ADMIN_REQUIRE_MFA is True
+
+    monkeypatch.setenv("MFA_ENABLED", "false")
+    monkeypatch.setenv("JWT_ACCESS_TTL_SECONDS", "1200")
+    importlib.reload(cfg_mod)
+    assert cfg_mod.MFA_ENABLED is False
+    assert cfg_mod.JWT_ACCESS_TTL_SECONDS == 1200
+
+    # Restore debug settings module state
+    monkeypatch.delenv("MFA_ENABLED", raising=False)
+    monkeypatch.delenv("JWT_ACCESS_TTL_SECONDS", raising=False)
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    monkeypatch.delenv("REDIS_URL", raising=False)
+    monkeypatch.setenv("DJANGO_DEBUG", "true")
+    importlib.reload(cfg_mod)
+
+    # 3. IP truncation helper covers empty, IPv4, IPv6, and fallback
+    assert _truncate_ip("") == ""
+    assert _truncate_ip("203.0.113.42") == "203.0.113.x"
+    assert _truncate_ip("2001:db8:85a3::8a2e:370:7334") == "2001:db8:85a3::"
+    assert _truncate_ip("::") == "::"
+    assert _truncate_ip("1.2.3") == "1.2.3"
+    assert _truncate_ip("custom-host-name") == "custom-host-name"
+
+    # 4. Legal acceptance required on register
+    rej_missing = api_client.post(
+        "/api/v1/auth/register",
+        data=json.dumps({"email": "legal@example.com", "password": "StrongPassword123!"}),
+        content_type="application/json",
+    )
+    assert rej_missing.status_code == 400
+    assert not User.objects.filter(email="legal@example.com").exists()
+
+    rej_half = api_client.post(
+        "/api/v1/auth/register",
+        data=json.dumps({
+            "email": "legal@example.com",
+            "password": "StrongPassword123!",
+            "terms_accepted": True,
+            "privacy_accepted": False,
+        }),
+        content_type="application/json",
+    )
+    assert rej_half.status_code == 400
+
+    # 5. Web register sets HTTP-only cookie and omits refresh_token from JSON
+    web_reg = api_client.post(
+        "/api/v1/auth/register",
+        data=json.dumps({
+            "email": "webuser@example.com",
+            "password": "StrongPassword123!",
+            "display_name": "Web User",
+            "terms_accepted": True,
+            "privacy_accepted": True,
+        }),
+        content_type="application/json",
+        HTTP_X_STACKER_CLIENT="web",
+        HTTP_USER_AGENT="Mozilla/5.0 TestBrowser",
+    )
+    assert web_reg.status_code == 201
+    web_reg_body = web_reg.json()
+    assert "refresh_token" not in web_reg_body
+    assert "stackerstash_refresh" in web_reg.cookies
+    cookie = web_reg.cookies["stackerstash_refresh"]
+    assert cookie["httponly"] is True
+    assert cookie["samesite"] == "Strict"
+    assert cookie["path"] == "/api/v1/auth"
+    u = User.objects.get(email="webuser@example.com")
+    assert u.accepted_policy_version == POLICY_VERSION
+    assert u.terms_accepted_at is not None
+    assert u.privacy_accepted_at is not None
+
+    # Access token has sid claim matching session and 900s lifetime
+    decoded = decode_access_token(web_reg_body["access_token"])
+    assert decoded is not None
+    assert decoded["exp"] - decoded["iat"] == 900
+    assert decoded.get("sid")
+
+    # 6. Cookie refresh requires valid Origin/Referer
+    bad_origin = api_client.post(
+        "/api/v1/auth/refresh",
+        data=json.dumps({}),
+        content_type="application/json",
+        HTTP_X_STACKER_CLIENT="web",
+        HTTP_ORIGIN="https://evil.example.com",
+    )
+    assert bad_origin.status_code == 403
+
+    missing_origin = api_client.post(
+        "/api/v1/auth/refresh",
+        data=json.dumps({}),
+        content_type="application/json",
+        HTTP_X_STACKER_CLIENT="web",
+    )
+    assert missing_origin.status_code == 403
+
+    # Valid Origin rotates cookie and omits refresh_token
+    with override_settings(APP_BASE_URL="https://stackerstash.com", DEBUG=False):
+        ok_refresh = api_client.post(
+            "/api/v1/auth/refresh",
+            data=json.dumps({}),
+            content_type="application/json",
+            HTTP_X_STACKER_CLIENT="web",
+            HTTP_ORIGIN="https://stackerstash.com",
+        )
+        assert ok_refresh.status_code == 200
+        assert "refresh_token" not in ok_refresh.json()
+        assert ok_refresh.cookies["stackerstash_refresh"]["secure"] is True
+
+    # Refresh with neither body nor cookie returns 401
+    api_client.cookies.clear()
+    no_tok = api_client.post(
+        "/api/v1/auth/refresh",
+        data=json.dumps({}),
+        content_type="application/json",
+    )
+    assert no_tok.status_code == 401
+
+    # 7. Native login receives refresh_token in JSON; web login sets cookie and omits JSON refresh_token
+    native_login = api_client.post(
+        "/api/v1/auth/login",
+        data=json.dumps({"email": "webuser@example.com", "password": "StrongPassword123!"}),
+        content_type="application/json",
+        HTTP_USER_AGENT="StackerStash-iOS/1.0",
+    )
+    assert native_login.status_code == 200
+    assert native_login.json()["refresh_token"]
+    native_tok = native_login.json()["access_token"]
+
+    web_login = api_client.post(
+        "/api/v1/auth/login",
+        data=json.dumps({"email": "webuser@example.com", "password": "StrongPassword123!"}),
+        content_type="application/json",
+        HTTP_X_STACKER_CLIENT="web",
+        HTTP_USER_AGENT="Mozilla/5.0 WebSession",
+    )
+    assert web_login.status_code == 200
+    assert "refresh_token" not in web_login.json()
+    web_tok = web_login.json()["access_token"]
+    web_hdr = {"HTTP_AUTHORIZATION": f"Bearer {web_tok}", "HTTP_X_STACKER_CLIENT": "web"}
+
+    # 8. GET /api/v1/auth/sessions lists only this user's active sessions, marks current, no token hashes
+    sessions_resp = api_client.get("/api/v1/auth/sessions", **web_hdr)
+    assert sessions_resp.status_code == 200
+    sessions = sessions_resp.json()
+    assert len(sessions) >= 2
+    assert sum(1 for s in sessions if s["is_current"]) == 1
+    assert all("token_hash" not in s and "refresh_token" not in s for s in sessions)
+
+    other_session = next(s for s in sessions if not s["is_current"])
+    current_session = next(s for s in sessions if s["is_current"])
+
+    # 404 on unknown session id
+    assert api_client.delete(f"/api/v1/auth/sessions/{uuid.uuid4()}", **web_hdr).status_code == 404
+
+    # Revoke other session keeps current valid
+    rev_other = api_client.delete(f"/api/v1/auth/sessions/{other_session['id']}", **web_hdr)
+    assert rev_other.status_code == 200
+    assert rev_other.json()["is_current"] is False
+    assert api_client.get("/api/v1/auth/me", **web_hdr).status_code == 200
+
+    # Revoke current session clears cookie and returns is_current=True
+    rev_cur = api_client.delete(f"/api/v1/auth/sessions/{current_session['id']}", **web_hdr)
+    assert rev_cur.status_code == 200
+    assert rev_cur.json()["is_current"] is True
+    assert rev_cur.cookies["stackerstash_refresh"]["max-age"] == 0
+
+    # 9. Cookie reuse & expired cookie clear cookie
+    stale_raw = "stale-cookie-token-xyz"
+    UserSession.objects.create(
+        user=u,
+        token_hash=hash_token(stale_raw),
+        expires_at=timezone.now() - timedelta(minutes=5),
+    )
+    api_client.cookies["stackerstash_refresh"] = stale_raw
+    exp_resp = api_client.post(
+        "/api/v1/auth/refresh",
+        data=json.dumps({}),
+        content_type="application/json",
+        HTTP_X_STACKER_CLIENT="web",
+        HTTP_ORIGIN="http://localhost:5173",
+    )
+    assert exp_resp.status_code == 401
+    assert exp_resp.cookies["stackerstash_refresh"]["max-age"] == 0
+
+    reused_raw = "reused-cookie-token-xyz"
+    UserSession.objects.create(
+        user=u,
+        token_hash=hash_token(reused_raw),
+        expires_at=timezone.now() + timedelta(days=5),
+        revoked_at=timezone.now() - timedelta(minutes=1),
+    )
+    api_client.cookies["stackerstash_refresh"] = reused_raw
+    reuse_resp = api_client.post(
+        "/api/v1/auth/refresh",
+        data=json.dumps({}),
+        content_type="application/json",
+        HTTP_X_STACKER_CLIENT="web",
+        HTTP_ORIGIN="http://localhost:5173",
+    )
+    assert reuse_resp.status_code == 401
+    assert reuse_resp.cookies["stackerstash_refresh"]["max-age"] == 0
+
+    # 10. Web change-password, mfa/enable, mfa/verify, logout, logout-all set/clear cookie
+    wl2 = api_client.post(
+        "/api/v1/auth/login",
+        data=json.dumps({"email": "webuser@example.com", "password": "StrongPassword123!"}),
+        content_type="application/json",
+        HTTP_X_STACKER_CLIENT="web",
+    )
+    w2_hdr = {"HTTP_AUTHORIZATION": f"Bearer {wl2.json()['access_token']}", "HTTP_X_STACKER_CLIENT": "web"}
+    cp_resp = api_client.post(
+        "/api/v1/auth/change-password",
+        data=json.dumps({"current_password": "StrongPassword123!", "new_password": "StrongPassword456!"}),
+        content_type="application/json",
+        **w2_hdr,
+    )
+    assert cp_resp.status_code == 200
+    assert "refresh_token" not in cp_resp.json()
+    assert "stackerstash_refresh" in cp_resp.cookies
+    w3_hdr = {"HTTP_AUTHORIZATION": f"Bearer {cp_resp.json()['access_token']}", "HTTP_X_STACKER_CLIENT": "web"}
+
+    with override_settings(MFA_ENABLED=True):
+        setup = api_client.post("/api/v1/auth/mfa/setup", **w3_hdr)
+        secret = setup.json()["secret"]
+        en = api_client.post(
+            "/api/v1/auth/mfa/enable",
+            data=json.dumps({"code": _totp_at(secret, int(time.time()) // 30)}),
+            content_type="application/json",
+            **w3_hdr,
+        )
+        assert en.status_code == 200
+        assert "refresh_token" not in en.json()
+        assert "stackerstash_refresh" in en.cookies
+
+        mfa_l = api_client.post(
+            "/api/v1/auth/login",
+            data=json.dumps({"email": "webuser@example.com", "password": "StrongPassword456!"}),
+            content_type="application/json",
+            HTTP_X_STACKER_CLIENT="web",
+        )
+        mfa_v = api_client.post(
+            "/api/v1/auth/mfa/verify",
+            data=json.dumps({
+                "mfa_token": mfa_l.json()["mfa_token"],
+                "code": _totp_at(secret, int(time.time()) // 30),
+            }),
+            content_type="application/json",
+            HTTP_X_STACKER_CLIENT="web",
+        )
+        assert mfa_v.status_code == 200
+        assert "refresh_token" not in mfa_v.json()
+        assert "stackerstash_refresh" in mfa_v.cookies
+        w4_hdr = {"HTTP_AUTHORIZATION": f"Bearer {mfa_v.json()['access_token']}", "HTTP_X_STACKER_CLIENT": "web"}
+
+    lo = api_client.post(
+        "/api/v1/auth/logout",
+        data=json.dumps({}),
+        content_type="application/json",
+        **w4_hdr,
+    )
+    assert lo.status_code == 200
+    assert lo.cookies["stackerstash_refresh"]["max-age"] == 0
+
+    loa = api_client.post("/api/v1/auth/logout-all", **w4_hdr)
+    assert loa.status_code == 200
+    assert loa.cookies["stackerstash_refresh"]["max-age"] == 0
+    assert native_tok  # native token was minted earlier
+
 
 

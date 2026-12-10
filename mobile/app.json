@@ -11,6 +11,10 @@
       "deploymentTarget": "17.0",
       "supportsTablet": true,
       "bundleIdentifier": "com.stackerstash.mobile",
+      "associatedDomains": [
+        "applinks:stackerstash.com",
+        "webcredentials:stackerstash.com"
+      ],
       "config": {
         "usesNonExemptEncryption": false
       },
@@ -66,6 +70,17 @@
     "android": {
       "package": "com.stackerstash.mobile",
       "allowBackup": false,
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            { "scheme": "https", "host": "stackerstash.com", "pathPrefix": "/invite/" },
+            { "scheme": "https", "host": "stackerstash.com", "pathPrefix": "/items/" }
+          ],
+          "category": ["BROWSABLE", "DEFAULT"]
+        }
+      ],
       "adaptiveIcon": {
         "backgroundColor": "#0F172A",
         "foregroundImage": "./assets/android-icon-foreground.png",

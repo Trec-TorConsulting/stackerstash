@@ -1,12 +1,15 @@
+import time
+
 from django.conf import settings
 from django.http import HttpResponseNotFound
 from ninja import NinjaAPI
 
 from apps.accounts.admin_api import admin_router
-from apps.accounts.api import auth_router, settings_router
+from apps.accounts.api import auth_router, feedback_router, settings_router
 from apps.accounts.auth import RateLimitExceeded
 from apps.accounts.billing_api import BILLING_RAIL_CONFLICT, BillingRailConflict, billing_router
 from apps.accounts.models import PlanLimitExceeded
+from apps.accounts.social_webauthn import social_webauthn_router
 from apps.alerts.api import alerts_router
 from apps.catalog.api import catalog_router
 from apps.catalog.holds import HOLD_PERIOD_ACTIVE, HoldPeriodActive
@@ -24,6 +27,9 @@ from apps.syndication.api import syndication_router
 from apps.tax.api import tax_router
 from apps.valuation.api import analytics_router, valuation_router
 from apps.vision.api import vision_router
+from config.metrics import record_http_request
+from config.public_status import public_status_router
+from config.public_tools import public_tools_router
 
 
 def api_security_headers_middleware(get_response):
@@ -50,7 +56,10 @@ def api_security_headers_middleware(get_response):
             "/api/v1/openapi.json",
         }:
             return HttpResponseNotFound("Not Found")
+        started = time.monotonic()
         response = get_response(request)
+        if request.path.startswith("/api/"):
+            record_http_request(response.status_code, time.monotonic() - started)
         response.setdefault("X-Content-Type-Options", "nosniff")
         response.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
         response.setdefault("X-Frame-Options", "DENY")
@@ -58,7 +67,8 @@ def api_security_headers_middleware(get_response):
         if request.path.startswith("/api/v1/public/"):
             response["X-Robots-Tag"] = "noindex, nofollow"
         if request.path.startswith("/api/"):
-            response["Cache-Control"] = "no-store"
+            if request.path != "/api/v1/public/spots":
+                response["Cache-Control"] = "no-store"
             if settings.DEBUG and request.path.rstrip("/") == "/api/v1/docs":
                 pass
             else:
@@ -132,6 +142,8 @@ def handle_billing_rail_conflict(request, exc: BillingRailConflict):
 
 
 api.add_router("/auth", auth_router)
+api.add_router("/auth", social_webauthn_router)
+api.add_router("/feedback", feedback_router)
 api.add_router("/admin", admin_router)
 api.add_router("/billing", billing_router)
 api.add_router("/settings", settings_router)
@@ -142,6 +154,8 @@ api.add_router("/alerts", alerts_router)
 api.add_router("/vision", vision_router)
 api.add_router("/public", public_showcase_router)
 api.add_router("/public", public_items_router)
+api.add_router("/public", public_status_router)
+api.add_router("/public", public_tools_router)
 api.add_router("/developer", developer_router)
 api.add_router("/integrations", integrations_router)
 api.add_router("/tax", tax_router)

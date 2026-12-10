@@ -206,3 +206,119 @@ The system SHALL record an append-only `AuditLog` database entry and structured 
 #### Scenario: Admin mutation and member role change recorded in AuditLog
 - **WHEN** an operator updates a user or dedicated instance, or a vault owner changes a member role or BYOK credential
 - **THEN** an immutable `AuditLog` row (actor, action, target, diff, client IP, correlation ID, UTC timestamp) is persisted atomically with the mutation
+
+### Requirement: Access token default is fifteen minutes
+The unset default for `JWT_ACCESS_TTL_SECONDS` SHALL be `900` seconds. The default SHALL NOT be `24 * 86400` or any other multi-day access lifetime. An operator MAY set a longer lifetime only by explicitly configuring `JWT_ACCESS_TTL_SECONDS`. Refresh sessions remain rotating, hashed, and single-use with the existing 30-day refresh lifetime.
+
+#### Scenario: Process starts without an access-token override
+- **WHEN** the backend starts with `JWT_ACCESS_TTL_SECONDS` unset
+- **THEN** newly issued access tokens expire 900 seconds after issue
+
+#### Scenario: Explicit override is honored
+- **WHEN** an operator sets `JWT_ACCESS_TTL_SECONDS` to a positive integer
+- **THEN** newly issued access tokens use that lifetime and the code default is not applied
+
+### Requirement: Web refresh token is an HTTP-only cookie
+The web app SHALL keep the access token in memory and the refresh token in an HTTP-only `SameSite=Strict` cookie named `stackerstash_refresh` (`Secure` when debug is off). It SHALL NOT write either token to web storage. Native clients SHALL still receive `refresh_token` in JSON and store it in the platform secure store. Cookie refresh SHALL NOT echo the cookie in JSON.
+
+#### Scenario: Browser login does not persist the refresh token in web storage
+- **WHEN** a user signs in from the web app
+- **THEN** the response sets `stackerstash_refresh` as an HTTP-only cookie, the JSON body omits `refresh_token`, and neither token is written to `localStorage` or `sessionStorage`
+
+#### Scenario: Browser reload refreshes from the cookie
+- **WHEN** a signed-in web user reloads the app and the refresh cookie is still valid
+- **THEN** the app calls `POST /api/v1/auth/refresh` with credentials included, receives a new access token in memory, and continues the session
+
+#### Scenario: Native login still receives a refresh token
+- **WHEN** the native app signs in and no refresh cookie is sent
+- **THEN** the JSON body includes `refresh_token` and the app stores it in the platform secure store
+
+#### Scenario: Logout clears the cookie
+- **WHEN** the web app calls `POST /api/v1/auth/logout` or `POST /api/v1/auth/logout-all`
+- **THEN** the server revokes the refresh session and expires `stackerstash_refresh`
+
+### Requirement: Settings lists and revokes sessions
+The system SHALL let an authenticated user list their own non-expired refresh sessions and revoke one session or all sessions. The list SHALL include a stable session id, created time, last-used time, a truncated user agent, a truncated client IP, and whether the row is the current session. The list SHALL NOT include refresh token hashes or raw tokens. Revoking the current session SHALL sign that client out.
+
+#### Scenario: User reviews other devices
+- **WHEN** an authenticated user opens Settings security and requests `GET /api/v1/auth/sessions`
+- **THEN** the response lists that user's active sessions and no other user's sessions
+
+#### Scenario: User revokes one other session
+- **WHEN** the user deletes another session id via `DELETE /api/v1/auth/sessions/{session_id}`
+- **THEN** that refresh family is revoked and the current session remains valid
+
+#### Scenario: User signs out every device
+- **WHEN** the user chooses Sign out all devices
+- **THEN** the client calls `POST /api/v1/auth/logout-all`, every refresh session for that user is revoked, and the web refresh cookie is expired
+
+### Requirement: Production enables MFA by default
+With `MFA_ENABLED` unset, MFA and admin MFA SHALL default on when debug is off and off when debug is on. An explicit `MFA_ENABLED` value SHALL win. Collectors SHALL NOT be forced to enroll. Staff admin access stays behind the existing TOTP requirement.
+
+#### Scenario: Production process without an MFA override
+- **WHEN** the backend starts with `DJANGO_DEBUG=false` and `MFA_ENABLED` unset
+- **THEN** `MFA_ENABLED` and `ADMIN_REQUIRE_MFA` are true
+
+#### Scenario: Local debug process without an MFA override
+- **WHEN** the backend starts with `DJANGO_DEBUG=true` and `MFA_ENABLED` unset
+- **THEN** `MFA_ENABLED` is false
+
+#### Scenario: Collector is not forced to enroll
+- **WHEN** a non-staff user with no MFA device signs in while MFA is enabled
+- **THEN** the system issues a normal session and still allows that user to enroll from Settings
+
+### Requirement: Registration records legal acceptance
+`POST /api/v1/auth/register` SHALL reject the request with HTTP 400 unless the client sends `terms_accepted=true` and `privacy_accepted=true`. On success the system SHALL store the accepted `LEGAL_POLICY_VERSION` and the UTC acceptance time on the user. The web and native registration forms SHALL require an explicit unchecked-by-default control that links to `/terms` and `/privacy`. Email verification remains required before invites and billing.
+
+#### Scenario: Registration without acceptance is rejected
+- **WHEN** a client submits a valid email and password with `terms_accepted` false or omitted
+- **THEN** the system returns HTTP 400 and does not create a user
+
+#### Scenario: Accepted registration stores the policy version
+- **WHEN** a client submits `terms_accepted=true` and `privacy_accepted=true` for a new email
+- **THEN** the stored user records the current legal policy version and an acceptance timestamp
+
+### Requirement: Google and Sign in with Apple
+The web and native apps SHALL offer Google and Sign in with Apple when those client ids are configured, and SHALL hide a provider that is not configured. The server SHALL verify the identity token, reject an unverified email, link a matching user, or create a user with an unusable password and a verified email. iOS SHALL show Apple whenever it shows Google.
+
+#### Scenario: New collector uses a verified Google account
+- **WHEN** Google sign-in is configured and a new user completes Google sign-in with a verified email
+- **THEN** the system creates the user, marks the email verified, creates the default vault, and issues a normal Stacker Stash session
+
+#### Scenario: Existing email links instead of duplicating the user
+- **WHEN** a verified Apple or Google email matches an existing Stacker Stash user
+- **THEN** the system links the provider to that user and does not create a second account
+
+#### Scenario: Unverified provider email is rejected
+- **WHEN** the provider token does not assert a verified email
+- **THEN** the system returns HTTP 400 and does not create or link an account
+
+#### Scenario: iOS shows Apple when Google is offered
+- **WHEN** the native iOS sign-in screen shows Google
+- **THEN** it also shows Sign in with Apple
+
+### Requirement: Passkeys
+A signed-in user SHALL be able to register and delete passkeys for `stackerstash.com` on web and native. Passkey sign-in SHALL issue the same session as a password, including TOTP when enrolled. The stored credential SHALL be a public key and sign counter, not a replayable shared secret.
+
+#### Scenario: User adds a passkey from Settings
+- **WHEN** a signed-in user completes the passkey registration ceremony
+- **THEN** Settings lists that passkey and a later sign-in can use it
+
+#### Scenario: Passkey sign-in still steps up for TOTP
+- **WHEN** a user with verified TOTP signs in with a passkey
+- **THEN** the system returns the existing MFA challenge and does not issue a full session until the TOTP code succeeds
+
+#### Scenario: User removes one passkey
+- **WHEN** a user deletes one of their passkeys
+- **THEN** that credential can no longer sign in and any other passkeys for that user still work
+
+### Requirement: Reauthentication without a password
+Account deletion, password set, and passkey removal SHALL accept a recent authenticated session plus one of: the current password, a fresh passkey ceremony, or a fresh provider sign-in for a linked provider. Users created with an unusable password SHALL be able to set a password from Settings after that reauthentication. The system SHALL NOT require a password the user never had.
+
+#### Scenario: Social-only user deletes the account
+- **WHEN** a user with an unusable password confirms deletion with a fresh passkey or provider ceremony
+- **THEN** the system deletes the account using the same cancellation and media-cleanup behavior as password deletion
+
+#### Scenario: Social-only user sets a password
+- **WHEN** that user submits a new password that passes `AUTH_PASSWORD_VALIDATORS` after reauthentication
+- **THEN** the password is stored, `token_version` rotates, and other refresh sessions are revoked

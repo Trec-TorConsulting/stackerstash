@@ -3,6 +3,7 @@ import { Suspense, lazy, useEffect, useState } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { Layout } from "./components/Layout";
+import { PendingCheckoutBanner } from "./components/PendingCheckoutBanner";
 import { SeoHead } from "./components/SeoHead";
 import { ToastProvider } from "./components/ToastProvider";
 import {
@@ -21,6 +22,13 @@ import { ComingSoonPage } from "./pages/ComingSoonPage";
 import { HelpCenterPage } from "./pages/HelpCenterPage";
 import { MarketingPage } from "./pages/MarketingPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
+import { StatusPage } from "./pages/StatusPage";
+import {
+  GsrToolPage,
+  JunkSilverToolPage,
+  MeltToolPage,
+  NewsletterActionPage,
+} from "./pages/PublicToolsPages";
 
 const AlbumsPage = lazy(() =>
   import("./pages/AlbumsPage").then((m) => ({ default: m.AlbumsPage }))
@@ -125,26 +133,40 @@ export function AppRoutes() {
   const [checking, setChecking] = useState(Boolean(getAuthToken()));
 
   useEffect(() => {
-    if (!getAuthToken()) return;
     let active = true;
-    api
-      .me()
-      .then((u) => {
-        if (!active) return;
-        setActiveOfflineUserId(u.id);
-        setActiveWorkspaceId(u.workspace.id);
-        setUser(u);
-      })
-      .catch(async () => {
-        setAuthToken(null);
-        setActiveWorkspaceId(null);
-        setActiveOfflineUserId(null);
-        queryClient.clear();
-        await purgeClientVaultCaches();
-      })
-      .finally(() => {
-        if (active) setChecking(false);
-      });
+    if (getAuthToken()) {
+      api
+        .me()
+        .then((u) => {
+          if (!active) return;
+          setActiveOfflineUserId(u.id);
+          setActiveWorkspaceId(u.workspace.id);
+          setUser(u);
+        })
+        .catch(async () => {
+          setAuthToken(null);
+          setActiveWorkspaceId(null);
+          setActiveOfflineUserId(null);
+          queryClient.clear();
+          await purgeClientVaultCaches();
+        })
+        .finally(() => {
+          if (active) setChecking(false);
+        });
+    } else {
+      api
+        .refresh()
+        .then((res) => {
+          if (!active || !res?.access_token || !res?.user) return;
+          setAuthToken(res.access_token);
+          setActiveOfflineUserId(res.user.id);
+          setActiveWorkspaceId(res.user.workspace.id);
+          setUser(res.user);
+        })
+        .catch(() => {
+          // No valid refresh cookie; stay signed out.
+        });
+    }
     return () => {
       active = false;
     };
@@ -185,6 +207,9 @@ export function AppRoutes() {
   }
 
   async function handleLogout() {
+    if (getAuthToken()) {
+      void api.logout().catch(() => {});
+    }
     setAuthToken(null);
     setActiveWorkspaceId(null);
     setActiveOfflineUserId(null);
@@ -250,6 +275,15 @@ export function AppRoutes() {
             <Route path="/terms" element={<MarketingPage section="terms" />} />
             <Route path="/specifications" element={<SpecificationsPage />} />
             <Route path="/specs" element={<SpecificationsPage />} />
+            <Route path="/status" element={<StatusPage />} />
+            <Route path="/tools/melt" element={<MeltToolPage />} />
+            <Route path="/tools/junk-silver" element={<JunkSilverToolPage />} />
+            <Route path="/tools/gsr" element={<GsrToolPage />} />
+            <Route path="/newsletter/confirm" element={<NewsletterActionPage mode="confirm" />} />
+            <Route
+              path="/newsletter/unsubscribe"
+              element={<NewsletterActionPage mode="unsubscribe" />}
+            />
             <Route path="/docs" element={<HelpCenterPage />} />
             <Route path="/docs/:slug" element={<HelpCenterPage />} />
             <Route
@@ -282,6 +316,7 @@ export function AppRoutes() {
   return (
     <>
       <SeoHead />
+      <PendingCheckoutBanner user={user} />
       <Suspense
         fallback={
           <div className="min-h-screen min-h-dvh bg-slate-950 flex items-center justify-center text-slate-400 text-sm">
@@ -313,7 +348,7 @@ export function AppRoutes() {
           />
         }
       >
-        <Route path="/" element={<DashboardPage />} />
+        <Route path="/" element={<DashboardPage currentUser={user} onUserUpdated={setUser} />} />
         <Route path="/collection" element={<CollectionPage />} />
         <Route path="/scan" element={<ScanAddPage />} />
         <Route path="/items/:id" element={<ItemDetailPage />} />
@@ -345,6 +380,15 @@ export function AppRoutes() {
           }
         />
         <Route path="/admin" element={<AdminPortalPage currentUser={user} />} />
+        <Route path="/status" element={<StatusPage />} />
+        <Route path="/tools/melt" element={<MeltToolPage />} />
+        <Route path="/tools/junk-silver" element={<JunkSilverToolPage />} />
+        <Route path="/tools/gsr" element={<GsrToolPage />} />
+        <Route path="/newsletter/confirm" element={<NewsletterActionPage mode="confirm" />} />
+        <Route
+          path="/newsletter/unsubscribe"
+          element={<NewsletterActionPage mode="unsubscribe" />}
+        />
         <Route path="/docs" element={<HelpCenterPage shell="app" />} />
         <Route path="/docs/:slug" element={<HelpCenterPage shell="app" />} />
         <Route

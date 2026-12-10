@@ -7,6 +7,7 @@ import {
   StyleSheet,
   ActivityIndicator,
   KeyboardAvoidingView,
+  Linking,
   Platform,
   ScrollView,
 } from 'react-native';
@@ -17,6 +18,7 @@ export const RegisterScreen: React.FC<{ navigation: any }> = ({ navigation }) =>
   const [displayName, setDisplayName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [legalAccepted, setLegalAccepted] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -25,10 +27,14 @@ export const RegisterScreen: React.FC<{ navigation: any }> = ({ navigation }) =>
       setError('Email and password are required.');
       return;
     }
+    if (!legalAccepted) {
+      setError('You must agree to the Terms of Service and Privacy Policy.');
+      return;
+    }
     setError(null);
     setLoading(true);
     try {
-      await register(email.trim(), password, displayName.trim() || undefined);
+      await register(email.trim(), password, displayName.trim() || undefined, true);
     } catch (err: any) {
       setError(err?.message || 'Registration failed.');
     } finally {
@@ -89,13 +95,43 @@ export const RegisterScreen: React.FC<{ navigation: any }> = ({ navigation }) =>
             secureTextEntry
           />
 
+          <View style={styles.legalRow}>
+            <TouchableOpacity
+              onPress={() => setLegalAccepted((prev) => !prev)}
+              style={[styles.checkbox, legalAccepted && styles.checkboxChecked]}
+              accessibilityRole="checkbox"
+              accessibilityLabel="I agree to the Terms of Service and Privacy Policy"
+              accessibilityState={{ checked: legalAccepted }}
+              testID="legal-accept-checkbox"
+            >
+              {legalAccepted ? <Text style={styles.checkmark}>✓</Text> : null}
+            </TouchableOpacity>
+            <Text style={styles.legalText}>
+              I agree to the{' '}
+              <Text
+                style={styles.legalLink}
+                onPress={() => Linking.openURL('https://stackerstash.com/terms')}
+              >
+                Terms of Service
+              </Text>{' '}
+              and{' '}
+              <Text
+                style={styles.legalLink}
+                onPress={() => Linking.openURL('https://stackerstash.com/privacy')}
+              >
+                Privacy Policy
+              </Text>
+              .
+            </Text>
+          </View>
+
           <TouchableOpacity
-            style={[styles.button, loading && styles.buttonDisabled]}
+            style={[styles.button, (loading || !legalAccepted) && styles.buttonDisabled]}
             onPress={handleRegister}
-            disabled={loading}
+            disabled={loading || !legalAccepted}
             accessibilityRole="button"
             accessibilityLabel="Create free vault"
-            accessibilityState={{ disabled: loading, busy: loading }}
+            accessibilityState={{ disabled: loading || !legalAccepted, busy: loading }}
           >
             {loading ? (
               <ActivityIndicator color="#0F172A" />
@@ -186,6 +222,42 @@ const styles = StyleSheet.create({
     padding: 12,
     fontSize: 15,
     marginBottom: 16,
+  },
+  legalRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    marginBottom: 16,
+    gap: 10,
+  },
+  checkbox: {
+    width: 22,
+    height: 22,
+    borderRadius: 6,
+    borderWidth: 1,
+    borderColor: '#475569',
+    backgroundColor: '#0B0F19',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 1,
+  },
+  checkboxChecked: {
+    backgroundColor: '#F59E0B',
+    borderColor: '#F59E0B',
+  },
+  checkmark: {
+    color: '#0F172A',
+    fontWeight: '700',
+    fontSize: 13,
+  },
+  legalText: {
+    flex: 1,
+    color: '#CBD5E1',
+    fontSize: 12,
+    lineHeight: 18,
+  },
+  legalLink: {
+    color: '#F59E0B',
+    textDecorationLine: 'underline',
   },
   button: {
     backgroundColor: '#F59E0B',
