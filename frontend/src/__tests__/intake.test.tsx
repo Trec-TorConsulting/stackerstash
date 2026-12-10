@@ -503,7 +503,7 @@ describe("GuidedCameraModal", () => {
 });
 
 describe("ScanAddPage Unified Intake", () => {
-  it("enforces Front and Back photos for Coin uploads", async () => {
+  it("prompts for a Back photo on Coin uploads and blocks Identify until Back or Skip Back", async () => {
     vi.spyOn(api, "getContainers").mockResolvedValue([]);
 
     const { container } = renderScanAdd();
@@ -514,9 +514,8 @@ describe("ScanAddPage Unified Intake", () => {
     const frontFile = new File(["front"], "front.jpg", { type: "image/jpeg" });
     fireEvent.change(uploadInput, { target: { files: [frontFile] } });
 
-    expect(
-      await screen.findByText(/Upload requires both Front \(Obverse\) and Back \(Reverse\) photos/i)
-    ).toBeInTheDocument();
+    expect(await screen.findByText(/Front photo staged\. Add a Back/i)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Skip Back" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Identify with AI/i })).toBeDisabled();
 
     const backFile = new File(["back"], "back.jpg", { type: "image/jpeg" });
@@ -538,6 +537,126 @@ describe("ScanAddPage Unified Intake", () => {
     await waitFor(() => {
       expect(screen.getByRole("button", { name: /Identify with AI/i })).not.toBeDisabled();
     });
+  });
+
+  it("Skip Back on a Front-only Coin upload runs identify and unlocks Save", async () => {
+    vi.spyOn(api, "getContainers").mockResolvedValue([]);
+    const identifySpy = vi.spyOn(api, "identifyImages").mockResolvedValue({
+      job_id: "job-skip-back",
+      provider_used: "mock",
+      warning: null,
+      verification_status: "VERIFIED",
+      verification_warnings: [],
+      candidate: {
+        category: "COIN",
+        title: "American Silver Eagle",
+        country: "USA",
+        year: "2024",
+        mint_or_refiner: "US Mint",
+        denomination: "$1",
+        series: "Eagle",
+        metal_type: "SILVER",
+        weight_value: 1,
+        weight_unit: "OZ_T",
+        purity: 0.999,
+        grading_service: "NONE",
+        cert_number: "",
+        grade: "",
+        estimated_grade: "MS65",
+        serial_number: "",
+        estimated_value_usd: 35,
+        ai_confidence: 0.91,
+        notes: "",
+      },
+    });
+    const createSpy = vi.spyOn(api, "createItem").mockResolvedValue({
+      id: "item-skip-back",
+      appraisal_job_id: "appraisal-skip-back",
+    } as never);
+    const uploadSpy = vi.spyOn(api, "uploadPhoto").mockResolvedValue({} as never);
+
+    const { container } = renderScanAdd();
+    const uploadInput = container.querySelector('input[type="file"][multiple]') as HTMLInputElement;
+    fireEvent.change(uploadInput, {
+      target: { files: [new File(["front"], "front.jpg", { type: "image/jpeg" })] },
+    });
+
+    expect(await screen.findByText(/Front photo staged\. Add a Back/i)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Identify with AI/i })).toBeDisabled();
+
+    fireEvent.click(screen.getByRole("button", { name: "Skip Back" }));
+
+    await waitFor(() => expect(identifySpy).toHaveBeenCalledTimes(1));
+    expect(screen.queryByText(/Front photo staged\. Add a Back/i)).not.toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByRole("button", { name: /Identify with AI/i })).not.toBeDisabled();
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: /Save Item to Vault/i }));
+    await waitFor(() => expect(createSpy).toHaveBeenCalledTimes(1));
+    expect(uploadSpy).toHaveBeenCalledTimes(1);
+  });
+
+  it("resets Skip Back when a Back photo is added and when the tray is cleared", async () => {
+    vi.spyOn(api, "getContainers").mockResolvedValue([]);
+    vi.spyOn(api, "identifyImages").mockResolvedValue({
+      job_id: "job-reset",
+      provider_used: "mock",
+      warning: null,
+      verification_status: "VERIFIED",
+      verification_warnings: [],
+      candidate: {
+        category: "COIN",
+        title: "American Silver Eagle",
+        country: "USA",
+        year: "2024",
+        mint_or_refiner: "US Mint",
+        denomination: "$1",
+        series: "Eagle",
+        metal_type: "SILVER",
+        weight_value: 1,
+        weight_unit: "OZ_T",
+        purity: 0.999,
+        grading_service: "NONE",
+        cert_number: "",
+        grade: "",
+        estimated_grade: "MS65",
+        serial_number: "",
+        estimated_value_usd: 35,
+        ai_confidence: 0.91,
+        notes: "",
+      },
+    });
+
+    const { container } = renderScanAdd();
+    const uploadInput = container.querySelector('input[type="file"][multiple]') as HTMLInputElement;
+    fireEvent.change(uploadInput, {
+      target: { files: [new File(["front"], "front.jpg", { type: "image/jpeg" })] },
+    });
+    fireEvent.click(await screen.findByRole("button", { name: "Skip Back" }));
+    await waitFor(() => {
+      expect(screen.getByRole("button", { name: /Identify with AI/i })).not.toBeDisabled();
+    });
+
+    // A Back photo arrives: skip state clears, so removing that Back brings the prompt back.
+    fireEvent.change(uploadInput, {
+      target: { files: [new File(["back"], "back.jpg", { type: "image/jpeg" })] },
+    });
+    fireEvent.click(await screen.findByRole("button", { name: "Remove REVERSE photo" }));
+    expect(await screen.findByText(/Front photo staged\. Add a Back/i)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Identify with AI/i })).toBeDisabled();
+
+    // Skip again, then clear every photo: the next single Front upload must prompt again.
+    fireEvent.click(screen.getByRole("button", { name: "Skip Back" }));
+    await waitFor(() => {
+      expect(screen.getByRole("button", { name: /Identify with AI/i })).not.toBeDisabled();
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Remove OBVERSE photo" }));
+    fireEvent.change(uploadInput, {
+      target: { files: [new File(["front2"], "front2.jpg", { type: "image/jpeg" })] },
+    });
+    expect(await screen.findByText(/Front photo staged\. Add a Back/i)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Identify with AI/i })).toBeDisabled();
   });
 
   it("displays verification warnings and allows explicit Proceed Anyway override", async () => {

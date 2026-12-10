@@ -48,6 +48,14 @@ const PROVIDER_NAMES: Record<string, { name: string; desc: string }> = {
     name: 'Google Gemini API',
     desc: 'High-speed visual identification, slab OCR, and appraisal grounding.',
   },
+  OPENAI_API_KEY: {
+    name: 'OpenAI API Key',
+    desc: 'Multimodal identification & appraisal after Gemini (gpt-4o-mini).',
+  },
+  ANTHROPIC_API_KEY: {
+    name: 'Anthropic Claude API Key',
+    desc: 'Claude vision identification & appraisal after OpenAI.',
+  },
   GROQ_API_KEY: {
     name: 'Groq API Key',
     desc: 'Fast vision & OCR inference fallback.',

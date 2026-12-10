@@ -6,11 +6,11 @@ Provides a full-featured native iOS and Android mobile client application delive
 ## Requirements
 
 ### Requirement: Native Camera Viewfinder with Real-Time Subject Detection
-The mobile client SHALL provide a full-screen native camera viewfinder utilizing a hardware frame stream to detect collectible items (coins, slabs, banknotes, goldbacks, and trading cards) in real time from a top-down perspective, display corner-bracket guides and a live subject overlay when a subject is found, provide hardware zoom controls (1x, 2x, 3x presets), torch toggle, and show a thumbnail preview of the obverse capture during reverse capture. Detection SHALL use geometric shape classes (coin, note, slab, card) and SHALL NOT require a learned object detector. There SHALL be no user-facing shape-mode switcher.
+The mobile client SHALL provide a full-screen native camera viewfinder utilizing a hardware frame stream to detect collectible items (coins, slabs, banknotes, goldbacks, and trading cards) in real time from a top-down perspective, display corner-bracket guides and a live subject overlay when a subject is found, provide hardware zoom controls (1x, 2x, 3x presets), torch toggle with low-light prompting, selectable still flash mode (`Off` default), and show a thumbnail preview of the obverse capture during reverse capture. Detection SHALL use an on-device edge segmentation provider when available and SHALL fall back cleanly to chroma-aware geometric shape detection (coin, note, slab, card) without requiring a learned model to operate. There SHALL be no user-facing shape-mode switcher.
 
 #### Scenario: Viewfinder detects circular coin
 - **WHEN** the user points the camera top-down at a round coin or medallion
-- **THEN** the native viewfinder identifies the circular subject, draws a subject overlay, and displays live sharpness and centering guidance
+- **THEN** the native viewfinder identifies the circular subject, draws a subject overlay, and displays live sharpness, glare, and centering guidance
 
 #### Scenario: Viewfinder detects elongated banknote or goldback
 - **WHEN** the user points the camera top-down at an elongated currency note or goldback
@@ -31,6 +31,10 @@ The mobile client SHALL provide a full-screen native camera viewfinder utilizing
 #### Scenario: Capturing reverse with obverse reference thumbnail
 - **WHEN** the user completes the obverse capture and proceeds to the reverse step
 - **THEN** the viewfinder renders a thumbnail preview of the captured obverse photo in an unobtrusive corner pill and the zoom pill selection is 1x
+
+#### Scenario: Chroma-aware geometric fallback runs when edge segmenter is unavailable
+- **WHEN** the native viewfinder runs on a device or simulator without an active edge segmentation provider
+- **THEN** live subject detection runs on downsampled YUV luma and chroma planes via the geometric detector without crashing or blocking capture
 
 ### Requirement: Auto-Shutter Capture with Native Haptic Feedback
 The mobile client SHALL automatically trigger photo capture and fire a haptic pulse when Auto-Snap is enabled and the detected collectible remains stable, centered, and sharply focused for the lock window (subject-gated, not a blind timer). The lock window target remains on the order of a few hundred milliseconds of sustained good frames once gates pass. On the back, a green lock SHALL take the photo: the client SHALL NOT wait out a locking autofocus pass, a live shape rematch against the front, or a same-side image compare longer than a short bound (that compare fails open). Still capture SHALL use balanced quality prioritization so the shutter is not held for a maximum-quality lens settle. Auto-Snap SHALL be on by default and SHALL be turnable off. The manual shutter SHALL remain available. A short pause after the front photo SHALL keep the back from arming while the item is being flipped. The back SHALL start at 1x optical zoom.
@@ -56,7 +60,7 @@ The mobile client SHALL automatically trigger photo capture and fire a haptic pu
 - **THEN** the shutter does not fire by itself and soft-assist guidance can still turn the guide green
 
 ### Requirement: Guided Two-Sided Intake and Auto-Crop
-The mobile client intake flow SHALL prompt sequentially for obverse (front) followed by reverse (back) captures, apply client-side dimension capping (max 1600px on the longest edge at 0.82–0.84 compression quality), support 90-degree photo rotation and non-destructive preview cropping, support detailed numismatic metadata fields (including graded slab certifications and valuations), and upload normalized images to the backend ingestion endpoint.
+The mobile client intake flow SHALL prompt sequentially for obverse (front) followed by reverse (back) captures, apply client-side dimension capping (max 2048px on the longest edge without upscaling), surface non-blocking post-capture glare warnings on Scan Review, support 90-degree photo rotation and non-destructive preview cropping, support detailed numismatic metadata fields (including graded slab certifications and valuations), and upload normalized images to the backend ingestion endpoint.
 
 #### Scenario: Two-sided capture sequence completes
 - **WHEN** the user completes the front capture of a coin
@@ -73,6 +77,10 @@ The mobile client intake flow SHALL prompt sequentially for obverse (front) foll
 #### Scenario: AI identification provides candidate choices
 - **WHEN** AI smart identification returns multiple matched candidates
 - **THEN** the review screen displays an interactive candidate selector sheet allowing the user to tap and apply their preferred candidate without modal alert blocking.
+
+#### Scenario: Post-capture glare warning appears on Scan Review
+- **WHEN** a captured front or back photo exhibits localized specular glare over the subject on native Scan Review
+- **THEN** Scan Review displays a non-blocking glare warning banner with a retake option while still allowing the user to proceed with identification and save.
 
 ### Requirement: Secure API Authentication and Workspace Management
 The system SHALL store auth tokens and active workspace IDs in `expo-secure-store` with `keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY`, purge orphaned iOS Keychain entries on fresh install via a non-Keychain sentinel, clear `queryClient` and auth state on logout or global `401` expiry, invalidate queries on `switchWorkspace()`, encode all dynamic URL path parameters with `encodeURIComponent()`, enforce HTTPS-only remote URLs in `resolveMediaUrl()` in production, and provide password-verified in-app account deletion (`DELETE /api/v1/auth/me`) plus Privacy Policy and Terms of Service links in `SettingsScreen`.
@@ -213,11 +221,11 @@ The mobile client SHALL send `q` (debounced with `AbortSignal`), canonical `Coll
 - **THEN** `createItem` sends `market_value_unit` with `auto_appraise: false` (appraising once after upload), `PortfolioScreen` renders accurate spot/P&L/allocation, and `gemini` casing and all supported BYOK providers match the backend
 
 ### Requirement: Production-safe mobile camera capture, normalizeImage bounds, and temp-file cleanup
-The mobile client SHALL never fall back to `'mock_photo_uri.jpg'`, never upscale `<1600px` images or exceed `1600px` longest edge in `normalizeImage` (failing closed on error), clean up temporary photo/CSV files via `tempFileRegistry`, and isolate workspace caches.
+The mobile client SHALL never fall back to `'mock_photo_uri.jpg'`, never upscale `<2048px` images or exceed `2048px` longest edge in `normalizeImage` (failing closed on error), clean up temporary photo/CSV files via `tempFileRegistry`, and isolate workspace caches.
 
 #### Scenario: Camera failure and normalizeImage handle errors safely without EXIF leaks
-- **WHEN** `takePictureAsync` fails or `normalizeImage` processes a portrait or <1600px photo
-- **THEN** no `'mock_photo_uri.jpg'` is injected, `<1600px` photos are not upscaled, portrait longest edge is capped at 1600px, and `manipulateAsync` errors fail closed without uploading raw EXIF GPS
+- **WHEN** `takePictureAsync` fails or `normalizeImage` processes a portrait or <2048px photo
+- **THEN** no `'mock_photo_uri.jpg'` is injected, `<2048px` photos are not upscaled, portrait longest edge is capped at 2048px, and `manipulateAsync` errors fail closed without uploading raw EXIF GPS
 
 #### Scenario: Temp media/CSV cleanup and workspace cache isolation
 - **WHEN** a scan, rotation, CSV import, workspace switch, or logout completes
@@ -301,3 +309,18 @@ The iOS and Android clients SHALL present the product name as singular `Stacker 
 #### Scenario: Bundle identity stays stable
 - **WHEN** the display name is corrected
 - **THEN** the bundle id, URL scheme, and existing Xcode target name are not renamed
+
+### Requirement: Resilient cached and downsampled remote image rendering on native mobile
+The native mobile client SHALL render remote item photos using a disk- and memory-cached image component (`expo-image`) with native downsampling, a visible fallback placeholder on load failure, progressive thumbnail-to-full-res loading in item detail views, and automatic recovery when persisted cache entries contain expired signed media URLs.
+
+#### Scenario: Vault list renders cached thumbnails with error fallback
+- **WHEN** a user scrolls through the Vault item list on iOS or Android and a thumbnail URL fails to load or is temporarily unreachable
+- **THEN** the client renders cached thumbnails from memory/disk when available, downsamples images to the display slot size, and displays a clean fallback placeholder instead of a blank box on error
+
+#### Scenario: Expired signed URL from persisted query cache recovers on app resume
+- **WHEN** the mobile app resumes with persisted TanStack Query items whose HMAC-signed `/media/s/` URLs have expired and an image load fails
+- **THEN** the client triggers a bounded refetch of the affected item/list query to obtain fresh signed URLs and re-renders the image automatically without requiring manual pull-to-refresh
+
+#### Scenario: Item detail carousel loads thumbnail progressively before full resolution
+- **WHEN** a user opens `ItemDetailScreen` for an item with both `thumbnail_url` and full-size `url`
+- **THEN** the hero carousel displays the cached thumbnail immediately as a placeholder while loading the full-resolution photo so the screen never flashes blank

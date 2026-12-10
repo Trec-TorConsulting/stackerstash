@@ -1234,7 +1234,8 @@ def appraise_item(
             prov["title"] = "AI" if ai_title else "AUTO"
             item.specs_provenance = prov
 
-    if ai_raw.get("ai_provider") == "GEMINI":
+    if ai_raw.get("ai_provider") in {"GEMINI", "OPENAI", "CLAUDE"}:
+        # A complete multimodal appraisal from any BYOK provider resolves the deferred-enrichment queue.
         item.ai_enrichment_pending = False
         item.ai_enrichment_last_error = ""
     elif ai_raw.get("gemini_quota_hit"):

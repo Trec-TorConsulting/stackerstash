@@ -109,6 +109,102 @@ def test_byok_free_backup_provider_credentials(api_client, user_a, provider, sec
 
 
 @pytest.mark.django_db
+@pytest.mark.parametrize(
+    ("provider", "secret_val", "expected_hint"),
+    [
+        ("OPENAI_API_KEY", "sk-proj-supersecretopenaikey7777", "••••7777"),
+        ("ANTHROPIC_API_KEY", "sk-ant-api03-supersecretclaudekey6666", "••••6666"),
+    ],
+)
+def test_byok_openai_and_claude_credentials_crud_audit_and_inheritance(
+    api_client, user_a, provider, secret_val, expected_hint
+):
+    from apps.accounts.models import (
+        AccountSubscription,
+        AuditLog,
+        PlanTier,
+        Workspace,
+        resolve_workspace_credential,
+        resolve_workspace_secret,
+    )
+
+    user, default_ws, token = user_a
+    AccountSubscription.objects.update_or_create(
+        user=user,
+        defaults={
+            "tier": PlanTier.PLUS,
+            "source": AccountSubscription.Source.ADMIN_OVERRIDE,
+            "status": AccountSubscription.Status.ACTIVE,
+        },
+    )
+    headers = {"HTTP_AUTHORIZATION": f"Bearer {token}"}
+
+    # Save on the default vault: masked response, encrypted at rest, plaintext never echoed.
+    put_resp = api_client.put(
+        f"/api/v1/settings/credentials/{provider}",
+        data=json.dumps({"value": secret_val}),
+        content_type="application/json",
+        **headers,
+    )
+    assert put_resp.status_code == 200
+    body = put_resp.json()
+    assert body["is_configured"] is True
+    assert body["masked_hint"] == expected_hint
+    assert secret_val not in json.dumps(body)
+
+    cred = ProviderCredential.objects.get(workspace=default_ws, provider=provider)
+    assert cred.encrypted_value != secret_val
+    assert cred.get_secret() == secret_val
+
+    # The write is audited with the provider only, never the secret value.
+    upsert_audit = AuditLog.objects.get(action="settings.credential.upsert", target_id=str(cred.id))
+    assert upsert_audit.diff == {"provider": provider}
+    assert secret_val not in json.dumps(upsert_audit.diff)
+
+    # A secondary vault inherits the default vault's key and reports it as inherited.
+    create_resp = api_client.post(
+        "/api/v1/auth/workspaces",
+        data=json.dumps({"name": "Secondary Vault", "default_currency": "USD"}),
+        content_type="application/json",
+        **headers,
+    )
+    assert create_resp.status_code == 201
+    secondary_id = create_resp.json()["id"]
+    headers_secondary = {**headers, "HTTP_X_WORKSPACE_ID": secondary_id}
+    secondary_ws = Workspace.objects.get(id=secondary_id)
+
+    _, is_inherited = resolve_workspace_credential(secondary_ws, provider)
+    assert is_inherited is True
+    assert resolve_workspace_secret(secondary_ws, provider) == secret_val
+
+    creds_secondary = api_client.get("/api/v1/settings/credentials", **headers_secondary).json()
+    row = next(c for c in creds_secondary if c["provider"] == provider)
+    assert row["is_configured"] is True
+    assert row["is_inherited"] is True
+    assert row["inherited_from_workspace_name"] == default_ws.name
+    assert secret_val not in json.dumps(creds_secondary)
+
+    # A per-vault override wins; deleting it reverts to inheritance and keeps the default key.
+    override_val = "sk-override-secondaryvaultkey5555"
+    api_client.put(
+        f"/api/v1/settings/credentials/{provider}",
+        data=json.dumps({"value": override_val}),
+        content_type="application/json",
+        **headers_secondary,
+    )
+    assert resolve_workspace_secret(secondary_ws, provider) == override_val
+    api_client.delete(f"/api/v1/settings/credentials/{provider}", **headers_secondary)
+    assert resolve_workspace_secret(secondary_ws, provider) == secret_val
+    assert ProviderCredential.objects.filter(workspace=default_ws, provider=provider).exists()
+
+    # Removing the default key deletes it and records the delete in the audit log.
+    del_resp = api_client.delete(f"/api/v1/settings/credentials/{provider}", **headers)
+    assert del_resp.status_code == 204
+    assert not ProviderCredential.objects.filter(workspace=default_ws, provider=provider).exists()
+    assert AuditLog.objects.filter(action="settings.credential.delete", target_id=provider).exists()
+
+
+@pytest.mark.django_db
 def test_health_and_readiness_probes(api_client, settings, monkeypatch):
     import redis
 

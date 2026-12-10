@@ -497,6 +497,71 @@ describe("ScanAddPage full coverage", () => {
     Object.defineProperty(navigator, "mediaDevices", { configurable: true, value: origMediaDevices });
   }, 20000);
 
+  it("Skip Back clears a blocked Save error, unlocks identify, and resets once the tray is empty", async () => {
+    vi.spyOn(URL, "createObjectURL").mockImplementation((b) => `blob:${(b as File).name || "p"}`);
+    vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => {});
+    vi.spyOn(cameraMetrics, "evaluateImageFileGlare").mockResolvedValue({ hasGlare: false, glareRatio: 0 });
+    vi.spyOn(apiModule.api, "getContainers").mockResolvedValue([]);
+    const identifySpy = vi.spyOn(apiModule.api, "identifyImages").mockResolvedValue({
+      job_id: "job-coverage-skip",
+      provider_used: "mock",
+      warning: null,
+      verification_status: "VERIFIED",
+      verification_warnings: [],
+      candidate: {
+        category: "COIN",
+        title: "American Silver Eagle",
+        country: "USA",
+        year: "2024",
+        mint_or_refiner: "US Mint",
+        denomination: "$1",
+        series: "Eagle",
+        metal_type: "SILVER",
+        weight_value: 1,
+        weight_unit: "OZ_T",
+        purity: 0.999,
+        grading_service: "NONE",
+        cert_number: "",
+        grade: "",
+        estimated_grade: "MS65",
+        serial_number: "",
+        estimated_value_usd: 35,
+        ai_confidence: 0.91,
+        notes: "",
+      },
+    });
+
+    renderScan();
+    const uploadInput = document.querySelector('input[type="file"][multiple]') as HTMLInputElement;
+    fireEvent.change(uploadInput, {
+      target: { files: [new File(["front"], "front.jpg", { type: "image/jpeg" })] },
+    });
+    await screen.findByText(/Front photo staged\. Add a Back/i);
+
+    // Blocked Save shows the missing-sides error ...
+    fireEvent.click(document.querySelector('button[aria-controls="scan-item-details-panel"]')!);
+    fireEvent.submit(screen.getByRole("button", { name: /Save Item to Vault/i }).closest("form")!);
+    expect(
+      (await screen.findAllByText(/Upload requires both Front \(Obverse\) and Back \(Reverse\)/i)).length,
+    ).toBeGreaterThan(0);
+
+    // ... and Skip Back clears it, runs identify once, and leaves the prompt hidden.
+    fireEvent.click(screen.getByRole("button", { name: "Skip Back" }));
+    await waitFor(() =>
+      expect(screen.queryByText(/Upload requires both Front \(Obverse\) and Back \(Reverse\)/i)).not.toBeInTheDocument(),
+    );
+    await waitFor(() => expect(identifySpy).toHaveBeenCalledTimes(1));
+    expect(screen.queryByText(/Front photo staged\. Add a Back/i)).not.toBeInTheDocument();
+
+    // Emptying the tray resets the skip, so a new single Front prompts again.
+    fireEvent.click(screen.getByRole("button", { name: "Remove OBVERSE photo" }));
+    fireEvent.change(uploadInput, {
+      target: { files: [new File(["front2"], "front2.jpg", { type: "image/jpeg" })] },
+    });
+    expect(await screen.findByText(/Front photo staged\. Add a Back/i)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Identify with AI/i })).toBeDisabled();
+  });
+
   it("covers Guided Scan modal onComplete callback on ScanAddPage", async () => {
     vi.spyOn(URL, "createObjectURL").mockImplementation(() => "blob:guided");
     vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => {});

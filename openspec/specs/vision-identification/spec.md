@@ -69,22 +69,30 @@ The system SHALL identify items using a local-first cascade—checking image has
 
 #### Scenario: Text-only LLM tier when OCR extracts text without a static match
 - **WHEN** local OCR extracts substantial text from the image(s) that does not match a static catalog entry **and** the text contains grounded identifying fields for the claimed type (e.g. denomination and/or metal for coins, cert+service for slabs, set/card number for cards)
-- **THEN** the system may send only the extracted OCR text (without images) to the configured LLM before considering Vision AI
+- **THEN** the system may send only the extracted OCR text (without images) to the configured LLM (Gemini, OpenAI, Anthropic Claude, Groq, OpenRouter, or Ollama) before considering Vision AI
 
 #### Scenario: Under-specified OCR mottos escalate to Vision AI
 - **WHEN** OCR yields generic circulating mottos and a year (e.g. `LIBERTY`, `UNITED STATES`, `E PLURIBUS UNUM`, `2019`) without a grounded denomination/metal match, and no static catalog hit exists
-- **THEN** the system MUST NOT finalize an `OCR_TEXT` bullion/medal candidate; it escalates to compact Vision AI (Gemini → Groq → OpenRouter → Ollama) using the photo(s)
+- **THEN** the system MUST NOT finalize an `OCR_TEXT` bullion/medal candidate; it escalates to compact Vision AI (Gemini → OpenAI → Anthropic Claude → Groq → OpenRouter → Ollama) using the photo(s)
 
 #### Scenario: Compact Vision AI escalation with fallback
 - **WHEN** local, OCR, and text-only tiers cannot confidently identify the item
-- **THEN** the system sends a compact composite image to Gemini Vision (falling back to Groq, OpenRouter, or Ollama) and returns structured JSON fields or a `MANUAL_FALLBACK` response if all providers fail
+- **THEN** the system sends a compact composite image to the first configured Vision AI provider in the cascade (Gemini → OpenAI → Anthropic Claude → Groq → OpenRouter → Ollama) and returns structured JSON fields or a `MANUAL_FALLBACK` response if all providers fail
+
+#### Scenario: Identify item using BYOK OpenAI Vision
+- **WHEN** Gemini is not configured (or fails/is in cooldown) and the workspace has an `OPENAI_API_KEY` configured
+- **THEN** the system sends the compact composite image to OpenAI's multimodal chat completions endpoint, returns structured candidate metadata, and labels `provider_used` as `OPENAI`
+
+#### Scenario: Identify item using BYOK Anthropic Claude Vision
+- **WHEN** Gemini and OpenAI are not configured (or fail/are in cooldown) and the workspace has an `ANTHROPIC_API_KEY` configured
+- **THEN** the system sends the compact composite image to Anthropic's Messages API with base64 image blocks, returns structured candidate metadata, and labels `provider_used` as `CLAUDE`
 
 #### Scenario: Fallback to Ollama when Gemini fails
-- **WHEN** Gemini returns a rate-limit or network error and the workspace has an Ollama URL configured
+- **WHEN** configured cloud AI providers (such as Gemini, OpenAI, or Anthropic Claude) return a rate-limit or network error and the workspace has an Ollama URL configured
 - **THEN** the system retries identification against the Ollama vision model and labels the provider used
 
 #### Scenario: Graceful manual entry when no AI provider is configured
-- **WHEN** neither Gemini nor Ollama is configured or both fail
+- **WHEN** no AI provider is configured or all configured providers fail
 - **THEN** the system preserves the uploaded photos and lets the user complete and save the item manually without data loss
 
 ### Requirement: Slab barcode, QR, and cert number extraction
@@ -412,3 +420,33 @@ When identification recognizes a Silverback, the system SHALL apply the publishe
 #### Scenario: Silverback is recognized
 - **WHEN** identification recognizes a Silverback denomination that has a published silver weight
 - **THEN** the candidate metal is silver and the weight is that published silver weight
+
+### Requirement: Skip Back option for single-sided photo upload intake
+The system SHALL allow users uploading a single Front (Obverse) photo in the Scan & Add upload flow to skip adding a Back (Reverse) photo for any collectible category (coins, paper notes, slabs, cards, bars, rounds, or other items), unlocking AI identification and item saving without requiring a second photo.
+
+#### Scenario: Prompt for Back photo with Skip Back action on single-sided upload
+- **WHEN** a user uploads a single Front (Obverse) photo of a Coin or Paper Note in the Web Scan & Add upload flow
+- **THEN** the system displays an optional prompt to add a Back (Reverse) photo alongside an explicit **Skip Back** button rather than permanently blocking identification and saving
+
+#### Scenario: Clicking Skip Back triggers identification and unlocks Save
+- **WHEN** a user with only a Front (Obverse) photo staged on upload clicks **Skip Back**
+- **THEN** the system clears the missing-back gate, triggers AI identification on the staged Front photo (when not already identifying), and enables saving the item with a single photo
+
+#### Scenario: Adding a Back photo or clearing photos resets Skip Back state
+- **WHEN** a user who clicked **Skip Back** later uploads a Back (Reverse) photo or removes all staged photos
+- **THEN** the system clears the skip-back state so subsequent uploads follow normal two-sided prompting
+
+### Requirement: OpenAI and Anthropic Claude BYOK multimodal AI appraisal
+The system SHALL support workspace BYOK `OPENAI_API_KEY` and `ANTHROPIC_API_KEY` credentials in the multimodal AI appraisal pipeline so users can run AI-assisted valuation, raw grade estimation, and spec inference using OpenAI or Anthropic Claude when Gemini is unconfigured or unavailable.
+
+#### Scenario: Multimodal appraisal via OpenAI BYOK key
+- **WHEN** an item appraisal invokes AI estimation and the workspace has `OPENAI_API_KEY` configured (and Gemini is absent or fails)
+- **THEN** the system sends item metadata and available item photos to OpenAI, normalizes the structured JSON appraisal response, and records `ai_provider` as `OPENAI` in the valuation payload
+
+#### Scenario: Multimodal appraisal via Anthropic Claude BYOK key
+- **WHEN** an item appraisal invokes AI estimation and the workspace has `ANTHROPIC_API_KEY` configured (and Gemini/OpenAI are absent or fail)
+- **THEN** the system sends item metadata and available item photos to Anthropic's Messages API, normalizes the structured JSON appraisal response, and records `ai_provider` as `CLAUDE` in the valuation payload
+
+#### Scenario: Quota cooldown and sanitized error handling for OpenAI and Claude
+- **WHEN** OpenAI or Anthropic returns HTTP 429 or an upstream error during identification or appraisal
+- **THEN** the system activates a short workspace-scoped cooldown for that provider, sanitizes any secret or header details from error messages, and continues cascading to the next configured provider within the request deadline

@@ -250,6 +250,27 @@ describe('SettingsScreen BYOK keys', () => {
     await fireEvent.press(screen.getByLabelText('Cancel API key entry'));
   });
 
+  it('lists OpenAI and Claude keys and saves them under their provider codes', async () => {
+    (api.upsertCredential as jest.Mock).mockResolvedValueOnce({}).mockResolvedValueOnce({});
+    await mount();
+    expect(await screen.findByText('OpenAI API Key')).toBeTruthy();
+    expect(screen.getByText('Anthropic Claude API Key')).toBeTruthy();
+
+    await fireEvent.press(await screen.findByTestId('edit-credential-OPENAI_API_KEY'));
+    await fireEvent.changeText(screen.getByTestId('api-key-input'), ' sk-openai-test-123 ');
+    await fireEvent.press(screen.getByTestId('save-key-button'));
+    await waitFor(() => expect(Alert.alert).toHaveBeenLastCalledWith('Success', 'OpenAI API Key key updated!'));
+    expect(api.upsertCredential).toHaveBeenLastCalledWith('OPENAI_API_KEY', 'sk-openai-test-123');
+
+    await fireEvent.press(await screen.findByTestId('edit-credential-ANTHROPIC_API_KEY'));
+    await fireEvent.changeText(screen.getByTestId('api-key-input'), 'sk-ant-test-456');
+    await fireEvent.press(screen.getByTestId('save-key-button'));
+    await waitFor(() =>
+      expect(Alert.alert).toHaveBeenLastCalledWith('Success', 'Anthropic Claude API Key key updated!'),
+    );
+    expect(api.upsertCredential).toHaveBeenLastCalledWith('ANTHROPIC_API_KEY', 'sk-ant-test-456');
+  });
+
   it('removes a configured key after confirmation and reports failures', async () => {
     (api.deleteCredential as jest.Mock).mockResolvedValueOnce(undefined).mockRejectedValueOnce(new Error('locked')).mockRejectedValueOnce({});
     await mount();

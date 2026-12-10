@@ -364,6 +364,8 @@ class ProviderCredential(models.Model):
 
     class Provider(models.TextChoices):
         GEMINI = "GEMINI", "Google Gemini API"
+        OPENAI_API_KEY = "OPENAI_API_KEY", "OpenAI API Key"
+        ANTHROPIC_API_KEY = "ANTHROPIC_API_KEY", "Anthropic Claude API Key"
         GROQ_API_KEY = "GROQ_API_KEY", "Groq API Key (Free Tier)"
         OPENROUTER_API_KEY = "OPENROUTER_API_KEY", "OpenRouter API Key (Free Models)"
         PCGS = "PCGS", "PCGS API Token"
