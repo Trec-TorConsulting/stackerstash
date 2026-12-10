@@ -146,3 +146,53 @@ class AppraisalJob(models.Model):
             )
         ]
 
+
+class AppraisalAiCache(models.Model):
+    """Workspace-scoped AI appraisal payload, reused while spot stays within 1%."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    workspace = models.ForeignKey(
+        Workspace, on_delete=models.CASCADE, related_name="appraisal_ai_caches"
+    )
+    cache_key = models.CharField(max_length=64)
+    valuation_mode = models.CharField(max_length=16, default="RETAIL")
+    payload = models.JSONField(default=dict, blank=True)
+    spot_map = models.JSONField(default=dict, blank=True)
+    expires_at = models.DateTimeField()
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["workspace", "cache_key", "valuation_mode"],
+                name="uniq_appraisal_ai_cache_ws_key_mode",
+            )
+        ]
+
+
+class PhotoGradeCache(models.Model):
+    """Exact normalized-photo grade observation. No perceptual near-matches."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    workspace = models.ForeignKey(
+        Workspace, on_delete=models.CASCADE, related_name="photo_grade_caches"
+    )
+    sha256 = models.CharField(max_length=64)
+    estimated_grade = models.CharField(max_length=32, blank=True, default="")
+    estimated_grade_range = models.CharField(max_length=32, blank=True, default="")
+    estimated_grade_rationale = models.TextField(blank=True, default="")
+    raw_condition = models.CharField(max_length=8, blank=True, default="")
+    grading_upside_usd = models.CharField(max_length=32, blank=True, default="")
+    expires_at = models.DateTimeField()
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["workspace", "sha256"],
+                name="uniq_photo_grade_cache_ws_sha",
+            )
+        ]
+

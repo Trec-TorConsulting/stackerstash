@@ -12,7 +12,7 @@ from PIL import Image
 
 from apps.accounts.models import Workspace
 from apps.catalog.image_io import safe_open_image
-from apps.vision.models import CertLookupCache, ImageIdentificationCache
+from apps.vision.models import CertLookupCache, ImageIdentificationCache, PublicCertIdentity
 
 logger = logging.getLogger(__name__)
 
@@ -197,13 +197,18 @@ def lookup_cert_cache(
         ).first()
     except Exception:
         row = None
-    if row and row.payload:
+    vault_payload = row.payload if row and row.payload else None
+    if vault_payload:
         try:
-            cache.set(redis_key, row.payload, _CACHE_TTL_SECONDS)
+            cache.set(redis_key, vault_payload, _CACHE_TTL_SECONDS)
         except Exception as exc:
             logger.debug("Redis cert cache fill skipped: %s", exc)
-        return row.payload
-    return None
+    public_payload = lookup_public_cert_identity(svc, num)
+    if vault_payload and public_payload:
+        merged = dict(public_payload)
+        merged.update(vault_payload)
+        return merged
+    return vault_payload or public_payload
 
 
 def store_cert_cache(
@@ -236,3 +241,90 @@ def store_cert_cache(
         cache.set(redis_key, payload, _CACHE_TTL_SECONDS)
     except Exception as exc:
         logger.debug("Redis cert cache store skipped: %s", exc)
+    if svc != "NUMISTA":
+        store_public_cert_identity(svc, num, payload)
+
+
+def extract_public_cert_identity(payload: dict[str, Any]) -> dict[str, Any] | None:
+    """Copy only public identity fields. Prices and raw provider bodies stay out."""
+    if not isinstance(payload, dict):
+        return None
+    specs = payload.get("specs") if isinstance(payload.get("specs"), dict) else {}
+    raw = payload.get("raw") if isinstance(payload.get("raw"), dict) else {}
+    catalog = specs.get("catalog_numbers") if isinstance(specs.get("catalog_numbers"), dict) else {}
+    identity = {
+        "grade": str(payload.get("grade") or raw.get("Grade") or raw.get("GradeName") or "")[:32],
+        "designation": str(payload.get("designation") or raw.get("Designation") or "")[:64],
+        "year": str(payload.get("year") or raw.get("Year") or "")[:16],
+        "denomination": str(payload.get("denomination") or raw.get("Denomination") or "")[:64],
+        "title": str(payload.get("title") or raw.get("Name") or raw.get("Title") or raw.get("CoinName") or "")[:200],
+        "mint_mark": str(specs.get("mint_mark") or raw.get("MintMark") or "")[:16],
+        "catalog_numbers": {str(k): str(v) for k, v in catalog.items() if v not in (None, "")},
+    }
+    identity = {key: value for key, value in identity.items() if value not in ("", {}, None)}
+    if not identity.get("grade") and not identity.get("title"):
+        return None
+    return identity
+
+
+def store_public_cert_identity(grading_service: str, cert_number: str, payload: dict[str, Any]) -> None:
+    identity = extract_public_cert_identity(payload)
+    if not identity:
+        return
+    PublicCertIdentity.objects.update_or_create(
+        grading_service=grading_service,
+        cert_number=cert_number,
+        defaults={
+            "grade": identity.get("grade", ""),
+            "designation": identity.get("designation", ""),
+            "year": identity.get("year", ""),
+            "denomination": identity.get("denomination", ""),
+            "title": identity.get("title", ""),
+            "mint_mark": identity.get("mint_mark", ""),
+            "catalog_numbers": identity.get("catalog_numbers") or {},
+            "expires_at": timezone.now() + timedelta(days=30),
+        },
+    )
+    try:
+        cache.set(
+            f"vision:certidentity:{grading_service}:{cert_number}",
+            identity,
+            _CACHE_TTL_SECONDS,
+        )
+    except Exception as exc:
+        logger.debug("Redis public cert identity store skipped: %s", exc)
+
+
+def lookup_public_cert_identity(grading_service: str, cert_number: str) -> dict[str, Any] | None:
+    redis_key = f"vision:certidentity:{grading_service}:{cert_number}"
+    try:
+        cached = cache.get(redis_key)
+        if isinstance(cached, dict) and cached:
+            return cached
+    except Exception as exc:
+        logger.debug("Redis public cert identity read skipped: %s", exc)
+    row = (
+        PublicCertIdentity.objects.filter(
+            grading_service=grading_service,
+            cert_number=cert_number,
+            expires_at__gt=timezone.now(),
+        )
+        .first()
+    )
+    if row is None:
+        return None
+    identity = {
+        "grade": row.grade,
+        "designation": row.designation,
+        "year": row.year,
+        "denomination": row.denomination,
+        "title": row.title,
+        "mint_mark": row.mint_mark,
+        "catalog_numbers": row.catalog_numbers or {},
+    }
+    identity = {key: value for key, value in identity.items() if value not in ("", {}, None)}
+    try:
+        cache.set(redis_key, identity, _CACHE_TTL_SECONDS)
+    except Exception as exc:
+        logger.debug("Redis public cert identity fill skipped: %s", exc)
+    return identity or None

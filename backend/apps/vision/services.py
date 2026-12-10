@@ -556,7 +556,10 @@ def _call_gemini_vision_model(
     model_name: str,
     timeout: float = 45.0,
 ) -> dict[str, Any]:
-    parts: list[dict[str, Any]] = [{"text": prompt}]
+    from apps.vision.prompt_prefix import split_instruction_prefix
+
+    system_text, user_text = split_instruction_prefix(prompt, IDENTIFICATION_PROMPT)
+    parts: list[dict[str, Any]] = [{"text": user_text}]
     for img_bytes, mime_type in images:
         parts.append(
             {
@@ -579,6 +582,8 @@ def _call_gemini_vision_model(
             "thinkingConfig": {"thinkingBudget": 0},
         },
     }
+    if system_text:
+        payload["systemInstruction"] = {"parts": [{"text": system_text}]}
     with httpx.Client(timeout=timeout) as client:
         resp = client.post(url, json=payload, headers={"x-goog-api-key": api_key})
         try:
@@ -633,8 +638,13 @@ def _call_openai_compat_chat(
     if extra_headers:
         headers.update(extra_headers)
 
+    from apps.vision.prompt_prefix import split_instruction_prefix
+
+    system_text, user_text = split_instruction_prefix(prompt, IDENTIFICATION_PROMPT)
+    if not user_text:
+        user_text = prompt
     if images:
-        content: Any = [{"type": "text", "text": prompt}]
+        content: Any = [{"type": "text", "text": user_text}]
         for img_bytes, mime_type in images:
             b64 = base64.b64encode(img_bytes).decode("ascii")
             content.append(
@@ -644,11 +654,21 @@ def _call_openai_compat_chat(
                 }
             )
     else:
-        content = prompt
+        content = user_text
+    messages: list[dict[str, Any]] = []
+    if system_text:
+        system_content: Any = system_text
+        model_lower = (model_name or "").lower()
+        if "openrouter.ai" in endpoint and ("anthropic" in model_lower or "claude" in model_lower):
+            system_content = [
+                {"type": "text", "text": system_text, "cache_control": {"type": "ephemeral"}}
+            ]
+        messages.append({"role": "system", "content": system_content})
+    messages.append({"role": "user", "content": content})
 
     payload: dict[str, Any] = {
         "model": model_name,
-        "messages": [{"role": "user", "content": content}],
+        "messages": messages,
         "temperature": 0.1,
         "max_tokens": OPENAI_COMPAT_MAX_TOKENS,
         "response_format": {"type": "json_object"},
@@ -664,6 +684,9 @@ def _call_openai_compat_chat(
             detail = _sanitize_error_message(exc.response.text[:300])
             raise RuntimeError(f"HTTP {exc.response.status_code}: {detail}") from exc
         data = resp.json()
+    from apps.vision.prompt_prefix import log_prompt_cache_usage
+
+    log_prompt_cache_usage(model_name, data.get("usage") if isinstance(data, dict) else None)
     text = (data.get("choices") or [{}])[0].get("message", {}).get("content") or ""
     if not str(text).strip():
         raise ValueError("Provider returned empty completion text")
@@ -684,6 +707,12 @@ def _call_anthropic_messages(
         "anthropic-version": "2023-06-01",
         "content-type": "application/json",
     }
+    from apps.vision.prompt_prefix import anthropic_system_blocks, split_instruction_prefix
+
+    system_text, user_text = split_instruction_prefix(prompt, IDENTIFICATION_PROMPT)
+    if not system_text:
+        system_text = ""
+        user_text = prompt
     content: list[dict[str, Any]] = []
     for img_bytes, mime_type in images or []:
         content.append(
@@ -696,21 +725,34 @@ def _call_anthropic_messages(
                 },
             }
         )
-    content.append({"type": "text", "text": prompt})
-    payload: dict[str, Any] = {
-        "model": model_name,
-        "max_tokens": max_tokens,
-        "temperature": 0.1,
-        "messages": [{"role": "user", "content": content}],
-    }
+    content.append({"type": "text", "text": user_text})
+
+    def _payload(*, cache: bool) -> dict[str, Any]:
+        body: dict[str, Any] = {
+            "model": model_name,
+            "max_tokens": max_tokens,
+            "temperature": 0.1,
+            "messages": [{"role": "user", "content": content}],
+        }
+        if system_text:
+            body["system"] = anthropic_system_blocks(system_text, cache=cache)
+        return body
+
+    payload = _payload(cache=bool(system_text))
     with httpx.Client(timeout=timeout) as client:
         resp = client.post(ANTHROPIC_MESSAGES_URL, headers=headers, json=payload)
+        if resp.status_code == 400 and "cache_control" in resp.text:
+            payload = _payload(cache=False)
+            resp = client.post(ANTHROPIC_MESSAGES_URL, headers=headers, json=payload)
         try:
             resp.raise_for_status()
         except httpx.HTTPStatusError as exc:
             detail = _sanitize_error_message(exc.response.text[:300])
             raise RuntimeError(f"HTTP {exc.response.status_code}: {detail}") from exc
         data = resp.json()
+    from apps.vision.prompt_prefix import log_prompt_cache_usage
+
+    log_prompt_cache_usage(model_name, data.get("usage") if isinstance(data, dict) else None)
     text = "".join(
         str(block.get("text") or "")
         for block in (data.get("content") or [])
@@ -1359,6 +1401,109 @@ def _record_vision_success(
     }
 
 
+def _cert_lookup_is_sufficient(parsed: dict[str, Any]) -> bool:
+    grade = str(parsed.get("grade") or "").strip()
+    catalog = parsed.get("catalog_numbers") or {}
+    has_catalog = isinstance(catalog, dict) and any(str(v or "").strip() for v in catalog.values())
+    return bool(
+        grade
+        and (
+            str(parsed.get("title") or "").strip()
+            or str(parsed.get("year") or "").strip()
+            or str(parsed.get("denomination") or "").strip()
+            or has_catalog
+        )
+    )
+
+
+def _parsed_from_cert_lookup(hints: dict[str, Any], lookup: dict[str, Any]) -> dict[str, Any]:
+    raw = lookup.get("raw") if isinstance(lookup.get("raw"), dict) else {}
+    specs = lookup.get("specs") if isinstance(lookup.get("specs"), dict) else {}
+    catalog = specs.get("catalog_numbers") if isinstance(specs.get("catalog_numbers"), dict) else {}
+    parsed = {
+        "category": "SLAB",
+        "title": str(lookup.get("title") or raw.get("Name") or raw.get("Title") or raw.get("CoinName") or "").strip(),
+        "year": str(lookup.get("year") or raw.get("Year") or "").strip(),
+        "denomination": str(lookup.get("denomination") or raw.get("Denomination") or "").strip(),
+        "grade": str(lookup.get("grade") or raw.get("Grade") or raw.get("GradeName") or "").strip(),
+        "grading_service": hints.get("grading_service") or "",
+        "cert_number": hints.get("cert_number") or "",
+        "catalog_numbers": catalog,
+        "ai_confidence": 0.9,
+    }
+    for key, value in specs.items():
+        if key not in parsed and value not in (None, "", [], {}):
+            parsed[key] = value
+    if lookup.get("verification_url"):
+        parsed["verification_url"] = lookup["verification_url"]
+    return parsed
+
+
+def _try_live_cert_identification(
+    *,
+    workspace: Workspace,
+    hints: dict[str, Any],
+    images: list[tuple[bytes, str]],
+    barcode_hint: str | None,
+    intake_mode: str,
+    deadline: float,
+) -> dict[str, Any] | None:
+    """Return a CERT_LOOKUP success, or None to continue the cascade.
+
+    Live HTTP is skipped when fewer than 10 seconds remain. A verification URL
+    alone does not finish identification.
+    """
+    service = str(hints.get("grading_service") or "").strip().upper()
+    cert = str(hints.get("cert_number") or "").strip()
+    if not service or service == "NONE" or not cert:
+        return None
+    from apps.vision.cache import lookup_cert_cache
+
+    cached = lookup_cert_cache(service, cert, workspace=workspace)
+    if isinstance(cached, dict):
+        parsed = _parsed_from_cert_lookup(hints, cached)
+        if _cert_lookup_is_sufficient(parsed) and "market_value" not in cached:
+            return _record_vision_success(
+                workspace,
+                "CERT_LOOKUP",
+                {"parsed": parsed, "raw": {}},
+                images,
+                barcode_hint,
+                intake_mode,
+                warning="Identified from shared cert identity (0 AI tokens).",
+            )
+    if deadline - time.monotonic() < 10.0:
+        logger.info("Skipping live cert lookup; under 10 seconds remain")
+        return None
+    from apps.valuation.providers import lookup_cert_metadata
+
+    try:
+        lookup = lookup_cert_metadata(
+            service,
+            cert,
+            pcgs_token=_get_secret(workspace, ProviderCredential.Provider.PCGS) or None,
+            psa_token=_get_secret(workspace, ProviderCredential.Provider.PSA_API_TOKEN) or None,
+            workspace=workspace,
+        )
+    except Exception as exc:
+        logger.warning("Live cert lookup failed: %s", _sanitize_error_message(str(exc)))
+        return None
+    if not isinstance(lookup, dict):
+        return None
+    parsed = _parsed_from_cert_lookup(hints, lookup)
+    if not _cert_lookup_is_sufficient(parsed):
+        return None
+    return _record_vision_success(
+        workspace,
+        "CERT_LOOKUP",
+        {"parsed": parsed, "raw": lookup.get("raw") or {}},
+        images,
+        barcode_hint,
+        intake_mode,
+        warning="Identified from the grading service cert lookup (0 AI tokens).",
+    )
+
+
 def identify_images(
     images: list[tuple[bytes, str]],
     workspace: Workspace,
@@ -1501,6 +1646,17 @@ def identify_images(
             "verification_warnings": v_warnings,
             "quota_deferred": True,
         }
+
+    cert_hit = _try_live_cert_identification(
+        workspace=workspace,
+        hints=hints,
+        images=images,
+        barcode_hint=barcode_hint,
+        intake_mode=intake_mode,
+        deadline=deadline,
+    )
+    if cert_hit is not None:
+        return cert_hit
 
     prompt = IDENTIFICATION_PROMPT
     if barcode_hint:
@@ -2064,7 +2220,10 @@ def _extract_gemini_grounded_sources(data: dict[str, Any]) -> list[dict[str, str
 
 
 def estimate_item_value_with_ai(
-    item: CollectionItem, workspace: Workspace
+    item: CollectionItem,
+    workspace: Workspace,
+    *,
+    include_photos: bool = True,
 ) -> tuple[Decimal | None, dict[str, Any]]:
     """Multimodal AI appraisal using item photos (when present), optional search grounding, and raw grade estimation."""
     gemini_key = _get_secret(workspace, ProviderCredential.Provider.GEMINI)
@@ -2077,10 +2236,13 @@ def estimate_item_value_with_ai(
     if not gemini_key and not openai_key and not anthropic_key and not groq_key and not openrouter_key and not ollama_url:
         return None, {}
 
-    encoded_photos = _collect_item_photo_b64(item, limit=2, max_dimension=768)
+    encoded_photos = (
+        _collect_item_photo_b64(item, limit=2, max_dimension=768) if include_photos else []
+    )
     photo_inspected = len(encoded_photos) > 0
     is_raw_gradeable = (
-        item.grading_service == CollectionItem.GradingService.NONE
+        include_photos
+        and item.grading_service == CollectionItem.GradingService.NONE
         and item.category in {"COIN", "PAPER", "FLIPPER", "ROUND", "CARD"}
     )
     if item.is_card_item:
@@ -2141,7 +2303,10 @@ def estimate_item_value_with_ai(
         if _is_gemini_in_cooldown(workspace):
             gemini_quota_hit = True
         else:
-            parts: list[dict[str, Any]] = [{"text": prompt}]
+            from apps.vision.prompt_prefix import split_instruction_prefix
+
+            system_text, user_text = split_instruction_prefix(prompt)
+            parts: list[dict[str, Any]] = [{"text": user_text}]
             for mime, b64 in encoded_photos:
                 parts.append({"inlineData": {"mimeType": mime, "data": b64}})
 
@@ -2161,17 +2326,19 @@ def estimate_item_value_with_ai(
                         break
                     payload_body: dict[str, Any] = {
                         "contents": [{"parts": parts}],
-                        "generationConfig": (
-                            {"temperature": 0.1, "maxOutputTokens": 768, "thinkingConfig": {"thinkingBudget": 0}}
-                            if use_grounding
-                            else {
-                                "responseMimeType": "application/json",
-                                "temperature": 0.1,
-                                "maxOutputTokens": 768,
-                                "thinkingConfig": {"thinkingBudget": 0},
-                            }
-                        ),
                     }
+                    if system_text:
+                        payload_body["systemInstruction"] = {"parts": [{"text": system_text}]}
+                    payload_body["generationConfig"] = (
+                        {"temperature": 0.1, "maxOutputTokens": 768, "thinkingConfig": {"thinkingBudget": 0}}
+                        if use_grounding
+                        else {
+                            "responseMimeType": "application/json",
+                            "temperature": 0.1,
+                            "maxOutputTokens": 768,
+                            "thinkingConfig": {"thinkingBudget": 0},
+                        }
+                    )
                     if use_grounding:
                         payload_body["tools"] = [{"google_search": {}}]
                     try:

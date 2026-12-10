@@ -53,7 +53,7 @@ The system SHALL allow users on mobile and desktop browsers to capture or upload
 - **THEN** URL validation accepts the allowlisted cluster service URL without triggering SSRF suffix rejections
 
 ### Requirement: Multimodal Vision AI identification with fallback
-The system SHALL identify items using a local-first cascade—checking image hash caches, decoding barcodes/QR codes, running local OCR, and matching the static reference catalog before invoking a text-only LLM tier on rich OCR text or escalating to Vision AI when local and text tiers cannot **confidently and grounded** resolve the item. A text-only LLM result SHALL NOT finalize identification when its title, denomination, metal, purity, or weight claims are not supported by the OCR text or a static/catalog match.
+The system SHALL identify items using a local-first cascade—checking image hash caches, decoding barcodes/QR codes, running local OCR, matching the static reference catalog, and, when that pass yields a valid grading service and cert number, performing a live grading-service lookup—before invoking a text-only LLM tier on rich OCR text or escalating to Vision AI when local, cert, and text tiers cannot **confidently and grounded** resolve the item. A text-only LLM result SHALL NOT finalize identification when its title, denomination, metal, purity, or weight claims are not supported by the OCR text or a static/catalog match.
 
 #### Scenario: Identify a Geiger silver bar or paper bill via Vision AI
 - **WHEN** a user submits a photo of a Geiger silver slab or US/foreign paper banknote that requires Vision AI escalation
@@ -76,7 +76,7 @@ The system SHALL identify items using a local-first cascade—checking image has
 - **THEN** the system MUST NOT finalize an `OCR_TEXT` bullion/medal candidate; it escalates to compact Vision AI (Gemini → OpenAI → Anthropic Claude → Groq → OpenRouter → Ollama) using the photo(s)
 
 #### Scenario: Compact Vision AI escalation with fallback
-- **WHEN** local, OCR, and text-only tiers cannot confidently identify the item
+- **WHEN** local, OCR, cert, and text-only tiers cannot confidently identify the item
 - **THEN** the system sends a compact composite image to the first configured Vision AI provider in the cascade (Gemini → OpenAI → Anthropic Claude → Groq → OpenRouter → Ollama) and returns structured JSON fields or a `MANUAL_FALLBACK` response if all providers fail
 
 #### Scenario: Identify item using BYOK OpenAI Vision
@@ -96,15 +96,15 @@ The system SHALL identify items using a local-first cascade—checking image has
 - **THEN** the system preserves the uploaded photos and lets the user complete and save the item manually without data loss
 
 ### Requirement: Slab barcode, QR, and cert number extraction
-The system SHALL extract certification numbers from slab barcodes/QR codes and validate `barcode_hint` form inputs against `^[A-Za-z0-9._/-]{1,32}$`, returning only matched certification numbers from `extract_barcode_hint()` rather than arbitrary QR text, and validating and URL-encoding `cert_number` (`^[A-Za-z0-9-]{4,24}$`) before querying `CertLookupCache` (scoped strictly to the active `workspace`) or external grading APIs.
+The system SHALL extract certification numbers from slab barcodes/QR codes and validate `barcode_hint` form inputs against `^[A-Za-z0-9._/-]{1,32}$`, returning only matched certification numbers from `extract_barcode_hint()` rather than arbitrary QR text, and validating and URL-encoding `cert_number` (`^[A-Za-z0-9-]{4,24}$`) before querying cert identity and the workspace price cache or external grading APIs.
 
 #### Scenario: Arbitrary QR payload does not inject into prompts or PCGS URLs
 - **WHEN** an uploaded image contains a QR code with non-cert text or path traversal characters (`../../other`)
 - **THEN** `extract_barcode_hint()` returns an empty string, `barcode_hint` validation rejects invalid characters with HTTP 400/422, and PCGS API calls percent-encode `cert_number` after regex validation
 
 #### Scenario: Workspace-isolated cert cache lookup during identification
-- **WHEN** `identify_images()` checks `CertLookupCache` for an extracted grading service and cert number
-- **THEN** `lookup_cert_cache()` requires a non-null `workspace` and queries only that workspace's non-expired (`expires_at > now`) cache entries
+- **WHEN** `identify_images()` checks the cert cache for an extracted grading service and cert number
+- **THEN** price and raw provider fields come only from that workspace's non-expired cache, and identity fields may come from the shared public cert cache
 
 #### Scenario: Scan or extract PCGS/NGC cert number
 - **WHEN** an image contains a readable slab barcode, QR code, or cert label
@@ -113,6 +113,10 @@ The system SHALL extract certification numbers from slab barcodes/QR codes and v
 #### Scenario: Bounded identification deadline and OCR fallback guard
 - **WHEN** upstream vision providers fail or cascade near the request budget
 - **THEN** `identify_images` enforces a `35.0s` total deadline (safely below Gunicorn's `60s` production worker timeout), preprocesses local `RapidOCR` inputs at `800px` max dimension, and skips `RapidOCR` when fewer than `10.0s` remain—returning a structured `MANUAL_FALLBACK` response instead of a worker-timeout `500`
+
+#### Scenario: Shared identity does not include another vault's price
+- **WHEN** identification uses a shared cert identity hit and this workspace has no price cache for that cert
+- **THEN** the candidate includes grade and identity facts and does not include a market value from another workspace
 
 ### Requirement: Hands-free auto-capture on steady, well-framed shots
 The system SHALL provide an optional hands-free Auto-Capture mode in the guided camera viewfinder that automatically captures a photo once consecutive live frames are well-lit, sharp, and physically steady, with clear countdown feedback and a flip delay between obverse and reverse steps.
@@ -454,3 +458,77 @@ The system SHALL support workspace BYOK `OPENAI_API_KEY` and `ANTHROPIC_API_KEY`
 #### Scenario: Quota cooldown and sanitized error handling for OpenAI and Claude
 - **WHEN** OpenAI or Anthropic returns HTTP 429 or an upstream error during identification or appraisal
 - **THEN** the system activates a short workspace-scoped cooldown for that provider, sanitizes any secret or header details from error messages, and continues cascading to the next configured provider within the request deadline
+
+### Requirement: Live cert lookup before any LLM
+When barcode or OCR yields a valid grading service and cert number, the system SHALL look up that cert before any text or vision model. A grade plus a title, year, denomination, or catalog number SHALL finish as `CERT_LOOKUP`. A verification URL alone SHALL continue the cascade. Services without an API SHALL NOT be scraped or fail the request.
+
+#### Scenario: PCGS facts identify the slab without Vision AI
+- **WHEN** OCR reads a PCGS cert number and the PCGS lookup returns a grade and a year or denomination
+- **THEN** the identify response uses `CERT_LOOKUP`, includes that grade and cert number, and makes no vision or text-model request
+
+#### Scenario: Verification URL alone continues the cascade
+- **WHEN** the lookup returns only an official verification URL
+- **THEN** the candidate keeps the cert number and URL, and identification continues to the text-only or Vision AI tier
+
+#### Scenario: NGC without an API does not error
+- **WHEN** OCR reads an NGC cert and no NGC API credential is configured
+- **THEN** identification does not scrape NGC and continues the cascade with the cert fields attached
+
+#### Scenario: Live lookup is skipped near the deadline
+- **WHEN** fewer than 10 seconds remain in the 35-second identify budget
+- **THEN** the system skips the live cert HTTP call and continues the cascade
+
+#### Scenario: Authenticity still runs
+- **WHEN** a cert lookup fully identifies the slab
+- **THEN** the response still includes the local authenticity status and warnings
+
+### Requirement: Static instructions precede item-specific content
+For Gemini, OpenAI, and Anthropic identification and AI appraisal calls, the system SHALL send static instructions as a byte-stable prefix and SHALL place item metadata, OCR text, and images after that prefix. The normalized JSON contract SHALL stay the same.
+
+#### Scenario: Two appraisals share the instruction prefix
+- **WHEN** two items are appraised with the same provider and model
+- **THEN** the static instruction prefix is byte-identical and the item facts differ only after that prefix
+
+#### Scenario: Normalized keys are unchanged
+- **WHEN** a cached-prefix request succeeds
+- **THEN** the app accepts the same JSON keys it accepts today, including the valuation range and identify candidate fields
+### Requirement: Anthropic caches only the static system text
+Anthropic identification and appraisal requests SHALL set an explicit ephemeral cache breakpoint on the static system text only, using the default 5-minute TTL. The breakpoint SHALL NOT be placed on image blocks, and the request SHALL NOT ask for a 1-hour TTL.
+
+#### Scenario: Anthropic breakpoint stops before the photos
+- **WHEN** an Anthropic identification request includes photos
+- **THEN** the cache breakpoint is on the static system text and the image blocks come after it
+### Requirement: OpenAI and Gemini use implicit prefixes only
+OpenAI requests for `gpt-4o` and `gpt-4o-mini` SHALL rely on implicit prefix caching and SHALL NOT send `prompt_cache_options`. Gemini 2.5 requests SHALL rely on implicit caching of a stable system instruction and SHALL NOT create explicit cached-content resources.
+
+#### Scenario: GPT-4o mini request omits explicit cache options
+- **WHEN** an appraisal calls `gpt-4o-mini`
+- **THEN** the body has a leading system message and no `prompt_cache_options` field
+
+#### Scenario: Gemini request does not create a cache resource
+- **WHEN** a Gemini 2.5 identification or appraisal runs
+- **THEN** the client does not call the cached-content create API
+### Requirement: Groq and OpenRouter cache flags stay provider-specific
+Groq requests SHALL NOT send `cache_control`. OpenRouter requests SHALL send `cache_control` only when the selected model is an Anthropic model.
+
+#### Scenario: Groq vision request has no cache control field
+- **WHEN** the client calls Groq for vision or text
+- **THEN** the JSON body does not contain `cache_control`
+
+#### Scenario: OpenRouter Llama request has no Anthropic breakpoint
+- **WHEN** the selected OpenRouter model is not an Anthropic model
+- **THEN** the request does not include `cache_control`
+### Requirement: Cache setup never fails the collector request
+If a provider rejects the cache breakpoint with HTTP 400, the system SHALL retry that request once without the breakpoint. The system SHALL NOT pad a prompt to reach a provider token floor. Cache usage counters SHALL be logged without the API key and SHALL NOT be shown to collectors.
+
+#### Scenario: HTTP 400 on the breakpoint retries once
+- **WHEN** Anthropic returns HTTP 400 because of `cache_control`
+- **THEN** the system retries the same prompt once without `cache_control` and returns the normalized result
+
+#### Scenario: Short prompt is sent as-is
+- **WHEN** the static prefix is below the provider's cache minimum
+- **THEN** the system sends the original prompt and does not append filler text
+
+#### Scenario: Logs omit the secret
+- **WHEN** a response includes cache-read token counts
+- **THEN** the log line may include those counts and the model name, and it does not include the API key

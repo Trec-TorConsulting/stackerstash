@@ -840,6 +840,34 @@ def reconcile_item_valuation(
     }
 
 
+def _narrative_quotes(
+    cert_res: Any,
+    gs_res: Any,
+    nm_res: Any,
+    card_guide_res: Any,
+    pc_res: Any,
+    tcg_res: Any,
+    collectr_res: Any,
+    comps_res: Any,
+    bullion_bench: Any,
+    goldback_bench: Any,
+    fractional_bench: Any,
+) -> list[tuple[str, Any]]:
+    return [
+        ("PCGS price guide", cert_res),
+        ("Greysheet", gs_res),
+        ("NumisMedia", nm_res),
+        ("Card guide", card_guide_res),
+        ("PriceCharting", pc_res),
+        ("TCGplayer", tcg_res),
+        ("Collectr", collectr_res),
+        ("Marketplace comps", comps_res),
+        ("Dealer benchmark", bullion_bench),
+        ("Goldback exchange", goldback_bench),
+        ("Fractional metal benchmark", fractional_bench),
+    ]
+
+
 def appraise_item(
     item: CollectionItem, workspace: Workspace, job: AppraisalJob | None = None
 ) -> CollectionItem:
@@ -1007,9 +1035,6 @@ def appraise_item(
 
         return None
 
-    def _run_ai():
-        return estimate_item_value_with_ai(item, workspace)
-
     tasks = {
         "cert": _run_cert,
         "greysheet": _run_greysheet,
@@ -1020,7 +1045,6 @@ def appraise_item(
         "tcgplayer": _run_tcgplayer,
         "collectr": _run_collectr,
         "comps": _run_comps,
-        "ai": _run_ai,
     }
 
     with ThreadPoolExecutor(max_workers=5) as pool:
@@ -1043,7 +1067,6 @@ def appraise_item(
     _update_job_step(job, "specs", "DONE")
     _update_job_step(job, "price_guides", "DONE")
     _update_job_step(job, "comps", "DONE")
-    _update_job_step(job, "ai", "DONE")
 
     cert_res = results.get("cert")
     gs_res = results.get("greysheet")
@@ -1051,12 +1074,9 @@ def appraise_item(
     numista_res = results.get("numista")
     card_guide_res = results.get("card_guide")
     pc_res = results.get("pricecharting")
+    tcg_res = results.get("tcgplayer")
+    collectr_res = results.get("collectr")
     comps_res = results.get("comps")
-    ai_tuple = results.get("ai")
-    ai_val, ai_raw = ai_tuple if isinstance(ai_tuple, tuple) else (None, {})
-    if not comps_res and ai_raw.get("grounded_comps"):
-        comps_res = ai_raw.get("grounded_comps")
-        results["comps"] = comps_res
 
     # 1. Enrich specs: STATIC local reference first, then PCGS > NUMISTA > AI
     from apps.catalog.hydration import build_query_for_item, hydrate_from_static_match
@@ -1092,8 +1112,6 @@ def appraise_item(
         spec_candidates.append((cert_res.get("source", "PCGS"), cert_res["specs"]))
     if numista_res and numista_res.get("specs"):
         spec_candidates.append(("NUMISTA", numista_res["specs"]))
-    if ai_raw and isinstance(ai_raw.get("inferred_specs"), dict):
-        spec_candidates.append(("AI", ai_raw["inferred_specs"]))
     _merge_enriched_specs(item, spec_candidates)
 
     # Re-apply circulating / fractional catalog after AI specs, then refresh melt if needed.
@@ -1156,6 +1174,146 @@ def appraise_item(
     )
     like_item_anchor = None if is_card else lookup_vault_like_item_anchor(item)
 
+    from apps.valuation.ai_gate import (
+        coverage_gaps,
+        note_platform_vision_use,
+        strip_grade_fields,
+    )
+    from apps.valuation.appraisal_cache import (
+        item_photo_sha256,
+        lookup_market_appraisal,
+        lookup_photo_grade,
+        photo_grade_covers,
+        should_store_ai_payload,
+        store_market_appraisal,
+        store_photo_grade,
+    )
+
+    def _benchmarks() -> tuple[Any, Any, Any]:
+        if is_card:
+            return None, None, None
+        return (
+            lookup_bullion_dealer_benchmark(
+                item.title, item.metal_type, item.melt_value_unit or Decimal("0.00")
+            ),
+            lookup_goldback_exchange_benchmark(
+                item.title, item.series, item.denomination, item.melt_value_unit or Decimal("0.00")
+            ),
+            lookup_fractional_metal_benchmark(
+                item.title,
+                item.series,
+                item.denomination,
+                item.notes,
+                item.metal_type,
+                item.fine_troy_oz or Decimal("0"),
+                item.melt_value_unit or Decimal("0.00"),
+                attributes=dict(item.attributes or {}),
+            ),
+        )
+
+    non_melt_quotes = [
+        cert_res,
+        gs_res,
+        nm_res,
+        card_guide_res,
+        pc_res,
+        tcg_res,
+        collectr_res,
+        comps_res,
+        bullion_bench,
+        goldback_bench,
+        fractional_bench,
+    ]
+    from apps.valuation.narrative import prime_rule_narrative
+
+    prime_rule_narrative(
+        item,
+        melt=item.melt_value_unit or Decimal("0.00"),
+        market=item.market_value_unit if item.market_value_unit and item.market_value_unit > 0 else None,
+        market_quotes=_narrative_quotes(
+            cert_res, gs_res, nm_res, card_guide_res, pc_res, tcg_res, collectr_res, comps_res,
+            bullion_bench, goldback_bench, fractional_bench,
+        ),
+    )
+
+    photo_sha = ""
+    try:
+        photo_sha = item_photo_sha256(item)
+    except Exception as exc:
+        logger.debug("Photo hash skipped for item %s: %s", item.id, exc)
+    photo_hit = photo_grade_covers(item, workspace, photo_sha) if photo_sha else False
+    gaps = coverage_gaps(
+        item,
+        non_melt_quotes=non_melt_quotes,
+        like_item_anchor=like_item_anchor,
+        photo_grade_hit=photo_hit,
+    )
+    provenance = item.specs_provenance if isinstance(item.specs_provenance, dict) else {}
+    user_locked_grade = provenance.get("estimated_grade") == "USER" and bool(str(item.estimated_grade or "").strip())
+    certified_grade = (
+        item.grading_service != CollectionItem.GradingService.NONE and bool(str(item.grade or "").strip())
+    )
+    grade_covered = "grade" not in gaps
+    ai_status = "SKIPPED_COVERED"
+    ai_val: Decimal | None = None
+    ai_raw: dict[str, Any] = {}
+    if gaps:
+        cached_ai = lookup_market_appraisal(item, workspace, spots=spots)
+        if cached_ai is not None:
+            ai_val, ai_raw = cached_ai
+            ai_raw = dict(ai_raw or {})
+            ai_status = "CACHE_HIT"
+            note_platform_vision_use(skipped=True)
+        else:
+            note_platform_vision_use(skipped=False)
+            ai_status = "CALLED"
+            include_photos = not grade_covered
+            try:
+                ai_tuple = estimate_item_value_with_ai(
+                    item,
+                    workspace,
+                    include_photos=include_photos,
+                )
+            except Exception as exc:
+                sanitized_err = _sanitize_error_message(str(exc))
+                logger.warning("Appraisal provider ai failed for item %s: %s", item.id, sanitized_err)
+                errors["ai"] = sanitized_err
+                ai_tuple = None
+            if isinstance(ai_tuple, tuple):
+                ai_val, ai_raw = ai_tuple if isinstance(ai_tuple[1], dict) else (ai_tuple[0], {})
+                ai_raw = dict(ai_raw or {})
+            if should_store_ai_payload(ai_val, ai_raw):
+                store_market_appraisal(item, workspace, ai_val, ai_raw, spots=spots)
+                if include_photos and photo_sha:
+                    store_photo_grade(workspace, photo_sha, ai_raw)
+        if user_locked_grade or certified_grade:
+            ai_raw = strip_grade_fields(ai_raw)
+        elif photo_hit:
+            observed = lookup_photo_grade(workspace, photo_sha) or {}
+            for key in (
+                "estimated_grade",
+                "estimated_grade_range",
+                "estimated_grade_rationale",
+                "raw_condition",
+                "grading_upside_usd",
+            ):
+                if observed.get(key) and not ai_raw.get(key):
+                    ai_raw[key] = observed[key]
+        if not comps_res and ai_raw.get("grounded_comps"):
+            comps_res = ai_raw.get("grounded_comps")
+            results["comps"] = comps_res
+        if isinstance(ai_raw.get("inferred_specs"), dict):
+            _merge_enriched_specs(item, [("AI", ai_raw["inferred_specs"])])
+            if apply_emerging_liberty_specs_to_item(item):
+                item.save()
+            elif apply_fractional_specs_to_item(item):
+                item.save()
+            refresh_item_melt_from_latest_spot(item, spots)
+            bullion_bench, goldback_bench, fractional_bench = _benchmarks()
+    else:
+        note_platform_vision_use(skipped=True)
+    _update_job_step(job, "ai", "DONE")
+
     reconciled = reconcile_item_valuation(
         item,
         cert_res=cert_res,
@@ -1179,10 +1337,20 @@ def appraise_item(
     low_val = reconciled["market_value_low"]
     high_val = reconciled["market_value_high"]
     confidence = reconciled["valuation_confidence"]
-    drivers = reconciled["valuation_drivers"]
     sources_payload = reconciled["sources_payload"]
-    tier = reconciled["collectibility_tier"]
-    hold_outlook = reconciled["hold_outlook"]
+    from apps.valuation.narrative import finalize_narrative
+
+    tier, drivers, hold_outlook = finalize_narrative(
+        item,
+        melt=item.melt_value_unit or Decimal("0.00"),
+        market=final_val,
+        market_quotes=_narrative_quotes(
+            cert_res, gs_res, nm_res, card_guide_res, pc_res, tcg_res, collectr_res, comps_res,
+            bullion_bench, goldback_bench, fractional_bench,
+        ),
+        ai_raw=None if ai_status == "SKIPPED_COVERED" else ai_raw,
+        base_drivers=reconciled["valuation_drivers"],
+    )
     # Raw / ungraded grade estimation enrichment (preserve USER override)
     if (
         item.grading_service == CollectionItem.GradingService.NONE
@@ -1226,13 +1394,30 @@ def appraise_item(
     title_change: dict[str, str] | None = None
     prov = dict(item.specs_provenance or {})
     if prov.get("title") != "USER":
-        ai_title = (ai_raw.get("normalized_title") or "").strip() if ai_raw else ""
-        candidate_title = _clean_item_title(ai_title) if ai_title else _clean_item_title(item.title)
-        if candidate_title and candidate_title != item.title:
-            title_change = {"from": item.title, "to": candidate_title}
-            item.title = candidate_title
-            prov["title"] = "AI" if ai_title else "AUTO"
-            item.specs_provenance = prov
+        from apps.valuation.narrative import build_rule_title
+
+        ai_title = (ai_raw.get("normalized_title") or "").strip() if ai_raw and ai_status != "SKIPPED_COVERED" else ""
+        if ai_title:
+            candidate_title = _clean_item_title(ai_title)
+            if candidate_title and candidate_title != item.title:
+                title_change = {"from": item.title, "to": candidate_title}
+                item.title = candidate_title
+                prov["title"] = "AI"
+                item.specs_provenance = prov
+        elif not str(item.title or "").strip() or prov.get("title") == "AUTO":
+            candidate_title = _clean_item_title(build_rule_title(item))
+            if candidate_title and candidate_title != item.title:
+                title_change = {"from": item.title, "to": candidate_title}
+                item.title = candidate_title
+                prov["title"] = "RULE"
+                item.specs_provenance = prov
+        else:
+            candidate_title = _clean_item_title(item.title)
+            if candidate_title and candidate_title != item.title:
+                title_change = {"from": item.title, "to": candidate_title}
+                item.title = candidate_title
+                prov["title"] = "AUTO"
+                item.specs_provenance = prov
 
     if ai_raw.get("ai_provider") in {"GEMINI", "OPENAI", "CLAUDE"}:
         # A complete multimodal appraisal from any BYOK provider resolves the deferred-enrichment queue.
@@ -1274,6 +1459,8 @@ def appraise_item(
                 "estimated_grade_range",
                 "estimated_grade_rationale",
                 "grading_upside_usd",
+                "title",
+                "specs_provenance",
                 "updated_at",
             ]
         )
@@ -1295,6 +1482,7 @@ def appraise_item(
                 "grounded_sources": ai_raw.get("grounded_sources") or [],
                 "title_updated": title_change,
                 "errors": errors,
+                "ai_status": ai_status,
             },
         )
     elif ai_raw.get("gemini_quota_hit") or ai_raw.get("ai_provider") == "GEMINI":
