@@ -45,9 +45,6 @@ def parse_silverback_denomination(*parts: str | None) -> str | None:
         return None
     if _ONE_DENOM_RE.search(text) or _KNOWN_DESIGN_RE.search(text):
         return "1"
-    exact = text.strip().lower()
-    if exact in {"1", "1 silverback"}:
-        return "1"
     return None
 
 
