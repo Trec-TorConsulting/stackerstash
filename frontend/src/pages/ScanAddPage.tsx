@@ -397,6 +397,8 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
   const [quotaDeferred, setQuotaDeferred] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // Upload-only: user explicitly chose to continue with a single Front (Obverse) photo.
+  const [skipBack, setSkipBack] = useState(false);
   const [planLimitError, setPlanLimitError] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const [batchMode, setBatchMode] = useState(false);
@@ -486,7 +488,7 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
   function canIdentifyFiles(targetFiles: StagedPhoto[]) {
     const needsBothSides =
       form.category === "COIN" || form.category === "SLAB" || form.category === "PAPER";
-    if (!needsBothSides) return true;
+    if (!needsBothSides || skipBack) return true;
     return (
       targetFiles.some((f) => f.label === "OBVERSE") &&
       targetFiles.some((f) => f.label === "REVERSE")
@@ -807,7 +809,19 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
     intakeSource === "UPLOAD" && (form.category === "COIN" || form.category === "PAPER");
   const hasObverse = files.some((f) => f.label === "OBVERSE");
   const hasReverse = files.some((f) => f.label === "REVERSE");
-  const missingRequiredSides = needsFrontBack && (!hasObverse || !hasReverse);
+  const MISSING_SIDES_ERROR =
+    "Upload requires both Front (Obverse) and Back (Reverse) photos for Coins and Paper Notes.";
+  const missingRequiredSides = needsFrontBack && (!hasObverse || !hasReverse) && !skipBack;
+  // Skip Back applies only to the current single-sided attempt: a Back photo or an empty tray clears it.
+  useEffect(() => {
+    if (hasReverse || files.length === 0) setSkipBack(false);
+  }, [hasReverse, files.length]);
+
+  function handleSkipBack() {
+    setSkipBack(true);
+    setError((prev) => (prev === MISSING_SIDES_ERROR ? null : prev));
+    if (!identifying && files.length > 0) void runIdentify(files, intakeSource);
+  }
 
   async function runIdentify(
     targetFiles: StagedPhoto[] = files,
@@ -933,7 +947,7 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
     e.preventDefault();
     if (savingRef.current) return;
     if (missingRequiredSides) {
-      setError("Upload requires both Front (Obverse) and Back (Reverse) photos for Coins and Paper Notes.");
+      setError(MISSING_SIDES_ERROR);
       return;
     }
     if (verificationStatus === "FLAGGED" && !overrideConfirmed) {
@@ -1502,11 +1516,22 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
             )}
 
             {missingRequiredSides && (
-              <div className="flex items-center gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-200">
+              <div className="flex flex-wrap items-center gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-200">
                 <AlertTriangle className="h-4 w-4 shrink-0 text-amber-400" />
-                <span>
-                  Upload requires both Front (Obverse) and Back (Reverse) photos for Coins and Paper Notes.
+                <span className="flex-1 min-w-[200px]">
+                  {hasObverse
+                    ? "Front photo staged. Add a Back (Reverse) photo for better accuracy, or skip back to continue."
+                    : MISSING_SIDES_ERROR}
                 </span>
+                {hasObverse && (
+                  <button
+                    type="button"
+                    onClick={handleSkipBack}
+                    className="px-3 py-1.5 rounded-lg border border-amber-400/50 text-amber-100 font-semibold hover:bg-amber-500/20 transition"
+                  >
+                    Skip Back
+                  </button>
+                )}
               </div>
             )}
 

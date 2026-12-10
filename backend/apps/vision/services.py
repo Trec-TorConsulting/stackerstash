@@ -59,6 +59,20 @@ OPENROUTER_TEXT_MODELS: tuple[str, ...] = (
 )
 OPENROUTER_TEXT_MODEL = os.getenv("OPENROUTER_TEXT_MODEL", "openrouter/free")
 OPENAI_COMPAT_MAX_TOKENS = int(os.getenv("OPENAI_COMPAT_MAX_TOKENS", "1024"))
+OPENAI_CHAT_URL = "https://api.openai.com/v1/chat/completions"
+OPENAI_VISION_MODELS: tuple[str, ...] = (
+    "gpt-4o-mini",
+    "gpt-4o",
+)
+OPENAI_VISION_MODEL = os.getenv("OPENAI_VISION_MODEL", "gpt-4o-mini")
+OPENAI_TEXT_MODEL = os.getenv("OPENAI_TEXT_MODEL", "gpt-4o-mini")
+ANTHROPIC_MESSAGES_URL = "https://api.anthropic.com/v1/messages"
+ANTHROPIC_VISION_MODELS: tuple[str, ...] = (
+    "claude-sonnet-4-20250514",
+    "claude-3-5-haiku-latest",
+)
+ANTHROPIC_VISION_MODEL = os.getenv("ANTHROPIC_VISION_MODEL", "claude-sonnet-4-20250514")
+ANTHROPIC_TEXT_MODEL = os.getenv("ANTHROPIC_TEXT_MODEL", "claude-3-5-haiku-latest")
 
 IDENTIFICATION_PROMPT = """You are an expert numismatist, paper-currency specialist, trading-card authenticator, and precious-metals bullion appraiser.
 Analyze the provided image(s) of a collectible or bullion item (which may be a coin, paper banknote, bar/ingot such as Geiger or 1kg copper, round, coin flip, trading/TCG/sports card, or PCGS/NGC/PMG/CACG/ANACS/PSA/BGS/CGC/SGC/TAG graded slab).
@@ -438,7 +452,7 @@ def _sanitize_error_message(message: str) -> str:
         str(message),
         flags=re.IGNORECASE,
     )
-    cleaned = re.sub(r"(Bearer\s+|x-goog-api-key['\"]?\s*[:=]\s*['\"]?)[^\s\"',}]+", r"\1***", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"(Bearer\s+|x-(?:goog-)?api-key['\"]?\s*[:=]\s*['\"]?)[^\s\"',}]+", r"\1***", cleaned, flags=re.IGNORECASE)
     cleaned = re.sub(r"\b(AIza[0-9A-Za-z_-]{10,}|gsk_[0-9A-Za-z_-]{10,}|sk-[0-9A-Za-z_-]{10,})\b", "***", cleaned)
     return cleaned
 
@@ -656,6 +670,57 @@ def _call_openai_compat_chat(
     return {"parsed": _extract_json_block(str(text)), "raw": data}
 
 
+def _call_anthropic_messages(
+    api_key: str,
+    model_name: str,
+    prompt: str,
+    images: list[tuple[bytes, str]] | None = None,
+    max_tokens: int = 1024,
+    timeout: float = 25.0,
+) -> dict[str, Any]:
+    """Call Anthropic's Messages API for multimodal (base64 image blocks) or text-only structuring."""
+    headers = {
+        "x-api-key": api_key,
+        "anthropic-version": "2023-06-01",
+        "content-type": "application/json",
+    }
+    content: list[dict[str, Any]] = []
+    for img_bytes, mime_type in images or []:
+        content.append(
+            {
+                "type": "image",
+                "source": {
+                    "type": "base64",
+                    "media_type": mime_type or "image/jpeg",
+                    "data": base64.b64encode(img_bytes).decode("ascii"),
+                },
+            }
+        )
+    content.append({"type": "text", "text": prompt})
+    payload: dict[str, Any] = {
+        "model": model_name,
+        "max_tokens": max_tokens,
+        "temperature": 0.1,
+        "messages": [{"role": "user", "content": content}],
+    }
+    with httpx.Client(timeout=timeout) as client:
+        resp = client.post(ANTHROPIC_MESSAGES_URL, headers=headers, json=payload)
+        try:
+            resp.raise_for_status()
+        except httpx.HTTPStatusError as exc:
+            detail = _sanitize_error_message(exc.response.text[:300])
+            raise RuntimeError(f"HTTP {exc.response.status_code}: {detail}") from exc
+        data = resp.json()
+    text = "".join(
+        str(block.get("text") or "")
+        for block in (data.get("content") or [])
+        if block.get("type") == "text"
+    )
+    if not text.strip():
+        raise ValueError("Anthropic returned empty completion text")
+    return {"parsed": _extract_json_block(text), "raw": data}
+
+
 _GEMINI_COOLDOWN_SECONDS = 120
 
 
@@ -669,6 +734,22 @@ def _is_gemini_in_cooldown(workspace: Workspace) -> bool:
 
 def _mark_gemini_cooldown(workspace: Workspace, ttl: int = _GEMINI_COOLDOWN_SECONDS) -> None:
     cache.set(_gemini_cooldown_key(workspace), True, timeout=ttl)
+
+
+_PROVIDER_COOLDOWN_SECONDS = 120
+
+
+def _provider_cooldown_key(provider: str, workspace: Workspace) -> str:
+    return f"vision:{provider}_quota_cooldown:{workspace.id}"
+
+
+def _is_provider_in_cooldown(provider: str, workspace: Workspace) -> bool:
+    """Per-workspace 429 cooldown for BYOK providers (e.g. ``openai``, ``claude``)."""
+    return bool(cache.get(_provider_cooldown_key(provider, workspace)))
+
+
+def _mark_provider_cooldown(provider: str, workspace: Workspace, ttl: int = _PROVIDER_COOLDOWN_SECONDS) -> None:
+    cache.set(_provider_cooldown_key(provider, workspace), True, timeout=ttl)
 
 
 def _is_quota_error(msg: str) -> bool:
@@ -999,6 +1080,8 @@ def _attempt_ocr_fallback(
     deadline: float | None = None,
     precomputed_ocr_text: str | None = None,
     precomputed_hints: dict[str, Any] | None = None,
+    openai_key: str = "",
+    anthropic_key: str = "",
 ) -> dict[str, Any] | None:
     """Run local OCR, optional text-only LLM structuring, and deterministic catalog enrichment."""
     if deadline is not None and deadline - time.monotonic() < 12.0:
@@ -1066,6 +1149,33 @@ def _attempt_ocr_fallback(
                 "Gemini-Text",
                 lambda: _call_gemini_vision_model(
                     [], gemini_key, ocr_prompt, "gemini-2.5-flash-lite", timeout=_text_timeout()
+                ),
+            )
+        )
+    if openai_key:
+        text_attempts.append(
+            (
+                "OpenAI-Text",
+                lambda: _call_openai_compat_chat(
+                    OPENAI_CHAT_URL,
+                    openai_key,
+                    OPENAI_TEXT_MODEL,
+                    ocr_prompt,
+                    images=None,
+                    timeout=_text_timeout(),
+                ),
+            )
+        )
+    if anthropic_key:
+        text_attempts.append(
+            (
+                "Claude-Text",
+                lambda: _call_anthropic_messages(
+                    anthropic_key,
+                    ANTHROPIC_TEXT_MODEL,
+                    ocr_prompt,
+                    images=None,
+                    timeout=_text_timeout(),
                 ),
             )
         )
@@ -1397,6 +1507,8 @@ def identify_images(
         prompt += f"\nDetected slab barcode/QR hint: {barcode_hint}\n"
 
     gemini_key = _get_secret(workspace, ProviderCredential.Provider.GEMINI)
+    openai_key = _get_secret(workspace, ProviderCredential.Provider.OPENAI_API_KEY)
+    anthropic_key = _get_secret(workspace, ProviderCredential.Provider.ANTHROPIC_API_KEY)
     groq_key = _get_secret(workspace, ProviderCredential.Provider.GROQ_API_KEY)
     openrouter_key = _get_secret(workspace, ProviderCredential.Provider.OPENROUTER_API_KEY)
     ollama_url = _get_secret(workspace, ProviderCredential.Provider.OLLAMA_URL)
@@ -1432,6 +1544,8 @@ def identify_images(
             deadline=deadline,
             precomputed_ocr_text=ocr_text,
             precomputed_hints=hints,
+            openai_key=openai_key,
+            anthropic_key=anthropic_key,
         )
         if (
             ocr_text_res is not None
@@ -1484,6 +1598,61 @@ def identify_images(
                     _mark_gemini_cooldown(workspace)
                 logger.warning("Gemini vision failed, checking fallback providers: %s", err_msg)
                 provider_errors.append(f"Gemini: {err_msg}")
+
+    if openai_key:
+        remaining = deadline - time.monotonic()
+        if _is_provider_in_cooldown("openai", workspace):
+            provider_errors.append("OpenAI: Skipped (429 quota cooldown active)")
+        elif remaining >= 5.0:
+            openai_models = (OPENAI_VISION_MODEL,) + tuple(m for m in OPENAI_VISION_MODELS if m != OPENAI_VISION_MODEL)
+            err_msg = ""
+            for o_model in openai_models:
+                try:
+                    res = _call_openai_compat_chat(
+                        OPENAI_CHAT_URL,
+                        openai_key,
+                        o_model,
+                        prompt,
+                        images=compact_vision_images,
+                        timeout=min(25.0, remaining),
+                    )
+                    return _record_vision_success(
+                        workspace, "OPENAI", res, images, barcode_hint, intake_mode
+                    )
+                except Exception as exc:
+                    err_msg = _sanitize_error_message(str(exc))
+                    logger.warning("OpenAI vision model %s failed: %s", o_model, err_msg)
+                    if _is_quota_error(err_msg):
+                        _mark_provider_cooldown("openai", workspace)
+                        break
+            provider_errors.append(f"OpenAI: {err_msg}")
+
+    if anthropic_key:
+        remaining = deadline - time.monotonic()
+        if _is_provider_in_cooldown("claude", workspace):
+            provider_errors.append("Claude: Skipped (429 quota cooldown active)")
+        elif remaining >= 5.0:
+            claude_models = (ANTHROPIC_VISION_MODEL,) + tuple(m for m in ANTHROPIC_VISION_MODELS if m != ANTHROPIC_VISION_MODEL)
+            err_msg = ""
+            for c_model in claude_models:
+                try:
+                    res = _call_anthropic_messages(
+                        anthropic_key,
+                        c_model,
+                        prompt,
+                        images=compact_vision_images,
+                        timeout=min(25.0, remaining),
+                    )
+                    return _record_vision_success(
+                        workspace, "CLAUDE", res, images, barcode_hint, intake_mode
+                    )
+                except Exception as exc:
+                    err_msg = _sanitize_error_message(str(exc))
+                    logger.warning("Claude vision model %s failed: %s", c_model, err_msg)
+                    if _is_quota_error(err_msg):
+                        _mark_provider_cooldown("claude", workspace)
+                        break
+            provider_errors.append(f"Claude: {err_msg}")
 
     if groq_key:
         remaining = deadline - time.monotonic()
@@ -1608,6 +1777,8 @@ def identify_images(
             deadline=deadline,
             precomputed_ocr_text=ocr_text or None,
             precomputed_hints=hints if hints.get("has_usable_hints") else None,
+            openai_key=openai_key,
+            anthropic_key=anthropic_key,
         )
         if ocr_result is not None:
             if ocr_result.get("provider_used") == "OCR_TEXT" and not _ocr_text_candidate_is_grounded(
@@ -1647,7 +1818,7 @@ def identify_images(
         images, None, intake_mode
     )
     warning_msg = _sanitize_identify_user_warning(
-        "No AI vision provider succeeded. Complete item details manually or configure Gemini/Groq/OpenRouter/Ollama in Settings.",
+        "No AI vision provider succeeded. Complete item details manually or configure Gemini/OpenAI/Claude/Groq/OpenRouter/Ollama in Settings.",
         provider_errors or ([combined_error] if combined_error else None),
     )
     return {
@@ -1897,11 +2068,13 @@ def estimate_item_value_with_ai(
 ) -> tuple[Decimal | None, dict[str, Any]]:
     """Multimodal AI appraisal using item photos (when present), optional search grounding, and raw grade estimation."""
     gemini_key = _get_secret(workspace, ProviderCredential.Provider.GEMINI)
+    openai_key = _get_secret(workspace, ProviderCredential.Provider.OPENAI_API_KEY)
+    anthropic_key = _get_secret(workspace, ProviderCredential.Provider.ANTHROPIC_API_KEY)
     groq_key = _get_secret(workspace, ProviderCredential.Provider.GROQ_API_KEY)
     openrouter_key = _get_secret(workspace, ProviderCredential.Provider.OPENROUTER_API_KEY)
     ollama_url = _get_secret(workspace, ProviderCredential.Provider.OLLAMA_URL)
     ollama_model = _get_secret(workspace, ProviderCredential.Provider.OLLAMA_MODEL) or "qwen2.5vl:7b"
-    if not gemini_key and not groq_key and not openrouter_key and not ollama_url:
+    if not gemini_key and not openai_key and not anthropic_key and not groq_key and not openrouter_key and not ollama_url:
         return None, {}
 
     encoded_photos = _collect_item_photo_b64(item, limit=2, max_dimension=768)
@@ -2039,6 +2212,65 @@ def estimate_item_value_with_ai(
     raw_images_for_compat: list[tuple[bytes, str]] | None = (
         [(base64.b64decode(b64), mime) for mime, b64 in encoded_photos] if encoded_photos else None
     )
+
+    if openai_key and not _is_provider_in_cooldown("openai", workspace) and deadline - time.monotonic() >= 4.0:
+        openai_appraisal_models = (
+            (OPENAI_VISION_MODEL,) + tuple(m for m in OPENAI_VISION_MODELS if m != OPENAI_VISION_MODEL)
+            if raw_images_for_compat
+            else (OPENAI_TEXT_MODEL,)
+        )
+        for o_model in openai_appraisal_models:
+            try:
+                res = _call_openai_compat_chat(
+                    OPENAI_CHAT_URL,
+                    openai_key,
+                    o_model,
+                    prompt,
+                    images=raw_images_for_compat,
+                    timeout=min(25.0, deadline - time.monotonic()),
+                )
+                val, normalized = _normalize_ai_appraisal(
+                    res["parsed"], photo_inspected, is_raw_gradeable=is_raw_gradeable
+                )
+                if val is not None:
+                    normalized["ai_provider"] = "OPENAI"
+                    return val, normalized
+                break
+            except Exception as exc:
+                err_msg = _sanitize_error_message(str(exc))
+                logger.warning("OpenAI AI appraisal (%s) failed: %s", o_model, err_msg)
+                if _is_quota_error(err_msg):
+                    _mark_provider_cooldown("openai", workspace)
+                    break
+
+    if anthropic_key and not _is_provider_in_cooldown("claude", workspace) and deadline - time.monotonic() >= 4.0:
+        claude_appraisal_models = (
+            (ANTHROPIC_VISION_MODEL,) + tuple(m for m in ANTHROPIC_VISION_MODELS if m != ANTHROPIC_VISION_MODEL)
+            if raw_images_for_compat
+            else (ANTHROPIC_TEXT_MODEL,)
+        )
+        for c_model in claude_appraisal_models:
+            try:
+                res = _call_anthropic_messages(
+                    anthropic_key,
+                    c_model,
+                    prompt,
+                    images=raw_images_for_compat,
+                    timeout=min(25.0, deadline - time.monotonic()),
+                )
+                val, normalized = _normalize_ai_appraisal(
+                    res["parsed"], photo_inspected, is_raw_gradeable=is_raw_gradeable
+                )
+                if val is not None:
+                    normalized["ai_provider"] = "CLAUDE"
+                    return val, normalized
+                break
+            except Exception as exc:
+                err_msg = _sanitize_error_message(str(exc))
+                logger.warning("Claude AI appraisal (%s) failed: %s", c_model, err_msg)
+                if _is_quota_error(err_msg):
+                    _mark_provider_cooldown("claude", workspace)
+                    break
 
     if groq_key and deadline - time.monotonic() >= 4.0:
         groq_appraisal_models = (

@@ -44,14 +44,14 @@ The system SHALL isolate all collection items, containers, photos, valuations, a
 - **THEN** Vault B displays zero items or containers from Vault A and permits cataloging items with distinct or matching cert numbers independently within Vault B
 
 ### Requirement: Encrypted BYOK API key vault
-The system SHALL allow each vault owner to store, update, and delete personal API credentials (Gemini, Groq, OpenRouter, PCGS, Greysheet, Numista, NumisMedia, eBay, PriceCharting, PSA, Pokémon TCG, TCGplayer, Collectr, Ollama URL/Model) encrypted at rest and never returned in plaintext after save, automatically falling back to the owner's default vault credential when a secondary vault has no per-vault override.
+The system SHALL allow each vault owner to store, update, and delete personal API credentials (Gemini, OpenAI, Anthropic Claude, Groq, OpenRouter, PCGS, Greysheet, Numista, NumisMedia, eBay, PriceCharting, PSA, Pokémon TCG, TCGplayer, Collectr, Ollama URL/Model) encrypted at rest and never returned in plaintext after save, automatically falling back to the owner's default vault credential when a secondary vault has no per-vault override.
 
 #### Scenario: Save and mask provider key
-- **WHEN** a user saves a Gemini, Groq, OpenRouter, or PCGS API key in settings for the active vault
+- **WHEN** a user saves a Gemini, OpenAI, Anthropic Claude, Groq, OpenRouter, or PCGS API key in settings for the active vault
 - **THEN** the system encrypts the credential at rest for that vault and returns only a masked suffix with override provenance in subsequent settings responses
 
 #### Scenario: Secondary vault inherits default vault key
-- **WHEN** a user has a Gemini or PCGS key saved on their default vault and switches to a newly created secondary vault with no local key configured
+- **WHEN** a user has a Gemini, OpenAI, Anthropic Claude, or PCGS key saved on their default vault and switches to a newly created secondary vault with no local key configured
 - **THEN** Vision AI, appraisals, deferred AI enrichment, and Ollama auto-sort automatically use the default vault's decrypted credential and Settings displays the key as inherited from the default vault
 
 #### Scenario: Per-vault override and safe override removal

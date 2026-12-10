@@ -99,6 +99,20 @@ describe("SettingsPage full coverage", () => {
         masked_hint: "",
         updated_at: null,
       },
+      {
+        provider: "OPENAI_API_KEY",
+        label: "OpenAI API Key",
+        is_configured: false,
+        masked_hint: "",
+        updated_at: null,
+      },
+      {
+        provider: "ANTHROPIC_API_KEY",
+        label: "Anthropic Claude API Key",
+        is_configured: false,
+        masked_hint: "",
+        updated_at: null,
+      },
     ]);
     vi.spyOn(apiModule.api, "listWorkspaceMembers").mockResolvedValue([
       {
@@ -270,6 +284,17 @@ describe("SettingsPage full coverage", () => {
     expect(await screen.findByText("Resort err")).toBeInTheDocument();
 
     // 6. BYOK save & delete error+success (before deleteAccount clears qc cache)
+    // OpenAI and Claude render in the AI Vision group with their portal links.
+    expect(document.querySelector("#cred-OPENAI_API_KEY")).toBeInTheDocument();
+    expect(document.querySelector("#cred-ANTHROPIC_API_KEY")).toBeInTheDocument();
+    expect(screen.getByText("Get key on OpenAI Platform").closest("a")).toHaveAttribute(
+      "href",
+      "https://platform.openai.com/api-keys",
+    );
+    expect(screen.getByText("Get key in Anthropic Console").closest("a")).toHaveAttribute(
+      "href",
+      "https://console.anthropic.com/settings/keys",
+    );
     vi.spyOn(apiModule.api, "upsertCredential")
       .mockRejectedValueOnce(new Error("Save key err"))
       .mockResolvedValueOnce({

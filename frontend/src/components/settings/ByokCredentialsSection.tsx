@@ -10,7 +10,15 @@ const PROVIDER_GROUPS: { title: string; subtitle: string; providers: string[] }[
     title: "AI Vision & Search Grounding",
     subtitle:
       "Powers photo identification, raw grade estimation, and live web-grounded appraisals. Free cloud backups and local OCR run automatically if Gemini hits quota.",
-    providers: ["GEMINI", "GROQ_API_KEY", "OPENROUTER_API_KEY", "OLLAMA_URL", "OLLAMA_MODEL"],
+    providers: [
+      "GEMINI",
+      "OPENAI_API_KEY",
+      "ANTHROPIC_API_KEY",
+      "GROQ_API_KEY",
+      "OPENROUTER_API_KEY",
+      "OLLAMA_URL",
+      "OLLAMA_MODEL",
+    ],
   },
   {
     title: "Price Guides & Certs",
@@ -40,6 +48,8 @@ const PROVIDER_GROUPS: { title: string; subtitle: string; providers: string[] }[
 
 const PROVIDER_HINTS: Record<string, string> = {
   GEMINI: "Google AI Studio API key (cascades 2.5-flash -> 2.5-flash-lite on 429)",
+  OPENAI_API_KEY: "OpenAI API key (gpt-4o-mini vision & text; used after Gemini)",
+  ANTHROPIC_API_KEY: "Anthropic API key (Claude vision & text; used after OpenAI)",
   GROQ_API_KEY: "Free-tier Groq API key (console.groq.com — Llama vision & fast OCR text backup)",
   OPENROUTER_API_KEY:
     "OpenRouter API key (openrouter.ai — uses :free vision & text models as backup)",
@@ -63,6 +73,11 @@ const PROVIDER_HINTS: Record<string, string> = {
 
 const PROVIDER_LINKS: Record<string, { label: string; url: string }> = {
   GEMINI: { label: "Get key in Google AI Studio", url: "https://aistudio.google.com/apikey" },
+  OPENAI_API_KEY: { label: "Get key on OpenAI Platform", url: "https://platform.openai.com/api-keys" },
+  ANTHROPIC_API_KEY: {
+    label: "Get key in Anthropic Console",
+    url: "https://console.anthropic.com/settings/keys",
+  },
   GROQ_API_KEY: { label: "Get key in Groq Console", url: "https://console.groq.com/keys" },
   OPENROUTER_API_KEY: { label: "Get key on OpenRouter", url: "https://openrouter.ai/keys" },
   OLLAMA_URL: { label: "Download Ollama", url: "https://ollama.com/download" },
