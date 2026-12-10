@@ -1,4 +1,5 @@
-import { Eye, EyeOff } from "lucide-react";
+import { startAuthentication } from "@simplewebauthn/browser";
+import { Eye, EyeOff, KeyRound } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { BrandLogo } from "../components/BrandLogo";
@@ -35,6 +36,45 @@ export function AuthPage({ onAuth, initialMode = "login" }: AuthPageProps) {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [displayName, setDisplayName] = useState("");
+  const [legalAccepted, setLegalAccepted] = useState(false);
+  const [providers, setProviders] = useState<{
+    google_client_id: string;
+    apple_client_id: string;
+    passkeys_enabled: boolean;
+  }>({ google_client_id: "", apple_client_id: "", passkeys_enabled: true });
+
+  useEffect(() => {
+    let active = true;
+    api
+      .getAuthProviders()
+      .then((cfg) => {
+        if (active && cfg) setProviders(cfg);
+      })
+      .catch(() => {
+        /* keep defaults */
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  async function handlePasskeySignIn() {
+    setError(null);
+    setLoading(true);
+    try {
+      const { challenge_id, options } = await api.passkeyLoginOptions(email.trim() || undefined);
+      const assertion = await startAuthentication({
+        optionsJSON: options as unknown as Parameters<typeof startAuthentication>[0]["optionsJSON"],
+      });
+      const res = await api.passkeyLoginVerify({ challenge_id, credential: assertion });
+      if (res.access_token) setAuthToken(res.access_token);
+      if (res.user) onAuth(res.user);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Passkey sign-in failed.");
+    } finally {
+      setLoading(false);
+    }
+  }
   const [error, setError] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -47,6 +87,10 @@ export function AuthPage({ onAuth, initialMode = "login" }: AuthPageProps) {
       setError("Passwords do not match.");
       return;
     }
+    if (mode === "register" && !legalAccepted) {
+      setError("You must agree to the Terms of Service and Privacy Policy.");
+      return;
+    }
     setLoading(true);
     try {
       if (mode === "forgot") {
@@ -56,7 +100,14 @@ export function AuthPage({ onAuth, initialMode = "login" }: AuthPageProps) {
       }
       const res =
         mode === "register"
-          ? await api.register({ email, password, display_name: displayName })
+          ? await api.register({
+              email,
+              password,
+              display_name: displayName,
+              terms_accepted: true,
+              privacy_accepted: true,
+              plan: searchParams.get("plan") || undefined,
+            })
           : await api.login({ email, password });
       setAuthToken(res.access_token);
       onAuth(res.user);
@@ -225,9 +276,34 @@ export function AuthPage({ onAuth, initialMode = "login" }: AuthPageProps) {
               />
             </div>
           )}
+          {mode === "register" && (
+            <label
+              htmlFor="auth-legal-accept"
+              className="flex items-start gap-2.5 text-xs text-slate-300 leading-relaxed cursor-pointer"
+            >
+              <input
+                id="auth-legal-accept"
+                type="checkbox"
+                checked={legalAccepted}
+                onChange={(e) => setLegalAccepted(e.target.checked)}
+                className="mt-0.5 h-4 w-4 rounded border-slate-700 bg-slate-950 text-amber-500 focus:ring-amber-500"
+              />
+              <span>
+                I agree to the{" "}
+                <Link to="/terms" className="text-amber-400 hover:underline">
+                  Terms of Service
+                </Link>{" "}
+                and{" "}
+                <Link to="/privacy" className="text-amber-400 hover:underline">
+                  Privacy Policy
+                </Link>
+                .
+              </span>
+            </label>
+          )}
           <button
             type="submit"
-            disabled={loading}
+            disabled={loading || (mode === "register" && !legalAccepted)}
             className="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm transition disabled:opacity-50"
           >
             {loading
@@ -239,7 +315,37 @@ export function AuthPage({ onAuth, initialMode = "login" }: AuthPageProps) {
                   : "Create Account"}
           </button>
           {mode === "login" && (
-            <button
+            <>
+              <div className="pt-2 space-y-2 border-t border-slate-800/80">
+                <button
+                  type="button"
+                  disabled={loading}
+                  onClick={handlePasskeySignIn}
+                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 font-medium text-xs transition disabled:opacity-50"
+                >
+                  <KeyRound className="h-4 w-4 text-amber-400" />
+                  Sign in with Passkey
+                </button>
+                {providers.google_client_id && (
+                  <button
+                    type="button"
+                    data-testid="google-signin-btn"
+                    className="w-full py-2.5 rounded-xl bg-slate-950 border border-slate-700 hover:border-slate-500 text-slate-100 font-medium text-xs transition"
+                  >
+                    Continue with Google
+                  </button>
+                )}
+                {providers.apple_client_id && (
+                  <button
+                    type="button"
+                    data-testid="apple-signin-btn"
+                    className="w-full py-2.5 rounded-xl bg-slate-950 border border-slate-700 hover:border-slate-500 text-slate-100 font-medium text-xs transition"
+                  >
+                    Continue with Apple
+                  </button>
+                )}
+              </div>
+              <button
               type="button"
               onClick={() => {
                 setMode("forgot");
@@ -251,6 +357,7 @@ export function AuthPage({ onAuth, initialMode = "login" }: AuthPageProps) {
             >
               Forgot password?
             </button>
+            </>
           )}
           {mode === "forgot" && (
             <button

@@ -15,20 +15,20 @@ import {
   TrendingUp,
   Users,
 } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { BrandLogo } from "../components/BrandLogo";
 import { PublicHeader } from "../components/PublicHeader";
 import { SeoHead } from "../components/SeoHead";
 import { SiteFooter } from "../components/SiteFooter";
 import {
+  APP_STORE_URL,
   ASSET_CATEGORIES,
   ASSET_PILLS,
   BRAND_NAME,
   DEDICATED_INQUIRY_MAILTO,
   FAQ_ITEMS,
   FEATURE_PILLARS,
-  GITHUB_MOBILE_URL,
   GITHUB_RELEASES_URL,
   GITHUB_REPO_URL,
   GRADING_SERVICES,
@@ -39,7 +39,7 @@ import {
   LEGAL_POLICY_VERSION,
   LEGAL_VENUE,
   NATIVE_APP_PLATFORMS,
-  NEWSLETTER_MAILTO,
+  PLAY_STORE_URL,
   PRICING_TIERS,
   PRIVACY_EMAIL,
   SECURITY_EMAIL,
@@ -131,30 +131,70 @@ function NativeAppsSection() {
             vaults, BYOK keys, and live spot engine.
           </p>
         </div>
-        <a
-          href={GITHUB_MOBILE_URL}
-          target="_blank"
-          rel="noopener noreferrer"
+        <Link
+          to="/docs/iphone-scan"
           className="text-xs font-semibold text-amber-400 hover:text-amber-300 shrink-0"
         >
-          View the mobile app source →
-        </a>
+          Mobile capture guide →
+        </Link>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        {NATIVE_APP_PLATFORMS.map((platform) => (
-          <div key={platform.id} className="rounded-2xl bg-slate-900/70 border border-slate-800 p-5">
-            <div className="flex items-center justify-between mb-3">
-              <div className="h-9 w-9 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
-                <Smartphone className="h-5 w-5" />
+        {NATIVE_APP_PLATFORMS.map((platform) => {
+          const storeUrl =
+            platform.id === "ios"
+              ? APP_STORE_URL
+              : platform.id === "android"
+                ? PLAY_STORE_URL
+                : "";
+          const fallbackTo = platform.id === "pwa" ? "/register" : "/docs/iphone-scan";
+          const ctaLabel =
+            platform.id === "ios"
+              ? storeUrl
+                ? "Download on the App Store"
+                : "View iOS guide & web app"
+              : platform.id === "android"
+                ? storeUrl
+                  ? "Get it on Google Play"
+                  : "Open web app & docs"
+                : "Launch Web PWA";
+          return (
+            <div
+              key={platform.id}
+              data-testid={`native-platform-${platform.id}`}
+              className="rounded-2xl bg-slate-900/70 border border-slate-800 p-5 flex flex-col justify-between gap-4"
+            >
+              <div>
+                <div className="flex items-center justify-between mb-3">
+                  <div className="h-9 w-9 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                    <Smartphone className="h-5 w-5" />
+                  </div>
+                  <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+                    {platform.badge}
+                  </span>
+                </div>
+                <h3 className="text-base font-semibold text-slate-100">{platform.label}</h3>
+                <p className="mt-2 text-xs text-slate-400 leading-relaxed">{platform.detail}</p>
               </div>
-              <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
-                {platform.badge}
-              </span>
+              {storeUrl ? (
+                <a
+                  href={storeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-400 hover:text-amber-300"
+                >
+                  {ctaLabel} <ArrowRight className="h-3.5 w-3.5" />
+                </a>
+              ) : (
+                <Link
+                  to={fallbackTo}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-400 hover:text-amber-300"
+                >
+                  {ctaLabel} <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              )}
             </div>
-            <h3 className="text-base font-semibold text-slate-100">{platform.label}</h3>
-            <p className="mt-2 text-xs text-slate-400 leading-relaxed">{platform.detail}</p>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </section>
   );
@@ -179,12 +219,32 @@ function CommunityAndUpdatesSection() {
             Run the read-only melt calculator and grading ROI simulator with real catalog math—no
             account required.
           </p>
-          <Link
-            to="/specifications"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-400 hover:text-amber-300"
-          >
-            Open interactive calculators <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
+          <div className="flex flex-wrap gap-x-4 gap-y-1.5">
+            <Link
+              to="/tools/melt"
+              className="inline-flex items-center gap-1 text-xs font-bold text-amber-400 hover:text-amber-300"
+            >
+              Melt calculator <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+            <Link
+              to="/tools/junk-silver"
+              className="inline-flex items-center gap-1 text-xs font-bold text-amber-400 hover:text-amber-300"
+            >
+              Junk silver <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+            <Link
+              to="/tools/gsr"
+              className="inline-flex items-center gap-1 text-xs font-bold text-amber-400 hover:text-amber-300"
+            >
+              GSR <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+            <Link
+              to="/specifications"
+              className="inline-flex items-center gap-1 text-xs font-bold text-slate-300 hover:text-amber-300"
+            >
+              Full specs
+            </Link>
+          </div>
         </div>
         <div className="rounded-2xl bg-slate-900/70 border border-slate-800 p-6 space-y-3">
           <div className="text-xs font-semibold uppercase tracking-wider text-amber-400">
@@ -208,28 +268,87 @@ function CommunityAndUpdatesSection() {
             Changelog &amp; Product Updates
           </div>
           <p className="text-sm text-slate-300 leading-relaxed">
-            Follow every release on GitHub, or ask to be added to the occasional product update
-            email.
+            Follow every release on GitHub, or confirm your email for occasional product update
+            notes.
           </p>
-          <div className="flex flex-wrap gap-x-5 gap-y-2">
-            <a
-              href={GITHUB_RELEASES_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-400 hover:text-amber-300"
-            >
-              GitHub releases <ArrowRight className="h-3.5 w-3.5" />
-            </a>
-            <a
-              href={NEWSLETTER_MAILTO}
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-400 hover:text-amber-300"
-            >
-              <Mail className="h-3.5 w-3.5" /> Email me updates
-            </a>
-          </div>
+          <NewsletterSubscribeForm />
+          <a
+            href={GITHUB_RELEASES_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-400 hover:text-amber-300"
+          >
+            GitHub releases <ArrowRight className="h-3.5 w-3.5" />
+          </a>
         </div>
       </div>
     </section>
+  );
+}
+
+function NewsletterSubscribeForm() {
+  const [email, setEmail] = useState("");
+  const [status, setStatus] = useState<"idle" | "submitting" | "done" | "error">("idle");
+  const [feedback, setFeedback] = useState<string | null>(null);
+
+  async function handleSubmit(e: FormEvent) {
+    e.preventDefault();
+    setStatus("submitting");
+    setFeedback(null);
+    try {
+      const resp = await fetch("/api/v1/public/newsletter/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email.trim() }),
+      });
+      const body = await resp.json().catch(() => ({}));
+      if (resp.ok) {
+        setStatus("done");
+        setFeedback(
+          body.detail ||
+            "If this address is eligible, check your email for a confirmation link.",
+        );
+        setEmail("");
+      } else {
+        setStatus("error");
+        setFeedback(body.detail || "Newsletter signup is temporarily unavailable.");
+      }
+    } catch {
+      setStatus("error");
+      setFeedback("Unable to submit newsletter signup right now.");
+    }
+  }
+
+  return (
+    <form onSubmit={handleSubmit} aria-label="Product updates newsletter" className="space-y-2">
+      <div className="flex gap-2">
+        <input
+          type="email"
+          required
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="you@example.com"
+          aria-label="Email address for product updates"
+          className="flex-1 min-w-0 rounded-lg bg-slate-950 border border-slate-700 px-3 py-1.5 text-xs text-slate-100 placeholder-slate-500"
+        />
+        <button
+          type="submit"
+          disabled={status === "submitting"}
+          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 text-xs font-semibold hover:bg-amber-400 disabled:opacity-60 shrink-0"
+        >
+          <Mail className="h-3.5 w-3.5" />
+          {status === "submitting" ? "Sending…" : "Subscribe"}
+        </button>
+      </div>
+      {feedback && (
+        <p
+          role="status"
+          className={`text-xs ${status === "error" ? "text-amber-300" : "text-emerald-400"}`}
+        >
+          {feedback}
+        </p>
+      )}
+    </form>
   );
 }
 
@@ -349,16 +468,24 @@ function AssetsAndFeaturesSection() {
               ))}
             </ol>
           </div>
-          <div className="lg:col-span-5 grid grid-cols-1 gap-3">
-            {activeTab.metrics.map((metric) => (
-              <div
-                key={metric.label}
-                className="rounded-xl bg-slate-950/80 border border-slate-800 px-4 py-3 flex items-center justify-between"
-              >
-                <span className="text-xs text-slate-400">{metric.label}</span>
-                <span className="text-xs font-semibold text-amber-300">{metric.value}</span>
-              </div>
-            ))}
+          <div className="lg:col-span-5 space-y-3">
+            <img
+              src={activeTab.screenshotSrc}
+              alt={activeTab.screenshotAlt}
+              loading="lazy"
+              className="w-full rounded-xl border border-slate-800 bg-slate-950 object-cover shadow-lg"
+            />
+            <div className="grid grid-cols-1 gap-2.5">
+              {activeTab.metrics.map((metric) => (
+                <div
+                  key={metric.label}
+                  className="rounded-xl bg-slate-950/80 border border-slate-800 px-4 py-3 flex items-center justify-between"
+                >
+                  <span className="text-xs text-slate-400">{metric.label}</span>
+                  <span className="text-xs font-semibold text-amber-300">{metric.value}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

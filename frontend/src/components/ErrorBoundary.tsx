@@ -1,5 +1,6 @@
 import { AlertTriangle, RotateCcw } from "lucide-react";
 import { Component, type ErrorInfo, type ReactNode } from "react";
+import { captureWebException } from "../lib/sentry";
 
 interface ErrorBoundaryProps {
   children: ReactNode;
@@ -18,6 +19,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
 
   componentDidCatch(error: Error, info: ErrorInfo) {
     console.error("Unhandled UI error caught by ErrorBoundary:", error, info);
+    captureWebException(error, { componentStack: info.componentStack });
   }
 
   handleReset = () => {

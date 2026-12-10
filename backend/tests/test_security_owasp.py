@@ -969,6 +969,8 @@ def test_a04_mass_assignment_is_ignored(api_client, user_a, user_b):
             {
                 "email": "mallory@example.com",
                 "password": "StrongPassword123!",
+                "terms_accepted": True,
+                "privacy_accepted": True,
                 "is_staff": True,
                 "is_superuser": True,
                 "token_version": 99,

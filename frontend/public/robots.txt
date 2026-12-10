@@ -1,6 +1,8 @@
 User-agent: *
 Allow: /
 Allow: /docs
+Allow: /status
+Allow: /tools/
 
 Disallow: /api/
 Disallow: /super-admin/

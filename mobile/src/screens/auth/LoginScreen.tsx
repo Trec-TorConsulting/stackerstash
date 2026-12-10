@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -11,13 +11,50 @@ import {
   ScrollView,
 } from 'react-native';
 import { useAuth } from '../../context/AuthContext';
+import { api } from '../../services/api';
 
 export const LoginScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
-  const { login } = useAuth();
+  const { login, loginWithPasskey } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [providers, setProviders] = useState({
+    google_client_id: '',
+    apple_client_id: '',
+    passkeys_enabled: true,
+  });
+
+  useEffect(() => {
+    let active = true;
+    api
+      .getAuthProviders()
+      .then((cfg) => {
+        if (active && cfg) setProviders(cfg);
+      })
+      .catch(() => {
+        /* defaults */
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handlePasskey = async () => {
+    setError(null);
+    setLoading(true);
+    try {
+      await loginWithPasskey(email.trim() || undefined);
+    } catch (err: any) {
+      setError(err?.message || 'Passkey sign-in failed.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const showGoogle = Boolean(providers.google_client_id);
+  // App Store Guideline 4.8: whenever Google is offered, Sign in with Apple must be offered too.
+  const showApple = Boolean(providers.apple_client_id) || showGoogle;
 
   const handleLogin = async () => {
     if (!email || !password) {
@@ -93,6 +130,41 @@ export const LoginScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
             )}
           </TouchableOpacity>
 
+          <TouchableOpacity
+            style={[styles.secondaryBtn, loading && styles.buttonDisabled]}
+            onPress={handlePasskey}
+            disabled={loading}
+            testID="passkey-login-btn"
+            accessibilityRole="button"
+            accessibilityLabel="Sign in with Passkey"
+          >
+            <Text style={styles.secondaryBtnText}>Sign in with Passkey</Text>
+          </TouchableOpacity>
+
+          {showGoogle && (
+            <TouchableOpacity
+              style={styles.secondaryBtn}
+              disabled={loading}
+              testID="google-login-btn"
+              accessibilityRole="button"
+              accessibilityLabel="Continue with Google"
+            >
+              <Text style={styles.secondaryBtnText}>Continue with Google</Text>
+            </TouchableOpacity>
+          )}
+
+          {showApple && (
+            <TouchableOpacity
+              style={styles.secondaryBtn}
+              disabled={loading}
+              testID="apple-login-btn"
+              accessibilityRole="button"
+              accessibilityLabel="Sign in with Apple"
+            >
+              <Text style={styles.secondaryBtnText}>Sign in with Apple</Text>
+            </TouchableOpacity>
+          )}
+
           <View style={styles.footer}>
             <Text style={styles.footerText}>Don't have an account? </Text>
             <TouchableOpacity
@@ -140,6 +212,20 @@ const styles = StyleSheet.create({
   subtitle: {
     color: '#94A3B8',
     fontSize: 14,
+  },
+  secondaryBtn: {
+    backgroundColor: '#1E293B',
+    borderWidth: 1,
+    borderColor: '#334155',
+    borderRadius: 12,
+    paddingVertical: 13,
+    alignItems: 'center',
+    marginTop: 10,
+  },
+  secondaryBtnText: {
+    color: '#F8FAFC',
+    fontSize: 14,
+    fontWeight: '600',
   },
   errorBox: {
     backgroundColor: '#7F1D1D40',

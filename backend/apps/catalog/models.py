@@ -402,6 +402,7 @@ class CollectionItem(models.Model):
     tags = models.JSONField(default=list, blank=True)
     attributes = models.JSONField(default=dict, blank=True)
     notes = models.TextField(blank=True, default="")
+    is_sample = models.BooleanField(default=False, db_index=True)
 
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)

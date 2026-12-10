@@ -151,3 +151,36 @@ The public header, the mobile navigation drawer, and the site footer SHALL inclu
 #### Scenario: Mobile visitor opens Docs from the drawer
 - **WHEN** a visitor on a mobile viewport opens the menu and activates Docs
 - **THEN** the site navigates to `/docs` and the drawer can still be closed with the button or Escape
+
+### Requirement: Confirmed newsletter signup
+The marketing newsletter control SHALL be a form, not a `mailto:` link. A new address SHALL stay pending until its confirmation link is opened, and the API SHALL not reveal whether the address already exists. Unsubscribe SHALL work without an account. With Resend unset, the form SHALL say signup is unavailable.
+
+#### Scenario: New address stays pending until confirm
+- **WHEN** a visitor submits a new email and has not opened the confirmation link
+- **THEN** the address is stored as pending and is not counted as subscribed
+
+#### Scenario: Confirmation completes the subscription
+- **WHEN** the visitor opens a valid confirmation link
+- **THEN** the address is marked subscribed and a repeat visit says it is already confirmed
+
+#### Scenario: Marketing page does not use mailto
+- **WHEN** a visitor views the newsletter control on `/`
+- **THEN** the control is a form and its action is not `mailto:`
+
+### Requirement: Capability showcase uses product screenshots
+Each interactive capability showcase tab on the marketing site SHALL include at least one screenshot of the real product with alt text. Screenshots SHALL come from a demo workspace and SHALL NOT show a personal collection, an API key, a card number, or an internal hostname.
+
+#### Scenario: Visitor opens a showcase tab
+- **WHEN** a visitor selects a capability tab on `/` or `/features`
+- **THEN** the panel shows a product screenshot with alt text in addition to the workflow copy
+
+### Requirement: Native download CTAs use store listings
+The marketing native-apps section SHALL use configured App Store and Play Store URLs as the primary actions when those URLs are set. An empty URL SHALL send that platform to the web app or `/docs`, not the GitHub source tree. A source link MAY stay in the footer.
+
+#### Scenario: Store URLs are the download buttons
+- **WHEN** App Store and Play Store URLs are configured and a visitor views the native apps section
+- **THEN** the iOS and Android actions open those store URLs
+
+#### Scenario: Missing store URL does not point at the source tree
+- **WHEN** the Play Store URL is empty
+- **THEN** the Android primary action does not use the GitHub mobile tree URL

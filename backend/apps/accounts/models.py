@@ -57,6 +57,11 @@ class User(AbstractUser):
     display_name = models.CharField(max_length=120, blank=True, default="")
     email_verified = models.BooleanField(default=False)
     email_verified_at = models.DateTimeField(null=True, blank=True)
+    terms_accepted_at = models.DateTimeField(null=True, blank=True)
+    privacy_accepted_at = models.DateTimeField(null=True, blank=True)
+    accepted_policy_version = models.CharField(max_length=32, blank=True, default="")
+    onboarding_dismissed_at = models.DateTimeField(null=True, blank=True)
+    pending_checkout_tier = models.CharField(max_length=24, blank=True, default="")
     token_version = models.UUIDField(default=uuid.uuid4)
 
     USERNAME_FIELD = "email"
@@ -1027,3 +1032,124 @@ def has_dealer_suite(user: User) -> bool:
     """Non-raising check: True when `user` may use the Dealer Suite (or tiers are not enforced)."""
     ent = get_user_entitlement_status(user)
     return (not ent["enforce_tiers"]) or tier_includes(ent["tier"], PlanTier.DEALER_PRO)
+
+
+class ProductFeedback(models.Model):
+    """Signed-in collector feedback note stored for operators (no secrets or tokens)."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="feedback_notes")
+    route = models.CharField(max_length=255, blank=True, default="")
+    reply_email = models.EmailField(blank=True, default="")
+    message = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self) -> str:
+        return f"Feedback({self.user.email}, {self.route})"
+
+
+class NewsletterSubscriber(models.Model):
+    """Double opt-in marketing newsletter subscriber."""
+
+    class Status(models.TextChoices):
+        PENDING = "pending", "Pending"
+        SUBSCRIBED = "subscribed", "Subscribed"
+        UNSUBSCRIBED = "unsubscribed", "Unsubscribed"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    email = models.EmailField(unique=True)
+    status = models.CharField(max_length=20, choices=Status.choices, default=Status.PENDING)
+    confirm_token_hash = models.CharField(max_length=64, blank=True, default="", db_index=True)
+    unsubscribe_token_hash = models.CharField(max_length=64, blank=True, default="", db_index=True)
+    last_confirm_sent_at = models.DateTimeField(null=True, blank=True)
+    confirmed_at = models.DateTimeField(null=True, blank=True)
+    unsubscribed_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self) -> str:
+        return f"Newsletter({self.email}, {self.status})"
+
+
+class ExternalIdentity(models.Model):
+    """Links an external OAuth/OIDC provider subject (Google or Apple) to a User.
+
+    Stores only the provider name and stable subject identifier — never raw ID or access tokens.
+    """
+
+    class Provider(models.TextChoices):
+        GOOGLE = "google", "Google"
+        APPLE = "apple", "Apple"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="external_identities")
+    provider = models.CharField(max_length=20, choices=Provider.choices)
+    subject = models.CharField(max_length=255)
+    email = models.EmailField(blank=True, default="")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["provider", "subject"],
+                name="uniq_external_identity_provider_subject",
+            )
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.provider}:{self.subject}"
+
+
+class WebAuthnCredential(models.Model):
+    """Registered WebAuthn passkey public key + sign counter for a user."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="webauthn_credentials")
+    credential_id = models.CharField(max_length=512, unique=True)
+    public_key = models.BinaryField()
+    sign_count = models.PositiveIntegerField(default=0)
+    label = models.CharField(max_length=120, default="Passkey")
+    transports = models.JSONField(default=list, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    last_used_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self) -> str:
+        return f"Passkey({self.user.email}, {self.label})"
+
+
+class WebAuthnChallenge(models.Model):
+    """Short-lived (5-minute) single-use WebAuthn registration, login, or step-up challenge."""
+
+    class Purpose(models.TextChoices):
+        REGISTER = "register", "Register"
+        LOGIN = "login", "Login"
+        STEP_UP = "step_up", "Step Up"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name="webauthn_challenges",
+    )
+    challenge = models.CharField(max_length=255, db_index=True)
+    purpose = models.CharField(max_length=20, choices=Purpose.choices)
+    expires_at = models.DateTimeField(db_index=True)
+    used_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self) -> str:
+        return f"WebAuthnChallenge({self.purpose}, {self.id})"
+
+
+

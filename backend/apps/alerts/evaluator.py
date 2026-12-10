@@ -13,7 +13,7 @@ from apps.accounts.models import PlanTier, get_user_entitlement_status
 from apps.catalog.models import CollectionItem
 from apps.valuation.fx import get_fx_rate
 
-from .dispatchers import DISPATCHERS, build_alert_message
+from .dispatchers import DISPATCHERS, build_alert_message, send_expo_push_for_user
 from .models import AlertDeliveryLog, AlertRule
 
 logger = logging.getLogger(__name__)
@@ -117,6 +117,12 @@ def fire_rule(rule: AlertRule, value: Decimal) -> None:
                 detail=f"Dispatcher error: {exc}"[:500],
                 observed_value=value,
             )
+    send_expo_push_for_user(
+        rule.user_id,
+        title=message["title"],
+        body=message["body"],
+        data={"rule_id": str(rule.id), "route": "/alerts"},
+    )
 
 
 def evaluate_alert_rules(

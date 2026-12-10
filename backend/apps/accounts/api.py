@@ -3,6 +3,7 @@ import secrets
 from datetime import datetime, timedelta
 from decimal import Decimal
 from typing import Any
+from urllib.parse import urlparse
 from uuid import UUID
 
 from django.conf import settings
@@ -13,6 +14,7 @@ from django.core.exceptions import ValidationError
 from django.core.validators import validate_email as django_validate_email
 from django.db import transaction
 from django.db.models import Case, Count, F, IntegerField, Q, Sum, Value, When
+from django.http import HttpResponse, JsonResponse
 from django.utils import timezone
 from django.utils.text import slugify
 from ninja import Router, Schema, Status
@@ -35,10 +37,12 @@ from .email import (
     send_verification_email,
     send_workspace_invite_email,
 )
+from .legal import POLICY_VERSION
 from .models import (
     EmailVerificationToken,
     MFARecoveryCode,
     PasswordResetToken,
+    ProductFeedback,
     ProviderCredential,
     User,
     UserMFADevice,
@@ -71,6 +75,24 @@ class RegisterIn(Schema):
     password: str
     display_name: str = ""
     workspace_name: str | None = None
+    terms_accepted: bool = False
+    privacy_accepted: bool = False
+    plan: str = ""
+
+
+ALLOWED_PENDING_CHECKOUT_TIERS = {
+    "plus": "PLUS",
+    "unlimited": "UNLIMITED",
+    "dealer_pro": "DEALER_PRO",
+    "dealer-pro": "DEALER_PRO",
+    "dedicated": "DEDICATED",
+}
+
+
+class FeedbackIn(Schema):
+    message: str
+    route: str = ""
+    reply_email: str = ""
 
 
 class LoginIn(Schema):
@@ -143,12 +165,23 @@ class PlanSummaryOut(Schema):
     billing_interval: str = "monthly"
 
 
+class OnboardingStepsOut(Schema):
+    has_items: bool = False
+    has_import: bool = False
+    has_vision_key: bool = False
+    has_sample_items: bool = False
+
+
 class UserOut(Schema):
     id: UUID
     email: str
     display_name: str
+    email_verified: bool = False
     is_staff: bool
     is_superuser: bool
+    onboarding_dismissed_at: datetime | None = None
+    pending_checkout_tier: str = ""
+    onboarding_steps: OnboardingStepsOut | None = None
     workspace: WorkspaceOut
     workspaces: list[WorkspaceOut] = []
     plan: PlanSummaryOut | None = None
@@ -156,7 +189,7 @@ class UserOut(Schema):
 
 class AuthResponse(Schema):
     access_token: str = ""
-    refresh_token: str = ""
+    refresh_token: str | None = None
     token_type: str = "bearer"  # noqa: S105  # nosec B105
     user: UserOut | None = None
     mfa_required: bool = False
@@ -170,11 +203,22 @@ class VerifyEmailIn(Schema):
 
 
 class RefreshIn(Schema):
-    refresh_token: str
+    refresh_token: str = ""
 
 
 class LogoutIn(Schema):
     refresh_token: str = ""
+    push_token: str = ""
+
+
+class SessionOut(Schema):
+    id: UUID
+    created_at: datetime
+    last_used_at: datetime | None = None
+    expires_at: datetime
+    user_agent: str
+    ip_address: str
+    is_current: bool = False
 
 
 class ForgotPasswordIn(Schema):
@@ -223,7 +267,8 @@ class ChangePasswordIn(Schema):
 
 
 class DeleteAccountIn(Schema):
-    password: str
+    password: str = ""
+    step_up_token: str = ""
 
 
 class WorkspaceInviteCreateIn(Schema):
@@ -370,12 +415,39 @@ def _serialize_user(user: User, workspace=None) -> UserOut:
         _serialize_workspace(ws, user=user),
     )
     ent = get_user_entitlement_status(user)
+    from apps.accounts.models import AuditLog
+    from apps.catalog.models import CollectionItem
+
+    has_items = CollectionItem.objects.filter(workspace=ws).exists()
+    has_sample_items = (
+        CollectionItem.objects.filter(workspace=ws, is_sample=True).exists() if has_items else False
+    )
+    has_import = AuditLog.objects.filter(
+        workspace_id=ws.id, action__startswith="catalog.import"
+    ).exists()
+    has_vision_key = ProviderCredential.objects.filter(
+        workspace=ws,
+        provider__in=[
+            ProviderCredential.Provider.GEMINI,
+            ProviderCredential.Provider.OPENAI_API_KEY,
+            ProviderCredential.Provider.ANTHROPIC_API_KEY,
+        ],
+    ).exists()
     return UserOut(
         id=user.id,
         email=user.email,
         display_name=user.display_name,
+        email_verified=bool(user.email_verified),
         is_staff=user.is_staff,
         is_superuser=user.is_superuser,
+        onboarding_dismissed_at=user.onboarding_dismissed_at,
+        pending_checkout_tier=user.pending_checkout_tier or "",
+        onboarding_steps=OnboardingStepsOut(
+            has_items=has_items,
+            has_import=has_import,
+            has_vision_key=has_vision_key,
+            has_sample_items=has_sample_items,
+        ),
         workspace=active_out,
         workspaces=all_workspaces,
         plan=PlanSummaryOut(
@@ -391,6 +463,69 @@ def _serialize_user(user: User, workspace=None) -> UserOut:
             billing_interval=ent["billing_interval"],
         ),
     )
+
+
+def _is_web_client(request) -> bool:
+    return (request.headers.get("X-Stacker-Client") or "").strip().lower() == "web"
+
+
+def _refresh_cookie_name() -> str:
+    return str(getattr(settings, "REFRESH_COOKIE_NAME", "stackerstash_refresh"))
+
+
+def _set_refresh_cookie(response: HttpResponse, raw_refresh: str) -> None:
+    ttl_seconds = int(getattr(settings, "JWT_REFRESH_TTL_SECONDS", 30 * 86400))
+    response.set_cookie(
+        key=_refresh_cookie_name(),
+        value=raw_refresh,
+        max_age=ttl_seconds,
+        httponly=True,
+        secure=not settings.DEBUG,
+        samesite="Strict",
+        path="/api/v1/auth",
+    )
+
+
+def _clear_refresh_cookie(response: HttpResponse) -> None:
+    response.delete_cookie(
+        key=_refresh_cookie_name(),
+        path="/api/v1/auth",
+        samesite="Strict",
+    )
+
+
+def _allowed_cookie_origins() -> set[str]:
+    origins: set[str] = set()
+    candidates = [getattr(settings, "APP_BASE_URL", "")]
+    if settings.DEBUG:
+        candidates.extend(getattr(settings, "CORS_ALLOWED_ORIGINS", []))
+    for candidate in candidates:
+        parsed = urlparse((candidate or "").strip())
+        if parsed.scheme and parsed.netloc:
+            origins.add(f"{parsed.scheme}://{parsed.netloc}".lower())
+    return origins
+
+
+def _validate_cookie_origin(request) -> None:
+    raw = (request.headers.get("Origin") or request.headers.get("Referer") or "").strip()
+    parsed = urlparse(raw)
+    origin = f"{parsed.scheme}://{parsed.netloc}".lower() if parsed.scheme and parsed.netloc else ""
+    if not origin or origin not in _allowed_cookie_origins():
+        raise HttpError(403, "Invalid request origin.")
+
+
+def _truncate_ip(ip: str) -> str:
+    ip = ip.strip()
+    if not ip:
+        return ""
+    if "." in ip and ":" not in ip:
+        parts = ip.split(".")
+        if len(parts) == 4:
+            return f"{parts[0]}.{parts[1]}.{parts[2]}.x"
+    if ":" in ip:
+        parts = [p for p in ip.split(":") if p]
+        return ":".join(parts[:3]) + "::" if parts else "::"
+    return ip[:32]
 
 
 def _issue_session_tokens(
@@ -411,15 +546,17 @@ def _issue_session_tokens(
     }
     if family_id is not None:
         session_kwargs["family_id"] = family_id
-    UserSession.objects.create(**session_kwargs)
-    return issue_access_token(user, amr=amr), raw_refresh
+    session = UserSession.objects.create(**session_kwargs)
+    return issue_access_token(user, amr=amr, sid=str(session.id)), raw_refresh
 
 
-@auth_router.post("/register", response={201: AuthResponse})
+@auth_router.post("/register", response={201: AuthResponse}, exclude_none=True)
 @transaction.atomic
-def register(request, payload: RegisterIn):
+def register(request, payload: RegisterIn, response: HttpResponse):
     email = (payload.email or "").strip().lower()
     enforce_rate_limit(request, "auth_register", identifier=email)
+    if not payload.terms_accepted or not payload.privacy_accepted:
+        raise HttpError(400, "You must accept the Terms of Service and Privacy Policy.")
     try:
         django_validate_email(email)
     except ValidationError as exc:
@@ -441,26 +578,35 @@ def register(request, payload: RegisterIn):
             ),
         )
 
+    now = timezone.now()
+    pending_tier = ALLOWED_PENDING_CHECKOUT_TIERS.get((payload.plan or "").strip().lower(), "")
     user = User.objects.create_user(
         email=email,
         password=payload.password,
         display_name=payload.display_name.strip(),
         email_verified=False,
+        terms_accepted_at=now,
+        privacy_accepted_at=now,
+        accepted_policy_version=POLICY_VERSION,
+        pending_checkout_tier=pending_tier,
     )
     raw_verify = secrets.token_urlsafe(32)
     EmailVerificationToken.objects.create(
         user=user,
         token_hash=hash_token(raw_verify),
-        expires_at=timezone.now() + timedelta(hours=24),
+        expires_at=now + timedelta(hours=24),
     )
     send_verification_email(to=user.email, raw_token=raw_verify)
     workspace = create_default_workspace_for_user(user, name=payload.workspace_name)
     access_token, refresh_token = _issue_session_tokens(request, user)
+    is_web = _is_web_client(request)
+    if is_web:
+        _set_refresh_cookie(response, refresh_token)
     return Status(
         201,
         AuthResponse(
             access_token=access_token,
-            refresh_token=refresh_token,
+            refresh_token=None if is_web else refresh_token,
             user=_serialize_user(user, workspace),
             verification_required=True,
         ),
@@ -489,8 +635,8 @@ def verify_email(request, payload: VerifyEmailIn):
     return {"detail": "Email verified.", "email_verified": True}
 
 
-@auth_router.post("/login", response=AuthResponse)
-def login(request, payload: LoginIn):
+@auth_router.post("/login", response=AuthResponse, exclude_none=True)
+def login(request, payload: LoginIn, response: HttpResponse):
     email = payload.email.strip().lower()
     enforce_rate_limit(request, "auth_login", identifier=email)
     user = authenticate(request, username=email, password=payload.password)
@@ -506,20 +652,36 @@ def login(request, payload: LoginIn):
                 detail="MFA verification required.",
             )
     access_token, refresh_token = _issue_session_tokens(request, user, amr=["pwd"])
+    is_web = _is_web_client(request)
+    if is_web:
+        _set_refresh_cookie(response, refresh_token)
     return AuthResponse(
         access_token=access_token,
-        refresh_token=refresh_token,
+        refresh_token=None if is_web else refresh_token,
         user=_serialize_user(user),
     )
 
 
-@auth_router.post("/refresh", response=AuthResponse)
-def refresh_session(request, payload: RefreshIn):
+@auth_router.post("/refresh", response=AuthResponse, exclude_none=True)
+def refresh_session(request, response: HttpResponse, payload: RefreshIn | None = None):
     enforce_rate_limit(request, "auth_refresh")
-    tok_hash = hash_token(payload.refresh_token)
+    body_token = (payload.refresh_token or "").strip() if payload else ""
+    cookie_token = (request.COOKIES.get(_refresh_cookie_name()) or "").strip()
+    if body_token:
+        raw_token = body_token
+        used_cookie = False
+    elif cookie_token:
+        _validate_cookie_origin(request)
+        raw_token = cookie_token
+        used_cookie = True
+    else:
+        raise HttpError(401, "Invalid refresh token.")
+
+    tok_hash = hash_token(raw_token)
     reuse_detected = False
     expired = False
     next_raw = ""
+    next_session_id = ""
     session_user = None
 
     with transaction.atomic():
@@ -559,40 +721,116 @@ def refresh_session(request, payload: RefreshIn):
             session.replaced_by = next_session
             session.last_used_at = now
             session.save(update_fields=["revoked_at", "replaced_by", "last_used_at"])
+            next_session_id = str(next_session.id)
             session_user = session.user
 
     if reuse_detected:
+        if used_cookie or _is_web_client(request):
+            err_resp = JsonResponse(
+                {"detail": "Refresh token reuse detected. All sessions in family revoked."},
+                status=401,
+            )
+            _clear_refresh_cookie(err_resp)
+            return err_resp
         raise HttpError(401, "Refresh token reuse detected. All sessions in family revoked.")
     if expired or session_user is None:
+        if used_cookie or _is_web_client(request):
+            err_resp = JsonResponse({"detail": "Refresh token expired."}, status=401)
+            _clear_refresh_cookie(err_resp)
+            return err_resp
         raise HttpError(401, "Refresh token expired.")
 
-    access_token = issue_access_token(session_user)
+    access_token = issue_access_token(session_user, sid=next_session_id)
+    set_cookie = used_cookie or _is_web_client(request)
+    if set_cookie:
+        _set_refresh_cookie(response, next_raw)
     return AuthResponse(
         access_token=access_token,
-        refresh_token=next_raw,
+        refresh_token=None if set_cookie else next_raw,
         user=_serialize_user(session_user),
     )
 
 
 @auth_router.post("/logout", auth=WorkspaceAuth())
-def logout(request, payload: LogoutIn | None = None):
+def logout(request, response: HttpResponse, payload: LogoutIn | None = None):
+    tokens_to_revoke: list[str] = []
     if payload and payload.refresh_token:
+        tokens_to_revoke.append(payload.refresh_token)
+    cookie_token = (request.COOKIES.get(_refresh_cookie_name()) or "").strip()
+    if cookie_token:
+        tokens_to_revoke.append(cookie_token)
+    for raw_tok in tokens_to_revoke:
         UserSession.objects.filter(
             user=request.user,
-            token_hash=hash_token(payload.refresh_token),
+            token_hash=hash_token(raw_tok),
             revoked_at__isnull=True,
         ).update(revoked_at=timezone.now())
+    if payload and payload.push_token:
+        from apps.alerts.models import DevicePushToken
+
+        DevicePushToken.objects.filter(
+            user=request.user, token=payload.push_token.strip()
+        ).delete()
+    if _is_web_client(request) or cookie_token:
+        _clear_refresh_cookie(response)
     return {"detail": "Logged out."}
 
 
 @auth_router.post("/logout-all", auth=WorkspaceAuth())
 @transaction.atomic
-def logout_all(request):
+def logout_all(request, response: HttpResponse):
+    from apps.alerts.models import DevicePushToken
+
     request.user.rotate_token_version()
     UserSession.objects.filter(user=request.user, revoked_at__isnull=True).update(
         revoked_at=timezone.now()
     )
+    DevicePushToken.objects.filter(user=request.user).delete()
+    if _is_web_client(request) or _refresh_cookie_name() in request.COOKIES:
+        _clear_refresh_cookie(response)
     return {"detail": "All sessions revoked."}
+
+
+@auth_router.get("/sessions", response=list[SessionOut], auth=WorkspaceAuth())
+def list_sessions(request):
+    now = timezone.now()
+    current_sid = getattr(request, "token_sid", "") or ""
+    rows = UserSession.objects.filter(
+        user=request.user,
+        revoked_at__isnull=True,
+        expires_at__gt=now,
+    ).order_by("-last_used_at", "-created_at")
+    return [
+        SessionOut(
+            id=s.id,
+            created_at=s.created_at,
+            last_used_at=s.last_used_at,
+            expires_at=s.expires_at,
+            user_agent=(s.user_agent or "")[:120],
+            ip_address=_truncate_ip(s.ip_address or ""),
+            is_current=bool(current_sid) and str(s.id) == current_sid,
+        )
+        for s in rows
+    ]
+
+
+@auth_router.delete("/sessions/{session_id}", auth=WorkspaceAuth())
+@transaction.atomic
+def revoke_session(request, session_id: UUID, response: HttpResponse):
+    session = UserSession.objects.filter(id=session_id, user=request.user).first()
+    if session is None:
+        raise HttpError(404, "Session not found.")
+    now = timezone.now()
+    UserSession.objects.filter(
+        user=request.user,
+        family_id=session.family_id,
+        revoked_at__isnull=True,
+    ).update(revoked_at=now)
+    current_sid = getattr(request, "token_sid", "") or ""
+    is_current = bool(current_sid) and str(session.id) == current_sid
+    if is_current and (_is_web_client(request) or _refresh_cookie_name() in request.COOKIES):
+        _clear_refresh_cookie(response)
+    return {"detail": "Session revoked.", "is_current": is_current}
 
 
 @auth_router.get("/me", response=UserOut, auth=WorkspaceAuth())
@@ -610,7 +848,7 @@ def update_me(request, payload: MePatchIn):
 
 @auth_router.post("/change-password", auth=WorkspaceAuth())
 @transaction.atomic
-def change_password(request, payload: ChangePasswordIn):
+def change_password(request, payload: ChangePasswordIn, response: HttpResponse):
     user = request.user
     enforce_rate_limit(request, "auth_change_password", identifier=str(user.id))
     if not user.check_password(payload.current_password):
@@ -628,11 +866,15 @@ def change_password(request, payload: ChangePasswordIn):
     access_token, refresh_token = _issue_session_tokens(
         request, user, amr=getattr(request, "token_amr", ["pwd"])
     )
-    return {
+    body: dict[str, Any] = {
         "detail": "Password updated.",
         "access_token": access_token,
-        "refresh_token": refresh_token,
     }
+    if _is_web_client(request):
+        _set_refresh_cookie(response, refresh_token)
+    else:
+        body["refresh_token"] = refresh_token
+    return body
 
 
 @auth_router.post("/forgot-password")
@@ -698,7 +940,7 @@ def mfa_setup(request):
 
 @auth_router.post("/mfa/enable", auth=WorkspaceAuth())
 @transaction.atomic
-def mfa_enable(request, payload: MfaCodeIn):
+def mfa_enable(request, payload: MfaCodeIn, response: HttpResponse):
     user = request.user
     enforce_rate_limit(request, "auth_mfa_enable", identifier=str(user.id))
     device = UserMFADevice.objects.select_for_update().filter(user=user).first()
@@ -713,17 +955,21 @@ def mfa_enable(request, payload: MfaCodeIn):
         [MFARecoveryCode(user=user, code_hash=hash_token(c)) for c in codes]
     )
     access_token, refresh_token = _issue_session_tokens(request, user, amr=["pwd", "totp"])
-    return {
+    body: dict[str, Any] = {
         "detail": "MFA enabled.",
         "recovery_codes": codes,
         "access_token": access_token,
-        "refresh_token": refresh_token,
     }
+    if _is_web_client(request):
+        _set_refresh_cookie(response, refresh_token)
+    else:
+        body["refresh_token"] = refresh_token
+    return body
 
 
-@auth_router.post("/mfa/verify", response=AuthResponse)
+@auth_router.post("/mfa/verify", response=AuthResponse, exclude_none=True)
 @transaction.atomic
-def mfa_verify(request, payload: MfaVerifyIn):
+def mfa_verify(request, payload: MfaVerifyIn, response: HttpResponse):
     enforce_rate_limit(request, "auth_mfa_verify")
     decoded = decode_access_token(payload.mfa_token, expected_typ="mfa_pending")
     if not decoded or "sub" not in decoded:
@@ -749,9 +995,12 @@ def mfa_verify(request, payload: MfaVerifyIn):
         rec.save(update_fields=["used_at"])
 
     access_token, refresh_token = _issue_session_tokens(request, user, amr=["pwd", "totp"])
+    is_web = _is_web_client(request)
+    if is_web:
+        _set_refresh_cookie(response, refresh_token)
     return AuthResponse(
         access_token=access_token,
-        refresh_token=refresh_token,
+        refresh_token=None if is_web else refresh_token,
         user=_serialize_user(user),
     )
 
@@ -793,8 +1042,16 @@ def delete_me(request, payload: DeleteAccountIn):
 
     user = User.objects.select_for_update().get(pk=request.user.pk)
     enforce_rate_limit(request, "auth_delete_me", identifier=str(user.id))
-    if not user.check_password(payload.password):
-        raise HttpError(403, "Password verification failed.")
+    from apps.accounts.auth import verify_step_up_token
+
+    if payload.step_up_token:
+        if not verify_step_up_token(user, payload.step_up_token):
+            raise HttpError(403, "Invalid or expired step-up token.")
+    elif payload.password:
+        if not user.check_password(payload.password):
+            raise HttpError(403, "Password verification failed.")
+    else:
+        raise HttpError(400, "Password or step-up reauthentication token is required.")
 
     cancel_stripe_subscription_for_user(user)
     DedicatedServerInstance.objects.filter(user=user).update(
@@ -1561,3 +1818,65 @@ def delete_credential(request, provider: str):
         request=request,
     )
     return Status(204, None)
+
+
+@auth_router.post("/onboarding/dismiss", response=UserOut, auth=WorkspaceAuth())
+def dismiss_onboarding(request):
+    user = request.user
+    if user.onboarding_dismissed_at is None:
+        user.onboarding_dismissed_at = timezone.now()
+        user.save(update_fields=["onboarding_dismissed_at"])
+    return _serialize_user(user, request.workspace)
+
+
+@auth_router.post("/pending-checkout/clear", response=UserOut, auth=WorkspaceAuth())
+def clear_pending_checkout(request):
+    user = request.user
+    if user.pending_checkout_tier:
+        user.pending_checkout_tier = ""
+        user.save(update_fields=["pending_checkout_tier"])
+    return _serialize_user(user, request.workspace)
+
+
+feedback_router = Router(tags=["Feedback"], auth=WorkspaceAuth())
+
+
+@feedback_router.post("", response={201: dict})
+def submit_feedback(request, payload: FeedbackIn):
+    enforce_rate_limit(request, "feedback_submit", identifier=str(request.user.id))
+    message = (payload.message or "").strip()
+    if not message:
+        raise HttpError(400, "Feedback message is required.")
+    if len(message) > 4000:
+        raise HttpError(400, "Feedback message must be 4,000 characters or fewer.")
+    reply_email = (payload.reply_email or "").strip()[:254]
+    if reply_email:
+        try:
+            django_validate_email(reply_email)
+        except ValidationError as exc:
+            raise HttpError(400, "Reply email must be valid.") from exc
+    route = (payload.route or "").strip()[:255]
+    fb = ProductFeedback.objects.create(
+        user=request.user,
+        route=route,
+        reply_email=reply_email,
+        message=message,
+    )
+    if getattr(settings, "RESEND_API_KEY", ""):
+        from .email import send_email
+
+        try:
+            send_email(
+                to=getattr(settings, "SUPPORT_EMAIL", "support@stackerstash.com"),
+                subject=f"[Stacker Stash Feedback] {route or 'App'}",
+                text=(
+                    f"User: {request.user.email}\n"
+                    f"Reply-To: {reply_email or request.user.email}\n"
+                    f"Route: {route or '/'}\n\n"
+                    f"{message}\n"
+                ),
+            )
+        except Exception:
+            logger.warning("Best-effort feedback email delivery failed for %s", fb.id)
+    return Status(201, {"id": str(fb.id), "detail": "Feedback received."})
+

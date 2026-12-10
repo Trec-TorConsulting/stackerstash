@@ -221,6 +221,58 @@ export function resolveSeoConfig(pathname: string): SeoConfig {
         twitterCard: "summary_large_image",
         jsonLd: [buildOrganizationSchema()],
       };
+    case "/status":
+      return {
+        title: `System Status — ${BRAND_NAME}`,
+        description:
+          "Live service health for Stacker Stash API availability, precious-metal spot price feeds, and background jobs.",
+        canonical: `${SITE_ORIGIN}/status`,
+        robots: "index, follow",
+        ogType: "website",
+        ogImage: DEFAULT_IMAGE,
+        ogImageAlt: DEFAULT_IMAGE_ALT,
+        twitterCard: "summary_large_image",
+        jsonLd: [buildOrganizationSchema()],
+      };
+    case "/tools/melt":
+      return {
+        title: `Precious Metal Melt Value Calculator — ${BRAND_NAME}`,
+        description:
+          "Free gold, silver, platinum, palladium, and copper melt value calculator using live spot quotes.",
+        canonical: `${SITE_ORIGIN}/tools/melt`,
+        robots: "index, follow",
+        ogType: "website",
+        ogImage: DEFAULT_IMAGE,
+        ogImageAlt: DEFAULT_IMAGE_ALT,
+        twitterCard: "summary_large_image",
+        jsonLd: [buildOrganizationSchema()],
+      };
+    case "/tools/junk-silver":
+      return {
+        title: `Constitutional & Junk Silver Calculator — ${BRAND_NAME}`,
+        description:
+          "Calculate fine silver troy ounces and estimated melt value for US 90%, 40%, 35% war nickels, and Canadian 80% silver coins.",
+        canonical: `${SITE_ORIGIN}/tools/junk-silver`,
+        robots: "index, follow",
+        ogType: "website",
+        ogImage: DEFAULT_IMAGE,
+        ogImageAlt: DEFAULT_IMAGE_ALT,
+        twitterCard: "summary_large_image",
+        jsonLd: [buildOrganizationSchema()],
+      };
+    case "/tools/gsr":
+      return {
+        title: `Gold to Silver Ratio (GSR) Tracker — ${BRAND_NAME}`,
+        description:
+          "Live Gold to Silver Ratio (GSR) estimate computed from current gold and silver spot prices.",
+        canonical: `${SITE_ORIGIN}/tools/gsr`,
+        robots: "index, follow",
+        ogType: "website",
+        ogImage: DEFAULT_IMAGE,
+        ogImageAlt: DEFAULT_IMAGE_ALT,
+        twitterCard: "summary_large_image",
+        jsonLd: [buildOrganizationSchema()],
+      };
     case "/specifications":
     case "/specs":
       return {

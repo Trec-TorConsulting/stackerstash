@@ -324,3 +324,47 @@ The native mobile client SHALL render remote item photos using a disk- and memor
 #### Scenario: Item detail carousel loads thumbnail progressively before full resolution
 - **WHEN** a user opens `ItemDetailScreen` for an item with both `thumbnail_url` and full-size `url`
 - **THEN** the hero carousel displays the cached thumbnail immediately as a placeholder while loading the full-resolution photo so the screen never flashes blank
+
+### Requirement: Native Google, Apple, and passkey sign-in
+The native sign-in and registration screens SHALL offer the same Google, Sign in with Apple, and passkey actions as the web app when those providers are configured. iOS SHALL show Sign in with Apple whenever Google is shown. Successful native sign-in SHALL use the existing secure-store session and SHALL NOT store provider tokens in AsyncStorage. The native app SHALL keep the email-and-password form.
+
+#### Scenario: iOS sign-in offers Apple beside Google
+- **WHEN** a signed-out user opens the iOS login screen and Google sign-in is configured
+- **THEN** Sign in with Apple is visible on that screen
+
+#### Scenario: Android passkey sign-in stores only the Stacker Stash session
+- **WHEN** an Android user completes passkey sign-in
+- **THEN** the app stores the Stacker Stash refresh token in the platform secure store and does not persist the provider identity token
+
+### Requirement: Native More screens are real workflows
+Date-titled list screens SHALL NOT satisfy the More tab. Albums, Want List, Alerts, and Verification SHALL use fields the user enters. The other More hubs SHALL open a detail view and SHALL keep the existing tier and viewer gates.
+
+#### Scenario: New album uses the name the user typed
+- **WHEN** an editor creates an album named `Morgan Dollars`
+- **THEN** the album is stored with that name and the app opens it
+
+#### Scenario: Alert rule is an explicit threshold
+- **WHEN** an editor creates a silver spot rule below `30` USD
+- **THEN** the rule is stored with that metal, operator, and threshold, and the screen can pause it
+
+#### Scenario: Viewer cannot create from a More screen
+- **WHEN** a `VIEWER` opens Albums or Alerts
+- **THEN** create and delete actions are unavailable
+
+### Requirement: EAS build profiles
+The mobile project SHALL include `eas.json` with `development`, `preview`, and `production` build profiles for iOS and Android. The production profile SHALL not fall back to the debug keystore. `mobile/README.md` SHALL document `eas build` and `eas submit` for both stores and SHALL state that store listing text and screenshots are submitted by an operator with the Apple and Google accounts. This repository SHALL NOT contain store passwords or API keys.
+
+#### Scenario: Production profile is present and documented
+- **WHEN** a developer opens `mobile/eas.json` and `mobile/README.md`
+- **THEN** the three profiles exist and the README shows the build and submit commands without embedding secrets
+
+### Requirement: Universal links open the native app
+The site SHALL serve public Apple and Android app-link files for invite and item URLs on `stackerstash.com`, generated from build configuration. An installed app SHALL open invite acceptance from `https://stackerstash.com/invite/{token}`. Unset team id or certificate fingerprint SHALL NOT publish a guessed value.
+
+#### Scenario: Installed app opens an invite link
+- **WHEN** a device with the production app opens `https://stackerstash.com/invite/{token}`
+- **THEN** the app navigates to invite acceptance for that token
+
+#### Scenario: Well-known files are public
+- **WHEN** a client requests `/.well-known/apple-app-site-association` without a session
+- **THEN** the server returns the association file with a JSON content type

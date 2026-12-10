@@ -583,8 +583,14 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise
 
 export const api = {
   // Auth
-  register: (payload: { email: string; password: string; display_name?: string }) =>
-    apiFetch<{ access_token: string; user: AuthUser }>('/auth/register', {
+  register: (payload: {
+    email: string;
+    password: string;
+    display_name?: string;
+    terms_accepted?: boolean;
+    privacy_accepted?: boolean;
+  }) =>
+    apiFetch<{ access_token: string; refresh_token?: string; user: AuthUser }>('/auth/register', {
       method: 'POST',
       body: JSON.stringify(payload),
     }),
@@ -593,6 +599,50 @@ export const api = {
     apiFetch<{ access_token: string; user: AuthUser }>('/auth/login', {
       method: 'POST',
       body: JSON.stringify(payload),
+    }),
+  getAuthProviders: () =>
+    apiFetch<{ google_client_id: string; apple_client_id: string; passkeys_enabled: boolean }>(
+      '/auth/providers'
+    ),
+  oauthGoogle: (payload: {
+    id_token: string;
+    display_name?: string;
+    terms_accepted?: boolean;
+    privacy_accepted?: boolean;
+  }) =>
+    apiFetch<{ access_token: string; user: AuthUser }>('/auth/oauth/google', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+  oauthApple: (payload: {
+    id_token: string;
+    display_name?: string;
+    terms_accepted?: boolean;
+    privacy_accepted?: boolean;
+  }) =>
+    apiFetch<{ access_token: string; user: AuthUser }>('/auth/oauth/apple', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+  passkeyLoginOptions: (email?: string) =>
+    apiFetch<{ challenge_id: string; options: Record<string, unknown> }>(
+      '/auth/passkeys/login/options',
+      { method: 'POST', body: JSON.stringify({ email: email || '' }) }
+    ),
+  passkeyLoginVerify: (payload: { challenge_id: string; credential: unknown }) =>
+    apiFetch<{ access_token: string; user: AuthUser }>('/auth/passkeys/login/verify', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+  registerDevicePushToken: (payload: { token: string; platform: string }) =>
+    apiFetch<{ id: string; detail: string }>('/alerts/push-devices', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+  unregisterDevicePushToken: (token: string) =>
+    apiFetch<{ detail: string }>('/alerts/push-devices', {
+      method: 'DELETE',
+      body: JSON.stringify({ token }),
     }),
 
   me: (signal?: AbortSignal) => apiFetch<AuthUser>('/auth/me', signal ? { signal } : {}),

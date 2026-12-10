@@ -16,7 +16,7 @@ from config.safe_http import SSRFBlockedError, validate_and_resolve_host
 
 from .dispatchers import WebhookTargetError, validate_webhook_url
 from .entitlements import assert_can_activate_rule
-from .models import AlertDeliveryLog, AlertRule, PushSubscription
+from .models import AlertDeliveryLog, AlertRule, DevicePushToken, PushSubscription
 
 alerts_router = Router(tags=["Alerts"], auth=WorkspaceAuth())
 
@@ -272,3 +272,35 @@ def push_subscribe(request, payload: PushSubscribeIn):
 def push_unsubscribe(request, payload: PushUnsubscribeIn):
     PushSubscription.objects.filter(user=request.user, endpoint=payload.endpoint.strip()).delete()
     return Status(204, None)
+
+
+class DevicePushTokenIn(Schema):
+    token: str
+    platform: str = "ios"
+    enabled: bool = True
+
+
+class DevicePushTokenDeleteIn(Schema):
+    token: str
+
+
+@alerts_router.post("/push-devices", response={201: dict})
+def register_push_device(request, payload: DevicePushTokenIn):
+    tok = (payload.token or "").strip()
+    if not tok or len(tok) > 255:
+        raise HttpError(400, "A valid push token is required.")
+    plat = (payload.platform or "ios").strip().lower()
+    if plat not in {DevicePushToken.Platform.IOS, DevicePushToken.Platform.ANDROID}:
+        plat = DevicePushToken.Platform.IOS
+    obj, _ = DevicePushToken.objects.update_or_create(
+        token=tok,
+        defaults={"user": request.user, "platform": plat, "enabled": payload.enabled},
+    )
+    return Status(201, {"id": str(obj.id), "detail": "Device push token registered."})
+
+
+@alerts_router.delete("/push-devices")
+def unregister_push_device(request, payload: DevicePushTokenDeleteIn):
+    DevicePushToken.objects.filter(user=request.user, token=payload.token.strip()).delete()
+    return {"detail": "Device push token removed."}
+

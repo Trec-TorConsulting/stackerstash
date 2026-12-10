@@ -124,11 +124,16 @@ def _get_jwt_signing_keys() -> list[tuple[str, str]]:
     return [("default", settings.SECRET_KEY)]
 
 
-def issue_access_token(user: User, *, amr: list[str] | None = None) -> str:
+def issue_access_token(
+    user: User,
+    *,
+    amr: list[str] | None = None,
+    sid: str | None = None,
+) -> str:
     """Issue a short-lived HS256 access JWT bound to user.token_version."""
     now = int(time.time())
     kid, signing_key = _get_jwt_signing_keys()[0]
-    payload = {
+    payload: dict[str, Any] = {
         "sub": str(user.id),
         "email": user.email,
         "jti": str(uuid.uuid4()),
@@ -141,6 +146,8 @@ def issue_access_token(user: User, *, amr: list[str] | None = None) -> str:
         "ver": str(user.token_version),
         "amr": amr or ["pwd"],
     }
+    if sid:
+        payload["sid"] = str(sid)
     return jwt.encode(payload, signing_key, algorithm="HS256", headers={"kid": kid})
 
 
@@ -162,6 +169,39 @@ def issue_mfa_pending_token(user: User) -> str:
         "amr": ["pwd"],
     }
     return jwt.encode(payload, signing_key, algorithm="HS256", headers={"kid": kid})
+
+
+def issue_step_up_token(user: User, *, method: str = "pwd") -> str:
+    """Issue a 5-minute step-up reauthentication token for sensitive account actions."""
+    now = int(time.time())
+    ttl = int(getattr(settings, "STEP_UP_TTL_SECONDS", 300))
+    kid, signing_key = _get_jwt_signing_keys()[0]
+    payload = {
+        "sub": str(user.id),
+        "email": user.email,
+        "jti": str(uuid.uuid4()),
+        "iss": getattr(settings, "JWT_ISSUER", "stackerstash"),
+        "aud": getattr(settings, "JWT_AUDIENCE", "stackerstash-api"),
+        "nbf": now,
+        "iat": now,
+        "exp": now + ttl,
+        "typ": "step_up",
+        "ver": str(user.token_version),
+        "amr": [method],
+    }
+    return jwt.encode(payload, signing_key, algorithm="HS256", headers={"kid": kid})
+
+
+def verify_step_up_token(user: User, token: str) -> bool:
+    """Verify a short-lived step-up token belongs to `user` and matches their token_version."""
+    if not token:
+        return False
+    claims = decode_access_token(token, expected_typ="step_up")
+    if not claims:
+        return False
+    return str(claims.get("sub", "")) == str(user.id) and str(claims.get("ver", "")) == str(
+        user.token_version
+    )
 
 
 def decode_access_token(token: str, *, expected_typ: str = "access") -> dict[str, Any] | None:
@@ -275,6 +315,7 @@ class JWTUserAuth(HttpBearer):
             return None
         request.user = user
         request.token_amr = list(payload.get("amr") or ["pwd"])  # type: ignore[attr-defined]
+        request.token_sid = str(payload.get("sid") or "")  # type: ignore[attr-defined]
         return user
 
 

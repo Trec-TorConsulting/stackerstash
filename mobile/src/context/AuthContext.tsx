@@ -23,7 +23,13 @@ interface AuthContextType {
   workspaces: UserWorkspace[];
   isLoading: boolean;
   login: (email: string, password: string) => Promise<void>;
-  register: (email: string, password: string, displayName?: string) => Promise<void>;
+  loginWithPasskey: (email?: string) => Promise<void>;
+  register: (
+    email: string,
+    password: string,
+    displayName?: string,
+    legalAccepted?: boolean
+  ) => Promise<void>;
   logout: () => Promise<void>;
   switchWorkspace: (workspaceId: string) => Promise<void>;
   refreshProfile: () => Promise<void>;
@@ -114,8 +120,19 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
-  const register = async (email: string, password: string, displayName?: string) => {
-    const res = await api.register({ email, password, display_name: displayName });
+  const register = async (
+    email: string,
+    password: string,
+    displayName?: string,
+    legalAccepted = true
+  ) => {
+    const res = await api.register({
+      email,
+      password,
+      display_name: displayName,
+      terms_accepted: legalAccepted,
+      privacy_accepted: legalAccepted,
+    });
     await setAuthToken(res.access_token);
     setUser(res.user);
     const wsList = res.user.workspaces || [res.user.workspace];
@@ -148,6 +165,30 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
+  const loginWithPasskey = async (email?: string) => {
+    const { challenge_id, options } = await api.passkeyLoginOptions(email);
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const passkeysMod = require('react-native-passkeys');
+    const assertion = await passkeysMod.get(options as any);
+    if (!assertion) {
+      throw new Error('Passkey authentication was cancelled.');
+    }
+    const res = await api.passkeyLoginVerify({ challenge_id, credential: assertion });
+    if (res.access_token) {
+      await setAuthToken(res.access_token);
+    }
+    if (res.user) {
+      setUser(res.user);
+      const wsList = res.user.workspaces || (res.user.workspace ? [res.user.workspace] : []);
+      setWorkspaces(wsList);
+      const primary = res.user.workspace || wsList[0] || null;
+      setCurrentWorkspace(primary);
+      if (primary) {
+        await setActiveWorkspaceId(primary.id);
+      }
+    }
+  };
+
   return (
     <AuthContext.Provider
       value={{
@@ -156,6 +197,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         workspaces,
         isLoading,
         login,
+        loginWithPasskey,
         register,
         logout,
         switchWorkspace,

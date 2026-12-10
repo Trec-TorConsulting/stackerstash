@@ -5,13 +5,18 @@ import {
   Bell,
   Calculator,
   Camera,
+  CheckCircle2,
+  Circle,
   RefreshCw,
   Scale,
+  Sparkles,
+  Trash2,
   TrendingDown,
   TrendingUp,
 } from "lucide-react";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { ConfirmDialog } from "../components/ConfirmDialog";
 import { useToast } from "../components/ToastProvider";
 import { AllocationPlannerDrawer } from "../components/valuation/AllocationPlannerDrawer";
 import { JunkSilverCalculatorModal } from "../components/valuation/JunkSilverCalculatorModal";
@@ -34,7 +39,15 @@ import { useWorkspacePermissions } from "../lib/workspaceContext";
 
 const SPOT_AUTO_REFRESH_MS = 5 * 60 * 1000;
 
-export function DashboardPage({ activeWorkspace }: { activeWorkspace?: UserWorkspace } = {}) {
+export function DashboardPage({
+  activeWorkspace,
+  currentUser,
+  onUserUpdated,
+}: {
+  activeWorkspace?: UserWorkspace;
+  currentUser?: import("../lib/api").AuthUser;
+  onUserUpdated?: (user: import("../lib/api").AuthUser) => void;
+} = {}) {
   const { workspace, canEdit } = useWorkspacePermissions(activeWorkspace);
   const activeWorkspaceId = workspace?.id ?? getActiveWorkspaceId() ?? "default";
   const qc = useQueryClient();
@@ -42,6 +55,51 @@ export function DashboardPage({ activeWorkspace }: { activeWorkspace?: UserWorks
   const navigate = useNavigate();
   const [junkOpen, setJunkOpen] = useState(false);
   const [plannerOpen, setPlannerOpen] = useState(false);
+  const [confirmSampleInsertOpen, setConfirmSampleInsertOpen] = useState(false);
+  const [confirmSampleDeleteOpen, setConfirmSampleDeleteOpen] = useState(false);
+  const [checklistDismissedLocal, setChecklistDismissedLocal] = useState(false);
+
+  const dismissOnboardingMut = useMutation({
+    mutationFn: () => api.dismissOnboarding(),
+    onSuccess: (updated) => {
+      setChecklistDismissedLocal(true);
+      onUserUpdated?.(updated);
+      qc.invalidateQueries({ queryKey: ["auth-me"] });
+    },
+    onError: (err: Error) => {
+      toast.error(err.message || "Could not dismiss checklist.");
+    },
+  });
+
+  const insertSamplesMut = useMutation({
+    mutationFn: () => api.insertSampleItems(),
+    onSuccess: (res) => {
+      setConfirmSampleInsertOpen(false);
+      toast.success(`Added ${res.created_count} sample items to your vault.`);
+      qc.invalidateQueries({ queryKey: ["portfolio-summary"] });
+      qc.invalidateQueries({ queryKey: ["items"] });
+      qc.invalidateQueries({ queryKey: ["auth-me"] });
+    },
+    onError: (err: Error) => {
+      setConfirmSampleInsertOpen(false);
+      toast.error(err.message || "Could not add sample items.");
+    },
+  });
+
+  const deleteSamplesMut = useMutation({
+    mutationFn: () => api.deleteSampleItems(),
+    onSuccess: (res) => {
+      setConfirmSampleDeleteOpen(false);
+      toast.success(`Removed ${res.deleted_count} sample items.`);
+      qc.invalidateQueries({ queryKey: ["portfolio-summary"] });
+      qc.invalidateQueries({ queryKey: ["items"] });
+      qc.invalidateQueries({ queryKey: ["auth-me"] });
+    },
+    onError: (err: Error) => {
+      setConfirmSampleDeleteOpen(false);
+      toast.error(err.message || "Could not remove sample items.");
+    },
+  });
   // Currency + Retail/Liquidation preference is persisted per vault (workspace).
   const [storedView, setStoredView] = useState<{ workspaceId: string; prefs: ValuationViewPrefs } | null>(
     null
@@ -147,8 +205,133 @@ export function DashboardPage({ activeWorkspace }: { activeWorkspace?: UserWorks
     Number(summary.realized_pnl) !== 0;
   const realizedPnlNum = hasRealizedPnl ? Number(summary.realized_pnl) : 0;
 
+  const showChecklist =
+    summary.total_items === 0 &&
+    !checklistDismissedLocal &&
+    !currentUser?.onboarding_dismissed_at;
+  const hasSampleItems = Boolean(currentUser?.onboarding_steps?.has_sample_items);
+
   return (
     <div className="space-y-6">
+      {showChecklist && (
+        <section
+          aria-label="Getting started checklist"
+          className="p-5 rounded-2xl bg-slate-900 border border-amber-500/30 space-y-4"
+        >
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <Sparkles className="h-5 w-5 text-amber-400 shrink-0" />
+              <div>
+                <h2 className="text-sm font-bold text-slate-100">Welcome to your vault</h2>
+                <p className="text-xs text-slate-400">
+                  Complete these steps to set up your collection, or explore with sample items.
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center gap-2">
+              {canEdit && (
+                <button
+                  type="button"
+                  onClick={() => setConfirmSampleInsertOpen(true)}
+                  className="px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 text-xs font-semibold"
+                >
+                  Add sample items
+                </button>
+              )}
+              <button
+                type="button"
+                disabled={dismissOnboardingMut.isPending}
+                onClick={() => dismissOnboardingMut.mutate()}
+                className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold"
+              >
+                Dismiss
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <Link
+              to="/scan"
+              className="p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-amber-500/40 flex items-start gap-2.5 transition"
+            >
+              {currentUser?.onboarding_steps?.has_items ? (
+                <CheckCircle2 className="h-4 w-4 text-emerald-400 mt-0.5 shrink-0" />
+              ) : (
+                <Circle className="h-4 w-4 text-slate-500 mt-0.5 shrink-0" />
+              )}
+              <div>
+                <p className="text-xs font-semibold text-slate-100">1. Add an item</p>
+                <p className="text-[11px] text-slate-400">Scan a photo or pick a one-tap preset.</p>
+              </div>
+            </Link>
+            <Link
+              to="/collection"
+              className="p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-amber-500/40 flex items-start gap-2.5 transition"
+            >
+              {currentUser?.onboarding_steps?.has_import ? (
+                <CheckCircle2 className="h-4 w-4 text-emerald-400 mt-0.5 shrink-0" />
+              ) : (
+                <Circle className="h-4 w-4 text-slate-500 mt-0.5 shrink-0" />
+              )}
+              <div>
+                <p className="text-xs font-semibold text-slate-100">2. Import a CSV</p>
+                <p className="text-[11px] text-slate-400">Bring an existing spreadsheet into your vault.</p>
+              </div>
+            </Link>
+            <Link
+              to="/settings"
+              className="p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-amber-500/40 flex items-start gap-2.5 transition"
+            >
+              {currentUser?.onboarding_steps?.has_vision_key ? (
+                <CheckCircle2 className="h-4 w-4 text-emerald-400 mt-0.5 shrink-0" />
+              ) : (
+                <Circle className="h-4 w-4 text-slate-500 mt-0.5 shrink-0" />
+              )}
+              <div>
+                <p className="text-xs font-semibold text-slate-100">3. Add a vision key (Optional)</p>
+                <p className="text-[11px] text-slate-400">Connect Gemini, OpenAI, or Claude BYOK.</p>
+              </div>
+            </Link>
+          </div>
+        </section>
+      )}
+
+      {hasSampleItems && canEdit && (
+        <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <span className="text-amber-200">
+            This vault includes sample items (labeled <strong>Sample —</strong>). Remove them anytime without affecting real items.
+          </span>
+          <button
+            type="button"
+            onClick={() => setConfirmSampleDeleteOpen(true)}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-200 font-semibold"
+          >
+            <Trash2 className="h-3.5 w-3.5" />
+            Delete sample items
+          </button>
+        </div>
+      )}
+
+      <ConfirmDialog
+        open={confirmSampleInsertOpen}
+        title="Add Sample Collection?"
+        description="This inserts 5 synthetic sample items (titles begin with 'Sample —') into your empty vault so you can explore valuation, melt math, and charts. Sample items count toward your item quota and can be deleted in one click."
+        confirmLabel="Add sample items"
+        isPending={insertSamplesMut.isPending}
+        onCancel={() => setConfirmSampleInsertOpen(false)}
+        onConfirm={() => insertSamplesMut.mutate()}
+      />
+
+      <ConfirmDialog
+        open={confirmSampleDeleteOpen}
+        title="Delete Sample Items?"
+        description="This removes every sample item in the active vault and leaves all real items untouched."
+        confirmLabel="Delete sample items"
+        isPending={deleteSamplesMut.isPending}
+        onCancel={() => setConfirmSampleDeleteOpen(false)}
+        onConfirm={() => deleteSamplesMut.mutate()}
+      />
+
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold tracking-tight">Portfolio Overview</h1>

@@ -119,7 +119,13 @@ describe('AuthProvider lifecycle', () => {
     await waitFor(() => expect(screen.getByTestId('state')).toHaveTextContent(/^false/));
     (api.register as jest.Mock).mockResolvedValue({ access_token: 'T', user: profile() });
     await act(async () => ctx.register('a@b.c', 'pw', 'A'));
-    expect(api.register).toHaveBeenCalledWith({ email: 'a@b.c', password: 'pw', display_name: 'A' });
+    expect(api.register).toHaveBeenCalledWith({
+      email: 'a@b.c',
+      password: 'pw',
+      display_name: 'A',
+      terms_accepted: true,
+      privacy_accepted: true,
+    });
     expect(storage.setAuthToken).toHaveBeenCalledWith('T');
     expect(screen.getByTestId('state')).toHaveTextContent('false|a@b.c|w1|1');
 

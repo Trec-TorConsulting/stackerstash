@@ -1,7 +1,15 @@
-import React from 'react';
-import { Alert } from 'react-native';
+import React, { useState } from 'react';
+import {
+  Alert,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import { ParityListScreen } from './ParityListScreen';
 import { parityApi } from '../../services/parityApi';
+import { api } from '../../services/api';
 
 function titleOf(row: any, fallbacks: string[]): string {
   for (const key of fallbacks) {
@@ -9,6 +17,55 @@ function titleOf(row: any, fallbacks: string[]): string {
     if (v != null && String(v).trim()) return String(v);
   }
   return row?.id ? String(row.id) : 'Untitled';
+}
+
+function AlbumCreateForm({
+  onCreated,
+}: {
+  onCreated: (created?: any) => Promise<void>;
+}) {
+  const [name, setName] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  const submit = async () => {
+    const trimmed = name.trim();
+    if (!trimmed) {
+      Alert.alert('Name required', 'Enter an album name.');
+      return;
+    }
+    setBusy(true);
+    try {
+      const created = await parityApi.createAlbum({ name: trimmed });
+      setName('');
+      await onCreated(created);
+    } catch (err: any) {
+      Alert.alert('Create Failed', err?.message || 'Unable to create album.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <View style={formStyles.card}>
+      <Text style={formStyles.label}>Album Name</Text>
+      <TextInput
+        style={formStyles.input}
+        value={name}
+        onChangeText={setName}
+        placeholder="e.g. Morgan Dollars"
+        placeholderTextColor="#64748B"
+        testID="album-name-input"
+      />
+      <TouchableOpacity
+        style={formStyles.submitBtn}
+        disabled={busy}
+        onPress={submit}
+        testID="album-submit-btn"
+      >
+        <Text style={formStyles.submitText}>{busy ? 'Saving…' : 'Create Album'}</Text>
+      </TouchableOpacity>
+    </View>
+  );
 }
 
 export function AlbumsScreen() {
@@ -23,11 +80,86 @@ export function AlbumsScreen() {
           r?.completion_pct != null ? `${r.completion_pct}% complete` : r?.template_name || '',
         emptyMessage: 'No registry albums yet.',
         createLabel: 'New Album',
-        onCreate: async () => {
-          await parityApi.createAlbum({ name: `Album ${new Date().toISOString().slice(0, 10)}` });
-        },
+        renderCreateForm: ({ onCreated }) => <AlbumCreateForm onCreated={onCreated} />,
+        renderDetailActions: ({ row, canEdit, reload, close }) =>
+          canEdit && row?.id ? (
+            <TouchableOpacity
+              style={formStyles.dangerBtn}
+              onPress={async () => {
+                await parityApi.deleteAlbum(String(row.id));
+                close();
+                await reload();
+              }}
+              testID="album-delete-btn"
+            >
+              <Text style={formStyles.dangerText}>Delete Album</Text>
+            </TouchableOpacity>
+          ) : null,
       }}
     />
+  );
+}
+
+function WantCreateForm({
+  onCreated,
+}: {
+  onCreated: (created?: any) => Promise<void>;
+}) {
+  const [title, setTitle] = useState('');
+  const [targetPrice, setTargetPrice] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  const submit = async () => {
+    const trimmed = title.trim();
+    if (!trimmed) {
+      Alert.alert('Title required', 'Enter a want-list item title.');
+      return;
+    }
+    setBusy(true);
+    try {
+      const payload: Record<string, unknown> = { title: trimmed };
+      if (targetPrice.trim()) payload.target_price = targetPrice.trim();
+      const created = await parityApi.createWantItem(payload);
+      setTitle('');
+      setTargetPrice('');
+      await onCreated(created);
+    } catch (err: any) {
+      Alert.alert('Create Failed', err?.message || 'Unable to create want item.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <View style={formStyles.card}>
+      <Text style={formStyles.label}>Item Title</Text>
+      <TextInput
+        style={formStyles.input}
+        value={title}
+        onChangeText={setTitle}
+        placeholder="e.g. 1921 Peace Dollar MS63"
+        placeholderTextColor="#64748B"
+        testID="want-title-input"
+      />
+      <Text style={formStyles.label}>Target Price (optional)</Text>
+      <TextInput
+        style={formStyles.input}
+        value={targetPrice}
+        onChangeText={setTargetPrice}
+        keyboardType="decimal-pad"
+        placeholder="e.g. 450"
+        placeholderTextColor="#64748B"
+        testID="want-price-input"
+      />
+      <TouchableOpacity
+        style={formStyles.submitBtn}
+        disabled={busy}
+        onPress={submit}
+        testID="want-submit-btn"
+      >
+        <Text style={formStyles.submitText}>{busy ? 'Saving…' : 'Save Want'}</Text>
+      </TouchableOpacity>
+    </View>
   );
 }
 
@@ -42,13 +174,102 @@ export function WantListScreen() {
         detailOf: (r) => [r?.status, r?.priority].filter(Boolean).join(' · '),
         emptyMessage: 'Want list is empty.',
         createLabel: 'Add Want',
-        onCreate: async () => {
-          await parityApi.createWantItem({
-            title: `Want ${new Date().toISOString().slice(0, 10)}`,
-          });
-        },
+        renderCreateForm: ({ onCreated }) => <WantCreateForm onCreated={onCreated} />,
+        renderDetailActions: ({ row, canEdit, reload, close }) =>
+          canEdit && row?.id ? (
+            <TouchableOpacity
+              style={formStyles.dangerBtn}
+              onPress={async () => {
+                await parityApi.deleteWantItem(String(row.id));
+                close();
+                await reload();
+              }}
+              testID="want-delete-btn"
+            >
+              <Text style={formStyles.dangerText}>Delete Want</Text>
+            </TouchableOpacity>
+          ) : null,
       }}
     />
+  );
+}
+
+function AlertCreateForm({
+  onCreated,
+}: {
+  onCreated: (created?: any) => Promise<void>;
+}) {
+  const [name, setName] = useState('');
+  const [metric, setMetric] = useState('SPOT_XAG');
+  const [operator, setOperator] = useState('LT');
+  const [threshold, setThreshold] = useState('30');
+  const [busy, setBusy] = useState(false);
+
+  const submit = async () => {
+    const val = Number(threshold);
+    if (!Number.isFinite(val) || val <= 0) {
+      Alert.alert('Threshold required', 'Enter a positive numeric threshold.');
+      return;
+    }
+    setBusy(true);
+    try {
+      const created = await parityApi.createAlertRule({
+        name: name.trim() || `${metric} ${operator} ${threshold}`,
+        metric,
+        operator,
+        threshold: String(val),
+        channels: ['EMAIL'],
+      });
+      await onCreated(created);
+    } catch (err: any) {
+      Alert.alert('Create Failed', err?.message || 'Unable to create alert rule.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <View style={formStyles.card}>
+      <Text style={formStyles.label}>Rule Name</Text>
+      <TextInput
+        style={formStyles.input}
+        value={name}
+        onChangeText={setName}
+        placeholder="e.g. Silver dip below $30"
+        placeholderTextColor="#64748B"
+        testID="alert-name-input"
+      />
+      <Text style={formStyles.label}>Metric (SPOT_XAG, SPOT_XAU, GSR)</Text>
+      <TextInput
+        style={formStyles.input}
+        value={metric}
+        onChangeText={setMetric}
+        testID="alert-metric-input"
+      />
+      <Text style={formStyles.label}>Operator (LT or GT)</Text>
+      <TextInput
+        style={formStyles.input}
+        value={operator}
+        onChangeText={setOperator}
+        testID="alert-operator-input"
+      />
+      <Text style={formStyles.label}>Threshold (USD)</Text>
+      <TextInput
+        style={formStyles.input}
+        value={threshold}
+        onChangeText={setThreshold}
+        keyboardType="decimal-pad"
+        testID="alert-threshold-input"
+      />
+      <TouchableOpacity
+        style={formStyles.submitBtn}
+        disabled={busy}
+        onPress={submit}
+        testID="alert-submit-btn"
+      >
+        <Text style={formStyles.submitText}>{busy ? 'Saving…' : 'Create Alert Rule'}</Text>
+      </TouchableOpacity>
+    </View>
   );
 }
 
@@ -59,12 +280,49 @@ export function AlertsScreen() {
         title: 'Alerts',
         testID: 'alerts-screen',
         load: () => parityApi.listAlertRules() as Promise<unknown[]>,
-        labelOf: (r) => titleOf(r, ['name', 'metal', 'id']),
+        labelOf: (r) => titleOf(r, ['name', 'metric', 'metal', 'id']),
         detailOf: (r) =>
-          [r?.enabled === false ? 'Paused' : 'Active', r?.condition_type || r?.kind]
+          [
+            r?.is_active === false || r?.enabled === false ? 'Paused' : 'Active',
+            r?.metric,
+            r?.operator,
+            r?.threshold,
+          ]
             .filter(Boolean)
             .join(' · '),
         emptyMessage: 'No alert rules configured.',
+        createLabel: 'New Alert Rule',
+        renderCreateForm: ({ onCreated }) => <AlertCreateForm onCreated={onCreated} />,
+        renderDetailActions: ({ row, canEdit, reload, close }) =>
+          canEdit && row?.id ? (
+            <View style={{ gap: 10, marginTop: 8 }}>
+              <TouchableOpacity
+                style={formStyles.submitBtn}
+                onPress={async () => {
+                  const currentlyActive = row?.is_active !== false && row?.enabled !== false;
+                  await parityApi.patchAlertRule(String(row.id), { is_active: !currentlyActive });
+                  close();
+                  await reload();
+                }}
+                testID="alert-toggle-btn"
+              >
+                <Text style={formStyles.submitText}>
+                  {row?.is_active === false || row?.enabled === false ? 'Resume Rule' : 'Pause Rule'}
+                </Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={formStyles.dangerBtn}
+                onPress={async () => {
+                  await parityApi.deleteAlertRule(String(row.id));
+                  close();
+                  await reload();
+                }}
+                testID="alert-delete-btn"
+              >
+                <Text style={formStyles.dangerText}>Delete Rule</Text>
+              </TouchableOpacity>
+            </View>
+          ) : null,
       }}
     />
   );
@@ -133,6 +391,65 @@ export function TaxCenterScreen() {
   );
 }
 
+function GradingBatchForm({
+  onCreated,
+}: {
+  onCreated: (created?: any) => Promise<void>;
+}) {
+  const [name, setName] = useState('');
+  const [service, setService] = useState('PCGS');
+  const [busy, setBusy] = useState(false);
+
+  const submit = async () => {
+    const trimmed = name.trim();
+    if (!trimmed) {
+      Alert.alert('Batch name required', 'Enter a batch name.');
+      return;
+    }
+    setBusy(true);
+    try {
+      const created = await parityApi.createGradingBatch({
+        name: trimmed,
+        service: service.trim() || 'PCGS',
+      });
+      await onCreated(created);
+    } catch (err: any) {
+      Alert.alert('Create Failed', err?.message || 'Unable to create grading batch.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <View style={formStyles.card}>
+      <Text style={formStyles.label}>Batch Name</Text>
+      <TextInput
+        style={formStyles.input}
+        value={name}
+        onChangeText={setName}
+        placeholder="e.g. Spring PCGS Economy"
+        placeholderTextColor="#64748B"
+        testID="grading-name-input"
+      />
+      <Text style={formStyles.label}>Service</Text>
+      <TextInput
+        style={formStyles.input}
+        value={service}
+        onChangeText={setService}
+        testID="grading-service-input"
+      />
+      <TouchableOpacity
+        style={formStyles.submitBtn}
+        disabled={busy}
+        onPress={submit}
+        testID="grading-submit-btn"
+      >
+        <Text style={formStyles.submitText}>{busy ? 'Saving…' : 'Create Batch'}</Text>
+      </TouchableOpacity>
+    </View>
+  );
+}
+
 export function GradingScreen() {
   return (
     <ParityListScreen
@@ -141,17 +458,13 @@ export function GradingScreen() {
         testID: 'grading-screen',
         load: () => parityApi.listGradingBatches() as Promise<unknown[]>,
         labelOf: (r) => titleOf(r, ['name', 'service', 'id']),
-        detailOf: (r) => [r?.status, r?.line_count != null ? `${r.line_count} lines` : null]
-          .filter(Boolean)
-          .join(' · '),
+        detailOf: (r) =>
+          [r?.status, r?.line_count != null ? `${r.line_count} lines` : null]
+            .filter(Boolean)
+            .join(' · '),
         emptyMessage: 'No grading batches yet.',
         createLabel: 'New Batch',
-        onCreate: async () => {
-          await parityApi.createGradingBatch({
-            name: `Batch ${new Date().toISOString().slice(0, 10)}`,
-            service: 'PCGS',
-          });
-        },
+        renderCreateForm: ({ onCreated }) => <GradingBatchForm onCreated={onCreated} />,
       }}
     />
   );
@@ -165,9 +478,10 @@ export function GroupGradingScreen() {
         testID: 'group-grading-screen',
         load: () => parityApi.listGroupBatches() as Promise<unknown[]>,
         labelOf: (r) => titleOf(r, ['name', 'id']),
-        detailOf: (r) => [r?.status, r?.entry_count != null ? `${r.entry_count} entries` : null]
-          .filter(Boolean)
-          .join(' · '),
+        detailOf: (r) =>
+          [r?.status, r?.entry_count != null ? `${r.entry_count} entries` : null]
+            .filter(Boolean)
+            .join(' · '),
         emptyMessage: 'No group grading batches.',
       }}
     />
@@ -189,6 +503,62 @@ export function EmergencyScreen() {
   );
 }
 
+function VerificationWeightForm({
+  itemId,
+  onSaved,
+}: {
+  itemId: string;
+  onSaved: () => Promise<void>;
+}) {
+  const [weight, setWeight] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  const save = async () => {
+    const val = Number(weight);
+    if (!Number.isFinite(val) || val <= 0) {
+      Alert.alert('Weight required', 'Enter a positive weight in grams.');
+      return;
+    }
+    setBusy(true);
+    try {
+      await parityApi.createItemVerification(itemId, {
+        method: 'WEIGHT',
+        measured_weight_g: val,
+      });
+      setWeight('');
+      Alert.alert('Saved', 'Weight verification recorded.');
+      await onSaved();
+    } catch (err: any) {
+      Alert.alert('Save Failed', err?.message || 'Unable to record verification.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <View style={formStyles.card}>
+      <Text style={formStyles.label}>Measured Weight (g)</Text>
+      <TextInput
+        style={formStyles.input}
+        value={weight}
+        onChangeText={setWeight}
+        keyboardType="decimal-pad"
+        placeholder="e.g. 31.103"
+        placeholderTextColor="#64748B"
+        testID="verification-weight-input"
+      />
+      <TouchableOpacity
+        style={formStyles.submitBtn}
+        disabled={busy}
+        onPress={save}
+        testID="verification-weight-save-btn"
+      >
+        <Text style={formStyles.submitText}>{busy ? 'Saving…' : 'Save Weight Check'}</Text>
+      </TouchableOpacity>
+    </View>
+  );
+}
+
 export function VerificationLabScreen() {
   return (
     <ParityListScreen
@@ -196,15 +566,16 @@ export function VerificationLabScreen() {
         title: 'Verification Lab',
         testID: 'verification-screen',
         load: async () => {
-          // Lab is item-scoped on the API; surface tags/empty guidance until an item is selected.
-          Alert.alert(
-            'Verification Lab',
-            'Open an item in My Vault to run acoustic or hardware verification against that collectible.'
-          );
-          return [];
+          const resp: any = await api.getItems();
+          return Array.isArray(resp) ? resp : resp?.items || [];
         },
-        labelOf: (r) => titleOf(r, ['method', 'id']),
-        emptyMessage: 'Open an item detail to run verification checks.',
+        labelOf: (r) => titleOf(r, ['title', 'name', 'id']),
+        detailOf: (r) => [r?.metal_type, r?.weight_grams ? `${r.weight_grams}g` : null].filter(Boolean).join(' · '),
+        emptyMessage: 'Add items to your vault to run weight and hardware verification checks.',
+        renderDetailActions: ({ row, canEdit, reload }) =>
+          canEdit && row?.id ? (
+            <VerificationWeightForm itemId={String(row.id)} onSaved={reload} />
+          ) : null,
       }}
     />
   );
@@ -224,3 +595,41 @@ export function SyndicationScreen() {
     />
   );
 }
+
+const formStyles = StyleSheet.create({
+  card: {
+    margin: 12,
+    padding: 14,
+    borderRadius: 12,
+    backgroundColor: '#111827',
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: '#334155',
+    gap: 8,
+  },
+  label: { color: '#CBD5E1', fontSize: 12, fontWeight: '600' },
+  input: {
+    backgroundColor: '#0B0F19',
+    borderWidth: 1,
+    borderColor: '#334155',
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    color: '#F8FAFC',
+    fontSize: 14,
+  },
+  submitBtn: {
+    backgroundColor: '#F59E0B',
+    borderRadius: 8,
+    paddingVertical: 11,
+    alignItems: 'center',
+    marginTop: 4,
+  },
+  submitText: { color: '#0B0F19', fontWeight: '700', fontSize: 14 },
+  dangerBtn: {
+    backgroundColor: '#7F1D1D',
+    borderRadius: 8,
+    paddingVertical: 11,
+    alignItems: 'center',
+  },
+  dangerText: { color: '#FEE2E2', fontWeight: '700', fontSize: 14 },
+});
