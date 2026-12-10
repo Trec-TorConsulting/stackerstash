@@ -806,11 +806,12 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
   }, [canEdit, files.length, form.title]);
 
   const needsFrontBack =
-    intakeSource === "UPLOAD" && (form.category === "COIN" || form.category === "PAPER");
+    intakeSource === "UPLOAD" &&
+    (form.category === "COIN" || form.category === "SLAB" || form.category === "PAPER");
   const hasObverse = files.some((f) => f.label === "OBVERSE");
   const hasReverse = files.some((f) => f.label === "REVERSE");
   const MISSING_SIDES_ERROR =
-    "Upload requires both Front (Obverse) and Back (Reverse) photos for Coins and Paper Notes.";
+    "Upload requires both Front (Obverse) and Back (Reverse) photos for Coins, Slabs, and Paper Notes.";
   const missingRequiredSides = needsFrontBack && (!hasObverse || !hasReverse) && !skipBack;
   // Skip Back applies only to the current single-sided attempt: a Back photo or an empty tray clears it.
   useEffect(() => {
