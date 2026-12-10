@@ -69,6 +69,22 @@ export const SUBPROCESSORS: SubProcessor[] = [
     optional: true,
   },
   {
+    id: "openai",
+    name: "OpenAI",
+    category: "AI",
+    purpose: "Optional cloud vision, OCR fallback, and appraisal when the vault owner configures an OpenAI API key (BYOK)",
+    location: "United States",
+    optional: true,
+  },
+  {
+    id: "anthropic",
+    name: "Anthropic (Claude)",
+    category: "AI",
+    purpose: "Optional cloud vision and appraisal when the vault owner configures an Anthropic Claude API key (BYOK)",
+    location: "United States",
+    optional: true,
+  },
+  {
     id: "openrouter-groq",
     name: "OpenRouter / Groq (optional LLM gateways)",
     category: "AI",

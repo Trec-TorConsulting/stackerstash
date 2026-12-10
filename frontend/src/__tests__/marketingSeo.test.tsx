@@ -350,6 +350,8 @@ describe("Public Header, Footer, Marketing Catalog & Prerender", () => {
     expect(privacy.appHtml).toContain("CCPA");
     expect(privacy.appHtml).toContain("Sub-Processor");
     expect(privacy.appHtml).toContain("Gemini");
+    expect(privacy.appHtml).toContain("OpenAI");
+    expect(privacy.appHtml).toContain("Anthropic");
     expect(privacy.appHtml).toContain("Ollama");
     expect(privacy.appHtml).toContain("localStorage");
     expect(privacy.appHtml).toContain("IndexedDB");
