@@ -87,3 +87,28 @@ class CertLookupCache(models.Model):
         ]
         ordering = ["-updated_at"]
 
+
+class PublicCertIdentity(models.Model):
+    """Deployment-wide cert identity. No prices, raw provider bodies, or vault ids."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    grading_service = models.CharField(max_length=24)
+    cert_number = models.CharField(max_length=64)
+    grade = models.CharField(max_length=32, blank=True, default="")
+    designation = models.CharField(max_length=64, blank=True, default="")
+    year = models.CharField(max_length=16, blank=True, default="")
+    denomination = models.CharField(max_length=64, blank=True, default="")
+    title = models.CharField(max_length=200, blank=True, default="")
+    mint_mark = models.CharField(max_length=16, blank=True, default="")
+    catalog_numbers = models.JSONField(default=dict, blank=True)
+    expires_at = models.DateTimeField()
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["grading_service", "cert_number"],
+                name="uniq_public_cert_identity_svc_cert",
+            )
+        ]
+

@@ -456,7 +456,7 @@ def test_vision_services_comprehensive_branches(monkeypatch):
         "apps.vision.services.parse_ocr_numismatic_hints",
         return_value={"grading_service": "PCGS", "cert_number": "9988776", "title": "", "grade": "", "has_usable_hints": False},
     ), patch(
-        "apps.vision.cache.lookup_cert_cache", return_value={"title": "Cached Coin", "grade": "MS64"}
+        "apps.vision.cache.lookup_cert_cache", return_value={"title": "Cached Coin"}
     ), patch("apps.vision.services._is_gemini_in_cooldown", return_value=False), patch(
         "apps.vision.services._call_gemini_vision", side_effect=RuntimeError("gem fail")
     ), patch(

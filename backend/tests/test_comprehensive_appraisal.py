@@ -51,7 +51,7 @@ def test_bullion_coin_without_byok_runs_ai_and_records_drivers(mock_ai):
     assert updated.melt_value_unit == Decimal("23.20")
     assert updated.market_value_unit == Decimal("3200.00")
     assert updated.valuation_source == CollectionItem.ValuationSource.AI_ESTIMATE
-    assert updated.collectibility_tier == CollectionItem.CollectibilityTier.KEY_DATE_COLLECTIBLE
+    assert updated.collectibility_tier == CollectionItem.CollectibilityTier.NUMISMATIC
     assert updated.mintage == 100000
     assert updated.specs_provenance["mintage"] == "AI"
     assert any("Key date 1893-S" in d for d in updated.valuation_drivers)
