@@ -219,4 +219,49 @@ describe('guidedLock', () => {
     expect(evaluateGuidedGates(sample, 'card', null).framing).toBe(true);
     expect(evaluateGuidedGates({ ...sample, previewBox: null }, 'card', null).framing).toBe(false);
   });
+
+  it('blocks Auto-Snap on localized specular hotspot and shows tilt guidance', () => {
+    const glared = lockReadySample('coin', {
+      luma: 0.55,
+      sharpness: 0.7,
+      glareFraction: 0.10,
+      hotspotFraction: 0.10,
+    });
+    let state = createInitialGuidedLockState();
+    for (let i = 0; i < 6; i += 1) {
+      state = advanceGuidedLock(state, glared, 'coin');
+    }
+    expect(state.gates.exposure).toBe(false);
+    expect(state.completed).toBe(false);
+    expect(state.guidance).toMatch(/tilt slightly to reduce glare/i);
+  });
+
+  it('allows distributed metallic luster below hotspot and total glare bounds', () => {
+    const luster = lockReadySample('coin', {
+      luma: 0.55,
+      sharpness: 0.7,
+      glareFraction: 0.12,
+      hotspotFraction: 0.03,
+    });
+    expect(evaluateGuidedGates(luster, 'coin', null).exposure).toBe(true);
+  });
+
+  it('applies multi-frame dim-light hysteresis for suggestTorch', () => {
+    let state = createInitialGuidedLockState();
+    const dimSample = lockReadySample('coin', { luma: 0.18, sharpness: 0.7 });
+    // First 3 dim frames do not prematurely trigger suggestTorch
+    for (let i = 0; i < 3; i += 1) {
+      state = advanceGuidedLock(state, dimSample, 'coin');
+    }
+    expect(state.suggestTorch).toBe(false);
+    // 4th consecutive dim frame activates suggestTorch
+    state = advanceGuidedLock(state, dimSample, 'coin');
+    expect(state.suggestTorch).toBe(true);
+    // Stays active between 0.22 and 0.28 (hysteresis)
+    state = advanceGuidedLock(state, lockReadySample('coin', { luma: 0.25, sharpness: 0.7 }), 'coin');
+    expect(state.suggestTorch).toBe(true);
+    // Clears once luma reaches >= 0.28
+    state = advanceGuidedLock(state, lockReadySample('coin', { luma: 0.30, sharpness: 0.7 }), 'coin');
+    expect(state.suggestTorch).toBe(false);
+  });
 });

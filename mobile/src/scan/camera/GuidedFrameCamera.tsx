@@ -9,7 +9,7 @@ import {
   usePhotoOutput,
   type CameraRef,
 } from 'react-native-vision-camera';
-import { analyzeDownsampledLuma } from '../assist/liveFrameAnalysis';
+import { analyzeDownsampledLuma, yuvToRgba } from '../assist/liveFrameAnalysis';
 import { publishLiveFrame } from '../assist/liveFrameBridge';
 import { orientAnalysisGrid } from './orientAnalysisGrid';
 
@@ -21,10 +21,13 @@ export type GuidedCameraHandle = {
   focusToNormalized: (nx: number, ny: number, settle?: 'track' | 'lock') => Promise<void>;
 };
 
+export type StillFlashMode = 'off' | 'auto' | 'on';
+
 type GuidedFrameCameraProps = {
   active: boolean;
   torch: boolean;
   zoom: number;
+  flashMode?: StillFlashMode;
 };
 
 function downsampleLumaPlane(
@@ -46,16 +49,40 @@ function downsampleLumaPlane(
   return out;
 }
 
+function downsampleInterleavedChroma(
+  bytes: Uint8Array,
+  srcW: number,
+  srcH: number,
+  stride: number,
+): { u: number[]; v: number[] } {
+  'worklet';
+  const u = new Array<number>(ANALYSIS_W * ANALYSIS_H);
+  const v = new Array<number>(ANALYSIS_W * ANALYSIS_H);
+  for (let y = 0; y < ANALYSIS_H; y++) {
+    const sy = Math.min(srcH - 1, Math.floor((y / ANALYSIS_H) * srcH));
+    const row = sy * stride;
+    for (let x = 0; x < ANALYSIS_W; x++) {
+      const sx = Math.min(srcW - 1, Math.floor((x / ANALYSIS_W) * srcW));
+      const idx = row + sx * 2;
+      u[y * ANALYSIS_W + x] = bytes[idx] ?? 128;
+      v[y * ANALYSIS_W + x] = bytes[idx + 1] ?? 128;
+    }
+  }
+  return { u, v };
+}
+
 /**
- * Live preview plus a ~10 Hz luma frame stream. Still capture is a single photo,
+ * Live preview plus a ~10 Hz luma+chroma frame stream. Still capture is a single photo,
  * not a competing still-sample loop.
  */
 export const GuidedFrameCamera = forwardRef<GuidedCameraHandle, GuidedFrameCameraProps>(
-  function GuidedFrameCamera({ active, torch, zoom }, ref) {
+  function GuidedFrameCamera({ active, torch, zoom, flashMode = 'off' }, ref) {
     const backDevice = useCameraDevice('back');
     const frontDevice = useCameraDevice('front');
     const device = backDevice ?? frontDevice;
     const cameraRef = useRef<CameraRef>(null);
+    const flashModeRef = useRef<StillFlashMode>(flashMode);
+    flashModeRef.current = flashMode;
     const layout = useRef({ width: 1, height: 1 });
     const prevLuma = useRef<Float32Array | null>(null);
     const lastDeliver = useRef(0);
@@ -67,17 +94,30 @@ export const GuidedFrameCamera = forwardRef<GuidedCameraHandle, GuidedFrameCamer
       qualityPrioritization: 'balanced',
     });
     useEffect(() => {
-      void photoOutput.prepareSettings([{ flashMode: 'off' }]).catch(() => undefined);
-    }, [photoOutput]);
+      void photoOutput.prepareSettings([{ flashMode }]).catch(() => undefined);
+    }, [photoOutput, flashMode]);
 
-    const deliverLuma = useCallback((values: number[], width: number, height: number) => {
-      const now = Date.now();
-      if (now - lastDeliver.current < 90) return;
-      lastDeliver.current = now;
-      const analyzed = analyzeDownsampledLuma(values, width, height, prevLuma.current, now);
-      prevLuma.current = analyzed.luma;
-      publishLiveFrame(analyzed.sample, analyzed.shape, analyzed.overlay, width / Math.max(1, height));
-    }, []);
+    const deliverLuma = useCallback(
+      (
+        values: number[],
+        width: number,
+        height: number,
+        uValues?: number[] | null,
+        vValues?: number[] | null,
+      ) => {
+        const now = Date.now();
+        if (now - lastDeliver.current < 90) return;
+        lastDeliver.current = now;
+        const rgba =
+          uValues && vValues && uValues.length === values.length && vValues.length === values.length
+            ? yuvToRgba(values, uValues, vValues)
+            : null;
+        const analyzed = analyzeDownsampledLuma(values, width, height, prevLuma.current, now, rgba);
+        prevLuma.current = analyzed.luma;
+        publishLiveFrame(analyzed.sample, analyzed.shape, analyzed.overlay, width / Math.max(1, height));
+      },
+      [],
+    );
 
     const frameOutput = useFrameOutput({
       pixelFormat: 'yuv',
@@ -95,13 +135,46 @@ export const GuidedFrameCamera = forwardRef<GuidedCameraHandle, GuidedFrameCamer
           let srcW: number;
           let srcH: number;
           let stride: number;
+          let uGrid: number[] | null = null;
+          let vGrid: number[] | null = null;
           if (frame.isPlanar) {
-            const plane = frame.getPlanes()[0];
+            const planes = frame.getPlanes();
+            const plane = planes[0];
             if (!plane) return;
             srcW = plane.width;
             srcH = plane.height;
             stride = plane.bytesPerRow;
             bytes = new Uint8Array(plane.getPixelBuffer());
+            if (planes.length >= 3 && planes[1] && planes[2]) {
+              const uPlane = planes[1];
+              const vPlane = planes[2];
+              if (uPlane.width >= 6 && uPlane.height >= 6 && vPlane.width >= 6 && vPlane.height >= 6) {
+                uGrid = downsampleLumaPlane(
+                  new Uint8Array(uPlane.getPixelBuffer()),
+                  uPlane.width,
+                  uPlane.height,
+                  uPlane.bytesPerRow,
+                );
+                vGrid = downsampleLumaPlane(
+                  new Uint8Array(vPlane.getPixelBuffer()),
+                  vPlane.width,
+                  vPlane.height,
+                  vPlane.bytesPerRow,
+                );
+              }
+            } else if (planes.length === 2 && planes[1]) {
+              const uvPlane = planes[1];
+              if (uvPlane.width >= 6 && uvPlane.height >= 6) {
+                const uv = downsampleInterleavedChroma(
+                  new Uint8Array(uvPlane.getPixelBuffer()),
+                  uvPlane.width,
+                  uvPlane.height,
+                  uvPlane.bytesPerRow,
+                );
+                uGrid = uv.u;
+                vGrid = uv.v;
+              }
+            }
           } else {
             srcW = frame.width;
             srcH = frame.height;
@@ -117,7 +190,20 @@ export const GuidedFrameCamera = forwardRef<GuidedCameraHandle, GuidedFrameCamer
             frame.orientation,
             frame.isMirrored,
           );
-          scheduleOnRN(deliverLuma, oriented.values, oriented.width, oriented.height);
+          const orientedU = uGrid
+            ? orientAnalysisGrid(uGrid, ANALYSIS_W, ANALYSIS_H, frame.orientation, frame.isMirrored).values
+            : null;
+          const orientedV = vGrid
+            ? orientAnalysisGrid(vGrid, ANALYSIS_W, ANALYSIS_H, frame.orientation, frame.isMirrored).values
+            : null;
+          scheduleOnRN(
+            deliverLuma,
+            oriented.values,
+            oriented.width,
+            oriented.height,
+            orientedU,
+            orientedV,
+          );
         } finally {
           frame.dispose();
         }
@@ -126,7 +212,7 @@ export const GuidedFrameCamera = forwardRef<GuidedCameraHandle, GuidedFrameCamer
 
     useImperativeHandle(ref, () => ({
       async takePictureAsync() {
-        const photo = await photoOutput.capturePhotoToFile({ flashMode: 'off' }, {});
+        const photo = await photoOutput.capturePhotoToFile({ flashMode: flashModeRef.current }, {});
         const path = photo.filePath;
         const uri = path.startsWith('file://') ? path : `file://${path}`;
         return { uri, width: photo.width, height: photo.height };

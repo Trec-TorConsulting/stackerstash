@@ -38,6 +38,7 @@ import {
 } from 'lucide-react-native';
 import { mergeIdentifyFaces, type FieldConflict } from '../../scan/identifyMerge';
 import { normalizeImage } from '../../scan/normalizeImage';
+import { evaluateImageUriGlare } from '../../scan/assist/reviewGlare';
 
 const GRADING_SERVICES = [
   'PCGS',
@@ -131,6 +132,7 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
 
   const [obverseUri, setObverseUri] = useState<string | null>(captures?.obverseUri || null);
   const [reverseUri, setReverseUri] = useState<string | null>(captures?.reverseUri || null);
+  const [glareWarningSides, setGlareWarningSides] = useState<string[]>([]);
   const [photosReady, setPhotosReady] = useState(false);
   const [photoPrepError, setPhotoPrepError] = useState<string | null>(null);
   const initialObverseRef = useRef<string | null>(captures?.obverseUri || null);
@@ -179,6 +181,24 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
       cancelled = true;
     };
   }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    void (async () => {
+      const [obv, rev] = await Promise.all([
+        obverseUri ? evaluateImageUriGlare(obverseUri) : Promise.resolve(null),
+        reverseUri ? evaluateImageUriGlare(reverseUri) : Promise.resolve(null),
+      ]);
+      if (cancelled) return;
+      const sides: string[] = [];
+      if (obv?.hasGlare) sides.push('Front');
+      if (rev?.hasGlare) sides.push('Back');
+      setGlareWarningSides(sides);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [obverseUri, reverseUri]);
 
   const ensureNormalizedPhotos = async (): Promise<{
     obverseUri: string | null;
@@ -800,6 +820,31 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
           )}
         </View>
       </View>
+
+      {/* Non-blocking post-capture glare warning */}
+      {glareWarningSides.length > 0 && (
+        <View
+          style={styles.noticeBox}
+          testID="review-glare-warning"
+          accessibilityRole="alert"
+          accessibilityLiveRegion="polite"
+        >
+          <AlertCircle color="#F59E0B" size={16} />
+          <View style={{ flex: 1 }}>
+            <Text style={styles.noticeText}>
+              {`Glare detected on ${glareWarningSides.join(' & ')} — consider retaking with angled light.`}
+            </Text>
+          </View>
+          <TouchableOpacity
+            onPress={() => navigation.goBack()}
+            accessibilityRole="button"
+            accessibilityLabel="Retake photo"
+            testID="review-glare-retake-btn"
+          >
+            <Text style={{ color: '#F59E0B', fontWeight: '700', fontSize: 13 }}>Retake</Text>
+          </TouchableOpacity>
+        </View>
+      )}
 
       {/* AI Identify Action */}
       <TouchableOpacity

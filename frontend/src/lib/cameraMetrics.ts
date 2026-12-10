@@ -41,11 +41,13 @@ export interface SubjectBox {
 
 export interface FrameMetricsResult {
   meanLuma: number;
+  innerLuma: number;
   meanEdge: number;
   meanFrameDiff: number;
   innerEdge: number;
   ringEdge: number;
   glareRatio: number;
+  hotspotFraction: number;
   hasGlare: boolean;
   isSteady: boolean;
   hasSubject: boolean;
@@ -56,9 +58,111 @@ export interface FrameMetricsResult {
   recommendedZoom: number;
 }
 
-const GLARE_LUMA_THRESHOLD = 246;
-const GLARE_RATIO_THRESHOLD = 0.30;
+export const GLARE_LUMA_THRESHOLD = 244;
+export const GLARE_RATIO_THRESHOLD = 0.22;
+export const GLARE_HOTSPOT_THRESHOLD = 0.08;
 const DEFAULT_VIEWFINDER_ASPECT = 4 / 3;
+
+/**
+ * Compute specular glare fraction and largest 4-connected clipped hotspot
+ * fraction within an inset ROI. Distributed metallic luster stays below the
+ * hotspot threshold while a localized reflection blob over a date/label triggers it.
+ */
+export function computeGlareHotspot(
+  luma: Float32Array,
+  width: number,
+  height: number,
+  x0: number,
+  y0: number,
+  x1: number,
+  y1: number,
+  rgbaData?: Uint8ClampedArray | null,
+): { glareRatio: number; hotspotFraction: number; hasGlare: boolean } {
+  const rawW = x1 - x0 + 1;
+  const rawH = y1 - y0 + 1;
+  if (rawW <= 0 || rawH <= 0) {
+    return { glareRatio: 0, hotspotFraction: 0, hasGlare: false };
+  }
+  const insetX = rawW >= 6 ? Math.floor(rawW * 0.1) : 0;
+  const insetY = rawH >= 6 ? Math.floor(rawH * 0.1) : 0;
+  const rx0 = Math.max(0, x0 + insetX);
+  const rx1 = Math.min(width - 1, x1 - insetX);
+  const ry0 = Math.max(0, y0 + insetY);
+  const ry1 = Math.min(height - 1, y1 - insetY);
+  const rw = rx1 - rx0 + 1;
+  const rh = ry1 - ry0 + 1;
+  const total = rw * rh;
+  if (total <= 0) {
+    return { glareRatio: 0, hotspotFraction: 0, hasGlare: false };
+  }
+
+  const hasRgba = Boolean(rgbaData && rgbaData.length >= width * height * 4);
+  const mask = new Uint8Array(total);
+  let glareCount = 0;
+  for (let row = ry0; row <= ry1; row++) {
+    const mRow = (row - ry0) * rw;
+    const srcRow = row * width;
+    for (let col = rx0; col <= rx1; col++) {
+      const p = srcRow + col;
+      if (luma[p] < GLARE_LUMA_THRESHOLD) continue;
+      if (hasRgba && rgbaData) {
+        const idx = p * 4;
+        const r = rgbaData[idx];
+        const g = rgbaData[idx + 1];
+        const b = rgbaData[idx + 2];
+        const spread = Math.max(r, g, b) - Math.min(r, g, b);
+        if (spread > 34) continue;
+      }
+      mask[mRow + (col - rx0)] = 1;
+      glareCount++;
+    }
+  }
+
+  const glareRatio = glareCount / total;
+  if (glareCount === 0) {
+    return { glareRatio: 0, hotspotFraction: 0, hasGlare: false };
+  }
+
+  const seen = new Uint8Array(total);
+  const queue = new Int32Array(total);
+  let maxCluster = 0;
+  for (let start = 0; start < total; start++) {
+    if (!mask[start] || seen[start]) continue;
+    let head = 0;
+    let tail = 0;
+    queue[tail++] = start;
+    seen[start] = 1;
+    let area = 0;
+    while (head < tail) {
+      const idx = queue[head++];
+      area++;
+      const cx = idx % rw;
+      const cy = (idx - cx) / rw;
+      if (cx > 0 && mask[idx - 1] && !seen[idx - 1]) {
+        seen[idx - 1] = 1;
+        queue[tail++] = idx - 1;
+      }
+      if (cx < rw - 1 && mask[idx + 1] && !seen[idx + 1]) {
+        seen[idx + 1] = 1;
+        queue[tail++] = idx + 1;
+      }
+      if (cy > 0 && mask[idx - rw] && !seen[idx - rw]) {
+        seen[idx - rw] = 1;
+        queue[tail++] = idx - rw;
+      }
+      if (cy < rh - 1 && mask[idx + rw] && !seen[idx + rw]) {
+        seen[idx + rw] = 1;
+        queue[tail++] = idx + rw;
+      }
+    }
+    if (area > maxCluster) maxCluster = area;
+  }
+
+  const hotspotFraction = maxCluster / total;
+  const hasGlare =
+    hotspotFraction >= GLARE_HOTSPOT_THRESHOLD || glareRatio >= GLARE_RATIO_THRESHOLD;
+  return { glareRatio, hotspotFraction, hasGlare };
+}
 
 const fillHoles2D = fillMaskHoles;
 const labelComponents2D = extractComponents2D;
@@ -473,7 +577,6 @@ export function evaluateFrameMetrics(
   let innerEdgeSum = 0;
   let innerCount = 0;
   let innerLumaSum = 0;
-  let innerGlareCount = 0;
   let ringEdgeSum = 0;
   let ringCount = 0;
 
@@ -493,9 +596,6 @@ export function evaluateFrameMetrics(
       if (inInner) {
         innerEdgeSum += g;
         innerLumaSum += luma[p];
-        if (luma[p] > GLARE_LUMA_THRESHOLD) {
-          innerGlareCount++;
-        }
         innerCount++;
       } else if (col >= outerX0 && col <= outerX1 && row >= outerY0 && row <= outerY1) {
         ringEdgeSum += g;
@@ -507,8 +607,16 @@ export function evaluateFrameMetrics(
   const meanEdge = edgeCount > 0 ? edgeSum / edgeCount : 0;
   const innerEdge = innerCount > 0 ? innerEdgeSum / innerCount : 0;
   const innerLuma = innerCount > 0 ? innerLumaSum / innerCount : meanLuma;
-  const glareRatio = innerCount > 0 ? innerGlareCount / innerCount : 0;
-  const hasGlare = glareRatio > GLARE_RATIO_THRESHOLD;
+  const { glareRatio, hotspotFraction, hasGlare } = computeGlareHotspot(
+    luma,
+    width,
+    height,
+    innerX0,
+    innerY0,
+    innerX1,
+    innerY1,
+    rgbaData,
+  );
   const ringEdge = ringCount > 0 ? ringEdgeSum / ringCount : 0;
 
   const boxMoved =
@@ -525,7 +633,7 @@ export function evaluateFrameMetrics(
 
   let quality: FrameQuality;
   if (hasGlare) {
-    quality = { label: 'Glare detected — tilt item or diffuse light', tone: 'warn', isGood: false };
+    quality = { label: 'Tilt slightly to reduce glare', tone: 'warn', isGood: false };
   } else if (innerLuma < 45 && meanLuma < 45) {
     quality = { label: 'Too dark — add more light', tone: 'warn', isGood: false };
   } else if (innerLuma > 238 || meanLuma > 238) {
@@ -561,11 +669,13 @@ export function evaluateFrameMetrics(
 
   return {
     meanLuma,
+    innerLuma,
     meanEdge,
     meanFrameDiff,
     innerEdge,
     ringEdge,
     glareRatio,
+    hotspotFraction,
     hasGlare,
     isSteady,
     hasSubject,

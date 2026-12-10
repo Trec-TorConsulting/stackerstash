@@ -35,6 +35,7 @@ import {
   evaluateSoftAssistReadiness,
   softAssistRisingEdge,
 } from '../lib/softAssistReadiness';
+import { capturesAreSameSide } from '../lib/sideDifference';
 import { api } from '../lib/api';
 import { Modal } from './Modal';
 import { PhotoCropRotateView } from './PhotoCropRotateView';
@@ -278,6 +279,17 @@ export function GuidedCameraModal({
   const [zoom, setZoom] = useState<number>(1);
   const [torchSupported, setTorchSupported] = useState(false);
   const [torchOn, setTorchOn] = useState(false);
+  const [suggestTorch, setSuggestTorch] = useState(false);
+  const [autoTorch, setAutoTorch] = useState(false);
+  const prevSuggestTorchRef = useRef(false);
+  const torchOnRef = useRef(false);
+  torchOnRef.current = torchOn;
+  const torchSupportedRef = useRef(false);
+  torchSupportedRef.current = torchSupported;
+  const autoTorchRef = useRef(false);
+  autoTorchRef.current = autoTorch;
+  const autoTorchEnabledAtRef = useRef(0);
+  const autoTorchLockedOutRef = useRef(false);
   const [autoCapture, setAutoCapture] = useState<boolean>(
     () => resolveInitialMode(initialShape) === 'auto',
   );
@@ -517,7 +529,7 @@ export function GuidedCameraModal({
   }, []);
 
   const handleCapturedFile = useCallback(
-    (file: File, isAutoSnap: boolean) => {
+    async (file: File, isAutoSnap: boolean) => {
       if (isAutoSnap && expressMode) {
         steadyTicksRef.current = 0;
         setLockProgress(0);
@@ -542,6 +554,12 @@ export function GuidedCameraModal({
           return;
         }
         if (frontFile) {
+          const sameSide = await capturesAreSameSide(frontFile, file, 1500);
+          if (sameSide) {
+            setFlipNotice('That looks like the front — flip the item over for the back');
+            flipCooldownUntilRef.current = Date.now() + FLIP_COOLDOWN_MS;
+            return;
+          }
           stopStream();
           onComplete({
             frontFile,
@@ -717,9 +735,49 @@ export function GuidedCameraModal({
             hasSubject: metrics.hasSubject,
             framingState: metrics.framingState,
             hasGlare: metrics.hasGlare,
+            hotspotFraction: metrics.hotspotFraction,
             meanLuma: metrics.meanLuma,
+            innerLuma: metrics.innerLuma,
             isSharp: Math.max(metrics.meanEdge, metrics.innerEdge * 0.75) >= 4.5,
+            prevSuggestTorch: prevSuggestTorchRef.current,
           });
+          const nextSuggestTorch = Boolean(readiness.suggestTorch);
+          prevSuggestTorchRef.current = nextSuggestTorch;
+          setSuggestTorch(nextSuggestTorch && !torchOnRef.current);
+
+          if (
+            autoTorchRef.current &&
+            torchSupportedRef.current &&
+            nextSuggestTorch &&
+            !torchOnRef.current &&
+            !autoTorchLockedOutRef.current
+          ) {
+            torchOnRef.current = true;
+            autoTorchEnabledAtRef.current = Date.now();
+            setTorchOn(true);
+            setSuggestTorch(false);
+          } else if (
+            autoTorchEnabledAtRef.current > 0 &&
+            torchOnRef.current &&
+            Date.now() - autoTorchEnabledAtRef.current <= 1500 &&
+            (metrics.hotspotFraction ?? 0) >= 0.08
+          ) {
+            torchOnRef.current = false;
+            autoTorchEnabledAtRef.current = 0;
+            autoTorchLockedOutRef.current = true;
+            setTorchOn(false);
+            setQuality({
+              label: 'Torch caused glare — use angled room light',
+              tone: 'warn',
+              isGood: false,
+            });
+          } else if (nextSuggestTorch && !torchOnRef.current && torchSupportedRef.current) {
+            setQuality({
+              label: 'Low light — turn on torch',
+              tone: 'warn',
+              isGood: false,
+            });
+          }
           setSoftAssistReady(readiness.ready);
           if (softAssistRisingEdge(softAssistReadyRef.current, readiness.ready)) {
             try {
@@ -817,7 +875,7 @@ export function GuidedCameraModal({
 
   if (!open) return null;
 
-  const handleConfirmReviewedFile = (confirmedFile: File) => {
+  const handleConfirmReviewedFile = async (confirmedFile: File) => {
     setPendingReviewFile(null);
     setShowCropper(false);
     steadyTicksRef.current = 0;
@@ -839,6 +897,12 @@ export function GuidedCameraModal({
         setLiveIdentifyChip(null);
       }
     } else if (frontFile) {
+      const sameSide = await capturesAreSameSide(frontFile, confirmedFile, 1500);
+      if (sameSide) {
+        setFlipNotice('That looks like the front — flip the item over for the back');
+        flipCooldownUntilRef.current = Date.now() + FLIP_COOLDOWN_MS;
+        return;
+      }
       stopStream();
       onComplete({
         frontFile,
@@ -953,15 +1017,27 @@ export function GuidedCameraModal({
               <button
                 type="button"
                 aria-pressed={torchOn}
-                onClick={() => setTorchOn((v) => !v)}
+                onClick={() => {
+                  autoTorchEnabledAtRef.current = 0;
+                  setTorchOn((v) => !v);
+                  setSuggestTorch(false);
+                }}
+                onContextMenu={(e) => {
+                  e.preventDefault();
+                  setAutoTorch((v) => !v);
+                }}
                 className={`inline-flex items-center gap-1 rounded-lg border p-1.5 text-xs font-medium transition ${
                   torchOn
                     ? 'border-amber-400/60 bg-amber-500/15 text-amber-300'
-                    : 'border-slate-700 text-slate-300 hover:bg-slate-800'
+                    : suggestTorch
+                      ? 'animate-pulse border-amber-400 bg-amber-500/20 text-amber-300'
+                      : 'border-slate-700 text-slate-300 hover:bg-slate-800'
                 }`}
                 aria-label="Toggle flash light"
+                title={suggestTorch ? 'Low light — turn on torch' : 'Toggle flash light'}
               >
                 <Flashlight className="h-4 w-4" />
+                {suggestTorch && !torchOn && <span className="hidden sm:inline">Torch</span>}
               </button>
             )}
 

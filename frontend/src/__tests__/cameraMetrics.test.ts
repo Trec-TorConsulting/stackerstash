@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
+  computeGlareHotspot,
   computeSharpnessScore,
   detectSubjectBox,
   evaluateFrameMetrics,
@@ -412,5 +413,31 @@ describe("cameraMetrics", () => {
       }),
     );
     expect(await evaluateImageFileGlare(imgFile)).toEqual({ hasGlare: false, glareRatio: 0 });
+  });
+
+  it("distinguishes distributed metallic luster from a localized specular hotspot", () => {
+    const w = 40;
+    const h = 40;
+    // Distributed bright speckles (10% total, no contiguous cluster >= 8%)
+    const luster = new Float32Array(w * h).fill(140);
+    for (let y = 4; y < 36; y += 3) {
+      for (let x = 4; x < 36; x += 3) {
+        luster[y * w + x] = 250;
+      }
+    }
+    const lusterRes = computeGlareHotspot(luster, w, h, 4, 4, 35, 35);
+    expect(lusterRes.hotspotFraction).toBeLessThan(0.08);
+    expect(lusterRes.hasGlare).toBe(false);
+
+    // Contiguous 10x10 hotspot (~12% of inset ROI)
+    const hotspot = new Float32Array(w * h).fill(140);
+    for (let y = 14; y < 24; y++) {
+      for (let x = 14; x < 24; x++) {
+        hotspot[y * w + x] = 252;
+      }
+    }
+    const hotspotRes = computeGlareHotspot(hotspot, w, h, 4, 4, 35, 35);
+    expect(hotspotRes.hotspotFraction).toBeGreaterThanOrEqual(0.08);
+    expect(hotspotRes.hasGlare).toBe(true);
   });
 });
