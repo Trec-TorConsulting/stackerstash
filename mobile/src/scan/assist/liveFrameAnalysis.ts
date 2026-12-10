@@ -1,5 +1,6 @@
 import { computeSharpnessScore, evaluateFrameMetrics } from './cameraMetrics';
 import { emptyGuidedSample } from './guidedAnalyzer';
+import { getActiveEdgeSegmenter } from './segmenter';
 import {
   preferOuterCardBox,
   type GuidedFrameSample,
@@ -75,8 +76,35 @@ function shapeConfidence(detected: ScanShapeMode, box: SubjectBox): number {
 }
 
 /**
- * Turn a downscaled luma grid (0–255) into a Guided lock sample.
- * The geometric detector classifies coin, note, slab, and card. No learned model.
+ * Convert equal-length Y, U, V (0–255) grids to a packed RGBA Uint8ClampedArray
+ * using BT.601 integer-approximated math for chroma-aware subject detection.
+ */
+export function yuvToRgba(
+  yVals: ArrayLike<number>,
+  uVals: ArrayLike<number>,
+  vVals: ArrayLike<number>,
+): Uint8ClampedArray {
+  const n = yVals.length;
+  const rgba = new Uint8ClampedArray(n * 4);
+  for (let i = 0; i < n; i += 1) {
+    const y = yVals[i] ?? 0;
+    const u = (uVals[i] ?? 128) - 128;
+    const v = (vVals[i] ?? 128) - 128;
+    const r = Math.max(0, Math.min(255, Math.round(y + 1.402 * v)));
+    const g = Math.max(0, Math.min(255, Math.round(y - 0.344136 * u - 0.714136 * v)));
+    const b = Math.max(0, Math.min(255, Math.round(y + 1.772 * u)));
+    const p = i * 4;
+    rgba[p] = r;
+    rgba[p + 1] = g;
+    rgba[p + 2] = b;
+    rgba[p + 3] = 255;
+  }
+  return rgba;
+}
+
+/**
+ * Turn a downscaled luma grid (0–255) — plus optional chroma-derived RGBA —
+ * into a Guided lock sample.
  */
 export function analyzeDownsampledLuma(
   values: ArrayLike<number>,
@@ -84,14 +112,21 @@ export function analyzeDownsampledLuma(
   height: number,
   prevLuma: Float32Array | null,
   timestampMs = Date.now(),
+  rgbaData: Uint8ClampedArray | null = null,
 ): AnalyzedLiveFrame {
   const luma = values instanceof Float32Array ? values : Float32Array.from(values);
   const frameAspect = width / Math.max(1, height);
-  const metrics = evaluateFrameMetrics(luma, prevLuma, width, height, 1, null, null, frameAspect);
-  const meanLuma01 = Math.max(0, Math.min(1, metrics.meanLuma / 255));
-  const shape: ScanShapeMode = metrics.hasSubject ? metrics.detectedShape : 'coin';
+  const metrics = evaluateFrameMetrics(luma, prevLuma, width, height, 1, rgbaData, null, frameAspect);
+  const edgeBox = getActiveEdgeSegmenter()?.detect({ luma, width, height, rgbaData }, frameAspect) ?? null;
+  const resolvedBox = edgeBox ?? metrics.subjectBox;
+  const hasResolvedSubject = resolvedBox !== null;
+  // Measure exposure on the subject ROI when detected so a well-lit coin on a
+  // dark velvet mat does not false-trigger low-light torch prompts.
+  const subjectLuma = hasResolvedSubject ? Math.max(metrics.innerLuma, metrics.meanLuma) : metrics.meanLuma;
+  const meanLuma01 = Math.max(0, Math.min(1, subjectLuma / 255));
+  const shape: ScanShapeMode = hasResolvedSubject ? resolvedBox.shape : 'coin';
 
-  if (!metrics.hasSubject || !metrics.subjectBox) {
+  if (!hasResolvedSubject || !resolvedBox) {
     const sharpness = frameSharpness(luma, width, height, null);
     return {
       sample: {
@@ -99,6 +134,7 @@ export function analyzeDownsampledLuma(
         luma: meanLuma01,
         sharpness,
         glareFraction: metrics.glareRatio,
+        hotspotFraction: metrics.hotspotFraction,
       },
       luma,
       shape: 'coin',
@@ -106,7 +142,7 @@ export function analyzeDownsampledLuma(
     };
   }
 
-  const sb = metrics.subjectBox;
+  const sb = resolvedBox;
   let imageBox: SubjectBox = { x: sb.x, y: sb.y, width: sb.width, height: sb.height };
   if (shape === 'card' || shape === 'slab') {
     imageBox = preferOuterCardBox([{ ...imageBox, confidence: sb.confidence }]) ?? imageBox;
@@ -164,6 +200,7 @@ export function analyzeDownsampledLuma(
       sharpness: frameSharpness(luma, width, height, insetSubject(imageBox)),
       luma: meanLuma01,
       glareFraction: metrics.glareRatio,
+      hotspotFraction: metrics.hotspotFraction,
     },
     luma,
     shape,

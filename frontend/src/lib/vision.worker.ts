@@ -1,5 +1,12 @@
 import { detectSubjectInRgba } from "./autoCrop";
-import { evaluateFrameMetrics, type FrameMetricsResult, type SubjectBox } from "./cameraMetrics";
+import {
+  evaluateFrameMetrics,
+  evaluateFramingState,
+  smoothSubjectBox,
+  type FrameMetricsResult,
+  type SubjectBox,
+} from "./cameraMetrics";
+import { getActiveEdgeSegmenter } from "./segmenter";
 
 export type VisionWorkerRequest =
   | {
@@ -31,7 +38,7 @@ if (typeof self !== "undefined") {
     const msg = event.data;
     try {
       if (msg.type === "evaluateFrame") {
-        const result = evaluateFrameMetrics(
+        let result = evaluateFrameMetrics(
           msg.luma,
           msg.prevLuma,
           msg.width,
@@ -41,6 +48,20 @@ if (typeof self !== "undefined") {
           msg.prevSubjectBox,
           msg.containerAspect
         );
+        const edgeRaw = getActiveEdgeSegmenter()?.detect(
+          { luma: msg.luma, width: msg.width, height: msg.height, rgbaData: msg.rgbaData },
+          msg.containerAspect ?? 4 / 3,
+        );
+        if (edgeRaw) {
+          const smoothed = smoothSubjectBox(msg.prevSubjectBox ?? null, edgeRaw);
+          result = {
+            ...result,
+            hasSubject: smoothed !== null,
+            subjectBox: smoothed,
+            framingState: evaluateFramingState(smoothed),
+            detectedShape: smoothed?.shape ?? result.detectedShape,
+          };
+        }
         self.postMessage({ id: msg.id, ok: true, result } satisfies VisionWorkerResponse);
       } else if (msg.type === "detectSubject") {
         const result = detectSubjectInRgba(msg.rgba, msg.width, msg.height);

@@ -19,19 +19,25 @@ export interface SoftAssistMetrics {
   hasSubject: boolean;
   framingState: SoftAssistFraming;
   hasGlare: boolean;
+  /** Largest contiguous specular hotspot fraction (0–1), optional for callers */
+  hotspotFraction?: number;
   /** Overall / inner luma 0–255 */
   meanLuma: number;
   innerLuma?: number;
   /** True when edge/sharpness score clears the capture threshold */
   isSharp: boolean;
+  /** Previous torch suggestion state for hysteresis (optional) */
+  prevSuggestTorch?: boolean;
 }
 
 export interface SoftAssistReadiness {
   ready: boolean;
   reasons: SoftAssistReason[];
+  suggestTorch?: boolean;
 }
 
-const DARK_LUMA = 45;
+const DARK_LUMA = 56;
+const DARK_EXIT_LUMA = 71;
 const BRIGHT_LUMA = 238;
 
 export function evaluateSoftAssistReadiness(m: SoftAssistMetrics): SoftAssistReadiness {
@@ -47,19 +53,24 @@ export function evaluateSoftAssistReadiness(m: SoftAssistMetrics): SoftAssistRea
 
   const centered = m.framingState === "locked";
 
-  if (m.hasGlare) reasons.push("glare");
-  if (luma < DARK_LUMA && m.meanLuma < DARK_LUMA) reasons.push("too_dark");
+  const hasHotspotGlare = m.hasGlare || (m.hotspotFraction ?? 0) >= 0.08;
+  const tooDark = m.prevSuggestTorch
+    ? luma < DARK_EXIT_LUMA && m.meanLuma < DARK_EXIT_LUMA
+    : luma < DARK_LUMA && m.meanLuma < DARK_LUMA;
+  if (hasHotspotGlare) reasons.push("glare");
+  if (tooDark) reasons.push("too_dark");
   if (luma > BRIGHT_LUMA || m.meanLuma > BRIGHT_LUMA) reasons.push("too_bright");
 
   const lit =
-    !m.hasGlare &&
-    !(luma < DARK_LUMA && m.meanLuma < DARK_LUMA) &&
+    !hasHotspotGlare &&
+    !tooDark &&
     !(luma > BRIGHT_LUMA || m.meanLuma > BRIGHT_LUMA);
 
   if (!m.isSharp) reasons.push("blurry");
 
   const ready = subjectOk && centered && m.isSharp && lit;
-  return { ready, reasons: ready ? [] : reasons };
+  const suggestTorch = subjectOk && tooDark;
+  return { ready, reasons: ready ? [] : reasons, suggestTorch };
 }
 
 /** Rising edge of ready — fire green haptic once when entering ready. */

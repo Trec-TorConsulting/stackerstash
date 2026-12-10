@@ -71,6 +71,30 @@ describe("evaluateSoftAssistReadiness", () => {
     expect(bright.ready).toBe(false);
     expect(bright.reasons).toContain("too_bright");
   });
+
+  it("blocks on localized hotspotFraction >= 0.08 and applies dim-light hysteresis", () => {
+    const hotspot = evaluateSoftAssistReadiness({ ...good, hasGlare: false, hotspotFraction: 0.1 });
+    expect(hotspot.ready).toBe(false);
+    expect(hotspot.reasons).toContain("glare");
+
+    // Dim room (< 56) sets suggestTorch; stays suggested until >= 71 via hysteresis
+    const dim = evaluateSoftAssistReadiness({ ...good, meanLuma: 50, innerLuma: 50 });
+    expect(dim.suggestTorch).toBe(true);
+    const hysteresisHold = evaluateSoftAssistReadiness({
+      ...good,
+      meanLuma: 64,
+      innerLuma: 64,
+      prevSuggestTorch: true,
+    });
+    expect(hysteresisHold.suggestTorch).toBe(true);
+    const hysteresisExit = evaluateSoftAssistReadiness({
+      ...good,
+      meanLuma: 75,
+      innerLuma: 75,
+      prevSuggestTorch: true,
+    });
+    expect(hysteresisExit.suggestTorch).toBe(false);
+  });
 });
 
 describe("softAssistRisingEdge", () => {

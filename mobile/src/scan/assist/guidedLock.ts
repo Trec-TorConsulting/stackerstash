@@ -36,6 +36,8 @@ export type GuidedFrameSample = {
   luma: number;
   /** Fraction of subject clipped by specular highlight, 0–1. */
   glareFraction?: number;
+  /** Largest contiguous specular hotspot cluster fraction inside subject, 0–1. */
+  hotspotFraction?: number;
   /**
    * The detector box was cut by the camera frame. Coin squaring must not
    * hide that by pulling the box inward.
@@ -68,8 +70,11 @@ export type GuidedLockConfig = {
   softFailTolerance: number;
   sharpnessMin: number;
   lumaMin: number;
+  lumaExitMin?: number;
+  dimFramesRequired?: number;
   lumaMax: number;
   glareMax: number;
+  hotspotMax: number;
   /** Subject fill of reticle (area ratio) bounds. */
   fillMin: number;
   fillMax: number;
@@ -87,9 +92,12 @@ export const DEFAULT_GUIDED_LOCK_CONFIG: GuidedLockConfig = {
   decayPerFail: 0.05,
   softFailTolerance: 5,
   sharpnessMin: 0.32,
-  lumaMin: 0.10,
+  lumaMin: 0.22,
+  lumaExitMin: 0.28,
+  dimFramesRequired: 4,
   lumaMax: 0.95,
-  glareMax: 0.70,
+  glareMax: 0.22,
+  hotspotMax: 0.08,
   fillMin: 0.10,
   fillMax: 0.95,
   maxCenterDelta: 0.15,
@@ -106,6 +114,7 @@ export type GuidedLockState = {
   previousBox: SubjectBox | null;
   guidance: string;
   suggestTorch: boolean;
+  dimStreak?: number;
   smoothedBox: SubjectBox | null;
 };
 
@@ -126,6 +135,7 @@ export function createInitialGuidedLockState(): GuidedLockState {
     previousBox: null,
     guidance: 'Center the item in the frame',
     suggestTorch: false,
+    dimStreak: 0,
     smoothedBox: null,
   };
 }
@@ -263,8 +273,10 @@ export function evaluateGuidedGates(
         : config.sharpnessMin;
   const sharpness = sample.sharpness >= sharpnessFloor;
   const glare = sample.glareFraction ?? 0;
+  const hotspot = sample.hotspotFraction ?? 0;
+  const glareBlocked = glare > config.glareMax || hotspot >= config.hotspotMax;
   const exposure =
-    sample.luma >= config.lumaMin && sample.luma <= config.lumaMax && glare <= config.glareMax;
+    sample.luma >= config.lumaMin && sample.luma <= config.lumaMax && !glareBlocked;
 
   let steadiness = true;
   if (previousBox) {
@@ -294,11 +306,12 @@ function guidanceFor(
   sample: GuidedFrameSample,
   lockReady: boolean,
   progress: number,
-  suggestTorch: boolean
+  suggestTorch: boolean,
+  config: GuidedLockConfig = DEFAULT_GUIDED_LOCK_CONFIG
 ): string {
   if (!gates.presence) return 'Center the item in the frame';
   if (sample.handInFrame) return 'Move your fingers out of the frame';
-  if (suggestTorch) return 'Too dark — try the torch button';
+  if (suggestTorch) return 'Low light — turn on torch';
   if (sample.edgeClipped || subjectNearFrameEdge(sample)) {
     return 'Keep the whole item inside the frame';
   }
@@ -315,7 +328,12 @@ function guidanceFor(
     if (fill >= 0.32) return 'Hold a little farther back';
     return 'Hold steady — sharpening';
   }
-  if (!gates.exposure) return 'Reduce glare or adjust lighting';
+  if (!gates.exposure) {
+    const glareBlocked =
+      (sample.glareFraction ?? 0) > config.glareMax ||
+      (sample.hotspotFraction ?? 0) >= config.hotspotMax;
+    return glareBlocked ? 'Tilt slightly to reduce glare' : 'Reduce glare or adjust lighting';
+  }
   if (!gates.steadiness) return 'Hold steady';
   if (lockReady) {
     const remain = Math.max(1, Math.ceil((1 - progress) * 0.5 * 10) / 10);
@@ -339,7 +357,27 @@ export function advanceGuidedLock(
   }
 
   const gates = evaluateGuidedGates(sample, mode, state.previousBox, config);
-  const suggestTorch = Boolean(sample.box) && sample.luma < config.lumaMin;
+  const exitMin = config.lumaExitMin ?? 0.28;
+  const dimNeeded = config.dimFramesRequired ?? 4;
+  let dimStreak = state.dimStreak ?? 0;
+  let suggestTorch = state.suggestTorch;
+  if (!sample.box) {
+    dimStreak = 0;
+    suggestTorch = false;
+  } else if (suggestTorch) {
+    if (sample.luma >= exitMin) {
+      dimStreak = 0;
+      suggestTorch = false;
+    }
+  } else if (sample.luma < config.lumaMin) {
+    dimStreak += 1;
+    // Immediate torch prompt in very dark scenes (< 0.12), hysteresis after dimNeeded frames for dim rooms.
+    if (sample.luma < 0.12 || dimStreak >= dimNeeded) {
+      suggestTorch = true;
+    }
+  } else {
+    dimStreak = 0;
+  }
   const smoothedBox = sample.box ? emaBox(state.smoothedBox, sample.box) : null;
 
   // Hard reset: empty frame or large motion (steadiness fail with prior presence)
@@ -376,7 +414,8 @@ export function advanceGuidedLock(
         previousBox: sample.box,
         smoothedBox,
         suggestTorch,
-        guidance: guidanceFor(gates, sample, false, 0, suggestTorch),
+        dimStreak,
+        guidance: guidanceFor(gates, sample, false, 0, suggestTorch, config),
       };
     }
     softFailStreak += 1;
@@ -395,7 +434,8 @@ export function advanceGuidedLock(
     previousBox: sample.box,
     smoothedBox,
     suggestTorch,
-    guidance: guidanceFor(gates, sample, lockReady, progress, suggestTorch),
+    dimStreak,
+    guidance: guidanceFor(gates, sample, lockReady, progress, suggestTorch, config),
   };
 }
 

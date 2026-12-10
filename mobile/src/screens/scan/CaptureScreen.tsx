@@ -27,7 +27,11 @@ import {
   type SubjectBox,
 } from '../../scan/assist/guidedLock';
 import { subscribeLiveFrames } from '../../scan/assist/liveFrameBridge';
-import { GuidedFrameCamera, type GuidedCameraHandle } from '../../scan/camera/GuidedFrameCamera';
+import {
+  GuidedFrameCamera,
+  type GuidedCameraHandle,
+  type StillFlashMode,
+} from '../../scan/camera/GuidedFrameCamera';
 import { ANALYSIS_FRAME_ASPECT, mapFrameBoxToView } from '../../scan/camera/previewMapping';
 import { useIsFocused } from '@react-navigation/native';
 import * as Haptics from 'expo-haptics';
@@ -119,6 +123,9 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
   };
   const requestPermission = cameraPermission.requestPermission;
   const [torch, setTorch] = useState(false);
+  const [suggestTorch, setSuggestTorch] = useState(false);
+  const [autoTorch, setAutoTorch] = useState(false);
+  const [flashMode, setFlashMode] = useState<StillFlashMode>('off');
   const [opticalZoom, setOpticalZoom] = useState(1);
   const [step, setStep] = useState<'obverse' | 'reverse'>('obverse');
   const [stagedCaptures, setStagedCaptures] = useState<StagedCapture>({
@@ -148,6 +155,12 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
   const frontShapeRef = useRef<ScanShapeMode | null>(null);
   const autoSnapRef = useRef(true);
   autoSnapRef.current = autoSnap;
+  const torchRef = useRef(false);
+  torchRef.current = torch;
+  const autoTorchRef = useRef(false);
+  autoTorchRef.current = autoTorch;
+  const autoTorchEnabledAtRef = useRef(0);
+  const autoTorchLockedOutRef = useRef(false);
   const lockRef = useRef(createInitialGuidedLockState());
   const snapCooldownUntil = useRef(0);
   const lastFocusAt = useRef(0);
@@ -184,6 +197,10 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
     capturingSessionRef.current = false;
     setErrorMessage(null);
     setTorch(false);
+    setSuggestTorch(false);
+    setFlashMode('off');
+    autoTorchEnabledAtRef.current = 0;
+    autoTorchLockedOutRef.current = false;
     manualZoomRef.current = false;
     opticalZoomRef.current = 1;
     zoomRampToken.current += 1;
@@ -214,6 +231,9 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
     setOverlay(null);
     wasLockReady.current = false;
     setGuideColor('#F59E0B');
+    setSuggestTorch(false);
+    autoTorchEnabledAtRef.current = 0;
+    autoTorchLockedOutRef.current = false;
     // Back starts at 1x, same as the front. Inherited 2x/3x hunts focus and
     // holds the shutter long after the guide turns green.
     manualZoomRef.current = false;
@@ -267,7 +287,33 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
       setOverlay(clipped ? null : nextOverlay);
       // Green only when lock-ready — empty-room clutter must not flash green/Capturing.
       setGuideColor(next.lockReady || next.completed ? '#22C55E' : '#F59E0B');
-      if (Date.now() >= zoomGuidanceUntil.current && next.guidance) setGuidanceText(next.guidance);
+      setSuggestTorch(next.suggestTorch && !torchRef.current);
+
+      // Auto-Torch assist with anti-oscillation glare backoff
+      if (
+        autoTorchRef.current &&
+        next.suggestTorch &&
+        !torchRef.current &&
+        !autoTorchLockedOutRef.current
+      ) {
+        torchRef.current = true;
+        autoTorchEnabledAtRef.current = Date.now();
+        setTorch(true);
+        setSuggestTorch(false);
+      } else if (
+        autoTorchEnabledAtRef.current > 0 &&
+        torchRef.current &&
+        Date.now() - autoTorchEnabledAtRef.current <= 1500 &&
+        (sample.hotspotFraction ?? 0) >= 0.08
+      ) {
+        torchRef.current = false;
+        autoTorchEnabledAtRef.current = 0;
+        autoTorchLockedOutRef.current = true;
+        setTorch(false);
+        setGuidanceText('Torch caused glare — use angled room light');
+      } else if (Date.now() >= zoomGuidanceUntil.current && next.guidance) {
+        setGuidanceText(next.guidance);
+      }
       // Green already means "Capturing". On the back, snap then — don't wait
       // for another progress climb or for the live label to rematch the front.
       // The lock itself already used the front shape.
@@ -639,6 +685,7 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
           active={isFocused}
           torch={torch}
           zoom={opticalZoom}
+          flashMode={flashMode}
         />
       ) : null}
       {mappedOverlay ? (
@@ -683,15 +730,45 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
 
       <SafeAreaView style={styles.overlay}>
         <View style={styles.topBar}>
-          <TouchableOpacity
-            style={styles.iconButton}
-            onPress={() => setTorch(!torch)}
-            accessibilityRole="button"
-            accessibilityLabel={torch ? 'Turn off flashlight' : 'Turn on flashlight'}
-            testID="toggle-torch-btn"
-          >
-            {torch ? <Zap color="#F59E0B" size={22} /> : <ZapOff color="#F8FAFC" size={22} />}
-          </TouchableOpacity>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+            <TouchableOpacity
+              style={[
+                styles.iconButton,
+                suggestTorch && !torch
+                  ? { borderWidth: 2, borderColor: '#F59E0B', backgroundColor: 'rgba(245,158,11,0.22)' }
+                  : null,
+              ]}
+              onPress={() => {
+                autoTorchEnabledAtRef.current = 0;
+                setTorch((on) => !on);
+                setSuggestTorch(false);
+              }}
+              onLongPress={() => setAutoTorch((on) => !on)}
+              accessibilityRole="button"
+              accessibilityLabel={torch ? 'Turn off flashlight' : 'Turn on flashlight'}
+              accessibilityHint={
+                suggestTorch && !torch
+                  ? 'Low light detected — tap to turn on flashlight'
+                  : 'Long press to toggle auto-torch assist'
+              }
+              testID="toggle-torch-btn"
+            >
+              {torch ? <Zap color="#F59E0B" size={22} /> : <ZapOff color={suggestTorch ? '#F59E0B' : '#F8FAFC'} size={22} />}
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.autoSnapButton}
+              onPress={() =>
+                setFlashMode((m) => (m === 'off' ? 'auto' : m === 'auto' ? 'on' : 'off'))
+              }
+              accessibilityRole="button"
+              accessibilityLabel={`Still flash mode: ${flashMode}`}
+              testID="cycle-flash-btn"
+            >
+              <Text style={[styles.autoSnapText, flashMode !== 'off' && styles.autoSnapTextOn]}>
+                {flashMode === 'off' ? 'Flash Off' : flashMode === 'auto' ? 'Flash Auto' : 'Flash On'}
+              </Text>
+            </TouchableOpacity>
+          </View>
 
           <View style={styles.stepBadge}>
             <Text style={styles.stepBadgeText}>
