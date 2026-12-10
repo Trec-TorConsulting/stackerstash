@@ -127,6 +127,8 @@ Local dev stays on SQLite or Docker Compose. Production data is database `stacke
 
 The installed chart is `~/Projects/Personal/HomeLab-Redo/stackerstash`. Build the images here, then upgrade that release. `deploy/chart/` still points at `registry.homelab.local`, `traefik/traefik-gateway`, and `redis.redis.svc`.
 
+The chart pins image tags in `~/Projects/Personal/HomeLab-Redo/stackerstash/values.yaml`. Helm does not pick up a new tag on its own, so a release needs three steps: build and push both images under a new version, write that version into the `image:` lines in `values.yaml`, and commit that file in HomeLab-Redo before the upgrade. An upgrade with unchanged tags quietly redeploys the old images.
+
 Check Colima before building. The default profile is an aarch64 VM with Rosetta. Build arm64 natively and amd64 with `--builder default` so Rosetta translates x86_64. Do not use the `multiarch` buildx builder: its QEMU emulator segfaults `uv`, and the backend pods run on amd64 nodes.
 
 ```bash
@@ -135,31 +137,40 @@ colima status
 
 cd ~/Projects/Personal/Stackers-coins-paper-collection-tracking
 
-docker buildx build --builder default --platform linux/arm64 --push \
-  -t registry.maddscientist.com/stackerstash-backend:0.1.0-arm64 \
-  -f backend/Dockerfile backend
-docker buildx build --builder default --platform linux/amd64 --push \
-  -t registry.maddscientist.com/stackerstash-backend:0.1.0-amd64 \
-  -f backend/Dockerfile backend
-docker buildx imagetools create \
-  -t registry.maddscientist.com/stackerstash-backend:0.1.0 \
-  registry.maddscientist.com/stackerstash-backend:0.1.0-arm64 \
-  registry.maddscientist.com/stackerstash-backend:0.1.0-amd64
+# Next release version, for example 0.1.36. Each image has its own tag in values.yaml;
+# the examples use the same $TAG for both.
+export TAG=<next-version>
 
 docker buildx build --builder default --platform linux/arm64 --push \
-  -t registry.maddscientist.com/stackerstash-frontend:0.1.0-arm64 \
+  -t registry.maddscientist.com/stackerstash-backend:$TAG-arm64 \
+  -f backend/Dockerfile backend
+docker buildx build --builder default --platform linux/amd64 --push \
+  -t registry.maddscientist.com/stackerstash-backend:$TAG-amd64 \
+  -f backend/Dockerfile backend
+docker buildx imagetools create \
+  -t registry.maddscientist.com/stackerstash-backend:$TAG \
+  registry.maddscientist.com/stackerstash-backend:$TAG-arm64 \
+  registry.maddscientist.com/stackerstash-backend:$TAG-amd64
+
+docker buildx build --builder default --platform linux/arm64 --push \
+  -t registry.maddscientist.com/stackerstash-frontend:$TAG-arm64 \
   -f frontend/Dockerfile frontend
 docker buildx build --builder default --platform linux/amd64 --push \
-  -t registry.maddscientist.com/stackerstash-frontend:0.1.0-amd64 \
+  -t registry.maddscientist.com/stackerstash-frontend:$TAG-amd64 \
   -f frontend/Dockerfile frontend
 docker buildx imagetools create \
-  -t registry.maddscientist.com/stackerstash-frontend:0.1.0 \
-  registry.maddscientist.com/stackerstash-frontend:0.1.0-arm64 \
-  registry.maddscientist.com/stackerstash-frontend:0.1.0-amd64
+  -t registry.maddscientist.com/stackerstash-frontend:$TAG \
+  registry.maddscientist.com/stackerstash-frontend:$TAG-arm64 \
+  registry.maddscientist.com/stackerstash-frontend:$TAG-amd64
 
-helm upgrade --install stackerstash ~/Projects/Personal/HomeLab-Redo/stackerstash -n stackerstash
+# Set both image tags in HomeLab-Redo/stackerstash/values.yaml to $TAG, commit that file, then:
+helm upgrade --install stackerstash ~/Projects/Personal/HomeLab-Redo/stackerstash -n stackerstash \
+  --rollback-on-failure --timeout 10m
 kubectl rollout status deployment/stackerstash-backend -n stackerstash
+kubectl rollout status deployment/stackerstash-frontend -n stackerstash
 ```
+
+`--rollback-on-failure` replaces the deprecated `--atomic` flag in Helm 4. It rolls the release back if the upgrade fails, and it makes Helm wait for resources to become ready.
 
 If `docker buildx --push` cannot reach `registry.maddscientist.com` (`192.168.4.7:443`), export an OCI archive and push it with `skopeo` from the Mac. Leave Secret `stackerstash-secrets` in place. Full rules, including TLS and the `/media` production gap, are in [`openspec/specs/k3s-deployment/spec.md`](openspec/specs/k3s-deployment/spec.md).
 
