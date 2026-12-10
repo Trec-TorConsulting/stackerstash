@@ -1,5 +1,7 @@
 # Stacker Stash — Coins, Paper Currency & Bullion Collection Tracker
 
+**Status: Live in Production** — [stackerstash.com](https://stackerstash.com) · [System Status](https://stackerstash.com/status) · [Public Tools](https://stackerstash.com/tools/melt) · [Releases](https://github.com/Trec-TorConsulting/stackerstash/releases)
+
 An enterprise-grade, multi-tenant SaaS & self-hosted PWA for collectors and precious-metals stackers. Catalog coins, paper banknotes, 1 kg copper bars, Geiger silver slabs, rounds, coin flips, and PCGS/NGC/PMG graded slabs in one unified vault.
 
 > **New to Stacker Stash?** Read the [User Guide & Migration How-Tos](docs/USER_GUIDE.md) for step-by-step instructions on scanning items, configuring BYOK keys, and migrating from CoinSnap, Numista, or PCGS/NGC.
