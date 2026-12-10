@@ -422,10 +422,10 @@ When identification recognizes a Silverback, the system SHALL apply the publishe
 - **THEN** the candidate metal is silver and the weight is that published silver weight
 
 ### Requirement: Skip Back option for single-sided photo upload intake
-The system SHALL allow users uploading a single Front (Obverse) photo in the Scan & Add upload flow to skip adding a Back (Reverse) photo for Coins and Paper Notes, the two categories whose Web upload flow requires a Back (Reverse) photo, unlocking AI identification and item saving without requiring a second photo.
+The system SHALL allow users uploading a single Front (Obverse) photo in the Scan & Add upload flow to skip adding a Back (Reverse) photo for Coins, Slabs, and Paper Notes, the categories whose Web upload flow requires a Back (Reverse) photo, unlocking AI identification and item saving without requiring a second photo.
 
 #### Scenario: Prompt for Back photo with Skip Back action on single-sided upload
-- **WHEN** a user uploads a single Front (Obverse) photo of a Coin or Paper Note in the Web Scan & Add upload flow
+- **WHEN** a user uploads a single Front (Obverse) photo of a Coin, Slab, or Paper Note in the Web Scan & Add upload flow
 - **THEN** the system displays an optional prompt to add a Back (Reverse) photo alongside an explicit **Skip Back** button rather than permanently blocking identification and saving
 
 #### Scenario: Clicking Skip Back triggers identification and unlocks Save
@@ -433,7 +433,7 @@ The system SHALL allow users uploading a single Front (Obverse) photo in the Sca
 - **THEN** the system clears the missing-back gate, triggers AI identification on the staged Front photo (when not already identifying), and enables saving the item with a single photo
 
 #### Scenario: Other categories are not gated by a Back photo
-- **WHEN** a user uploads a single photo of a slab, card, bar, round, or other item in the Web Scan & Add upload flow
+- **WHEN** a user uploads a single photo of a card, bar, round, or other item in the Web Scan & Add upload flow
 - **THEN** the system shows no Back (Reverse) prompt or Skip Back button, and **Identify with AI** is not blocked by a missing Back photo
 
 #### Scenario: Adding a Back photo or clearing photos resets Skip Back state

@@ -597,6 +597,65 @@ describe("ScanAddPage Unified Intake", () => {
     expect(uploadSpy).toHaveBeenCalledTimes(1);
   });
 
+  it("prompts for a Back photo on Slab uploads and Skip Back unlocks Identify and Save", async () => {
+    vi.spyOn(api, "getContainers").mockResolvedValue([]);
+    const identifySpy = vi.spyOn(api, "identifyImages").mockResolvedValue({
+      job_id: "job-slab-skip-back",
+      provider_used: "mock",
+      warning: null,
+      verification_status: "VERIFIED",
+      verification_warnings: [],
+      candidate: {
+        category: "SLAB",
+        title: "1964 Washington Quarter",
+        country: "USA",
+        year: "1964",
+        mint_or_refiner: "Philadelphia",
+        denomination: "$0.25",
+        series: "Washington",
+        metal_type: "SILVER",
+        weight_value: 6.25,
+        weight_unit: "GRAM",
+        purity: 0.9,
+        grading_service: "PCGS",
+        cert_number: "12345678",
+        grade: "MS65",
+        estimated_grade: "MS65",
+        serial_number: "",
+        estimated_value_usd: 40,
+        ai_confidence: 0.9,
+        notes: "",
+      },
+    });
+    const createSpy = vi.spyOn(api, "createItem").mockResolvedValue({
+      id: "item-slab-skip-back",
+      appraisal_job_id: "appraisal-slab-skip-back",
+    } as never);
+    const uploadSpy = vi.spyOn(api, "uploadPhoto").mockResolvedValue({} as never);
+
+    const { container } = renderScanAdd();
+    fireEvent.click(screen.getByRole("button", { name: /Item Details/i }));
+    fireEvent.change(screen.getByLabelText("Category"), { target: { value: "SLAB" } });
+    const uploadInput = container.querySelector('input[type="file"][multiple]') as HTMLInputElement;
+    fireEvent.change(uploadInput, {
+      target: { files: [new File(["slab-front"], "slab-front.jpg", { type: "image/jpeg" })] },
+    });
+
+    expect(await screen.findByText(/Front photo staged\. Add a Back/i)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Identify with AI/i })).toBeDisabled();
+
+    fireEvent.click(screen.getByRole("button", { name: "Skip Back" }));
+
+    await waitFor(() => expect(identifySpy).toHaveBeenCalledTimes(1));
+    await waitFor(() => {
+      expect(screen.getByRole("button", { name: /Identify with AI/i })).not.toBeDisabled();
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: /Save Item to Vault/i }));
+    await waitFor(() => expect(createSpy).toHaveBeenCalledTimes(1));
+    expect(uploadSpy).toHaveBeenCalledTimes(1);
+  });
+
   it("resets Skip Back when a Back photo is added and when the tray is cleared", async () => {
     vi.spyOn(api, "getContainers").mockResolvedValue([]);
     vi.spyOn(api, "identifyImages").mockResolvedValue({
