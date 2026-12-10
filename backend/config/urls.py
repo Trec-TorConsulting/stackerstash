@@ -1,3 +1,4 @@
+import mimetypes
 import re
 
 from django.conf import settings
@@ -11,6 +12,13 @@ from .api import api
 from .health import healthz, readyz
 from .media_signing import MediaSignatureError, verify_signed_media_path
 from .metrics import metrics_view
+
+# Minimal container images (e.g. python:3.12-slim) omit /etc/mime.types entries for modern
+# image formats, causing django.views.static.serve to return application/octet-stream with
+# X-Content-Type-Options: nosniff, which breaks WebP thumbnail decoding on iOS.
+mimetypes.add_type("image/webp", ".webp")
+mimetypes.add_type("image/avif", ".avif")
+mimetypes.add_type("image/heic", ".heic")
 
 admin.site.site_header = "Stacker Stash Admin"
 admin.site.site_title = "Stacker Stash Operator Portal"

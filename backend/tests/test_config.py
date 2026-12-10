@@ -366,3 +366,15 @@ def test_observability_correlation_json_logs_and_metrics(client):
         accel_resp = client.get(signed_media)
         assert accel_resp.status_code == 200
         assert accel_resp["X-Accel-Redirect"] == "/_internal_media/test-photo.jpg"
+
+
+@pytest.mark.django_db
+def test_serve_media_returns_image_webp_content_type(client, tmp_path):
+    webp_file = tmp_path / "sample.webp"
+    webp_file.write_bytes(b"RIFF\x00\x00\x00\x00WEBP")
+    signed_webp = build_signed_media_url("sample.webp")
+    with override_settings(MEDIA_ROOT=str(tmp_path), MEDIA_STORAGE_BACKEND="local", USE_X_ACCEL_REDIRECT=False):
+        resp = client.get(signed_webp)
+        assert resp.status_code == 200
+        assert resp["Content-Type"] == "image/webp"
+        assert resp["X-Content-Type-Options"] == "nosniff"
