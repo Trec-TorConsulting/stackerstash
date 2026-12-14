@@ -21,6 +21,31 @@ def workspace(db):
     return Workspace.objects.create(name="Sort Lab", slug="sort-lab", owner=user)
 
 
+def test_coin_2x2_note_sorts_under_flip_and_plain_cent_keeps_country(workspace):
+    from apps.catalog.taxonomy import MAIN_COINS
+
+    housed = CollectionItem(
+        workspace=workspace,
+        category=CollectionItem.Category.COIN,
+        title="1979 Lincoln Memorial Cent",
+        country="United States",
+        notes="Housed in a 2x2.",
+    )
+    plain = CollectionItem(
+        workspace=workspace,
+        category=CollectionItem.Category.COIN,
+        title="1979 Lincoln Memorial Cent",
+        country="United States",
+        notes="",
+    )
+    housed_res = classify_item_deterministic(housed)
+    plain_res = classify_item_deterministic(plain)
+    assert housed_res.sort_category == "COIN"
+    assert housed_res.taxonomy_segments[:2] == (MAIN_COINS, "Flip-2x2")
+    assert "Flip-2x2" not in plain_res.taxonomy_segments
+    assert "United States" in plain_res.taxonomy_segments
+
+
 def test_deterministic_coins_country_and_ancient(workspace):
     us_coin = CollectionItem(
         workspace=workspace,

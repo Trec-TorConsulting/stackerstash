@@ -293,10 +293,11 @@ function labelComponents2D(mask: Uint8Array, w: number, h: number, borderMargin:
 }
 
 /**
- * A coin in a square flip is a dark disk inside a bright near-square holder.
- * The holder otherwise measures as a slab and the lock never accepts it.
+ * A coin in a square flip is a round rim inside a near-square holder.
+ * Copper is often close in tone to tan cardboard, so the test is the circle,
+ * not a darker blob. Keep this in step with frontend `innerCoinRim`.
  */
-function innerDarkDisk(
+function innerCoinRim(
   luma: Float32Array,
   width: number,
   height: number,
@@ -307,36 +308,65 @@ function innerDarkDisk(
 ): { minCol: number; maxCol: number; minRow: number; maxRow: number } | null {
   const boxW = maxCol - minCol + 1;
   const boxH = maxRow - minRow + 1;
-  if (boxW < 12 || boxH < 12) return null;
-  const samples: number[] = [];
-  for (let row = minRow; row <= maxRow; row++) {
-    for (let col = minCol; col <= maxCol; col++) samples.push(luma[row * width + col]);
-  }
-  samples.sort((a, b) => a - b);
-  const holder = samples[Math.floor(samples.length * 0.75)];
-  const cut = holder - 28;
-  if (!(cut > 20)) return null;
+  if (boxW < 16 || boxH < 16) return null;
 
-  const mask = new Uint8Array(width * height);
-  for (let row = minRow; row <= maxRow; row++) {
-    for (let col = minCol; col <= maxCol; col++) {
-      if (luma[row * width + col] <= cut) mask[row * width + col] = 1;
+  const cx = (minCol + maxCol) / 2;
+  const cy = (minRow + maxRow) / 2;
+  const half = Math.min(boxW, boxH) / 2;
+  // Stay inside the cardboard edge so the holder border cannot win the vote.
+  const minR = Math.max(4, Math.floor(half * 0.22));
+  const maxR = Math.floor(half * 0.82);
+  if (maxR <= minR + 2) return null;
+
+  const angles = 24;
+  const votes = new Int16Array(maxR + 1);
+  for (let i = 0; i < angles; i++) {
+    const theta = (i / angles) * Math.PI * 2;
+    const cos = Math.cos(theta);
+    const sin = Math.sin(theta);
+    let bestR = -1;
+    let bestMag = 0;
+    const mags: number[] = [];
+    const x0 = Math.min(width - 1, Math.max(0, Math.round(cx + cos * (minR - 1))));
+    const y0 = Math.min(height - 1, Math.max(0, Math.round(cy + sin * (minR - 1))));
+    let prev = luma[y0 * width + x0];
+    for (let r = minR; r <= maxR; r++) {
+      const x = Math.min(width - 1, Math.max(0, Math.round(cx + cos * r)));
+      const y = Math.min(height - 1, Math.max(0, Math.round(cy + sin * r)));
+      const lum = luma[y * width + x];
+      const mag = Math.abs(lum - prev);
+      mags.push(mag);
+      if (mag > bestMag) {
+        bestMag = mag;
+        bestR = r;
+      }
+      prev = lum;
+    }
+    mags.sort((a, b) => a - b);
+    const mid = mags[Math.floor(mags.length / 2)] ?? 0;
+    // A real rim is one step, not checkerboard texture. A cent a few luma
+    // under tan cardboard still clears a quiet ray. A hotspot is louder, but
+    // only on the rays that cross it, so it loses the radius vote.
+    if (bestR >= 0 && bestMag >= 8 && bestMag >= mid + 8) votes[bestR]++;
+  }
+
+  let peakR = -1;
+  let peakVotes = 0;
+  for (let r = minR; r <= maxR; r++) {
+    const tally = votes[r] + (r > minR ? votes[r - 1] : 0) + (r < maxR ? votes[r + 1] : 0);
+    if (tally > peakVotes) {
+      peakVotes = tally;
+      peakR = r;
     }
   }
-  const inset = Math.max(2, Math.floor(Math.min(boxW, boxH) * 0.08));
-  const boxArea = boxW * boxH;
-  const comps = labelComponents2D(mask, width, height, 0).filter((c) => {
-    if (c.area < boxArea * 0.1 || c.area > boxArea * 0.62) return false;
-    if (c.minX < minCol + inset || c.maxX > maxCol - inset) return false;
-    if (c.minY < minRow + inset || c.maxY > maxRow - inset) return false;
-    const dw = c.maxX - c.minX + 1;
-    const dh = c.maxY - c.minY + 1;
-    return Math.min(dw, dh) / Math.max(dw, dh) >= 0.72;
-  });
-  if (!comps.length) return null;
-  comps.sort((a, b) => b.area - a.area);
-  const best = comps[0];
-  return { minCol: best.minX, maxCol: best.maxX, minRow: best.minY, maxRow: best.maxY };
+  if (peakR < 0 || peakVotes < Math.ceil(angles * 0.55)) return null;
+
+  const minC = Math.max(minCol, Math.round(cx - peakR));
+  const maxC = Math.min(maxCol, Math.round(cx + peakR));
+  const minRrow = Math.max(minRow, Math.round(cy - peakR));
+  const maxRrow = Math.min(maxRow, Math.round(cy + peakR));
+  if (maxC - minC < 6 || maxRrow - minRrow < 6) return null;
+  return { minCol: minC, maxCol: maxC, minRow: minRrow, maxRow: maxRrow };
 }
 
 /**
@@ -746,15 +776,15 @@ export function detectSubjectBox(
   if (insetCoinOnCard && (shape === 'coin' || shape === 'slab')) {
     shapeOut = 'card';
   }
-  // Only collapse a near-square slab window onto an inner coin when the outer
-  // silhouette was not already a trading-card aspect (inset-coin novelty cards).
+  // Collapse a near-square slab onto a centered coin rim. Card-aspect outers
+  // stay cards (inset-coin novelty / trading cards).
   if (
     shapeOut === 'slab' &&
     physicalAspect >= 0.88 &&
     physicalAspect <= 1.14 &&
     !looseLooksLikeCard
   ) {
-    const disk = innerDarkDisk(
+    const disk = innerCoinRim(
       luma,
       width,
       height,

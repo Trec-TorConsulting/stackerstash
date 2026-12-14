@@ -231,6 +231,26 @@ describe("cameraMetrics", () => {
     expect(evaluateFramingState(box)).toBe("locked");
   });
 
+  it("frames a cent inside a square flip as the coin, not the cardboard", () => {
+    const w = 80;
+    const h = 60;
+    const buf = new Float32Array(w * h).fill(40);
+    for (let r = 15; r <= 45; r++) {
+      for (let c = 25; c <= 55; c++) buf[r * w + c] = 210;
+    }
+    for (let r = 0; r < h; r++) {
+      for (let c = 0; c < w; c++) {
+        if ((c - 40) ** 2 + (r - 30) ** 2 <= 9 ** 2) buf[r * w + c] = 198;
+      }
+    }
+    const box = detectSubjectBox(buf, w, h);
+    expect(box).not.toBeNull();
+    expect(box!.shape).toBe("coin");
+    expect(box!.width).toBeLessThan(0.32);
+    expect(box!.centerX).toBeGreaterThan(0.4);
+    expect(box!.centerX).toBeLessThan(0.6);
+  });
+
   it("detects standard trading card (2.5 x 3.5 aspect ratio) as card shape", () => {
     const w = 80;
     const h = 60;

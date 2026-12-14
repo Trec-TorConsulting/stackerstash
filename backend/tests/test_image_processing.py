@@ -7,6 +7,7 @@ from PIL import Image, ImageDraw
 from apps.catalog.image_processing import (
     AUTO_CROP_PADDING_RATIO,
     MAX_IMAGE_DIMENSION,
+    analyze_image_quality_and_forensics,
     deskew_tilted_rectangle,
     detect_card_rectangle,
     detect_subject_crop_box,
@@ -1539,6 +1540,31 @@ def test_cutout_matrix_frack_keeps_metal_window():
         assert float(metalish.mean()) > 0.02
 
 
+def _cent_in_2x2(*, hotspot: bool = False, rim: bool = True) -> Image.Image:
+    """640px desk, 320px tan 2x2, ~120px cent (about 11% of the holder)."""
+    img = _carbon_fiber_mat(640, 640)
+    draw = ImageDraw.Draw(img)
+    draw.rectangle((160, 160, 480, 480), fill=(214, 196, 160), outline=(110, 90, 60), width=4)
+    draw.text((175, 175), "1979 3.11g", fill=(40, 30, 20))
+    draw.text((175, 445), "Lincoln cent", fill=(40, 30, 20))
+    if rim:
+        draw.ellipse((260, 260, 380, 380), fill=(186, 120, 78), outline=(70, 42, 24), width=5)
+        draw.text((300, 330), "1979", fill=(120, 70, 40))
+    if hotspot:
+        # Large enough to trip the frame glare warning, with the rim redrawn on top.
+        draw.ellipse((200, 190, 470, 450), fill=(252, 252, 252))
+        draw.ellipse((260, 260, 380, 380), outline=(70, 42, 24), width=6)
+    elif not rim:
+        draw.rectangle((250, 250, 420, 390), fill=(250, 250, 250))
+    return img
+
+
+def _image_bytes(img: Image.Image) -> bytes:
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+    return buf.getvalue()
+
+
 def test_cutout_matrix_flip_2x2_coin_primary():
     img = _carbon_fiber_mat(600, 600)
     draw = ImageDraw.Draw(img)
@@ -1556,6 +1582,100 @@ def test_cutout_matrix_flip_2x2_coin_primary():
         arr = np.array(opened)
         assert arr[0, 0, 3] == 0
         assert arr[h // 2, w // 2, 3] == 255
+
+
+def _center_is_cent(arr: np.ndarray) -> bool:
+    pixel = arr[arr.shape[0] // 2, arr.shape[1] // 2]
+    rgb = pixel[:3].astype(int)
+    return int(rgb[0]) > int(rgb[1]) + 30 and int(rgb[1]) > int(rgb[2])
+
+
+def test_cent_smaller_than_2x2_holder_crops_to_the_coin():
+    raw = _image_bytes(_cent_in_2x2())
+    cut_bytes, cw, ch, ext = process_item_image(
+        raw, clean_cutout=True, enhance=False, shape_hint="coin"
+    )
+    assert ext == "png"
+    assert abs(cw - ch) <= 8
+    assert cw < 240
+    with Image.open(io.BytesIO(cut_bytes)) as opened:
+        arr = np.array(opened)
+        assert arr[0, 0, 3] == 0
+        assert arr[ch // 2, cw // 2, 3] == 255
+        assert _center_is_cent(arr)
+
+    crop_bytes, aw, ah, _ = process_item_image(
+        raw, auto_crop=True, enhance=False, shape_hint="coin"
+    )
+    assert abs(aw - ah) <= 12
+    assert aw < 240
+    assert len(crop_bytes) > 100
+    with Image.open(io.BytesIO(crop_bytes)) as opened:
+        assert _center_is_cent(np.array(opened))
+
+
+def test_wide_colorful_card_keeps_the_rectangle():
+    img = _carbon_fiber_mat(720, 480)
+    draw = ImageDraw.Draw(img)
+    draw.rectangle((40, 90, 680, 390), fill=(24, 48, 150))
+    for y in range(90, 390, 18):
+        draw.rectangle((40, y, 680, y + 8), fill=(240, 220, 40))
+    draw.ellipse((320, 190, 400, 270), fill=(200, 180, 90), outline=(40, 30, 10), width=3)
+    proc_bytes, w, h, ext = process_item_image(
+        _image_bytes(img), clean_cutout=True, enhance=False, shape_hint="coin"
+    )
+    assert ext == "png"
+    assert w > h * 1.3
+    assert len(proc_bytes) > 100
+
+
+def test_flip_hotspot_keeps_coin_crop_and_warns():
+    img = _cent_in_2x2(hotspot=True)
+    raw = _image_bytes(img)
+    proc_bytes, w, h, _ = process_item_image(
+        raw, auto_crop=True, enhance=False, shape_hint="coin"
+    )
+    assert len(proc_bytes) > 100
+    assert abs(w - h) <= 16
+    assert w < 260
+    quality = analyze_image_quality_and_forensics(raw, mode="camera")
+    assert any("glare" in warning.lower() for warning in quality["warnings"])
+
+
+def test_flip_circle_helpers_skip_empty_and_colorful_squares():
+    from apps.catalog.image_processing import (
+        _annulus_median_saturation,
+        _keep_circle_in_tan_flip,
+        _prefer_centered_circle,
+        _rect_is_near_square,
+    )
+
+    tiny = Image.new("RGB", (80, 80), (210, 190, 150))
+    assert _annulus_median_saturation(tiny, (40, 40, 0)) == 255.0
+    assert _annulus_median_saturation(tiny, (2, 2, 1)) == 255.0
+    square = (50.0, 50.0, 100.0, 100.0, 0.0)
+    wide = (100.0, 40.0, 200.0, 80.0, 0.0)
+    assert _rect_is_near_square(square) is True
+    assert _rect_is_near_square(wide) is False
+    assert _prefer_centered_circle(None, square) is False
+    assert _prefer_centered_circle((8, 8, 12), square) is False
+    colorful = Image.new("RGB", (200, 200), (20, 40, 180))
+    assert _keep_circle_in_tan_flip(colorful, (100, 100, 30), (100.0, 100.0, 140.0, 140.0, 0.0)) is False
+
+
+def test_flip_without_rim_keeps_frame_and_warns():
+    img = _cent_in_2x2(rim=False)
+    raw = _image_bytes(img)
+    proc_bytes, w, h, _ = process_item_image(
+        raw, auto_crop=True, enhance=False, shape_hint="coin"
+    )
+    assert len(proc_bytes) > 100
+    assert w >= 32 and h >= 32
+    quality = analyze_image_quality_and_forensics(raw, mode="camera")
+    assert any(
+        "not isolated" in warning.lower() or "glare" in warning.lower()
+        for warning in quality["warnings"]
+    )
 
 
 def test_cutout_matrix_geiger_bar_keeps_corner_stamps():

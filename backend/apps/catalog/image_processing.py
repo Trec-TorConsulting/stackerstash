@@ -2384,6 +2384,66 @@ def _is_embedded_coin_in_card(img: Image.Image, circle: tuple[int, int, int]) ->
     return lab_std >= 15.0 or luma_spread >= 65.0
 
 
+def _rect_is_near_square(rect: tuple[float, float, float, float, float]) -> bool:
+    """True for a 2x2-like holder. Trading cards and assay cards are wider."""
+    return _rect_aspect(rect) <= 1.18
+
+
+def _circle_centered_in_rect(
+    circle: tuple[int, int, int],
+    rect: tuple[float, float, float, float, float],
+) -> bool:
+    cx, cy, _r = circle
+    left, top, right, bottom = _rotated_rect_bounds(rect)
+    bw = right - left
+    bh = bottom - top
+    if bw < 1.0 or bh < 1.0:
+        return False
+    return abs(cx - (left + right) / 2.0) <= 0.2 * bw and abs(cy - (top + bottom) / 2.0) <= 0.2 * bh
+
+
+def _prefer_centered_circle(
+    circle: tuple[int, int, int] | None,
+    card_rect: tuple[float, float, float, float, float] | None,
+) -> bool:
+    """A centered coin inside a near-square holder is the subject even when it is small."""
+    if circle is None or card_rect is None or not _rect_is_near_square(card_rect):
+        return False
+    return _circle_centered_in_rect(circle, card_rect)
+
+
+def _annulus_median_saturation(img: Image.Image, circle: tuple[int, int, int]) -> float:
+    """Median HSV saturation in the ring around a circle. Tan cardboard is low; assay ink is not."""
+    orig_w, orig_h = img.size
+    cx, cy, r = circle
+    if r <= 0 or orig_w < 16 or orig_h < 16:
+        return 255.0
+    work_max = 480.0
+    scale = min(1.0, work_max / max(orig_w, orig_h))
+    sw = max(32, int(round(orig_w * scale)))
+    sh = max(32, int(round(orig_h * scale)))
+    rgb = np.array(img.convert("RGB").resize((sw, sh), Image.Resampling.BILINEAR))
+    hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV)
+    yy, xx = np.ogrid[:sh, :sw]
+    dist = np.sqrt((xx - cx * scale) ** 2 + (yy - cy * scale) ** 2)
+    rs = max(1.0, r * scale)
+    annulus = (dist >= 1.45 * rs) & (dist <= 2.8 * rs)
+    if int(annulus.sum()) < 32:
+        return 255.0
+    return float(np.median(hsv[:, :, 1][annulus]))
+
+
+def _keep_circle_in_tan_flip(
+    img: Image.Image,
+    circle: tuple[int, int, int] | None,
+    card_rect: tuple[float, float, float, float, float] | None,
+) -> bool:
+    """Handwriting on tan cardboard is not an assay card. A wide colorful card still is."""
+    if not _prefer_centered_circle(circle, card_rect) or circle is None:
+        return False
+    return _annulus_median_saturation(img, circle) <= 90.0
+
+
 AUTO_CROP_PADDING_RATIO = 0.06
 AUTO_CROP_MAX_KEEP_RATIO = 0.90
 AUTO_CROP_MIN_SUBJECT_RATIO = 0.03
@@ -2713,14 +2773,21 @@ def detect_subject_crop_box(
 
     card_rect = detect_card_rectangle(img, shape_hint=shape_hint)
     circle = detect_circular_coin(img) if shape_hint in ("coin", None) else None
-    if circle is not None and _is_embedded_coin_in_card(img, circle):
+    if (
+        circle is not None
+        and _is_embedded_coin_in_card(img, circle)
+        and not _keep_circle_in_tan_flip(img, circle, card_rect)
+    ):
         circle = None
 
     bounds: tuple[float, float, float, float] | None = None
     is_coin = False
-    if card_rect is not None and (
-        circle is None or (np.pi * (circle[2] ** 2)) < 0.25 * (card_rect[2] * card_rect[3])
-    ):
+    circle_area = 0.0 if circle is None else float(np.pi * (circle[2] ** 2))
+    card_area = 0.0 if card_rect is None else float(card_rect[2] * card_rect[3])
+    small_circle = circle is None or circle_area < 0.25 * card_area
+    # Wide notes, slabs, and assay cards keep the holder. A centered cent in a
+    # square 2x2 does not, even when the coin is well under a quarter of the cardboard.
+    if card_rect is not None and small_circle and not _prefer_centered_circle(circle, card_rect):
         # A card/slab/note that contains (or dwarfs) any coin: keep the whole holder.
         card_bounds = _rotated_rect_bounds(card_rect)
         # Guard against inner printed artwork boxes (e.g. Goldback/banknote frames)
@@ -2755,7 +2822,12 @@ def detect_subject_crop_box(
     left, top, right, bottom = bounds
     bw = right - left
     bh = bottom - top
-    if bw <= 0 or bh <= 0 or (bw * bh) < (w * h * AUTO_CROP_MIN_SUBJECT_RATIO):
+    # A cent in a 2x2 is often under 3% of the desk photo. The holder check
+    # already required a centered rim, so that circle is still the crop.
+    coin_in_square = _prefer_centered_circle(circle, card_rect)
+    if bw <= 0 or bh <= 0 or (
+        (bw * bh) < (w * h * AUTO_CROP_MIN_SUBJECT_RATIO) and not coin_in_square
+    ):
         return None
 
     pad = max(bw, bh) * padding_ratio + 2.0
@@ -2796,6 +2868,9 @@ def detect_subject_crop_box(
         return None
     if (crop_w * crop_h) > (w * h * max_keep_ratio):
         return None
+    # A mylar hotspot must not throw away a coin whose rim was found.
+    if is_coin and _prefer_centered_circle(circle, card_rect):
+        return box
     if _is_glare_dominated_box(img, box):
         return None
     return box
@@ -2962,7 +3037,11 @@ def process_item_image(
                 circle = detect_circular_coin(img)
                 # Loose coins on large mats: prefer the circle. The old area test treated
                 # the whole desk as a "card" and skipped circular cutout (tall mat crops).
-                if circle is not None and not _is_embedded_coin_in_card(img, circle):
+                # Tan handwriting around a 2x2 window is not an assay card.
+                if circle is not None and (
+                    not _is_embedded_coin_in_card(img, circle)
+                    or _keep_circle_in_tan_flip(img, circle, card_rect)
+                ):
                     img = extract_coin_cutout(img.convert("RGBA"), *circle, square_canvas=True)
                 elif card_rect is not None and _rect_aspect(card_rect) >= 1.55:
                     # Vision often labels novelty foil bills as OTHER → client sends
@@ -3007,7 +3086,11 @@ def process_item_image(
                     )
             else:
                 circle = detect_circular_coin(img)
-                if circle is not None and (card_rect is None or not _is_embedded_coin_in_card(img, circle)):
+                if circle is not None and (
+                    card_rect is None
+                    or not _is_embedded_coin_in_card(img, circle)
+                    or _keep_circle_in_tan_flip(img, circle, card_rect)
+                ):
                     img = extract_coin_cutout(img.convert("RGBA"), *circle, square_canvas=True)
                 elif shape_hint in (None, "rect") and card_rect is not None:
                     ratio = _RECT_CORNER_RATIOS.get(shape_hint or "rect", 0.04)
@@ -4151,6 +4234,22 @@ def analyze_image_quality_and_forensics(
             metrics["sharpness"] = round(sharpness, 2)
             if sharpness < 8.0:
                 warnings.append("Image appears blurry or out of focus.")
+
+            # Glare or blur with no rim inside a square holder: keep the frame,
+            # and say the coin was not isolated. Wide cards are not this case.
+            if any(
+                "glare" in w.lower() or "blurry" in w.lower() or "overexposed" in w.lower()
+                for w in warnings
+            ):
+                holder = detect_card_rectangle(img)
+                if (
+                    holder is not None
+                    and _rect_is_near_square(holder)
+                    and detect_circular_coin(img) is None
+                ):
+                    warnings.append(
+                        "Coin was not isolated from the holder — retake so the rim is visible."
+                    )
 
             if mode == "upload":
                 # Check EXIF software/description markers

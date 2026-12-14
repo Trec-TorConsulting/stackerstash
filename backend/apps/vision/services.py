@@ -127,7 +127,7 @@ Strict rules:
 - For paper currency (including slabbed banknotes) or serialized bars, put the note/bar serial number in "serial_number" (separate from the slab "cert_number").
 - For Goldbacks (Aurum/Goldback Inc. 24K .9999 gold foil voluntary currency notes across Utah, Nevada, New Hampshire, Wyoming, South Dakota, Florida, Oklahoma, Arizona, Idaho, California, etc.), NEVER confuse fractional Goldbacks with troy-ounce bullion: 1/4 = 0.00025 ozt (1/4,000), 1/2 = 0.0005 ozt (1/2,000), 1 = 0.001 ozt (1/1,000), 2 = 0.002 ozt (1/500), 5 = 0.005 ozt (1/200), 10 = 0.01 ozt (1/100), 25 = 0.025 ozt (1/40), 50 = 0.05 ozt (1/20), 100 = 0.1 ozt (1/10). Set category="PAPER", metal_type="GOLD", purity=0.9999, weight_unit="OZ_T", and read the exact year and serial number printed on the note.
 - For micro / fractional precious-metal ROUNDS and tiny capsule pieces (Air-Tite / direct-fit capsules, "micro gold", novelty themes like 420/cannabis leaf, Liquid Bullion, Monarch Precious Metals, etc.): ALWAYS read stamped weight legends such as "1/500 OZT", "1/1000 oz", "1/2000 oz", "0.5g", "1g" before guessing. Set category="ROUND", weight_unit to match the stamp (OZ_T for troy fractions, G for gram stamps), purity from the stamp (.999 / .9999), and NEVER invent 1 oz bullion weight or leave weight_value=0 when a fractional legend is visible or strongly implied. Typical dens: 1/2000 ozt=0.0005, 1/1000 ozt=0.001, 1/500 ozt=0.002, 1/250 ozt=0.004, 1/10 g=0.1g, 0.5g, 1g. Put the stamped fraction into "denomination" (e.g. "1/500 ozt").
-- For pieces housed in a cardboard 2x2 coin flip / flipper (handwritten weight, .999 FS, maker initials on the flip, etc.): set category="FLIPPER" while STILL populating metal_type, weight_value, weight_unit, and purity from the flip notations and the piece itself. Do NOT force metal_type to NONE just because it is in a flip; Flipper is packaging, not a non-metal category.
+- For pieces housed in a cardboard 2x2 coin flip: the subject is the piece, not the holder. If a circulating denomination is visible (cent, nickel, dime, quarter, half dollar, or dollar), set category="COIN" and do NOT copy handwritten fineness or troy weight off the cardboard. Record the holder in notes (for example "Housed in a 2x2.") and keep the title as the coin. If the flip or the piece shows fineness and weight and there is no circulating denomination, populate metal_type, weight_value, weight_unit, and purity from those notations and set category="COIN" for a round or "BAR" for a bar.
 - For 2026 United States Semiquincentennial circulating coins: the Emerging Liberty dime shows Liberty with dual date "1776 ~ 2026" (or 1776-2026) and reverse eagle with "ONE DIME" / "LIBERTY OVER TYRANNY" / "UNITED STATES OF AMERICA". This is a clad circulating 10-cent coin (NOT micro gold/silver, NOT 1/1000 oz bullion). Set category="COIN", title like "2026 Emerging Liberty Dime", year="2026", denomination="10 Cents", series="Emerging Liberty", metal_type="NONE", weight_value=2.268, weight_unit="G", country="United States". Never invent .9999 fineness or fractional troy-oz weights for ONE DIME legends.
 - If the item is packaged in an Assay Card, Certificate of Authenticity (CoA) card, or Proof Set, treat the printed specifications on the card/CoA (Issuing Country, Year, Face Value, Metal, Fineness/Purity, Weight, Mintage, Serial Number) as authoritative over any design-name guess, and set "category" to "COIN" (or "BAR" if a bar) rather than "ROUND".
 - Put certified slab grades in "grade" ONLY if it is a third-party slab; put raw/unverified condition estimates in "estimated_grade".
@@ -206,6 +206,15 @@ def _looks_like_precious_metal_card(candidate: dict[str, Any]) -> bool:
     return False
 
 
+_CIRCULATING_CENT_FACE_RE = re.compile(r"\b(?:cents?|penny|lincoln|memorial)\b", re.I)
+_ILLEGIBLE_MINT_RE = re.compile(r"^(?:|\?+|illegible|unclear|unknown|n/?a|none|unreadable)$", re.I)
+_TYPE_VARIETY_RE = re.compile(r"\btype\s*[12]\b", re.I)
+_LINCOLN_MEMORIAL_COPPER = {
+    "gross_weight_grams": 3.11,
+    "diameter_mm": 19.05,
+    "composition": "95% Copper, 5% Tin/Zinc",
+}
+
 _COIN_CONTEXT_RE = re.compile(
     r"\b(?:cent|penny|nickel|dime|quarter|dollar|half\s*dollar|wheat|buffalo|jefferson|"
     r"roosevelt|lincoln|sacagawea|kennedy|washington|5\s*c(?:ents?)?|10\s*c|25\s*c|50\s*c)\b",
@@ -268,6 +277,86 @@ def _sanitize_identify_user_warning(warning: str | None, provider_errors: list[s
     return text
 
 
+def _face_blob(candidate: dict[str, Any]) -> str:
+    return " ".join(
+        str(candidate.get(k) or "") for k in ("title", "denomination", "series")
+    )
+
+
+def _is_circulating_cent_face(candidate: dict[str, Any], *, is_card: bool) -> bool:
+    if is_card:
+        return False
+    return bool(_CIRCULATING_CENT_FACE_RE.search(_face_blob(candidate)))
+
+
+def _mint_is_illegible(value: str) -> bool:
+    return bool(_ILLEGIBLE_MINT_RE.match(str(value or "").strip()))
+
+
+def _clear_circulating_cent_bullion(candidate: dict[str, Any], *, saw_flip: bool) -> None:
+    """A cent is not a flipper round. Drop invented precious-metal weight and a wrong 1979 dollar title."""
+    if str(candidate.get("metal_type") or "").upper() in {"GOLD", "SILVER", "COPPER"}:
+        candidate["metal_type"] = "NONE"
+    candidate["purity"] = 0.0
+    unit = str(candidate.get("weight_unit") or "").upper()
+    if unit in {"OZ_T", "OZ", "TROY", ""}:
+        candidate["weight_value"] = 0
+        candidate["weight_unit"] = "G"
+    candidate.pop("fractional_metal_key", None)
+
+    notes = str(candidate.get("notes") or "")
+    notes = re.sub(r"\.9999?\b", "", notes, flags=re.I)
+    notes = re.sub(r"\b\d+(?:\.\d+)?\s*(?:ozt|oz\.?\s*t|troy(?:\s+oz)?)\b", "", notes, flags=re.I)
+    if saw_flip or re.search(r"\b2\s*x\s*2\b|\bflips?\b", notes, re.I):
+        if not re.search(r"\b2\s*x\s*2\b", notes, re.I):
+            notes = f"{notes}\nHoused in a 2x2.".strip()
+    candidate["notes"] = re.sub(r"[ \t]{2,}", " ", notes).strip()
+
+    year = str(candidate.get("year") or "")
+    if year == "1979":
+        mint = str(candidate.get("mint_mark") or "")
+        illegible = _mint_is_illegible(mint)
+        if illegible:
+            candidate["mint_mark"] = ""
+            if _TYPE_VARIETY_RE.search(str(candidate.get("variety") or "")):
+                candidate["variety"] = ""
+            candidate["title"] = "1979 Lincoln Memorial Cent"
+        elif mint:
+            candidate["title"] = f"1979-{mint.strip().upper()} Lincoln Memorial Cent"
+        else:
+            candidate["title"] = "1979 Lincoln Memorial Cent"
+        candidate["series"] = "Lincoln Memorial Cent"
+        candidate["denomination"] = "1 Cent"
+        if not str(candidate.get("country") or "").strip():
+            candidate["country"] = "United States"
+
+
+def _apply_lincoln_memorial_copper_specs(candidate: dict[str, Any]) -> None:
+    """Fill 1959–1982 copper memorial specs. 1982 stays blank unless the match names the alloy."""
+    if not _is_circulating_cent_face(candidate, is_card=False):
+        return
+    try:
+        year = int(str(candidate.get("year") or ""))
+    except ValueError:
+        return
+    if year < 1959 or year > 1982:
+        return
+    blob = " ".join(
+        str(candidate.get(k) or "") for k in ("title", "series", "composition", "notes")
+    )
+    if year == 1982:
+        names_copper = bool(re.search(r"\b95\s*%|\bcopper\b", blob, re.I))
+        names_zinc = bool(re.search(r"\bzinc\b", blob, re.I))
+        if not names_copper or names_zinc:
+            return
+    candidate["gross_weight_grams"] = _LINCOLN_MEMORIAL_COPPER["gross_weight_grams"]
+    candidate["diameter_mm"] = _LINCOLN_MEMORIAL_COPPER["diameter_mm"]
+    candidate["composition"] = _LINCOLN_MEMORIAL_COPPER["composition"]
+    candidate["metal_type"] = "NONE"
+    candidate["purity"] = 0.0
+    candidate.pop("fractional_metal_key", None)
+
+
 def _normalize_candidate(raw: dict[str, Any], barcode_hint: str | None = None) -> dict[str, Any]:
     grading_service = str(raw.get("grading_service") or "NONE").upper()
     card_game = str(raw.get("card_game") or "").strip()
@@ -287,6 +376,9 @@ def _normalize_candidate(raw: dict[str, Any], barcode_hint: str | None = None) -
     year_norm, notes_norm = _normalize_year_value(str(raw.get("year") or ""), str(raw.get("notes") or ""))
 
     raw_category = str(raw.get("category") or "").upper()
+    saw_flip = raw_category == "FLIPPER" or bool(
+        re.search(r"\b2\s*x\s*2\b", f"{raw.get('notes') or ''} {raw.get('title') or ''}", re.I)
+    )
     # 2x2 flips are packaging — intake category is the coin inside.
     if raw_category == "FLIPPER":
         raw_category = "COIN"
@@ -379,6 +471,9 @@ def _normalize_candidate(raw: dict[str, Any], barcode_hint: str | None = None) -
         if float(candidate.get("purity") or 0) >= 0.5:
             candidate["purity"] = 0.0
 
+    if _is_circulating_cent_face(candidate, is_card=is_card):
+        _clear_circulating_cent_bullion(candidate, saw_flip=saw_flip)
+
     from apps.catalog.fractional_metal import normalize_fractional_metal_candidate
     from apps.catalog.goldback import normalize_goldback_candidate
     from apps.catalog.silverback import normalize_silverback_candidate
@@ -395,6 +490,8 @@ def _normalize_candidate(raw: dict[str, Any], barcode_hint: str | None = None) -
         candidate["weight_value"] = 0
         candidate["purity"] = 0.0
         candidate.pop("fractional_metal_key", None)
+    if not is_card:
+        _apply_lincoln_memorial_copper_specs(candidate)
     base_conf = float(candidate.get("ai_confidence") or 0.0)
     raw_fc = raw.get("field_confidences") if isinstance(raw.get("field_confidences"), dict) else {}
     field_confidences: dict[str, float] = {}

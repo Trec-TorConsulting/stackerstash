@@ -95,6 +95,40 @@ describe("detectSubjectInRgba", () => {
     expect(evaluateDetection(det)).toBeNull();
   });
 
+  it("crops a cent inside a square flip to the coin rim", () => {
+    const w = 200;
+    const h = 200;
+    const img = makeImage(w, h, [32, 30, 28], 0);
+    paintRect(img, w, 40, 40, 120, 120, [214, 196, 160]);
+    paintCircle(img, w, 100, 100, 22, [198, 140, 96]);
+
+    const det = detectSubjectInRgba(img, w, h)!;
+    expect(det).not.toBeNull();
+    expect(det.shape).toBe("coin");
+    expect(det.width * w).toBeLessThan(70);
+    expect(det.width * w).toBeGreaterThan(30);
+    expect(det.x * w + (det.width * w) / 2).toBeGreaterThan(85);
+    expect(det.x * w + (det.width * w) / 2).toBeLessThan(115);
+    expect(evaluateDetection(det)).toBeNull();
+    const crop = computeAutoCropRect(det, w, h);
+    expect(crop.width).toBeLessThan(90);
+    expect(crop.x).toBeGreaterThan(30);
+  });
+
+  it("keeps a wide card with a printed coin on the outer rectangle", () => {
+    const w = 256;
+    const h = 192;
+    const img = makeImage(w, h, [36, 34, 32], 0);
+    paintRect(img, w, 28, 56, 200, 80, [40, 70, 150]);
+    paintCircle(img, w, 128, 96, 18, [210, 180, 80]);
+
+    const det = detectSubjectInRgba(img, w, h)!;
+    expect(det).not.toBeNull();
+    expect(det.shape).toBe("rect");
+    expect(det.width * w).toBeGreaterThan(170);
+    expect(evaluateDetection(det)).toBeNull();
+  });
+
   it("finds a banknote-shaped rectangle on a light surface", () => {
     const w = 256;
     const h = 192;
