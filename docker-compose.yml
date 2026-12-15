@@ -88,6 +88,11 @@ services:
     build: ./frontend
     ports:
       - "127.0.0.1:8080:8080"
+    environment:
+      # Shared compose media volume; enable X-Accel only when backend also mounts this path.
+      MEDIA_IMG_ORIGINS: ${MEDIA_IMG_ORIGINS:-}
+    volumes:
+      - mediadata:/app/media:ro
     depends_on:
       backend:
         condition: service_healthy

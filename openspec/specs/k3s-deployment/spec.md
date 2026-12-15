@@ -25,7 +25,7 @@ The applied release SHALL be Helm release `stackerstash` in namespace `stackerst
 - **THEN** it still targets `traefik/traefik-gateway`, `registry.homelab.local`, and `redis.redis.svc`, and it is not applied
 
 ### Requirement: Images and registry
-The system SHALL build `backend` and `frontend` container images from Dockerfiles with pinned `@sha256:` base image digests and non-root runtime users (`nginxinc/nginx-unprivileged:1.27-alpine` on port `8080` for `frontend`), pull images by immutable `@sha256:` digest or `sha-<git_sha>` tag using `imagePullSecrets` in `deploy/chart/`, and reconcile `deploy/chart/` as the single authoritative Helm chart.
+The system SHALL build `backend` and `frontend` container images from Dockerfiles with pinned `@sha256:` base image digests and non-root runtime users (`nginxinc/nginx-unprivileged:1.27-alpine` on port `8080` for `frontend`). The live HomeLab chart SHALL pin bumped release tags in `values.yaml` (SemVer `$TAG`, `sha-<git_sha>`, or `@sha256:` digest) and upgrade with `--rollback-on-failure`. `deploy/chart/` SHALL stay a linted sketch and MUST NOT be installed over the live release.
 
 #### Scenario: Frontend container runs as non-root on unprivileged port
 - **WHEN** `frontend` is built from `frontend/Dockerfile` and deployed to Kubernetes
@@ -114,12 +114,16 @@ The system SHALL execute database migrations via a Helm `pre-upgrade,pre-install
 - **WHEN** the release is healthy
 - **THEN** `stackerstash-beat` is Ready and the five workloads (backend, worker, beat, frontend, Redis) are Running
 
-### Requirement: Production media is not publicly served yet
-The system SHALL replace synchronous `django.views.static.serve` media streaming in production with private S3/Cloudflare R2 object storage via `django-storages[s3]` (or Nginx `X-Accel-Redirect` for self-hosted PVC deployments) while preserving HMAC-signed URL authorization and `Workspace.media_key_version` revocation.
+### Requirement: Production media is served off the Gunicorn worker
+Production SHALL NOT stream media with `django.views.static.serve`. S3 mode SHALL authorize the signature and redirect to private object storage. X-Accel SHALL be used only when nginx has an internal `/_internal_media/` location and a shared read-only media mount (`MEDIA_ACCEL_VOLUME=true`). Otherwise production SHALL use object storage.
 
-#### Scenario: Media delivery does not block Gunicorn workers in production
-- **WHEN** an authenticated client fetches a signed `/media/s/...` image URL in production
-- **THEN** Django validates the HMAC signature and key version and delegates binary transfer to S3/R2 presigned redirect or Nginx `X-Accel-Redirect`
+#### Scenario: Object storage redirect does not occupy a worker for the bytes
+- **WHEN** `MEDIA_STORAGE_BACKEND=s3` and a client requests a valid signed `/media/s/...` path
+- **THEN** Django checks the signature and responds with a redirect to the object URL instead of reading the file into the response body
+
+#### Scenario: Shared-volume X-Accel stays internal
+- **WHEN** `USE_X_ACCEL_REDIRECT=true` and nginx has the media mount
+- **THEN** `location /_internal_media/` is marked `internal` and an unsigned request for that location is not served from the public server
 
 #### Scenario: Debug stays off in production
 - **WHEN** the cluster Secret sets `DJANGO_DEBUG=false`

@@ -337,6 +337,9 @@ BILLING_ENFORCE_TIERS = os.getenv("BILLING_ENFORCE_TIERS", "true").lower() in {
     "true",
     "yes",
 }
+# Server-only platform Gemini for vaults with no vision BYOK. Never return or log this key.
+PLATFORM_GEMINI_API_KEY = os.getenv("PLATFORM_GEMINI_API_KEY", "").strip()
+PLATFORM_GEMINI_MODEL = os.getenv("PLATFORM_GEMINI_MODEL", "").strip()
 # Omnichannel listing syndication: platform-level OAuth app credentials (eBay falls back to the vault's
 # EBAY_CLIENT_ID/EBAY_CLIENT_SECRET provider credentials when these are unset).
 EBAY_OAUTH_ENV = os.getenv("EBAY_OAUTH_ENV", "production").strip().lower()
@@ -370,7 +373,7 @@ STRIPE_PRICE_DEDICATED_ANNUAL = os.getenv("STRIPE_PRICE_DEDICATED_ANNUAL", "").s
 # Native IAP verification (StoreKit / Play Billing). Required when BILLING_ENFORCE_TIERS=true.
 APPLE_SHARED_SECRET = os.getenv("APPLE_SHARED_SECRET", "").strip()
 APPLE_BUNDLE_ID = os.getenv("APPLE_BUNDLE_ID", "com.stackerstash.mobile").strip()
-GOOGLE_PLAY_PACKAGE_NAME = os.getenv("GOOGLE_PLAY_PACKAGE_NAME", "com.stackerstash.app").strip()
+GOOGLE_PLAY_PACKAGE_NAME = os.getenv("GOOGLE_PLAY_PACKAGE_NAME", "com.stackerstash.mobile").strip()
 GOOGLE_PLAY_SERVICE_ACCOUNT_JSON = os.getenv("GOOGLE_PLAY_SERVICE_ACCOUNT_JSON", "").strip()
 
 # Dealer Buy Desk: seller-ID photos/signatures are auto-purged this many days after the police hold ends.
@@ -524,6 +527,9 @@ if SENTRY_DSN and "pytest" not in sys.modules:  # pragma: no cover
 
 MEDIA_STORAGE_BACKEND = os.getenv("MEDIA_STORAGE_BACKEND", "local").strip().lower()
 USE_X_ACCEL_REDIRECT = os.getenv("USE_X_ACCEL_REDIRECT", "false").lower() in {"1", "true", "yes"}
+# Explicit operator acknowledgement that nginx and the backend share the media mount.
+MEDIA_ACCEL_VOLUME = os.getenv("MEDIA_ACCEL_VOLUME", "false").lower() in {"1", "true", "yes"}
+MEDIA_IMG_ORIGINS = os.getenv("MEDIA_IMG_ORIGINS", "").strip()
 if MEDIA_STORAGE_BACKEND == "s3":
     STORAGES = {
         "default": {
@@ -543,6 +549,21 @@ if MEDIA_STORAGE_BACKEND == "s3":
             "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
         },
     }
+
+if not DEBUG and MEDIA_STORAGE_BACKEND != "s3":
+    # Production must not stream media bytes from Gunicorn via django.views.static.serve.
+    # Allowed: S3 redirect, or X-Accel / local serve only when MEDIA_ACCEL_VOLUME=true.
+    if USE_X_ACCEL_REDIRECT and not MEDIA_ACCEL_VOLUME:
+        raise RuntimeError(
+            "USE_X_ACCEL_REDIRECT requires MEDIA_ACCEL_VOLUME=true so nginx can read the "
+            "same media mount the backend writes. Otherwise set MEDIA_STORAGE_BACKEND=s3."
+        )
+    if not USE_X_ACCEL_REDIRECT and not MEDIA_ACCEL_VOLUME:
+        raise RuntimeError(
+            "Production media must not be streamed by django.views.static.serve. "
+            "Set MEDIA_STORAGE_BACKEND=s3, or enable USE_X_ACCEL_REDIRECT with "
+            "MEDIA_ACCEL_VOLUME=true on a shared media mount."
+        )
 
 GOOGLE_OAUTH_CLIENT_IDS = [
     c.strip() for c in os.getenv("GOOGLE_OAUTH_CLIENT_IDS", "").split(",") if c.strip()

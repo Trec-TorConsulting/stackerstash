@@ -49,7 +49,17 @@ kubectl rollout restart deployment/stackerstash-backend deployment/stackerstash-
 ### Local / CI
 Leave `RESEND_API_KEY` empty. Sends are skipped (info log in DEBUG).
 
-## 5. Incident & Probe Triage
+## 5. Production Media Delivery (S3 vs shared volume)
+
+Production MUST NOT stream media bytes from Gunicorn via `django.views.static.serve`.
+
+**Preferred (split pods / Kubernetes):** set `MEDIA_STORAGE_BACKEND=s3` with `AWS_STORAGE_BUCKET_NAME`, `AWS_S3_ENDPOINT_URL`, `AWS_ACCESS_KEY_ID`, and `AWS_SECRET_ACCESS_KEY`. Signed `/media/s/...` requests redirect to a private object URL. Roll the frontend with matching `MEDIA_IMG_ORIGINS` (space-separated origins) in the same deploy so document CSP `img-src` allows the bucket host.
+
+**Self-hosted shared volume:** mount the same media directory on backend and frontend nginx, set `USE_X_ACCEL_REDIRECT=true` and `MEDIA_ACCEL_VOLUME=true`. Nginx serves files only through the internal `/_internal_media/` location after Django validates the HMAC signature.
+
+Local DEBUG remains exempt. `manage.py` / container startup fails when `DJANGO_DEBUG=false` and neither S3 nor the shared-volume pair is configured.
+
+## 6. Incident & Probe Triage
 - **Liveness (`/healthz`):** Process health; restarts pod on failure.
 - **Readiness (`/readyz`):** Verifies PostgreSQL `SELECT 1` and Redis `PING` (returns generic `{"status": "error", "detail": "service unavailable"}` when `DJANGO_DEBUG=false`).
 - **Metrics (`/metrics`):** Internal-only Prometheus exposition endpoint (not exposed via public `HTTPRoute`).

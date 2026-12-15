@@ -149,6 +149,12 @@ class BillingStatusOut(Schema):
     can_start_native_iap: bool = True
     manage_hint: str = ""
     dedicated_instance: DedicatedInstanceOut | None = None
+    platform_vision_configured: bool = False
+    platform_vision_enforced: bool = False
+    platform_vision_limit: int | None = None
+    platform_vision_used: int | None = None
+    platform_vision_remaining: int | None = None
+    platform_vision_reset_at: datetime | None = None
 
 
 class CheckoutIn(Schema):
@@ -383,9 +389,12 @@ def list_plans(request):
 
 @billing_router.get("/status", response=BillingStatusOut, auth=WorkspaceAuth())
 def billing_status(request):
+    from apps.accounts.platform_vision import platform_vision_status_for_owner
+
     ent = get_user_entitlement_status(request.user)
     sub = get_or_create_subscription(request.user)
     rail = _rail_flags_for_subscription(sub)
+    vision = platform_vision_status_for_owner(request.user)
     return BillingStatusOut(
         tier=ent["tier"],
         plan_name=ent["plan"]["name"],
@@ -407,6 +416,12 @@ def billing_status(request):
         can_start_native_iap=rail["can_start_native_iap"],
         manage_hint=rail["manage_hint"],
         dedicated_instance=_serialize_dedicated_instance(ent["dedicated_instance"]),
+        platform_vision_configured=vision["platform_vision_configured"],
+        platform_vision_enforced=vision["platform_vision_enforced"],
+        platform_vision_limit=vision["platform_vision_limit"],
+        platform_vision_used=vision["platform_vision_used"],
+        platform_vision_remaining=vision["platform_vision_remaining"],
+        platform_vision_reset_at=vision["platform_vision_reset_at"],
     )
 
 
@@ -763,10 +778,34 @@ class IAPVerifyIn(Schema):
     product_id: str
     transaction_id: str
     receipt_data: str = ""
+    package_name: str = ""
+    bundle_id: str = ""
 
 
 def _iap_enforce() -> bool:
     return bool(getattr(settings, "BILLING_ENFORCE_TIERS", False))
+
+
+def _expected_google_package() -> str:
+    return (getattr(settings, "GOOGLE_PLAY_PACKAGE_NAME", "") or "com.stackerstash.mobile").strip()
+
+
+def _expected_apple_bundle() -> str:
+    return (getattr(settings, "APPLE_BUNDLE_ID", "") or "com.stackerstash.mobile").strip()
+
+
+def _assert_iap_app_id(platform: str, package_name: str = "", bundle_id: str = "") -> None:
+    """Reject IAP payloads whose Android package or iOS bundle does not match configured ids."""
+    if platform == "android":
+        expected = _expected_google_package()
+        got = (package_name or "").strip()
+        if got and got != expected:
+            raise HttpError(400, f"Google Play package_name does not match {expected}.")
+    elif platform == "ios":
+        expected = _expected_apple_bundle()
+        got = (bundle_id or "").strip()
+        if got and got != expected:
+            raise HttpError(400, f"Apple bundle_id does not match {expected}.")
 
 
 def _verify_apple_receipt(receipt_data: str, transaction_id: str) -> bool:
@@ -826,6 +865,11 @@ def verify_mobile_iap(request, payload: IAPVerifyIn):
     if not tx_id:
         raise HttpError(400, "transaction_id is required.")
 
+    _assert_iap_app_id(
+        platform,
+        package_name=payload.package_name,
+        bundle_id=payload.bundle_id,
+    )
     try:
         verified = (
             _verify_apple_receipt(payload.receipt_data, tx_id)
@@ -1108,6 +1152,11 @@ def google_play_rtdn(request):
         raise HttpError(400, "Invalid Pub/Sub message data encoding.") from exc
     if not isinstance(notice, dict):
         raise HttpError(400, "RTDN payload must be a JSON object.")
+
+    package_name = str(notice.get("packageName") or "").strip()
+    expected_package = _expected_google_package()
+    if package_name and package_name != expected_package:
+        raise HttpError(400, f"Google Play packageName does not match {expected_package}.")
 
     if not message_id:
         import hashlib

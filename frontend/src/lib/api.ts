@@ -98,6 +98,7 @@ export class ApiError extends Error {
   limit?: number | null;
   current_tier?: string;
   required_tier?: string;
+  reset_at?: string;
 
   constructor(
     message: string,
@@ -109,6 +110,7 @@ export class ApiError extends Error {
       limit?: number | null;
       current_tier?: string;
       required_tier?: string;
+      reset_at?: string;
     }
   ) {
     super(message);
@@ -120,14 +122,21 @@ export class ApiError extends Error {
     this.limit = opts.limit;
     this.current_tier = opts.current_tier;
     this.required_tier = opts.required_tier;
+    this.reset_at = opts.reset_at;
   }
 }
 
 export function isPlanLimitError(err: unknown): err is ApiError {
   return (
     err instanceof ApiError &&
-    (err.status === 402 || err.code === "PLAN_LIMIT_REACHED")
+    (err.status === 402 ||
+      err.code === "PLAN_LIMIT_REACHED" ||
+      err.code === "PLATFORM_VISION_QUOTA")
   );
+}
+
+export function isPlatformVisionQuotaError(err: unknown): err is ApiError {
+  return err instanceof ApiError && err.code === "PLATFORM_VISION_QUOTA";
 }
 
 export interface PlanSummary {
@@ -192,6 +201,12 @@ export interface BillingStatus {
   can_start_native_iap?: boolean;
   manage_hint?: string;
   dedicated_instance?: DedicatedInstanceInfo | null;
+  platform_vision_configured?: boolean;
+  platform_vision_enforced?: boolean;
+  platform_vision_limit?: number | null;
+  platform_vision_used?: number | null;
+  platform_vision_remaining?: number | null;
+  platform_vision_reset_at?: string | null;
 }
 
 export interface AdminDedicatedInstanceRecord extends DedicatedInstanceInfo {
@@ -1228,6 +1243,7 @@ async function _authorizedFetch(
     let limit: number | null | undefined;
     let current_tier: string | undefined;
     let required_tier: string | undefined;
+    let reset_at: string | undefined;
     try {
       const err = await resp.json();
       detail = err.detail || err.message || detail;
@@ -1237,6 +1253,7 @@ async function _authorizedFetch(
       limit = err.limit;
       current_tier = err.current_tier;
       required_tier = err.required_tier;
+      reset_at = err.reset_at;
     } catch {
       // ignore non-json
     }
@@ -1287,6 +1304,7 @@ async function _authorizedFetch(
       limit,
       current_tier,
       required_tier,
+      reset_at,
     });
   }
   return resp;

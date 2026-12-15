@@ -1536,6 +1536,66 @@ def _parsed_from_cert_lookup(hints: dict[str, Any], lookup: dict[str, Any]) -> d
     return parsed
 
 
+def _identify_with_platform_gemini(
+    *,
+    workspace: Workspace,
+    images: list[tuple[bytes, str]],
+    compact_vision_images: list[tuple[bytes, str]],
+    prompt: str,
+    barcode_hint: str | None,
+    intake_mode: str,
+    deadline: float,
+    provider_errors: list[str],
+) -> dict[str, Any] | None:
+    """Metered server-key Gemini when the vault has no vision BYOK credential."""
+    from apps.accounts.platform_vision import (
+        PlatformVisionQuotaExceeded,
+        platform_gemini_api_key,
+        platform_gemini_model,
+        refund_platform_vision_unit,
+        reserve_platform_vision_unit,
+    )
+
+    api_key = platform_gemini_api_key()
+    if not api_key:
+        return None
+    remaining = deadline - time.monotonic()
+    if remaining < 5.0:
+        provider_errors.append("Platform Gemini: Skipped (request time budget exhausted)")
+        return None
+
+    owner = workspace.owner
+    reserved = False
+    try:
+        reserved = reserve_platform_vision_unit(owner)
+    except PlatformVisionQuotaExceeded:
+        raise
+    try:
+        res = _call_gemini_vision(
+            compact_vision_images,
+            api_key,
+            prompt,
+            timeout=min(25.0, max(5.0, remaining)),
+            models=(platform_gemini_model(),),
+        )
+        # Do not log api_key. Provider name only.
+        logger.info(
+            "platform_gemini identify user_id=%s workspace_id=%s",
+            owner.id,
+            workspace.id,
+        )
+        return _record_vision_success(
+            workspace, "PLATFORM_GEMINI", res, images, barcode_hint, intake_mode
+        )
+    except Exception as exc:
+        if reserved:
+            refund_platform_vision_unit(owner)
+        err_msg = _sanitize_error_message(str(exc))
+        logger.warning("Platform Gemini vision failed: %s", err_msg)
+        provider_errors.append(f"Platform Gemini: {err_msg}")
+        return None
+
+
 def _try_live_cert_identification(
     *,
     workspace: Workspace,
@@ -1827,6 +1887,23 @@ def identify_images(
     if ocr_text and ocr_text.strip():
         prompt += f"\nLocal OCR text extracted from the image(s) (verify visually, may be partial):\n{ocr_text.strip()[:600]}\n"
     compact_vision_images = _build_vision_composite(vision_images, max_side=1280)
+
+    has_byok = bool(
+        gemini_key or openai_key or anthropic_key or groq_key or openrouter_key or ollama_url
+    )
+    if not has_byok:
+        platform_hit = _identify_with_platform_gemini(
+            workspace=workspace,
+            images=images,
+            compact_vision_images=compact_vision_images,
+            prompt=prompt,
+            barcode_hint=barcode_hint,
+            intake_mode=intake_mode,
+            deadline=deadline,
+            provider_errors=provider_errors,
+        )
+        if platform_hit is not None:
+            return platform_hit
 
     if gemini_key:
         if _is_gemini_in_cooldown(workspace):
@@ -2323,6 +2400,14 @@ def estimate_item_value_with_ai(
     include_photos: bool = True,
 ) -> tuple[Decimal | None, dict[str, Any]]:
     """Multimodal AI appraisal using item photos (when present), optional search grounding, and raw grade estimation."""
+    from apps.accounts.platform_vision import (
+        platform_gemini_api_key,
+        platform_gemini_model,
+        refund_platform_vision_unit,
+        reserve_platform_vision_unit,
+        PlatformVisionQuotaExceeded,
+    )
+
     gemini_key = _get_secret(workspace, ProviderCredential.Provider.GEMINI)
     openai_key = _get_secret(workspace, ProviderCredential.Provider.OPENAI_API_KEY)
     anthropic_key = _get_secret(workspace, ProviderCredential.Provider.ANTHROPIC_API_KEY)
@@ -2330,7 +2415,11 @@ def estimate_item_value_with_ai(
     openrouter_key = _get_secret(workspace, ProviderCredential.Provider.OPENROUTER_API_KEY)
     ollama_url = _get_secret(workspace, ProviderCredential.Provider.OLLAMA_URL)
     ollama_model = _get_secret(workspace, ProviderCredential.Provider.OLLAMA_MODEL) or "qwen2.5vl:7b"
-    if not gemini_key and not openai_key and not anthropic_key and not groq_key and not openrouter_key and not ollama_url:
+    has_byok = bool(
+        gemini_key or openai_key or anthropic_key or groq_key or openrouter_key or ollama_url
+    )
+    platform_key = platform_gemini_api_key() if not has_byok else ""
+    if not has_byok and not platform_key:
         return None, {}
 
     encoded_photos = (
@@ -2396,6 +2485,75 @@ def estimate_item_value_with_ai(
 
     deadline = time.monotonic() + 40.0
     gemini_quota_hit = False
+
+    if platform_key:
+        from apps.vision.prompt_prefix import split_instruction_prefix
+
+        system_text, user_text = split_instruction_prefix(prompt)
+        parts: list[dict[str, Any]] = [{"text": user_text}]
+        for mime, b64 in encoded_photos:
+            parts.append({"inlineData": {"mimeType": mime, "data": b64}})
+        model_name = platform_gemini_model()
+        url = (
+            "https://generativelanguage.googleapis.com/v1beta/models/"
+            f"{model_name}:generateContent"
+        )
+        owner = workspace.owner
+        reserved = False
+        try:
+            reserved = reserve_platform_vision_unit(owner)
+        except PlatformVisionQuotaExceeded:
+            raise
+        try:
+            remaining = deadline - time.monotonic()
+            if remaining < 4.0:
+                raise RuntimeError("Platform Gemini appraisal budget exhausted")
+            payload_body: dict[str, Any] = {
+                "contents": [{"parts": parts}],
+                "generationConfig": {
+                    "responseMimeType": "application/json",
+                    "temperature": 0.1,
+                    "maxOutputTokens": 768,
+                    "thinkingConfig": {"thinkingBudget": 0},
+                },
+            }
+            if system_text:
+                payload_body["systemInstruction"] = {"parts": [{"text": system_text}]}
+            with httpx.Client(timeout=min(25.0, remaining)) as client:
+                resp = client.post(
+                    url, json=payload_body, headers={"x-goog-api-key": platform_key}
+                )
+                resp.raise_for_status()
+                data = resp.json()
+            text_out = _extract_gemini_text(data)
+            parsed = _extract_json_block(text_out)
+            val, normalized = _normalize_ai_appraisal(
+                parsed,
+                photo_inspected,
+                is_raw_gradeable=is_raw_gradeable,
+                grounded_sources=[],
+                raw_text=text_out,
+            )
+            if val is not None:
+                normalized["ai_provider"] = "PLATFORM_GEMINI"
+                logger.info(
+                    "platform_gemini appraisal user_id=%s workspace_id=%s",
+                    owner.id,
+                    workspace.id,
+                )
+                return val, normalized
+            raise RuntimeError("Platform Gemini appraisal returned no usable value")
+        except PlatformVisionQuotaExceeded:
+            raise
+        except Exception as exc:
+            if reserved:
+                refund_platform_vision_unit(owner)
+            logger.warning(
+                "Platform Gemini AI appraisal failed: %s",
+                _sanitize_error_message(str(exc)),
+            )
+            return None, {}
+
     if gemini_key:
         if _is_gemini_in_cooldown(workspace):
             gemini_quota_hit = True

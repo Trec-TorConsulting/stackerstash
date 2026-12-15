@@ -1034,6 +1034,33 @@ def has_dealer_suite(user: User) -> bool:
     return (not ent["enforce_tiers"]) or tier_includes(ent["tier"], PlanTier.DEALER_PRO)
 
 
+class PlatformVisionUsage(models.Model):
+    """UTC-month ledger of platform Gemini vision units consumed by an account owner.
+
+    Editors spend the vault owner's row. ``used`` is incremented under
+    ``select_for_update`` immediately before a platform HTTP call and decremented
+    on provider failure so at most one unit can leak if a worker crashes mid-call.
+    """
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="platform_vision_usage")
+    period = models.CharField(max_length=7, db_index=True, help_text="UTC calendar month YYYY-MM")
+    used = models.PositiveIntegerField(default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["user", "period"], name="uniq_platform_vision_user_period"),
+        ]
+        indexes = [
+            models.Index(fields=["user", "-period"], name="plat_vis_user_period_idx"),
+        ]
+
+    def __str__(self) -> str:
+        return f"PlatformVisionUsage({self.user_id}, {self.period}, used={self.used})"
+
+
 class ProductFeedback(models.Model):
     """Signed-in collector feedback note stored for operators (no secrets or tokens)."""
 

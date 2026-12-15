@@ -1016,7 +1016,7 @@ describe("VerificationLabPage and panel", () => {
 
   it("covers BLE scale, XRF logging, and microphone errors", async () => {
     vi.spyOn(verificationApiMod.verificationApi, "list").mockResolvedValue([]);
-    vi.spyOn(verificationApiMod.verificationApi, "create").mockResolvedValue({
+    const createSpy = vi.spyOn(verificationApiMod.verificationApi, "create").mockResolvedValue({
       id: "v2",
       item_id: "i1",
       method: "XRF",
@@ -1032,9 +1032,10 @@ describe("VerificationLabPage and panel", () => {
       evidence_photo_id: null,
       created_at: "2026-01-01T00:00:00Z",
     });
+    const denied = new DOMException("Permission denied", "NotAllowedError");
     vi.stubGlobal("navigator", {
       userAgent: navigator.userAgent,
-      mediaDevices: { getUserMedia: vi.fn().mockRejectedValue(new Error("mic denied")) },
+      mediaDevices: { getUserMedia: vi.fn().mockRejectedValue(denied) },
     });
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     render(
@@ -1044,10 +1045,15 @@ describe("VerificationLabPage and panel", () => {
         </ToastProvider>
       </QueryClientProvider>,
     );
+    expect(screen.getByRole("button", { name: /Acoustic ping/i })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /BLE unsupported/i }));
     expect(await screen.findByText(/not supported/i)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /Acoustic ping/i }));
-    expect(await screen.findByText(/mic denied/i)).toBeInTheDocument();
+    expect(await screen.findByText(/Permission denied/i)).toBeInTheDocument();
+    expect(createSpy).not.toHaveBeenCalledWith(
+      expect.anything(),
+      expect.objectContaining({ method: "ACOUSTIC_PING", passed: true }),
+    );
     fireEvent.change(screen.getByPlaceholderText("XRF composition notes"), { target: { value: "Cu trace" } });
     fireEvent.click(screen.getByRole("button", { name: "Save hardware / SG log" }));
     expect(await screen.findByText(/Verification logged/i)).toBeInTheDocument();
