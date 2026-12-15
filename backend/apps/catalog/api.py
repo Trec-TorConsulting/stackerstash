@@ -1905,53 +1905,77 @@ def upload_item_photo(
         except Exception as exc:
             raise HttpError(400, f"Invalid or unsupported image file: {exc}") from exc
 
-        slab_label = _FACE_TO_SLAB_LABEL[label]
-        photo: ItemPhoto | None = None
+        # When dual extract drops the holder (or returns nothing), recover a rectangular
+        # slab cutout instead of leaving a circular porthole of the plastic holder.
+        if slab_res is None:
+            try:
+                recovered = process_item_image(
+                    raw_bytes,
+                    clean_cutout=True,
+                    enhance=True,
+                    shape_hint="slab",
+                    auto_crop=True,
+                )
+                rw, rh = recovered[1], recovered[2]
+                # Accept portrait (or square-ish) holder recovery; drop coin if it engulfs it.
+                if rh >= int(rw * 1.05) or coin_res is None:
+                    slab_res = recovered
+                    if coin_res is not None:
+                        _cb, cw, ch, _ce = coin_res
+                        if max(cw, ch) >= 0.72 * min(rw, rh):
+                            coin_res = None
+            except Exception:
+                logger.debug("Graded-slab rectangular recovery failed", exc_info=True)
 
-        # Prefer the full-holder companion as the vault hero. Window coin cutouts are often
-        # glare-cropped and too small (see NGC arcade-token / ancient-slab scans).
-        prefer_slab_primary = slab_res is not None
+        if coin_res is not None or slab_res is not None:
+            slab_label = _FACE_TO_SLAB_LABEL[label]
+            photo: ItemPhoto | None = None
 
-        if coin_res is not None:
-            coin_bytes, cw, ch, cext = coin_res
-            photo = _upsert_item_photo(
-                item=item,
-                workspace=request.workspace,
-                label=label,
-                processed_bytes=coin_bytes,
-                width=cw,
-                height=ch,
-                ext=cext,
-                is_primary=bool(
-                    make_primary
-                    and label == ItemPhoto.Label.OBVERSE
-                    and not prefer_slab_primary
-                ),
-            )
+            # Prefer the full-holder companion as the vault hero. Window coin cutouts are often
+            # glare-cropped and too small (see NGC arcade-token / ancient-slab scans).
+            prefer_slab_primary = slab_res is not None
 
-        slab_photo: ItemPhoto | None = None
-        if slab_res is not None:
-            slab_bytes, sw, sh, sext = slab_res
-            slab_photo = _upsert_item_photo(
-                item=item,
-                workspace=request.workspace,
-                label=slab_label,
-                processed_bytes=slab_bytes,
-                width=sw,
-                height=sh,
-                ext=sext,
-                is_primary=bool(make_primary and prefer_slab_primary),
-            )
+            if coin_res is not None:
+                coin_bytes, cw, ch, cext = coin_res
+                photo = _upsert_item_photo(
+                    item=item,
+                    workspace=request.workspace,
+                    label=label,
+                    processed_bytes=coin_bytes,
+                    width=cw,
+                    height=ch,
+                    ext=cext,
+                    is_primary=bool(
+                        make_primary
+                        and label == ItemPhoto.Label.OBVERSE
+                        and not prefer_slab_primary
+                    ),
+                )
+
+            slab_photo: ItemPhoto | None = None
+            if slab_res is not None:
+                slab_bytes, sw, sh, sext = slab_res
+                slab_photo = _upsert_item_photo(
+                    item=item,
+                    workspace=request.workspace,
+                    label=slab_label,
+                    processed_bytes=slab_bytes,
+                    width=sw,
+                    height=sh,
+                    ext=sext,
+                    is_primary=bool(make_primary and prefer_slab_primary),
+                )
+                if photo is None:
+                    photo = slab_photo
+                make_primary = False
+            elif photo is not None:
+                make_primary = False
+
             if photo is None:
-                photo = slab_photo
-            make_primary = False
-        elif photo is not None:
-            make_primary = False
-
-        if photo is None:
-            raise HttpError(400, "Could not extract coin or slab cutout from the uploaded photo.")
-        # Prefer returning the vault hero when dual-extract succeeded.
-        return Status(201, _photo_to_out(slab_photo if (prefer_slab_primary and slab_photo) else photo))
+                raise HttpError(400, "Could not extract coin or slab cutout from the uploaded photo.")
+            # Prefer returning the vault hero when dual-extract succeeded.
+            return Status(201, _photo_to_out(slab_photo if (prefer_slab_primary and slab_photo) else photo))
+        # else: fall through to rectangular slab processing below
 
     try:
         server_shape_hint = _item_shape_hint(item, label)

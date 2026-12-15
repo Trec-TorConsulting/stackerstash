@@ -4039,6 +4039,61 @@ def _coinsnap_coin_from_holder(slab_rgba: Image.Image, *, enhance: bool) -> Imag
     return coin
 
 
+def _circle_engulfs_holder(
+    circle: tuple[int, int, int] | tuple[float, float, float] | None,
+    holder_rgba: Image.Image | None,
+    *,
+    diameter_frac: float = 0.78,
+) -> bool:
+    """True when a detected circle is a porthole over the whole holder (label + body)."""
+    if circle is None or holder_rgba is None:
+        return False
+    _cx, _cy, r = circle
+    short = min(holder_rgba.size)
+    if short < 16 or r <= 0:
+        return False
+    # Window coins are ~0.16–0.36 of holder width; portholes often exceed ~0.4 radius.
+    return (2.0 * float(r)) >= diameter_frac * float(short)
+
+
+def _coin_cutout_engulfs_holder(coin_img: Image.Image, holder_rgba: Image.Image | None) -> bool:
+    """True when an already-extracted square coin canvas is nearly as large as the holder."""
+    if holder_rgba is None:
+        return False
+    coin_side = max(coin_img.size)
+    short = min(holder_rgba.size)
+    if short < 16 or coin_side <= 0:
+        return False
+    return coin_side >= 0.72 * float(short)
+
+
+def _plausible_slab_holder(
+    slab_rgba: Image.Image,
+    *,
+    slab_clean: bool,
+    slab_tall: bool,
+) -> bool:
+    """Grading-holder silhouette worth keeping as SLAB_FRONT/BACK.
+
+    Accepts landscape crops of tall holders (label beside coin) as long as the
+    long/short aspect looks like a slab; square GrabCut mats around loose coins
+    are rejected.
+    """
+    w, h = slab_rgba.size
+    if h < 32 or w < 32:
+        return False
+    long_side, short_side = max(w, h), min(w, h)
+    if long_side < int(short_side * 1.08):
+        return False
+    arr = np.array(slab_rgba.convert("RGBA"))
+    opaque = float((arr[:, :, 3] > 200).mean())
+    if opaque < 0.12 or opaque > 0.985:
+        return False
+    # Prefer clean or elongated silhouettes (tall in either orientation).
+    elongated = long_side >= int(short_side * 1.15)
+    return bool(slab_clean or slab_tall or elongated)
+
+
 def extract_coin_and_slab_images(
     raw_bytes: bytes,
     *,
@@ -4054,6 +4109,8 @@ def extract_coin_and_slab_images(
     - Full holder: perspective-deskewed rectangular cutout with transparent outside.
     - Inner coin: circular cutout on a square canvas (full rim, no gasket).
     - Raw coins (no holder): circular cutout only → ``(coin, None)``.
+    - Never returns a circular porthole of the full holder as the coin layer when a
+      rectangular holder silhouette is present.
     """
     with Image.open(io.BytesIO(raw_bytes)) as opened:
         img = ImageOps.exif_transpose(opened)
@@ -4064,6 +4121,9 @@ def extract_coin_and_slab_images(
     slab_clean = _cutout_has_clean_transparent_margin(slab_rgba)
     slab_tall = slab_rgba.size[1] >= int(slab_rgba.size[0] * 1.15)
     slab_ok = slab_clean and slab_tall
+    holder_plausible = _plausible_slab_holder(
+        slab_rgba, slab_clean=slab_clean, slab_tall=slab_tall
+    )
 
     # Detect the coin BEFORE slab upright — rotating the holder can move the coin
     # out of the lower-half search band used by detect_coin_in_slab.
@@ -4075,18 +4135,47 @@ def extract_coin_and_slab_images(
     if slab_ok or slab_tall or slab_clean:
         coin_img = _coinsnap_coin_from_holder(slab_rgba, enhance=False)
         found_in_holder = coin_img is not None
+        if coin_img is not None and _coin_cutout_engulfs_holder(coin_img, slab_rgba):
+            coin_img = None
+            found_in_holder = False
 
     if coin_img is None:
-        # Always fall back to a raw circular detect — needed when GrabCut invents a
-        # tall "holder" around a loose coin (proof rounds on dark mats).
+        # Fall back to raw circular detect for loose coins on mats. Reject disks that
+        # engulf a plausible rectangular holder (Guam-style circular slab porthole).
         raw_circle = detect_circular_coin(img.convert("RGB"))
-        if raw_circle is not None:
-            coin_img = extract_coin_cutout(img.convert("RGBA"), *raw_circle, square_canvas=True)
+        if raw_circle is not None and not (
+            holder_plausible and _circle_engulfs_holder(raw_circle, slab_rgba)
+        ):
+            # Also reject when the circle is huge vs the full frame on a tall holder.
+            _cx, _cy, r = raw_circle
+            frame_short = min(img.size)
+            if not (holder_plausible and (2.0 * float(r)) >= 0.70 * float(frame_short)):
+                coin_img = extract_coin_cutout(
+                    img.convert("RGBA"), *raw_circle, square_canvas=True
+                )
+                if coin_img is not None and holder_plausible and _coin_cutout_engulfs_holder(
+                    coin_img, slab_rgba
+                ):
+                    coin_img = None
 
     try:
         slab_rgba = ensure_content_upright(slab_rgba, shape_hint="slab")
     except Exception:
         logger.debug("Slab upright failed", exc_info=True)
+
+    # Re-evaluate after upright so landscape captures of tall holders still keep.
+    slab_tall = slab_rgba.size[1] >= int(slab_rgba.size[0] * 1.15)
+    slab_clean = _cutout_has_clean_transparent_margin(slab_rgba)
+    slab_ok = slab_clean and slab_tall
+    holder_plausible = _plausible_slab_holder(
+        slab_rgba, slab_clean=slab_clean, slab_tall=slab_tall
+    )
+
+    def _encode_slab() -> tuple[bytes, int, int, str]:
+        out = slab_rgba
+        if enhance:
+            out = _enhance_detail(out)
+        return _encode_processed_image(out, force_png=True)
 
     if coin_img is not None:
         try:
@@ -4097,21 +4186,20 @@ def extract_coin_and_slab_images(
             coin_img = _enhance_detail(coin_img)
         coin_encoded = _encode_processed_image(coin_img, force_png=True)
         keep_slab = False
-        if slab_ok and found_in_holder:
+        if found_in_holder and (slab_ok or holder_plausible):
             keep_slab = True
         elif slab_ok and not found_in_holder:
             # Raw coin + incidental tall cutout: only keep slab when it's a real holder.
             keep_slab = slab_rgba.size[1] >= max(coin_img.size) * 2.2
+        elif holder_plausible and not found_in_holder:
+            # Partial isolation still beats dropping the holder for a graded slab path.
+            keep_slab = max(slab_rgba.size) >= max(coin_img.size) * 1.6
         if keep_slab:
-            if enhance:
-                slab_rgba = _enhance_detail(slab_rgba)
-            return coin_encoded, _encode_processed_image(slab_rgba, force_png=True)
+            return coin_encoded, _encode_slab()
         return coin_encoded, None
 
-    if slab_ok:
-        if enhance:
-            slab_rgba = _enhance_detail(slab_rgba)
-        return None, _encode_processed_image(slab_rgba, force_png=True)
+    if slab_ok or holder_plausible:
+        return None, _encode_slab()
     return None, None
 
 
