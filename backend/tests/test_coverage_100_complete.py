@@ -516,15 +516,19 @@ def test_upload_slab_split_coin_only_and_note_shape_hint(user_a, monkeypatch):
         category="PAPER",
         attributes={"shape_hint": "note"},
     )
-    png = SimpleUploadedFile("p.png", _tiny_png(), content_type="image/png")
+    png_bytes = _tiny_png()
+    png = SimpleUploadedFile("p.png", png_bytes, content_type="image/png")
     req = SimpleNamespace(workspace=ws, user=user, workspace_role="OWNER")
-    coin_tuple = (b"coin", 10, 10, "png")
+    # Coin-only dual extract is discarded; recovery must supply a real holder image.
+    slab_tuple = (png_bytes, 200, 400, "png")
 
     mock_photo = MagicMock()
     mock_photo.image.name = "photos/test.png"
     with (
         patch("apps.catalog.api._should_split_graded_slab_photos", return_value=True),
-        patch("apps.catalog.api.extract_coin_and_slab_images", return_value=(coin_tuple, None)),
+        patch("apps.catalog.api.extract_coin_and_slab_images", return_value=((png_bytes, 10, 10, "png"), None)),
+        patch("apps.catalog.api.process_item_image", return_value=slab_tuple),
+        patch("apps.catalog.api._is_tight_slab_cutout", return_value=True),
         patch("apps.catalog.api._upsert_item_photo", return_value=mock_photo),
         patch("apps.catalog.api._photo_to_out", return_value={"id": "x"}),
     ):

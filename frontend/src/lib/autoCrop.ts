@@ -470,12 +470,17 @@ export function detectSubjectInRgba(
   let boxArea = area;
   const aspect = bw / bh;
   let fillRatio = Math.min(1, boxArea / (bw * bh));
+  // Tall graded holders (~0.46–0.78) must stay rectangular — never dig into the
+  // inner coin window even when the rim detector fires.
+  const looksLikeSlabHolder = aspect >= 0.46 && aspect <= 0.78 && bh > bw * 1.15;
   let shape: AutoCropShape =
-    aspect > 0.85 && aspect < 1.18 && fillRatio > 0.62 && fillRatio < 0.9 ? "coin" : "rect";
+    !looksLikeSlabHolder && aspect > 0.85 && aspect < 1.18 && fillRatio > 0.62 && fillRatio < 0.9
+      ? "coin"
+      : "rect";
 
   // A filled near-square flip is a rect until the coin rim inside it is the crop.
-  // Wide cards and assay rectangles stay on the outer box.
-  if (shape === "rect" && aspect >= 0.85 && aspect <= 1.18) {
+  // Wide cards, assay rectangles, and tall slabs stay on the outer box.
+  if (shape === "rect" && !looksLikeSlabHolder && aspect >= 0.85 && aspect <= 1.18) {
     const disk = innerCoinRim(luma, w, h, minX, maxX, minY, maxY);
     if (disk) {
       boundMinX = disk.minCol;

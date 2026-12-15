@@ -1937,6 +1937,13 @@ def upload_item_photo(
             if abs(cw - ch) < 40 and max(cw, ch) >= 0.72 * min(slab_res[1], slab_res[2]):
                 coin_res = None
 
+        # Never persist a coin-window circle as the sole vault face for a graded slab.
+        # Dual extract often finds the inner coin while dropping an unclean holder; saving
+        # that circle alone is what made "IDs as SLAB / crops as coin" happen in production.
+        # Fall through to rectangular shape_hint=slab processing instead.
+        if slab_res is None and coin_res is not None:
+            coin_res = None
+
         if coin_res is not None or slab_res is not None:
             slab_label = _FACE_TO_SLAB_LABEL[label]
             photo: ItemPhoto | None = None
