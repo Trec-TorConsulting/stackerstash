@@ -184,3 +184,25 @@ The marketing native-apps section SHALL use configured App Store and Play Store 
 #### Scenario: Missing store URL does not point at the source tree
 - **WHEN** the Play Store URL is empty
 - **THEN** the Android primary action does not use the GitHub mobile tree URL
+
+### Requirement: Platform Gemini is an optional subprocessor
+The privacy subprocessor table and the pricing or features copy that mentions scan identification SHALL distinguish platform Gemini, which Stacker Stash calls with a server key when the vault has no vision BYOK key, from customer BYOK providers. Platform Gemini SHALL be marked optional. The copy SHALL state that photos sent on that path are processed by Google for identification and are not used as a marketing gallery.
+
+#### Scenario: Visitor reads who sees a scan
+- **WHEN** a visitor opens `/privacy` after this change
+- **THEN** the table includes an optional Google Gemini row for platform identification, separate from the BYOK AI row
+
+#### Scenario: Pricing mentions the included scan allowance
+- **WHEN** a visitor views `/pricing`
+- **THEN** Free, Plus, Unlimited, Dealer Pro, and Dedicated show 10, 100, 500, 2000, and 5000 platform scans per month, and BYOK is described as not counted against that allowance
+
+### Requirement: Public subprocessor names match the product
+The privacy subprocessor table SHALL NOT call production a homelab or print an internal hostname. It SHALL name Stripe, Resend, Cloudflare Web Analytics, optional Sentry, and optional S3-compatible object storage, and SHALL NOT invent a processor the product does not call.
+
+#### Scenario: Visitor reads the infrastructure row
+- **WHEN** a visitor opens `/privacy`
+- **THEN** the hosting row does not contain `HomeLab` or an internal cluster hostname, and it states that production infrastructure is in the United States
+
+#### Scenario: Visitor sees the email processor
+- **WHEN** a visitor reads the subprocessor table
+- **THEN** transactional email is attributed to Resend, not to an unnamed "transactional email provider"
