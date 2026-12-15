@@ -115,6 +115,24 @@ describe("detectSubjectInRgba", () => {
     expect(crop.x).toBeGreaterThan(30);
   });
 
+  it("keeps a tall graded slab on the outer holder, not the inner coin window", () => {
+    const w = 200;
+    const h = 280;
+    const img = makeImage(w, h, [28, 28, 32], 0);
+    // Portrait holder ~0.55 aspect with bright label + coin window.
+    paintRect(img, w, 60, 30, 80, 200, [230, 232, 236]);
+    paintRect(img, w, 68, 40, 64, 36, [248, 248, 250]);
+    paintCircle(img, w, 100, 160, 28, [198, 170, 90]);
+
+    const det = detectSubjectInRgba(img, w, h)!;
+    expect(det).not.toBeNull();
+    expect(det.shape).toBe("rect");
+    expect(det.height * h).toBeGreaterThan(150);
+    expect(det.width * w).toBeGreaterThan(60);
+    // Must not collapse to the ~56px coin disk.
+    expect(Math.min(det.width * w, det.height * h)).toBeGreaterThan(70);
+  });
+
   it("keeps a wide card with a printed coin on the outer rectangle", () => {
     const w = 256;
     const h = 192;

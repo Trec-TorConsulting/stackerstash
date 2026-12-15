@@ -536,6 +536,85 @@ def test_graded_slab_upload_recovers_rectangular_holder_when_dual_returns_portho
 
 
 @pytest.mark.django_db
+def test_graded_slab_upload_never_saves_coin_window_as_sole_face(api_client, user_a):
+    """A usable inner-coin circle without a holder must fall through to rectangular slab crop."""
+    from unittest.mock import patch
+
+    from PIL import ImageDraw
+
+    _, _, token_a = user_a
+    headers_a = {"HTTP_AUTHORIZATION": f"Bearer {token_a}"}
+
+    desk = Image.new("RGB", (1100, 1500), (28, 28, 32))
+    mat_draw = ImageDraw.Draw(desk)
+    for y in range(0, 1500, 8):
+        for x in range(0, 1100, 8):
+            if ((x // 8) + (y // 8)) % 2 == 0:
+                mat_draw.rectangle((x, y, x + 5, y + 5), fill=(46, 46, 50))
+    holder = Image.new("RGB", (280, 520), (236, 238, 242))
+    hd = ImageDraw.Draw(holder)
+    hd.rectangle((14, 22, 266, 95), fill=(250, 250, 252), outline=(35, 35, 40), width=2)
+    hd.rectangle((55, 210, 225, 380), fill=(255, 255, 255), outline=(18, 18, 22), width=4)
+    hd.ellipse((75, 230, 205, 360), fill=(168, 168, 174))
+    desk.paste(holder, (180, 120))
+    buf = io.BytesIO()
+    desk.save(buf, format="JPEG", quality=95)
+    raw = buf.getvalue()
+
+    # Small legitimate coin window (not a holder-sized porthole).
+    coin = Image.new("RGBA", (160, 160), (0, 0, 0, 0))
+    ImageDraw.Draw(coin).ellipse((8, 8, 152, 152), fill=(190, 170, 90, 255))
+    cbuf = io.BytesIO()
+    coin.save(cbuf, format="PNG")
+    coin_only = (cbuf.getvalue(), 160, 160, "png")
+
+    item = api_client.post(
+        "/api/v1/catalog/items",
+        data=json.dumps(
+            {
+                "title": "PCGS Morgan Dollar",
+                "category": "SLAB",
+                "grading_service": "PCGS",
+                "grade": "MS 65",
+                "cert_number": "12345678",
+            }
+        ),
+        content_type="application/json",
+        **headers_a,
+    ).json()
+
+    with (
+        patch(
+            "apps.catalog.api.extract_coin_and_slab_images",
+            return_value=(coin_only, None),
+        ),
+        # Force recovery to reject so we exercise the coin-only discard + fall-through path.
+        patch("apps.catalog.api._is_tight_slab_cutout", return_value=False),
+    ):
+        upload = SimpleUploadedFile("morgan.jpg", raw, content_type="image/jpeg")
+        resp = api_client.post(
+            f"/api/v1/catalog/items/{item['id']}/photos",
+            data={
+                "file": upload,
+                "label": "OBVERSE",
+                "is_primary": "true",
+                "remove_background": "true",
+                "shape_hint": "slab",
+            },
+            **headers_a,
+        )
+    assert resp.status_code == 201
+
+    detail = api_client.get(f"/api/v1/catalog/items/{item['id']}", **headers_a).json()
+    photos = detail["photos"]
+    assert len(photos) >= 1
+    primary = next((p for p in photos if p["is_primary"]), photos[0])
+    # Must not be the 160×160 circular coin window as the only/hero face.
+    assert not (primary["width"] == 160 and primary["height"] == 160)
+    assert primary["height"] >= primary["width"]
+
+
+@pytest.mark.django_db
 def test_bar_and_note_cropping_on_textured_dark_mat(api_client, user_a):
     from PIL import ImageDraw
 
