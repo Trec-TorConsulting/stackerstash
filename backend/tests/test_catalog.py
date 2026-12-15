@@ -454,6 +454,89 @@ def test_patterned_background_removal_and_slab_coin_extraction(api_client, user_
 
 
 @pytest.mark.django_db
+def test_graded_slab_upload_recovers_rectangular_holder_when_dual_returns_porthole(
+    api_client, user_a
+):
+    """Coin-only circular holder porthole must not be the sole stored face for PCGS slabs."""
+    from unittest.mock import patch
+
+    from PIL import ImageDraw
+
+    _, _, token_a = user_a
+    headers_a = {"HTTP_AUTHORIZATION": f"Bearer {token_a}"}
+
+    # Tall synthetic PCGS-like holder for rectangular recovery via process_item_image.
+    desk = Image.new("RGB", (720, 1100), (30, 30, 34))
+    draw = ImageDraw.Draw(desk)
+    ox, oy, ow, oh = 150, 80, 420, 780
+    draw.rounded_rectangle(
+        (ox, oy, ox + ow, oy + oh),
+        radius=22,
+        fill=(236, 238, 242),
+        outline=(170, 178, 188),
+        width=4,
+    )
+    draw.rectangle((ox + 22, oy + 36, ox + ow - 22, oy + 150), fill=(250, 250, 252))
+    ww = 230
+    wx, wy = ox + (ow - ww) // 2, oy + 340
+    draw.rectangle((wx, wy, wx + ww, wy + ww), fill=(255, 255, 255), outline=(18, 18, 22), width=5)
+    cx, cy, r = wx + ww // 2, wy + ww // 2, 95
+    draw.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(168, 168, 174))
+    buf = io.BytesIO()
+    desk.save(buf, format="JPEG", quality=95)
+    raw = buf.getvalue()
+
+    # Fake a square circular coin porthole that engulfs the holder short side.
+    porthole = Image.new("RGBA", (400, 400), (0, 0, 0, 0))
+    ImageDraw.Draw(porthole).ellipse((4, 4, 396, 396), fill=(236, 238, 242, 255))
+    pbuf = io.BytesIO()
+    porthole.save(pbuf, format="PNG")
+    coin_only = (pbuf.getvalue(), 400, 400, "png")
+
+    item = api_client.post(
+        "/api/v1/catalog/items",
+        data=json.dumps(
+            {
+                "title": "2009-S Guam Quarter",
+                "category": "SLAB",
+                "grading_service": "PCGS",
+                "grade": "PR 69",
+                "cert_number": "55995912",
+            }
+        ),
+        content_type="application/json",
+        **headers_a,
+    ).json()
+
+    with patch(
+        "apps.catalog.api.extract_coin_and_slab_images",
+        return_value=(coin_only, None),
+    ):
+        upload = SimpleUploadedFile("guam.jpg", raw, content_type="image/jpeg")
+        resp = api_client.post(
+            f"/api/v1/catalog/items/{item['id']}/photos",
+            data={
+                "file": upload,
+                "label": "OBVERSE",
+                "is_primary": "true",
+                "remove_background": "true",
+            },
+            **headers_a,
+        )
+    assert resp.status_code == 201
+
+    detail = api_client.get(f"/api/v1/catalog/items/{item['id']}", **headers_a).json()
+    by_label = {p["label"]: p for p in detail["photos"]}
+    assert "SLAB_FRONT" in by_label
+    assert by_label["SLAB_FRONT"]["height"] > by_label["SLAB_FRONT"]["width"]
+    # Porthole coin must not remain as the only face; if OBVERSE exists it is smaller.
+    if "OBVERSE" in by_label:
+        assert max(by_label["OBVERSE"]["width"], by_label["OBVERSE"]["height"]) < 0.72 * min(
+            by_label["SLAB_FRONT"]["width"], by_label["SLAB_FRONT"]["height"]
+        )
+
+
+@pytest.mark.django_db
 def test_bar_and_note_cropping_on_textured_dark_mat(api_client, user_a):
     from PIL import ImageDraw
 

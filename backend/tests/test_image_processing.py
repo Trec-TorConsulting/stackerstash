@@ -1158,6 +1158,152 @@ def test_extract_coin_and_slab_images_returns_both_layers():
         assert coin_img.getpixel((0, 0))[3] == 0
 
 
+def _assert_slab_companion_not_circular_porthole(slab_bytes: bytes, sw: int, sh: int) -> None:
+    assert sh > sw
+    with Image.open(io.BytesIO(slab_bytes)) as slab_img:
+        assert slab_img.mode == "RGBA"
+        # Full-frame circular masks are near-square; holder cutouts stay portrait.
+        assert sh / max(1, sw) >= 1.08
+        assert slab_img.size == (sw, sh)
+
+
+def test_extract_rejects_large_circle_over_tall_slab_as_coin_layer():
+    """A disk that engulfs label+body must not become the OBVERSE coin cutout."""
+    from unittest.mock import patch
+
+    from apps.catalog.image_processing import extract_coin_and_slab_images
+
+    img = _synthetic_slab_with_inner_coin_window()
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+    raw = buf.getvalue()
+
+    # Force in-holder coin detect to fail and raw circular detect to return a
+    # holder-sized porthole centered on the slab body.
+    ox, oy, ow, oh = 150, 80, 420, 780
+    cx, cy = ox + ow // 2, oy + oh // 2
+    r = int(0.48 * min(ow, oh))  # diameter ~96% of short side → porthole
+    tall_holder = Image.new("RGBA", (ow + 40, oh + 40), (0, 0, 0, 0))
+    ImageDraw.Draw(tall_holder).rounded_rectangle(
+        (20, 20, ow + 20, oh + 20), radius=18, fill=(236, 238, 242, 255)
+    )
+
+    with (
+        patch(
+            "apps.catalog.image_processing._isolate_rectangular_holder",
+            return_value=tall_holder,
+        ),
+        patch(
+            "apps.catalog.image_processing._cutout_has_clean_transparent_margin",
+            return_value=True,
+        ),
+        patch(
+            "apps.catalog.image_processing._coinsnap_coin_from_holder",
+            return_value=None,
+        ),
+        patch(
+            "apps.catalog.image_processing.detect_circular_coin",
+            return_value=(cx, cy, r),
+        ),
+    ):
+        coin_res, slab_res = extract_coin_and_slab_images(raw, enhance=False)
+
+    assert coin_res is None
+    assert slab_res is not None
+    _sb, sw, sh, _sext = slab_res
+    assert sh > sw
+
+
+def test_extract_keeps_partial_tall_holder_without_full_slab_ok():
+    """Tall but unclean holder silhouette is still kept as the slab companion."""
+    from unittest.mock import patch
+
+    from apps.catalog.image_processing import extract_coin_and_slab_images
+
+    img = _synthetic_slab_with_inner_coin_window()
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+    raw = buf.getvalue()
+
+    tall = Image.new("RGBA", (220, 400), (0, 0, 0, 0))
+    ImageDraw.Draw(tall).rounded_rectangle(
+        (10, 10, 210, 390), radius=12, fill=(240, 240, 245, 255)
+    )
+    # Opaque edge pixels so clean-margin fails while silhouette stays tall.
+    for x in range(220):
+        tall.putpixel((x, 0), (200, 200, 200, 255))
+        tall.putpixel((x, 399), (200, 200, 200, 255))
+    window_coin = Image.new("RGBA", (120, 120), (0, 0, 0, 0))
+    ImageDraw.Draw(window_coin).ellipse((8, 8, 112, 112), fill=(170, 170, 175, 255))
+
+    with (
+        patch(
+            "apps.catalog.image_processing._isolate_rectangular_holder",
+            return_value=tall,
+        ),
+        patch(
+            "apps.catalog.image_processing._coinsnap_coin_from_holder",
+            return_value=window_coin,
+        ),
+    ):
+        coin_res, slab_res = extract_coin_and_slab_images(raw, enhance=False)
+
+    assert coin_res is not None
+    assert slab_res is not None
+    _sb, sw, sh, _sext = slab_res
+    assert sh > sw
+
+
+def test_extract_awkward_slab_orientations_keep_rectangular_holder():
+    """Inverted-label and landscape label-beside-coin still keep a rectangular holder."""
+    from unittest.mock import patch
+
+    from apps.catalog.image_processing import extract_coin_and_slab_images
+
+    upright = _synthetic_slab_with_inner_coin_window()
+    # Coin upright / label inverted — rotate 180°.
+    inverted = upright.rotate(180, expand=True)
+    buf = io.BytesIO()
+    inverted.save(buf, format="PNG")
+    coin_res, slab_res = extract_coin_and_slab_images(buf.getvalue(), enhance=False)
+    assert slab_res is not None
+    _sb, sw, sh, _sext = slab_res
+    _assert_slab_companion_not_circular_porthole(_sb, sw, sh)
+    if coin_res is not None:
+        _cb, cw, ch, _ce = coin_res
+        assert abs(cw - ch) < 40
+        assert max(cw, ch) < 0.72 * min(sw, sh)
+
+    # Landscape holder silhouette (label beside coin). Desk isolation of rotated
+    # slabs is flaky; pin the isolated holder and assert keep + no porthole coin.
+    landscape_holder = Image.new("RGBA", (820, 440), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(landscape_holder)
+    draw.rounded_rectangle((20, 20, 800, 420), radius=18, fill=(236, 238, 242, 255))
+    draw.rectangle((650, 40, 780, 400), fill=(250, 250, 252, 255), outline=(35, 35, 40), width=2)
+    draw.ellipse((120, 110, 320, 310), fill=(168, 168, 174, 255), outline=(45, 45, 50), width=3)
+    window_coin = Image.new("RGBA", (140, 140), (0, 0, 0, 0))
+    ImageDraw.Draw(window_coin).ellipse((8, 8, 132, 132), fill=(170, 170, 175, 255))
+    buf2 = io.BytesIO()
+    upright.save(buf2, format="PNG")
+    with (
+        patch(
+            "apps.catalog.image_processing._isolate_rectangular_holder",
+            return_value=landscape_holder,
+        ),
+        patch(
+            "apps.catalog.image_processing._coinsnap_coin_from_holder",
+            return_value=window_coin,
+        ),
+    ):
+        coin_res2, slab_res2 = extract_coin_and_slab_images(buf2.getvalue(), enhance=False)
+    assert slab_res2 is not None
+    _sb2, sw2, sh2, _sext2 = slab_res2
+    assert max(sw2, sh2) / max(1, min(sw2, sh2)) >= 1.08
+    assert coin_res2 is not None
+    _cb2, cw2, ch2, _ce2 = coin_res2
+    assert max(cw2, ch2) < 0.85 * max(sw2, sh2)
+
+
 def _synthetic_sports_card_with_tall_art_strip() -> Image.Image:
     """Portrait TCG card with a tall high-contrast art strip that can steal the crop."""
     desk = _carbon_fiber_mat(900, 1200)
