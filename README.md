@@ -27,7 +27,7 @@ An enterprise-grade, multi-tenant SaaS & self-hosted PWA for collectors and prec
   - **Collector Pricing**: PCGS cert lookup, Greysheet CDN (BYOK), NumisMedia FMV, Numista, eBay sold/active comps, official cert verification URLs (PCGS, NGC, PMG, PCGS Banknote, CACG, ANACS), and clearly labeled AI Estimates (`is_estimate=true`).
   - **All 20 BYOK providers** (encrypted at rest, per-vault override or inherited from your Default vault): `GEMINI`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GROQ_API_KEY`, `OPENROUTER_API_KEY`, `PCGS`, `GREYSHEET_KEY`, `GREYSHEET_TOKEN`, `NUMISTA_KEY`, `NUMISMEDIA_KEY`, `EBAY_CLIENT_ID`, `EBAY_CLIENT_SECRET`, `PRICECHARTING_API_KEY`, `PSA_API_TOKEN`, `POKEMON_TCG_API_KEY`, `TCGPLAYER_CLIENT_ID`, `TCGPLAYER_CLIENT_SECRET`, `COLLECTR_API_KEY`, `OLLAMA_URL`, `OLLAMA_MODEL`.
 - **Multiple & Shared Vaults, Roles and Billing**: Isolated multi-vault workspaces, role-based sharing (`OWNER` / `EDITOR` / `VIEWER`) with invite links, and tiered plans (Free, Plus, Unlimited, Dealer Pro, Dedicated Server) with Monthly/Annual billing, Stripe Checkout & Billing Portal. Self-hosters can disable paywalls with `BILLING_ENFORCE_TIERS=false`.
-- **Native Mobile App (`mobile/`)**: Expo SDK 58 / React Native iOS & Android client with a guided camera, offline queue, vault/portfolio parity, and secure-store sessions. See [`mobile/README.md`](mobile/README.md).
+- **Native Mobile App (`mobile/`)**: React Native iOS & Android client with a guided camera, offline queue, vault/portfolio parity, and secure-store sessions. Local Xcode / Android builds only — see [`mobile/README.md`](mobile/README.md).
 - **Portfolio Analytics & Reporting**: Total Market vs. Melt Value, Cost Basis & Unrealized P&L, Gold/Silver Ratio (GSR), Average Cost per Troy Oz (DCA), Top Valuable Items, CSV/JSON exports, and print-ready Insurance Reports.
 
 ---
@@ -36,7 +36,7 @@ An enterprise-grade, multi-tenant SaaS & self-hosted PWA for collectors and prec
 
 - **Backend (`backend/`)**: Django 5 + Django Ninja (OpenAPI 3.1 at `/api/v1/docs`) + PostgreSQL (or SQLite for local dev) + Celery/Redis + Django Admin at **`/super-admin/`** (operator superusers only).
 - **Frontend (`frontend/`)**: React 19 + TypeScript + Vite + Tailwind CSS v4 + TanStack Query + `vite-plugin-pwa`. The in-app **Global Admin Portal** lives at **`/admin`** (React route for Global Admins) and is distinct from Django Admin (`/super-admin/`).
-- **Mobile (`mobile/`)**: Expo SDK 58 + React Native + React Navigation + TanStack Query (iOS & Android).
+- **Mobile (`mobile/`)**: React Native + React Navigation + TanStack Query (iOS & Android); local Xcode / Android Studio builds.
 - **K3s Deployment**: Live release is Helm chart `~/Projects/Personal/HomeLab-Redo/stackerstash` (namespace `stackerstash`, hosts `stackerstash.com` and `www`). This repo's `deploy/chart/` is a sketch and must not be installed over that release. Deploy contract: [`openspec/specs/k3s-deployment/spec.md`](openspec/specs/k3s-deployment/spec.md).
 
 ---
@@ -71,11 +71,15 @@ npm install
 npm run dev
 ```
 
-**Mobile app (Expo):**
+**Mobile app (local device):**
 ```bash
 cd mobile
 npm install
-npx expo start
+npm start
+# first native install, or after native dep changes:
+npx expo run:ios --device
+# later JS-only refresh from repo root:
+# make ios-install
 ```
 
 ---

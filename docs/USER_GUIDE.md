@@ -159,7 +159,7 @@ Stacker Stash offers five transparent access plans while keeping **CSV import/ex
 ---
 
 ## 10. Stacker Stash Mobile App
-The native **iOS & Android** app (`mobile/`, Expo SDK 58 / React Native) is a full collection client for the same backend and vaults:
+The native **iOS & Android** app (`mobile/`, React Native) is a full collection client for the same backend and vaults:
 - **Sign in / register / accept invites**, with sessions stored in iOS Keychain / Android Keystore and automatic `X-Workspace-Id` vault switching.
 - **Guided camera** (Vision Camera) with corner brackets that follow the coin, note, slab, or card. There is no shape switcher. **Auto-Snap** is on by default: hold the phone still until the brackets turn green and the photo takes itself. The manual shutter is always there.
   - The front starts at **1x**. Auto-zoom moves to **2x** or **3x** when the item is small. You can tap a zoom pill to pin **1x**, **2x**, or **3x** for that side.

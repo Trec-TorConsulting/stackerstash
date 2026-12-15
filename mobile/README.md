@@ -1,13 +1,13 @@
-# Stacker Stash Mobile (React Native / Expo)
+# Stacker Stash Mobile (React Native)
 
-Native iOS and Android client for **Stacker Stash**, built with Expo SDK 58 and React Native.
+Native iOS and Android client for **Stacker Stash**. Builds and installs happen **locally** with Xcode / Android Studio — no cloud build account.
 
 ## Local Development
 
 ```bash
 cd mobile
 npm install
-npx expo start
+npm start
 ```
 
 Run tests:
@@ -17,34 +17,31 @@ npm test
 npx tsc --noEmit
 ```
 
-## EAS Build Profiles (`mobile/eas.json`)
+## iOS — install on a connected device
 
-- **`development`**: Internal dev client (`developmentClient: true`) for local device/simulator iteration.
-- **`preview`**: Internal distribution build (`channel: preview`) for TestFlight / internal QA.
-- **`production`**: Store-ready iOS `.ipa` and Android App Bundle (`.aab`) using EAS remote signing credentials (never the debug keystore).
-
-### Build Commands
+**JS-only updates** (reuse an existing Xcode Debug `.app` in DerivedData):
 
 ```bash
-# Development build
-npx eas build --profile development --platform all
-
-# Internal preview build
-npx eas build --profile preview --platform all
-
-# Store production build
-npx eas build --profile production --platform ios
-npx eas build --profile production --platform android
+# from repo root
+make ios-install
+# or
+make ios-install IOS_UDID=<your-udid>
 ```
 
-### Store Submission Commands
+**Full native rebuild** (first time, or after native dependency changes):
 
 ```bash
-npx eas submit --platform ios --profile production
-npx eas submit --platform android --profile production
+make ios-run
+# or
+cd mobile && npx expo run:ios --device
 ```
 
-> **Operator note:** Signing certificates, APNs/FCM push credentials, App Store Connect / Play Console accounts, store listing copy, and screenshots are configured directly in EAS and the Apple/Google consoles by the operator. Never commit store credentials, keys, or secrets to this repository.
+Helpers:
+
+- `mobile/scripts/stage-and-install-ios.sh` — export Hermes bundle, stage DerivedData `.app`, resign, `devicectl` install
+- `mobile/scripts/install-staged-ios.sh` — install an already-staged `/tmp/StackersStash.app`
+
+Signing uses your local Apple Development identity and the embedded team provisioning profile from the Xcode build. Store listing copy and screenshots stay in App Store Connect / Play Console; never commit store credentials to this repo.
 
 ## Universal Links & App Links
 
