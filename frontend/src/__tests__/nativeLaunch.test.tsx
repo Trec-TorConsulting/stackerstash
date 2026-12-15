@@ -8,21 +8,21 @@ import os from "node:os";
 import { GITHUB_MOBILE_URL } from "../data/marketingCatalog";
 import { MarketingPage } from "../pages/MarketingPage";
 
-describe("Native store launch, EAS profiles, well-known templates, and marketing CTAs", () => {
-  it("validates mobile/eas.json profiles and mobile/README.md commands without secrets", () => {
+describe("Native store launch, local builds, well-known templates, and marketing CTAs", () => {
+  it("validates local iOS install docs and absence of EAS config", () => {
     const repoRoot = path.resolve(__dirname, "../../..");
-    const easJson = JSON.parse(fs.readFileSync(path.join(repoRoot, "mobile/eas.json"), "utf-8"));
-    expect(easJson.build.development).toBeDefined();
-    expect(easJson.build.preview).toBeDefined();
-    expect(easJson.build.production).toBeDefined();
+    expect(fs.existsSync(path.join(repoRoot, "mobile/eas.json"))).toBe(false);
 
     const readme = fs.readFileSync(path.join(repoRoot, "mobile/README.md"), "utf-8");
-    expect(readme).toContain("development");
-    expect(readme).toContain("preview");
-    expect(readme).toContain("production");
-    expect(readme).toContain("eas build");
-    expect(readme).toContain("eas submit");
+    expect(readme).toContain("make ios-install");
+    expect(readme).toContain("npx expo run:ios --device");
+    expect(readme.toLowerCase()).not.toContain("eas build");
+    expect(readme.toLowerCase()).not.toContain("eas submit");
     expect(readme.toLowerCase()).not.toContain("password=");
+
+    const makefile = fs.readFileSync(path.join(repoRoot, "Makefile"), "utf-8");
+    expect(makefile).toContain("ios-install");
+    expect(makefile).not.toContain("eas-cli");
   });
 
   it("renders well-known JSON files when env vars are set and omits them when empty", () => {

@@ -351,12 +351,12 @@ Date-titled list screens SHALL NOT satisfy the More tab. Albums, Want List, Aler
 - **WHEN** a `VIEWER` opens Albums or Alerts
 - **THEN** create and delete actions are unavailable
 
-### Requirement: EAS build profiles
-The mobile project SHALL include `eas.json` with `development`, `preview`, and `production` build profiles for iOS and Android. The production profile SHALL not fall back to the debug keystore. `mobile/README.md` SHALL document `eas build` and `eas submit` for both stores and SHALL state that store listing text and screenshots are submitted by an operator with the Apple and Google accounts. This repository SHALL NOT contain store passwords or API keys.
+### Requirement: Local native builds
+The mobile project SHALL be built and installed locally with Xcode (iOS) and the Android SDK / Android Studio. The repository SHALL NOT require Expo Application Services (EAS), an Expo cloud account, `eas.json`, or EAS OTA update channels. `mobile/README.md` SHALL document local install (`make ios-install` / `npx expo run:ios --device`) and SHALL state that store listing text and screenshots are submitted by an operator with the Apple and Google accounts. This repository SHALL NOT contain store passwords or API keys.
 
-#### Scenario: Production profile is present and documented
-- **WHEN** a developer opens `mobile/eas.json` and `mobile/README.md`
-- **THEN** the three profiles exist and the README shows the build and submit commands without embedding secrets
+#### Scenario: Local install path is documented
+- **WHEN** a developer opens `mobile/README.md` and the repo-root `Makefile`
+- **THEN** local Xcode / device install targets are documented and no EAS build or submit commands are required
 
 ### Requirement: Universal links open the native app
 The site SHALL serve public Apple and Android app-link files for invite and item URLs on `stackerstash.com`, generated from build configuration. An installed app SHALL open invite acceptance from `https://stackerstash.com/invite/{token}`. Unset team id or certificate fingerprint SHALL NOT publish a guessed value.

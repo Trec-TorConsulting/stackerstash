@@ -7,10 +7,9 @@
 #   # commit HomeLab-Redo/stackerstash/values.yaml, then:
 #   make deploy
 #
-# Typical iOS release:
-#   make ios-build
-#   make ios-submit
-#   make ios-update   # OTA JS/assets only (no native rebuild)
+# Typical iOS device update (local Xcode — no cloud build service):
+#   make ios-install
+#   # first native build once: cd mobile && npx expo run:ios --device
 #
 # Override paths if your Mac layout differs:
 #   make build TAG=0.1.39 HOMELAB_CHART=$$HOME/Projects/Personal/HomeLab-Redo/stackerstash
@@ -34,8 +33,9 @@ FRONTEND_IMAGE := $(REGISTRY)/stackerstash-frontend
 BACKEND_TAG ?= $(TAG)
 FRONTEND_TAG ?= $(TAG)
 
-EAS := npx --yes eas-cli@latest
 MOBILE_DIR := $(ROOT)/mobile
+# Default: current Tobey iPhone 18 Pro Max. Override: make ios-install UDID=...
+IOS_UDID ?= 00008160-00141CA01480000A
 
 .DEFAULT_GOAL := help
 
@@ -142,36 +142,16 @@ release: ## build TAG, bump chart, deploy (still commit values.yaml before deplo
 	$(MAKE) deploy
 
 # ---------------------------------------------------------------------------
-# Mobile (EAS) — run from Mac; credentials live in Expo / App Store Connect
+# Mobile (local Xcode / CoreDevice) — Mac only; no cloud build account
 # ---------------------------------------------------------------------------
 
-.PHONY: ios-build
-ios-build: ## EAS production iOS build (TestFlight-ready)
-	cd "$(MOBILE_DIR)" && $(EAS) build --profile production --platform ios
+.PHONY: ios-install
+ios-install: ## Export JS, stage DerivedData .app, install on device (UDID=)
+	"$(MOBILE_DIR)/scripts/stage-and-install-ios.sh" "$(IOS_UDID)"
 
-.PHONY: ios-submit
-ios-submit: ## Submit latest production iOS build to App Store Connect / TestFlight
-	cd "$(MOBILE_DIR)" && $(EAS) submit --platform ios --profile production --latest
-
-.PHONY: ios-update
-ios-update: ## OTA JS/asset update on production channel (no native rebuild)
-	cd "$(MOBILE_DIR)" && $(EAS) update --channel production --environment production --non-interactive --auto
-
-.PHONY: ios-preview
-ios-preview: ## Internal preview iOS build
-	cd "$(MOBILE_DIR)" && $(EAS) build --profile preview --platform ios
-
-.PHONY: android-build
-android-build: ## EAS production Android AAB
-	cd "$(MOBILE_DIR)" && $(EAS) build --profile production --platform android
-
-.PHONY: android-submit
-android-submit: ## Submit latest production Android build to Play Console
-	cd "$(MOBILE_DIR)" && $(EAS) submit --platform android --profile production --latest
-
-.PHONY: mobile-whoami
-mobile-whoami: ## Show EAS login
-	cd "$(MOBILE_DIR)" && $(EAS) whoami
+.PHONY: ios-run
+ios-run: ## Full native rebuild + install via local Xcode (first-time / native deps)
+	cd "$(MOBILE_DIR)" && npx expo run:ios --device
 
 # ---------------------------------------------------------------------------
 # Local checks (optional)
