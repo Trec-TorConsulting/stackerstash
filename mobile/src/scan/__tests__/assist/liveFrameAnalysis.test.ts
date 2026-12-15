@@ -177,6 +177,28 @@ describe('analyzeDownsampledLuma', () => {
     expect(analyzed.overlay!.width).toBeLessThan(0.4);
   });
 
+  it('classifies a cent close in brightness to a square holder as a coin', () => {
+    const width = 96;
+    const height = 72;
+    const values = new Array<number>(width * height).fill(30);
+    for (let y = 16; y <= 56; y += 1) {
+      for (let x = 28; x <= 68; x += 1) values[y * width + x] = 210;
+    }
+    // Twelve steps under the cardboard — below the old 28-luma disk cut.
+    for (let y = 0; y < height; y += 1) {
+      for (let x = 0; x < width; x += 1) {
+        if ((x - 48) ** 2 + (y - 36) ** 2 <= 12 ** 2) values[y * width + x] = 198;
+      }
+    }
+    const analyzed = analyzeDownsampledLuma(values, width, height, null, 1_000);
+    expect(analyzed.shape).toBe('coin');
+    expect(analyzed.overlay).not.toBeNull();
+    expect(analyzed.overlay!.width).toBeLessThan(0.4);
+    expect(analyzed.overlay!.height).toBeLessThan(0.5);
+    expect(analyzed.overlay!.x + analyzed.overlay!.width / 2).toBeGreaterThan(0.4);
+    expect(analyzed.overlay!.x + analyzed.overlay!.width / 2).toBeLessThan(0.6);
+  });
+
   it('ignores a bright strip on the top edge and keeps the coin', () => {
     const values = paint((x, y) => (x - 48) ** 2 + (y - 40) ** 2 <= 16 ** 2);
     for (let y = 0; y < 5; y += 1) {

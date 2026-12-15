@@ -15,6 +15,7 @@
  *    machine-readable `reason`.
  *  - Zero runtime dependencies and no background removal (rectangle crop only).
  */
+import { innerCoinRim } from "./cameraMetrics";
 import {
   canvasToOptimizedBlob,
   convertHeicToJpeg,
@@ -460,16 +461,46 @@ export function detectSubjectInRgba(
     }
   }
 
-  const bw = maxX - minX + 1;
-  const bh = maxY - minY + 1;
-  const areaRatio = (bw * bh) / (w * h);
-  const fillRatio = Math.min(1, area / (bw * bh));
-  const edgesTouched =
-    Number(minX <= 1) + Number(minY <= 1) + Number(maxX >= w - 2) + Number(maxY >= h - 2);
-
+  let boundMinX = minX;
+  let boundMaxX = maxX;
+  let boundMinY = minY;
+  let boundMaxY = maxY;
+  let bw = boundMaxX - boundMinX + 1;
+  let bh = boundMaxY - boundMinY + 1;
+  let boxArea = area;
   const aspect = bw / bh;
-  const shape: AutoCropShape =
+  let fillRatio = Math.min(1, boxArea / (bw * bh));
+  let shape: AutoCropShape =
     aspect > 0.85 && aspect < 1.18 && fillRatio > 0.62 && fillRatio < 0.9 ? "coin" : "rect";
+
+  // A filled near-square flip is a rect until the coin rim inside it is the crop.
+  // Wide cards and assay rectangles stay on the outer box.
+  if (shape === "rect" && aspect >= 0.85 && aspect <= 1.18) {
+    const disk = innerCoinRim(luma, w, h, minX, maxX, minY, maxY);
+    if (disk) {
+      boundMinX = disk.minCol;
+      boundMaxX = disk.maxCol;
+      boundMinY = disk.minRow;
+      boundMaxY = disk.maxRow;
+      bw = boundMaxX - boundMinX + 1;
+      bh = boundMaxY - boundMinY + 1;
+      boxArea = 0;
+      for (let y = boundMinY; y <= boundMaxY; y++) {
+        for (let x = boundMinX; x <= boundMaxX; x++) {
+          if (mask[y * w + x]) boxArea++;
+        }
+      }
+      fillRatio = Math.min(1, boxArea / (bw * bh));
+      shape = "coin";
+    }
+  }
+
+  const areaRatio = (bw * bh) / (w * h);
+  const edgesTouched =
+    Number(boundMinX <= 1) +
+    Number(boundMinY <= 1) +
+    Number(boundMaxX >= w - 2) +
+    Number(boundMaxY >= h - 2);
 
   // Confidence blends mask solidity, sensible size, and isolation from edges.
   const fillScore = Math.min(1, Math.max(0, (fillRatio - 0.35) / 0.45));
@@ -483,8 +514,8 @@ export function detectSubjectInRgba(
   const confidence = Math.max(0, Math.min(1, fillScore * 0.5 + sizeScore * 0.25 + edgeScore * 0.25));
 
   return {
-    x: minX / w,
-    y: minY / h,
+    x: boundMinX / w,
+    y: boundMinY / h,
     width: bw / w,
     height: bh / h,
     areaRatio,

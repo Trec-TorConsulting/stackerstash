@@ -172,6 +172,79 @@ const labelComponents2D = extractComponents2D;
  * ('coin' | 'card' | 'slab' | 'note') using border-background color/luma modeling,
  * morphological hole-filling, 2D connected-component grouping, and center weighting.
  */
+/**
+ * A coin in a square flip is a round rim inside a near-square holder.
+ * Copper is often close in tone to tan cardboard, so the test is the circle,
+ * not a darker blob. Keep this in step with mobile `innerCoinRim`.
+ */
+export function innerCoinRim(
+  luma: Float32Array,
+  width: number,
+  height: number,
+  minCol: number,
+  maxCol: number,
+  minRow: number,
+  maxRow: number,
+): { minCol: number; maxCol: number; minRow: number; maxRow: number } | null {
+  const boxW = maxCol - minCol + 1;
+  const boxH = maxRow - minRow + 1;
+  if (boxW < 16 || boxH < 16) return null;
+
+  const cx = (minCol + maxCol) / 2;
+  const cy = (minRow + maxRow) / 2;
+  const half = Math.min(boxW, boxH) / 2;
+  const minR = Math.max(4, Math.floor(half * 0.22));
+  const maxR = Math.floor(half * 0.82);
+  if (maxR <= minR + 2) return null;
+
+  const angles = 24;
+  const votes = new Int16Array(maxR + 1);
+  for (let i = 0; i < angles; i++) {
+    const theta = (i / angles) * Math.PI * 2;
+    const cos = Math.cos(theta);
+    const sin = Math.sin(theta);
+    let bestR = -1;
+    let bestMag = 0;
+    const mags: number[] = [];
+    const x0 = Math.min(width - 1, Math.max(0, Math.round(cx + cos * (minR - 1))));
+    const y0 = Math.min(height - 1, Math.max(0, Math.round(cy + sin * (minR - 1))));
+    let prev = luma[y0 * width + x0];
+    for (let r = minR; r <= maxR; r++) {
+      const x = Math.min(width - 1, Math.max(0, Math.round(cx + cos * r)));
+      const y = Math.min(height - 1, Math.max(0, Math.round(cy + sin * r)));
+      const lum = luma[y * width + x];
+      const mag = Math.abs(lum - prev);
+      mags.push(mag);
+      if (mag > bestMag) {
+        bestMag = mag;
+        bestR = r;
+      }
+      prev = lum;
+    }
+    mags.sort((a, b) => a - b);
+    const mid = mags[Math.floor(mags.length / 2)] ?? 0;
+    if (bestR >= 0 && bestMag >= 8 && bestMag >= mid + 8) votes[bestR]++;
+  }
+
+  let peakR = -1;
+  let peakVotes = 0;
+  for (let r = minR; r <= maxR; r++) {
+    const tally = votes[r] + (r > minR ? votes[r - 1] : 0) + (r < maxR ? votes[r + 1] : 0);
+    if (tally > peakVotes) {
+      peakVotes = tally;
+      peakR = r;
+    }
+  }
+  if (peakR < 0 || peakVotes < Math.ceil(angles * 0.55)) return null;
+
+  const minC = Math.max(minCol, Math.round(cx - peakR));
+  const maxC = Math.min(maxCol, Math.round(cx + peakR));
+  const minRrow = Math.max(minRow, Math.round(cy - peakR));
+  const maxRrow = Math.min(maxRow, Math.round(cy + peakR));
+  if (maxC - minC < 6 || maxRrow - minRrow < 6) return null;
+  return { minCol: minC, maxCol: maxC, minRow: minRrow, maxRow: maxRrow };
+}
+
 export function detectSubjectBox(
   luma: Float32Array,
   width: number,
@@ -364,13 +437,8 @@ export function detectSubjectBox(
 
   const boxW = maxCol - minCol + 1;
   const boxH = maxRow - minRow + 1;
-  const x = minCol / width;
-  const y = minRow / height;
   const normW = boxW / width;
   const normH = boxH / height;
-  const centerX = x + normW / 2;
-  const centerY = y + normH / 2;
-  const areaRatio = normW * normH;
   const physicalAspect = (normW * viewfinderAspect) / Math.max(0.01, normH);
 
   // Evaluate corner fill vs inscribed ellipse to distinguish round coins from square cards/slabs
@@ -416,16 +484,40 @@ export function detectSubjectBox(
 
   const confidence = Math.min(1, Math.max(0.25, boxFillRatio * 1.15));
 
+  let shapeOut = shape;
+  let boundMinCol = minCol;
+  let boundMaxCol = maxCol;
+  let boundMinRow = minRow;
+  let boundMaxRow = maxRow;
+  // Card-aspect outers never land in this band (trading cards stay cards).
+  if (shapeOut === 'slab' && physicalAspect >= 0.88 && physicalAspect <= 1.14) {
+    const disk = innerCoinRim(luma, width, height, minCol, maxCol, minRow, maxRow);
+    if (disk) {
+      boundMinCol = disk.minCol;
+      boundMaxCol = disk.maxCol;
+      boundMinRow = disk.minRow;
+      boundMaxRow = disk.maxRow;
+      shapeOut = 'coin';
+    }
+  }
+
+  const outW = boundMaxCol - boundMinCol + 1;
+  const outH = boundMaxRow - boundMinRow + 1;
+  const outX = boundMinCol / width;
+  const outY = boundMinRow / height;
+  const outNormW = outW / width;
+  const outNormH = outH / height;
+
   return {
-    x,
-    y,
-    width: normW,
-    height: normH,
-    centerX,
-    centerY,
-    areaRatio,
-    physicalAspect,
-    shape,
+    x: outX,
+    y: outY,
+    width: outNormW,
+    height: outNormH,
+    centerX: outX + outNormW / 2,
+    centerY: outY + outNormH / 2,
+    areaRatio: outNormW * outNormH,
+    physicalAspect: (outNormW * viewfinderAspect) / Math.max(0.01, outNormH),
+    shape: shapeOut,
     confidence,
   };
 }
