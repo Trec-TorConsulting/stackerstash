@@ -1056,7 +1056,7 @@ def test_apple_asn_and_google_rtdn_lifecycle(api_client, user_a, user_b):
 
         rtdn = {
             "version": "1.0",
-            "packageName": "com.stackerstash.app",
+            "packageName": "com.stackerstash.mobile",
             "subscriptionNotification": {
                 "version": "1.0",
                 "notificationType": 3,  # canceled
@@ -1095,6 +1095,52 @@ def test_iap_enforce_missing_google_config_returns_503(api_client, user_b):
             **headers,
         )
         assert resp.status_code == 503
+
+
+@pytest.mark.django_db
+def test_iap_rejects_mismatched_google_package_and_defaults_mobile(api_client, user_b):
+    from django.test import override_settings
+
+    from django.conf import settings as django_settings
+
+    assert django_settings.GOOGLE_PLAY_PACKAGE_NAME == "com.stackerstash.mobile"
+
+    _, _, token = user_b
+    headers = {"HTTP_AUTHORIZATION": f"Bearer {token}"}
+    with override_settings(BILLING_ENFORCE_TIERS=False, GOOGLE_PLAY_PACKAGE_NAME="com.stackerstash.mobile"):
+        bad = api_client.post(
+            "/api/v1/billing/iap/verify",
+            data=json.dumps({
+                "platform": "android",
+                "product_id": "com.stackerstash.plus.monthly",
+                "transaction_id": "play_bad_pkg",
+                "package_name": "com.evil.other",
+            }),
+            content_type="application/json",
+            **headers,
+        )
+        assert bad.status_code == 400
+        assert "package_name" in bad.json()["detail"]
+
+        rtdn = {
+            "version": "1.0",
+            "packageName": "com.evil.other",
+            "subscriptionNotification": {
+                "version": "1.0",
+                "notificationType": 2,
+                "purchaseToken": "tok",
+                "subscriptionId": "com.stackerstash.plus.monthly",
+            },
+        }
+        import base64
+
+        data_b64 = base64.b64encode(json.dumps(rtdn).encode("utf-8")).decode("ascii")
+        g_resp = api_client.post(
+            "/api/v1/billing/iap/google-rtdn",
+            data=json.dumps({"message": {"data": data_b64, "messageId": "g-bad-pkg"}}),
+            content_type="application/json",
+        )
+        assert g_resp.status_code == 400
 
 
 @pytest.mark.django_db

@@ -30,6 +30,8 @@ DJANGO_DEBUG=false \
   DJANGO_SECRET_KEY="$(.venv/bin/python -c 'import secrets; print(secrets.token_urlsafe(50))')" \
   DJANGO_ALLOWED_HOSTS=localhost \
   FIELD_ENCRYPTION_KEY="$(.venv/bin/python -c 'from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())')" \
+  MEDIA_STORAGE_BACKEND=s3 \
+  AWS_STORAGE_BUCKET_NAME=stackerstash-deploy-check \
   .venv/bin/python manage.py check --deploy --fail-level WARNING
 
 echo "==> [6/11] Backend test suite with 100% line + branch coverage gate"

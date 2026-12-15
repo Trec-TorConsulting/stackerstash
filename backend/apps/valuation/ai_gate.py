@@ -44,10 +44,12 @@ _GRADE_RESPONSE_KEYS = (
 
 
 def note_platform_vision_use(*, skipped: bool) -> bool:
-    """Single call site for a future platform vision meter.
+    """Single appraisal call site for platform vision metering.
 
-    A skipped appraisal returns False and must not consume a unit. The meter
-    itself arrives with managed vision allowance; until then nothing is counted.
+    ``skipped=True`` (coverage gate or appraisal_cache hit) returns False and
+    must not consume a unit. ``skipped=False`` means the caller proceeds to AI;
+    the unit is reserved only inside the platform Gemini HTTP path when no
+    vision BYOK credential resolves.
     """
     return not skipped
 

@@ -48,6 +48,7 @@ import { PRERENDER_ROUTES, renderRouteHtml } from "../prerender";
 
 // Resolve from this file (not process.cwd()) so the suite is CWD-independent.
 const FRONTEND_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const ROOT_DIR = path.resolve(FRONTEND_DIR, "..");
 
 describe("SEO & Social Metadata Engine", () => {
   afterEach(() => {
@@ -154,7 +155,20 @@ describe("Static Crawler Assets & Edge Config", () => {
     expect(headersConf).toContain("X-Frame-Options");
     expect(headersConf).toContain("Referrer-Policy");
     expect(headersConf).toContain("Permissions-Policy");
+    expect(headersConf).toContain('microphone=(self)');
     expect(headersConf).toContain("Content-Security-Policy");
+    expect(headersConf).toContain("img-src 'self' data: blob: ${MEDIA_IMG_ORIGINS}");
+    expect(headersConf).not.toMatch(/Permissions-Policy[^"]*microphone=\(\)/);
+
+    const apiPy = fs.readFileSync(path.join(ROOT_DIR, "backend/config/api.py"), "utf8");
+    expect(apiPy).toContain('microphone=()');
+    expect(apiPy).not.toContain("microphone=(self)");
+
+    const cspScript = fs.readFileSync(
+      path.join(FRONTEND_DIR, "docker-entrypoint.d/30-media-csp.sh"),
+      "utf8",
+    );
+    expect(cspScript).toContain("MEDIA_IMG_ORIGINS");
 
     const viteConf = fs.readFileSync(path.join(FRONTEND_DIR, "vite.config.ts"), "utf8");
     expect(viteConf).toContain("navigateFallbackDenylist");
@@ -164,6 +178,8 @@ describe("Static Crawler Assets & Edge Config", () => {
 
     expect(nginxConf).toContain("location ^~ /.well-known/");
     expect(nginxConf).toContain("default_type text/plain");
+    expect(nginxConf).toContain("location /_internal_media/");
+    expect(nginxConf).toMatch(/location \/_internal_media\/\s*\{[^}]*\binternal\b/s);
   });
 
   it("enforces HSTS and Nginx proxy forwarding headers on every proxied location", () => {
@@ -341,6 +357,18 @@ describe("Public Header, Footer, Marketing Catalog & Prerender", () => {
     expect(PRIVACY_EMAIL).toBe("privacy@stackerstash.com");
     expect(SECURITY_EMAIL).toBe("security@stackerstash.com");
     expect(SUBPROCESSORS.length).toBeGreaterThanOrEqual(4);
+    expect(SUBPROCESSORS.some((s) => /HomeLab/i.test(s.name))).toBe(false);
+    expect(SUBPROCESSORS.some((s) => s.name === "Resend")).toBe(true);
+    expect(SUBPROCESSORS.some((s) => /OpenAI/.test(s.name))).toBe(true);
+    expect(SUBPROCESSORS.some((s) => /Anthropic/.test(s.name))).toBe(true);
+    expect(SUBPROCESSORS.some((s) => /platform identification/i.test(s.name))).toBe(true);
+    expect(SUBPROCESSORS.some((s) => /BYOK/.test(s.name) && /Gemini/.test(s.name))).toBe(true);
+    expect(SUBPROCESSORS.some((s) => /Cloudflare Web Analytics/.test(s.name))).toBe(true);
+    expect(SUBPROCESSORS.some((s) => /Sentry/.test(s.name))).toBe(true);
+    expect(SUBPROCESSORS.some((s) => /S3-compatible object storage/.test(s.name))).toBe(true);
+    expect(PRICING_TIERS.find((t) => t.id === "free")?.features.some((f) => /\b10\b/.test(f))).toBe(
+      true,
+    );
 
     const privacy = renderRouteHtml("/privacy");
     expect(privacy.appHtml).toContain(LEGAL_ENTITY_NAME);
@@ -349,6 +377,8 @@ describe("Public Header, Footer, Marketing Catalog & Prerender", () => {
     expect(privacy.appHtml).toContain("GDPR");
     expect(privacy.appHtml).toContain("CCPA");
     expect(privacy.appHtml).toContain("Sub-Processor");
+    expect(privacy.appHtml).not.toContain("HomeLab");
+    expect(privacy.appHtml).toContain("Resend");
     expect(privacy.appHtml).toContain("Gemini");
     expect(privacy.appHtml).toContain("OpenAI");
     expect(privacy.appHtml).toContain("Anthropic");

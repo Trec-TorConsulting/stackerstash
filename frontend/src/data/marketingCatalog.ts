@@ -39,10 +39,10 @@ export interface SubProcessor {
 
 export const SUBPROCESSORS: SubProcessor[] = [
   {
-    id: "homelab-hosting",
-    name: "Stacker Stash production hosting (HomeLab K3s)",
+    id: "production-hosting",
+    name: "Stacker Stash production infrastructure (United States)",
     category: "Infrastructure",
-    purpose: "Application hosting, PostgreSQL, Redis, object/media storage, and backups for the hosted SaaS",
+    purpose: "Application hosting, PostgreSQL, Redis, and backups for the hosted SaaS",
     location: "United States",
     optional: false,
   },
@@ -55,12 +55,36 @@ export const SUBPROCESSORS: SubProcessor[] = [
     optional: false,
   },
   {
-    id: "transactional-email",
-    name: "Transactional email provider",
+    id: "resend",
+    name: "Resend",
     category: "Email",
     purpose: "Account verification, invitations, billing receipts, and operational notifications",
-    location: "United States / EU (provider-dependent)",
+    location: "United States",
     optional: false,
+  },
+  {
+    id: "cloudflare-web-analytics",
+    name: "Cloudflare Web Analytics",
+    category: "Infrastructure",
+    purpose: "Optional privacy-oriented traffic analytics beacon on public pages",
+    location: "United States / global",
+    optional: true,
+  },
+  {
+    id: "sentry",
+    name: "Sentry",
+    category: "Infrastructure",
+    purpose: "Optional error and performance monitoring when SENTRY_DSN is configured",
+    location: "United States / EU",
+    optional: true,
+  },
+  {
+    id: "object-storage",
+    name: "S3-compatible object storage (Cloudflare R2 or equivalent)",
+    category: "Infrastructure",
+    purpose: "Optional private media storage for item photos and thumbnails",
+    location: "United States / global",
+    optional: true,
   },
   {
     id: "google-apple-signin",
@@ -71,10 +95,19 @@ export const SUBPROCESSORS: SubProcessor[] = [
     optional: true,
   },
   {
-    id: "google-gemini",
-    name: "Google Gemini (Generative AI)",
+    id: "google-gemini-byok",
+    name: "Google Gemini (BYOK)",
     category: "AI",
-    purpose: "Optional cloud vision/identification when the vault owner enables Gemini BYOK or platform defaults",
+    purpose: "Optional cloud vision/identification when the vault owner configures their own Gemini API key",
+    location: "United States / global",
+    optional: true,
+  },
+  {
+    id: "google-gemini-platform",
+    name: "Google Gemini (platform identification)",
+    category: "AI",
+    purpose:
+      "Optional server-key identification when the vault has no vision BYOK key; photos are processed by Google for identification only and are not used as a marketing gallery",
     location: "United States / global",
     optional: true,
   },
@@ -417,6 +450,7 @@ export const PRICING_TIERS: PricingTier[] = [
     features: [
       "1 Owned Vault",
       "Up to 100 Active Items",
+      "10 platform scans / month (BYOK unlimited)",
       "Guided Scan, Spot Melt & CSV Importer",
       "Shared Vaults & Encrypted BYOK AI",
     ],
@@ -435,6 +469,7 @@ export const PRICING_TIERS: PricingTier[] = [
     features: [
       "Up to 10 Owned Vaults",
       "Unlimited Catalog Items",
+      "100 platform scans / month (BYOK unlimited)",
       "Shared Collaborator Roles",
       "Owner-Backed BYOK Inheritance",
     ],
@@ -454,6 +489,7 @@ export const PRICING_TIERS: PricingTier[] = [
     features: [
       "Unlimited Owned Vaults",
       "Unlimited Catalog Items",
+      "500 platform scans / month (BYOK unlimited)",
       "Insurance Reports & Full Backups",
       "Priority Cloud Support",
     ],
@@ -471,6 +507,7 @@ export const PRICING_TIERS: PricingTier[] = [
     ctaLabel: "Start Dealer Pro",
     features: [
       "Unlimited Vaults & Items",
+      "2000 platform scans / month (BYOK unlimited)",
       "Live-spot Buy Desk with ID capture & police holds",
       "Consignment & Memo-Out ledgers",
       "Customer CRM, resale certificates & want-list auto-match",
@@ -490,6 +527,7 @@ export const PRICING_TIERS: PricingTier[] = [
     features: [
       "Isolated Dedicated Instance",
       "Unlimited Vaults & Items",
+      "5000 platform scans / month (BYOK unlimited)",
       "Custom Subdomain Hosting",
       "Dedicated DB & Media Storage",
     ],

@@ -23,11 +23,21 @@ import { GuidedCameraModal } from "../components/GuidedCameraModal";
 import { Modal } from "../components/Modal";
 import {
   api,
+  isPlatformVisionQuotaError,
   isPlanLimitError,
   type ContainerNode,
   type UserWorkspace,
   type VisionCandidate,
 } from "../lib/api";
+
+const VISION_BYOK_PROVIDERS = new Set([
+  "GEMINI",
+  "OPENAI_API_KEY",
+  "ANTHROPIC_API_KEY",
+  "GROQ_API_KEY",
+  "OPENROUTER_API_KEY",
+  "OLLAMA_URL",
+]);
 import { useWorkspacePermissions } from "../lib/workspaceContext";
 import {
   autoCropImageFile,
@@ -275,6 +285,29 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
     queryFn: api.getContainers,
     enabled: canEdit,
   });
+
+  const { data: billingStatus } = useQuery({
+    queryKey: ["billing-status", activeWorkspaceId],
+    queryFn: api.getBillingStatus,
+    enabled: canEdit,
+  });
+
+  const { data: credentials = [] } = useQuery({
+    queryKey: ["credentials", activeWorkspaceId],
+    queryFn: api.getCredentials,
+    enabled: canEdit,
+  });
+
+  const hasVisionByok = credentials.some(
+    (c) => VISION_BYOK_PROVIDERS.has(c.provider) && c.is_configured,
+  );
+  const platformScansRemaining =
+    !hasVisionByok &&
+    billingStatus?.platform_vision_configured &&
+    billingStatus.platform_vision_enforced &&
+    typeof billingStatus.platform_vision_remaining === "number"
+      ? billingStatus.platform_vision_remaining
+      : null;
 
   const savingRef = useRef(false);
   const createdItemIdRef = useRef<string | null>(null);
@@ -938,7 +971,20 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
           `Identified via ${res.provider_used} (confidence ${Math.round((c.ai_confidence || 0) * 100)}%). Review fields before saving.`
       );
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Identification failed");
+      if (isPlatformVisionQuotaError(err)) {
+        const resetHint = err.reset_at
+          ? ` Resets ${new Date(err.reset_at).toLocaleDateString(undefined, { timeZone: "UTC" })} UTC.`
+          : "";
+        const msg = `Platform scan allowance used (${err.current_usage ?? "?"}/${err.limit ?? "?"}). Upgrade or add a BYOK vision key.${resetHint}`;
+        setError(msg);
+        toast.error(msg);
+        void qc.invalidateQueries({ queryKey: ["billing-status"] });
+      } else if (isPlanLimitError(err)) {
+        setError(err.message);
+        toast.error(err.message);
+      } else {
+        setError(err instanceof Error ? err.message : "Identification failed");
+      }
     } finally {
       setIdentifying(false);
     }
@@ -1181,6 +1227,14 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
         <p className="text-sm text-slate-400">
           Snap a photo with your camera or upload images to identify and catalog your item.
         </p>
+        {platformScansRemaining != null ? (
+          <p className="text-xs text-slate-400 mt-1" data-testid="platform-scans-remaining">
+            {platformScansRemaining} platform scans left this month
+            {platformScansRemaining === 0
+              ? " — upgrade or add a BYOK vision key to continue"
+              : ""}
+          </p>
+        ) : null}
       </div>
 
       {/* Camera & Photo Intake */}

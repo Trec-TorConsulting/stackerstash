@@ -192,6 +192,12 @@ export interface BillingStatus {
   can_start_stripe_checkout?: boolean;
   can_start_native_iap?: boolean;
   manage_hint?: string;
+  platform_vision_configured?: boolean;
+  platform_vision_enforced?: boolean;
+  platform_vision_limit?: number | null;
+  platform_vision_used?: number | null;
+  platform_vision_remaining?: number | null;
+  platform_vision_reset_at?: string | null;
 }
 
 export interface AuthUser {

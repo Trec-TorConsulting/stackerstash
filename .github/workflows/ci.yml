@@ -61,6 +61,8 @@ jobs:
           FIELD_ENCRYPTION_KEY: "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
           DATABASE_URL: "postgresql://stackerstash:stackerstash_ci_pw@127.0.0.1:5432/stackerstash?sslmode=disable"
           REDIS_URL: "redis://127.0.0.1:6379/0"
+          MEDIA_STORAGE_BACKEND: "s3"
+          AWS_STORAGE_BUCKET_NAME: "stackerstash-ci-check"
         run: uv run python manage.py check --deploy --fail-level WARNING
       - name: Pytest 100% coverage
         working-directory: backend

@@ -21,7 +21,7 @@ import { PhotoCropModal } from '../../components/PhotoCropModal';
 import { enqueueScan } from '../../services/offlineQueue';
 import { isDeviceOffline } from '../../hooks/useNetworkStatus';
 import { cleanupTempFile } from '../../services/storage';
-import { useQueryClient } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { manipulateAsync, SaveFormat } from 'expo-image-manipulator';
 import * as Haptics from 'expo-haptics';
 import {
@@ -128,6 +128,32 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
   const queryClient = useQueryClient();
   const insets = useSafeAreaInsets();
   const { user, currentWorkspace } = useAuth();
+  const { data: billingStatus } = useQuery({
+    queryKey: ['billing-status', currentWorkspace?.id],
+    queryFn: () => api.getBillingStatus(),
+  });
+  const { data: credentials = [] } = useQuery({
+    queryKey: ['credentials', currentWorkspace?.id],
+    queryFn: () => api.getCredentials(),
+  });
+  const hasVisionByok = credentials.some(
+    (c: { provider: string; is_configured?: boolean }) =>
+      [
+        'GEMINI',
+        'OPENAI_API_KEY',
+        'ANTHROPIC_API_KEY',
+        'GROQ_API_KEY',
+        'OPENROUTER_API_KEY',
+        'OLLAMA_URL',
+      ].includes(c.provider) && Boolean(c.is_configured)
+  );
+  const platformScansRemaining =
+    !hasVisionByok &&
+    billingStatus?.platform_vision_configured &&
+    billingStatus.platform_vision_enforced &&
+    typeof billingStatus.platform_vision_remaining === 'number'
+      ? billingStatus.platform_vision_remaining
+      : null;
   const [cropTarget, setCropTarget] = useState<'obverse' | 'reverse' | null>(null);
 
   const [obverseUri, setObverseUri] = useState<string | null>(captures?.obverseUri || null);
@@ -345,11 +371,26 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
       }
     } catch (err: any) {
       console.warn('AI identification error:', err);
-      setAiNotice(
-        err?.message?.includes('prepar') || err?.message?.includes('normalize')
-          ? 'Photos are still preparing. Try AI Identify again in a moment.'
-          : 'Could not reach AI identification service. Please check network.'
-      );
+      if (err instanceof ApiError && err.code === 'PLATFORM_VISION_QUOTA') {
+        const details = (err.details || {}) as {
+          current_usage?: number;
+          limit?: number;
+          reset_at?: string;
+        };
+        const resetHint = details.reset_at
+          ? ` Resets ${new Date(details.reset_at).toLocaleDateString()}.`
+          : '';
+        setAiNotice(
+          `Platform scan allowance used (${details.current_usage ?? '?'}/${details.limit ?? '?'}). Upgrade or add a BYOK vision key.${resetHint}`
+        );
+        void queryClient.invalidateQueries({ queryKey: ['billing-status'] });
+      } else {
+        setAiNotice(
+          err?.message?.includes('prepar') || err?.message?.includes('normalize')
+            ? 'Photos are still preparing. Try AI Identify again in a moment.'
+            : 'Could not reach AI identification service. Please check network.'
+        );
+      }
     } finally {
       setIsIdentifying(false);
     }
@@ -867,6 +908,12 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
           </>
         )}
       </TouchableOpacity>
+      {platformScansRemaining != null ? (
+        <Text style={{ color: '#94A3B8', fontSize: 12, marginTop: 8 }} testID="platform-scans-remaining">
+          {platformScansRemaining} platform scans left this month
+          {platformScansRemaining === 0 ? ' — upgrade or add a BYOK vision key' : ''}
+        </Text>
+      ) : null}
 
       {/* AI Feedback Notice */}
       {aiNotice && (

@@ -9,6 +9,7 @@ from apps.accounts.api import auth_router, feedback_router, settings_router
 from apps.accounts.auth import RateLimitExceeded
 from apps.accounts.billing_api import BILLING_RAIL_CONFLICT, BillingRailConflict, billing_router
 from apps.accounts.models import PlanLimitExceeded
+from apps.accounts.platform_vision import PlatformVisionQuotaExceeded
 from apps.accounts.social_webauthn import social_webauthn_router
 from apps.alerts.api import alerts_router
 from apps.catalog.api import catalog_router
@@ -111,6 +112,22 @@ def handle_plan_limit_exceeded(request, exc: PlanLimitExceeded):
     if getattr(exc, "required_tier", None):
         body["required_tier"] = exc.required_tier
     return api.create_response(request, body, status=402)
+
+
+@api.exception_handler(PlatformVisionQuotaExceeded)
+def handle_platform_vision_quota(request, exc: PlatformVisionQuotaExceeded):
+    return api.create_response(
+        request,
+        {
+            "detail": exc.detail,
+            "code": "PLATFORM_VISION_QUOTA",
+            "current_usage": exc.current_usage,
+            "limit": exc.limit,
+            "current_tier": exc.current_tier,
+            "reset_at": exc.reset_at.isoformat(),
+        },
+        status=402,
+    )
 
 
 @api.exception_handler(HoldPeriodActive)

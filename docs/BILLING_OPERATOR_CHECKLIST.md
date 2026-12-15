@@ -13,7 +13,7 @@ Use before enabling `BILLING_ENFORCE_TIERS=true` in production (`stackerstash.co
 | `APPLE_SHARED_SECRET` | StoreKit receipt / ASN enforcement |
 | `APPLE_BUNDLE_ID` | App Store bundle id (default `com.stackerstash.mobile`) |
 | `GOOGLE_PLAY_SERVICE_ACCOUNT_JSON` | Play purchase verify + RTDN enforcement |
-| `GOOGLE_PLAY_PACKAGE_NAME` | Play package (default `com.stackerstash.app`) |
+| `GOOGLE_PLAY_PACKAGE_NAME` | Play package (default `com.stackerstash.mobile`) |
 | `BILLING_ENFORCE_TIERS` | Quota + fail-closed IAP (`true` in prod) |
 | `APP_BASE_URL` | Stripe success/cancel return URLs |
 

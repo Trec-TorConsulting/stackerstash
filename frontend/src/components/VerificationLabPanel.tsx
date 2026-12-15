@@ -102,7 +102,13 @@ export function VerificationLabPanel({ itemId, physicallyVerified }: Props) {
       }
     } catch (e) {
       setListening(false);
-      toast.error(e instanceof Error ? e.message : "Microphone / AudioContext failed");
+      const message =
+        e instanceof DOMException && e.name === "NotAllowedError"
+          ? e.message || "Permission denied"
+          : e instanceof Error
+            ? e.message
+            : "Microphone / AudioContext failed";
+      toast.error(message);
     }
   }
 

@@ -149,7 +149,29 @@ def test_settings_production_branches_and_database_url(monkeypatch):
             importlib.reload(settings_mod)
 
         monkeypatch.setenv("APP_BASE_URL", "https://stackerstash.com")
+        monkeypatch.delenv("MEDIA_STORAGE_BACKEND", raising=False)
+        monkeypatch.delenv("USE_X_ACCEL_REDIRECT", raising=False)
+        monkeypatch.delenv("MEDIA_ACCEL_VOLUME", raising=False)
+        with pytest.raises(RuntimeError, match="django.views.static.serve"):
+            importlib.reload(settings_mod)
+
+        monkeypatch.setenv("USE_X_ACCEL_REDIRECT", "true")
+        with pytest.raises(RuntimeError, match="MEDIA_ACCEL_VOLUME"):
+            importlib.reload(settings_mod)
+
+        monkeypatch.setenv("MEDIA_ACCEL_VOLUME", "true")
         importlib.reload(settings_mod)
+        assert settings_mod.USE_X_ACCEL_REDIRECT is True
+        assert settings_mod.MEDIA_ACCEL_VOLUME is True
+
+        monkeypatch.setenv("USE_X_ACCEL_REDIRECT", "false")
+        monkeypatch.setenv("MEDIA_ACCEL_VOLUME", "false")
+        monkeypatch.setenv("MEDIA_STORAGE_BACKEND", "s3")
+        monkeypatch.setenv("AWS_STORAGE_BUCKET_NAME", "prod-media")
+        importlib.reload(settings_mod)
+        assert settings_mod.MEDIA_STORAGE_BACKEND == "s3"
+        assert settings_mod.STORAGES["default"]["BACKEND"].endswith("S3Storage")
+
         assert settings_mod.DATABASES["default"]["ENGINE"] == "django.db.backends.postgresql"
         assert settings_mod.DATABASES["default"]["HOST"] == "dbhost"
         assert settings_mod.DATABASES["default"]["OPTIONS"] == {"sslmode": "require"}
@@ -172,6 +194,10 @@ def test_settings_production_branches_and_database_url(monkeypatch):
         monkeypatch.delenv("CSRF_TRUSTED_ORIGINS", raising=False)
         monkeypatch.delenv("APP_BASE_URL", raising=False)
         monkeypatch.delenv("DATABASE_URL", raising=False)
+        monkeypatch.delenv("MEDIA_STORAGE_BACKEND", raising=False)
+        monkeypatch.delenv("USE_X_ACCEL_REDIRECT", raising=False)
+        monkeypatch.delenv("MEDIA_ACCEL_VOLUME", raising=False)
+        monkeypatch.delenv("AWS_STORAGE_BUCKET_NAME", raising=False)
         importlib.reload(settings_mod)
 
 
