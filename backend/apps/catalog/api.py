@@ -28,6 +28,7 @@ from config.media_signing import build_signed_media_url
 
 from .holds import HOLD_BLOCKED_STATUSES, assert_not_on_hold
 from .image_processing import (
+    _is_tight_slab_cutout,
     extract_coin_and_slab_images,
     generate_image_thumbnail,
     process_item_image,
@@ -1917,8 +1918,11 @@ def upload_item_photo(
                     auto_crop=True,
                 )
                 rw, rh = recovered[1], recovered[2]
-                # Accept portrait (or square-ish) holder recovery; drop coin if it engulfs it.
-                if rh >= int(rw * 1.05) or coin_res is None:
+                recovered_bytes = recovered[0]
+                # Accept only a tight holder cutout — never a full-frame phone portrait.
+                with Image.open(io.BytesIO(recovered_bytes)) as recovered_img:
+                    tight = _is_tight_slab_cutout(recovered_img.convert("RGBA"))
+                if tight and (rh >= int(rw * 1.05) or coin_res is None):
                     slab_res = recovered
                     if coin_res is not None:
                         _cb, cw, ch, _ce = coin_res
@@ -1926,6 +1930,12 @@ def upload_item_photo(
                             coin_res = None
             except Exception:
                 logger.debug("Graded-slab rectangular recovery failed", exc_info=True)
+
+        # Prefer holder-only over a garbage circular face when recovery produced a slab.
+        if slab_res is not None and coin_res is not None:
+            _cb, cw, ch, _ce = coin_res
+            if abs(cw - ch) < 40 and max(cw, ch) >= 0.72 * min(slab_res[1], slab_res[2]):
+                coin_res = None
 
         if coin_res is not None or slab_res is not None:
             slab_label = _FACE_TO_SLAB_LABEL[label]

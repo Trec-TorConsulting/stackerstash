@@ -1167,6 +1167,75 @@ def _assert_slab_companion_not_circular_porthole(slab_bytes: bytes, sw: int, sh:
         assert slab_img.size == (sw, sh)
 
 
+def _synthetic_small_pcgs_on_carbon_mat() -> Image.Image:
+    """Small PCGS-like holder on a large carbon-fiber mat (Guam re-scan geometry)."""
+    desk = _carbon_fiber_mat(1100, 1500)
+    holder = Image.new("RGB", (420, 780), (236, 238, 242))
+    draw = ImageDraw.Draw(holder)
+    draw.rectangle((22, 36, 398, 150), fill=(250, 250, 252), outline=(35, 35, 40), width=2)
+    draw.rectangle((95, 340, 325, 570), fill=(255, 255, 255), outline=(18, 18, 22), width=5)
+    draw.ellipse((120, 365, 300, 545), fill=(168, 168, 174), outline=(45, 45, 50), width=3)
+    holder_s = holder.resize((280, 520), Image.Resampling.LANCZOS)
+    desk.paste(holder_s, (180, 120))
+    return desk
+
+
+def test_isolate_small_pcgs_slab_on_carbon_mat_is_tight():
+    from apps.catalog.image_processing import (
+        _isolate_rectangular_holder,
+        _is_tight_slab_cutout,
+        extract_coin_and_slab_images,
+    )
+
+    desk = _synthetic_small_pcgs_on_carbon_mat()
+    cut = _isolate_rectangular_holder(desk, shape_hint="slab")
+    assert _is_tight_slab_cutout(cut)
+    cw, ch = cut.size
+    assert ch > cw
+    assert 0.46 <= (cw / ch) <= 0.72
+    assert max(cw, ch) < min(desk.size) * 0.75
+
+    buf = io.BytesIO()
+    desk.save(buf, format="JPEG", quality=95)
+    coin_res, slab_res = extract_coin_and_slab_images(buf.getvalue(), enhance=False)
+    assert slab_res is not None
+    _sb, sw, sh, _sext = slab_res
+    assert sh > sw
+    assert 0.46 <= (sw / sh) <= 0.75
+    # Full-frame phone portrait must not be accepted as the slab layer.
+    assert not (sw == 1100 and sh == 1500)
+
+
+def test_is_tight_slab_cutout_rejects_full_frame_phone_portrait():
+    from apps.catalog.image_processing import _is_tight_slab_cutout
+
+    full = Image.new("RGBA", (1536, 2048), (40, 40, 44, 255))
+    assert _is_tight_slab_cutout(full) is False
+
+
+def test_extract_holder_only_when_coin_window_is_garbage():
+    from unittest.mock import patch
+
+    from apps.catalog.image_processing import extract_coin_and_slab_images
+
+    img = _synthetic_slab_with_inner_coin_window()
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+    # Circular sliver: transparent corners but almost no opaque center mass.
+    sliver = Image.new("RGBA", (200, 200), (0, 0, 0, 0))
+    ImageDraw.Draw(sliver).ellipse((2, 80, 40, 120), fill=(180, 180, 185, 255))
+    with patch(
+        "apps.catalog.image_processing._coinsnap_coin_from_holder",
+        return_value=sliver,
+    ), patch(
+        "apps.catalog.image_processing.detect_circular_coin",
+        return_value=None,
+    ):
+        coin_res, slab_res = extract_coin_and_slab_images(buf.getvalue(), enhance=False)
+    assert coin_res is None
+    assert slab_res is not None
+
+
 def test_extract_rejects_large_circle_over_tall_slab_as_coin_layer():
     """A disk that engulfs label+body must not become the OBVERSE coin cutout."""
     from unittest.mock import patch
