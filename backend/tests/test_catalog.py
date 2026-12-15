@@ -465,23 +465,19 @@ def test_graded_slab_upload_recovers_rectangular_holder_when_dual_returns_portho
     _, _, token_a = user_a
     headers_a = {"HTTP_AUTHORIZATION": f"Bearer {token_a}"}
 
-    # Tall synthetic PCGS-like holder for rectangular recovery via process_item_image.
-    desk = Image.new("RGB", (720, 1100), (30, 30, 34))
-    draw = ImageDraw.Draw(desk)
-    ox, oy, ow, oh = 150, 80, 420, 780
-    draw.rounded_rectangle(
-        (ox, oy, ox + ow, oy + oh),
-        radius=22,
-        fill=(236, 238, 242),
-        outline=(170, 178, 188),
-        width=4,
-    )
-    draw.rectangle((ox + 22, oy + 36, ox + ow - 22, oy + 150), fill=(250, 250, 252))
-    ww = 230
-    wx, wy = ox + (ow - ww) // 2, oy + 340
-    draw.rectangle((wx, wy, wx + ww, wy + ww), fill=(255, 255, 255), outline=(18, 18, 22), width=5)
-    cx, cy, r = wx + ww // 2, wy + ww // 2, 95
-    draw.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(168, 168, 174))
+    # Small holder on carbon mat — recovery must trim to the holder, not the phone frame.
+    desk = Image.new("RGB", (1100, 1500), (28, 28, 32))
+    mat_draw = ImageDraw.Draw(desk)
+    for y in range(0, 1500, 8):
+        for x in range(0, 1100, 8):
+            if ((x // 8) + (y // 8)) % 2 == 0:
+                mat_draw.rectangle((x, y, x + 5, y + 5), fill=(46, 46, 50))
+    holder = Image.new("RGB", (280, 520), (236, 238, 242))
+    hd = ImageDraw.Draw(holder)
+    hd.rectangle((14, 22, 266, 95), fill=(250, 250, 252), outline=(35, 35, 40), width=2)
+    hd.rectangle((55, 210, 225, 380), fill=(255, 255, 255), outline=(18, 18, 22), width=4)
+    hd.ellipse((75, 230, 205, 360), fill=(168, 168, 174))
+    desk.paste(holder, (180, 120))
     buf = io.BytesIO()
     desk.save(buf, format="JPEG", quality=95)
     raw = buf.getvalue()
@@ -501,7 +497,7 @@ def test_graded_slab_upload_recovers_rectangular_holder_when_dual_returns_portho
                 "category": "SLAB",
                 "grading_service": "PCGS",
                 "grade": "PR 69",
-                "cert_number": "55995912",
+                "cert_number": "55995999",
             }
         ),
         content_type="application/json",
@@ -529,7 +525,10 @@ def test_graded_slab_upload_recovers_rectangular_holder_when_dual_returns_portho
     by_label = {p["label"]: p for p in detail["photos"]}
     assert "SLAB_FRONT" in by_label
     assert by_label["SLAB_FRONT"]["height"] > by_label["SLAB_FRONT"]["width"]
-    # Porthole coin must not remain as the only face; if OBVERSE exists it is smaller.
+    # Must be a tight holder crop, not the 1100×1500 desk frame.
+    assert by_label["SLAB_FRONT"]["width"] < 900
+    assert by_label["SLAB_FRONT"]["height"] < 1200
+    # Porthole coin must not remain as the vault-only face.
     if "OBVERSE" in by_label:
         assert max(by_label["OBVERSE"]["width"], by_label["OBVERSE"]["height"]) < 0.72 * min(
             by_label["SLAB_FRONT"]["width"], by_label["SLAB_FRONT"]["height"]

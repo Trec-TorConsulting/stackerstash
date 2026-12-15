@@ -3352,6 +3352,111 @@ def _detect_dark_backdrop_holder_bounds(img: Image.Image) -> tuple[int, int, int
     return x0, y0, x1, y1
 
 
+def _detect_textured_dark_mat_holder_bounds(img: Image.Image) -> tuple[int, int, int, int] | None:
+    """
+    Axis-aligned bounds of a small portrait grading holder on a carbon-fiber / dark mat.
+
+    Studio near-black detection intentionally rejects these mats; this path finds the
+    brighter plastic+label silhouette without treating the whole desk as the holder.
+    """
+    arr = np.array(img.convert("RGB"))
+    h, w = arr.shape[:2]
+    if h < 96 or w < 72:
+        return None
+    gray = cv2.cvtColor(arr, cv2.COLOR_RGB2GRAY)
+    border = np.concatenate([gray[0, :], gray[-1, :], gray[:, 0], gray[:, -1]])
+    border_med = float(np.median(border))
+    # Dark textured desk, not a bright table or already-cropped holder.
+    if border_med > 70.0 or border_med < 8.0:
+        return None
+    # Skip true studio black — handled by `_detect_dark_backdrop_holder_bounds`.
+    if float((border < 18.0).mean()) >= 0.50:
+        return None
+
+    # Holder plastic/label is substantially brighter than the mat border.
+    thr = max(border_med + 28.0, float(np.percentile(border, 75)) + 18.0)
+    thr = min(thr, 140.0)
+    mask = (gray > thr).astype(np.uint8) * 255
+    k = max(5, int(min(h, w) * 0.014) | 1)
+    mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, np.ones((k, k), np.uint8))
+    ko = max(3, k // 2) | 1
+    mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, np.ones((ko, ko), np.uint8))
+
+    n_labels, labels, stats, _centroids = cv2.connectedComponentsWithStats(mask, connectivity=8)
+    frame_area = float(w * h)
+    best: tuple[int, int, int, int] | None = None
+    best_area = 0
+    for i in range(1, n_labels):
+        x, y, bw, bh, area = stats[i]
+        if bw < 36 or bh < 48:
+            continue
+        if bh < int(bw * 1.12):
+            continue
+        ratio = bw / float(bh)
+        if ratio < 0.46 or ratio > 0.70:
+            continue
+        area_frac = float(area) / frame_area
+        # Small-in-frame holders on mats; reject near-full-frame mats.
+        if area_frac < 0.035 or area_frac > 0.55:
+            continue
+        bbox_frac = float(bw * bh) / frame_area
+        if bbox_frac > 0.62:
+            continue
+        solidity = float(area) / max(1.0, float(bw * bh))
+        if solidity < 0.45:
+            continue
+        if area > best_area:
+            best_area = int(area)
+            pad = max(2, int(min(bw, bh) * 0.02))
+            best = (
+                max(0, int(x) - pad),
+                max(0, int(y) - pad),
+                min(w, int(x + bw) + pad),
+                min(h, int(y + bh) + pad),
+            )
+    return best
+
+
+def _is_tight_slab_cutout(rgba: Image.Image) -> bool:
+    """True when cutout looks like an isolated holder, not a full-frame phone portrait."""
+    arr = np.array(rgba.convert("RGBA"))
+    h, w = arr.shape[:2]
+    if h < 40 or w < 32:
+        return False
+    alpha = arr[:, :, 3]
+    opaque = alpha > 200
+    opaque_frac = float(opaque.mean())
+    if opaque_frac < 0.08:
+        return False
+    corner_opaque = all(
+        int(alpha[r, c]) > 200
+        for r, c in ((0, 0), (0, w - 1), (h - 1, 0), (h - 1, w - 1))
+    )
+    frame_aspect = min(w, h) / float(max(w, h))
+    # Uncropped camera frames are fully opaque including corners (Guam SLAB_FRONT).
+    # Already-cropped solid holder canvases are portrait near ~0.55 and OK.
+    if opaque_frac >= 0.98 and corner_opaque:
+        if 0.46 <= frame_aspect <= 0.70 and max(w, h) >= int(min(w, h) * 1.15):
+            return True
+        return False
+    # Typical phone still 3:4 / 4:3 with no alpha punch-out.
+    if corner_opaque and opaque_frac >= 0.95 and 0.72 <= frame_aspect <= 0.80:
+        return False
+    ys, xs = np.where(opaque)
+    if len(xs) < 80:
+        return False
+    x0, x1 = int(xs.min()), int(xs.max())
+    y0, y1 = int(ys.min()), int(ys.max())
+    bw, bh = x1 - x0 + 1, y1 - y0 + 1
+    long_side, short_side = max(bw, bh), min(bw, bh)
+    if long_side < int(short_side * 1.10):
+        return False
+    ratio = short_side / float(long_side)
+    if ratio < 0.42 or ratio > 0.78:
+        return False
+    return True
+
+
 def _card_holder_usable(cut: Image.Image) -> bool:
     """A trading card is portrait near 2.5×3.5, not a tall art-panel strip."""
     alpha = cut.convert("RGBA").getchannel("A")
@@ -3589,6 +3694,9 @@ def _isolate_rectangular_holder(
         if shape_hint == "rect" and not _source_has_grader_label(src):
             return None
         bounds = _detect_dark_backdrop_holder_bounds(src)
+        if bounds is None and shape_hint == "slab":
+            # Carbon-fiber / dark textured mats (Guam re-scan): small bright holder.
+            bounds = _detect_textured_dark_mat_holder_bounds(src)
         if bounds is None:
             return None
         x0, y0, x1, y1 = bounds
@@ -3602,12 +3710,13 @@ def _isolate_rectangular_holder(
         cut = extract_rectangular_cutout(rgba_src, rect, corner_ratio=0.015)
         if require_grader_label and not _source_has_grader_label(cut):  # pragma: no cover — label detector is stochastic
             return None  # pragma: no cover
-        # Full-bleed studio shots leave opaque slab pixels on the frame edge —
-        # that is correct. Skip the strict transparent-margin gate here.
         alpha = cut.convert("RGBA").getchannel("A")
         bbox = alpha.point(lambda a: 255 if a > 32 else 0).getbbox()
         if not bbox:  # pragma: no cover — empty alpha crops are filtered earlier in practice
             return None  # pragma: no cover
+        # Reject uncropped phone frames; accept rounded-rect holder cutouts.
+        if shape_hint == "slab" and not _is_tight_slab_cutout(cut):
+            return None
         return cut
 
     dark_cut = _from_dark_backdrop()
@@ -4077,8 +4186,10 @@ def _plausible_slab_holder(
 
     Accepts landscape crops of tall holders (label beside coin) as long as the
     long/short aspect looks like a slab; square GrabCut mats around loose coins
-    are rejected.
+    and full-frame phone portraits are rejected.
     """
+    if not _is_tight_slab_cutout(slab_rgba):
+        return False
     w, h = slab_rgba.size
     if h < 32 or w < 32:
         return False
@@ -4092,6 +4203,27 @@ def _plausible_slab_holder(
     # Prefer clean or elongated silhouettes (tall in either orientation).
     elongated = long_side >= int(short_side * 1.15)
     return bool(slab_clean or slab_tall or elongated)
+
+
+def _coin_cutout_is_usable_window(coin_img: Image.Image) -> bool:
+    """Reject circular garbage (desk/plastic slivers) that are not a coin window."""
+    arr = np.array(coin_img.convert("RGBA"))
+    h, w = arr.shape[:2]
+    if h < 32 or w < 32:
+        return False
+    if abs(w - h) > max(48, int(0.2 * max(w, h))):
+        return False
+    alpha = arr[:, :, 3]
+    corners = [int(alpha[0, 0]), int(alpha[0, -1]), int(alpha[-1, 0]), int(alpha[-1, -1])]
+    if int(alpha[h // 2, w // 2]) < 180:
+        return False
+    opaque_frac = float((alpha > 200).mean())
+    corners_transparent = all(c < 40 for c in corners)
+    if corners_transparent:
+        # Inscribed circle ≈ 0.78 of a square; edge slivers are far lower.
+        return opaque_frac >= 0.50
+    # Solid test canvases / non-masked cutouts: require a filled near-square face.
+    return opaque_frac >= 0.70
 
 
 def extract_coin_and_slab_images(
@@ -4177,6 +4309,11 @@ def extract_coin_and_slab_images(
             out = _enhance_detail(out)
         return _encode_processed_image(out, force_png=True)
 
+    # Prefer a tight holder over a garbage circular face.
+    if coin_img is not None and not _coin_cutout_is_usable_window(coin_img):
+        coin_img = None
+        found_in_holder = False
+
     if coin_img is not None:
         try:
             coin_img = ensure_content_upright(coin_img, shape_hint="coin")
@@ -4184,21 +4321,29 @@ def extract_coin_and_slab_images(
             logger.debug("Coin upright failed", exc_info=True)
         if enhance:
             coin_img = _enhance_detail(coin_img)
-        coin_encoded = _encode_processed_image(coin_img, force_png=True)
-        keep_slab = False
-        if found_in_holder and (slab_ok or holder_plausible):
-            keep_slab = True
-        elif slab_ok and not found_in_holder:
-            # Raw coin + incidental tall cutout: only keep slab when it's a real holder.
-            keep_slab = slab_rgba.size[1] >= max(coin_img.size) * 2.2
-        elif holder_plausible and not found_in_holder:
-            # Partial isolation still beats dropping the holder for a graded slab path.
-            keep_slab = max(slab_rgba.size) >= max(coin_img.size) * 1.6
-        if keep_slab:
-            return coin_encoded, _encode_slab()
-        return coin_encoded, None
+        # Re-check after upright/enhance in case orientation exposed a sliver.
+        if not _coin_cutout_is_usable_window(coin_img):
+            coin_img = None
+            found_in_holder = False
+        else:
+            coin_encoded = _encode_processed_image(coin_img, force_png=True)
+            keep_slab = False
+            if found_in_holder and (slab_ok or holder_plausible):
+                keep_slab = True
+            elif slab_ok and not found_in_holder:
+                # Raw coin + incidental tall cutout: only keep slab when it's a real holder.
+                keep_slab = slab_rgba.size[1] >= max(coin_img.size) * 2.2
+            elif holder_plausible and not found_in_holder:
+                # Partial isolation still beats dropping the holder for a graded slab path.
+                keep_slab = max(slab_rgba.size) >= max(coin_img.size) * 1.6
+            if keep_slab and _is_tight_slab_cutout(slab_rgba):
+                return coin_encoded, _encode_slab()
+            if keep_slab and not _is_tight_slab_cutout(slab_rgba):
+                # Do not ship a full-frame faux slab beside a coin.
+                return coin_encoded, None
+            return coin_encoded, None
 
-    if slab_ok or holder_plausible:
+    if (slab_ok or holder_plausible) and _is_tight_slab_cutout(slab_rgba):
         return None, _encode_slab()
     return None, None
 
