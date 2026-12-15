@@ -253,3 +253,29 @@ A paid plan chosen at registration SHALL start monthly Stripe Checkout only afte
 #### Scenario: Active IAP rail does not start a second Checkout
 - **WHEN** Checkout returns HTTP 409 because Apple or Google is the locked rail
 - **THEN** the app explains the conflict and leaves the current tier unchanged
+
+### Requirement: Monthly platform vision allowance by tier
+When tier enforcement is on, the owner's UTC-month platform vision allowance SHALL be 10, 100, 500, 2000, and 5000 for Free, Plus, Unlimited, Dealer Pro, and Dedicated. Billing status SHALL report limit, used, and reset time when the platform key is set. Editors spend the vault owner's allowance. Self-host mode SHALL not enforce the meter.
+
+#### Scenario: Plus owner has a 100-unit allowance
+- **WHEN** a Plus owner requests billing status while the platform key is configured
+- **THEN** `platform_vision_limit` is 100
+
+#### Scenario: Editor on a shared vault spends the owner's allowance
+- **WHEN** an editor of a shared vault completes a platform identification
+- **THEN** the unit is charged to the vault owner's monthly allowance, not a separate editor counter
+
+#### Scenario: Self-hosted status does not enforce the meter
+- **WHEN** `BILLING_ENFORCE_TIERS` is false
+- **THEN** billing status reports platform vision enforcement off and platform calls are not rejected for quota
+
+### Requirement: Store application ids match the shipped mobile app
+`APPLE_BUNDLE_ID` and `GOOGLE_PLAY_PACKAGE_NAME` SHALL default to `com.stackerstash.mobile`, the same bundle id and Android package as `mobile/app.json`. IAP verification SHALL reject a receipt or purchase token whose bundle or package does not match the configured id.
+
+#### Scenario: Android purchase token for a different package is rejected
+- **WHEN** `BILLING_ENFORCE_TIERS` is true and a client submits a Google purchase whose package is not `GOOGLE_PLAY_PACKAGE_NAME`
+- **THEN** verification does not activate a paid tier
+
+#### Scenario: Defaults match the Expo application id
+- **WHEN** both env vars are unset
+- **THEN** Apple and Google verification use `com.stackerstash.mobile`
