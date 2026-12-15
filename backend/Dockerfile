@@ -22,7 +22,7 @@ COPY --from=builder /app/.venv /app/.venv
 COPY . .
 
 RUN mkdir -p /app/media /app/staticfiles \
-    && DJANGO_SECRET_KEY=collectstatic-build-only-placeholder-0123456789abcdef0123456789 FIELD_ENCRYPTION_KEY=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= DJANGO_ALLOWED_HOSTS=localhost DATABASE_URL=postgres://build:build@localhost:5432/build .venv/bin/python manage.py collectstatic --noinput \
+    && DJANGO_SECRET_KEY=collectstatic-build-only-placeholder-0123456789abcdef0123456789 FIELD_ENCRYPTION_KEY=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= DJANGO_ALLOWED_HOSTS=localhost DATABASE_URL=postgres://build:build@localhost:5432/build MEDIA_ACCEL_VOLUME=true .venv/bin/python manage.py collectstatic --noinput \
     && chown -R 10001:10001 /app
 
 USER 10001

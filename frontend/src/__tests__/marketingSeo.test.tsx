@@ -138,7 +138,7 @@ describe("Static Crawler Assets & Edge Config", () => {
     expect(nginxConf).toContain("try_files $uri $uri/index.html /index.html;");
     expect(nginxConf).toContain('add_header Cache-Control "public, max-age=31536000, immutable";');
     expect(nginxConf).toContain('add_header Cache-Control "no-cache, must-revalidate";');
-    expect(nginxConf).toContain("include /etc/nginx/snippets/security-headers.conf;");
+    expect(nginxConf).toContain("include /tmp/security-headers.conf;");
     expect(nginxConf).toContain("listen 8080;");
     expect(nginxConf).toContain("proxy_set_header X-Real-IP $remote_addr;");
     expect(nginxConf).toContain("proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;");
