@@ -259,8 +259,8 @@ export const ASSET_CATEGORIES: AssetCategory[] = [
       "Track Morgan/Peace dollars, sovereign bullion coins, hammered ancients, mint marks, varieties, and raw vs. certified grades.",
     highlights: [
       "Year, mint mark, country, denomination, and series indexing",
-      "Silver/Gold fine-troy-ounce content and melt floor tracking",
-      "PCGS, NGC, CACG, and ANACS slab verification links",
+      "Circulating coins in cardboard 2×2 flips framed to the coin rim",
+      "PCGS/NGC graded slabs with holder + coin dual vault photos",
     ],
   },
   {
@@ -307,9 +307,10 @@ export const FEATURE_PILLARS: FeaturePillar[] = [
     title: "Guided Camera, Auto-Crop & Forensics",
     badge: "Capture Engine",
     summary:
-      "Snap crisp obverse, reverse, or slab photos with Circle, Rectangle, and 3:4 Card reticles, 1x–3x zoom, and HEIC normalization.",
+      "Snap crisp obverse, reverse, or slab photos with Circle, Rectangle, and 3:4 Card reticles, 1x–3x zoom, and HEIC normalization—including coins in 2×2 flips and graded holders.",
     bullets: [
       "Live focus, glare, and highlight clipping checks before capture",
+      "2×2 flip coins framed to the rim; graded slabs keep tight holder cutouts",
       "Automatic edge crop, tilt deskew, and non-destructive crop undo",
       "Anti-pic-of-a-pic screen/moire authenticity checks on uploads",
     ],
@@ -319,8 +320,9 @@ export const FEATURE_PILLARS: FeaturePillar[] = [
     title: "Local-First OCR, Barcode & Vision Cascade",
     badge: "Zero-Wait AI",
     summary:
-      "Identify items locally before spending external AI tokens: barcode/QR + RapidOCR + static reference catalog, then Gemini Vision or Ollama.",
+      "Identify items locally before spending external AI tokens: barcode/QR + RapidOCR + static reference catalog, then tiered platform vision scans or BYOK Gemini / Ollama.",
     bullets: [
+      "Monthly platform scans without a personal vision key; BYOK stays unlimited",
       "Accordion-organized scan details auto-expand right after AI ID",
       "Fast Bulk Mode for high-volume coin, slab, and card intake",
       "Background Auto-Sort classification keeps categories organized",
@@ -383,11 +385,11 @@ export const SHOWCASE_TABS: ShowcaseTab[] = [
     label: "Vision Scan & Local AI",
     headline: "Identify coins, notes, slabs & cards in seconds",
     summary:
-      "Guided camera capture normalizes framing and checks glare/screen artifacts before running RapidOCR, barcode decoding, static reference lookup, and BYOK Gemini or self-hosted Ollama.",
+      "Guided camera capture normalizes framing—including coins in 2×2 flips and graded slabs—then runs RapidOCR, barcode decoding, static catalog lookup, and tiered platform vision or BYOK Gemini / Ollama.",
     steps: [
-      "Select Circle, Rectangle, or 3:4 Card reticle and snap Front + Back",
+      "Select Circle, Rectangle, or 3:4 Card reticle and snap Front + Back (coin-in-2×2 or slab)",
       "Local RapidOCR + catalog lookup populates fields without external calls when matched",
-      "Scan details accordion auto-expands with extracted year, mint, metal, cert, and grade",
+      "Platform scans work without BYOK; optional BYOK remains unlimited and unmetered",
     ],
     metrics: [
       { label: "Identification Stages", value: "OCR -> Catalog -> Vision" },
@@ -546,6 +548,12 @@ export const SELF_HOSTED_OPTION = {
 };
 
 export const FAQ_ITEMS: FaqItem[] = [
+  {
+    id: "platform-scans",
+    question: "Do I need my own Gemini key to scan a coin?",
+    answer:
+      "No. Free and paid tiers include a monthly platform scan allowance for identification when the vault has no vision BYOK key. Adding your own Gemini, OpenAI, Anthropic, or Ollama key keeps cloud/local vision unlimited and does not count against the platform allowance. Local OCR, cert lookup, and catalog cache hits stay free either way.",
+  },
   {
     id: "byok",
     question: "How does Bring Your Own Key (BYOK) work with Shared Vaults?",

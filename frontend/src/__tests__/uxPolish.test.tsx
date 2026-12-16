@@ -83,20 +83,25 @@ describe("polish-collector-web-experience", () => {
   });
 
   it("shows What's New once per version key and stays dismissed after reload", () => {
-    const { unmount } = render(<WhatsNewDialog version="2026.12.10" />);
+    const { unmount } = render(<WhatsNewDialog version="2026.12.15" />);
     expect(screen.getByText(/What's New in Stacker Stash/i)).toBeInTheDocument();
+    expect(screen.getByText(/Platform Scans Without a Vision Key/i)).toBeInTheDocument();
+    expect(screen.getByText(/Coins in 2×2 Flips/i)).toBeInTheDocument();
+    expect(screen.getByText(/Graded Slab Vault Photos/i)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /Got it/i }));
     expect(screen.queryByText(/What's New in Stacker Stash/i)).not.toBeInTheDocument();
     unmount();
 
     // Reload same version -> stays dismissed
-    const second = render(<WhatsNewDialog version="2026.12.10" />);
+    const second = render(<WhatsNewDialog version="2026.12.15" />);
     expect(screen.queryByText(/What's New in Stacker Stash/i)).not.toBeInTheDocument();
     second.unmount();
 
-    // Newer version -> shows again
-    render(<WhatsNewDialog version="2026.12.20" />);
-    expect(screen.getByText(/Release 2026.12.20/i)).toBeInTheDocument();
+    // Prior version dismissed does not suppress a newer key
+    localStorage.clear();
+    localStorage.setItem("stackerstash.whatsnew.2026.12.10", "1");
+    render(<WhatsNewDialog version="2026.12.15" />);
+    expect(screen.getByText(/Release 2026.12.15/i)).toBeInTheDocument();
   });
 
   it("navigates with CommandPalette and searches active-vault items", async () => {
