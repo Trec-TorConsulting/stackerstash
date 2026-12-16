@@ -348,6 +348,15 @@ export const SettingsScreen: React.FC = () => {
     }
   };
 
+  const handleToggleCompleteness = async (val: boolean) => {
+    try {
+      await api.updateWorkspaceSettings({ collection_completeness_report_enabled: val });
+      refetchSettings();
+    } catch (err: any) {
+      Alert.alert('Error', err?.message || 'Failed to update completeness report.');
+    }
+  };
+
   // Build provider display list
   const providerKeys = Object.keys(PROVIDER_NAMES);
   const credMap = new Map(credentials.map((c) => [c.provider.toUpperCase(), c]));
@@ -621,6 +630,27 @@ export const SettingsScreen: React.FC = () => {
               accessibilityRole="switch"
               accessibilityLabel="Auto-sort collection"
               accessibilityState={{ checked: wsSettings?.auto_sort_enabled ?? true, disabled: !isOwner }}
+              trackColor={{ false: '#334155', true: '#F59E0B' }}
+              thumbColor="#FFFFFF"
+            />
+          </View>
+          <View style={[styles.switchRow, { marginTop: 12 }]}>
+            <View style={{ flex: 1, marginRight: 12 }}>
+              <Text style={styles.prefLabel}>Collection Completeness Report</Text>
+              <Text style={styles.prefDesc}>
+                Show started-set gaps on Reports using static packs and shared learnings.
+              </Text>
+            </View>
+            <Switch
+              value={wsSettings?.collection_completeness_report_enabled ?? true}
+              onValueChange={handleToggleCompleteness}
+              disabled={!isOwner}
+              accessibilityRole="switch"
+              accessibilityLabel="Collection completeness report"
+              accessibilityState={{
+                checked: wsSettings?.collection_completeness_report_enabled ?? true,
+                disabled: !isOwner,
+              }}
               trackColor={{ false: '#334155', true: '#F59E0B' }}
               thumbColor="#FFFFFF"
             />

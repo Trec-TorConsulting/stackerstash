@@ -661,6 +661,11 @@ class ShowcaseInquiry(models.Model):
 # ---------------------------------------------------------------------------
 # Re-export Static Reference Models for Guru & Offline Cache
 # ---------------------------------------------------------------------------
+from .collection_models import (  # noqa: E402
+    CollectionLearning,
+    CollectionPack,
+    CollectionPackSlot,
+)
 from .reference_models import (  # noqa: E402
     ReferenceSyncLog,
     StaticBanknoteSpec,
@@ -686,4 +691,7 @@ __all__ = [
     "StaticGradingReference",
     "StaticMarketBaseline",
     "ReferenceSyncLog",
+    "CollectionPack",
+    "CollectionPackSlot",
+    "CollectionLearning",
 ]

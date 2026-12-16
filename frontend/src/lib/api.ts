@@ -222,6 +222,7 @@ export interface UserWorkspace {
   description?: string;
   default_currency: string;
   auto_sort_enabled?: boolean;
+  collection_completeness_report_enabled?: boolean;
   is_default?: boolean;
   item_count?: number;
   total_market_value?: string;
@@ -236,6 +237,7 @@ export interface WorkspaceSettings {
   slug: string;
   default_currency: string;
   auto_sort_enabled: boolean;
+  collection_completeness_report_enabled?: boolean;
   buyback_spreads?: Record<string, string>;
   description?: string;
   is_default?: boolean;
@@ -581,6 +583,19 @@ export interface ContainerNode {
   children: ContainerNode[];
 }
 
+export interface CollectionCompletenessRow {
+  set_key: string;
+  name: string;
+  owned: number;
+  total: number;
+  progress: number;
+  missing: Array<{ slot_key: string; label: string }>;
+  status: string;
+  source?: string;
+  coverage_tier?: string;
+  condition_cue?: string | null;
+}
+
 export interface VaultReports {
   comparison_label: string;
   sell_comparison: Array<{
@@ -598,6 +613,11 @@ export interface VaultReports {
   containers: Array<{ container: string; count: number; market_value: string }>;
   tax_export_path: string;
   insurance_packet_path: string;
+  collection_completeness?: {
+    collections: CollectionCompletenessRow[];
+    started_count: number;
+    unknown_set_keys: string[];
+  };
 }
 
 export interface PortfolioSummaryParams {
@@ -2008,6 +2028,7 @@ export const api = {
     description?: string;
     default_currency?: string;
     auto_sort_enabled?: boolean;
+    collection_completeness_report_enabled?: boolean;
     buyback_spreads?: Record<string, string | number>;
   }) =>
     apiFetch<WorkspaceSettings>("/settings/workspace", {

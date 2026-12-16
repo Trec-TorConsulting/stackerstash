@@ -86,6 +86,47 @@ export function ReportsPage() {
         </ul>
       </section>
 
+      {data.collection_completeness && (
+        <section className="space-y-2" data-testid="collection-completeness">
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-400">
+            Collection completeness
+          </h2>
+          {data.collection_completeness.collections.length === 0 ? (
+            <p className="text-sm text-slate-400">
+              No started collections yet. Add items from a series to see gaps.
+            </p>
+          ) : (
+            <ul className="space-y-3 text-sm">
+              {data.collection_completeness.collections.map((row) => (
+                <li key={row.set_key} className="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <span className="font-medium text-slate-100">{row.name}</span>
+                    <span className="text-xs text-slate-400">
+                      {row.owned}/{row.total || "?"} · {Math.round((row.progress || 0) * 100)}% ·{" "}
+                      {row.status}
+                    </span>
+                  </div>
+                  {row.status === "unknown_gaps" && (
+                    <p className="mt-1 text-xs text-amber-300/90">
+                      Checklist unknown — enable vision BYOK to learn gaps, or wait for catalog coverage.
+                    </p>
+                  )}
+                  {row.status === "catalog_limited" && (
+                    <p className="mt-1 text-xs text-slate-500">Catalog coverage is limited for this set.</p>
+                  )}
+                  {row.missing.length > 0 && (
+                    <p className="mt-1 text-xs text-slate-400">
+                      Missing: {row.missing.map((m) => m.label).slice(0, 8).join(", ")}
+                      {row.missing.length > 8 ? "…" : ""}
+                    </p>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
+
       <nav className="flex gap-4 text-sm">
         <Link to={data.tax_export_path}>Tax export</Link>
         <Link to={data.insurance_packet_path}>Insurance packet</Link>

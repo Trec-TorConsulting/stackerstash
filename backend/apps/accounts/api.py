@@ -107,6 +107,7 @@ class WorkspaceOut(Schema):
     description: str = ""
     default_currency: str
     auto_sort_enabled: bool = True
+    collection_completeness_report_enabled: bool = True
     is_default: bool = False
     item_count: int = 0
     total_market_value: str = "0.00"
@@ -120,6 +121,7 @@ class WorkspaceCreateIn(Schema):
     description: str = ""
     default_currency: str = "USD"
     auto_sort_enabled: bool = True
+    collection_completeness_report_enabled: bool = True
 
 
 class WorkspaceUpdateIn(Schema):
@@ -127,6 +129,7 @@ class WorkspaceUpdateIn(Schema):
     description: str | None = None
     default_currency: str | None = None
     auto_sort_enabled: bool | None = None
+    collection_completeness_report_enabled: bool | None = None
     buyback_spreads: dict[str, Decimal] | None = None
 
 
@@ -137,6 +140,7 @@ class WorkspaceSettingsOut(Schema):
     description: str = ""
     default_currency: str
     auto_sort_enabled: bool
+    collection_completeness_report_enabled: bool = True
     buyback_spreads: dict[str, str] = {}
     is_default: bool = False
     role: str = WorkspaceMembership.Role.OWNER
@@ -149,6 +153,7 @@ class WorkspaceSettingsPatchIn(Schema):
     description: str | None = None
     default_currency: str | None = None
     auto_sort_enabled: bool | None = None
+    collection_completeness_report_enabled: bool | None = None
     buyback_spreads: dict[str, Decimal] | None = None
 
 
@@ -345,6 +350,7 @@ def _serialize_workspace(
         description=ws.description,
         default_currency=ws.default_currency,
         auto_sort_enabled=ws.auto_sort_enabled,
+        collection_completeness_report_enabled=ws.collection_completeness_report_enabled,
         is_default=ws.is_default,
         item_count=item_count,
         total_market_value=market_value,
@@ -1098,6 +1104,7 @@ def create_workspace(request, payload: WorkspaceCreateIn):
         owner=request.user,
         default_currency=currency,
         auto_sort_enabled=payload.auto_sort_enabled,
+        collection_completeness_report_enabled=payload.collection_completeness_report_enabled,
         is_default=False,
     )
     WorkspaceMembership.objects.create(
@@ -1188,6 +1195,9 @@ def update_workspace(request, workspace_id: UUID, payload: WorkspaceUpdateIn):
     if payload.auto_sort_enabled is not None:
         ws.auto_sort_enabled = payload.auto_sort_enabled
         update_fields.append("auto_sort_enabled")
+    if payload.collection_completeness_report_enabled is not None:
+        ws.collection_completeness_report_enabled = payload.collection_completeness_report_enabled
+        update_fields.append("collection_completeness_report_enabled")
     if payload.buyback_spreads is not None:
         ws.buyback_spreads = _merge_buyback_spreads(ws, payload.buyback_spreads)
         update_fields.append("buyback_spreads")
@@ -1654,6 +1664,7 @@ def get_workspace_settings(request):
         description=ws.description,
         default_currency=ws.default_currency,
         auto_sort_enabled=ws.auto_sort_enabled,
+        collection_completeness_report_enabled=ws.collection_completeness_report_enabled,
         buyback_spreads=_effective_buyback_spreads(ws),
         is_default=ws.is_default,
         role=request.workspace_role,
@@ -1682,6 +1693,9 @@ def update_workspace_settings(request, payload: WorkspaceSettingsPatchIn):
     if payload.auto_sort_enabled is not None:
         ws.auto_sort_enabled = payload.auto_sort_enabled
         update_fields.append("auto_sort_enabled")
+    if payload.collection_completeness_report_enabled is not None:
+        ws.collection_completeness_report_enabled = payload.collection_completeness_report_enabled
+        update_fields.append("collection_completeness_report_enabled")
     if payload.buyback_spreads is not None:
         ws.buyback_spreads = _merge_buyback_spreads(ws, payload.buyback_spreads)
         update_fields.append("buyback_spreads")
@@ -1694,6 +1708,7 @@ def update_workspace_settings(request, payload: WorkspaceSettingsPatchIn):
         description=ws.description,
         default_currency=ws.default_currency,
         auto_sort_enabled=ws.auto_sort_enabled,
+        collection_completeness_report_enabled=ws.collection_completeness_report_enabled,
         buyback_spreads=_effective_buyback_spreads(ws),
         is_default=ws.is_default,
         role=request.workspace_role,
