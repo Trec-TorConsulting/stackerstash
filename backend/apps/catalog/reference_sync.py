@@ -10,6 +10,7 @@ import httpx
 from django.conf import settings
 from django.core.cache import cache
 from django.db import transaction
+from django.db.models import Q
 from django.utils import timezone
 from pydantic import BaseModel, Field
 
@@ -417,100 +418,175 @@ _SYNC_HEADERS = {
 # Flagship sets: full card-number checklists (identity only, never prices).
 FLAGSHIP_POKEMON_SET_IDS = ("base1", "base2", "base3")  # Base, Jungle, Fossil
 FLAGSHIP_SCRYFALL_SETS = ("lea", "leb", "2ed")  # Alpha, Beta, Unlimited
+# Local checklist rows that make an upstream flagship failure non-fatal.
+FLAGSHIP_LOCAL_COVERAGE_MIN = 50
 
 
-def sync_flagship_card_checklists(http_client: httpx.Client) -> int:
-    """Upsert full card lists for CORE flagship TCG sets. Returns rows upserted."""
+def _pokemon_flagship_local_count(set_id: str) -> int:
+    """Count non-index local card rows that cover a Pokémon flagship set id."""
+    sid = (set_id or "").lower()
+    return (
+        StaticCardSpec.objects.exclude(card_number__iexact="SET_INDEX")
+        .filter(
+            Q(ref_key__istartswith=f"pokemon_{sid}_")
+            | Q(external_ids__set_id=sid)
+            | Q(set_code__iexact=sid)
+            | Q(set_code__iexact=sid.upper())
+        )
+        .count()
+    )
+
+
+def _mtg_flagship_local_count(set_code: str) -> int:
+    code = (set_code or "").lower()
+    return (
+        StaticCardSpec.objects.exclude(card_number__iexact="SET_INDEX")
+        .filter(Q(ref_key__istartswith=f"mtg_{code}_") | Q(set_code__iexact=code) | Q(set_code__iexact=code.upper()))
+        .count()
+    )
+
+
+def _flagship_failure_is_soft(kind: str, set_key: str) -> bool:
+    """True when local corpus already covers this flagship set well enough."""
+    if kind == "pokemon":
+        return _pokemon_flagship_local_count(set_key) >= FLAGSHIP_LOCAL_COVERAGE_MIN
+    if kind == "mtg":
+        return _mtg_flagship_local_count(set_key) >= FLAGSHIP_LOCAL_COVERAGE_MIN
+    return False
+
+
+def sync_flagship_card_checklists(http_client: httpx.Client) -> dict[str, Any]:
+    """Upsert full card lists for CORE flagship TCG sets.
+
+    Returns ``{upserted, soft_warnings, hard_errors}``. Upstream outages for sets
+    that already have a sufficient local checklist become soft warnings and do not
+    fail the weekly sync; uncovered sets remain hard errors.
+    """
     upserted = 0
+    soft_warnings: list[str] = []
+    hard_errors: list[str] = []
 
-    # Pokémon TCG (paginated)
+    def _is_transient_upstream(exc: Exception) -> bool:
+        if isinstance(exc, httpx.HTTPStatusError):
+            return exc.response is not None and exc.response.status_code in {429, 500, 502, 503, 504}
+        if isinstance(exc, httpx.TransportError):
+            return True
+        text = str(exc).lower()
+        return any(tok in text for tok in (" 500 ", "500 internal", "502", "503", "504", "429", "timeout"))
+
+    def _record_set_failure(kind: str, set_key: str, exc: Exception) -> None:
+        msg = f"{kind}:{set_key}: {exc}"
+        local_ok = _flagship_failure_is_soft(kind, set_key)
+        transient = _is_transient_upstream(exc)
+        # Local checklist present OR flaky upstream → soft (do not PARTIAL weekly sync).
+        if local_ok or transient:
+            soft_warnings.append(msg)
+            logger.warning(
+                "Flagship %s set %s skipped (%s); weekly continues: %s",
+                kind,
+                set_key,
+                "local checklist retained" if local_ok else "transient upstream",
+                exc,
+            )
+        else:
+            hard_errors.append(msg)
+            logger.warning("Flagship %s set %s sync failed with no local fallback: %s", kind, set_key, exc)
+
+    # Pokémon TCG (paginated), isolated per set
     for set_id in FLAGSHIP_POKEMON_SET_IDS:
-        page = 1
-        set_name = set_id
-        while page <= 20:
-            url = f"https://api.pokemontcg.io/v2/cards?q=set.id:{set_id}&page={page}&pageSize=250"
-            payload = _fetch_sync_json(http_client, url)
-            data = payload.get("data", []) if isinstance(payload, dict) else []
-            if not data:
-                break
-            with transaction.atomic():
-                for card in data:
-                    number = str(card.get("number") or "").strip()
-                    name = str(card.get("name") or "").strip()
-                    if not number or not name:
-                        continue
-                    set_obj = card.get("set") or {}
-                    set_name = str(set_obj.get("name") or set_id)
-                    code = str(set_obj.get("ptcgoCode") or set_id).upper()
-                    ref_key = f"pokemon_{set_id}_{number}".lower().replace(" ", "_")[:120]
-                    StaticCardSpec.objects.update_or_create(
-                        ref_key=ref_key,
-                        defaults={
-                            "card_game": "Pokémon",
-                            "set_name": set_name,
-                            "set_code": code or set_id.upper(),
-                            "card_number": number,
-                            "card_name": name[:200],
-                            "rarity": str(card.get("rarity") or "")[:64],
-                            "artist": str(card.get("artist") or "")[:120],
-                            "release_year": int(str(set_obj.get("releaseDate", "1999"))[:4])
-                            if set_obj.get("releaseDate")
-                            else 1999,
-                            "sync_tier": "WEEKLY",
-                            "source_name": "POKEMON_TCG_PUBLIC",
-                            "external_ids": {"pokemon_tcg_id": card.get("id"), "set_id": set_id},
-                            "extra_specs": {"flagship_checklist": True, "no_price_grid": True},
-                            "keywords": [name.upper(), number, code, set_name.upper()],
-                        },
-                    )
-                    upserted += 1
-            total_count = int((payload.get("totalCount") or 0) if isinstance(payload, dict) else 0)
-            if page * 250 >= total_count or len(data) < 250:
-                break
-            page += 1
+        try:
+            page = 1
+            while page <= 20:
+                url = f"https://api.pokemontcg.io/v2/cards?q=set.id:{set_id}&page={page}&pageSize=250"
+                payload = _fetch_sync_json(http_client, url)
+                data = payload.get("data", []) if isinstance(payload, dict) else []
+                if not data:
+                    break
+                with transaction.atomic():
+                    for card in data:
+                        number = str(card.get("number") or "").strip()
+                        name = str(card.get("name") or "").strip()
+                        if not number or not name:
+                            continue
+                        set_obj = card.get("set") or {}
+                        set_name = str(set_obj.get("name") or set_id)
+                        code = str(set_obj.get("ptcgoCode") or set_id).upper()
+                        ref_key = f"pokemon_{set_id}_{number}".lower().replace(" ", "_")[:120]
+                        StaticCardSpec.objects.update_or_create(
+                            ref_key=ref_key,
+                            defaults={
+                                "card_game": "Pokémon",
+                                "set_name": set_name,
+                                "set_code": code or set_id.upper(),
+                                "card_number": number,
+                                "card_name": name[:200],
+                                "rarity": str(card.get("rarity") or "")[:64],
+                                "artist": str(card.get("artist") or "")[:120],
+                                "release_year": int(str(set_obj.get("releaseDate", "1999"))[:4])
+                                if set_obj.get("releaseDate")
+                                else 1999,
+                                "sync_tier": "WEEKLY",
+                                "source_name": "POKEMON_TCG_PUBLIC",
+                                "external_ids": {"pokemon_tcg_id": card.get("id"), "set_id": set_id},
+                                "extra_specs": {"flagship_checklist": True, "no_price_grid": True},
+                                "keywords": [name.upper(), number, code, set_name.upper()],
+                            },
+                        )
+                        upserted += 1
+                total_count = int((payload.get("totalCount") or 0) if isinstance(payload, dict) else 0)
+                if page * 250 >= total_count or len(data) < 250:
+                    break
+                page += 1
+        except Exception as exc:
+            _record_set_failure("pokemon", set_id, exc)
 
-    # Scryfall MTG (paginated via next_page)
+    # Scryfall MTG (paginated via next_page), isolated per set
     for set_code in FLAGSHIP_SCRYFALL_SETS:
-        url: str | None = f"https://api.scryfall.com/cards/search?q=set:{set_code}&unique=prints"
-        pages = 0
-        while url and pages < 20:
-            pages += 1
-            payload = _fetch_sync_json(http_client, url)
-            data = payload.get("data", []) if isinstance(payload, dict) else []
-            with transaction.atomic():
-                for card in data:
-                    number = str(card.get("collector_number") or "").strip()
-                    name = str(card.get("name") or "").strip()
-                    if not number or not name:
-                        continue
-                    # Skip oversized extras / tokens lacking collector usefulness for CORE
-                    if card.get("layout") in {"token", "emblem", "art_series"}:
-                        continue
-                    ref_key = f"mtg_{set_code}_{number}".lower().replace(" ", "_")[:120]
-                    released = str(card.get("released_at") or "1993")[:4]
-                    StaticCardSpec.objects.update_or_create(
-                        ref_key=ref_key,
-                        defaults={
-                            "card_game": "Magic: The Gathering",
-                            "set_name": str(card.get("set_name") or set_code.upper()),
-                            "set_code": set_code.upper(),
-                            "card_number": number,
-                            "card_name": name[:200],
-                            "rarity": str(card.get("rarity") or "")[:64],
-                            "artist": str(card.get("artist") or "")[:120],
-                            "release_year": int(released) if released.isdigit() else 1993,
-                            "sync_tier": "WEEKLY",
-                            "source_name": "SCRYFALL_PUBLIC",
-                            "external_ids": {"scryfall_id": card.get("id"), "set": set_code},
-                            "extra_specs": {"flagship_checklist": True, "no_price_grid": True},
-                            "keywords": [name.upper(), number, set_code.upper()],
-                        },
-                    )
-                    upserted += 1
-            url = payload.get("next_page") if isinstance(payload, dict) and payload.get("has_more") else None
+        try:
+            url: str | None = f"https://api.scryfall.com/cards/search?q=set:{set_code}&unique=prints"
+            pages = 0
+            while url and pages < 20:
+                pages += 1
+                payload = _fetch_sync_json(http_client, url)
+                data = payload.get("data", []) if isinstance(payload, dict) else []
+                with transaction.atomic():
+                    for card in data:
+                        number = str(card.get("collector_number") or "").strip()
+                        name = str(card.get("name") or "").strip()
+                        if not number or not name:
+                            continue
+                        if card.get("layout") in {"token", "emblem", "art_series"}:
+                            continue
+                        ref_key = f"mtg_{set_code}_{number}".lower().replace(" ", "_")[:120]
+                        released = str(card.get("released_at") or "1993")[:4]
+                        StaticCardSpec.objects.update_or_create(
+                            ref_key=ref_key,
+                            defaults={
+                                "card_game": "Magic: The Gathering",
+                                "set_name": str(card.get("set_name") or set_code.upper()),
+                                "set_code": set_code.upper(),
+                                "card_number": number,
+                                "card_name": name[:200],
+                                "rarity": str(card.get("rarity") or "")[:64],
+                                "artist": str(card.get("artist") or "")[:120],
+                                "release_year": int(released) if released.isdigit() else 1993,
+                                "sync_tier": "WEEKLY",
+                                "source_name": "SCRYFALL_PUBLIC",
+                                "external_ids": {"scryfall_id": card.get("id"), "set": set_code},
+                                "extra_specs": {"flagship_checklist": True, "no_price_grid": True},
+                                "keywords": [name.upper(), number, set_code.upper()],
+                            },
+                        )
+                        upserted += 1
+                url = payload.get("next_page") if isinstance(payload, dict) and payload.get("has_more") else None
+        except Exception as exc:
+            _record_set_failure("mtg", set_code, exc)
 
-    return upserted
-
+    return {
+        "upserted": upserted,
+        "soft_warnings": soft_warnings,
+        "hard_errors": hard_errors,
+    }
 
 
 def _fetch_sync_json(http_client: httpx.Client, url: str) -> Any:
@@ -521,7 +597,8 @@ def _fetch_sync_json(http_client: httpx.Client, url: str) -> Any:
     for attempt in range(3):
         try:
             resp = http_client.get(url, headers=_SYNC_HEADERS)
-            if resp.status_code in {429, 502, 503, 504} and attempt < 2:
+            # Include 500: pokemontcg.io intermittently returns Internal Server Error.
+            if resp.status_code in {429, 500, 502, 503, 504} and attempt < 2:
                 time.sleep(0.25 * (2**attempt))
                 continue
             resp.raise_for_status()
@@ -649,8 +726,12 @@ def run_weekly_static_sync(
 
             # 4. Flagship set full card checklists (facts only — no prices)
             try:
-                flagship_n = sync_flagship_card_checklists(http_client)
-                total_upserted += flagship_n
+                flagship = sync_flagship_card_checklists(http_client)
+                total_upserted += int(flagship.get("upserted") or 0)
+                for soft in flagship.get("soft_warnings") or []:
+                    logger.warning("Flagship soft skip (local checklist retained): %s", soft)
+                for hard in flagship.get("hard_errors") or []:
+                    errors.append(f"FlagshipCards: {hard}")
             except Exception as exc:
                 logger.warning("Flagship card checklists sync skipped: %s", exc)
                 errors.append(f"FlagshipCards: {exc}")
