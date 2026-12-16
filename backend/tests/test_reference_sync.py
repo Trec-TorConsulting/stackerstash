@@ -120,6 +120,101 @@ def test_run_weekly_static_sync_upstream_error_resilience():
 
 
 @pytest.mark.django_db
+def test_flagship_pokemon_500_soft_when_base_seeded():
+    """Upstream Pokémon 500 must not PARTIAL weekly sync when Base checklist is local."""
+    import httpx
+
+    from apps.catalog.reference_sync import seed_static_reference_catalog, sync_flagship_card_checklists
+
+    seed_static_reference_catalog()
+    assert StaticCardSpec.objects.filter(ref_key="pokemon_base1_4").exists()
+
+    mock_client = MagicMock()
+
+    def get_router(url, **kwargs):
+        resp = MagicMock()
+        if "pokemontcg.io/v2/cards" in url:
+            resp.status_code = 500
+            resp.content = b'{"error":"boom"}'
+            resp.raise_for_status.side_effect = httpx.HTTPStatusError(
+                "500",
+                request=MagicMock(),
+                response=resp,
+            )
+            return resp
+        if "api.scryfall.com/cards" in url:
+            resp.status_code = 200
+            resp.content = b'{"data":[],"has_more":false}'
+            resp.json.return_value = {"data": [], "has_more": False}
+            return resp
+        raise ValueError(url)
+
+    mock_client.get.side_effect = get_router
+    result = sync_flagship_card_checklists(mock_client)
+    assert any("pokemon:base1" in w for w in result["soft_warnings"])
+    # base2/base3 have no local pack → hard errors are OK; base1 must be soft
+    assert not any("pokemon:base1" in e for e in result["hard_errors"])
+
+    # Weekly: seed + set-index mocks succeed; flagship base1 soft → no FlagshipCards:base1 hard error
+    mock_weekly = MagicMock()
+
+    def weekly_router(url, **kwargs):
+        resp = MagicMock()
+        resp.content = b"{}"
+        if "api.scryfall.com/sets" in url:
+            resp.status_code = 200
+            resp.json.return_value = {"data": []}
+            return resp
+        if "pokemontcg.io/v2/sets" in url:
+            resp.status_code = 200
+            resp.json.return_value = {"data": []}
+            return resp
+        if "ygoprodeck" in url:
+            resp.status_code = 200
+            resp.json.return_value = []
+            return resp
+        if "pokemontcg.io/v2/cards" in url:
+            resp.status_code = 500
+            resp.raise_for_status.side_effect = httpx.HTTPStatusError(
+                "500", request=MagicMock(), response=resp
+            )
+            return resp
+        if "api.scryfall.com/cards" in url:
+            resp.status_code = 200
+            resp.json.return_value = {"data": [], "has_more": False}
+            return resp
+        raise ValueError(url)
+
+    mock_weekly.get.side_effect = weekly_router
+    res = run_weekly_static_sync(offline=False, client=mock_weekly)
+    assert not any("FlagshipCards" in e for e in res["errors"])
+    assert res["status"] == "SUCCESS"
+    assert StaticCardSpec.objects.filter(ref_key="pokemon_base1_4").exists()
+
+
+@pytest.mark.django_db
+def test_fetch_sync_json_retries_http_500():
+    import httpx
+
+    from apps.catalog.reference_sync import _fetch_sync_json
+
+    mock_client = MagicMock()
+    fail = MagicMock()
+    fail.status_code = 500
+    fail.content = b"err"
+    fail.raise_for_status.side_effect = httpx.HTTPStatusError("500", request=MagicMock(), response=fail)
+    ok = MagicMock()
+    ok.status_code = 200
+    ok.content = b'{"data":[]}'
+    ok.json.return_value = {"data": []}
+    mock_client.get.side_effect = [fail, fail, ok]
+    with patch("time.sleep", return_value=None):
+        payload = _fetch_sync_json(mock_client, "https://api.pokemontcg.io/v2/cards?q=set.id:base1")
+    assert payload == {"data": []}
+    assert mock_client.get.call_count == 3
+
+
+@pytest.mark.django_db
 def test_run_daily_reference_sync_mocked_http():
     # Setup Spot snapshots and CertLookupCache for rollups
     from django.contrib.auth import get_user_model
