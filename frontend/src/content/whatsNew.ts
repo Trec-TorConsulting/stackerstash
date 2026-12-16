@@ -1,4 +1,4 @@
-export const WHATS_NEW_VERSION = "2026.12.10";
+export const WHATS_NEW_VERSION = "2026.12.15";
 
 export interface WhatsNewEntry {
   title: string;
@@ -7,24 +7,19 @@ export interface WhatsNewEntry {
 
 export const WHATS_NEW_ENTRIES: WhatsNewEntry[] = [
   {
-    title: "Command Palette (Cmd/Ctrl+K)",
+    title: "Platform Scans Without a Vision Key",
     description:
-      "Jump directly to any vault destination or search items in your active vault from anywhere in the app.",
+      "Try AI identification with a monthly platform scan allowance on Free and paid tiers. Bring-your-own-key stays unlimited and is never metered against that allowance.",
   },
   {
-    title: "Light, Dark & System Appearance",
+    title: "Coins in 2×2 Flips",
     description:
-      "Switch between Light, Dark, or OS System theme in Settings with instant pre-paint persistence.",
+      "Guided capture and clean cutout now frame the circulating coin inside a cardboard 2×2, so a Lincoln cent is identified as the coin—not the flip packaging.",
   },
   {
-    title: "One-Tap Stacker Presets & Sample Vault",
+    title: "Graded Slab Vault Photos",
     description:
-      "Quick-add 1 oz Silver Maple, 10 oz Silver Bar, $10 Face 90% Constitutional Silver, 1/10 oz Gold Eagle, and 1 Goldback — or explore an empty vault with one-click sample items.",
-  },
-  {
-    title: "Hardened Sessions & Active Devices",
-    description:
-      "Web sessions now use short-lived in-memory access tokens paired with an HTTP-only refresh cookie, plus full device management in Settings.",
+      "PCGS/NGC-style slabs keep a tight rectangular holder cutout plus a coin-face crop when dual extract succeeds—no circular portholes of the full plastic holder.",
   },
 ];
 

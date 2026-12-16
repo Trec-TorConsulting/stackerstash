@@ -23,6 +23,7 @@ import {
   PRICING_TIERS,
   SECURITY_EMAIL,
   SELF_HOSTED_OPTION,
+  SHOWCASE_TABS,
   SUBPROCESSORS,
 } from "../data/marketingCatalog";
 import { GradingRoiCard } from "../components/specifications/GradingRoiCard";
@@ -270,6 +271,25 @@ describe("Public Header, Footer, Marketing Catalog & Prerender", () => {
     expect(GRADING_SERVICES.numismatic).toContain("PCGS Banknote");
     expect(GRADING_SERVICES.cards).toContain("TAG");
     expect(FAQ_ITEMS.length).toBeGreaterThanOrEqual(4);
+  });
+
+  it("keeps marketing copy current for platform scans, 2×2 flips, and graded-slab dual photos", () => {
+    const catalogBlob = JSON.stringify({
+      ASSET_CATEGORIES,
+      FEATURE_PILLARS,
+      SHOWCASE_TABS,
+      FAQ_ITEMS,
+      PRICING_TIERS,
+    });
+    expect(catalogBlob).toMatch(/2×2|2x2/i);
+    expect(catalogBlob).toMatch(/graded.?slab|holder \+ coin|dual/i);
+    expect(catalogBlob).toMatch(/platform scan/i);
+    expect(FAQ_ITEMS.some((f) => /without.*vision key|platform scan/i.test(`${f.question} ${f.answer}`))).toBe(
+      true,
+    );
+    expect(PRICING_TIERS.every((t) => t.features.some((f) => /platform scans/i.test(f)))).toBe(true);
+    expect(FEATURE_PILLARS.find((p) => p.id === "local-first-ai")?.summary).toMatch(/platform/i);
+    expect(SHOWCASE_TABS.find((t) => t.id === "scan")?.summary).not.toMatch(/BYOK Gemini or self-hosted Ollama\.?$/);
   });
 
   it("exercises PublicHeader mobile drawer, Escape key, Share API & clipboard fallback", async () => {

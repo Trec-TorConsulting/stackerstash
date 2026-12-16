@@ -278,7 +278,7 @@ Independently for each uploaded face (Obverse/Front and Reverse/Back), after sub
 - **THEN** the system leaves the processed framing unrotated (aside from EXIF normalization already applied) rather than guessing randomly, and the user can still manually rotate
 
 ### Requirement: Four-image graded coin slab pipeline
-When a graded coin slab (category `SLAB` or a non-paper, non-card grading service such as NGC/PCGS/ICG/ANACS/CACG) receives an Obverse or Reverse upload with background removal / clean cutout enabled, the system SHALL derive **two** stored photos from that single capture: a circular coin-only cutout labeled `OBVERSE` or `REVERSE`, and a full-holder cutout with transparent background labeled `SLAB_FRONT` (from Obverse) or `SLAB_BACK` (from Reverse). Capturing Front and Back therefore yields up to four vault images. Coin front (`OBVERSE`) SHALL be primary when present. Paper banknote graders (`PMG`, `PCGS_BANKNOTE`) and trading-card graders SHALL NOT use this dual split.
+When a graded coin slab (category `SLAB` or a non-paper, non-card grading service such as NGC/PCGS/ICG/ANACS/CACG) receives an Obverse or Reverse upload with background removal / clean cutout enabled, the system SHALL derive **two** stored photos from that single capture whenever both layers can be isolated safely: a circular coin-only cutout labeled `OBVERSE` or `REVERSE`, and a full-holder cutout with transparent background labeled `SLAB_FRONT` (from Obverse) or `SLAB_BACK` (from Reverse). Capturing Front and Back therefore yields up to four vault images. When only the holder layer can be isolated safely, the system SHALL store the rectangular holder companion and SHALL NOT store a circular porthole of that holder as the face photo. Coin front (`OBVERSE`) SHALL be primary when present. Paper banknote graders (`PMG`, `PCGS_BANKNOTE`) and trading-card graders SHALL NOT use this dual split.
 
 #### Scenario: Front and Back graded slab intake yields four photos
 - **WHEN** a user uploads Front and Back photos for an NGC/PCGS/ICG graded coin slab with clean cutout enabled
@@ -291,6 +291,43 @@ When a graded coin slab (category `SLAB` or a non-paper, non-card grading servic
 #### Scenario: PMG note slab does not dual-split
 - **WHEN** a PMG or PCGS Banknote item receives an Obverse upload with clean cutout
 - **THEN** the system stores a single note/holder cutout as `OBVERSE` and does not create `SLAB_FRONT` or a circular coin crop
+
+#### Scenario: Awkward orientation still keeps rectangular holder
+- **WHEN** a PCGS or NGC coin slab is photographed with the coin reading upright while the label is inverted, or with the reverse framed landscape so the label sits beside the coin
+- **THEN** dual extract still produces a rectangular `SLAB_FRONT` or `SLAB_BACK` companion (and a coin face only if the enclosed rim is isolated), and the stored face photos are not circular portholes of the holder
+
+### Requirement: Graded slab dual extract never circular-masks the holder
+When dual extract runs for a graded coin slab Obverse or Reverse upload, the system SHALL NOT store a circular cutout of the full plastic holder (label and body) as `OBVERSE` or `REVERSE`. A circular face cutout is allowed only when it isolates the enclosed coin rim inside the window.
+
+#### Scenario: Large circle covering label is rejected as coin face
+- **WHEN** circular detection returns a disk large enough to include the grading label and outer holder body
+- **THEN** that disk is not stored as the `OBVERSE` or `REVERSE` coin cutout
+
+#### Scenario: Holder silhouette kept when coin window fails
+- **WHEN** a graded coin slab upload has a detectable rectangular holder but coin-in-window detection fails
+- **THEN** the system still stores a rectangular full-holder companion (`SLAB_FRONT` or `SLAB_BACK`) and does not replace it with a round-masked holder
+
+#### Scenario: Dual failure falls back to rectangular slab processing
+- **WHEN** dual extract cannot safely produce a coin-only circle or a clean holder cutout for a graded coin slab
+- **THEN** the upload path processes the face with rectangular slab cropping rather than coin circular masking
+
+### Requirement: Tight graded-slab isolation on dark textured mats
+When clean cutout runs for a graded coin slab on a dark or carbon-fiber mat, the system SHALL store a rectangular holder cutout whose opaque subject is the plastic holder (label + window), with desk/mat outside made transparent. The stored holder image SHALL NOT be the uncropped full camera frame.
+
+#### Scenario: Small PCGS holder on carbon-fiber mat
+- **WHEN** an Obverse or Reverse photo of a PCGS coin slab occupying a minority of a dark textured mat is uploaded with clean cutout
+- **THEN** the stored `SLAB_FRONT` or `SLAB_BACK` (or sole rectangular face) is cropped tightly to the holder, is taller than it is wide near holder aspect, and has transparent desk outside the holder
+
+#### Scenario: Full-frame recovery is rejected
+- **WHEN** rectangular recovery would store an image whose opaque pixels fill essentially the entire frame with phone-portrait aspect and no transparent desk margin
+- **THEN** that result is not accepted as a graded-slab holder companion
+
+### Requirement: Omit bad coin circles when the window is missing
+When dual extract cannot isolate the enclosed coin rim for a graded coin slab, the system SHALL store the rectangular holder companion without an `OBVERSE`/`REVERSE` circular face, rather than storing a circular mask of desk, plastic, or a holder edge sliver.
+
+#### Scenario: Window miss drops coin face
+- **WHEN** dual extract keeps or recovers a rectangular holder but coin-window detection fails or yields only a non-coin circular region
+- **THEN** the item stores `SLAB_FRONT` or `SLAB_BACK` without a garbage circular `OBVERSE`/`REVERSE` for that side
 
 ### Requirement: Outer-boundary preference for rectangular card detection
 When ranking rectangular candidates for `shape_hint=rect` or `slab`, the system SHALL prefer larger outer-card/slab candidates that match expected collectible aspect ranges over smaller high-edge-contrast inset rectangles, and SHALL discard inner-panel winners when a qualifying outer candidate exists.

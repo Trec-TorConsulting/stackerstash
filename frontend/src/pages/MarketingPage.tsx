@@ -1109,8 +1109,9 @@ export function MarketingPage({ section = "home" }: MarketingPageProps) {
                   </h1>
                   <p className="mt-5 text-base md:text-lg text-slate-400 leading-relaxed">
                     Replace spreadsheets with a unified vault—native iOS &amp; Android apps plus an
-                    installable PWA—for coins, paper banknotes, Goldbacks, bullion bars, trading cards,
-                    and certified slabs, backed by local-first AI vision and shared RBAC vaults.
+                    installable PWA—for coins (including 2×2 flips), paper banknotes, Goldbacks, bullion,
+                    trading cards, and graded slabs with holder + coin photos, backed by local-first AI,
+                    tiered platform scans without BYOK, and shared RBAC vaults.
                   </p>
                   <div className="mt-8 flex flex-wrap gap-3">
                     <Link
