@@ -32,6 +32,13 @@ def sync_weekly_static_catalog_task(offline: bool = False) -> dict[str, Any]:
     """Celery task: weekly refresh of static catalog specifications and open TCG checklists."""
     logger.info("Starting sync_weekly_static_catalog_task (offline=%s)", offline)
     res = run_weekly_static_sync(offline=offline)
+    try:
+        from apps.catalog.collection_completeness import seed_core_collection_packs
+
+        seeded = seed_core_collection_packs()
+        res = {**(res or {}), "collection_packs_seeded": seeded}
+    except Exception as exc:
+        logger.debug("Collection pack seed skipped: %s", exc)
     logger.info("Completed sync_weekly_static_catalog_task: %s", res)
     return res
 
@@ -51,6 +58,28 @@ def sync_hourly_market_baselines_task() -> dict[str, Any]:
     logger.info("Starting sync_hourly_market_baselines_task")
     res = run_hourly_market_sync()
     logger.info("Completed sync_hourly_market_baselines_task: %s", res)
+    return res
+
+
+@shared_task(name="apps.catalog.tasks.nightly_vault_uplift_task", **_CELERY_TASK_KW)
+def nightly_vault_uplift_task() -> dict[str, Any]:
+    """Closed-market weekly rotator: non-AI uplift for ~1/7 of vaults."""
+    from apps.catalog.vault_uplift import run_nightly_uplift_batch
+
+    logger.info("Starting nightly_vault_uplift_task")
+    res = run_nightly_uplift_batch()
+    logger.info("Completed nightly_vault_uplift_task: %s", res)
+    return res
+
+
+@shared_task(name="apps.catalog.tasks.hourly_spot_melt_if_open_task", **_CELERY_TASK_KW)
+def hourly_spot_melt_if_open_task() -> dict[str, Any]:
+    """Hourly spot + melt refresh while metals market is open."""
+    from apps.catalog.vault_uplift import run_hourly_spot_melt_if_open
+
+    logger.info("Starting hourly_spot_melt_if_open_task")
+    res = run_hourly_spot_melt_if_open()
+    logger.info("Completed hourly_spot_melt_if_open_task: %s", res)
     return res
 
 

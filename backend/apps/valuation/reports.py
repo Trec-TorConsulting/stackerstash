@@ -110,7 +110,7 @@ def build_vault_reports(workspace) -> dict[str, Any]:
     for row in containers.values():
         row["market_value"] = str(row["market_value"].quantize(Decimal("0.01")))
 
-    return {
+    payload: dict[str, Any] = {
         "comparison_label": COMPARISON_LABEL,
         "sell_comparison": sell,
         "metal_allocation": list(allocation.values()),
@@ -121,3 +121,12 @@ def build_vault_reports(workspace) -> dict[str, Any]:
         "tax_export_path": "/tax",
         "insurance_packet_path": "/insurance",
     }
+    if getattr(workspace, "collection_completeness_report_enabled", True):
+        from apps.catalog.collection_byok import workspace_has_vision_byok
+        from apps.catalog.collection_completeness import build_collection_completeness
+
+        payload["collection_completeness"] = build_collection_completeness(
+            workspace,
+            allow_byok_learning=workspace_has_vision_byok(workspace),
+        )
+    return payload

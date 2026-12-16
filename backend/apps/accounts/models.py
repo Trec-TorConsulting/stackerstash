@@ -90,6 +90,8 @@ class Workspace(models.Model):
     )
     default_currency = models.CharField(max_length=3, default="USD")
     auto_sort_enabled = models.BooleanField(default=True)
+    collection_completeness_report_enabled = models.BooleanField(default=True)
+    last_uplifted_at = models.DateTimeField(null=True, blank=True)
     buyback_spreads = models.JSONField(default=dict, blank=True)
     is_default = models.BooleanField(default=False)
     media_key_version = models.PositiveIntegerField(default=1)

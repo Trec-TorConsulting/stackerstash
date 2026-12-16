@@ -151,6 +151,23 @@ export function VaultsManagementSection({
     },
   });
 
+  const toggleCompletenessMut = useMutation({
+    mutationFn: (enabled: boolean) =>
+      api.updateWorkspaceSettings({ collection_completeness_report_enabled: enabled }),
+    onSuccess: (ws) => {
+      const msg = ws.collection_completeness_report_enabled
+        ? "Collection completeness report enabled."
+        : "Collection completeness report disabled.";
+      onNotice(msg);
+      toast.success(msg);
+      qc.invalidateQueries({ queryKey: ["workspace-settings"] });
+      qc.invalidateQueries({ queryKey: ["vault-reports"] });
+    },
+    onError: (err: Error) => {
+      toast.error(err.message || "Failed to update completeness report setting.");
+    },
+  });
+
   const resortMut = useMutation({
     mutationFn: api.resortCollection,
     onSuccess: (res) => {
@@ -561,6 +578,30 @@ export function VaultsManagementSection({
               />
               {resortMut.isPending ? "Queuing..." : "Re-sort Unpinned Items"}
             </button>
+          </div>
+          <div className="pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 className="text-sm font-semibold text-slate-100">Collection Completeness Report</h3>
+              <p className="text-xs text-slate-400 mt-0.5">
+                Show started-set gaps on Reports using static packs and shared learnings (on by
+                default).
+              </p>
+            </div>
+            <label className="inline-flex items-center gap-2 cursor-pointer select-none">
+              <input
+                type="checkbox"
+                aria-label="Collection Completeness Report"
+                checked={workspaceSettings?.collection_completeness_report_enabled ?? true}
+                disabled={toggleCompletenessMut.isPending}
+                onChange={(e) => toggleCompletenessMut.mutate(e.target.checked)}
+                className="h-4 w-4 rounded border-slate-700 bg-slate-950 text-amber-500 focus:ring-amber-500"
+              />
+              <span className="text-xs font-medium text-slate-200">
+                {(workspaceSettings?.collection_completeness_report_enabled ?? true)
+                  ? "Enabled"
+                  : "Disabled"}
+              </span>
+            </label>
           </div>
         </section>
       )}

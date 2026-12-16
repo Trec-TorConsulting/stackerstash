@@ -97,7 +97,7 @@ The system SHALL store a per-workspace `auto_sort_enabled` preference (enabled b
 - **THEN** the system persists `auto_sort_enabled = false` for the active workspace and stops automatic background sorting for newly added items until re-enabled
 
 ### Requirement: Multi-vault creation and listing
-The system SHALL allow authenticated users to create additional isolated vaults (`Workspace` records with name, optional description, currency, and auto-sort preference) and list all vaults they belong to, automatically marking the signup vault as default.
+The system SHALL allow authenticated users to create additional isolated vaults (`Workspace` records with name, optional description, currency, auto-sort preference, and collection completeness report preference) and list all vaults they belong to, automatically marking the signup vault as default.
 
 #### Scenario: Create a secondary vault
 - **WHEN** an authenticated user submits `POST /api/v1/auth/workspaces` with a valid vault name (such as `"IRA Bullion"`) and optional description
@@ -109,7 +109,7 @@ The system SHALL allow authenticated users to create additional isolated vaults 
 
 #### Scenario: List user vaults with summary metrics
 - **WHEN** an authenticated user requests `GET /api/v1/auth/workspaces`
-- **THEN** the system returns all vaults where the user has membership, ordered with the default vault first, including `id`, `name`, `slug`, `description`, `default_currency`, `auto_sort_enabled`, `is_default`, `item_count`, and `total_market_value`
+- **THEN** the system returns all vaults where the user has membership, ordered with the default vault first, including `id`, `name`, `slug`, `description`, `default_currency`, `auto_sort_enabled`, `collection_completeness_report_enabled`, `is_default`, `item_count`, and `total_market_value`
 
 ### Requirement: Vault editing, default assignment, and safe deletion
 The system SHALL allow vault owners to edit vault metadata, designate any owned vault as their default vault, and delete a vault while preserving non-overridden credentials on default transfer and preventing deletion of the user's final remaining vault.
@@ -322,3 +322,18 @@ Account deletion, password set, and passkey removal SHALL accept a recent authen
 #### Scenario: Social-only user sets a password
 - **WHEN** that user submits a new password that passes `AUTH_PASSWORD_VALIDATORS` after reauthentication
 - **THEN** the password is stored, `token_version` rotates, and other refresh sessions are revoked
+
+### Requirement: Workspace collection completeness report preference
+The system SHALL store a per-workspace `collection_completeness_report_enabled` preference (enabled by default) and allow workspace owners to toggle it in Settings. Non-owners SHALL see the current value and SHALL NOT change it.
+
+#### Scenario: Owner disables the completeness report
+- **WHEN** a workspace owner toggles the collection completeness report off in Settings and saves
+- **THEN** the system persists `collection_completeness_report_enabled = false` for the active workspace
+
+#### Scenario: New workspaces default to enabled
+- **WHEN** a user creates a new vault
+- **THEN** `collection_completeness_report_enabled` is true until the owner changes it
+
+#### Scenario: Viewer cannot change the toggle
+- **WHEN** a read-only vault member attempts to change `collection_completeness_report_enabled`
+- **THEN** the system rejects the change and leaves the preference unchanged

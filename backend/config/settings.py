@@ -422,6 +422,15 @@ CELERY_BEAT_SCHEDULE = {
         "task": "apps.valuation.tasks.reappraise_stale_items_task",
         "schedule": crontab(minute=30, hour=2),
     },
+    "nightly-vault-uplift-closed-market": {
+        "task": "apps.catalog.tasks.nightly_vault_uplift_task",
+        "schedule": crontab(minute=15, hour=2),
+    },
+    "hourly-spot-melt-if-market-open": {
+        "task": "apps.catalog.tasks.hourly_spot_melt_if_open_task",
+        "schedule": crontab(minute=8),
+    },
+
     "snapshot-vault-valuations-daily": {
         "task": "apps.valuation.tasks.snapshot_vault_valuations_task",
         "schedule": crontab(minute=55, hour=23),

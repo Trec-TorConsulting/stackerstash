@@ -41,6 +41,21 @@ const report = {
   containers: [{ container: "Unassigned", count: 1, market_value: "40.00" }],
   tax_export_path: "/tax",
   insurance_packet_path: "/insurance",
+  collection_completeness: {
+    started_count: 1,
+    unknown_set_keys: [],
+    collections: [
+      {
+        set_key: "lincoln-wheat-cents",
+        name: "Lincoln Wheat Cents",
+        owned: 2,
+        total: 5,
+        progress: 0.4,
+        missing: [{ slot_key: "1909-s", label: "1909-S" }],
+        status: "partial",
+      },
+    ],
+  },
 };
 
 describe("Reports page", () => {
@@ -65,5 +80,36 @@ describe("Reports page", () => {
     expect(await screen.findByTestId("comparison-label")).toHaveTextContent("not a sell instruction");
     expect(screen.getByRole("link", { name: "Tax export" })).toHaveAttribute("href", "/tax");
     expect(screen.getByRole("link", { name: "Insurance packet" })).toHaveAttribute("href", "/insurance");
+  });
+
+  it("renders collection completeness when present", async () => {
+    render(
+      <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+        <MemoryRouter initialEntries={["/reports"]}>
+          <Routes>
+            <Route path="/reports" element={<ReportsPage />} />
+          </Routes>
+        </MemoryRouter>
+      </QueryClientProvider>,
+    );
+    expect(await screen.findByTestId("collection-completeness")).toBeInTheDocument();
+    expect(screen.getByText(/Lincoln Wheat Cents/i)).toBeInTheDocument();
+    expect(screen.getByText(/Missing: 1909-S/i)).toBeInTheDocument();
+  });
+
+  it("hides collection completeness when omitted (toggle off)", async () => {
+    const { collection_completeness: _omit, ...without } = report;
+    vi.spyOn(apiModule.api, "getVaultReports").mockResolvedValue(without);
+    render(
+      <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+        <MemoryRouter initialEntries={["/reports"]}>
+          <Routes>
+            <Route path="/reports" element={<ReportsPage />} />
+          </Routes>
+        </MemoryRouter>
+      </QueryClientProvider>,
+    );
+    expect(await screen.findByTestId("comparison-label")).toBeInTheDocument();
+    expect(screen.queryByTestId("collection-completeness")).not.toBeInTheDocument();
   });
 });

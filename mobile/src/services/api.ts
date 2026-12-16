@@ -110,6 +110,7 @@ export interface WorkspaceSettings {
   slug: string;
   default_currency: string;
   auto_sort_enabled: boolean;
+  collection_completeness_report_enabled?: boolean;
   description?: string;
   is_default?: boolean;
   role?: WorkspaceRole;
@@ -159,6 +160,7 @@ export interface UserWorkspace {
   description?: string;
   default_currency: string;
   auto_sort_enabled?: boolean;
+  collection_completeness_report_enabled?: boolean;
   is_default?: boolean;
   item_count?: number;
   total_market_value?: string;
@@ -968,6 +970,7 @@ export const api = {
     description?: string;
     default_currency?: string;
     auto_sort_enabled?: boolean;
+    collection_completeness_report_enabled?: boolean;
   }) =>
     apiFetch<WorkspaceSettings>('/settings/workspace', {
       method: 'PATCH',

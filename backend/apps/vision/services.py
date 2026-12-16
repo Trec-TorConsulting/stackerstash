@@ -1772,6 +1772,46 @@ def identify_images(
             intake_mode,
             warning="Identified locally via OCR + static collectible catalog (0 AI tokens).",
         )
+
+    # Global collection learnings + static packs before Vision AI (community / non-BYOK path)
+    try:
+        from apps.catalog.collection_learning import lookup_identity_from_learnings
+        from apps.catalog.collection_models import CollectionPack
+
+        learned = lookup_identity_from_learnings(
+            {
+                "category": hints.get("category"),
+                "series": hints.get("series") or hints.get("title"),
+                "year": hints.get("year"),
+                "mint_mark": hints.get("mint_mark"),
+                "denomination": hints.get("denomination"),
+            }
+        )
+        if learned and learned.get("set_key"):
+            pack = CollectionPack.objects.filter(set_key=learned["set_key"]).first()
+            candidate = _normalize_candidate(
+                {
+                    "title": (pack.name if pack else learned.get("set_name")) or hints.get("title") or learned["set_key"],
+                    "series": pack.name if pack else hints.get("series"),
+                    "year": hints.get("year"),
+                    "mint_mark": hints.get("mint_mark"),
+                    "category": hints.get("category") or "COIN",
+                },
+                barcode_hint,
+            )
+            candidate["collection_set_key"] = learned["set_key"]
+            return _record_vision_success(
+                workspace,
+                "COLLECTION_LEARNING",
+                {"parsed": candidate, "raw": {"learning": learned, "ocr_text": ocr_text}},
+                images,
+                barcode_hint,
+                intake_mode,
+                warning="Identified via global collection learnings / static packs (0 AI tokens).",
+            )
+    except Exception as exc:
+        logger.debug("Collection learning lookup skipped: %s", exc)
+
     if identify_mode == "fast_local":
         if hints.get("has_usable_hints"):
             return _record_vision_success(
