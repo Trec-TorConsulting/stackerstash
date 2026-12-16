@@ -1,0 +1,3368 @@
+[
+  {
+    "ref_key": "pokemon_base1_1",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "1",
+    "card_name": "Alakazam",
+    "release_year": 1999,
+    "rarity": "Holo Rare",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "ALAKAZAM",
+      "1",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_2",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "2",
+    "card_name": "Blastoise",
+    "release_year": 1999,
+    "rarity": "Holo Rare",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "BLASTOISE",
+      "2",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_3",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "3",
+    "card_name": "Chansey",
+    "release_year": 1999,
+    "rarity": "Holo Rare",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "CHANSEY",
+      "3",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_4",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "4",
+    "card_name": "Charizard",
+    "release_year": 1999,
+    "rarity": "Holo Rare",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "CHARIZARD",
+      "4",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_5",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "5",
+    "card_name": "Clefairy",
+    "release_year": 1999,
+    "rarity": "Holo Rare",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "CLEFAIRY",
+      "5",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_6",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "6",
+    "card_name": "Gyarados",
+    "release_year": 1999,
+    "rarity": "Holo Rare",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "GYARADOS",
+      "6",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_7",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "7",
+    "card_name": "Hitmonchan",
+    "release_year": 1999,
+    "rarity": "Holo Rare",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "HITMONCHAN",
+      "7",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_8",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "8",
+    "card_name": "Machamp",
+    "release_year": 1999,
+    "rarity": "Holo Rare",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "MACHAMP",
+      "8",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_9",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "9",
+    "card_name": "Magneton",
+    "release_year": 1999,
+    "rarity": "Holo Rare",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "MAGNETON",
+      "9",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_10",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "10",
+    "card_name": "Mewtwo",
+    "release_year": 1999,
+    "rarity": "Holo Rare",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "MEWTWO",
+      "10",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_11",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "11",
+    "card_name": "Nidoking",
+    "release_year": 1999,
+    "rarity": "Holo Rare",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "NIDOKING",
+      "11",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_12",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "12",
+    "card_name": "Ninetales",
+    "release_year": 1999,
+    "rarity": "Holo Rare",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "NINETALES",
+      "12",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_13",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "13",
+    "card_name": "Poliwrath",
+    "release_year": 1999,
+    "rarity": "Holo Rare",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "POLIWRATH",
+      "13",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_14",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "14",
+    "card_name": "Raichu",
+    "release_year": 1999,
+    "rarity": "Holo Rare",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "RAICHU",
+      "14",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_15",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "15",
+    "card_name": "Venusaur",
+    "release_year": 1999,
+    "rarity": "Holo Rare",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "VENUSAUR",
+      "15",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_16",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "16",
+    "card_name": "Zapdos",
+    "release_year": 1999,
+    "rarity": "Holo Rare",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "ZAPDOS",
+      "16",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_17",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "17",
+    "card_name": "Beedrill",
+    "release_year": 1999,
+    "rarity": "Rare",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "BEEDRILL",
+      "17",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_18",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "18",
+    "card_name": "Dragonair",
+    "release_year": 1999,
+    "rarity": "Rare",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "DRAGONAIR",
+      "18",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_19",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "19",
+    "card_name": "Dugtrio",
+    "release_year": 1999,
+    "rarity": "Rare",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "DUGTRIO",
+      "19",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_20",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "20",
+    "card_name": "Electabuzz",
+    "release_year": 1999,
+    "rarity": "Rare",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "ELECTABUZZ",
+      "20",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_21",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "21",
+    "card_name": "Electrode",
+    "release_year": 1999,
+    "rarity": "Rare",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "ELECTRODE",
+      "21",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_22",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "22",
+    "card_name": "Pidgeotto",
+    "release_year": 1999,
+    "rarity": "Rare",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "PIDGEOTTO",
+      "22",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_23",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "23",
+    "card_name": "Arcanine",
+    "release_year": 1999,
+    "rarity": "Uncommon",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "ARCANINE",
+      "23",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_24",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "24",
+    "card_name": "Charmeleon",
+    "release_year": 1999,
+    "rarity": "Uncommon",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "CHARMELEON",
+      "24",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_25",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "25",
+    "card_name": "Dewgong",
+    "release_year": 1999,
+    "rarity": "Uncommon",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "DEWGONG",
+      "25",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_26",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "26",
+    "card_name": "Dratini",
+    "release_year": 1999,
+    "rarity": "Uncommon",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "DRATINI",
+      "26",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_27",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "27",
+    "card_name": "Farfetch'd",
+    "release_year": 1999,
+    "rarity": "Uncommon",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "FARFETCH'D",
+      "27",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_28",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "28",
+    "card_name": "Growlithe",
+    "release_year": 1999,
+    "rarity": "Uncommon",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "GROWLITHE",
+      "28",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_29",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "29",
+    "card_name": "Haunter",
+    "release_year": 1999,
+    "rarity": "Uncommon",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "HAUNTER",
+      "29",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_30",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "30",
+    "card_name": "Ivysaur",
+    "release_year": 1999,
+    "rarity": "Uncommon",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "IVYSAUR",
+      "30",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_31",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "31",
+    "card_name": "Jynx",
+    "release_year": 1999,
+    "rarity": "Uncommon",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "JYNX",
+      "31",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_32",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "32",
+    "card_name": "Kadabra",
+    "release_year": 1999,
+    "rarity": "Uncommon",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "KADABRA",
+      "32",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_33",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "33",
+    "card_name": "Kakuna",
+    "release_year": 1999,
+    "rarity": "Uncommon",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "KAKUNA",
+      "33",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_34",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "34",
+    "card_name": "Machoke",
+    "release_year": 1999,
+    "rarity": "Uncommon",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "MACHOKE",
+      "34",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_35",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "35",
+    "card_name": "Magikarp",
+    "release_year": 1999,
+    "rarity": "Uncommon",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "MAGIKARP",
+      "35",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_36",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "36",
+    "card_name": "Magmar",
+    "release_year": 1999,
+    "rarity": "Uncommon",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "MAGMAR",
+      "36",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_37",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "37",
+    "card_name": "Nidorino",
+    "release_year": 1999,
+    "rarity": "Uncommon",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "NIDORINO",
+      "37",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_38",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "38",
+    "card_name": "Poliwhirl",
+    "release_year": 1999,
+    "rarity": "Uncommon",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "POLIWHIRL",
+      "38",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_39",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "39",
+    "card_name": "Porygon",
+    "release_year": 1999,
+    "rarity": "Uncommon",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "PORYGON",
+      "39",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_40",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "40",
+    "card_name": "Raticate",
+    "release_year": 1999,
+    "rarity": "Uncommon",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "RATICATE",
+      "40",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_41",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "41",
+    "card_name": "Seel",
+    "release_year": 1999,
+    "rarity": "Uncommon",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "SEEL",
+      "41",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_42",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "42",
+    "card_name": "Wartortle",
+    "release_year": 1999,
+    "rarity": "Uncommon",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "WARTORTLE",
+      "42",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_43",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "43",
+    "card_name": "Abra",
+    "release_year": 1999,
+    "rarity": "Common",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "ABRA",
+      "43",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_44",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "44",
+    "card_name": "Bulbasaur",
+    "release_year": 1999,
+    "rarity": "Common",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "BULBASAUR",
+      "44",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_45",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "45",
+    "card_name": "Caterpie",
+    "release_year": 1999,
+    "rarity": "Common",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "CATERPIE",
+      "45",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_46",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "46",
+    "card_name": "Charmander",
+    "release_year": 1999,
+    "rarity": "Common",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "CHARMANDER",
+      "46",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_47",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "47",
+    "card_name": "Diglett",
+    "release_year": 1999,
+    "rarity": "Common",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "DIGLETT",
+      "47",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_48",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "48",
+    "card_name": "Doduo",
+    "release_year": 1999,
+    "rarity": "Common",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "DODUO",
+      "48",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_49",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "49",
+    "card_name": "Drowzee",
+    "release_year": 1999,
+    "rarity": "Common",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "DROWZEE",
+      "49",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_50",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "50",
+    "card_name": "Gastly",
+    "release_year": 1999,
+    "rarity": "Common",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "GASTLY",
+      "50",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_51",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "51",
+    "card_name": "Koffing",
+    "release_year": 1999,
+    "rarity": "Common",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "KOFFING",
+      "51",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_52",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "52",
+    "card_name": "Machop",
+    "release_year": 1999,
+    "rarity": "Common",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "MACHOP",
+      "52",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_53",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "53",
+    "card_name": "Magnemite",
+    "release_year": 1999,
+    "rarity": "Common",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "MAGNEMITE",
+      "53",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_54",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "54",
+    "card_name": "Metapod",
+    "release_year": 1999,
+    "rarity": "Common",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "METAPOD",
+      "54",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_55",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "55",
+    "card_name": "Nidoran♂",
+    "release_year": 1999,
+    "rarity": "Common",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "NIDORAN♂",
+      "55",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_56",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "56",
+    "card_name": "Onix",
+    "release_year": 1999,
+    "rarity": "Common",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "ONIX",
+      "56",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_57",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "57",
+    "card_name": "Pidgey",
+    "release_year": 1999,
+    "rarity": "Common",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "PIDGEY",
+      "57",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_58",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "58",
+    "card_name": "Pikachu",
+    "release_year": 1999,
+    "rarity": "Common",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "PIKACHU",
+      "58",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_59",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "59",
+    "card_name": "Poliwag",
+    "release_year": 1999,
+    "rarity": "Common",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "POLIWAG",
+      "59",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_60",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "60",
+    "card_name": "Ponyta",
+    "release_year": 1999,
+    "rarity": "Common",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "PONYTA",
+      "60",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_61",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "61",
+    "card_name": "Rattata",
+    "release_year": 1999,
+    "rarity": "Common",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "RATTATA",
+      "61",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_62",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "62",
+    "card_name": "Sandshrew",
+    "release_year": 1999,
+    "rarity": "Common",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "SANDSHREW",
+      "62",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_63",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "63",
+    "card_name": "Squirtle",
+    "release_year": 1999,
+    "rarity": "Common",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "SQUIRTLE",
+      "63",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_64",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "64",
+    "card_name": "Starmie",
+    "release_year": 1999,
+    "rarity": "Common",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "STARMIE",
+      "64",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_65",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "65",
+    "card_name": "Staryu",
+    "release_year": 1999,
+    "rarity": "Common",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "STARYU",
+      "65",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_66",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "66",
+    "card_name": "Tangela",
+    "release_year": 1999,
+    "rarity": "Common",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "TANGELA",
+      "66",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_67",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "67",
+    "card_name": "Voltorb",
+    "release_year": 1999,
+    "rarity": "Common",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "VOLTORB",
+      "67",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_68",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "68",
+    "card_name": "Vulpix",
+    "release_year": 1999,
+    "rarity": "Common",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "VULPIX",
+      "68",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_69",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "69",
+    "card_name": "Weedle",
+    "release_year": 1999,
+    "rarity": "Common",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "WEEDLE",
+      "69",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_70",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "70",
+    "card_name": "Clefairy Doll",
+    "release_year": 1999,
+    "rarity": "Rare",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "CLEFAIRY DOLL",
+      "70",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_71",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "71",
+    "card_name": "Computer Search",
+    "release_year": 1999,
+    "rarity": "Rare",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "COMPUTER SEARCH",
+      "71",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_72",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "72",
+    "card_name": "Devolution Spray",
+    "release_year": 1999,
+    "rarity": "Rare",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "DEVOLUTION SPRAY",
+      "72",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_73",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "73",
+    "card_name": "Impostor Professor Oak",
+    "release_year": 1999,
+    "rarity": "Rare",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "IMPOSTOR PROFESSOR OAK",
+      "73",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_74",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "74",
+    "card_name": "Item Finder",
+    "release_year": 1999,
+    "rarity": "Rare",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "ITEM FINDER",
+      "74",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_75",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "75",
+    "card_name": "Lass",
+    "release_year": 1999,
+    "rarity": "Rare",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "LASS",
+      "75",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_76",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "76",
+    "card_name": "Pokémon Breeder",
+    "release_year": 1999,
+    "rarity": "Rare",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "POKÉMON BREEDER",
+      "76",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_77",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "77",
+    "card_name": "Pokémon Trader",
+    "release_year": 1999,
+    "rarity": "Rare",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "POKÉMON TRADER",
+      "77",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_78",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "78",
+    "card_name": "Scoop Up",
+    "release_year": 1999,
+    "rarity": "Rare",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "SCOOP UP",
+      "78",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_79",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "79",
+    "card_name": "Super Energy Removal",
+    "release_year": 1999,
+    "rarity": "Rare",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "SUPER ENERGY REMOVAL",
+      "79",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_80",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "80",
+    "card_name": "Defender",
+    "release_year": 1999,
+    "rarity": "Uncommon",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "DEFENDER",
+      "80",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_81",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "81",
+    "card_name": "Energy Retrieval",
+    "release_year": 1999,
+    "rarity": "Uncommon",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "ENERGY RETRIEVAL",
+      "81",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_82",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "82",
+    "card_name": "Full Heal",
+    "release_year": 1999,
+    "rarity": "Uncommon",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "FULL HEAL",
+      "82",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_83",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "83",
+    "card_name": "Maintenance",
+    "release_year": 1999,
+    "rarity": "Uncommon",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "MAINTENANCE",
+      "83",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_84",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "84",
+    "card_name": "PlusPower",
+    "release_year": 1999,
+    "rarity": "Uncommon",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "PLUSPOWER",
+      "84",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_85",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "85",
+    "card_name": "Pokémon Center",
+    "release_year": 1999,
+    "rarity": "Uncommon",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "POKÉMON CENTER",
+      "85",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_86",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "86",
+    "card_name": "Pokémon Flute",
+    "release_year": 1999,
+    "rarity": "Uncommon",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "POKÉMON FLUTE",
+      "86",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_87",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "87",
+    "card_name": "Pokédex",
+    "release_year": 1999,
+    "rarity": "Uncommon",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "POKÉDEX",
+      "87",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_88",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "88",
+    "card_name": "Professor Oak",
+    "release_year": 1999,
+    "rarity": "Uncommon",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "PROFESSOR OAK",
+      "88",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_89",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "89",
+    "card_name": "Revive",
+    "release_year": 1999,
+    "rarity": "Uncommon",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "REVIVE",
+      "89",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_90",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "90",
+    "card_name": "Super Potion",
+    "release_year": 1999,
+    "rarity": "Uncommon",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "SUPER POTION",
+      "90",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_91",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "91",
+    "card_name": "Bill",
+    "release_year": 1999,
+    "rarity": "Common",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "BILL",
+      "91",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_92",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "92",
+    "card_name": "Energy Removal",
+    "release_year": 1999,
+    "rarity": "Common",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "ENERGY REMOVAL",
+      "92",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_93",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "93",
+    "card_name": "Gust of Wind",
+    "release_year": 1999,
+    "rarity": "Common",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "GUST OF WIND",
+      "93",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_94",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "94",
+    "card_name": "Potion",
+    "release_year": 1999,
+    "rarity": "Common",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "POTION",
+      "94",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_95",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "95",
+    "card_name": "Switch",
+    "release_year": 1999,
+    "rarity": "Common",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "SWITCH",
+      "95",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_96",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "96",
+    "card_name": "Double Colorless Energy",
+    "release_year": 1999,
+    "rarity": "Uncommon",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "DOUBLE COLORLESS ENERGY",
+      "96",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_97",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "97",
+    "card_name": "Fighting Energy",
+    "release_year": 1999,
+    "rarity": "Common",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "FIGHTING ENERGY",
+      "97",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_98",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "98",
+    "card_name": "Fire Energy",
+    "release_year": 1999,
+    "rarity": "Common",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "FIRE ENERGY",
+      "98",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_99",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "99",
+    "card_name": "Grass Energy",
+    "release_year": 1999,
+    "rarity": "Common",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "GRASS ENERGY",
+      "99",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_100",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "100",
+    "card_name": "Lightning Energy",
+    "release_year": 1999,
+    "rarity": "Common",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "LIGHTNING ENERGY",
+      "100",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_101",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "101",
+    "card_name": "Psychic Energy",
+    "release_year": 1999,
+    "rarity": "Common",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "PSYCHIC ENERGY",
+      "101",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "pokemon_base1_102",
+    "card_game": "Pokémon",
+    "set_name": "Base Set",
+    "set_code": "BASE1",
+    "card_number": "102",
+    "card_name": "Water Energy",
+    "release_year": 1999,
+    "rarity": "Common",
+    "card_finish": "",
+    "card_edition": "Unlimited",
+    "language": "English",
+    "artist": "",
+    "width_mm": "63.50",
+    "height_mm": "88.90",
+    "thickness_pt": 35,
+    "external_ids": {
+      "set_id": "base1"
+    },
+    "keywords": [
+      "WATER ENERGY",
+      "102",
+      "BASE",
+      "BASE1",
+      "POKEMON"
+    ],
+    "extra_specs": {
+      "flagship_checklist": true,
+      "no_price_grid": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  }
+]

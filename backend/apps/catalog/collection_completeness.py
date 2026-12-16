@@ -270,102 +270,293 @@ def _try_byok_set_learning(workspace, set_key: str, owned_items: list[Collection
     return True
 
 
+# Preferred set_key aliases for stable completeness matching / tests.
+_SERIES_SET_KEYS: dict[str, str] = {
+    "Lincoln Wheat Cent": "lincoln-wheat-cents",
+    "Lincoln Memorial Cent": "lincoln-memorial-cents",
+    "Lincoln Shield Cent": "lincoln-shield-cents",
+    "Morgan Dollar": "morgan-dollars",
+    "Peace Dollar": "peace-dollars",
+    "American Silver Eagle": "american-silver-eagle",
+    "American Gold Eagle": "american-gold-eagle",
+    "Buffalo Nickel": "buffalo-nickels",
+    "Mercury Dime": "mercury-dimes",
+    "Roosevelt Dime": "roosevelt-dimes",
+    "Standing Liberty Quarter": "standing-liberty-quarters",
+    "Washington Quarter": "washington-quarters",
+    "50 State Quarters": "state-quarters",
+    "Walking Liberty Half Dollar": "walking-liberty-halves",
+    "Franklin Half Dollar": "franklin-halves",
+    "Kennedy Half Dollar": "kennedy-halves",
+    "Jefferson Nickel": "jefferson-nickels",
+    "Indian Head Cent": "indian-head-cents",
+    "Canadian Silver Maple Leaf": "ca-silver-maple-leaf",
+    "Mexican Libertad": "mx-libertad",
+    "Krugerrand": "krugerrand",
+    "Britannia Silver": "uk-britannia-silver",
+    "Vienna Philharmonic Silver": "at-philharmonic-silver",
+}
+
+
+def _packs_dir():
+    from pathlib import Path
+
+    from django.conf import settings
+
+    return Path(settings.BASE_DIR) / "apps" / "catalog" / "fixtures" / "reference" / "packs"
+
+
+def _slots_from_numismatic_rows(rows: list[dict[str, Any]], series_name: str) -> list[dict[str, Any]]:
+    slots: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for r in rows:
+        if (r.get("extra_specs") or {}).get("type_row"):
+            continue
+        if (r.get("extra_specs") or {}).get("constitutional"):
+            continue
+        if r.get("series") != series_name:
+            continue
+        year = r.get("year_start")
+        if year is None:
+            continue
+        marks = r.get("valid_mint_marks") or [""]
+        mint = marks[0] if marks else ""
+        # Prefer mint from ref_key / title when multi
+        title = r.get("title") or ""
+        for m in ("CC", "O", "S", "D", "P", "W"):
+            if f"-{m}" in title or title.endswith(f" {m}"):
+                mint = m
+                break
+        slot_key = f"{year}-{mint.lower() or 'p'}"
+        if "vdb" in _norm(title):
+            slot_key = f"{year}-vdb" if not mint else f"{year}-{mint.lower()}-vdb"
+        if slot_key in seen:
+            continue
+        seen.add(slot_key)
+        label = f"{year}-{mint}" if mint else str(year)
+        if "vdb" in _norm(title):
+            label = f"{label} VDB"
+        slots.append(
+            {
+                "slot_key": slot_key[:120],
+                "label": label[:200],
+                "year": str(year),
+                "mint_mark": mint,
+                "series": series_name,
+            }
+        )
+    slots.sort(key=lambda s: (s.get("year") or "", s.get("mint_mark") or "", s["slot_key"]))
+    return slots
+
+
+def _load_series_slots_from_fixture_packs() -> dict[str, list[dict[str, Any]]]:
+    """Build series → slots from on-disk numismatic JSON packs (no DB required)."""
+    import json
+    from collections import defaultdict
+
+    packs_dir = _packs_dir()
+    by_series: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    if not packs_dir.exists():
+        return {}
+    for path in sorted(packs_dir.rglob("*.json")):
+        if path.name in {"manifest.json"} or path.name.startswith("_"):
+            continue
+        if "numismatics" not in path.parts:
+            continue
+        try:
+            rows = json.loads(path.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if not isinstance(rows, list):
+            continue
+        for r in rows:
+            if not isinstance(r, dict):
+                continue
+            series = (r.get("series") or "").strip()
+            if not series:
+                continue
+            by_series[series].append(r)
+    return {series: _slots_from_numismatic_rows(rows, series) for series, rows in by_series.items() if rows}
+
+
+def _load_series_slots_from_db() -> dict[str, list[dict[str, Any]]]:
+    from collections import defaultdict
+
+    from apps.catalog.reference_models import StaticNumismaticSpec
+
+    by_series: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    qs = StaticNumismaticSpec.objects.exclude(series="").values(
+        "ref_key",
+        "title",
+        "series",
+        "year_start",
+        "valid_mint_marks",
+        "extra_specs",
+        "item_kind",
+    )
+    for r in qs.iterator():
+        extra = r.get("extra_specs") or {}
+        if extra.get("type_row") or extra.get("constitutional"):
+            continue
+        by_series[r["series"]].append(r)
+    return {series: _slots_from_numismatic_rows(rows, series) for series, rows in by_series.items() if rows}
+
+
+def _category_for_series(series: str, item_kind_hint: str = "") -> str:
+    s = series.lower()
+    if "goldback" in s:
+        return CollectionPack.Category.PAPER
+    if "eagle" in s or "maple" in s or "libertad" in s or "krugerrand" in s or "britannia" in s or "philharmonic" in s:
+        return CollectionPack.Category.BULLION
+    if item_kind_hint == "BULLION":
+        return CollectionPack.Category.BULLION
+    return CollectionPack.Category.COIN
+
+
+def _upsert_pack(
+    *,
+    set_key: str,
+    name: str,
+    category: str,
+    match_criteria: dict[str, Any],
+    slots: list[dict[str, Any]],
+    supports_condition_cues: bool = True,
+) -> bool:
+    pack, was_created = CollectionPack.objects.update_or_create(
+        set_key=set_key,
+        defaults={
+            "name": name,
+            "category": category,
+            "coverage_tier": CollectionPack.CoverageTier.CORE,
+            "provenance": CollectionPack.Provenance.SEEDED,
+            "match_criteria_json": match_criteria,
+            "supports_condition_cues": supports_condition_cues,
+        },
+    )
+    pack.slots.all().delete()
+    for i, slot in enumerate(slots):
+        criteria = {k: v for k, v in slot.items() if k not in ("slot_key", "label")}
+        CollectionPackSlot.objects.create(
+            pack=pack,
+            position=i + 1,
+            slot_key=str(slot["slot_key"])[:120],
+            label=str(slot["label"])[:200],
+            match_criteria_json=criteria,
+        )
+    return was_created
+
+
 def seed_core_collection_packs() -> int:
-    """Idempotent CORE seeds for primary identify categories."""
-    seeds: list[dict[str, Any]] = [
-        {
-            "set_key": "lincoln-wheat-cents",
-            "name": "Lincoln Wheat Cents (sample CORE)",
-            "category": CollectionPack.Category.COIN,
-            "supports_condition_cues": True,
-            "match_criteria_json": {"series": "Lincoln Wheat"},
-            "slots": [
-                {"slot_key": "1909-p", "label": "1909", "year": "1909", "mint_mark": ""},
-                {"slot_key": "1909-s", "label": "1909-S", "year": "1909", "mint_mark": "S"},
-                {"slot_key": "1909-vdb", "label": "1909 VDB", "year": "1909", "mint_mark": "", "series": "Lincoln Wheat"},
-                {"slot_key": "1910-p", "label": "1910", "year": "1910", "mint_mark": ""},
-                {"slot_key": "1910-s", "label": "1910-S", "year": "1910", "mint_mark": "S"},
-            ],
-        },
-        {
-            "set_key": "morgan-dollars-sample",
-            "name": "Morgan Dollars (sample CORE)",
-            "category": CollectionPack.Category.COIN,
-            "supports_condition_cues": True,
-            "match_criteria_json": {"series": "Morgan"},
-            "slots": [
-                {"slot_key": "1878-p", "label": "1878", "year": "1878", "mint_mark": ""},
-                {"slot_key": "1878-s", "label": "1878-S", "year": "1878", "mint_mark": "S"},
-                {"slot_key": "1879-p", "label": "1879", "year": "1879", "mint_mark": ""},
-                {"slot_key": "1881-s", "label": "1881-S", "year": "1881", "mint_mark": "S"},
-                {"slot_key": "1921-p", "label": "1921", "year": "1921", "mint_mark": ""},
-            ],
-        },
-        {
-            "set_key": "american-silver-eagle",
-            "name": "American Silver Eagles (sample)",
-            "category": CollectionPack.Category.BULLION,
-            "match_criteria_json": {"series": "American Silver Eagle"},
-            "slots": [
-                {"slot_key": "1986", "label": "1986 ASE", "year": "1986", "series": "American Silver Eagle"},
-                {"slot_key": "2024", "label": "2024 ASE", "year": "2024", "series": "American Silver Eagle"},
-            ],
-        },
-        {
-            "set_key": "goldbacks-sample",
-            "name": "Goldbacks (sample)",
-            "category": CollectionPack.Category.PAPER,
-            "match_criteria_json": {"series": "Goldback"},
-            "slots": [
-                {"slot_key": "1", "label": "1 Goldback", "denomination": "1", "series": "Goldback"},
-                {"slot_key": "5", "label": "5 Goldback", "denomination": "5", "series": "Goldback"},
-                {"slot_key": "10", "label": "10 Goldback", "denomination": "10", "series": "Goldback"},
-            ],
-        },
-        {
-            "set_key": "pokemon-base-sample",
-            "name": "Pokémon Base Set (sample)",
-            "category": CollectionPack.Category.CARD,
-            "match_criteria_json": {"set_code": "base1", "series": "Base"},
-            "slots": [
+    """Idempotent CORE seeds: full checklists derived from static identify packs/DB."""
+    created = 0
+    series_slots = _load_series_slots_from_db()
+    if not series_slots or sum(len(v) for v in series_slots.values()) < 50:
+        # Prefer fixtures when DB corpus is empty/demo-scale
+        fixture_slots = _load_series_slots_from_fixture_packs()
+        if fixture_slots:
+            series_slots = fixture_slots
+
+    for series, slots in sorted(series_slots.items()):
+        if len(slots) < 2:
+            continue
+        set_key = _SERIES_SET_KEYS.get(series) or _slug(series)
+        # Stable alias for wheat matching used by vault items / tests
+        match_series = series
+        if series == "Lincoln Wheat Cent":
+            match_series = "Lincoln Wheat"
+        was = _upsert_pack(
+            set_key=set_key,
+            name=series,
+            category=_category_for_series(series),
+            match_criteria={"series": match_series},
+            slots=slots,
+            supports_condition_cues=True,
+        )
+        if was:
+            created += 1
+
+    # Goldback denominations from banknote pack / common matrix
+    gb_slots = [
+        {"slot_key": d, "label": f"{d} Goldback", "denomination": d, "series": "Goldback"}
+        for d in ("1", "5", "10", "20", "50")
+    ]
+    if _upsert_pack(
+        set_key="goldbacks",
+        name="Goldbacks",
+        category=CollectionPack.Category.PAPER,
+        match_criteria={"series": "Goldback"},
+        slots=gb_slots,
+        supports_condition_cues=False,
+    ):
+        created += 1
+
+    # Frack / fractional aurum checklist
+    frack_slots = [
+        {"slot_key": "1-1000", "label": "1/1000 oz Frack", "label_match": "1/1000"},
+        {"slot_key": "1-100", "label": "1/100 oz Frack", "label_match": "1/100"},
+        {"slot_key": "1-50", "label": "1/50 oz Frack", "label_match": "1/50"},
+        {"slot_key": "1-20", "label": "1/20 oz Frack", "label_match": "1/20"},
+        {"slot_key": "1-10", "label": "1/10 oz Frack", "label_match": "1/10"},
+    ]
+    if _upsert_pack(
+        set_key="frack-aurum",
+        name="Frack / Aurum",
+        category=CollectionPack.Category.FRACK,
+        match_criteria={"series": "Frack"},
+        slots=frack_slots,
+        supports_condition_cues=False,
+    ):
+        created += 1
+
+    # Card packs from StaticCardSpec non-index rows when present
+    try:
+        from apps.catalog.reference_models import StaticCardSpec
+
+        from collections import defaultdict
+
+        by_set: dict[tuple[str, str], list] = defaultdict(list)
+        for c in StaticCardSpec.objects.exclude(card_number__iexact="SET_INDEX").exclude(card_number=""):
+            key = (c.set_code or c.set_name, c.card_game)
+            by_set[key].append(c)
+        for (set_code, game), cards in by_set.items():
+            if len(cards) < 5:
+                continue
+            slots = []
+            for c in sorted(cards, key=lambda x: x.card_number):
+                slots.append(
+                    {
+                        "slot_key": str(c.card_number),
+                        "label": f"{c.card_name} #{c.card_number}"[:200],
+                        "card_number": str(c.card_number),
+                        "set_code": c.set_code or set_code,
+                    }
+                )
+            sk = _slug(f"{game}-{set_code}")[:120]
+            if _upsert_pack(
+                set_key=sk,
+                name=f"{game} {cards[0].set_name}",
+                category=CollectionPack.Category.CARD,
+                match_criteria={"set_code": set_code, "series": cards[0].set_name},
+                slots=slots,
+                supports_condition_cues=False,
+            ):
+                created += 1
+    except Exception:
+        pass
+
+    # Minimal Pokémon Base fallback if no card rows yet (keeps category covered)
+    if not CollectionPack.objects.filter(category=CollectionPack.Category.CARD).exists():
+        if _upsert_pack(
+            set_key="pokemon-base",
+            name="Pokémon Base Set",
+            category=CollectionPack.Category.CARD,
+            match_criteria={"set_code": "base1", "series": "Base"},
+            slots=[
                 {"slot_key": "4", "label": "Charizard #4", "card_number": "4", "set_code": "base1"},
                 {"slot_key": "25", "label": "Pikachu #25", "card_number": "25", "set_code": "base1"},
             ],
-        },
-        {
-            "set_key": "frack-goldbacks-sample",
-            "name": "Frack / Aurum sample",
-            "category": CollectionPack.Category.FRACK,
-            "match_criteria_json": {"series": "Frack"},
-            "slots": [
-                {"slot_key": "1-1000", "label": "1/1000 oz Frack", "label_match": "1/1000"},
-                {"slot_key": "1-100", "label": "1/100 oz Frack", "label_match": "1/100"},
-            ],
-        },
-    ]
-    created = 0
-    for seed in seeds:
-        pack, was_created = CollectionPack.objects.update_or_create(
-            set_key=seed["set_key"],
-            defaults={
-                "name": seed["name"],
-                "category": seed["category"],
-                "coverage_tier": CollectionPack.CoverageTier.CORE,
-                "provenance": CollectionPack.Provenance.SEEDED,
-                "match_criteria_json": seed.get("match_criteria_json") or {},
-                "supports_condition_cues": seed.get("supports_condition_cues", False),
-            },
-        )
-        if was_created:
+            supports_condition_cues=False,
+        ):
             created += 1
-        pack.slots.all().delete()
-        for i, slot in enumerate(seed["slots"]):
-            criteria = {k: v for k, v in slot.items() if k not in ("slot_key", "label")}
-            CollectionPackSlot.objects.create(
-                pack=pack,
-                position=i + 1,
-                slot_key=slot["slot_key"],
-                label=slot["label"],
-                match_criteria_json=criteria,
-            )
+
     return created

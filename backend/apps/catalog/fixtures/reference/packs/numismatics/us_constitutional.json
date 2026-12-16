@@ -1,0 +1,220 @@
+[
+  {
+    "ref_key": "us_const_90_circ",
+    "item_kind": "COIN",
+    "title": "Constitutional silver factor — US 90% Circulated",
+    "country": "United States",
+    "series": "Constitutional Silver",
+    "denomination": "$1 FV",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "CONSTITUTIONAL",
+      "JUNK SILVER",
+      "US_90_CIRC",
+      "US 90% CIRCULATED"
+    ],
+    "secondary_keywords": [
+      "CONSTITUTIONAL SILVER"
+    ],
+    "extra_specs": {
+      "constitutional": true,
+      "factor_code": "US_90_CIRC",
+      "fine_oz_per_dollar_fv": "0.715"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.715",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.715",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_const_90_unc",
+    "item_kind": "COIN",
+    "title": "Constitutional silver factor — US 90% Uncirculated",
+    "country": "United States",
+    "series": "Constitutional Silver",
+    "denomination": "$1 FV",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "CONSTITUTIONAL",
+      "JUNK SILVER",
+      "US_90_UNC",
+      "US 90% UNCIRCULATED"
+    ],
+    "secondary_keywords": [
+      "CONSTITUTIONAL SILVER"
+    ],
+    "extra_specs": {
+      "constitutional": true,
+      "factor_code": "US_90_UNC",
+      "fine_oz_per_dollar_fv": "0.7234"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.7234",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.7234",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_const_40_kennedy",
+    "item_kind": "COIN",
+    "title": "Constitutional silver factor — US 40% Kennedy",
+    "country": "United States",
+    "series": "Constitutional Silver",
+    "denomination": "$1 FV",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "CONSTITUTIONAL",
+      "JUNK SILVER",
+      "US_40_KENNEDY",
+      "US 40% KENNEDY"
+    ],
+    "secondary_keywords": [
+      "CONSTITUTIONAL SILVER"
+    ],
+    "extra_specs": {
+      "constitutional": true,
+      "factor_code": "US_40_KENNEDY",
+      "fine_oz_per_dollar_fv": "0.295"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.295",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.295",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_const_35_war",
+    "item_kind": "COIN",
+    "title": "Constitutional silver factor — US 35% War Nickel",
+    "country": "United States",
+    "series": "Constitutional Silver",
+    "denomination": "$1 FV",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "CONSTITUTIONAL",
+      "JUNK SILVER",
+      "US_35_WAR_NICKEL",
+      "US 35% WAR NICKEL"
+    ],
+    "secondary_keywords": [
+      "CONSTITUTIONAL SILVER"
+    ],
+    "extra_specs": {
+      "constitutional": true,
+      "factor_code": "US_35_WAR_NICKEL",
+      "fine_oz_per_dollar_fv": "0.05626"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.05626",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.05626",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "ca_const_80",
+    "item_kind": "COIN",
+    "title": "Constitutional silver factor — Canadian 80% Silver",
+    "country": "Canada",
+    "series": "Constitutional Silver",
+    "denomination": "$1 FV",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "CONSTITUTIONAL",
+      "JUNK SILVER",
+      "CA_80_SILVER",
+      "CANADIAN 80% SILVER"
+    ],
+    "secondary_keywords": [
+      "CONSTITUTIONAL SILVER"
+    ],
+    "extra_specs": {
+      "constitutional": true,
+      "factor_code": "CA_80_SILVER",
+      "fine_oz_per_dollar_fv": "0.60"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.60",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.60",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.30",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  }
+]

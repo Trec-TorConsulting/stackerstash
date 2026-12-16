@@ -53,6 +53,9 @@ def test_coverage_incomplete_before_seed_complete_after():
     assert status["domains"]["us_coins"]["complete"] is True
     assert status["domains"]["varieties"]["complete"] is True
     assert status["domains"]["banknotes"]["complete"] is True
+    assert status["domains"]["bullion"]["complete"] is True
+    assert status["domains"]["collection_packs"]["complete"] is True
+    assert status["domains"]["cards"]["complete"] is True
     assert status["complete"] is True
 
 

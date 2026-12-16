@@ -41,8 +41,12 @@ def test_seed_core_packs_and_offline_slots():
     created = seed_core_collection_packs()
     assert created >= 1
     pack = CollectionPack.objects.get(set_key="lincoln-wheat-cents")
-    assert pack.slots.count() >= 3
+    # Full wheat checklist from fixtures — far beyond the old 5-slot sample
+    assert pack.slots.count() >= 50
     assert pack.coverage_tier == CollectionPack.CoverageTier.CORE
+    morgan = CollectionPack.objects.filter(set_key="morgan-dollars").first()
+    assert morgan is not None
+    assert morgan.slots.count() >= 90
 
 
 @pytest.mark.django_db

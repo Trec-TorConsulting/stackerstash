@@ -80,11 +80,19 @@ def test_run_weekly_static_sync_mocked_http():
     mock_resp_yugioh.status_code = 200
     mock_resp_yugioh.json.return_value = [{"set_code": "RA01", "set_name": "25th Anniversary Rarity Collection"}]
 
+    mock_resp_empty = MagicMock()
+    mock_resp_empty.status_code = 200
+    mock_resp_empty.json.return_value = {"data": [], "totalCount": 0, "has_more": False}
+
     def get_router(url, **kwargs):
-        if "scryfall" in url:
+        if "api.scryfall.com/sets" in url:
             return mock_resp_scryfall
-        if "pokemontcg" in url:
+        if "api.scryfall.com/cards" in url:
+            return mock_resp_empty
+        if "pokemontcg.io/v2/sets" in url:
             return mock_resp_pokemon
+        if "pokemontcg.io/v2/cards" in url:
+            return mock_resp_empty
         if "ygoprodeck" in url:
             return mock_resp_yugioh
         raise ValueError(f"Unexpected url: {url}")

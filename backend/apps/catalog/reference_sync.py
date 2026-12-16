@@ -139,16 +139,17 @@ def _packs_dir() -> Path:
     return _reference_fixtures_dir() / "packs"
 
 
-# Completeness gates: demo-only DBs fail; post-pack load should pass CORE domains.
+# Completeness gates: demo-only DBs fail; post-guru-pack load should pass CORE domains.
 COVERAGE_THRESHOLDS: dict[str, dict[str, Any]] = {
-    "us_coins": {"tier": "CORE", "min_rows": 200, "model": "numismatics"},
+    "us_coins": {"tier": "CORE", "min_rows": 800, "model": "numismatics"},
     "varieties": {"tier": "EXTENDED", "min_rows": 10, "model": "numismatics_variety"},
-    "bullion": {"tier": "CORE", "min_rows": 30, "model": "numismatics_bullion"},
+    "bullion": {"tier": "CORE", "min_rows": 200, "model": "numismatics_bullion"},
     "banknotes": {"tier": "CORE", "min_rows": 20, "model": "banknotes"},
     "star_runs": {"tier": "EXTENDED", "min_rows": 5, "model": "banknotes_star"},
     "goldbacks": {"tier": "CORE", "min_rows": 20, "model": "banknotes_goldback"},
-    "cards": {"tier": "CORE", "min_rows": 10, "model": "cards"},
+    "cards": {"tier": "CORE", "min_rows": 50, "model": "cards"},
     "grading": {"tier": "CORE", "min_rows": 5, "model": "grading"},
+    "collection_packs": {"tier": "CORE", "min_rows": 15, "model": "collection_packs"},
 }
 
 
@@ -328,6 +329,12 @@ def seed_static_reference_catalog(*, dry_run: bool = False) -> dict[str, Any]:
         error_message=json.dumps({"domains": domain_counts, "packs_loaded": int_counts["packs_loaded"]}),
         completed_at=timezone.now(),
     )
+    try:
+        from apps.catalog.collection_completeness import seed_core_collection_packs
+
+        seed_core_collection_packs()
+    except Exception as exc:
+        logger.warning("Collection pack seed after static seed skipped: %s", exc)
     return {**int_counts, "domains": domain_counts}
 
 def get_reference_coverage_status() -> dict[str, Any]:
@@ -351,6 +358,10 @@ def get_reference_coverage_status() -> dict[str, Any]:
     cards_n = StaticCardSpec.objects.count()
     grading_n = StaticGradingReference.objects.count()
 
+    from apps.catalog.collection_models import CollectionPack
+
+    collection_packs_n = CollectionPack.objects.count()
+
     measured = {
         "us_coins": us_coins_n,
         "varieties": variety_n,
@@ -360,6 +371,7 @@ def get_reference_coverage_status() -> dict[str, Any]:
         "goldbacks": gb_n,
         "cards": cards_n,
         "grading": grading_n,
+        "collection_packs": collection_packs_n,
     }
 
     last_sync = ReferenceSyncLog.objects.order_by("-started_at").first()
@@ -401,6 +413,104 @@ _SYNC_HEADERS = {
     "User-Agent": "StackerStash-RefSync/1.0",
     "Accept": "application/json",
 }
+
+# Flagship sets: full card-number checklists (identity only, never prices).
+FLAGSHIP_POKEMON_SET_IDS = ("base1", "base2", "base3")  # Base, Jungle, Fossil
+FLAGSHIP_SCRYFALL_SETS = ("lea", "leb", "2ed")  # Alpha, Beta, Unlimited
+
+
+def sync_flagship_card_checklists(http_client: httpx.Client) -> int:
+    """Upsert full card lists for CORE flagship TCG sets. Returns rows upserted."""
+    upserted = 0
+
+    # Pokémon TCG (paginated)
+    for set_id in FLAGSHIP_POKEMON_SET_IDS:
+        page = 1
+        set_name = set_id
+        while page <= 20:
+            url = f"https://api.pokemontcg.io/v2/cards?q=set.id:{set_id}&page={page}&pageSize=250"
+            payload = _fetch_sync_json(http_client, url)
+            data = payload.get("data", []) if isinstance(payload, dict) else []
+            if not data:
+                break
+            with transaction.atomic():
+                for card in data:
+                    number = str(card.get("number") or "").strip()
+                    name = str(card.get("name") or "").strip()
+                    if not number or not name:
+                        continue
+                    set_obj = card.get("set") or {}
+                    set_name = str(set_obj.get("name") or set_id)
+                    code = str(set_obj.get("ptcgoCode") or set_id).upper()
+                    ref_key = f"pokemon_{set_id}_{number}".lower().replace(" ", "_")[:120]
+                    StaticCardSpec.objects.update_or_create(
+                        ref_key=ref_key,
+                        defaults={
+                            "card_game": "Pokémon",
+                            "set_name": set_name,
+                            "set_code": code or set_id.upper(),
+                            "card_number": number,
+                            "card_name": name[:200],
+                            "rarity": str(card.get("rarity") or "")[:64],
+                            "artist": str(card.get("artist") or "")[:120],
+                            "release_year": int(str(set_obj.get("releaseDate", "1999"))[:4])
+                            if set_obj.get("releaseDate")
+                            else 1999,
+                            "sync_tier": "WEEKLY",
+                            "source_name": "POKEMON_TCG_PUBLIC",
+                            "external_ids": {"pokemon_tcg_id": card.get("id"), "set_id": set_id},
+                            "extra_specs": {"flagship_checklist": True, "no_price_grid": True},
+                            "keywords": [name.upper(), number, code, set_name.upper()],
+                        },
+                    )
+                    upserted += 1
+            total_count = int((payload.get("totalCount") or 0) if isinstance(payload, dict) else 0)
+            if page * 250 >= total_count or len(data) < 250:
+                break
+            page += 1
+
+    # Scryfall MTG (paginated via next_page)
+    for set_code in FLAGSHIP_SCRYFALL_SETS:
+        url: str | None = f"https://api.scryfall.com/cards/search?q=set:{set_code}&unique=prints"
+        pages = 0
+        while url and pages < 20:
+            pages += 1
+            payload = _fetch_sync_json(http_client, url)
+            data = payload.get("data", []) if isinstance(payload, dict) else []
+            with transaction.atomic():
+                for card in data:
+                    number = str(card.get("collector_number") or "").strip()
+                    name = str(card.get("name") or "").strip()
+                    if not number or not name:
+                        continue
+                    # Skip oversized extras / tokens lacking collector usefulness for CORE
+                    if card.get("layout") in {"token", "emblem", "art_series"}:
+                        continue
+                    ref_key = f"mtg_{set_code}_{number}".lower().replace(" ", "_")[:120]
+                    released = str(card.get("released_at") or "1993")[:4]
+                    StaticCardSpec.objects.update_or_create(
+                        ref_key=ref_key,
+                        defaults={
+                            "card_game": "Magic: The Gathering",
+                            "set_name": str(card.get("set_name") or set_code.upper()),
+                            "set_code": set_code.upper(),
+                            "card_number": number,
+                            "card_name": name[:200],
+                            "rarity": str(card.get("rarity") or "")[:64],
+                            "artist": str(card.get("artist") or "")[:120],
+                            "release_year": int(released) if released.isdigit() else 1993,
+                            "sync_tier": "WEEKLY",
+                            "source_name": "SCRYFALL_PUBLIC",
+                            "external_ids": {"scryfall_id": card.get("id"), "set": set_code},
+                            "extra_specs": {"flagship_checklist": True, "no_price_grid": True},
+                            "keywords": [name.upper(), number, set_code.upper()],
+                        },
+                    )
+                    upserted += 1
+            url = payload.get("next_page") if isinstance(payload, dict) and payload.get("has_more") else None
+
+    return upserted
+
 
 
 def _fetch_sync_json(http_client: httpx.Client, url: str) -> Any:
@@ -537,9 +647,26 @@ def run_weekly_static_sync(
                 logger.warning("YGOProDeck sets sync skipped: %s", exc)
                 errors.append(f"YGOProDeck: {exc}")
 
+            # 4. Flagship set full card checklists (facts only — no prices)
+            try:
+                flagship_n = sync_flagship_card_checklists(http_client)
+                total_upserted += flagship_n
+            except Exception as exc:
+                logger.warning("Flagship card checklists sync skipped: %s", exc)
+                errors.append(f"FlagshipCards: {exc}")
+
         finally:
             if close_client:
                 http_client.close()
+
+    # Refresh collection checklists from static corpus (including new card rows)
+    try:
+        from apps.catalog.collection_completeness import seed_core_collection_packs
+
+        seed_core_collection_packs()
+    except Exception as exc:
+        logger.warning("Collection pack seed after weekly sync skipped: %s", exc)
+        errors.append(f"CollectionPacks: {exc}")
 
     # Versioned cache invalidation (replaces Redis KEYS scan)
     try:
