@@ -647,12 +647,45 @@ def _match_from_database(
         if mm:
             query_mint = mm.group(1)
 
+        # Distinctive series tokens in the query — candidates missing them are heavily penalized.
+        _SERIES_ANCHORS = (
+            "MORGAN",
+            "PEACE",
+            "MERCURY",
+            "LINCOLN",
+            "BUFFALO",
+            "WALKING",
+            "FRANKLIN",
+            "KENNEDY",
+            "WASHINGTON",
+            "STANDING",
+            "BARBER",
+            "JEFFERSON",
+            "INDIAN",
+            "EISENHOWER",
+            "SACAGAWEA",
+            "MAPLE",
+            "LIBERTAD",
+            "KRUGERRAND",
+            "BRITANNIA",
+            "PHILHARMONIC",
+            "GOLDBACK",
+            "DOUBLE DIE",
+            "DOUBLED DIE",
+            "VDB",
+            "THREE-LEGGED",
+            "THREE LEGGED",
+        )
+        query_anchors = [a for a in _SERIES_ANCHORS if a in upper]
+
         for num in StaticNumismaticSpec.objects.all().iterator(chunk_size=200):
-            p_hits = sum(1 for kw in num.keywords if kw.upper() in upper)
-            s_hits = sum(1 for kw in num.secondary_keywords if kw.upper() in upper)
+            # Ignore 1–2 char mint-only keywords as primary hits (too noisy at guru scale).
+            usable_kw = [kw for kw in (num.keywords or []) if len(str(kw).strip()) > 2]
+            p_hits = sum(1 for kw in usable_kw if kw.upper() in upper)
+            s_hits = sum(1 for kw in num.secondary_keywords if len(str(kw).strip()) > 2 and kw.upper() in upper)
             # Token fallback: require multiple distinctive tokens when phrase keywords miss
-            if p_hits == 0 and num.keywords:
-                for kw in num.keywords:
+            if p_hits == 0 and usable_kw:
+                for kw in usable_kw:
                     tokens = [t for t in kw.upper().replace("-", " ").split() if len(t) > 2]
                     if not tokens:
                         continue
@@ -661,6 +694,13 @@ def _match_from_database(
                         p_hits = max(p_hits, 1)
                         s_hits += hit_tokens
                         break
+            # Series / title anchors count as primary evidence
+            series_u = (num.series or "").upper()
+            title_u = (num.title or "").upper()
+            for anchor in query_anchors:
+                if anchor in series_u or anchor in title_u:
+                    p_hits += 2
+                    s_hits += 2
             if p_hits > 0:
                 sc = p_hits * 3 + s_hits
                 # Prefer exact year + mint-mark alignment for date/mint corpus rows
@@ -672,15 +712,27 @@ def _match_from_database(
                         sc += 8
                     elif marks and query_mint not in marks and marks != [""]:
                         sc -= 6
-                elif marks and any(m and m in upper for m in marks):
+                elif marks and any(m and f"-{m}" in upper for m in marks):
                     sc += 4
                 # Prefer longer/more specific primary keyword hits (e.g. 1893-S vs 1893)
-                for kw in num.keywords:
+                for kw in usable_kw:
                     ku = kw.upper()
                     if ku in upper:
                         sc += min(len(ku) // 8, 6)
                 if num.ref_key and num.ref_key.upper().replace("_", "-") in upper.replace(" ", "-"):
                     sc += 3
+                # Penalize when query names a series the candidate is not
+                for anchor in query_anchors:
+                    if anchor not in series_u and anchor not in title_u:
+                        # Allow VARIETY parents / shared design words
+                        if num.item_kind == "VARIETY" and anchor in ("DOUBLE DIE", "DOUBLED DIE", "VDB"):
+                            continue
+                        sc -= 12
+                # Prefer VARIETY rows when OCR clearly asks for a variety/error
+                if num.item_kind == "VARIETY" and any(
+                    t in upper for t in ("DOUBLED DIE", "DOUBLE DIE", "VARIETY", "ERROR", "VAM", "THREE-LEGGED")
+                ):
+                    sc += 15
                 if sc >= 3 and sc > best_score:
                     best_score = sc
                     best_num = num

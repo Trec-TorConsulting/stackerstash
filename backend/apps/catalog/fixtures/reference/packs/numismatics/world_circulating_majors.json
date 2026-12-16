@@ -1,0 +1,4584 @@
+[
+  {
+    "ref_key": "ca_dollar_1935",
+    "item_kind": "COIN",
+    "title": "1935 Canadian Silver Dollar",
+    "country": "Canada",
+    "series": "Canadian Silver Dollar",
+    "denomination": "$1",
+    "year_start": 1935,
+    "year_end": 1935,
+    "mint_or_refiner": "Royal Canadian Mint",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1935",
+      "CANADA",
+      "DOLLAR",
+      "SILVER"
+    ],
+    "secondary_keywords": [
+      "CANADIAN SILVER DOLLAR"
+    ],
+    "extra_specs": {
+      "silver_80": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_CANADIAN_MINT",
+    "metal_type": "SILVER",
+    "purity": "0.800000",
+    "weight_value": "0.600000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.600000",
+    "gross_weight_grams": "23.3300",
+    "diameter_mm": "36.00",
+    "thickness_mm": "2.84",
+    "edge_type": "Reeded",
+    "composition": "80% Silver, 20% Copper"
+  },
+  {
+    "ref_key": "ca_dollar_1936",
+    "item_kind": "COIN",
+    "title": "1936 Canadian Silver Dollar",
+    "country": "Canada",
+    "series": "Canadian Silver Dollar",
+    "denomination": "$1",
+    "year_start": 1936,
+    "year_end": 1936,
+    "mint_or_refiner": "Royal Canadian Mint",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1936",
+      "CANADA",
+      "DOLLAR",
+      "SILVER"
+    ],
+    "secondary_keywords": [
+      "CANADIAN SILVER DOLLAR"
+    ],
+    "extra_specs": {
+      "silver_80": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_CANADIAN_MINT",
+    "metal_type": "SILVER",
+    "purity": "0.800000",
+    "weight_value": "0.600000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.600000",
+    "gross_weight_grams": "23.3300",
+    "diameter_mm": "36.00",
+    "thickness_mm": "2.84",
+    "edge_type": "Reeded",
+    "composition": "80% Silver, 20% Copper"
+  },
+  {
+    "ref_key": "ca_dollar_1937",
+    "item_kind": "COIN",
+    "title": "1937 Canadian Silver Dollar",
+    "country": "Canada",
+    "series": "Canadian Silver Dollar",
+    "denomination": "$1",
+    "year_start": 1937,
+    "year_end": 1937,
+    "mint_or_refiner": "Royal Canadian Mint",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1937",
+      "CANADA",
+      "DOLLAR",
+      "SILVER"
+    ],
+    "secondary_keywords": [
+      "CANADIAN SILVER DOLLAR"
+    ],
+    "extra_specs": {
+      "silver_80": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_CANADIAN_MINT",
+    "metal_type": "SILVER",
+    "purity": "0.800000",
+    "weight_value": "0.600000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.600000",
+    "gross_weight_grams": "23.3300",
+    "diameter_mm": "36.00",
+    "thickness_mm": "2.84",
+    "edge_type": "Reeded",
+    "composition": "80% Silver, 20% Copper"
+  },
+  {
+    "ref_key": "ca_dollar_1938",
+    "item_kind": "COIN",
+    "title": "1938 Canadian Silver Dollar",
+    "country": "Canada",
+    "series": "Canadian Silver Dollar",
+    "denomination": "$1",
+    "year_start": 1938,
+    "year_end": 1938,
+    "mint_or_refiner": "Royal Canadian Mint",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1938",
+      "CANADA",
+      "DOLLAR",
+      "SILVER"
+    ],
+    "secondary_keywords": [
+      "CANADIAN SILVER DOLLAR"
+    ],
+    "extra_specs": {
+      "silver_80": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_CANADIAN_MINT",
+    "metal_type": "SILVER",
+    "purity": "0.800000",
+    "weight_value": "0.600000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.600000",
+    "gross_weight_grams": "23.3300",
+    "diameter_mm": "36.00",
+    "thickness_mm": "2.84",
+    "edge_type": "Reeded",
+    "composition": "80% Silver, 20% Copper"
+  },
+  {
+    "ref_key": "ca_dollar_1939",
+    "item_kind": "COIN",
+    "title": "1939 Canadian Silver Dollar",
+    "country": "Canada",
+    "series": "Canadian Silver Dollar",
+    "denomination": "$1",
+    "year_start": 1939,
+    "year_end": 1939,
+    "mint_or_refiner": "Royal Canadian Mint",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1939",
+      "CANADA",
+      "DOLLAR",
+      "SILVER"
+    ],
+    "secondary_keywords": [
+      "CANADIAN SILVER DOLLAR"
+    ],
+    "extra_specs": {
+      "silver_80": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_CANADIAN_MINT",
+    "metal_type": "SILVER",
+    "purity": "0.800000",
+    "weight_value": "0.600000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.600000",
+    "gross_weight_grams": "23.3300",
+    "diameter_mm": "36.00",
+    "thickness_mm": "2.84",
+    "edge_type": "Reeded",
+    "composition": "80% Silver, 20% Copper"
+  },
+  {
+    "ref_key": "ca_dollar_1940",
+    "item_kind": "COIN",
+    "title": "1940 Canadian Silver Dollar",
+    "country": "Canada",
+    "series": "Canadian Silver Dollar",
+    "denomination": "$1",
+    "year_start": 1940,
+    "year_end": 1940,
+    "mint_or_refiner": "Royal Canadian Mint",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1940",
+      "CANADA",
+      "DOLLAR",
+      "SILVER"
+    ],
+    "secondary_keywords": [
+      "CANADIAN SILVER DOLLAR"
+    ],
+    "extra_specs": {
+      "silver_80": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_CANADIAN_MINT",
+    "metal_type": "SILVER",
+    "purity": "0.800000",
+    "weight_value": "0.600000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.600000",
+    "gross_weight_grams": "23.3300",
+    "diameter_mm": "36.00",
+    "thickness_mm": "2.84",
+    "edge_type": "Reeded",
+    "composition": "80% Silver, 20% Copper"
+  },
+  {
+    "ref_key": "ca_dollar_1941",
+    "item_kind": "COIN",
+    "title": "1941 Canadian Silver Dollar",
+    "country": "Canada",
+    "series": "Canadian Silver Dollar",
+    "denomination": "$1",
+    "year_start": 1941,
+    "year_end": 1941,
+    "mint_or_refiner": "Royal Canadian Mint",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1941",
+      "CANADA",
+      "DOLLAR",
+      "SILVER"
+    ],
+    "secondary_keywords": [
+      "CANADIAN SILVER DOLLAR"
+    ],
+    "extra_specs": {
+      "silver_80": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_CANADIAN_MINT",
+    "metal_type": "SILVER",
+    "purity": "0.800000",
+    "weight_value": "0.600000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.600000",
+    "gross_weight_grams": "23.3300",
+    "diameter_mm": "36.00",
+    "thickness_mm": "2.84",
+    "edge_type": "Reeded",
+    "composition": "80% Silver, 20% Copper"
+  },
+  {
+    "ref_key": "ca_dollar_1942",
+    "item_kind": "COIN",
+    "title": "1942 Canadian Silver Dollar",
+    "country": "Canada",
+    "series": "Canadian Silver Dollar",
+    "denomination": "$1",
+    "year_start": 1942,
+    "year_end": 1942,
+    "mint_or_refiner": "Royal Canadian Mint",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1942",
+      "CANADA",
+      "DOLLAR",
+      "SILVER"
+    ],
+    "secondary_keywords": [
+      "CANADIAN SILVER DOLLAR"
+    ],
+    "extra_specs": {
+      "silver_80": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_CANADIAN_MINT",
+    "metal_type": "SILVER",
+    "purity": "0.800000",
+    "weight_value": "0.600000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.600000",
+    "gross_weight_grams": "23.3300",
+    "diameter_mm": "36.00",
+    "thickness_mm": "2.84",
+    "edge_type": "Reeded",
+    "composition": "80% Silver, 20% Copper"
+  },
+  {
+    "ref_key": "ca_dollar_1943",
+    "item_kind": "COIN",
+    "title": "1943 Canadian Silver Dollar",
+    "country": "Canada",
+    "series": "Canadian Silver Dollar",
+    "denomination": "$1",
+    "year_start": 1943,
+    "year_end": 1943,
+    "mint_or_refiner": "Royal Canadian Mint",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1943",
+      "CANADA",
+      "DOLLAR",
+      "SILVER"
+    ],
+    "secondary_keywords": [
+      "CANADIAN SILVER DOLLAR"
+    ],
+    "extra_specs": {
+      "silver_80": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_CANADIAN_MINT",
+    "metal_type": "SILVER",
+    "purity": "0.800000",
+    "weight_value": "0.600000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.600000",
+    "gross_weight_grams": "23.3300",
+    "diameter_mm": "36.00",
+    "thickness_mm": "2.84",
+    "edge_type": "Reeded",
+    "composition": "80% Silver, 20% Copper"
+  },
+  {
+    "ref_key": "ca_dollar_1944",
+    "item_kind": "COIN",
+    "title": "1944 Canadian Silver Dollar",
+    "country": "Canada",
+    "series": "Canadian Silver Dollar",
+    "denomination": "$1",
+    "year_start": 1944,
+    "year_end": 1944,
+    "mint_or_refiner": "Royal Canadian Mint",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1944",
+      "CANADA",
+      "DOLLAR",
+      "SILVER"
+    ],
+    "secondary_keywords": [
+      "CANADIAN SILVER DOLLAR"
+    ],
+    "extra_specs": {
+      "silver_80": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_CANADIAN_MINT",
+    "metal_type": "SILVER",
+    "purity": "0.800000",
+    "weight_value": "0.600000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.600000",
+    "gross_weight_grams": "23.3300",
+    "diameter_mm": "36.00",
+    "thickness_mm": "2.84",
+    "edge_type": "Reeded",
+    "composition": "80% Silver, 20% Copper"
+  },
+  {
+    "ref_key": "ca_dollar_1945",
+    "item_kind": "COIN",
+    "title": "1945 Canadian Silver Dollar",
+    "country": "Canada",
+    "series": "Canadian Silver Dollar",
+    "denomination": "$1",
+    "year_start": 1945,
+    "year_end": 1945,
+    "mint_or_refiner": "Royal Canadian Mint",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1945",
+      "CANADA",
+      "DOLLAR",
+      "SILVER"
+    ],
+    "secondary_keywords": [
+      "CANADIAN SILVER DOLLAR"
+    ],
+    "extra_specs": {
+      "silver_80": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_CANADIAN_MINT",
+    "metal_type": "SILVER",
+    "purity": "0.800000",
+    "weight_value": "0.600000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.600000",
+    "gross_weight_grams": "23.3300",
+    "diameter_mm": "36.00",
+    "thickness_mm": "2.84",
+    "edge_type": "Reeded",
+    "composition": "80% Silver, 20% Copper"
+  },
+  {
+    "ref_key": "ca_dollar_1946",
+    "item_kind": "COIN",
+    "title": "1946 Canadian Silver Dollar",
+    "country": "Canada",
+    "series": "Canadian Silver Dollar",
+    "denomination": "$1",
+    "year_start": 1946,
+    "year_end": 1946,
+    "mint_or_refiner": "Royal Canadian Mint",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1946",
+      "CANADA",
+      "DOLLAR",
+      "SILVER"
+    ],
+    "secondary_keywords": [
+      "CANADIAN SILVER DOLLAR"
+    ],
+    "extra_specs": {
+      "silver_80": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_CANADIAN_MINT",
+    "metal_type": "SILVER",
+    "purity": "0.800000",
+    "weight_value": "0.600000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.600000",
+    "gross_weight_grams": "23.3300",
+    "diameter_mm": "36.00",
+    "thickness_mm": "2.84",
+    "edge_type": "Reeded",
+    "composition": "80% Silver, 20% Copper"
+  },
+  {
+    "ref_key": "ca_dollar_1947",
+    "item_kind": "COIN",
+    "title": "1947 Canadian Silver Dollar",
+    "country": "Canada",
+    "series": "Canadian Silver Dollar",
+    "denomination": "$1",
+    "year_start": 1947,
+    "year_end": 1947,
+    "mint_or_refiner": "Royal Canadian Mint",
+    "valid_mint_marks": [],
+    "mintage": 21835,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1947",
+      "CANADA",
+      "DOLLAR",
+      "SILVER"
+    ],
+    "secondary_keywords": [
+      "CANADIAN SILVER DOLLAR"
+    ],
+    "extra_specs": {
+      "silver_80": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_CANADIAN_MINT",
+    "metal_type": "SILVER",
+    "purity": "0.800000",
+    "weight_value": "0.600000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.600000",
+    "gross_weight_grams": "23.3300",
+    "diameter_mm": "36.00",
+    "thickness_mm": "2.84",
+    "edge_type": "Reeded",
+    "composition": "80% Silver, 20% Copper"
+  },
+  {
+    "ref_key": "ca_dollar_1948",
+    "item_kind": "COIN",
+    "title": "1948 Canadian Silver Dollar",
+    "country": "Canada",
+    "series": "Canadian Silver Dollar",
+    "denomination": "$1",
+    "year_start": 1948,
+    "year_end": 1948,
+    "mint_or_refiner": "Royal Canadian Mint",
+    "valid_mint_marks": [],
+    "mintage": 18398,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1948",
+      "CANADA",
+      "DOLLAR",
+      "SILVER"
+    ],
+    "secondary_keywords": [
+      "CANADIAN SILVER DOLLAR"
+    ],
+    "extra_specs": {
+      "silver_80": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_CANADIAN_MINT",
+    "metal_type": "SILVER",
+    "purity": "0.800000",
+    "weight_value": "0.600000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.600000",
+    "gross_weight_grams": "23.3300",
+    "diameter_mm": "36.00",
+    "thickness_mm": "2.84",
+    "edge_type": "Reeded",
+    "composition": "80% Silver, 20% Copper"
+  },
+  {
+    "ref_key": "ca_dollar_1949",
+    "item_kind": "COIN",
+    "title": "1949 Canadian Silver Dollar",
+    "country": "Canada",
+    "series": "Canadian Silver Dollar",
+    "denomination": "$1",
+    "year_start": 1949,
+    "year_end": 1949,
+    "mint_or_refiner": "Royal Canadian Mint",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1949",
+      "CANADA",
+      "DOLLAR",
+      "SILVER"
+    ],
+    "secondary_keywords": [
+      "CANADIAN SILVER DOLLAR"
+    ],
+    "extra_specs": {
+      "silver_80": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_CANADIAN_MINT",
+    "metal_type": "SILVER",
+    "purity": "0.800000",
+    "weight_value": "0.600000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.600000",
+    "gross_weight_grams": "23.3300",
+    "diameter_mm": "36.00",
+    "thickness_mm": "2.84",
+    "edge_type": "Reeded",
+    "composition": "80% Silver, 20% Copper"
+  },
+  {
+    "ref_key": "ca_dollar_1950",
+    "item_kind": "COIN",
+    "title": "1950 Canadian Silver Dollar",
+    "country": "Canada",
+    "series": "Canadian Silver Dollar",
+    "denomination": "$1",
+    "year_start": 1950,
+    "year_end": 1950,
+    "mint_or_refiner": "Royal Canadian Mint",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1950",
+      "CANADA",
+      "DOLLAR",
+      "SILVER"
+    ],
+    "secondary_keywords": [
+      "CANADIAN SILVER DOLLAR"
+    ],
+    "extra_specs": {
+      "silver_80": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_CANADIAN_MINT",
+    "metal_type": "SILVER",
+    "purity": "0.800000",
+    "weight_value": "0.600000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.600000",
+    "gross_weight_grams": "23.3300",
+    "diameter_mm": "36.00",
+    "thickness_mm": "2.84",
+    "edge_type": "Reeded",
+    "composition": "80% Silver, 20% Copper"
+  },
+  {
+    "ref_key": "ca_dollar_1951",
+    "item_kind": "COIN",
+    "title": "1951 Canadian Silver Dollar",
+    "country": "Canada",
+    "series": "Canadian Silver Dollar",
+    "denomination": "$1",
+    "year_start": 1951,
+    "year_end": 1951,
+    "mint_or_refiner": "Royal Canadian Mint",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1951",
+      "CANADA",
+      "DOLLAR",
+      "SILVER"
+    ],
+    "secondary_keywords": [
+      "CANADIAN SILVER DOLLAR"
+    ],
+    "extra_specs": {
+      "silver_80": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_CANADIAN_MINT",
+    "metal_type": "SILVER",
+    "purity": "0.800000",
+    "weight_value": "0.600000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.600000",
+    "gross_weight_grams": "23.3300",
+    "diameter_mm": "36.00",
+    "thickness_mm": "2.84",
+    "edge_type": "Reeded",
+    "composition": "80% Silver, 20% Copper"
+  },
+  {
+    "ref_key": "ca_dollar_1952",
+    "item_kind": "COIN",
+    "title": "1952 Canadian Silver Dollar",
+    "country": "Canada",
+    "series": "Canadian Silver Dollar",
+    "denomination": "$1",
+    "year_start": 1952,
+    "year_end": 1952,
+    "mint_or_refiner": "Royal Canadian Mint",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1952",
+      "CANADA",
+      "DOLLAR",
+      "SILVER"
+    ],
+    "secondary_keywords": [
+      "CANADIAN SILVER DOLLAR"
+    ],
+    "extra_specs": {
+      "silver_80": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_CANADIAN_MINT",
+    "metal_type": "SILVER",
+    "purity": "0.800000",
+    "weight_value": "0.600000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.600000",
+    "gross_weight_grams": "23.3300",
+    "diameter_mm": "36.00",
+    "thickness_mm": "2.84",
+    "edge_type": "Reeded",
+    "composition": "80% Silver, 20% Copper"
+  },
+  {
+    "ref_key": "ca_dollar_1953",
+    "item_kind": "COIN",
+    "title": "1953 Canadian Silver Dollar",
+    "country": "Canada",
+    "series": "Canadian Silver Dollar",
+    "denomination": "$1",
+    "year_start": 1953,
+    "year_end": 1953,
+    "mint_or_refiner": "Royal Canadian Mint",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1953",
+      "CANADA",
+      "DOLLAR",
+      "SILVER"
+    ],
+    "secondary_keywords": [
+      "CANADIAN SILVER DOLLAR"
+    ],
+    "extra_specs": {
+      "silver_80": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_CANADIAN_MINT",
+    "metal_type": "SILVER",
+    "purity": "0.800000",
+    "weight_value": "0.600000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.600000",
+    "gross_weight_grams": "23.3300",
+    "diameter_mm": "36.00",
+    "thickness_mm": "2.84",
+    "edge_type": "Reeded",
+    "composition": "80% Silver, 20% Copper"
+  },
+  {
+    "ref_key": "ca_dollar_1954",
+    "item_kind": "COIN",
+    "title": "1954 Canadian Silver Dollar",
+    "country": "Canada",
+    "series": "Canadian Silver Dollar",
+    "denomination": "$1",
+    "year_start": 1954,
+    "year_end": 1954,
+    "mint_or_refiner": "Royal Canadian Mint",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1954",
+      "CANADA",
+      "DOLLAR",
+      "SILVER"
+    ],
+    "secondary_keywords": [
+      "CANADIAN SILVER DOLLAR"
+    ],
+    "extra_specs": {
+      "silver_80": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_CANADIAN_MINT",
+    "metal_type": "SILVER",
+    "purity": "0.800000",
+    "weight_value": "0.600000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.600000",
+    "gross_weight_grams": "23.3300",
+    "diameter_mm": "36.00",
+    "thickness_mm": "2.84",
+    "edge_type": "Reeded",
+    "composition": "80% Silver, 20% Copper"
+  },
+  {
+    "ref_key": "ca_dollar_1955",
+    "item_kind": "COIN",
+    "title": "1955 Canadian Silver Dollar",
+    "country": "Canada",
+    "series": "Canadian Silver Dollar",
+    "denomination": "$1",
+    "year_start": 1955,
+    "year_end": 1955,
+    "mint_or_refiner": "Royal Canadian Mint",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1955",
+      "CANADA",
+      "DOLLAR",
+      "SILVER"
+    ],
+    "secondary_keywords": [
+      "CANADIAN SILVER DOLLAR"
+    ],
+    "extra_specs": {
+      "silver_80": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_CANADIAN_MINT",
+    "metal_type": "SILVER",
+    "purity": "0.800000",
+    "weight_value": "0.600000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.600000",
+    "gross_weight_grams": "23.3300",
+    "diameter_mm": "36.00",
+    "thickness_mm": "2.84",
+    "edge_type": "Reeded",
+    "composition": "80% Silver, 20% Copper"
+  },
+  {
+    "ref_key": "ca_dollar_1956",
+    "item_kind": "COIN",
+    "title": "1956 Canadian Silver Dollar",
+    "country": "Canada",
+    "series": "Canadian Silver Dollar",
+    "denomination": "$1",
+    "year_start": 1956,
+    "year_end": 1956,
+    "mint_or_refiner": "Royal Canadian Mint",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1956",
+      "CANADA",
+      "DOLLAR",
+      "SILVER"
+    ],
+    "secondary_keywords": [
+      "CANADIAN SILVER DOLLAR"
+    ],
+    "extra_specs": {
+      "silver_80": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_CANADIAN_MINT",
+    "metal_type": "SILVER",
+    "purity": "0.800000",
+    "weight_value": "0.600000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.600000",
+    "gross_weight_grams": "23.3300",
+    "diameter_mm": "36.00",
+    "thickness_mm": "2.84",
+    "edge_type": "Reeded",
+    "composition": "80% Silver, 20% Copper"
+  },
+  {
+    "ref_key": "ca_dollar_1957",
+    "item_kind": "COIN",
+    "title": "1957 Canadian Silver Dollar",
+    "country": "Canada",
+    "series": "Canadian Silver Dollar",
+    "denomination": "$1",
+    "year_start": 1957,
+    "year_end": 1957,
+    "mint_or_refiner": "Royal Canadian Mint",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1957",
+      "CANADA",
+      "DOLLAR",
+      "SILVER"
+    ],
+    "secondary_keywords": [
+      "CANADIAN SILVER DOLLAR"
+    ],
+    "extra_specs": {
+      "silver_80": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_CANADIAN_MINT",
+    "metal_type": "SILVER",
+    "purity": "0.800000",
+    "weight_value": "0.600000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.600000",
+    "gross_weight_grams": "23.3300",
+    "diameter_mm": "36.00",
+    "thickness_mm": "2.84",
+    "edge_type": "Reeded",
+    "composition": "80% Silver, 20% Copper"
+  },
+  {
+    "ref_key": "ca_dollar_1958",
+    "item_kind": "COIN",
+    "title": "1958 Canadian Silver Dollar",
+    "country": "Canada",
+    "series": "Canadian Silver Dollar",
+    "denomination": "$1",
+    "year_start": 1958,
+    "year_end": 1958,
+    "mint_or_refiner": "Royal Canadian Mint",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1958",
+      "CANADA",
+      "DOLLAR",
+      "SILVER"
+    ],
+    "secondary_keywords": [
+      "CANADIAN SILVER DOLLAR"
+    ],
+    "extra_specs": {
+      "silver_80": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_CANADIAN_MINT",
+    "metal_type": "SILVER",
+    "purity": "0.800000",
+    "weight_value": "0.600000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.600000",
+    "gross_weight_grams": "23.3300",
+    "diameter_mm": "36.00",
+    "thickness_mm": "2.84",
+    "edge_type": "Reeded",
+    "composition": "80% Silver, 20% Copper"
+  },
+  {
+    "ref_key": "ca_dollar_1959",
+    "item_kind": "COIN",
+    "title": "1959 Canadian Silver Dollar",
+    "country": "Canada",
+    "series": "Canadian Silver Dollar",
+    "denomination": "$1",
+    "year_start": 1959,
+    "year_end": 1959,
+    "mint_or_refiner": "Royal Canadian Mint",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1959",
+      "CANADA",
+      "DOLLAR",
+      "SILVER"
+    ],
+    "secondary_keywords": [
+      "CANADIAN SILVER DOLLAR"
+    ],
+    "extra_specs": {
+      "silver_80": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_CANADIAN_MINT",
+    "metal_type": "SILVER",
+    "purity": "0.800000",
+    "weight_value": "0.600000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.600000",
+    "gross_weight_grams": "23.3300",
+    "diameter_mm": "36.00",
+    "thickness_mm": "2.84",
+    "edge_type": "Reeded",
+    "composition": "80% Silver, 20% Copper"
+  },
+  {
+    "ref_key": "ca_dollar_1960",
+    "item_kind": "COIN",
+    "title": "1960 Canadian Silver Dollar",
+    "country": "Canada",
+    "series": "Canadian Silver Dollar",
+    "denomination": "$1",
+    "year_start": 1960,
+    "year_end": 1960,
+    "mint_or_refiner": "Royal Canadian Mint",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1960",
+      "CANADA",
+      "DOLLAR",
+      "SILVER"
+    ],
+    "secondary_keywords": [
+      "CANADIAN SILVER DOLLAR"
+    ],
+    "extra_specs": {
+      "silver_80": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_CANADIAN_MINT",
+    "metal_type": "SILVER",
+    "purity": "0.800000",
+    "weight_value": "0.600000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.600000",
+    "gross_weight_grams": "23.3300",
+    "diameter_mm": "36.00",
+    "thickness_mm": "2.84",
+    "edge_type": "Reeded",
+    "composition": "80% Silver, 20% Copper"
+  },
+  {
+    "ref_key": "ca_dollar_1961",
+    "item_kind": "COIN",
+    "title": "1961 Canadian Silver Dollar",
+    "country": "Canada",
+    "series": "Canadian Silver Dollar",
+    "denomination": "$1",
+    "year_start": 1961,
+    "year_end": 1961,
+    "mint_or_refiner": "Royal Canadian Mint",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1961",
+      "CANADA",
+      "DOLLAR",
+      "SILVER"
+    ],
+    "secondary_keywords": [
+      "CANADIAN SILVER DOLLAR"
+    ],
+    "extra_specs": {
+      "silver_80": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_CANADIAN_MINT",
+    "metal_type": "SILVER",
+    "purity": "0.800000",
+    "weight_value": "0.600000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.600000",
+    "gross_weight_grams": "23.3300",
+    "diameter_mm": "36.00",
+    "thickness_mm": "2.84",
+    "edge_type": "Reeded",
+    "composition": "80% Silver, 20% Copper"
+  },
+  {
+    "ref_key": "ca_dollar_1962",
+    "item_kind": "COIN",
+    "title": "1962 Canadian Silver Dollar",
+    "country": "Canada",
+    "series": "Canadian Silver Dollar",
+    "denomination": "$1",
+    "year_start": 1962,
+    "year_end": 1962,
+    "mint_or_refiner": "Royal Canadian Mint",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1962",
+      "CANADA",
+      "DOLLAR",
+      "SILVER"
+    ],
+    "secondary_keywords": [
+      "CANADIAN SILVER DOLLAR"
+    ],
+    "extra_specs": {
+      "silver_80": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_CANADIAN_MINT",
+    "metal_type": "SILVER",
+    "purity": "0.800000",
+    "weight_value": "0.600000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.600000",
+    "gross_weight_grams": "23.3300",
+    "diameter_mm": "36.00",
+    "thickness_mm": "2.84",
+    "edge_type": "Reeded",
+    "composition": "80% Silver, 20% Copper"
+  },
+  {
+    "ref_key": "ca_dollar_1963",
+    "item_kind": "COIN",
+    "title": "1963 Canadian Silver Dollar",
+    "country": "Canada",
+    "series": "Canadian Silver Dollar",
+    "denomination": "$1",
+    "year_start": 1963,
+    "year_end": 1963,
+    "mint_or_refiner": "Royal Canadian Mint",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1963",
+      "CANADA",
+      "DOLLAR",
+      "SILVER"
+    ],
+    "secondary_keywords": [
+      "CANADIAN SILVER DOLLAR"
+    ],
+    "extra_specs": {
+      "silver_80": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_CANADIAN_MINT",
+    "metal_type": "SILVER",
+    "purity": "0.800000",
+    "weight_value": "0.600000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.600000",
+    "gross_weight_grams": "23.3300",
+    "diameter_mm": "36.00",
+    "thickness_mm": "2.84",
+    "edge_type": "Reeded",
+    "composition": "80% Silver, 20% Copper"
+  },
+  {
+    "ref_key": "ca_dollar_1964",
+    "item_kind": "COIN",
+    "title": "1964 Canadian Silver Dollar",
+    "country": "Canada",
+    "series": "Canadian Silver Dollar",
+    "denomination": "$1",
+    "year_start": 1964,
+    "year_end": 1964,
+    "mint_or_refiner": "Royal Canadian Mint",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1964",
+      "CANADA",
+      "DOLLAR",
+      "SILVER"
+    ],
+    "secondary_keywords": [
+      "CANADIAN SILVER DOLLAR"
+    ],
+    "extra_specs": {
+      "silver_80": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_CANADIAN_MINT",
+    "metal_type": "SILVER",
+    "purity": "0.800000",
+    "weight_value": "0.600000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.600000",
+    "gross_weight_grams": "23.3300",
+    "diameter_mm": "36.00",
+    "thickness_mm": "2.84",
+    "edge_type": "Reeded",
+    "composition": "80% Silver, 20% Copper"
+  },
+  {
+    "ref_key": "ca_dollar_1965",
+    "item_kind": "COIN",
+    "title": "1965 Canadian Silver Dollar",
+    "country": "Canada",
+    "series": "Canadian Silver Dollar",
+    "denomination": "$1",
+    "year_start": 1965,
+    "year_end": 1965,
+    "mint_or_refiner": "Royal Canadian Mint",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1965",
+      "CANADA",
+      "DOLLAR",
+      "SILVER"
+    ],
+    "secondary_keywords": [
+      "CANADIAN SILVER DOLLAR"
+    ],
+    "extra_specs": {
+      "silver_80": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_CANADIAN_MINT",
+    "metal_type": "SILVER",
+    "purity": "0.800000",
+    "weight_value": "0.600000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.600000",
+    "gross_weight_grams": "23.3300",
+    "diameter_mm": "36.00",
+    "thickness_mm": "2.84",
+    "edge_type": "Reeded",
+    "composition": "80% Silver, 20% Copper"
+  },
+  {
+    "ref_key": "ca_dollar_1966",
+    "item_kind": "COIN",
+    "title": "1966 Canadian Silver Dollar",
+    "country": "Canada",
+    "series": "Canadian Silver Dollar",
+    "denomination": "$1",
+    "year_start": 1966,
+    "year_end": 1966,
+    "mint_or_refiner": "Royal Canadian Mint",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1966",
+      "CANADA",
+      "DOLLAR",
+      "SILVER"
+    ],
+    "secondary_keywords": [
+      "CANADIAN SILVER DOLLAR"
+    ],
+    "extra_specs": {
+      "silver_80": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_CANADIAN_MINT",
+    "metal_type": "SILVER",
+    "purity": "0.800000",
+    "weight_value": "0.600000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.600000",
+    "gross_weight_grams": "23.3300",
+    "diameter_mm": "36.00",
+    "thickness_mm": "2.84",
+    "edge_type": "Reeded",
+    "composition": "80% Silver, 20% Copper"
+  },
+  {
+    "ref_key": "ca_dollar_1967",
+    "item_kind": "COIN",
+    "title": "1967 Canadian Silver Dollar",
+    "country": "Canada",
+    "series": "Canadian Silver Dollar",
+    "denomination": "$1",
+    "year_start": 1967,
+    "year_end": 1967,
+    "mint_or_refiner": "Royal Canadian Mint",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1967",
+      "CANADA",
+      "DOLLAR",
+      "SILVER"
+    ],
+    "secondary_keywords": [
+      "CANADIAN SILVER DOLLAR"
+    ],
+    "extra_specs": {
+      "silver_80": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_CANADIAN_MINT",
+    "metal_type": "SILVER",
+    "purity": "0.800000",
+    "weight_value": "0.600000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.600000",
+    "gross_weight_grams": "23.3300",
+    "diameter_mm": "36.00",
+    "thickness_mm": "2.84",
+    "edge_type": "Reeded",
+    "composition": "80% Silver, 20% Copper"
+  },
+  {
+    "ref_key": "ca_dime80_type",
+    "item_kind": "COIN",
+    "title": "Canadian 80% Dime (1920-1967)",
+    "country": "Canada",
+    "series": "Canadian 80% Dime",
+    "denomination": "10 Cents",
+    "year_start": 1920,
+    "year_end": 1967,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "CANADA",
+      "80%",
+      "SILVER",
+      "CANADIAN 80% DIME"
+    ],
+    "secondary_keywords": [
+      "CANADIAN 80% DIME"
+    ],
+    "extra_specs": {
+      "type_row": true,
+      "fine_oz_per_dollar_fv": "0.60"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_CANADIAN_MINT",
+    "metal_type": "SILVER",
+    "purity": "0.800000",
+    "weight_value": "0.600000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.600000",
+    "gross_weight_grams": "23.3300",
+    "diameter_mm": "36.00",
+    "thickness_mm": "2.84",
+    "edge_type": "Reeded",
+    "composition": "80% Silver, 20% Copper"
+  },
+  {
+    "ref_key": "ca_quarter80_type",
+    "item_kind": "COIN",
+    "title": "Canadian 80% Quarter (1920-1967)",
+    "country": "Canada",
+    "series": "Canadian 80% Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1920,
+    "year_end": 1967,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "CANADA",
+      "80%",
+      "SILVER",
+      "CANADIAN 80% QUARTER"
+    ],
+    "secondary_keywords": [
+      "CANADIAN 80% QUARTER"
+    ],
+    "extra_specs": {
+      "type_row": true,
+      "fine_oz_per_dollar_fv": "0.60"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_CANADIAN_MINT",
+    "metal_type": "SILVER",
+    "purity": "0.800000",
+    "weight_value": "0.600000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.600000",
+    "gross_weight_grams": "23.3300",
+    "diameter_mm": "36.00",
+    "thickness_mm": "2.84",
+    "edge_type": "Reeded",
+    "composition": "80% Silver, 20% Copper"
+  },
+  {
+    "ref_key": "ca_half80_type",
+    "item_kind": "COIN",
+    "title": "Canadian 80% Half (1920-1967)",
+    "country": "Canada",
+    "series": "Canadian 80% Half",
+    "denomination": "50 Cents",
+    "year_start": 1920,
+    "year_end": 1967,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "CANADA",
+      "80%",
+      "SILVER",
+      "CANADIAN 80% HALF"
+    ],
+    "secondary_keywords": [
+      "CANADIAN 80% HALF"
+    ],
+    "extra_specs": {
+      "type_row": true,
+      "fine_oz_per_dollar_fv": "0.60"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_CANADIAN_MINT",
+    "metal_type": "SILVER",
+    "purity": "0.800000",
+    "weight_value": "0.600000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.600000",
+    "gross_weight_grams": "23.3300",
+    "diameter_mm": "36.00",
+    "thickness_mm": "2.84",
+    "edge_type": "Reeded",
+    "composition": "80% Silver, 20% Copper"
+  },
+  {
+    "ref_key": "uk_shilling_925_type",
+    "item_kind": "COIN",
+    "title": "UK Shilling sterling type",
+    "country": "United Kingdom",
+    "series": "UK Shilling",
+    "denomination": "1 Shilling",
+    "year_start": 1816,
+    "year_end": 1946,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "UK",
+      "STERLING",
+      "UK SHILLING"
+    ],
+    "secondary_keywords": [
+      "UK SHILLING"
+    ],
+    "extra_specs": {
+      "type_row": true,
+      "cupronickel_from": 1947
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "SILVER",
+    "purity": "0.925000",
+    "weight_value": "0.841000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.841000",
+    "gross_weight_grams": "28.2800",
+    "diameter_mm": "38.61",
+    "thickness_mm": "2.50",
+    "edge_type": "Reeded",
+    "composition": "Sterling silver (92.5% Ag)"
+  },
+  {
+    "ref_key": "uk_florin_925_type",
+    "item_kind": "COIN",
+    "title": "UK Florin sterling type",
+    "country": "United Kingdom",
+    "series": "UK Florin",
+    "denomination": "2 Shillings",
+    "year_start": 1849,
+    "year_end": 1946,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "UK",
+      "STERLING",
+      "UK FLORIN"
+    ],
+    "secondary_keywords": [
+      "UK FLORIN"
+    ],
+    "extra_specs": {
+      "type_row": true,
+      "cupronickel_from": 1947
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "SILVER",
+    "purity": "0.925000",
+    "weight_value": "0.841000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.841000",
+    "gross_weight_grams": "28.2800",
+    "diameter_mm": "38.61",
+    "thickness_mm": "2.50",
+    "edge_type": "Reeded",
+    "composition": "Sterling silver (92.5% Ag)"
+  },
+  {
+    "ref_key": "uk_halfcrown_925_type",
+    "item_kind": "COIN",
+    "title": "UK Halfcrown sterling type",
+    "country": "United Kingdom",
+    "series": "UK Halfcrown",
+    "denomination": "2s 6d",
+    "year_start": 1816,
+    "year_end": 1946,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "UK",
+      "STERLING",
+      "UK HALFCROWN"
+    ],
+    "secondary_keywords": [
+      "UK HALFCROWN"
+    ],
+    "extra_specs": {
+      "type_row": true,
+      "cupronickel_from": 1947
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "SILVER",
+    "purity": "0.925000",
+    "weight_value": "0.841000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.841000",
+    "gross_weight_grams": "28.2800",
+    "diameter_mm": "38.61",
+    "thickness_mm": "2.50",
+    "edge_type": "Reeded",
+    "composition": "Sterling silver (92.5% Ag)"
+  },
+  {
+    "ref_key": "uk_crown_925_type",
+    "item_kind": "COIN",
+    "title": "UK Crown sterling type",
+    "country": "United Kingdom",
+    "series": "UK Crown",
+    "denomination": "5 Shillings",
+    "year_start": 1818,
+    "year_end": 1902,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "UK",
+      "STERLING",
+      "UK CROWN"
+    ],
+    "secondary_keywords": [
+      "UK CROWN"
+    ],
+    "extra_specs": {
+      "type_row": true,
+      "cupronickel_from": 1947
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "SILVER",
+    "purity": "0.925000",
+    "weight_value": "0.841000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.841000",
+    "gross_weight_grams": "28.2800",
+    "diameter_mm": "38.61",
+    "thickness_mm": "2.50",
+    "edge_type": "Reeded",
+    "composition": "Sterling silver (92.5% Ag)"
+  },
+  {
+    "ref_key": "uk_pound_1983",
+    "item_kind": "COIN",
+    "title": "1983 UK Round Pound",
+    "country": "United Kingdom",
+    "series": "UK One Pound",
+    "denomination": "£1",
+    "year_start": 1983,
+    "year_end": 1983,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1983",
+      "POUND",
+      "UK",
+      "ONE POUND"
+    ],
+    "secondary_keywords": [
+      "UK ONE POUND"
+    ],
+    "extra_specs": {
+      "round_pound": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_pound_1984",
+    "item_kind": "COIN",
+    "title": "1984 UK Round Pound",
+    "country": "United Kingdom",
+    "series": "UK One Pound",
+    "denomination": "£1",
+    "year_start": 1984,
+    "year_end": 1984,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1984",
+      "POUND",
+      "UK",
+      "ONE POUND"
+    ],
+    "secondary_keywords": [
+      "UK ONE POUND"
+    ],
+    "extra_specs": {
+      "round_pound": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_pound_1985",
+    "item_kind": "COIN",
+    "title": "1985 UK Round Pound",
+    "country": "United Kingdom",
+    "series": "UK One Pound",
+    "denomination": "£1",
+    "year_start": 1985,
+    "year_end": 1985,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1985",
+      "POUND",
+      "UK",
+      "ONE POUND"
+    ],
+    "secondary_keywords": [
+      "UK ONE POUND"
+    ],
+    "extra_specs": {
+      "round_pound": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_pound_1986",
+    "item_kind": "COIN",
+    "title": "1986 UK Round Pound",
+    "country": "United Kingdom",
+    "series": "UK One Pound",
+    "denomination": "£1",
+    "year_start": 1986,
+    "year_end": 1986,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1986",
+      "POUND",
+      "UK",
+      "ONE POUND"
+    ],
+    "secondary_keywords": [
+      "UK ONE POUND"
+    ],
+    "extra_specs": {
+      "round_pound": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_pound_1987",
+    "item_kind": "COIN",
+    "title": "1987 UK Round Pound",
+    "country": "United Kingdom",
+    "series": "UK One Pound",
+    "denomination": "£1",
+    "year_start": 1987,
+    "year_end": 1987,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1987",
+      "POUND",
+      "UK",
+      "ONE POUND"
+    ],
+    "secondary_keywords": [
+      "UK ONE POUND"
+    ],
+    "extra_specs": {
+      "round_pound": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_pound_1988",
+    "item_kind": "COIN",
+    "title": "1988 UK Round Pound",
+    "country": "United Kingdom",
+    "series": "UK One Pound",
+    "denomination": "£1",
+    "year_start": 1988,
+    "year_end": 1988,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1988",
+      "POUND",
+      "UK",
+      "ONE POUND"
+    ],
+    "secondary_keywords": [
+      "UK ONE POUND"
+    ],
+    "extra_specs": {
+      "round_pound": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_pound_1989",
+    "item_kind": "COIN",
+    "title": "1989 UK Round Pound",
+    "country": "United Kingdom",
+    "series": "UK One Pound",
+    "denomination": "£1",
+    "year_start": 1989,
+    "year_end": 1989,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1989",
+      "POUND",
+      "UK",
+      "ONE POUND"
+    ],
+    "secondary_keywords": [
+      "UK ONE POUND"
+    ],
+    "extra_specs": {
+      "round_pound": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_pound_1990",
+    "item_kind": "COIN",
+    "title": "1990 UK Round Pound",
+    "country": "United Kingdom",
+    "series": "UK One Pound",
+    "denomination": "£1",
+    "year_start": 1990,
+    "year_end": 1990,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1990",
+      "POUND",
+      "UK",
+      "ONE POUND"
+    ],
+    "secondary_keywords": [
+      "UK ONE POUND"
+    ],
+    "extra_specs": {
+      "round_pound": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_pound_1991",
+    "item_kind": "COIN",
+    "title": "1991 UK Round Pound",
+    "country": "United Kingdom",
+    "series": "UK One Pound",
+    "denomination": "£1",
+    "year_start": 1991,
+    "year_end": 1991,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1991",
+      "POUND",
+      "UK",
+      "ONE POUND"
+    ],
+    "secondary_keywords": [
+      "UK ONE POUND"
+    ],
+    "extra_specs": {
+      "round_pound": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_pound_1992",
+    "item_kind": "COIN",
+    "title": "1992 UK Round Pound",
+    "country": "United Kingdom",
+    "series": "UK One Pound",
+    "denomination": "£1",
+    "year_start": 1992,
+    "year_end": 1992,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1992",
+      "POUND",
+      "UK",
+      "ONE POUND"
+    ],
+    "secondary_keywords": [
+      "UK ONE POUND"
+    ],
+    "extra_specs": {
+      "round_pound": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_pound_1993",
+    "item_kind": "COIN",
+    "title": "1993 UK Round Pound",
+    "country": "United Kingdom",
+    "series": "UK One Pound",
+    "denomination": "£1",
+    "year_start": 1993,
+    "year_end": 1993,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1993",
+      "POUND",
+      "UK",
+      "ONE POUND"
+    ],
+    "secondary_keywords": [
+      "UK ONE POUND"
+    ],
+    "extra_specs": {
+      "round_pound": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_pound_1994",
+    "item_kind": "COIN",
+    "title": "1994 UK Round Pound",
+    "country": "United Kingdom",
+    "series": "UK One Pound",
+    "denomination": "£1",
+    "year_start": 1994,
+    "year_end": 1994,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1994",
+      "POUND",
+      "UK",
+      "ONE POUND"
+    ],
+    "secondary_keywords": [
+      "UK ONE POUND"
+    ],
+    "extra_specs": {
+      "round_pound": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_pound_1995",
+    "item_kind": "COIN",
+    "title": "1995 UK Round Pound",
+    "country": "United Kingdom",
+    "series": "UK One Pound",
+    "denomination": "£1",
+    "year_start": 1995,
+    "year_end": 1995,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1995",
+      "POUND",
+      "UK",
+      "ONE POUND"
+    ],
+    "secondary_keywords": [
+      "UK ONE POUND"
+    ],
+    "extra_specs": {
+      "round_pound": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_pound_1996",
+    "item_kind": "COIN",
+    "title": "1996 UK Round Pound",
+    "country": "United Kingdom",
+    "series": "UK One Pound",
+    "denomination": "£1",
+    "year_start": 1996,
+    "year_end": 1996,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1996",
+      "POUND",
+      "UK",
+      "ONE POUND"
+    ],
+    "secondary_keywords": [
+      "UK ONE POUND"
+    ],
+    "extra_specs": {
+      "round_pound": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_pound_1997",
+    "item_kind": "COIN",
+    "title": "1997 UK Round Pound",
+    "country": "United Kingdom",
+    "series": "UK One Pound",
+    "denomination": "£1",
+    "year_start": 1997,
+    "year_end": 1997,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1997",
+      "POUND",
+      "UK",
+      "ONE POUND"
+    ],
+    "secondary_keywords": [
+      "UK ONE POUND"
+    ],
+    "extra_specs": {
+      "round_pound": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_pound_1998",
+    "item_kind": "COIN",
+    "title": "1998 UK Round Pound",
+    "country": "United Kingdom",
+    "series": "UK One Pound",
+    "denomination": "£1",
+    "year_start": 1998,
+    "year_end": 1998,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1998",
+      "POUND",
+      "UK",
+      "ONE POUND"
+    ],
+    "secondary_keywords": [
+      "UK ONE POUND"
+    ],
+    "extra_specs": {
+      "round_pound": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_pound_1999",
+    "item_kind": "COIN",
+    "title": "1999 UK Round Pound",
+    "country": "United Kingdom",
+    "series": "UK One Pound",
+    "denomination": "£1",
+    "year_start": 1999,
+    "year_end": 1999,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1999",
+      "POUND",
+      "UK",
+      "ONE POUND"
+    ],
+    "secondary_keywords": [
+      "UK ONE POUND"
+    ],
+    "extra_specs": {
+      "round_pound": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_pound_2000",
+    "item_kind": "COIN",
+    "title": "2000 UK Round Pound",
+    "country": "United Kingdom",
+    "series": "UK One Pound",
+    "denomination": "£1",
+    "year_start": 2000,
+    "year_end": 2000,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2000",
+      "POUND",
+      "UK",
+      "ONE POUND"
+    ],
+    "secondary_keywords": [
+      "UK ONE POUND"
+    ],
+    "extra_specs": {
+      "round_pound": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_pound_2001",
+    "item_kind": "COIN",
+    "title": "2001 UK Round Pound",
+    "country": "United Kingdom",
+    "series": "UK One Pound",
+    "denomination": "£1",
+    "year_start": 2001,
+    "year_end": 2001,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2001",
+      "POUND",
+      "UK",
+      "ONE POUND"
+    ],
+    "secondary_keywords": [
+      "UK ONE POUND"
+    ],
+    "extra_specs": {
+      "round_pound": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_pound_2002",
+    "item_kind": "COIN",
+    "title": "2002 UK Round Pound",
+    "country": "United Kingdom",
+    "series": "UK One Pound",
+    "denomination": "£1",
+    "year_start": 2002,
+    "year_end": 2002,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2002",
+      "POUND",
+      "UK",
+      "ONE POUND"
+    ],
+    "secondary_keywords": [
+      "UK ONE POUND"
+    ],
+    "extra_specs": {
+      "round_pound": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_pound_2003",
+    "item_kind": "COIN",
+    "title": "2003 UK Round Pound",
+    "country": "United Kingdom",
+    "series": "UK One Pound",
+    "denomination": "£1",
+    "year_start": 2003,
+    "year_end": 2003,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2003",
+      "POUND",
+      "UK",
+      "ONE POUND"
+    ],
+    "secondary_keywords": [
+      "UK ONE POUND"
+    ],
+    "extra_specs": {
+      "round_pound": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_pound_2004",
+    "item_kind": "COIN",
+    "title": "2004 UK Round Pound",
+    "country": "United Kingdom",
+    "series": "UK One Pound",
+    "denomination": "£1",
+    "year_start": 2004,
+    "year_end": 2004,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2004",
+      "POUND",
+      "UK",
+      "ONE POUND"
+    ],
+    "secondary_keywords": [
+      "UK ONE POUND"
+    ],
+    "extra_specs": {
+      "round_pound": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_pound_2005",
+    "item_kind": "COIN",
+    "title": "2005 UK Round Pound",
+    "country": "United Kingdom",
+    "series": "UK One Pound",
+    "denomination": "£1",
+    "year_start": 2005,
+    "year_end": 2005,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2005",
+      "POUND",
+      "UK",
+      "ONE POUND"
+    ],
+    "secondary_keywords": [
+      "UK ONE POUND"
+    ],
+    "extra_specs": {
+      "round_pound": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_pound_2006",
+    "item_kind": "COIN",
+    "title": "2006 UK Round Pound",
+    "country": "United Kingdom",
+    "series": "UK One Pound",
+    "denomination": "£1",
+    "year_start": 2006,
+    "year_end": 2006,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2006",
+      "POUND",
+      "UK",
+      "ONE POUND"
+    ],
+    "secondary_keywords": [
+      "UK ONE POUND"
+    ],
+    "extra_specs": {
+      "round_pound": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_pound_2007",
+    "item_kind": "COIN",
+    "title": "2007 UK Round Pound",
+    "country": "United Kingdom",
+    "series": "UK One Pound",
+    "denomination": "£1",
+    "year_start": 2007,
+    "year_end": 2007,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2007",
+      "POUND",
+      "UK",
+      "ONE POUND"
+    ],
+    "secondary_keywords": [
+      "UK ONE POUND"
+    ],
+    "extra_specs": {
+      "round_pound": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_pound_2008",
+    "item_kind": "COIN",
+    "title": "2008 UK Round Pound",
+    "country": "United Kingdom",
+    "series": "UK One Pound",
+    "denomination": "£1",
+    "year_start": 2008,
+    "year_end": 2008,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2008",
+      "POUND",
+      "UK",
+      "ONE POUND"
+    ],
+    "secondary_keywords": [
+      "UK ONE POUND"
+    ],
+    "extra_specs": {
+      "round_pound": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_pound_2009",
+    "item_kind": "COIN",
+    "title": "2009 UK Round Pound",
+    "country": "United Kingdom",
+    "series": "UK One Pound",
+    "denomination": "£1",
+    "year_start": 2009,
+    "year_end": 2009,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2009",
+      "POUND",
+      "UK",
+      "ONE POUND"
+    ],
+    "secondary_keywords": [
+      "UK ONE POUND"
+    ],
+    "extra_specs": {
+      "round_pound": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_pound_2010",
+    "item_kind": "COIN",
+    "title": "2010 UK Round Pound",
+    "country": "United Kingdom",
+    "series": "UK One Pound",
+    "denomination": "£1",
+    "year_start": 2010,
+    "year_end": 2010,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2010",
+      "POUND",
+      "UK",
+      "ONE POUND"
+    ],
+    "secondary_keywords": [
+      "UK ONE POUND"
+    ],
+    "extra_specs": {
+      "round_pound": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_pound_2011",
+    "item_kind": "COIN",
+    "title": "2011 UK Round Pound",
+    "country": "United Kingdom",
+    "series": "UK One Pound",
+    "denomination": "£1",
+    "year_start": 2011,
+    "year_end": 2011,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2011",
+      "POUND",
+      "UK",
+      "ONE POUND"
+    ],
+    "secondary_keywords": [
+      "UK ONE POUND"
+    ],
+    "extra_specs": {
+      "round_pound": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_pound_2012",
+    "item_kind": "COIN",
+    "title": "2012 UK Round Pound",
+    "country": "United Kingdom",
+    "series": "UK One Pound",
+    "denomination": "£1",
+    "year_start": 2012,
+    "year_end": 2012,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2012",
+      "POUND",
+      "UK",
+      "ONE POUND"
+    ],
+    "secondary_keywords": [
+      "UK ONE POUND"
+    ],
+    "extra_specs": {
+      "round_pound": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_pound_2013",
+    "item_kind": "COIN",
+    "title": "2013 UK Round Pound",
+    "country": "United Kingdom",
+    "series": "UK One Pound",
+    "denomination": "£1",
+    "year_start": 2013,
+    "year_end": 2013,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2013",
+      "POUND",
+      "UK",
+      "ONE POUND"
+    ],
+    "secondary_keywords": [
+      "UK ONE POUND"
+    ],
+    "extra_specs": {
+      "round_pound": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_pound_2014",
+    "item_kind": "COIN",
+    "title": "2014 UK Round Pound",
+    "country": "United Kingdom",
+    "series": "UK One Pound",
+    "denomination": "£1",
+    "year_start": 2014,
+    "year_end": 2014,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2014",
+      "POUND",
+      "UK",
+      "ONE POUND"
+    ],
+    "secondary_keywords": [
+      "UK ONE POUND"
+    ],
+    "extra_specs": {
+      "round_pound": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_pound_2015",
+    "item_kind": "COIN",
+    "title": "2015 UK Round Pound",
+    "country": "United Kingdom",
+    "series": "UK One Pound",
+    "denomination": "£1",
+    "year_start": 2015,
+    "year_end": 2015,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2015",
+      "POUND",
+      "UK",
+      "ONE POUND"
+    ],
+    "secondary_keywords": [
+      "UK ONE POUND"
+    ],
+    "extra_specs": {
+      "round_pound": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_pound_2016",
+    "item_kind": "COIN",
+    "title": "2016 UK Round Pound",
+    "country": "United Kingdom",
+    "series": "UK One Pound",
+    "denomination": "£1",
+    "year_start": 2016,
+    "year_end": 2016,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2016",
+      "POUND",
+      "UK",
+      "ONE POUND"
+    ],
+    "secondary_keywords": [
+      "UK ONE POUND"
+    ],
+    "extra_specs": {
+      "round_pound": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_pound_12side_2017",
+    "item_kind": "COIN",
+    "title": "2017 UK 12-sided Pound",
+    "country": "United Kingdom",
+    "series": "UK One Pound",
+    "denomination": "£1",
+    "year_start": 2017,
+    "year_end": 2017,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2017",
+      "POUND",
+      "UK",
+      "12-SIDED"
+    ],
+    "secondary_keywords": [
+      "UK ONE POUND"
+    ],
+    "extra_specs": {
+      "bimetallic": true,
+      "sides": 12
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_pound_12side_2018",
+    "item_kind": "COIN",
+    "title": "2018 UK 12-sided Pound",
+    "country": "United Kingdom",
+    "series": "UK One Pound",
+    "denomination": "£1",
+    "year_start": 2018,
+    "year_end": 2018,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2018",
+      "POUND",
+      "UK",
+      "12-SIDED"
+    ],
+    "secondary_keywords": [
+      "UK ONE POUND"
+    ],
+    "extra_specs": {
+      "bimetallic": true,
+      "sides": 12
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_pound_12side_2019",
+    "item_kind": "COIN",
+    "title": "2019 UK 12-sided Pound",
+    "country": "United Kingdom",
+    "series": "UK One Pound",
+    "denomination": "£1",
+    "year_start": 2019,
+    "year_end": 2019,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2019",
+      "POUND",
+      "UK",
+      "12-SIDED"
+    ],
+    "secondary_keywords": [
+      "UK ONE POUND"
+    ],
+    "extra_specs": {
+      "bimetallic": true,
+      "sides": 12
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_pound_12side_2020",
+    "item_kind": "COIN",
+    "title": "2020 UK 12-sided Pound",
+    "country": "United Kingdom",
+    "series": "UK One Pound",
+    "denomination": "£1",
+    "year_start": 2020,
+    "year_end": 2020,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2020",
+      "POUND",
+      "UK",
+      "12-SIDED"
+    ],
+    "secondary_keywords": [
+      "UK ONE POUND"
+    ],
+    "extra_specs": {
+      "bimetallic": true,
+      "sides": 12
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_pound_12side_2021",
+    "item_kind": "COIN",
+    "title": "2021 UK 12-sided Pound",
+    "country": "United Kingdom",
+    "series": "UK One Pound",
+    "denomination": "£1",
+    "year_start": 2021,
+    "year_end": 2021,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2021",
+      "POUND",
+      "UK",
+      "12-SIDED"
+    ],
+    "secondary_keywords": [
+      "UK ONE POUND"
+    ],
+    "extra_specs": {
+      "bimetallic": true,
+      "sides": 12
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_pound_12side_2022",
+    "item_kind": "COIN",
+    "title": "2022 UK 12-sided Pound",
+    "country": "United Kingdom",
+    "series": "UK One Pound",
+    "denomination": "£1",
+    "year_start": 2022,
+    "year_end": 2022,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2022",
+      "POUND",
+      "UK",
+      "12-SIDED"
+    ],
+    "secondary_keywords": [
+      "UK ONE POUND"
+    ],
+    "extra_specs": {
+      "bimetallic": true,
+      "sides": 12
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_pound_12side_2023",
+    "item_kind": "COIN",
+    "title": "2023 UK 12-sided Pound",
+    "country": "United Kingdom",
+    "series": "UK One Pound",
+    "denomination": "£1",
+    "year_start": 2023,
+    "year_end": 2023,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2023",
+      "POUND",
+      "UK",
+      "12-SIDED"
+    ],
+    "secondary_keywords": [
+      "UK ONE POUND"
+    ],
+    "extra_specs": {
+      "bimetallic": true,
+      "sides": 12
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_pound_12side_2024",
+    "item_kind": "COIN",
+    "title": "2024 UK 12-sided Pound",
+    "country": "United Kingdom",
+    "series": "UK One Pound",
+    "denomination": "£1",
+    "year_start": 2024,
+    "year_end": 2024,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2024",
+      "POUND",
+      "UK",
+      "12-SIDED"
+    ],
+    "secondary_keywords": [
+      "UK ONE POUND"
+    ],
+    "extra_specs": {
+      "bimetallic": true,
+      "sides": 12
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_pound_12side_2025",
+    "item_kind": "COIN",
+    "title": "2025 UK 12-sided Pound",
+    "country": "United Kingdom",
+    "series": "UK One Pound",
+    "denomination": "£1",
+    "year_start": 2025,
+    "year_end": 2025,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2025",
+      "POUND",
+      "UK",
+      "12-SIDED"
+    ],
+    "secondary_keywords": [
+      "UK ONE POUND"
+    ],
+    "extra_specs": {
+      "bimetallic": true,
+      "sides": 12
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_pound_12side_2026",
+    "item_kind": "COIN",
+    "title": "2026 UK 12-sided Pound",
+    "country": "United Kingdom",
+    "series": "UK One Pound",
+    "denomination": "£1",
+    "year_start": 2026,
+    "year_end": 2026,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2026",
+      "POUND",
+      "UK",
+      "12-SIDED"
+    ],
+    "secondary_keywords": [
+      "UK ONE POUND"
+    ],
+    "extra_specs": {
+      "bimetallic": true,
+      "sides": 12
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_2pound_1997",
+    "item_kind": "COIN",
+    "title": "1997 UK Two Pound",
+    "country": "United Kingdom",
+    "series": "UK Two Pound",
+    "denomination": "£2",
+    "year_start": 1997,
+    "year_end": 1997,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1997",
+      "TWO POUND",
+      "UK"
+    ],
+    "secondary_keywords": [
+      "UK TWO POUND"
+    ],
+    "extra_specs": {
+      "bimetallic": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_2pound_1998",
+    "item_kind": "COIN",
+    "title": "1998 UK Two Pound",
+    "country": "United Kingdom",
+    "series": "UK Two Pound",
+    "denomination": "£2",
+    "year_start": 1998,
+    "year_end": 1998,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1998",
+      "TWO POUND",
+      "UK"
+    ],
+    "secondary_keywords": [
+      "UK TWO POUND"
+    ],
+    "extra_specs": {
+      "bimetallic": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_2pound_1999",
+    "item_kind": "COIN",
+    "title": "1999 UK Two Pound",
+    "country": "United Kingdom",
+    "series": "UK Two Pound",
+    "denomination": "£2",
+    "year_start": 1999,
+    "year_end": 1999,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1999",
+      "TWO POUND",
+      "UK"
+    ],
+    "secondary_keywords": [
+      "UK TWO POUND"
+    ],
+    "extra_specs": {
+      "bimetallic": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_2pound_2000",
+    "item_kind": "COIN",
+    "title": "2000 UK Two Pound",
+    "country": "United Kingdom",
+    "series": "UK Two Pound",
+    "denomination": "£2",
+    "year_start": 2000,
+    "year_end": 2000,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2000",
+      "TWO POUND",
+      "UK"
+    ],
+    "secondary_keywords": [
+      "UK TWO POUND"
+    ],
+    "extra_specs": {
+      "bimetallic": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_2pound_2001",
+    "item_kind": "COIN",
+    "title": "2001 UK Two Pound",
+    "country": "United Kingdom",
+    "series": "UK Two Pound",
+    "denomination": "£2",
+    "year_start": 2001,
+    "year_end": 2001,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2001",
+      "TWO POUND",
+      "UK"
+    ],
+    "secondary_keywords": [
+      "UK TWO POUND"
+    ],
+    "extra_specs": {
+      "bimetallic": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_2pound_2002",
+    "item_kind": "COIN",
+    "title": "2002 UK Two Pound",
+    "country": "United Kingdom",
+    "series": "UK Two Pound",
+    "denomination": "£2",
+    "year_start": 2002,
+    "year_end": 2002,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2002",
+      "TWO POUND",
+      "UK"
+    ],
+    "secondary_keywords": [
+      "UK TWO POUND"
+    ],
+    "extra_specs": {
+      "bimetallic": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_2pound_2003",
+    "item_kind": "COIN",
+    "title": "2003 UK Two Pound",
+    "country": "United Kingdom",
+    "series": "UK Two Pound",
+    "denomination": "£2",
+    "year_start": 2003,
+    "year_end": 2003,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2003",
+      "TWO POUND",
+      "UK"
+    ],
+    "secondary_keywords": [
+      "UK TWO POUND"
+    ],
+    "extra_specs": {
+      "bimetallic": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_2pound_2004",
+    "item_kind": "COIN",
+    "title": "2004 UK Two Pound",
+    "country": "United Kingdom",
+    "series": "UK Two Pound",
+    "denomination": "£2",
+    "year_start": 2004,
+    "year_end": 2004,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2004",
+      "TWO POUND",
+      "UK"
+    ],
+    "secondary_keywords": [
+      "UK TWO POUND"
+    ],
+    "extra_specs": {
+      "bimetallic": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_2pound_2005",
+    "item_kind": "COIN",
+    "title": "2005 UK Two Pound",
+    "country": "United Kingdom",
+    "series": "UK Two Pound",
+    "denomination": "£2",
+    "year_start": 2005,
+    "year_end": 2005,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2005",
+      "TWO POUND",
+      "UK"
+    ],
+    "secondary_keywords": [
+      "UK TWO POUND"
+    ],
+    "extra_specs": {
+      "bimetallic": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_2pound_2006",
+    "item_kind": "COIN",
+    "title": "2006 UK Two Pound",
+    "country": "United Kingdom",
+    "series": "UK Two Pound",
+    "denomination": "£2",
+    "year_start": 2006,
+    "year_end": 2006,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2006",
+      "TWO POUND",
+      "UK"
+    ],
+    "secondary_keywords": [
+      "UK TWO POUND"
+    ],
+    "extra_specs": {
+      "bimetallic": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_2pound_2007",
+    "item_kind": "COIN",
+    "title": "2007 UK Two Pound",
+    "country": "United Kingdom",
+    "series": "UK Two Pound",
+    "denomination": "£2",
+    "year_start": 2007,
+    "year_end": 2007,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2007",
+      "TWO POUND",
+      "UK"
+    ],
+    "secondary_keywords": [
+      "UK TWO POUND"
+    ],
+    "extra_specs": {
+      "bimetallic": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_2pound_2008",
+    "item_kind": "COIN",
+    "title": "2008 UK Two Pound",
+    "country": "United Kingdom",
+    "series": "UK Two Pound",
+    "denomination": "£2",
+    "year_start": 2008,
+    "year_end": 2008,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2008",
+      "TWO POUND",
+      "UK"
+    ],
+    "secondary_keywords": [
+      "UK TWO POUND"
+    ],
+    "extra_specs": {
+      "bimetallic": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_2pound_2009",
+    "item_kind": "COIN",
+    "title": "2009 UK Two Pound",
+    "country": "United Kingdom",
+    "series": "UK Two Pound",
+    "denomination": "£2",
+    "year_start": 2009,
+    "year_end": 2009,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2009",
+      "TWO POUND",
+      "UK"
+    ],
+    "secondary_keywords": [
+      "UK TWO POUND"
+    ],
+    "extra_specs": {
+      "bimetallic": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_2pound_2010",
+    "item_kind": "COIN",
+    "title": "2010 UK Two Pound",
+    "country": "United Kingdom",
+    "series": "UK Two Pound",
+    "denomination": "£2",
+    "year_start": 2010,
+    "year_end": 2010,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2010",
+      "TWO POUND",
+      "UK"
+    ],
+    "secondary_keywords": [
+      "UK TWO POUND"
+    ],
+    "extra_specs": {
+      "bimetallic": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_2pound_2011",
+    "item_kind": "COIN",
+    "title": "2011 UK Two Pound",
+    "country": "United Kingdom",
+    "series": "UK Two Pound",
+    "denomination": "£2",
+    "year_start": 2011,
+    "year_end": 2011,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2011",
+      "TWO POUND",
+      "UK"
+    ],
+    "secondary_keywords": [
+      "UK TWO POUND"
+    ],
+    "extra_specs": {
+      "bimetallic": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_2pound_2012",
+    "item_kind": "COIN",
+    "title": "2012 UK Two Pound",
+    "country": "United Kingdom",
+    "series": "UK Two Pound",
+    "denomination": "£2",
+    "year_start": 2012,
+    "year_end": 2012,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2012",
+      "TWO POUND",
+      "UK"
+    ],
+    "secondary_keywords": [
+      "UK TWO POUND"
+    ],
+    "extra_specs": {
+      "bimetallic": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_2pound_2013",
+    "item_kind": "COIN",
+    "title": "2013 UK Two Pound",
+    "country": "United Kingdom",
+    "series": "UK Two Pound",
+    "denomination": "£2",
+    "year_start": 2013,
+    "year_end": 2013,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2013",
+      "TWO POUND",
+      "UK"
+    ],
+    "secondary_keywords": [
+      "UK TWO POUND"
+    ],
+    "extra_specs": {
+      "bimetallic": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_2pound_2014",
+    "item_kind": "COIN",
+    "title": "2014 UK Two Pound",
+    "country": "United Kingdom",
+    "series": "UK Two Pound",
+    "denomination": "£2",
+    "year_start": 2014,
+    "year_end": 2014,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2014",
+      "TWO POUND",
+      "UK"
+    ],
+    "secondary_keywords": [
+      "UK TWO POUND"
+    ],
+    "extra_specs": {
+      "bimetallic": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_2pound_2015",
+    "item_kind": "COIN",
+    "title": "2015 UK Two Pound",
+    "country": "United Kingdom",
+    "series": "UK Two Pound",
+    "denomination": "£2",
+    "year_start": 2015,
+    "year_end": 2015,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2015",
+      "TWO POUND",
+      "UK"
+    ],
+    "secondary_keywords": [
+      "UK TWO POUND"
+    ],
+    "extra_specs": {
+      "bimetallic": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_2pound_2016",
+    "item_kind": "COIN",
+    "title": "2016 UK Two Pound",
+    "country": "United Kingdom",
+    "series": "UK Two Pound",
+    "denomination": "£2",
+    "year_start": 2016,
+    "year_end": 2016,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2016",
+      "TWO POUND",
+      "UK"
+    ],
+    "secondary_keywords": [
+      "UK TWO POUND"
+    ],
+    "extra_specs": {
+      "bimetallic": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_2pound_2017",
+    "item_kind": "COIN",
+    "title": "2017 UK Two Pound",
+    "country": "United Kingdom",
+    "series": "UK Two Pound",
+    "denomination": "£2",
+    "year_start": 2017,
+    "year_end": 2017,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2017",
+      "TWO POUND",
+      "UK"
+    ],
+    "secondary_keywords": [
+      "UK TWO POUND"
+    ],
+    "extra_specs": {
+      "bimetallic": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_2pound_2018",
+    "item_kind": "COIN",
+    "title": "2018 UK Two Pound",
+    "country": "United Kingdom",
+    "series": "UK Two Pound",
+    "denomination": "£2",
+    "year_start": 2018,
+    "year_end": 2018,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2018",
+      "TWO POUND",
+      "UK"
+    ],
+    "secondary_keywords": [
+      "UK TWO POUND"
+    ],
+    "extra_specs": {
+      "bimetallic": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_2pound_2019",
+    "item_kind": "COIN",
+    "title": "2019 UK Two Pound",
+    "country": "United Kingdom",
+    "series": "UK Two Pound",
+    "denomination": "£2",
+    "year_start": 2019,
+    "year_end": 2019,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2019",
+      "TWO POUND",
+      "UK"
+    ],
+    "secondary_keywords": [
+      "UK TWO POUND"
+    ],
+    "extra_specs": {
+      "bimetallic": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_2pound_2020",
+    "item_kind": "COIN",
+    "title": "2020 UK Two Pound",
+    "country": "United Kingdom",
+    "series": "UK Two Pound",
+    "denomination": "£2",
+    "year_start": 2020,
+    "year_end": 2020,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2020",
+      "TWO POUND",
+      "UK"
+    ],
+    "secondary_keywords": [
+      "UK TWO POUND"
+    ],
+    "extra_specs": {
+      "bimetallic": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_2pound_2021",
+    "item_kind": "COIN",
+    "title": "2021 UK Two Pound",
+    "country": "United Kingdom",
+    "series": "UK Two Pound",
+    "denomination": "£2",
+    "year_start": 2021,
+    "year_end": 2021,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2021",
+      "TWO POUND",
+      "UK"
+    ],
+    "secondary_keywords": [
+      "UK TWO POUND"
+    ],
+    "extra_specs": {
+      "bimetallic": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_2pound_2022",
+    "item_kind": "COIN",
+    "title": "2022 UK Two Pound",
+    "country": "United Kingdom",
+    "series": "UK Two Pound",
+    "denomination": "£2",
+    "year_start": 2022,
+    "year_end": 2022,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2022",
+      "TWO POUND",
+      "UK"
+    ],
+    "secondary_keywords": [
+      "UK TWO POUND"
+    ],
+    "extra_specs": {
+      "bimetallic": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_2pound_2023",
+    "item_kind": "COIN",
+    "title": "2023 UK Two Pound",
+    "country": "United Kingdom",
+    "series": "UK Two Pound",
+    "denomination": "£2",
+    "year_start": 2023,
+    "year_end": 2023,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2023",
+      "TWO POUND",
+      "UK"
+    ],
+    "secondary_keywords": [
+      "UK TWO POUND"
+    ],
+    "extra_specs": {
+      "bimetallic": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_2pound_2024",
+    "item_kind": "COIN",
+    "title": "2024 UK Two Pound",
+    "country": "United Kingdom",
+    "series": "UK Two Pound",
+    "denomination": "£2",
+    "year_start": 2024,
+    "year_end": 2024,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2024",
+      "TWO POUND",
+      "UK"
+    ],
+    "secondary_keywords": [
+      "UK TWO POUND"
+    ],
+    "extra_specs": {
+      "bimetallic": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_2pound_2025",
+    "item_kind": "COIN",
+    "title": "2025 UK Two Pound",
+    "country": "United Kingdom",
+    "series": "UK Two Pound",
+    "denomination": "£2",
+    "year_start": 2025,
+    "year_end": 2025,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2025",
+      "TWO POUND",
+      "UK"
+    ],
+    "secondary_keywords": [
+      "UK TWO POUND"
+    ],
+    "extra_specs": {
+      "bimetallic": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "uk_2pound_2026",
+    "item_kind": "COIN",
+    "title": "2026 UK Two Pound",
+    "country": "United Kingdom",
+    "series": "UK Two Pound",
+    "denomination": "£2",
+    "year_start": 2026,
+    "year_end": 2026,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2026",
+      "TWO POUND",
+      "UK"
+    ],
+    "secondary_keywords": [
+      "UK TWO POUND"
+    ],
+    "extra_specs": {
+      "bimetallic": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "ROYAL_MINT_UK",
+    "metal_type": "CLAD",
+    "purity": "0.000000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "Copper-nickel clad"
+  },
+  {
+    "ref_key": "mx_peso_silver_type",
+    "item_kind": "COIN",
+    "title": "Mexican silver peso circulating types",
+    "country": "Mexico",
+    "series": "Mexican Silver Peso",
+    "denomination": "1 Peso",
+    "year_start": 1920,
+    "year_end": 1945,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "MEXICO",
+      "PESO",
+      "SILVER"
+    ],
+    "secondary_keywords": [
+      "MEXICAN SILVER PESO"
+    ],
+    "extra_specs": {
+      "type_row": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "BANXICO",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.00",
+    "thickness_mm": "3.00",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  }
+]

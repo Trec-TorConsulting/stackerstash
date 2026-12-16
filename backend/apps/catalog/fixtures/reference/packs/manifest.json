@@ -1,7 +1,11 @@
 {
   "version": 1,
-  "description": "Versioned Stacker Stash static reference packs. Upsert by ref_key. Root fixture files remain in the parent directory.",
+  "description": "Versioned Stacker Stash static reference packs (classic CORE + guru extension). Upsert by ref_key.",
   "source_names": [
+    "BANXICO",
+    "ROYAL_CANADIAN_MINT",
+    "ROYAL_MINT_UK",
+    "SA_MINT",
     "STACKER_STASH_CURATED",
     "STATIC_SEED",
     "US_MINT_PUBLISHED"
@@ -158,6 +162,102 @@
       "record_model": "StaticCardSpec",
       "row_count": 12,
       "summary": "Durable set-index stubs"
+    },
+    {
+      "file": "cards/pokemon_base_set.json",
+      "domain": "cards",
+      "tier": "CORE",
+      "record_model": "StaticCardSpec",
+      "row_count": 102,
+      "summary": "Pokémon Base Set full checklist (1-102), facts only"
+    },
+    {
+      "file": "numismatics/us_lincoln_memorial_shield.json",
+      "domain": "us_coins",
+      "tier": "CORE",
+      "record_model": "StaticNumismaticSpec",
+      "row_count": 204,
+      "summary": "Lincoln Memorial 1959-2008, Shield 2010+, 2009 bicentennial"
+    },
+    {
+      "file": "numismatics/us_jefferson_nickels.json",
+      "domain": "us_coins",
+      "tier": "CORE",
+      "record_model": "StaticNumismaticSpec",
+      "row_count": 305,
+      "summary": "Jefferson nickels including war nickels"
+    },
+    {
+      "file": "numismatics/us_indian_head_cents.json",
+      "domain": "us_coins",
+      "tier": "CORE",
+      "record_model": "StaticNumismaticSpec",
+      "row_count": 53,
+      "summary": "Indian Head cents 1859-1909"
+    },
+    {
+      "file": "numismatics/us_barber.json",
+      "domain": "us_coins",
+      "tier": "CORE",
+      "record_model": "StaticNumismaticSpec",
+      "row_count": 254,
+      "summary": "Barber dimes, quarters, and halves"
+    },
+    {
+      "file": "numismatics/us_seated_majors.json",
+      "domain": "us_coins",
+      "tier": "CORE",
+      "record_model": "StaticNumismaticSpec",
+      "row_count": 9,
+      "summary": "Seated Liberty type rows and key dates"
+    },
+    {
+      "file": "numismatics/us_modern_dollars.json",
+      "domain": "us_coins",
+      "tier": "CORE",
+      "record_model": "StaticNumismaticSpec",
+      "row_count": 238,
+      "summary": "Ike, SBA, Sacagawea, Presidential dollars"
+    },
+    {
+      "file": "numismatics/us_state_atb_quarters.json",
+      "domain": "us_coins",
+      "tier": "CORE",
+      "record_model": "StaticNumismaticSpec",
+      "row_count": 204,
+      "summary": "50 State, Territories, and ATB quarters"
+    },
+    {
+      "file": "numismatics/us_age_years.json",
+      "domain": "bullion",
+      "tier": "CORE",
+      "record_model": "StaticNumismaticSpec",
+      "row_count": 164,
+      "summary": "American Gold Eagle sizes by year"
+    },
+    {
+      "file": "numismatics/us_constitutional.json",
+      "domain": "bullion",
+      "tier": "CORE",
+      "record_model": "StaticNumismaticSpec",
+      "row_count": 5,
+      "summary": "Constitutional silver FV multipliers"
+    },
+    {
+      "file": "numismatics/world_bullion_years.json",
+      "domain": "bullion",
+      "tier": "CORE",
+      "record_model": "StaticNumismaticSpec",
+      "row_count": 338,
+      "summary": "Maple, Libertad, Krugerrand, Britannia, Philharmonic years"
+    },
+    {
+      "file": "numismatics/world_circulating_majors.json",
+      "domain": "us_coins",
+      "tier": "EXTENDED",
+      "record_model": "StaticNumismaticSpec",
+      "row_count": 115,
+      "summary": "CA/UK/MX circulating majors"
     }
   ]
 }

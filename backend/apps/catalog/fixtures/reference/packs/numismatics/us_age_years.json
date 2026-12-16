@@ -1,0 +1,7218 @@
+[
+  {
+    "ref_key": "us_age_1986_1oz",
+    "item_kind": "BULLION",
+    "title": "1986 American Gold Eagle 1oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$50",
+    "year_start": 1986,
+    "year_end": 1986,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1986",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "33.9300",
+    "diameter_mm": "32.70",
+    "thickness_mm": "2.87",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1986_1_2oz",
+    "item_kind": "BULLION",
+    "title": "1986 American Gold Eagle 1/2oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$25",
+    "year_start": 1986,
+    "year_end": 1986,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1986",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_2OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_2oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "16.9660",
+    "diameter_mm": "27.00",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1986_1_4oz",
+    "item_kind": "BULLION",
+    "title": "1986 American Gold Eagle 1/4oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$10",
+    "year_start": 1986,
+    "year_end": 1986,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1986",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_4OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_4oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "8.4830",
+    "diameter_mm": "22.00",
+    "thickness_mm": "1.83",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1986_1_10oz",
+    "item_kind": "BULLION",
+    "title": "1986 American Gold Eagle 1/10oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$5",
+    "year_start": 1986,
+    "year_end": 1986,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1986",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_10OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_10oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.3930",
+    "diameter_mm": "16.50",
+    "thickness_mm": "1.19",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1987_1oz",
+    "item_kind": "BULLION",
+    "title": "1987 American Gold Eagle 1oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$50",
+    "year_start": 1987,
+    "year_end": 1987,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1987",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "33.9300",
+    "diameter_mm": "32.70",
+    "thickness_mm": "2.87",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1987_1_2oz",
+    "item_kind": "BULLION",
+    "title": "1987 American Gold Eagle 1/2oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$25",
+    "year_start": 1987,
+    "year_end": 1987,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1987",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_2OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_2oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "16.9660",
+    "diameter_mm": "27.00",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1987_1_4oz",
+    "item_kind": "BULLION",
+    "title": "1987 American Gold Eagle 1/4oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$10",
+    "year_start": 1987,
+    "year_end": 1987,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1987",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_4OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_4oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "8.4830",
+    "diameter_mm": "22.00",
+    "thickness_mm": "1.83",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1987_1_10oz",
+    "item_kind": "BULLION",
+    "title": "1987 American Gold Eagle 1/10oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$5",
+    "year_start": 1987,
+    "year_end": 1987,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1987",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_10OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_10oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.3930",
+    "diameter_mm": "16.50",
+    "thickness_mm": "1.19",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1988_1oz",
+    "item_kind": "BULLION",
+    "title": "1988 American Gold Eagle 1oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$50",
+    "year_start": 1988,
+    "year_end": 1988,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1988",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "33.9300",
+    "diameter_mm": "32.70",
+    "thickness_mm": "2.87",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1988_1_2oz",
+    "item_kind": "BULLION",
+    "title": "1988 American Gold Eagle 1/2oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$25",
+    "year_start": 1988,
+    "year_end": 1988,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1988",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_2OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_2oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "16.9660",
+    "diameter_mm": "27.00",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1988_1_4oz",
+    "item_kind": "BULLION",
+    "title": "1988 American Gold Eagle 1/4oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$10",
+    "year_start": 1988,
+    "year_end": 1988,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1988",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_4OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_4oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "8.4830",
+    "diameter_mm": "22.00",
+    "thickness_mm": "1.83",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1988_1_10oz",
+    "item_kind": "BULLION",
+    "title": "1988 American Gold Eagle 1/10oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$5",
+    "year_start": 1988,
+    "year_end": 1988,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1988",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_10OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_10oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.3930",
+    "diameter_mm": "16.50",
+    "thickness_mm": "1.19",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1989_1oz",
+    "item_kind": "BULLION",
+    "title": "1989 American Gold Eagle 1oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$50",
+    "year_start": 1989,
+    "year_end": 1989,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1989",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "33.9300",
+    "diameter_mm": "32.70",
+    "thickness_mm": "2.87",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1989_1_2oz",
+    "item_kind": "BULLION",
+    "title": "1989 American Gold Eagle 1/2oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$25",
+    "year_start": 1989,
+    "year_end": 1989,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1989",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_2OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_2oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "16.9660",
+    "diameter_mm": "27.00",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1989_1_4oz",
+    "item_kind": "BULLION",
+    "title": "1989 American Gold Eagle 1/4oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$10",
+    "year_start": 1989,
+    "year_end": 1989,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1989",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_4OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_4oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "8.4830",
+    "diameter_mm": "22.00",
+    "thickness_mm": "1.83",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1989_1_10oz",
+    "item_kind": "BULLION",
+    "title": "1989 American Gold Eagle 1/10oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$5",
+    "year_start": 1989,
+    "year_end": 1989,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1989",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_10OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_10oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.3930",
+    "diameter_mm": "16.50",
+    "thickness_mm": "1.19",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1990_1oz",
+    "item_kind": "BULLION",
+    "title": "1990 American Gold Eagle 1oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$50",
+    "year_start": 1990,
+    "year_end": 1990,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1990",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "33.9300",
+    "diameter_mm": "32.70",
+    "thickness_mm": "2.87",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1990_1_2oz",
+    "item_kind": "BULLION",
+    "title": "1990 American Gold Eagle 1/2oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$25",
+    "year_start": 1990,
+    "year_end": 1990,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1990",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_2OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_2oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "16.9660",
+    "diameter_mm": "27.00",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1990_1_4oz",
+    "item_kind": "BULLION",
+    "title": "1990 American Gold Eagle 1/4oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$10",
+    "year_start": 1990,
+    "year_end": 1990,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1990",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_4OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_4oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "8.4830",
+    "diameter_mm": "22.00",
+    "thickness_mm": "1.83",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1990_1_10oz",
+    "item_kind": "BULLION",
+    "title": "1990 American Gold Eagle 1/10oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$5",
+    "year_start": 1990,
+    "year_end": 1990,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1990",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_10OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_10oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.3930",
+    "diameter_mm": "16.50",
+    "thickness_mm": "1.19",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1991_1oz",
+    "item_kind": "BULLION",
+    "title": "1991 American Gold Eagle 1oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$50",
+    "year_start": 1991,
+    "year_end": 1991,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1991",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "33.9300",
+    "diameter_mm": "32.70",
+    "thickness_mm": "2.87",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1991_1_2oz",
+    "item_kind": "BULLION",
+    "title": "1991 American Gold Eagle 1/2oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$25",
+    "year_start": 1991,
+    "year_end": 1991,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1991",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_2OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_2oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "16.9660",
+    "diameter_mm": "27.00",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1991_1_4oz",
+    "item_kind": "BULLION",
+    "title": "1991 American Gold Eagle 1/4oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$10",
+    "year_start": 1991,
+    "year_end": 1991,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1991",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_4OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_4oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "8.4830",
+    "diameter_mm": "22.00",
+    "thickness_mm": "1.83",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1991_1_10oz",
+    "item_kind": "BULLION",
+    "title": "1991 American Gold Eagle 1/10oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$5",
+    "year_start": 1991,
+    "year_end": 1991,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1991",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_10OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_10oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.3930",
+    "diameter_mm": "16.50",
+    "thickness_mm": "1.19",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1992_1oz",
+    "item_kind": "BULLION",
+    "title": "1992 American Gold Eagle 1oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$50",
+    "year_start": 1992,
+    "year_end": 1992,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1992",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "33.9300",
+    "diameter_mm": "32.70",
+    "thickness_mm": "2.87",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1992_1_2oz",
+    "item_kind": "BULLION",
+    "title": "1992 American Gold Eagle 1/2oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$25",
+    "year_start": 1992,
+    "year_end": 1992,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1992",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_2OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_2oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "16.9660",
+    "diameter_mm": "27.00",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1992_1_4oz",
+    "item_kind": "BULLION",
+    "title": "1992 American Gold Eagle 1/4oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$10",
+    "year_start": 1992,
+    "year_end": 1992,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1992",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_4OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_4oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "8.4830",
+    "diameter_mm": "22.00",
+    "thickness_mm": "1.83",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1992_1_10oz",
+    "item_kind": "BULLION",
+    "title": "1992 American Gold Eagle 1/10oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$5",
+    "year_start": 1992,
+    "year_end": 1992,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1992",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_10OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_10oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.3930",
+    "diameter_mm": "16.50",
+    "thickness_mm": "1.19",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1993_1oz",
+    "item_kind": "BULLION",
+    "title": "1993 American Gold Eagle 1oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$50",
+    "year_start": 1993,
+    "year_end": 1993,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1993",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "33.9300",
+    "diameter_mm": "32.70",
+    "thickness_mm": "2.87",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1993_1_2oz",
+    "item_kind": "BULLION",
+    "title": "1993 American Gold Eagle 1/2oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$25",
+    "year_start": 1993,
+    "year_end": 1993,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1993",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_2OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_2oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "16.9660",
+    "diameter_mm": "27.00",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1993_1_4oz",
+    "item_kind": "BULLION",
+    "title": "1993 American Gold Eagle 1/4oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$10",
+    "year_start": 1993,
+    "year_end": 1993,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1993",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_4OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_4oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "8.4830",
+    "diameter_mm": "22.00",
+    "thickness_mm": "1.83",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1993_1_10oz",
+    "item_kind": "BULLION",
+    "title": "1993 American Gold Eagle 1/10oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$5",
+    "year_start": 1993,
+    "year_end": 1993,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1993",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_10OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_10oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.3930",
+    "diameter_mm": "16.50",
+    "thickness_mm": "1.19",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1994_1oz",
+    "item_kind": "BULLION",
+    "title": "1994 American Gold Eagle 1oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$50",
+    "year_start": 1994,
+    "year_end": 1994,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1994",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "33.9300",
+    "diameter_mm": "32.70",
+    "thickness_mm": "2.87",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1994_1_2oz",
+    "item_kind": "BULLION",
+    "title": "1994 American Gold Eagle 1/2oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$25",
+    "year_start": 1994,
+    "year_end": 1994,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1994",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_2OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_2oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "16.9660",
+    "diameter_mm": "27.00",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1994_1_4oz",
+    "item_kind": "BULLION",
+    "title": "1994 American Gold Eagle 1/4oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$10",
+    "year_start": 1994,
+    "year_end": 1994,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1994",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_4OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_4oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "8.4830",
+    "diameter_mm": "22.00",
+    "thickness_mm": "1.83",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1994_1_10oz",
+    "item_kind": "BULLION",
+    "title": "1994 American Gold Eagle 1/10oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$5",
+    "year_start": 1994,
+    "year_end": 1994,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1994",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_10OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_10oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.3930",
+    "diameter_mm": "16.50",
+    "thickness_mm": "1.19",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1995_1oz",
+    "item_kind": "BULLION",
+    "title": "1995 American Gold Eagle 1oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$50",
+    "year_start": 1995,
+    "year_end": 1995,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1995",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "33.9300",
+    "diameter_mm": "32.70",
+    "thickness_mm": "2.87",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1995_1_2oz",
+    "item_kind": "BULLION",
+    "title": "1995 American Gold Eagle 1/2oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$25",
+    "year_start": 1995,
+    "year_end": 1995,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1995",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_2OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_2oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "16.9660",
+    "diameter_mm": "27.00",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1995_1_4oz",
+    "item_kind": "BULLION",
+    "title": "1995 American Gold Eagle 1/4oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$10",
+    "year_start": 1995,
+    "year_end": 1995,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1995",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_4OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_4oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "8.4830",
+    "diameter_mm": "22.00",
+    "thickness_mm": "1.83",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1995_1_10oz",
+    "item_kind": "BULLION",
+    "title": "1995 American Gold Eagle 1/10oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$5",
+    "year_start": 1995,
+    "year_end": 1995,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1995",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_10OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_10oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.3930",
+    "diameter_mm": "16.50",
+    "thickness_mm": "1.19",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1996_1oz",
+    "item_kind": "BULLION",
+    "title": "1996 American Gold Eagle 1oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$50",
+    "year_start": 1996,
+    "year_end": 1996,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1996",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "33.9300",
+    "diameter_mm": "32.70",
+    "thickness_mm": "2.87",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1996_1_2oz",
+    "item_kind": "BULLION",
+    "title": "1996 American Gold Eagle 1/2oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$25",
+    "year_start": 1996,
+    "year_end": 1996,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1996",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_2OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_2oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "16.9660",
+    "diameter_mm": "27.00",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1996_1_4oz",
+    "item_kind": "BULLION",
+    "title": "1996 American Gold Eagle 1/4oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$10",
+    "year_start": 1996,
+    "year_end": 1996,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1996",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_4OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_4oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "8.4830",
+    "diameter_mm": "22.00",
+    "thickness_mm": "1.83",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1996_1_10oz",
+    "item_kind": "BULLION",
+    "title": "1996 American Gold Eagle 1/10oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$5",
+    "year_start": 1996,
+    "year_end": 1996,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1996",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_10OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_10oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.3930",
+    "diameter_mm": "16.50",
+    "thickness_mm": "1.19",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1997_1oz",
+    "item_kind": "BULLION",
+    "title": "1997 American Gold Eagle 1oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$50",
+    "year_start": 1997,
+    "year_end": 1997,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1997",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "33.9300",
+    "diameter_mm": "32.70",
+    "thickness_mm": "2.87",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1997_1_2oz",
+    "item_kind": "BULLION",
+    "title": "1997 American Gold Eagle 1/2oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$25",
+    "year_start": 1997,
+    "year_end": 1997,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1997",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_2OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_2oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "16.9660",
+    "diameter_mm": "27.00",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1997_1_4oz",
+    "item_kind": "BULLION",
+    "title": "1997 American Gold Eagle 1/4oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$10",
+    "year_start": 1997,
+    "year_end": 1997,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1997",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_4OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_4oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "8.4830",
+    "diameter_mm": "22.00",
+    "thickness_mm": "1.83",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1997_1_10oz",
+    "item_kind": "BULLION",
+    "title": "1997 American Gold Eagle 1/10oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$5",
+    "year_start": 1997,
+    "year_end": 1997,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1997",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_10OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_10oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.3930",
+    "diameter_mm": "16.50",
+    "thickness_mm": "1.19",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1998_1oz",
+    "item_kind": "BULLION",
+    "title": "1998 American Gold Eagle 1oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$50",
+    "year_start": 1998,
+    "year_end": 1998,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1998",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "33.9300",
+    "diameter_mm": "32.70",
+    "thickness_mm": "2.87",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1998_1_2oz",
+    "item_kind": "BULLION",
+    "title": "1998 American Gold Eagle 1/2oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$25",
+    "year_start": 1998,
+    "year_end": 1998,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1998",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_2OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_2oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "16.9660",
+    "diameter_mm": "27.00",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1998_1_4oz",
+    "item_kind": "BULLION",
+    "title": "1998 American Gold Eagle 1/4oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$10",
+    "year_start": 1998,
+    "year_end": 1998,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1998",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_4OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_4oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "8.4830",
+    "diameter_mm": "22.00",
+    "thickness_mm": "1.83",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1998_1_10oz",
+    "item_kind": "BULLION",
+    "title": "1998 American Gold Eagle 1/10oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$5",
+    "year_start": 1998,
+    "year_end": 1998,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1998",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_10OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_10oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.3930",
+    "diameter_mm": "16.50",
+    "thickness_mm": "1.19",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1999_1oz",
+    "item_kind": "BULLION",
+    "title": "1999 American Gold Eagle 1oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$50",
+    "year_start": 1999,
+    "year_end": 1999,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1999",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "33.9300",
+    "diameter_mm": "32.70",
+    "thickness_mm": "2.87",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1999_1_2oz",
+    "item_kind": "BULLION",
+    "title": "1999 American Gold Eagle 1/2oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$25",
+    "year_start": 1999,
+    "year_end": 1999,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1999",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_2OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_2oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "16.9660",
+    "diameter_mm": "27.00",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1999_1_4oz",
+    "item_kind": "BULLION",
+    "title": "1999 American Gold Eagle 1/4oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$10",
+    "year_start": 1999,
+    "year_end": 1999,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1999",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_4OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_4oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "8.4830",
+    "diameter_mm": "22.00",
+    "thickness_mm": "1.83",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_1999_1_10oz",
+    "item_kind": "BULLION",
+    "title": "1999 American Gold Eagle 1/10oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$5",
+    "year_start": 1999,
+    "year_end": 1999,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1999",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_10OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_10oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.3930",
+    "diameter_mm": "16.50",
+    "thickness_mm": "1.19",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2000_1oz",
+    "item_kind": "BULLION",
+    "title": "2000 American Gold Eagle 1oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$50",
+    "year_start": 2000,
+    "year_end": 2000,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2000",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "33.9300",
+    "diameter_mm": "32.70",
+    "thickness_mm": "2.87",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2000_1_2oz",
+    "item_kind": "BULLION",
+    "title": "2000 American Gold Eagle 1/2oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$25",
+    "year_start": 2000,
+    "year_end": 2000,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2000",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_2OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_2oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "16.9660",
+    "diameter_mm": "27.00",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2000_1_4oz",
+    "item_kind": "BULLION",
+    "title": "2000 American Gold Eagle 1/4oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$10",
+    "year_start": 2000,
+    "year_end": 2000,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2000",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_4OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_4oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "8.4830",
+    "diameter_mm": "22.00",
+    "thickness_mm": "1.83",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2000_1_10oz",
+    "item_kind": "BULLION",
+    "title": "2000 American Gold Eagle 1/10oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$5",
+    "year_start": 2000,
+    "year_end": 2000,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2000",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_10OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_10oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.3930",
+    "diameter_mm": "16.50",
+    "thickness_mm": "1.19",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2001_1oz",
+    "item_kind": "BULLION",
+    "title": "2001 American Gold Eagle 1oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$50",
+    "year_start": 2001,
+    "year_end": 2001,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2001",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "33.9300",
+    "diameter_mm": "32.70",
+    "thickness_mm": "2.87",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2001_1_2oz",
+    "item_kind": "BULLION",
+    "title": "2001 American Gold Eagle 1/2oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$25",
+    "year_start": 2001,
+    "year_end": 2001,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2001",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_2OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_2oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "16.9660",
+    "diameter_mm": "27.00",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2001_1_4oz",
+    "item_kind": "BULLION",
+    "title": "2001 American Gold Eagle 1/4oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$10",
+    "year_start": 2001,
+    "year_end": 2001,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2001",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_4OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_4oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "8.4830",
+    "diameter_mm": "22.00",
+    "thickness_mm": "1.83",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2001_1_10oz",
+    "item_kind": "BULLION",
+    "title": "2001 American Gold Eagle 1/10oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$5",
+    "year_start": 2001,
+    "year_end": 2001,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2001",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_10OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_10oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.3930",
+    "diameter_mm": "16.50",
+    "thickness_mm": "1.19",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2002_1oz",
+    "item_kind": "BULLION",
+    "title": "2002 American Gold Eagle 1oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$50",
+    "year_start": 2002,
+    "year_end": 2002,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2002",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "33.9300",
+    "diameter_mm": "32.70",
+    "thickness_mm": "2.87",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2002_1_2oz",
+    "item_kind": "BULLION",
+    "title": "2002 American Gold Eagle 1/2oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$25",
+    "year_start": 2002,
+    "year_end": 2002,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2002",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_2OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_2oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "16.9660",
+    "diameter_mm": "27.00",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2002_1_4oz",
+    "item_kind": "BULLION",
+    "title": "2002 American Gold Eagle 1/4oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$10",
+    "year_start": 2002,
+    "year_end": 2002,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2002",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_4OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_4oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "8.4830",
+    "diameter_mm": "22.00",
+    "thickness_mm": "1.83",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2002_1_10oz",
+    "item_kind": "BULLION",
+    "title": "2002 American Gold Eagle 1/10oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$5",
+    "year_start": 2002,
+    "year_end": 2002,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2002",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_10OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_10oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.3930",
+    "diameter_mm": "16.50",
+    "thickness_mm": "1.19",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2003_1oz",
+    "item_kind": "BULLION",
+    "title": "2003 American Gold Eagle 1oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$50",
+    "year_start": 2003,
+    "year_end": 2003,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2003",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "33.9300",
+    "diameter_mm": "32.70",
+    "thickness_mm": "2.87",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2003_1_2oz",
+    "item_kind": "BULLION",
+    "title": "2003 American Gold Eagle 1/2oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$25",
+    "year_start": 2003,
+    "year_end": 2003,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2003",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_2OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_2oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "16.9660",
+    "diameter_mm": "27.00",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2003_1_4oz",
+    "item_kind": "BULLION",
+    "title": "2003 American Gold Eagle 1/4oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$10",
+    "year_start": 2003,
+    "year_end": 2003,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2003",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_4OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_4oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "8.4830",
+    "diameter_mm": "22.00",
+    "thickness_mm": "1.83",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2003_1_10oz",
+    "item_kind": "BULLION",
+    "title": "2003 American Gold Eagle 1/10oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$5",
+    "year_start": 2003,
+    "year_end": 2003,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2003",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_10OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_10oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.3930",
+    "diameter_mm": "16.50",
+    "thickness_mm": "1.19",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2004_1oz",
+    "item_kind": "BULLION",
+    "title": "2004 American Gold Eagle 1oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$50",
+    "year_start": 2004,
+    "year_end": 2004,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2004",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "33.9300",
+    "diameter_mm": "32.70",
+    "thickness_mm": "2.87",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2004_1_2oz",
+    "item_kind": "BULLION",
+    "title": "2004 American Gold Eagle 1/2oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$25",
+    "year_start": 2004,
+    "year_end": 2004,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2004",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_2OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_2oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "16.9660",
+    "diameter_mm": "27.00",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2004_1_4oz",
+    "item_kind": "BULLION",
+    "title": "2004 American Gold Eagle 1/4oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$10",
+    "year_start": 2004,
+    "year_end": 2004,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2004",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_4OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_4oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "8.4830",
+    "diameter_mm": "22.00",
+    "thickness_mm": "1.83",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2004_1_10oz",
+    "item_kind": "BULLION",
+    "title": "2004 American Gold Eagle 1/10oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$5",
+    "year_start": 2004,
+    "year_end": 2004,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2004",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_10OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_10oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.3930",
+    "diameter_mm": "16.50",
+    "thickness_mm": "1.19",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2005_1oz",
+    "item_kind": "BULLION",
+    "title": "2005 American Gold Eagle 1oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$50",
+    "year_start": 2005,
+    "year_end": 2005,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2005",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "33.9300",
+    "diameter_mm": "32.70",
+    "thickness_mm": "2.87",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2005_1_2oz",
+    "item_kind": "BULLION",
+    "title": "2005 American Gold Eagle 1/2oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$25",
+    "year_start": 2005,
+    "year_end": 2005,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2005",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_2OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_2oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "16.9660",
+    "diameter_mm": "27.00",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2005_1_4oz",
+    "item_kind": "BULLION",
+    "title": "2005 American Gold Eagle 1/4oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$10",
+    "year_start": 2005,
+    "year_end": 2005,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2005",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_4OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_4oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "8.4830",
+    "diameter_mm": "22.00",
+    "thickness_mm": "1.83",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2005_1_10oz",
+    "item_kind": "BULLION",
+    "title": "2005 American Gold Eagle 1/10oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$5",
+    "year_start": 2005,
+    "year_end": 2005,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2005",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_10OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_10oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.3930",
+    "diameter_mm": "16.50",
+    "thickness_mm": "1.19",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2006_1oz",
+    "item_kind": "BULLION",
+    "title": "2006 American Gold Eagle 1oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$50",
+    "year_start": 2006,
+    "year_end": 2006,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2006",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "33.9300",
+    "diameter_mm": "32.70",
+    "thickness_mm": "2.87",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2006_1_2oz",
+    "item_kind": "BULLION",
+    "title": "2006 American Gold Eagle 1/2oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$25",
+    "year_start": 2006,
+    "year_end": 2006,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2006",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_2OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_2oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "16.9660",
+    "diameter_mm": "27.00",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2006_1_4oz",
+    "item_kind": "BULLION",
+    "title": "2006 American Gold Eagle 1/4oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$10",
+    "year_start": 2006,
+    "year_end": 2006,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2006",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_4OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_4oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "8.4830",
+    "diameter_mm": "22.00",
+    "thickness_mm": "1.83",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2006_1_10oz",
+    "item_kind": "BULLION",
+    "title": "2006 American Gold Eagle 1/10oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$5",
+    "year_start": 2006,
+    "year_end": 2006,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2006",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_10OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_10oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.3930",
+    "diameter_mm": "16.50",
+    "thickness_mm": "1.19",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2007_1oz",
+    "item_kind": "BULLION",
+    "title": "2007 American Gold Eagle 1oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$50",
+    "year_start": 2007,
+    "year_end": 2007,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2007",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "33.9300",
+    "diameter_mm": "32.70",
+    "thickness_mm": "2.87",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2007_1_2oz",
+    "item_kind": "BULLION",
+    "title": "2007 American Gold Eagle 1/2oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$25",
+    "year_start": 2007,
+    "year_end": 2007,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2007",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_2OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_2oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "16.9660",
+    "diameter_mm": "27.00",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2007_1_4oz",
+    "item_kind": "BULLION",
+    "title": "2007 American Gold Eagle 1/4oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$10",
+    "year_start": 2007,
+    "year_end": 2007,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2007",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_4OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_4oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "8.4830",
+    "diameter_mm": "22.00",
+    "thickness_mm": "1.83",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2007_1_10oz",
+    "item_kind": "BULLION",
+    "title": "2007 American Gold Eagle 1/10oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$5",
+    "year_start": 2007,
+    "year_end": 2007,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2007",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_10OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_10oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.3930",
+    "diameter_mm": "16.50",
+    "thickness_mm": "1.19",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2008_1oz",
+    "item_kind": "BULLION",
+    "title": "2008 American Gold Eagle 1oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$50",
+    "year_start": 2008,
+    "year_end": 2008,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2008",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "33.9300",
+    "diameter_mm": "32.70",
+    "thickness_mm": "2.87",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2008_1_2oz",
+    "item_kind": "BULLION",
+    "title": "2008 American Gold Eagle 1/2oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$25",
+    "year_start": 2008,
+    "year_end": 2008,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2008",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_2OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_2oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "16.9660",
+    "diameter_mm": "27.00",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2008_1_4oz",
+    "item_kind": "BULLION",
+    "title": "2008 American Gold Eagle 1/4oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$10",
+    "year_start": 2008,
+    "year_end": 2008,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2008",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_4OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_4oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "8.4830",
+    "diameter_mm": "22.00",
+    "thickness_mm": "1.83",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2008_1_10oz",
+    "item_kind": "BULLION",
+    "title": "2008 American Gold Eagle 1/10oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$5",
+    "year_start": 2008,
+    "year_end": 2008,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2008",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_10OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_10oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.3930",
+    "diameter_mm": "16.50",
+    "thickness_mm": "1.19",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2009_1oz",
+    "item_kind": "BULLION",
+    "title": "2009 American Gold Eagle 1oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$50",
+    "year_start": 2009,
+    "year_end": 2009,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2009",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "33.9300",
+    "diameter_mm": "32.70",
+    "thickness_mm": "2.87",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2009_1_2oz",
+    "item_kind": "BULLION",
+    "title": "2009 American Gold Eagle 1/2oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$25",
+    "year_start": 2009,
+    "year_end": 2009,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2009",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_2OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_2oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "16.9660",
+    "diameter_mm": "27.00",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2009_1_4oz",
+    "item_kind": "BULLION",
+    "title": "2009 American Gold Eagle 1/4oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$10",
+    "year_start": 2009,
+    "year_end": 2009,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2009",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_4OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_4oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "8.4830",
+    "diameter_mm": "22.00",
+    "thickness_mm": "1.83",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2009_1_10oz",
+    "item_kind": "BULLION",
+    "title": "2009 American Gold Eagle 1/10oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$5",
+    "year_start": 2009,
+    "year_end": 2009,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2009",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_10OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_10oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.3930",
+    "diameter_mm": "16.50",
+    "thickness_mm": "1.19",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2010_1oz",
+    "item_kind": "BULLION",
+    "title": "2010 American Gold Eagle 1oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$50",
+    "year_start": 2010,
+    "year_end": 2010,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2010",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "33.9300",
+    "diameter_mm": "32.70",
+    "thickness_mm": "2.87",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2010_1_2oz",
+    "item_kind": "BULLION",
+    "title": "2010 American Gold Eagle 1/2oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$25",
+    "year_start": 2010,
+    "year_end": 2010,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2010",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_2OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_2oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "16.9660",
+    "diameter_mm": "27.00",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2010_1_4oz",
+    "item_kind": "BULLION",
+    "title": "2010 American Gold Eagle 1/4oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$10",
+    "year_start": 2010,
+    "year_end": 2010,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2010",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_4OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_4oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "8.4830",
+    "diameter_mm": "22.00",
+    "thickness_mm": "1.83",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2010_1_10oz",
+    "item_kind": "BULLION",
+    "title": "2010 American Gold Eagle 1/10oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$5",
+    "year_start": 2010,
+    "year_end": 2010,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2010",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_10OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_10oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.3930",
+    "diameter_mm": "16.50",
+    "thickness_mm": "1.19",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2011_1oz",
+    "item_kind": "BULLION",
+    "title": "2011 American Gold Eagle 1oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$50",
+    "year_start": 2011,
+    "year_end": 2011,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2011",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "33.9300",
+    "diameter_mm": "32.70",
+    "thickness_mm": "2.87",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2011_1_2oz",
+    "item_kind": "BULLION",
+    "title": "2011 American Gold Eagle 1/2oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$25",
+    "year_start": 2011,
+    "year_end": 2011,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2011",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_2OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_2oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "16.9660",
+    "diameter_mm": "27.00",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2011_1_4oz",
+    "item_kind": "BULLION",
+    "title": "2011 American Gold Eagle 1/4oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$10",
+    "year_start": 2011,
+    "year_end": 2011,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2011",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_4OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_4oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "8.4830",
+    "diameter_mm": "22.00",
+    "thickness_mm": "1.83",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2011_1_10oz",
+    "item_kind": "BULLION",
+    "title": "2011 American Gold Eagle 1/10oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$5",
+    "year_start": 2011,
+    "year_end": 2011,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2011",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_10OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_10oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.3930",
+    "diameter_mm": "16.50",
+    "thickness_mm": "1.19",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2012_1oz",
+    "item_kind": "BULLION",
+    "title": "2012 American Gold Eagle 1oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$50",
+    "year_start": 2012,
+    "year_end": 2012,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2012",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "33.9300",
+    "diameter_mm": "32.70",
+    "thickness_mm": "2.87",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2012_1_2oz",
+    "item_kind": "BULLION",
+    "title": "2012 American Gold Eagle 1/2oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$25",
+    "year_start": 2012,
+    "year_end": 2012,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2012",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_2OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_2oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "16.9660",
+    "diameter_mm": "27.00",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2012_1_4oz",
+    "item_kind": "BULLION",
+    "title": "2012 American Gold Eagle 1/4oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$10",
+    "year_start": 2012,
+    "year_end": 2012,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2012",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_4OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_4oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "8.4830",
+    "diameter_mm": "22.00",
+    "thickness_mm": "1.83",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2012_1_10oz",
+    "item_kind": "BULLION",
+    "title": "2012 American Gold Eagle 1/10oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$5",
+    "year_start": 2012,
+    "year_end": 2012,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2012",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_10OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_10oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.3930",
+    "diameter_mm": "16.50",
+    "thickness_mm": "1.19",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2013_1oz",
+    "item_kind": "BULLION",
+    "title": "2013 American Gold Eagle 1oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$50",
+    "year_start": 2013,
+    "year_end": 2013,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2013",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "33.9300",
+    "diameter_mm": "32.70",
+    "thickness_mm": "2.87",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2013_1_2oz",
+    "item_kind": "BULLION",
+    "title": "2013 American Gold Eagle 1/2oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$25",
+    "year_start": 2013,
+    "year_end": 2013,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2013",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_2OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_2oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "16.9660",
+    "diameter_mm": "27.00",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2013_1_4oz",
+    "item_kind": "BULLION",
+    "title": "2013 American Gold Eagle 1/4oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$10",
+    "year_start": 2013,
+    "year_end": 2013,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2013",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_4OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_4oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "8.4830",
+    "diameter_mm": "22.00",
+    "thickness_mm": "1.83",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2013_1_10oz",
+    "item_kind": "BULLION",
+    "title": "2013 American Gold Eagle 1/10oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$5",
+    "year_start": 2013,
+    "year_end": 2013,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2013",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_10OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_10oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.3930",
+    "diameter_mm": "16.50",
+    "thickness_mm": "1.19",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2014_1oz",
+    "item_kind": "BULLION",
+    "title": "2014 American Gold Eagle 1oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$50",
+    "year_start": 2014,
+    "year_end": 2014,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2014",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "33.9300",
+    "diameter_mm": "32.70",
+    "thickness_mm": "2.87",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2014_1_2oz",
+    "item_kind": "BULLION",
+    "title": "2014 American Gold Eagle 1/2oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$25",
+    "year_start": 2014,
+    "year_end": 2014,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2014",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_2OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_2oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "16.9660",
+    "diameter_mm": "27.00",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2014_1_4oz",
+    "item_kind": "BULLION",
+    "title": "2014 American Gold Eagle 1/4oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$10",
+    "year_start": 2014,
+    "year_end": 2014,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2014",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_4OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_4oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "8.4830",
+    "diameter_mm": "22.00",
+    "thickness_mm": "1.83",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2014_1_10oz",
+    "item_kind": "BULLION",
+    "title": "2014 American Gold Eagle 1/10oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$5",
+    "year_start": 2014,
+    "year_end": 2014,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2014",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_10OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_10oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.3930",
+    "diameter_mm": "16.50",
+    "thickness_mm": "1.19",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2015_1oz",
+    "item_kind": "BULLION",
+    "title": "2015 American Gold Eagle 1oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$50",
+    "year_start": 2015,
+    "year_end": 2015,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2015",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "33.9300",
+    "diameter_mm": "32.70",
+    "thickness_mm": "2.87",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2015_1_2oz",
+    "item_kind": "BULLION",
+    "title": "2015 American Gold Eagle 1/2oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$25",
+    "year_start": 2015,
+    "year_end": 2015,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2015",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_2OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_2oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "16.9660",
+    "diameter_mm": "27.00",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2015_1_4oz",
+    "item_kind": "BULLION",
+    "title": "2015 American Gold Eagle 1/4oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$10",
+    "year_start": 2015,
+    "year_end": 2015,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2015",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_4OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_4oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "8.4830",
+    "diameter_mm": "22.00",
+    "thickness_mm": "1.83",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2015_1_10oz",
+    "item_kind": "BULLION",
+    "title": "2015 American Gold Eagle 1/10oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$5",
+    "year_start": 2015,
+    "year_end": 2015,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2015",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_10OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_10oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.3930",
+    "diameter_mm": "16.50",
+    "thickness_mm": "1.19",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2016_1oz",
+    "item_kind": "BULLION",
+    "title": "2016 American Gold Eagle 1oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$50",
+    "year_start": 2016,
+    "year_end": 2016,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2016",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "33.9300",
+    "diameter_mm": "32.70",
+    "thickness_mm": "2.87",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2016_1_2oz",
+    "item_kind": "BULLION",
+    "title": "2016 American Gold Eagle 1/2oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$25",
+    "year_start": 2016,
+    "year_end": 2016,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2016",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_2OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_2oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "16.9660",
+    "diameter_mm": "27.00",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2016_1_4oz",
+    "item_kind": "BULLION",
+    "title": "2016 American Gold Eagle 1/4oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$10",
+    "year_start": 2016,
+    "year_end": 2016,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2016",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_4OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_4oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "8.4830",
+    "diameter_mm": "22.00",
+    "thickness_mm": "1.83",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2016_1_10oz",
+    "item_kind": "BULLION",
+    "title": "2016 American Gold Eagle 1/10oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$5",
+    "year_start": 2016,
+    "year_end": 2016,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2016",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_10OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_10oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.3930",
+    "diameter_mm": "16.50",
+    "thickness_mm": "1.19",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2017_1oz",
+    "item_kind": "BULLION",
+    "title": "2017 American Gold Eagle 1oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$50",
+    "year_start": 2017,
+    "year_end": 2017,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2017",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "33.9300",
+    "diameter_mm": "32.70",
+    "thickness_mm": "2.87",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2017_1_2oz",
+    "item_kind": "BULLION",
+    "title": "2017 American Gold Eagle 1/2oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$25",
+    "year_start": 2017,
+    "year_end": 2017,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2017",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_2OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_2oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "16.9660",
+    "diameter_mm": "27.00",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2017_1_4oz",
+    "item_kind": "BULLION",
+    "title": "2017 American Gold Eagle 1/4oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$10",
+    "year_start": 2017,
+    "year_end": 2017,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2017",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_4OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_4oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "8.4830",
+    "diameter_mm": "22.00",
+    "thickness_mm": "1.83",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2017_1_10oz",
+    "item_kind": "BULLION",
+    "title": "2017 American Gold Eagle 1/10oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$5",
+    "year_start": 2017,
+    "year_end": 2017,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2017",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_10OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_10oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.3930",
+    "diameter_mm": "16.50",
+    "thickness_mm": "1.19",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2018_1oz",
+    "item_kind": "BULLION",
+    "title": "2018 American Gold Eagle 1oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$50",
+    "year_start": 2018,
+    "year_end": 2018,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2018",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "33.9300",
+    "diameter_mm": "32.70",
+    "thickness_mm": "2.87",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2018_1_2oz",
+    "item_kind": "BULLION",
+    "title": "2018 American Gold Eagle 1/2oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$25",
+    "year_start": 2018,
+    "year_end": 2018,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2018",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_2OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_2oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "16.9660",
+    "diameter_mm": "27.00",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2018_1_4oz",
+    "item_kind": "BULLION",
+    "title": "2018 American Gold Eagle 1/4oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$10",
+    "year_start": 2018,
+    "year_end": 2018,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2018",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_4OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_4oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "8.4830",
+    "diameter_mm": "22.00",
+    "thickness_mm": "1.83",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2018_1_10oz",
+    "item_kind": "BULLION",
+    "title": "2018 American Gold Eagle 1/10oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$5",
+    "year_start": 2018,
+    "year_end": 2018,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2018",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_10OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_10oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.3930",
+    "diameter_mm": "16.50",
+    "thickness_mm": "1.19",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2019_1oz",
+    "item_kind": "BULLION",
+    "title": "2019 American Gold Eagle 1oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$50",
+    "year_start": 2019,
+    "year_end": 2019,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2019",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "33.9300",
+    "diameter_mm": "32.70",
+    "thickness_mm": "2.87",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2019_1_2oz",
+    "item_kind": "BULLION",
+    "title": "2019 American Gold Eagle 1/2oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$25",
+    "year_start": 2019,
+    "year_end": 2019,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2019",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_2OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_2oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "16.9660",
+    "diameter_mm": "27.00",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2019_1_4oz",
+    "item_kind": "BULLION",
+    "title": "2019 American Gold Eagle 1/4oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$10",
+    "year_start": 2019,
+    "year_end": 2019,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2019",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_4OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_4oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "8.4830",
+    "diameter_mm": "22.00",
+    "thickness_mm": "1.83",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2019_1_10oz",
+    "item_kind": "BULLION",
+    "title": "2019 American Gold Eagle 1/10oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$5",
+    "year_start": 2019,
+    "year_end": 2019,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2019",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_10OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_10oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.3930",
+    "diameter_mm": "16.50",
+    "thickness_mm": "1.19",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2020_1oz",
+    "item_kind": "BULLION",
+    "title": "2020 American Gold Eagle 1oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$50",
+    "year_start": 2020,
+    "year_end": 2020,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2020",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "33.9300",
+    "diameter_mm": "32.70",
+    "thickness_mm": "2.87",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2020_1_2oz",
+    "item_kind": "BULLION",
+    "title": "2020 American Gold Eagle 1/2oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$25",
+    "year_start": 2020,
+    "year_end": 2020,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2020",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_2OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_2oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "16.9660",
+    "diameter_mm": "27.00",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2020_1_4oz",
+    "item_kind": "BULLION",
+    "title": "2020 American Gold Eagle 1/4oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$10",
+    "year_start": 2020,
+    "year_end": 2020,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2020",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_4OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_4oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "8.4830",
+    "diameter_mm": "22.00",
+    "thickness_mm": "1.83",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2020_1_10oz",
+    "item_kind": "BULLION",
+    "title": "2020 American Gold Eagle 1/10oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$5",
+    "year_start": 2020,
+    "year_end": 2020,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2020",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_10OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_10oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.3930",
+    "diameter_mm": "16.50",
+    "thickness_mm": "1.19",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2021_1oz",
+    "item_kind": "BULLION",
+    "title": "2021 American Gold Eagle 1oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$50",
+    "year_start": 2021,
+    "year_end": 2021,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2021",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "33.9300",
+    "diameter_mm": "32.70",
+    "thickness_mm": "2.87",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2021_1_2oz",
+    "item_kind": "BULLION",
+    "title": "2021 American Gold Eagle 1/2oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$25",
+    "year_start": 2021,
+    "year_end": 2021,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2021",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_2OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_2oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "16.9660",
+    "diameter_mm": "27.00",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2021_1_4oz",
+    "item_kind": "BULLION",
+    "title": "2021 American Gold Eagle 1/4oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$10",
+    "year_start": 2021,
+    "year_end": 2021,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2021",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_4OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_4oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "8.4830",
+    "diameter_mm": "22.00",
+    "thickness_mm": "1.83",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2021_1_10oz",
+    "item_kind": "BULLION",
+    "title": "2021 American Gold Eagle 1/10oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$5",
+    "year_start": 2021,
+    "year_end": 2021,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2021",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_10OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_10oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.3930",
+    "diameter_mm": "16.50",
+    "thickness_mm": "1.19",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2022_1oz",
+    "item_kind": "BULLION",
+    "title": "2022 American Gold Eagle 1oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$50",
+    "year_start": 2022,
+    "year_end": 2022,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2022",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "33.9300",
+    "diameter_mm": "32.70",
+    "thickness_mm": "2.87",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2022_1_2oz",
+    "item_kind": "BULLION",
+    "title": "2022 American Gold Eagle 1/2oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$25",
+    "year_start": 2022,
+    "year_end": 2022,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2022",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_2OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_2oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "16.9660",
+    "diameter_mm": "27.00",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2022_1_4oz",
+    "item_kind": "BULLION",
+    "title": "2022 American Gold Eagle 1/4oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$10",
+    "year_start": 2022,
+    "year_end": 2022,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2022",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_4OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_4oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "8.4830",
+    "diameter_mm": "22.00",
+    "thickness_mm": "1.83",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2022_1_10oz",
+    "item_kind": "BULLION",
+    "title": "2022 American Gold Eagle 1/10oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$5",
+    "year_start": 2022,
+    "year_end": 2022,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2022",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_10OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_10oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.3930",
+    "diameter_mm": "16.50",
+    "thickness_mm": "1.19",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2023_1oz",
+    "item_kind": "BULLION",
+    "title": "2023 American Gold Eagle 1oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$50",
+    "year_start": 2023,
+    "year_end": 2023,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2023",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "33.9300",
+    "diameter_mm": "32.70",
+    "thickness_mm": "2.87",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2023_1_2oz",
+    "item_kind": "BULLION",
+    "title": "2023 American Gold Eagle 1/2oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$25",
+    "year_start": 2023,
+    "year_end": 2023,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2023",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_2OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_2oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "16.9660",
+    "diameter_mm": "27.00",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2023_1_4oz",
+    "item_kind": "BULLION",
+    "title": "2023 American Gold Eagle 1/4oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$10",
+    "year_start": 2023,
+    "year_end": 2023,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2023",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_4OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_4oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "8.4830",
+    "diameter_mm": "22.00",
+    "thickness_mm": "1.83",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2023_1_10oz",
+    "item_kind": "BULLION",
+    "title": "2023 American Gold Eagle 1/10oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$5",
+    "year_start": 2023,
+    "year_end": 2023,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2023",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_10OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_10oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.3930",
+    "diameter_mm": "16.50",
+    "thickness_mm": "1.19",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2024_1oz",
+    "item_kind": "BULLION",
+    "title": "2024 American Gold Eagle 1oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$50",
+    "year_start": 2024,
+    "year_end": 2024,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2024",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "33.9300",
+    "diameter_mm": "32.70",
+    "thickness_mm": "2.87",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2024_1_2oz",
+    "item_kind": "BULLION",
+    "title": "2024 American Gold Eagle 1/2oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$25",
+    "year_start": 2024,
+    "year_end": 2024,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2024",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_2OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_2oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "16.9660",
+    "diameter_mm": "27.00",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2024_1_4oz",
+    "item_kind": "BULLION",
+    "title": "2024 American Gold Eagle 1/4oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$10",
+    "year_start": 2024,
+    "year_end": 2024,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2024",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_4OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_4oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "8.4830",
+    "diameter_mm": "22.00",
+    "thickness_mm": "1.83",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2024_1_10oz",
+    "item_kind": "BULLION",
+    "title": "2024 American Gold Eagle 1/10oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$5",
+    "year_start": 2024,
+    "year_end": 2024,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2024",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_10OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_10oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.3930",
+    "diameter_mm": "16.50",
+    "thickness_mm": "1.19",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2025_1oz",
+    "item_kind": "BULLION",
+    "title": "2025 American Gold Eagle 1oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$50",
+    "year_start": 2025,
+    "year_end": 2025,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2025",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "33.9300",
+    "diameter_mm": "32.70",
+    "thickness_mm": "2.87",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2025_1_2oz",
+    "item_kind": "BULLION",
+    "title": "2025 American Gold Eagle 1/2oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$25",
+    "year_start": 2025,
+    "year_end": 2025,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2025",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_2OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_2oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "16.9660",
+    "diameter_mm": "27.00",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2025_1_4oz",
+    "item_kind": "BULLION",
+    "title": "2025 American Gold Eagle 1/4oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$10",
+    "year_start": 2025,
+    "year_end": 2025,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2025",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_4OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_4oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "8.4830",
+    "diameter_mm": "22.00",
+    "thickness_mm": "1.83",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2025_1_10oz",
+    "item_kind": "BULLION",
+    "title": "2025 American Gold Eagle 1/10oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$5",
+    "year_start": 2025,
+    "year_end": 2025,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2025",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_10OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_10oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.3930",
+    "diameter_mm": "16.50",
+    "thickness_mm": "1.19",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2026_1oz",
+    "item_kind": "BULLION",
+    "title": "2026 American Gold Eagle 1oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$50",
+    "year_start": 2026,
+    "year_end": 2026,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2026",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "33.9300",
+    "diameter_mm": "32.70",
+    "thickness_mm": "2.87",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2026_1_2oz",
+    "item_kind": "BULLION",
+    "title": "2026 American Gold Eagle 1/2oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$25",
+    "year_start": 2026,
+    "year_end": 2026,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2026",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_2OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_2oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "16.9660",
+    "diameter_mm": "27.00",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2026_1_4oz",
+    "item_kind": "BULLION",
+    "title": "2026 American Gold Eagle 1/4oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$10",
+    "year_start": 2026,
+    "year_end": 2026,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2026",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_4OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_4oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "8.4830",
+    "diameter_mm": "22.00",
+    "thickness_mm": "1.83",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  },
+  {
+    "ref_key": "us_age_2026_1_10oz",
+    "item_kind": "BULLION",
+    "title": "2026 American Gold Eagle 1/10oz",
+    "country": "United States",
+    "series": "American Gold Eagle",
+    "denomination": "$5",
+    "year_start": 2026,
+    "year_end": 2026,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2026",
+      "AGE",
+      "AMERICAN GOLD EAGLE",
+      "1_10OZ",
+      "GOLD"
+    ],
+    "secondary_keywords": [
+      "AMERICAN GOLD EAGLE"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "size": "1_10oz"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.3930",
+    "diameter_mm": "16.50",
+    "thickness_mm": "1.19",
+    "edge_type": "Reeded",
+    "composition": "22K gold (91.67% Au)"
+  }
+]
