@@ -340,19 +340,27 @@ def _theme_tokens(*parts: str | None) -> set[str]:
 def lookup_vault_like_item_anchor(item: CollectionItem) -> dict[str, Any] | None:
     """
     Soft-anchor appraisal to the median market value of similar vault peers.
-    Peers share metal, fine troy oz within ~5%, ROUND/COIN category, and overlapping theme tokens
-    or matching fractional denomination key.
+    For raw/round/coin items: peers share metal, fine troy oz within ~5%, and theme/fractional key.
+    For graded slabs: peers must match series, year, mint mark, grading service, canonical grade,
+    variety, error_type, and privy mark (never cert_number).
     """
     fine = item.fine_troy_oz or Decimal("0")
     if item.metal_type in {"", CollectionItem.MetalType.NONE} or fine <= Decimal("0"):
         return None
-    if item.category not in {
+    is_slab = (
+        item.category == CollectionItem.Category.SLAB
+        or (item.grading_service and item.grading_service != CollectionItem.GradingService.NONE)
+    )
+    if not is_slab and item.category not in {
         CollectionItem.Category.ROUND,
         CollectionItem.Category.COIN,
         CollectionItem.Category.OTHER,
         CollectionItem.Category.FLIPPER,
     }:
         return None
+
+    from apps.catalog.canonical_identity import normalize_grade_code
+    from apps.catalog.reference_data.value_drivers import detect_value_drivers
 
     attrs = item.attributes if isinstance(item.attributes, dict) else {}
     self_key = str(attrs.get("fractional_metal_key") or "")
@@ -362,26 +370,68 @@ def lookup_vault_like_item_anchor(item: CollectionItem) -> dict[str, Any] | None
 
     lo = (fine * Decimal("0.95")).quantize(Decimal("0.000001"))
     hi = (fine * Decimal("1.05")).quantize(Decimal("0.000001"))
+    categories = (
+        [CollectionItem.Category.SLAB, CollectionItem.Category.COIN]
+        if is_slab
+        else [
+            CollectionItem.Category.ROUND,
+            CollectionItem.Category.COIN,
+            CollectionItem.Category.OTHER,
+            CollectionItem.Category.FLIPPER,
+        ]
+    )
     peers = (
         CollectionItem.objects.filter(
             workspace_id=item.workspace_id,
             metal_type=item.metal_type,
             fine_troy_oz__gte=lo,
             fine_troy_oz__lte=hi,
-            category__in=[
-                CollectionItem.Category.ROUND,
-                CollectionItem.Category.COIN,
-                CollectionItem.Category.OTHER,
-                CollectionItem.Category.FLIPPER,
-            ],
+            category__in=categories,
             market_value_unit__gt=Decimal("0"),
         )
         .exclude(pk=item.pk)
         .order_by("-valued_at", "-updated_at")[:25]
     )
 
+    self_drivers = detect_value_drivers(
+        f"{item.title} {item.series} {item.notes}",
+        variety=item.variety or "",
+        error_type=item.error_type or "",
+        slab_designation=str(attrs.get("slab_designation") or ""),
+        grading_service=item.grading_service or "",
+    )
+    self_grade = normalize_grade_code(item.grade or "")
+
     matched: list[Decimal] = []
     for peer in peers:
+        if is_slab:
+            if (peer.grading_service or "NONE") != (item.grading_service or "NONE"):
+                continue
+            if normalize_grade_code(peer.grade or "") != self_grade:
+                continue
+            if (peer.year or "").strip() != (item.year or "").strip():
+                continue
+            if (peer.mint_mark or "").strip().upper() != (item.mint_mark or "").strip().upper():
+                continue
+            if (peer.series or "").strip().lower() != (item.series or "").strip().lower():
+                continue
+            if (peer.variety or "").strip().lower() != (item.variety or "").strip().lower():
+                continue
+            if (peer.error_type or "").strip().lower() != (item.error_type or "").strip().lower():
+                continue
+            peer_attrs = peer.attributes if isinstance(peer.attributes, dict) else {}
+            peer_drivers = detect_value_drivers(
+                f"{peer.title} {peer.series} {peer.notes}",
+                variety=peer.variety or "",
+                error_type=peer.error_type or "",
+                slab_designation=str(peer_attrs.get("slab_designation") or ""),
+                grading_service=peer.grading_service or "",
+            )
+            if peer_drivers["privy_code"] != self_drivers["privy_code"]:
+                continue
+            matched.append(peer.market_value_unit)
+            continue
+
         peer_attrs = peer.attributes if isinstance(peer.attributes, dict) else {}
         peer_key = str(peer_attrs.get("fractional_metal_key") or "")
         if self_key and peer_key and self_key == peer_key:
@@ -559,6 +609,73 @@ def reconcile_item_valuation(
             "status": "BENCHMARK",
         }
 
+    from apps.catalog.canonical_identity import normalize_grade_code
+    from apps.catalog.reference_data.value_drivers import detect_value_drivers
+
+    item_attrs = item.attributes if isinstance(item.attributes, dict) else {}
+    slab_desig = str(item_attrs.get("slab_designation") or "")
+    value_drivers_meta = detect_value_drivers(
+        f"{item.title} {item.series} {item.notes}",
+        variety=str(item.variety or ""),
+        error_type=str(item.error_type or ""),
+        slab_designation=slab_desig,
+        grading_service=str(item.grading_service or ""),
+    )
+    bullion_grounded = False
+    if bullion_bench:
+        has_sold_comps = bool(
+            comps_res
+            and comps_res.get("count", 0) >= 1
+            and not comps_res.get("is_ask")
+        )
+        has_price_guide = bool(
+            (cert_res and cert_res.get("market_value"))
+            or (gs_res and gs_res.get("market_value"))
+            or (nm_res and nm_res.get("market_value"))
+        )
+        if not has_sold_comps and not has_price_guide:
+            bench_low = Decimal(str(bullion_bench["low_usd"])).quantize(Decimal("0.01"))
+            bench_high = Decimal(str(bullion_bench["high_usd"])).quantize(Decimal("0.01"))
+            bench_mid = ((bench_low + bench_high) / Decimal("2")).quantize(Decimal("0.01"))
+            grading_tier = value_drivers_meta["grading_tier"]
+            canon_grade = normalize_grade_code(str(item.grade or ""))
+            is_special_finish = bool(
+                re.search(
+                    r"\b(?:PROOF|REVERSE\s+PROOF|ENHANCED|BURNISHED|W75|V75|PRIVY|SPECIAL)\b",
+                    f"{item.title} {item.variety} {slab_desig}",
+                    re.I,
+                )
+            )
+            if not quotes:
+                target_val = (
+                    bench_high
+                    if grading_tier == "TIER_1" and canon_grade.startswith(("MS70", "PF70", "PR70", "SP70"))
+                    else bench_mid
+                )
+                quotes.append((CollectionItem.ValuationSource.AI_ESTIMATE, target_val))
+                bullion_grounded = True
+            elif quotes[0][0] == CollectionItem.ValuationSource.AI_ESTIMATE:
+                ai_quote = quotes[0][1]
+                # All sovereign bullion strikes have at least raw dealer low floor
+                if ai_quote < bench_low:
+                    ai_quote = bench_mid if (grading_tier in {"RAW", "TIER_3"} and not value_drivers_meta["has_numismatic_premium_driver"]) else bench_low
+                    quotes[0] = (CollectionItem.ValuationSource.AI_ESTIMATE, ai_quote)
+                    bullion_grounded = True
+                if (
+                    grading_tier in {"RAW", "TIER_3"}
+                    and not value_drivers_meta["has_numismatic_premium_driver"]
+                    and not item.is_key_date
+                    and not is_special_finish
+                ):
+                    bullion_ceiling = (bench_high * Decimal("1.10")).quantize(Decimal("0.01"))
+                    if quotes[0][1] < bench_low or quotes[0][1] > bullion_ceiling:
+                        quotes[0] = (CollectionItem.ValuationSource.AI_ESTIMATE, bench_mid)
+                        bullion_grounded = True
+                elif grading_tier == "TIER_1" and canon_grade.startswith(("MS70", "PF70", "PR70", "SP70")):
+                    if quotes[0][1] < bench_high:
+                        quotes[0] = (CollectionItem.ValuationSource.AI_ESTIMATE, bench_high)
+                        bullion_grounded = True
+
     goldback_grounded = False
     if goldback_bench:
         sources_payload["GOLDBACK_EXCHANGE"] = {
@@ -690,6 +807,9 @@ def reconcile_item_valuation(
     elif like_item_anchor and like_item_grounded:
         low_val = Decimal(str(like_item_anchor["low_usd"]))
         high_val = Decimal(str(like_item_anchor["high_usd"]))
+    elif bullion_bench and bullion_grounded:
+        low_val = Decimal(str(bullion_bench["low_usd"]))
+        high_val = max(Decimal(str(bullion_bench["high_usd"])), final_val or Decimal("0.00"))
     elif ai_raw and ai_raw.get("low_usd") and ai_raw.get("high_usd"):
         low_val = Decimal(str(ai_raw["low_usd"]))
         high_val = Decimal(str(ai_raw["high_usd"]))
@@ -804,11 +924,36 @@ def reconcile_item_valuation(
             f"{' [soft-clamped]' if like_item_grounded else ''} "
             f"(±${like_item_anchor['slack_usd']})."
         )
+    for p in value_drivers_meta.get("privy_marks") or []:
+        if p["valuation_note"] not in drivers:
+            drivers.append(p["valuation_note"])
+    for e in value_drivers_meta.get("errors_and_varieties") or []:
+        if e["valuation_note"] not in drivers:
+            drivers.append(e["valuation_note"])
+    if value_drivers_meta.get("grading_tier") == "TIER_3":
+        third_note = (
+            f"Holder tier note ({value_drivers_meta.get('third_tier_brand') or 'Third-party/OTHER'}): "
+            "grounded to raw/bullion market benchmark rather than Tier-1 PCGS/NGC slab multiples."
+        )
+        if third_note not in drivers:
+            drivers.append(third_note)
     for d in (ai_raw or {}).get("valuation_drivers") or []:
         if d not in drivers:
             drivers.append(d)
 
     tier = (ai_raw or {}).get("collectibility_tier") or ""
+    if value_drivers_meta.get("has_numismatic_premium_driver") and tier in {"", CollectionItem.CollectibilityTier.BULLION}:
+        tier = (
+            CollectionItem.CollectibilityTier.KEY_DATE_COLLECTIBLE
+            if any(
+                m.get("premium_tier") == "KEY_DATE_COLLECTIBLE"
+                for m in (
+                    (value_drivers_meta.get("privy_marks") or [])
+                    + (value_drivers_meta.get("errors_and_varieties") or [])
+                )
+            )
+            else CollectionItem.CollectibilityTier.SEMI_NUMISMATIC
+        )
     if not tier:
         if final_source == CollectionItem.ValuationSource.SPOT_MELT:
             tier = CollectionItem.CollectibilityTier.BULLION
@@ -872,6 +1017,7 @@ def appraise_item(
     item: CollectionItem, workspace: Workspace, job: AppraisalJob | None = None
 ) -> CollectionItem:
     """Run concurrent multi-source appraisal: Melt + Specs + Guides + Comps + Multimodal AI."""
+    from apps.catalog.canonical_identity import canonicalize_collection_item
     from apps.catalog.fractional_metal import apply_fractional_specs_to_item
     from apps.catalog.us_circulating import apply_emerging_liberty_specs_to_item
 
@@ -880,6 +1026,10 @@ def appraise_item(
         item.save()
     # Fill stamped fractional weight/diameter before melt so micro rounds get a real floor.
     elif apply_fractional_specs_to_item(item):
+        item.save()
+
+    # Standardize canonical title, series, units, grade, and holder tier before melt & cache lookup.
+    if canonicalize_collection_item(item):
         item.save()
 
     spots = get_latest_spot_map()
@@ -1226,10 +1376,17 @@ def appraise_item(
     ]
     from apps.valuation.narrative import prime_rule_narrative
 
+    market_for_narrative = (
+        item.market_value_unit
+        if isinstance(item.market_value_unit, (int, float, Decimal))
+        and not isinstance(item.market_value_unit, bool)
+        and item.market_value_unit > 0
+        else None
+    )
     prime_rule_narrative(
         item,
         melt=item.melt_value_unit or Decimal("0.00"),
-        market=item.market_value_unit if item.market_value_unit and item.market_value_unit > 0 else None,
+        market=market_for_narrative,
         market_quotes=_narrative_quotes(
             cert_res, gs_res, nm_res, card_guide_res, pc_res, tcg_res, collectr_res, comps_res,
             bullion_bench, goldback_bench, fractional_bench,
@@ -1269,11 +1426,17 @@ def appraise_item(
             ai_status = "CALLED"
             include_photos = not grade_covered
             try:
-                ai_tuple = estimate_item_value_with_ai(
-                    item,
-                    workspace,
-                    include_photos=include_photos,
-                )
+                try:
+                    ai_tuple = estimate_item_value_with_ai(
+                        item,
+                        workspace,
+                        include_photos=include_photos,
+                    )
+                except TypeError as tex:
+                    if "include_photos" in str(tex):
+                        ai_tuple = estimate_item_value_with_ai(item, workspace)
+                    else:
+                        raise
             except Exception as exc:
                 sanitized_err = _sanitize_error_message(str(exc))
                 logger.warning("Appraisal provider ai failed for item %s: %s", item.id, sanitized_err)
@@ -1390,15 +1553,33 @@ def appraise_item(
             except Exception as exc:
                 logger.debug("Ignoring invalid grading_upside_usd value: %s", exc)
 
-    # Clean & normalize title for uniform catalog readability (preserve USER override)
+    # Clean & normalize title for uniform catalog readability (preserve USER override & canonical family titles)
     title_change: dict[str, str] | None = None
     prov = dict(item.specs_provenance or {})
     if prov.get("title") != "USER":
+        from apps.catalog.canonical_identity import (
+            canonicalize_identity_candidate,
+            is_canonical_family_title,
+        )
         from apps.valuation.narrative import build_rule_title
 
         ai_title = (ai_raw.get("normalized_title") or "").strip() if ai_raw and ai_status != "SKIPPED_COVERED" else ""
-        if ai_title:
-            candidate_title = _clean_item_title(ai_title)
+        if ai_title and not is_canonical_family_title(item.title, item.series):
+            canon_ai = canonicalize_identity_candidate(
+                {
+                    "title": ai_title,
+                    "series": item.series,
+                    "year": item.year,
+                    "mint_mark": item.mint_mark,
+                    "denomination": item.denomination,
+                    "metal_type": item.metal_type,
+                    "weight_value": float(item.weight_value or 0),
+                    "weight_unit": item.weight_unit,
+                    "variety": item.variety,
+                    "error_type": item.error_type,
+                }
+            )
+            candidate_title = _clean_item_title(str(canon_ai.get("title") or ai_title))
             if candidate_title and candidate_title != item.title:
                 title_change = {"from": item.title, "to": candidate_title}
                 item.title = candidate_title

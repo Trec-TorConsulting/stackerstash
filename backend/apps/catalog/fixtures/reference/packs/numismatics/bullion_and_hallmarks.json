@@ -30,13 +30,13 @@
       "KM": "273"
     },
     "keywords": [
-      "AMERICAN SILVER EAGLE",
-      "WALKING LIBERTY 1 OZ",
-      "1 OZ FINE SILVER"
+      "AMERICAN SILVER EAGLE"
     ],
     "secondary_keywords": [
       "ONE DOLLAR",
-      "E PLURIBUS UNUM"
+      "E PLURIBUS UNUM",
+      "WALKING LIBERTY 1 OZ",
+      "1 OZ FINE SILVER"
     ],
     "extra_specs": {
       "ping_hz": [
@@ -159,12 +159,12 @@
     "catalog_numbers": {},
     "keywords": [
       "AMERICAN SILVER EAGLE TYPE 2",
-      "ASE TYPE 2",
-      "1 OZ FINE SILVER"
+      "ASE TYPE 2"
     ],
     "secondary_keywords": [
       "DAMSTRA REVERSE",
-      "WALKING LIBERTY"
+      "WALKING LIBERTY",
+      "1 OZ FINE SILVER"
     ],
     "extra_specs": {
       "design_type": "Type 2",
@@ -205,12 +205,12 @@
     "catalog_numbers": {},
     "keywords": [
       "AMERICAN GOLD EAGLE 1 OZ",
-      "AMERICAN GOLD EAGLE",
-      "1.000000 OZ FINE GOLD"
+      "AMERICAN GOLD EAGLE"
     ],
     "secondary_keywords": [
       "GOLD EAGLE",
-      "22K"
+      "22K",
+      "1.000000 OZ FINE GOLD"
     ],
     "extra_specs": {
       "family": "Saint-Gaudens obverse, family of eagles reverse",
@@ -248,13 +248,13 @@
     "is_high_counterfeit_risk": true,
     "catalog_numbers": {},
     "keywords": [
-      "AMERICAN GOLD EAGLE 1/2 OZ",
-      "AMERICAN GOLD EAGLE",
-      "0.500000 OZ FINE GOLD"
+      "AMERICAN GOLD EAGLE 1/2 OZ"
     ],
     "secondary_keywords": [
       "GOLD EAGLE",
-      "22K"
+      "22K",
+      "AMERICAN GOLD EAGLE",
+      "0.500000 OZ FINE GOLD"
     ],
     "extra_specs": {
       "family": "Saint-Gaudens obverse, family of eagles reverse",
@@ -292,13 +292,13 @@
     "is_high_counterfeit_risk": true,
     "catalog_numbers": {},
     "keywords": [
-      "AMERICAN GOLD EAGLE 1/4 OZ",
-      "AMERICAN GOLD EAGLE",
-      "0.250000 OZ FINE GOLD"
+      "AMERICAN GOLD EAGLE 1/4 OZ"
     ],
     "secondary_keywords": [
       "GOLD EAGLE",
-      "22K"
+      "22K",
+      "AMERICAN GOLD EAGLE",
+      "0.250000 OZ FINE GOLD"
     ],
     "extra_specs": {
       "family": "Saint-Gaudens obverse, family of eagles reverse",
@@ -336,13 +336,13 @@
     "is_high_counterfeit_risk": true,
     "catalog_numbers": {},
     "keywords": [
-      "AMERICAN GOLD EAGLE 1/10 OZ",
-      "AMERICAN GOLD EAGLE",
-      "0.100000 OZ FINE GOLD"
+      "AMERICAN GOLD EAGLE 1/10 OZ"
     ],
     "secondary_keywords": [
       "GOLD EAGLE",
-      "22K"
+      "22K",
+      "AMERICAN GOLD EAGLE",
+      "0.100000 OZ FINE GOLD"
     ],
     "extra_specs": {
       "family": "Saint-Gaudens obverse, family of eagles reverse",
@@ -381,12 +381,12 @@
     "catalog_numbers": {},
     "keywords": [
       "AMERICAN GOLD BUFFALO",
-      "24K BUFFALO",
-      "1 OZ 9999 GOLD"
+      "24K BUFFALO"
     ],
     "secondary_keywords": [
       "GOLD BUFFALO",
-      "INDIAN HEAD"
+      "INDIAN HEAD",
+      "1 OZ 9999 GOLD"
     ],
     "extra_specs": {
       "design": "James Earle Fraser buffalo nickel devices, 24 karat"
@@ -422,13 +422,13 @@
     "is_high_counterfeit_risk": true,
     "catalog_numbers": {},
     "keywords": [
-      "CANADIAN GOLD MAPLE LEAF 1 OZ",
-      "MAPLE LEAF",
-      "9999 GOLD"
+      "CANADIAN GOLD MAPLE LEAF 1 OZ"
     ],
     "secondary_keywords": [
       "RCM",
-      "FINE GOLD"
+      "FINE GOLD",
+      "MAPLE LEAF",
+      "9999 GOLD"
     ],
     "extra_specs": {
       "security_features": [
@@ -469,13 +469,13 @@
     "is_high_counterfeit_risk": true,
     "catalog_numbers": {},
     "keywords": [
-      "CANADIAN GOLD MAPLE LEAF 1/2 OZ",
-      "MAPLE LEAF",
-      "9999 GOLD"
+      "CANADIAN GOLD MAPLE LEAF 1/2 OZ"
     ],
     "secondary_keywords": [
       "RCM",
-      "FINE GOLD"
+      "FINE GOLD",
+      "MAPLE LEAF",
+      "9999 GOLD"
     ],
     "extra_specs": {
       "security_features": [
@@ -516,13 +516,13 @@
     "is_high_counterfeit_risk": true,
     "catalog_numbers": {},
     "keywords": [
-      "CANADIAN GOLD MAPLE LEAF 1/4 OZ",
-      "MAPLE LEAF",
-      "9999 GOLD"
+      "CANADIAN GOLD MAPLE LEAF 1/4 OZ"
     ],
     "secondary_keywords": [
       "RCM",
-      "FINE GOLD"
+      "FINE GOLD",
+      "MAPLE LEAF",
+      "9999 GOLD"
     ],
     "extra_specs": {
       "security_features": [
@@ -563,13 +563,13 @@
     "is_high_counterfeit_risk": true,
     "catalog_numbers": {},
     "keywords": [
-      "CANADIAN GOLD MAPLE LEAF 1/10 OZ",
-      "MAPLE LEAF",
-      "9999 GOLD"
+      "CANADIAN GOLD MAPLE LEAF 1/10 OZ"
     ],
     "secondary_keywords": [
       "RCM",
-      "FINE GOLD"
+      "FINE GOLD",
+      "MAPLE LEAF",
+      "9999 GOLD"
     ],
     "extra_specs": {
       "security_features": [
@@ -610,13 +610,13 @@
     "is_high_counterfeit_risk": true,
     "catalog_numbers": {},
     "keywords": [
-      "CANADIAN GOLD MAPLE LEAF 1/20 OZ",
-      "MAPLE LEAF",
-      "9999 GOLD"
+      "CANADIAN GOLD MAPLE LEAF 1/20 OZ"
     ],
     "secondary_keywords": [
       "RCM",
-      "FINE GOLD"
+      "FINE GOLD",
+      "MAPLE LEAF",
+      "9999 GOLD"
     ],
     "extra_specs": {
       "security_features": [
@@ -658,12 +658,12 @@
     "catalog_numbers": {},
     "keywords": [
       "SILVER BRITANNIA",
-      "BRITANNIA 1 OZ",
-      "1 OZ FINE SILVER"
+      "BRITANNIA 1 OZ"
     ],
     "secondary_keywords": [
       "ELIZABETH II",
-      "CHARLES III"
+      "CHARLES III",
+      "1 OZ FINE SILVER"
     ],
     "extra_specs": {
       "security_features": [
@@ -705,12 +705,12 @@
     "catalog_numbers": {},
     "keywords": [
       "BRITISH GOLD BRITANNIA 1 OZ",
-      "GOLD BRITANNIA",
-      "9999"
+      "GOLD BRITANNIA 1 OZ"
     ],
     "secondary_keywords": [
       "BRITANNIA",
-      "ROYAL MINT"
+      "ROYAL MINT",
+      "9999"
     ],
     "extra_specs": {
       "fineness_note": "1987-2012 gold Britannias are 22 karat. From 2013 the gold Britannia is .9999. This row uses the current .9999 spec.",
@@ -752,12 +752,13 @@
     "catalog_numbers": {},
     "keywords": [
       "BRITISH GOLD BRITANNIA 1/2 OZ",
-      "GOLD BRITANNIA",
-      "9999"
+      "GOLD BRITANNIA 1/2 OZ"
     ],
     "secondary_keywords": [
       "BRITANNIA",
-      "ROYAL MINT"
+      "ROYAL MINT",
+      "GOLD BRITANNIA",
+      "9999"
     ],
     "extra_specs": {
       "fineness_note": "1987-2012 gold Britannias are 22 karat. From 2013 the gold Britannia is .9999. This row uses the current .9999 spec.",
@@ -799,12 +800,13 @@
     "catalog_numbers": {},
     "keywords": [
       "BRITISH GOLD BRITANNIA 1/4 OZ",
-      "GOLD BRITANNIA",
-      "9999"
+      "GOLD BRITANNIA 1/4 OZ"
     ],
     "secondary_keywords": [
       "BRITANNIA",
-      "ROYAL MINT"
+      "ROYAL MINT",
+      "GOLD BRITANNIA",
+      "9999"
     ],
     "extra_specs": {
       "fineness_note": "1987-2012 gold Britannias are 22 karat. From 2013 the gold Britannia is .9999. This row uses the current .9999 spec.",
@@ -846,12 +848,13 @@
     "catalog_numbers": {},
     "keywords": [
       "BRITISH GOLD BRITANNIA 1/10 OZ",
-      "GOLD BRITANNIA",
-      "9999"
+      "GOLD BRITANNIA 1/10 OZ"
     ],
     "secondary_keywords": [
       "BRITANNIA",
-      "ROYAL MINT"
+      "ROYAL MINT",
+      "GOLD BRITANNIA",
+      "9999"
     ],
     "extra_specs": {
       "fineness_note": "1987-2012 gold Britannias are 22 karat. From 2013 the gold Britannia is .9999. This row uses the current .9999 spec.",
@@ -892,10 +895,9 @@
     "is_high_counterfeit_risk": true,
     "catalog_numbers": {},
     "keywords": [
-      "KRUGERRAND",
-      "KRUGERRAND",
-      "FYNGOUD",
-      "SPRINGBOK"
+      "1 OZ KRUGERRAND",
+      "SOUTH AFRICAN KRUGERRAND",
+      "FYNGOUD 1 OZ FINE GOLD"
     ],
     "secondary_keywords": [
       "1 OZ FINE GOLD",
@@ -938,13 +940,12 @@
     "catalog_numbers": {},
     "keywords": [
       "HALF KRUGERRAND",
-      "KRUGERRAND",
-      "FYNGOUD",
-      "SPRINGBOK"
+      "1/2 OZ KRUGERRAND"
     ],
     "secondary_keywords": [
       "1/2 OZ FINE GOLD",
-      "22K"
+      "22K",
+      "KRUGERRAND"
     ],
     "extra_specs": {
       "obverse": "Paul Kruger",
@@ -983,13 +984,12 @@
     "catalog_numbers": {},
     "keywords": [
       "QUARTER KRUGERRAND",
-      "KRUGERRAND",
-      "FYNGOUD",
-      "SPRINGBOK"
+      "1/4 OZ KRUGERRAND"
     ],
     "secondary_keywords": [
       "1/4 OZ FINE GOLD",
-      "22K"
+      "22K",
+      "KRUGERRAND"
     ],
     "extra_specs": {
       "obverse": "Paul Kruger",
@@ -1028,13 +1028,12 @@
     "catalog_numbers": {},
     "keywords": [
       "1/10 KRUGERRAND",
-      "KRUGERRAND",
-      "FYNGOUD",
-      "SPRINGBOK"
+      "1/10 OZ KRUGERRAND"
     ],
     "secondary_keywords": [
       "1/10 OZ FINE GOLD",
-      "22K"
+      "22K",
+      "KRUGERRAND"
     ],
     "extra_specs": {
       "obverse": "Paul Kruger",
@@ -1073,13 +1072,14 @@
     "is_high_counterfeit_risk": true,
     "catalog_numbers": {},
     "keywords": [
-      "MEXICAN LIBERTAD 1 OZ SILVER",
-      "LIBERTAD",
-      "ONZA"
+      "MEXICAN SILVER LIBERTAD 1 OZ",
+      "MEXICAN LIBERTAD 1 OZ SILVER"
     ],
     "secondary_keywords": [
       "WINGED VICTORY",
-      "SILVER"
+      "SILVER",
+      "LIBERTAD",
+      "ONZA"
     ],
     "extra_specs": {
       "reverse": "Winged Victory (Angel of Independence)",
@@ -1117,13 +1117,14 @@
     "is_high_counterfeit_risk": true,
     "catalog_numbers": {},
     "keywords": [
-      "MEXICAN LIBERTAD 1/2 OZ SILVER",
-      "LIBERTAD",
-      "ONZA"
+      "MEXICAN SILVER LIBERTAD 1/2 OZ",
+      "MEXICAN LIBERTAD 1/2 OZ SILVER"
     ],
     "secondary_keywords": [
       "WINGED VICTORY",
-      "SILVER"
+      "SILVER",
+      "LIBERTAD",
+      "ONZA"
     ],
     "extra_specs": {
       "reverse": "Winged Victory (Angel of Independence)",
@@ -1161,13 +1162,14 @@
     "is_high_counterfeit_risk": true,
     "catalog_numbers": {},
     "keywords": [
-      "MEXICAN LIBERTAD 1/4 OZ SILVER",
-      "LIBERTAD",
-      "ONZA"
+      "MEXICAN SILVER LIBERTAD 1/4 OZ",
+      "MEXICAN LIBERTAD 1/4 OZ SILVER"
     ],
     "secondary_keywords": [
       "WINGED VICTORY",
-      "SILVER"
+      "SILVER",
+      "LIBERTAD",
+      "ONZA"
     ],
     "extra_specs": {
       "reverse": "Winged Victory (Angel of Independence)",
@@ -1205,13 +1207,14 @@
     "is_high_counterfeit_risk": true,
     "catalog_numbers": {},
     "keywords": [
-      "MEXICAN LIBERTAD 1/10 OZ SILVER",
-      "LIBERTAD",
-      "ONZA"
+      "MEXICAN SILVER LIBERTAD 1/10 OZ",
+      "MEXICAN LIBERTAD 1/10 OZ SILVER"
     ],
     "secondary_keywords": [
       "WINGED VICTORY",
-      "SILVER"
+      "SILVER",
+      "LIBERTAD",
+      "ONZA"
     ],
     "extra_specs": {
       "reverse": "Winged Victory (Angel of Independence)",
@@ -1249,13 +1252,14 @@
     "is_high_counterfeit_risk": true,
     "catalog_numbers": {},
     "keywords": [
-      "MEXICAN LIBERTAD 1/20 OZ SILVER",
-      "LIBERTAD",
-      "ONZA"
+      "MEXICAN SILVER LIBERTAD 1/20 OZ",
+      "MEXICAN LIBERTAD 1/20 OZ SILVER"
     ],
     "secondary_keywords": [
       "WINGED VICTORY",
-      "SILVER"
+      "SILVER",
+      "LIBERTAD",
+      "ONZA"
     ],
     "extra_specs": {
       "reverse": "Winged Victory (Angel of Independence)",
@@ -1293,13 +1297,14 @@
     "is_high_counterfeit_risk": true,
     "catalog_numbers": {},
     "keywords": [
-      "MEXICAN LIBERTAD 1 OZ GOLD",
-      "LIBERTAD",
-      "ONZA"
+      "MEXICAN GOLD LIBERTAD 1 OZ",
+      "MEXICAN LIBERTAD 1 OZ GOLD"
     ],
     "secondary_keywords": [
       "WINGED VICTORY",
-      "GOLD"
+      "GOLD",
+      "LIBERTAD",
+      "ONZA"
     ],
     "extra_specs": {
       "reverse": "Winged Victory (Angel of Independence)",
@@ -1337,13 +1342,14 @@
     "is_high_counterfeit_risk": true,
     "catalog_numbers": {},
     "keywords": [
-      "MEXICAN LIBERTAD 1/2 OZ GOLD",
-      "LIBERTAD",
-      "ONZA"
+      "MEXICAN GOLD LIBERTAD 1/2 OZ",
+      "MEXICAN LIBERTAD 1/2 OZ GOLD"
     ],
     "secondary_keywords": [
       "WINGED VICTORY",
-      "GOLD"
+      "GOLD",
+      "LIBERTAD",
+      "ONZA"
     ],
     "extra_specs": {
       "reverse": "Winged Victory (Angel of Independence)",
@@ -1381,13 +1387,14 @@
     "is_high_counterfeit_risk": true,
     "catalog_numbers": {},
     "keywords": [
-      "MEXICAN LIBERTAD 1/4 OZ GOLD",
-      "LIBERTAD",
-      "ONZA"
+      "MEXICAN GOLD LIBERTAD 1/4 OZ",
+      "MEXICAN LIBERTAD 1/4 OZ GOLD"
     ],
     "secondary_keywords": [
       "WINGED VICTORY",
-      "GOLD"
+      "GOLD",
+      "LIBERTAD",
+      "ONZA"
     ],
     "extra_specs": {
       "reverse": "Winged Victory (Angel of Independence)",
@@ -1425,13 +1432,14 @@
     "is_high_counterfeit_risk": true,
     "catalog_numbers": {},
     "keywords": [
-      "MEXICAN LIBERTAD 1/10 OZ GOLD",
-      "LIBERTAD",
-      "ONZA"
+      "MEXICAN GOLD LIBERTAD 1/10 OZ",
+      "MEXICAN LIBERTAD 1/10 OZ GOLD"
     ],
     "secondary_keywords": [
       "WINGED VICTORY",
-      "GOLD"
+      "GOLD",
+      "LIBERTAD",
+      "ONZA"
     ],
     "extra_specs": {
       "reverse": "Winged Victory (Angel of Independence)",
@@ -1467,17 +1475,17 @@
     "catalog_numbers": {},
     "keywords": [
       "ENGELHARD 1 OZ SILVER POURED BAR (P-SERIES)",
-      "ENGELHARD",
+      "ENGELHARD"
+    ],
+    "secondary_keywords": [
+      "VINTAGE BAR",
+      "HALLMARK",
       "999 FINE SILVER",
       "999+",
       "P SERIES",
       "P PREFIX",
       "POURED",
       "P LOAF"
-    ],
-    "secondary_keywords": [
-      "VINTAGE BAR",
-      "HALLMARK"
     ],
     "extra_specs": {
       "refiner": "Engelhard",
@@ -1526,17 +1534,17 @@
     "catalog_numbers": {},
     "keywords": [
       "ENGELHARD 5 OZ SILVER POURED BAR (P-SERIES)",
-      "ENGELHARD",
+      "ENGELHARD"
+    ],
+    "secondary_keywords": [
+      "VINTAGE BAR",
+      "HALLMARK",
       "999 FINE SILVER",
       "999+",
       "P SERIES",
       "P PREFIX",
       "POURED",
       "P LOAF"
-    ],
-    "secondary_keywords": [
-      "VINTAGE BAR",
-      "HALLMARK"
     ],
     "extra_specs": {
       "refiner": "Engelhard",
@@ -1585,17 +1593,17 @@
     "catalog_numbers": {},
     "keywords": [
       "ENGELHARD 100 OZ SILVER POURED BAR (P-SERIES)",
-      "ENGELHARD",
+      "ENGELHARD"
+    ],
+    "secondary_keywords": [
+      "VINTAGE BAR",
+      "HALLMARK",
       "999 FINE SILVER",
       "999+",
       "P SERIES",
       "P PREFIX",
       "POURED",
       "P LOAF"
-    ],
-    "secondary_keywords": [
-      "VINTAGE BAR",
-      "HALLMARK"
     ],
     "extra_specs": {
       "refiner": "Engelhard",
@@ -1644,16 +1652,16 @@
     "catalog_numbers": {},
     "keywords": [
       "ENGELHARD 10 OZ SILVER POURED BAR (C-SERIES)",
-      "ENGELHARD",
+      "ENGELHARD"
+    ],
+    "secondary_keywords": [
+      "VINTAGE BAR",
+      "HALLMARK",
       "999 FINE SILVER",
       "999+",
       "C SERIES",
       "C PREFIX",
       "POURED"
-    ],
-    "secondary_keywords": [
-      "VINTAGE BAR",
-      "HALLMARK"
     ],
     "extra_specs": {
       "refiner": "Engelhard",
@@ -1702,15 +1710,15 @@
     "catalog_numbers": {},
     "keywords": [
       "ENGELHARD 10 OZ SILVER EXTRUDED BAR",
-      "ENGELHARD",
+      "ENGELHARD"
+    ],
+    "secondary_keywords": [
+      "VINTAGE BAR",
+      "HALLMARK",
       "999 FINE SILVER",
       "999+",
       "EXTRUDED",
       "PRESSED BAR"
-    ],
-    "secondary_keywords": [
-      "VINTAGE BAR",
-      "HALLMARK"
     ],
     "extra_specs": {
       "refiner": "Engelhard",
@@ -1760,15 +1768,14 @@
     "keywords": [
       "JOHNSON MATTHEY 1 OZ SILVER BAR",
       "JOHNSON MATTHEY",
-      "999 FINE SILVER",
-      "999+",
-      "JOHNSON MATTHEY",
       "JM ASSAY",
       "JM BAR"
     ],
     "secondary_keywords": [
       "VINTAGE BAR",
-      "HALLMARK"
+      "HALLMARK",
+      "999 FINE SILVER",
+      "999+"
     ],
     "extra_specs": {
       "refiner": "Johnson Matthey",
@@ -1818,15 +1825,14 @@
     "keywords": [
       "JOHNSON MATTHEY 5 OZ SILVER BAR",
       "JOHNSON MATTHEY",
-      "999 FINE SILVER",
-      "999+",
-      "JOHNSON MATTHEY",
       "JM ASSAY",
       "JM BAR"
     ],
     "secondary_keywords": [
       "VINTAGE BAR",
-      "HALLMARK"
+      "HALLMARK",
+      "999 FINE SILVER",
+      "999+"
     ],
     "extra_specs": {
       "refiner": "Johnson Matthey",
@@ -1876,15 +1882,14 @@
     "keywords": [
       "JOHNSON MATTHEY 10 OZ SILVER BAR",
       "JOHNSON MATTHEY",
-      "999 FINE SILVER",
-      "999+",
-      "JOHNSON MATTHEY",
       "JM ASSAY",
       "JM BAR"
     ],
     "secondary_keywords": [
       "VINTAGE BAR",
-      "HALLMARK"
+      "HALLMARK",
+      "999 FINE SILVER",
+      "999+"
     ],
     "extra_specs": {
       "refiner": "Johnson Matthey",
@@ -1934,15 +1939,14 @@
     "keywords": [
       "JOHNSON MATTHEY 100 OZ SILVER BAR",
       "JOHNSON MATTHEY",
-      "999 FINE SILVER",
-      "999+",
-      "JOHNSON MATTHEY",
       "JM ASSAY",
       "JM BAR"
     ],
     "secondary_keywords": [
       "VINTAGE BAR",
-      "HALLMARK"
+      "HALLMARK",
+      "999 FINE SILVER",
+      "999+"
     ],
     "extra_specs": {
       "refiner": "Johnson Matthey",
@@ -1992,14 +1996,14 @@
     "keywords": [
       "JOHNSON MATTHEY PROSPECTOR 1 OZ SILVER ROUND",
       "JOHNSON MATTHEY",
-      "999 FINE SILVER",
-      "999+",
-      "PROSPECTOR",
       "JM ROUND"
     ],
     "secondary_keywords": [
       "VINTAGE BAR",
-      "HALLMARK"
+      "HALLMARK",
+      "999 FINE SILVER",
+      "999+",
+      "PROSPECTOR"
     ],
     "extra_specs": {
       "refiner": "Johnson Matthey",

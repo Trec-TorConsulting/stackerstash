@@ -1,0 +1,419 @@
+[
+  {
+    "ref_key": "us_2026_semiquincentennial_half_dollar",
+    "item_kind": "COIN",
+    "title": "2026 Semiquincentennial Half Dollar",
+    "country": "United States",
+    "series": "Semiquincentennial Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 2026,
+    "year_end": 2026,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": ["", "P", "D", "S"],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "KNOWLEDGE IS THE ONLY GUARDIAN OF TRUE LIBERTY",
+      "GUARDIAN OF TRUE LIBERTY",
+      "SEMIQUINCENTENNIAL HALF DOLLAR",
+      "2026 HALF DOLLAR"
+    ],
+    "secondary_keywords": [
+      "HALF DOLLAR",
+      "1776 2026",
+      "E PLURIBUS UNUM"
+    ],
+    "extra_specs": {
+      "design_theme": "Semiquincentennial (1776-2026) — Passing the Torch",
+      "mintage_note": "2026 circulating & collector Semiquincentennial Half Dollar release (also struck in S 99.9% Silver Proof sets)."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "11.340000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "11.3400",
+    "diameter_mm": "30.61",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "Copper-Nickel Clad (91.67% Cu, 8.33% Ni)"
+  },
+  {
+    "ref_key": "us_2026_native_american_dollar_oneida",
+    "item_kind": "COIN",
+    "title": "2026 Native American $1 Coin (Oneida Allies)",
+    "country": "United States",
+    "series": "Native American $1 Coin",
+    "denomination": "$1",
+    "year_start": 2026,
+    "year_end": 2026,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": ["", "P", "D", "S"],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "ONEIDA ALLIES",
+      "2026 NATIVE AMERICAN $1",
+      "2026 NATIVE AMERICAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "VALLEY FORGE",
+      "POLLY COOPER",
+      "CHIEF SHENANDOAH",
+      "UNITED STATES OF AMERICA"
+    ],
+    "extra_specs": {
+      "reverse_theme": "Oneida Allies at Valley Forge",
+      "edge_lettering": "E PLURIBUS UNUM, year, and mint mark incused on edge"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "8.100000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.49",
+    "thickness_mm": "2.00",
+    "edge_type": "Lettered",
+    "composition": "Manganese-Brass Clad Copper (88.5% Cu, 6% Zn, 3.5% Mn, 2% Ni)"
+  },
+  {
+    "ref_key": "us_2026_ase_liberty_bell_privy",
+    "item_kind": "BULLION",
+    "title": "2026 American Silver Eagle (250th Anniversary Liberty Bell Privy)",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 2026,
+    "year_end": 2026,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": ["", "W", "S", "P"],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2026 LIBERTY BELL PRIVY",
+      "250TH ANNIVERSARY PRIVY SILVER EAGLE",
+      "2026 SILVER EAGLE PRIVY"
+    ],
+    "secondary_keywords": [
+      "AMERICAN SILVER EAGLE",
+      "LIBERTY BELL PRIVY",
+      "1 OZ FINE SILVER"
+    ],
+    "extra_specs": {
+      "privy_mark": "250th Anniversary Liberty Bell Privy",
+      "varieties": ["250th Anniversary Liberty Bell Privy"]
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_2024_ase_star_privy",
+    "item_kind": "BULLION",
+    "title": "2024 American Silver Eagle (Star Privy)",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 2024,
+    "year_end": 2024,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": ["", "P"],
+    "mintage": 500000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2024 STAR PRIVY SILVER EAGLE",
+      "2024 ASE STAR PRIVY",
+      "EIGHT POINTED STAR PRIVY"
+    ],
+    "secondary_keywords": [
+      "AMERICAN SILVER EAGLE",
+      "STAR PRIVY",
+      "EIGHTH ARMY"
+    ],
+    "extra_specs": {
+      "privy_mark": "Star Privy",
+      "varieties": ["Eight-Pointed Star Privy"]
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_2025_ase_eagle_privy",
+    "item_kind": "BULLION",
+    "title": "2025 American Silver Eagle (Eagle Privy)",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 2025,
+    "year_end": 2025,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": ["", "P"],
+    "mintage": 500000,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2025 EAGLE PRIVY SILVER EAGLE",
+      "2025 ASE EAGLE PRIVY"
+    ],
+    "secondary_keywords": [
+      "AMERICAN SILVER EAGLE",
+      "EAGLE PRIVY",
+      "1 OZ FINE SILVER"
+    ],
+    "extra_specs": {
+      "privy_mark": "Eagle Privy",
+      "varieties": ["Eagle Privy"]
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_2020_w_ase_v75_privy",
+    "item_kind": "BULLION",
+    "title": "2020-W American Silver Eagle (V75 Privy)",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 2020,
+    "year_end": 2020,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": ["W"],
+    "mintage": 75000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "2020 V75 SILVER EAGLE",
+      "2020-W V75 PRIVY",
+      "V75 PRIVY SILVER EAGLE"
+    ],
+    "secondary_keywords": [
+      "AMERICAN SILVER EAGLE",
+      "PROOF",
+      "WWII 75TH ANNIVERSARY"
+    ],
+    "extra_specs": {
+      "privy_mark": "V75 WWII 75th Anniversary Privy",
+      "varieties": ["V75 Privy Proof"]
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_2021_morgan_o_privy",
+    "item_kind": "COIN",
+    "title": "2021 Morgan Silver Dollar (O Privy)",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 2021,
+    "year_end": 2021,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": ["", "O"],
+    "mintage": 175000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2021 MORGAN O PRIVY",
+      "2021-O MORGAN DOLLAR PRIVY"
+    ],
+    "secondary_keywords": [
+      "MORGAN DOLLAR",
+      "O PRIVY",
+      "ONE DOLLAR"
+    ],
+    "extra_specs": {
+      "privy_mark": "New Orleans 'O' Privy",
+      "varieties": ["2021 O Privy Mark"]
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "0.858000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.858000",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver (2021 Anniversary)"
+  },
+  {
+    "ref_key": "us_2021_morgan_cc_privy",
+    "item_kind": "COIN",
+    "title": "2021 Morgan Silver Dollar (CC Privy)",
+    "country": "United States",
+    "series": "Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 2021,
+    "year_end": 2021,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": ["", "CC"],
+    "mintage": 175000,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2021 MORGAN CC PRIVY",
+      "2021-CC MORGAN DOLLAR PRIVY"
+    ],
+    "secondary_keywords": [
+      "MORGAN DOLLAR",
+      "CC PRIVY",
+      "CARSON CITY"
+    ],
+    "extra_specs": {
+      "privy_mark": "Carson City 'CC' Privy",
+      "varieties": ["2021 CC Privy Mark"]
+    },
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "0.858000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.858000",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver (2021 Anniversary)"
+  },
+  {
+    "ref_key": "us_2007_presidential_missing_edge_lettering",
+    "item_kind": "VARIETY",
+    "title": "2007-P Presidential $1 Coin (Missing Edge Lettering)",
+    "country": "United States",
+    "series": "Presidential $1 Coin",
+    "denomination": "$1",
+    "year_start": 2007,
+    "year_end": 2007,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": ["P", ""],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {"FS": "FS-401"},
+    "keywords": [
+      "MISSING EDGE LETTERING PRESIDENTIAL",
+      "GODLESS DOLLAR 2007"
+    ],
+    "secondary_keywords": [
+      "MISSING EDGE LETTERING",
+      "VARIETY",
+      "ERROR"
+    ],
+    "extra_specs": {
+      "error_type": "missing_edge_lettering",
+      "varieties": ["Missing Edge Lettering"]
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "8.100000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.49",
+    "thickness_mm": "2.00",
+    "edge_type": "Plain (Error)",
+    "composition": "Manganese-Brass Clad Copper"
+  },
+  {
+    "ref_key": "us_2000_p_sacagawea_wounded_eagle",
+    "item_kind": "VARIETY",
+    "title": "2000-P Sacagawea $1 Coin (Wounded Eagle)",
+    "country": "United States",
+    "series": "Sacagawea Dollar",
+    "denomination": "$1",
+    "year_start": 2000,
+    "year_end": 2000,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": ["P", ""],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {"FS": "FS-901"},
+    "keywords": [
+      "2000-P WOUNDED EAGLE",
+      "SACAGAWEA WOUNDED EAGLE"
+    ],
+    "secondary_keywords": [
+      "WOUNDED EAGLE",
+      "FS-901",
+      "VARIETY"
+    ],
+    "extra_specs": {
+      "error_type": "die_gouge_variety",
+      "varieties": ["Wounded Eagle FS-901"]
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "8.100000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.1000",
+    "diameter_mm": "26.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Plain",
+    "composition": "Manganese-Brass Clad Copper"
+  }
+]

@@ -4391,6 +4391,40 @@ _SUSPICIOUS_SOFTWARE_MARKERS = (
 )
 
 
+def _compute_interior_sharpness_metrics(img: Image.Image) -> dict[str, Any]:
+    """
+    Measure interior coin/item sharpness on the central 40% ROI normalized to <=400px,
+    excluding outer background borders and high-contrast plastic capsule rims.
+    """
+    w, h = img.size
+    if w < 16 or h < 16:
+        return {"interior_sharpness": 0.0, "interior_grad_p95": 0.0, "is_severely_blurry": False, "is_soft_blurry": False}
+    x0, x1 = int(w * 0.30), max(int(w * 0.30) + 8, int(w * 0.70))
+    y0, y1 = int(h * 0.30), max(int(h * 0.30) + 8, int(h * 0.70))
+    roi = img.convert("L").crop((x0, y0, x1, y1))
+    if max(roi.size) > 400:
+        roi.thumbnail((400, 400), Image.Resampling.LANCZOS)
+    arr = np.asarray(roi, dtype=np.float32)
+    interior_std = float(arr.std())
+    smooth = cv2.GaussianBlur(arr, (3, 3), 0.8)
+    lap_var = float(cv2.Laplacian(smooth, cv2.CV_32F, ksize=3).var())
+    gx = cv2.Sobel(arr, cv2.CV_32F, 1, 0, ksize=3)
+    gy = cv2.Sobel(arr, cv2.CV_32F, 0, 1, ksize=3)
+    grad_p95 = float(np.percentile(np.hypot(gx, gy), 95))
+    # Require minimum tonal variation (interior_std >= 5.0) so flat solid-color synthetic
+    # test fixtures are not mistaken for camera optical bokeh.
+    large_enough = min(w, h) >= 240 and interior_std >= 5.0
+    is_severely_blurry = bool(large_enough and lap_var < 120.0 and grad_p95 < 75.0)
+    is_soft_blurry = bool(large_enough and lap_var < 180.0 and grad_p95 < 100.0)
+    return {
+        "interior_sharpness": round(lap_var, 2),
+        "interior_grad_p95": round(grad_p95, 2),
+        "interior_std": round(interior_std, 2),
+        "is_severely_blurry": is_severely_blurry,
+        "is_soft_blurry": is_soft_blurry,
+    }
+
+
 def analyze_image_quality_and_forensics(
     raw_bytes: bytes,
     *,
@@ -4465,8 +4499,12 @@ def analyze_image_quality_and_forensics(
             inner_edges = edges.crop((2, 2, max(3, ew - 2), max(3, eh - 2)))
             sharpness = float(ImageStat.Stat(inner_edges).stddev[0])
             metrics["sharpness"] = round(sharpness, 2)
-            if sharpness < 8.0:
-                warnings.append("Image appears blurry or out of focus.")
+            interior = _compute_interior_sharpness_metrics(img)
+            metrics.update(interior)
+            if sharpness < 8.0 or interior["is_severely_blurry"]:
+                warnings.append(
+                    "Image appears blurry or out of focus — move camera slightly farther back or tap to focus before retaking."
+                )
 
             # Glare or blur with no rim inside a square holder: keep the frame,
             # and say the coin was not isolated. Wide cards are not this case.

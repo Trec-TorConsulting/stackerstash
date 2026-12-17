@@ -979,6 +979,13 @@ export function evaluateFrameMetrics(
     ? Math.min(height - 2, Math.ceil((subjectBox.y + subjectBox.height) * height))
     : Math.ceil(height * 0.675);
 
+  const innerW = Math.max(1, innerX1 - innerX0);
+  const innerH = Math.max(1, innerY1 - innerY0);
+  const coreX0 = innerX0 + Math.floor(innerW * 0.28);
+  const coreX1 = innerX1 - Math.floor(innerW * 0.28);
+  const coreY0 = innerY0 + Math.floor(innerH * 0.28);
+  const coreY1 = innerY1 - Math.floor(innerH * 0.28);
+
   const outerX0 = Math.floor(width * 0.1);
   const outerX1 = Math.ceil(width * 0.9);
   const outerY0 = Math.floor(height * 0.1);
@@ -988,6 +995,8 @@ export function evaluateFrameMetrics(
   let edgeCount = 0;
   let innerEdgeSum = 0;
   let innerCount = 0;
+  let coreEdgeSum = 0;
+  let coreCount = 0;
   let innerLumaSum = 0;
   let ringEdgeSum = 0;
   let ringCount = 0;
@@ -1009,6 +1018,10 @@ export function evaluateFrameMetrics(
         innerEdgeSum += g;
         innerLumaSum += luma[p];
         innerCount++;
+        if (col >= coreX0 && col <= coreX1 && row >= coreY0 && row <= coreY1) {
+          coreEdgeSum += g;
+          coreCount++;
+        }
       } else if (col >= outerX0 && col <= outerX1 && row >= outerY0 && row <= outerY1) {
         ringEdgeSum += g;
         ringCount++;
@@ -1018,6 +1031,7 @@ export function evaluateFrameMetrics(
 
   const meanEdge = edgeCount > 0 ? edgeSum / edgeCount : 0;
   const innerEdge = innerCount > 0 ? innerEdgeSum / innerCount : 0;
+  const coreEdge = coreCount > 0 ? coreEdgeSum / coreCount : innerEdge;
   const innerLuma = innerCount > 0 ? innerLumaSum / innerCount : meanLuma;
   const { glareRatio, hotspotFraction, hasGlare } = computeGlareHotspot(
     luma,
@@ -1040,8 +1054,14 @@ export function evaluateFrameMetrics(
       : false;
   const isSteady = prevLuma !== null && meanFrameDiff < 22 && !boxMoved;
 
-  // Weight sharpness toward the subject inside the reticle
-  const effectiveEdge = Math.max(meanEdge, innerEdge * 0.75);
+  // Never let textured background desks (meanEdge) or outer capsule rims hide
+  // a blurry coin interior: use the inset core when a subject box is present.
+  const effectiveEdge =
+    subjectBox && coreCount >= 16
+      ? Math.min(innerEdge, coreEdge * 1.35)
+      : subjectBox && innerCount > 0
+        ? innerEdge
+        : Math.max(meanEdge, innerEdge * 0.75);
 
   let quality: FrameQuality;
   if (hasGlare) {
@@ -1063,7 +1083,7 @@ export function evaluateFrameMetrics(
   } else if (framingState === 'off_center') {
     quality = { label: 'Center item inside viewfinder', tone: 'warn', isGood: false };
   } else if (effectiveEdge < 4.5) {
-    quality = { label: 'Focus closer for sharper detail', tone: 'warn', isGood: false };
+    quality = { label: 'Focus slightly farther back for sharper detail', tone: 'warn', isGood: false };
   } else {
     quality = {
       label: isSteady ? 'Locked & sharp — ready' : 'Ready to capture',

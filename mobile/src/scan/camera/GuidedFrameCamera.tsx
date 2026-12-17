@@ -13,8 +13,8 @@ import { analyzeDownsampledLuma, yuvToRgba } from '../assist/liveFrameAnalysis';
 import { publishLiveFrame } from '../assist/liveFrameBridge';
 import { orientAnalysisGrid } from './orientAnalysisGrid';
 
-const ANALYSIS_W = 96;
-const ANALYSIS_H = 72;
+const ANALYSIS_W = 160;
+const ANALYSIS_H = 120;
 
 export type GuidedCameraHandle = {
   takePictureAsync: () => Promise<{ uri: string; width?: number; height?: number } | undefined>;
@@ -77,7 +77,11 @@ function downsampleInterleavedChroma(
  */
 export const GuidedFrameCamera = forwardRef<GuidedCameraHandle, GuidedFrameCameraProps>(
   function GuidedFrameCamera({ active, torch, zoom, flashMode = 'off' }, ref) {
-    const backDevice = useCameraDevice('back');
+    const multiBackDevice = useCameraDevice('back', {
+      physicalDevices: ['ultra-wide-angle', 'wide-angle', 'telephoto'],
+    });
+    const fallbackBackDevice = useCameraDevice('back');
+    const backDevice = multiBackDevice ?? fallbackBackDevice;
     const frontDevice = useCameraDevice('front');
     const device = backDevice ?? frontDevice;
     const cameraRef = useRef<CameraRef>(null);
@@ -89,9 +93,8 @@ export const GuidedFrameCamera = forwardRef<GuidedCameraHandle, GuidedFrameCamer
     const photoOutput = usePhotoOutput({
       targetResolution: CommonResolutions.UHD_4_3,
       quality: 0.95,
-      // 'quality' waits until the lens and exposure fully settle. After a flip
-      // that wait is the long pause between a green lock and the shutter.
-      qualityPrioritization: 'balanced',
+      // Wait for lens AF & exposure to settle cleanly before shutter fires.
+      qualityPrioritization: 'quality',
     });
     useEffect(() => {
       void photoOutput.prepareSettings([{ flashMode }]).catch(() => undefined);

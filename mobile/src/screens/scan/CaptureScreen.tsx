@@ -423,11 +423,9 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
       let rawPhotoUri: string | null = null;
       if (cameraRef.current) {
         const point = focusPointRef.current;
-        // Reverse already had continuous AF while the guide turned green.
-        // A fresh locked-focus pass waits for the lens to settle and is the
-        // long gap after the green lock. The front still locks focus; that
-        // pass is quick once the shot is already steady.
-        if (point && stepRef.current !== 'reverse') {
+        // Lock focus/exposure on both obverse and reverse shots before firing shutter
+        // so flipping the coin does not snap before AF settles.
+        if (point) {
           await withTimeout(
             cameraRef.current.focusToNormalized(point.x, point.y, 'lock').catch(() => undefined),
             FOCUS_BEFORE_SHUTTER_MS,

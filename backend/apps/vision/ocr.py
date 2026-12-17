@@ -170,9 +170,11 @@ def parse_ocr_numismatic_hints(
         grading_service = "PCGS"
     elif "PMG" in upper:
         grading_service = "PMG"
-    elif "NGC" in upper:
+    elif "NGC" in upper or "NUMISMATIC GUARANTY" in upper:
         grading_service = "NGC"
-    elif "CACG" in upper:
+    elif "CACG" in upper or re.search(
+        r"\bCAC\s*(?:MS|PR|PF|AU|XF|EF|VF|VG|F|G|AG|GENUINE)\b", upper
+    ):
         grading_service = "CACG"
     elif "ANACS" in upper:
         grading_service = "ANACS"
@@ -207,7 +209,7 @@ def parse_ocr_numismatic_hints(
                 grade = svc_grade_match.group(1)
     elif grading_service != "NONE":
         grade_match = re.search(
-            r"\b((?:MS|PR|PF|AU|XF|EF|VF|VG|F|G|AG|FR|PO)\s*-?\s*\d{1,2}(?:\s*(?:UC|UCAM|DCAM|CAM|PL|DMPL|EPQ|PPQ|\+|★))?)\b",
+            r"\b(?:CAC\s*)?((?:MS|PR|PF|AU|XF|EF|VF|VG|F|G|AG|FR|PO)\s*-?\s*\d{1,2}(?:\s*(?:UC|UCAM|DCAM|CAM|PL|DMPL|EPQ|PPQ|\+|★))?)\b",
             upper,
         )
         if grade_match:
@@ -216,6 +218,17 @@ def parse_ocr_numismatic_hints(
             note_grade = re.search(r"\b([1-7]\d\s*(?:EPQ|PPQ))\b", upper)
             if note_grade:
                 grade = re.sub(r"\s+", " ", note_grade.group(1)).strip()
+            elif "BRILLIANT UNCIRCULATED" in upper:
+                grade = "BU"
+            elif re.search(r"\bGENUINE\b", upper):
+                grade = "Genuine"
+    else:
+        sheldon_match = re.search(
+            r"\b((?:MS|PR|PF)\s*-?\s*\d{2}(?:\s*(?:UC|UCAM|DCAM|CAM|PL|DMPL|\+|★))?)\b",
+            upper,
+        )
+        if sheldon_match:
+            grade = re.sub(r"\s+", " ", sheldon_match.group(1)).strip()
 
     # 3. Cert number. PCGS labels print spec/cert (5875.64/53646429); store the cert only.
     cert_number = (barcode_hint or "").strip()
@@ -278,17 +291,27 @@ def parse_ocr_numismatic_hints(
         if dual:
             year = dual.group(2)
         else:
-            year_matches = re.findall(r"\b(1[7-9]\d{2}|20[0-3]\d)\b", upper)
+            year_matches = re.findall(r"(?<![0-9])(1[7-9]\d{2}|20[0-3]\d)(?![0-9])", upper)
             if year_matches:
                 # Prefer the latest modern year when both founding + issue years appear
                 modern = [y for y in year_matches if y.startswith("20")]
                 year = max(modern) if modern else year_matches[0]
+
+    mint_mark = ""
+    mm_match = (
+        re.search(r"(?<![0-9])(?:18|19|20)\d{2}\s*-\s*([PDSCOW])(?![A-Z0-9])", upper)
+        or re.search(r"(?<![0-9])(?:18|19|20)\d{2}\s*([PDSCOW])(?=$|[^A-Z0-9]|S1\b|AUSTR)", upper)
+    )
+    if mm_match:
+        mint_mark = mm_match.group(1)
 
     # 6. Denomination
     denomination = ""
     dollar_match = re.search(r"\$\s?(100|50|20|10|5|2|1)\b", upper)
     if dollar_match:
         denomination = f"${dollar_match.group(1)}"
+    elif re.search(r"(?:18|19|20)\d{2}[PDSCOW]?S1(?![A-Z0-9])|(?<![A-Z0-9])S1(?![A-Z0-9])", upper):
+        denomination = "$1"
     else:
         for pat, label in _WORD_DENOM_MAP:
             if pat.search(text):
@@ -334,10 +357,20 @@ def parse_ocr_numismatic_hints(
 
     # 8. Country & series hints
     country = ""
-    if any(kw in upper for kw in ("UNITED STATES", "E PLURIBUS UNUM", "FEDERAL RESERVE", "LIBERTY", "IN GOD WE TRUST")):
-        country = "United States"
-    elif "CANADA" in upper or "MAPLE LEAF" in upper:
+    if any(kw in upper for kw in ("AUSTRALIA", "AUSTRALLA", "PERTH MINT")):
+        country = "Australia"
+    elif any(kw in upper for kw in ("MEXICO", "MEXICOPESO", "MEXICAN")):
+        country = "Mexico"
+    elif "CANADA" in upper or "CANADIAN" in upper or "MAPLE LEAF" in upper:
         country = "Canada"
+    elif any(kw in upper for kw in ("UNITED KINGDOM", "GREAT BRITAIN", "BRITANNIA", "THE ROYAL MINT")):
+        country = "United Kingdom"
+    elif any(kw in upper for kw in ("SOUTH AFRICA", "KRUGERRAND")):
+        country = "South Africa"
+    elif any(kw in upper for kw in ("AUSTRIA", "AUSTRIAN", "PHILHARMONIC")):
+        country = "Austria"
+    elif any(kw in upper for kw in ("UNITED STATES", "E PLURIBUS UNUM", "FEDERAL RESERVE", "LIBERTY", "IN GOD WE TRUST")):
+        country = "United States"
 
     series = ""
     for kw, label in (
@@ -521,6 +554,12 @@ def parse_ocr_numismatic_hints(
         title_parts.append(f"({svc_label} {grade})".strip())
 
     title = title_force or " ".join(p for p in title_parts if p).strip()
+    looks_like_slab = bool(
+        grading_service != "NONE"
+        or grade
+        or re.search(r"\b\d{7,10}-\d{3}\b|\b\d{14,22}\b", upper)
+        or any(tok in upper for tok in ("NUMISMATIC GUARANTY", "CAC", "NGC", "PCGS", "ANACS", "ICG", "PMG"))
+    )
     has_usable_hints = bool(
         title or cert_number or serial_number or year or denomination or grading_service != "NONE" or metal_type != "NONE" or is_card
     )
@@ -530,6 +569,7 @@ def parse_ocr_numismatic_hints(
         "title": title,
         "country": country,
         "year": year,
+        "mint_mark": mint_mark,
         "mint_or_refiner": "Geiger Edelmetalle" if "GEIGER" in upper else "",
         "denomination": denomination,
         "series": series,
@@ -548,6 +588,7 @@ def parse_ocr_numismatic_hints(
         "estimated_value_usd": 0,
         "ai_confidence": 0.45 if has_usable_hints else 0.0,
         "notes": f"Extracted via local OCR: {text[:240]}" if text else "",
+        "looks_like_slab": looks_like_slab,
         "has_usable_hints": has_usable_hints,
     }
 

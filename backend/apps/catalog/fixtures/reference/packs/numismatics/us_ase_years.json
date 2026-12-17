@@ -2015,5 +2015,52 @@
     "thickness_mm": "2.98",
     "edge_type": "Reeded",
     "composition": "99.9% Silver"
+  },
+  {
+    "ref_key": "us_ase_2026",
+    "item_kind": "BULLION",
+    "title": "2026 American Silver Eagle",
+    "country": "United States",
+    "series": "American Silver Eagle",
+    "denomination": "$1",
+    "year_start": 2026,
+    "year_end": 2026,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W",
+      "S",
+      "P"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2026 SILVER EAGLE",
+      "2026 AMERICAN SILVER EAGLE",
+      "2026 ASE"
+    ],
+    "secondary_keywords": [
+      "AMERICAN SILVER EAGLE",
+      "1 OZ FINE SILVER"
+    ],
+    "extra_specs": {
+      "design_type": "Type 2",
+      "reverse": "Emily Damstra eagle landing",
+      "provisional": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "40.60",
+    "thickness_mm": "2.98",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver"
   }
 ]

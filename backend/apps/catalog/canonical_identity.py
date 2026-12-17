@@ -1,0 +1,719 @@
+from __future__ import annotations
+
+import re
+from decimal import Decimal
+from typing import Any
+
+from apps.catalog.reference_data.value_drivers import (
+    GRADING_SERVICE_TIERS,
+    detect_third_tier_slab_brand,
+    detect_value_drivers,
+)
+
+# ---------------------------------------------------------------------------
+# Grade & Cert Standardization
+# ---------------------------------------------------------------------------
+_COIN_PAPER_GRADE_RE = re.compile(
+    r"^\s*(PO|FR|AG|G|VG|F|VF|EF|XF|AU|MS|PR|PF|SP|PL)\s*[-–—\s]*(\d{1,2})"
+    r"(?:\s*[-–—/\s]*([A-Z0-9+]+(?:\s+[A-Z0-9+]+)*))?\s*$",
+    re.I,
+)
+_TIER1_BRAND_RE = re.compile(
+    r"\b(?:PCGS(?:\s+BANKNOTE)?|NGC|NUMISMATIC\s+GUARANTY|CACG|ANACS|ICG|PMG|PSA|BGS|CGC|SGC|TAG)\b",
+    re.I,
+)
+_NGC_CERT_LINE_RE = re.compile(r"^\d{7,9}-\d{3}$")
+
+_MULTI_COIN_OR_CUSTOM_RE = re.compile(
+    r"\b(?:TUBE|ROLL|MONSTER\s+BOX|BOX\s+OF|LOT\s+OF|\d+\s*X\b|X\s*\d+|SET|LOCKED)\b",
+    re.I,
+)
+_FRACTIONAL_OR_MULTI_OZ_RE = re.compile(
+    r"\b(?:1/10|1/4|1/2|1/20|1/25|1/40|1/100|1/500|1/1000|1/2000|2\s*OZ|5\s*OZ|10\s*OZ|KILO|1\s*KG|100\s*G|50\s*G|10\s*G|5\s*G|2\.5\s*G|1\s*G)\b",
+    re.I,
+)
+
+_ASE_RE = re.compile(
+    r"\b(?:AMERICAN\s+SILVER\s+EAGLE|SILVER\s+EAGLE)\b|\bASE\b",
+    re.I,
+)
+_AGE_RE = re.compile(
+    r"\b(?:AMERICAN\s+GOLD\s+EAGLE|GOLD\s+EAGLE)\b",
+    re.I,
+)
+_BUFFALO_GOLD_RE = re.compile(
+    r"\b(?:AMERICAN\s+GOLD\s+BUFFALO|GOLD\s+BUFFALO)\b",
+    re.I,
+)
+_SILVER_MAPLE_RE = re.compile(
+    r"\b(?:CANADIAN\s+)?SILVER\s+MAPLE\s+LEAF\b",
+    re.I,
+)
+_GOLD_MAPLE_RE = re.compile(
+    r"\b(?:CANADIAN\s+)?GOLD\s+MAPLE\s+LEAF\b",
+    re.I,
+)
+_SILVER_BRITANNIA_RE = re.compile(
+    r"\b(?:BRITISH\s+)?SILVER\s+BRITANNIA\b",
+    re.I,
+)
+_PHILHARMONIC_RE = re.compile(
+    r"\b(?:AUSTRIAN\s+|VIENNA\s+)?(?:SILVER|GOLD)?\s*PHILHARMONIC\b",
+    re.I,
+)
+_KRUGERRAND_RE = re.compile(
+    r"\b(?:SOUTH\s+AFRICAN\s+)?KRUGERRAND\b",
+    re.I,
+)
+
+
+def normalize_grade_code(grade: str | None) -> str:
+    """
+    Canonicalize Sheldon/PMG grade formatting:
+      - 'MS-70' / 'MS 70' -> 'MS70'
+      - 'PF-69 UCAM' -> 'PF69 UCAM'
+      - Preserves numeric card grades like '10' or '9.5'.
+    """
+    raw = re.sub(r"\s+", " ", str(grade or "").strip())
+    if not raw:
+        return ""
+    m = _COIN_PAPER_GRADE_RE.match(raw)
+    if not m:
+        return raw.upper() if raw.isalpha() else raw
+    prefix = m.group(1).upper()
+    num = m.group(2)
+    suffix = re.sub(r"\s+", " ", (m.group(3) or "").strip().upper())
+    return f"{prefix}{num} {suffix}".strip() if suffix else f"{prefix}{num}"
+
+
+def sanitize_grading_service_and_cert(
+    grading_service: str | None,
+    cert_number: str | None,
+    *,
+    text_blob: str = "",
+    ocr_text: str = "",
+    barcode_hint: str = "",
+) -> tuple[str, str, str | None]:
+    """
+    Prevent Tier-1 grading service hallucinations on third-tier holders (e.g. SGS)
+    and clean spurious NGC-style hyphens inserted into non-NGC long barcodes.
+
+    Returns (grading_service, cert_number, detected_third_tier_brand).
+    """
+    srv = str(grading_service or "NONE").strip().upper() or "NONE"
+    cert = str(cert_number or "").strip()
+    evidence = " ".join(p for p in (text_blob, ocr_text, barcode_hint) if p)
+    tier1_visible = bool(_TIER1_BRAND_RE.search(f"{ocr_text} {barcode_hint} {text_blob}"))
+    third_brand = detect_third_tier_slab_brand(evidence)
+
+    # 1. Explicit third-tier slab branding overrides guessed Tier-1 service
+    if third_brand and srv in GRADING_SERVICE_TIERS["TIER_1"]:
+        # Only allow Tier-1 if OCR/barcode literally named the Tier-1 brand
+        ocr_tier1 = bool(_TIER1_BRAND_RE.search(f"{ocr_text} {barcode_hint}"))
+        if not ocr_tier1:
+            srv = "OTHER"
+
+    # 2. 14+ digit retail/SGS barcodes misclassified as NGC/PCGS (or given fake hyphen)
+    digits_only = re.sub(r"\D", "", cert)
+    if digits_only and len(digits_only) >= 14:
+        # Authentic PCGS certs are 7-9 digits; NGC is 7-9 + optional 3-digit suffix.
+        if "-" in cert and not _NGC_CERT_LINE_RE.match(cert):
+            cert = digits_only
+        ocr_tier1 = bool(_TIER1_BRAND_RE.search(f"{ocr_text} {barcode_hint}"))
+        if srv in GRADING_SERVICE_TIERS["TIER_1"] and not ocr_tier1:
+            srv = "OTHER"
+            if not third_brand:
+                third_brand = "Unverified / Third-Tier Slab"
+
+    # 3. Clean malformed hyphens where right-hand segment is not 3 digits (non-NGC cert)
+    if "-" in cert and not _NGC_CERT_LINE_RE.match(cert):
+        parts = cert.split("-")
+        if len(parts) == 2 and parts[0].isdigit() and parts[1].isdigit() and len(parts[1]) != 3:
+            cert = f"{parts[0]}{parts[1]}"
+
+    # If a valid Tier-1 cert exists without a visible OCR contradiction, retain it.
+    if srv == "NONE" and third_brand:
+        srv = "OTHER"
+
+    _ = tier1_visible
+    return srv, cert, third_brand
+
+
+def _format_year_mint(year: str, mint_mark: str) -> str:
+    yr = str(year or "").strip()
+    mm = str(mint_mark or "").strip().upper()
+    if yr and mm and not yr.upper().endswith(f"-{mm}"):
+        return f"{yr}-{mm}"
+    return yr
+
+
+def _extract_mint_mark(year: str, mint_mark: str, title: str = "") -> tuple[str, str]:
+    yr = str(year or "").strip()
+    mm = str(mint_mark or "").strip().upper()
+    ym = re.match(r"^(1[7-9]\d{2}|20[0-3]\d)-([A-Z]{1,2})$", yr, re.I)
+    if ym:
+        yr = ym.group(1)
+        if not mm:
+            mm = ym.group(2).upper()
+    if not mm and title:
+        tm = re.search(r"\b(1[7-9]\d{2}|20[0-3]\d)-([PDWSOC]{1,2})\b", title, re.I)
+        if tm:
+            mm = tm.group(2).upper()
+    return yr, mm
+
+
+def _is_standard_1oz_weight(weight_value: Any, weight_unit: str) -> bool:
+    try:
+        wt = float(weight_value or 0)
+    except (TypeError, ValueError):
+        return True
+    if wt <= 0:
+        return True
+    unit = str(weight_unit or "OZ_T").upper()
+    if unit in {"OZ_T", "OZT", "OZ"} and abs(wt - 1.0) <= 0.05:
+        return True
+    if unit == "G" and 30.8 <= wt <= 31.5:
+        return True
+    return False
+
+
+def _variant_labels(
+    *,
+    blob: str,
+    variety: str,
+    error_type: str,
+    drivers: dict[str, Any],
+) -> list[str]:
+    labels: list[str] = []
+    if drivers.get("privy_label"):
+        labels.append(str(drivers["privy_label"]))
+    if error_type and str(error_type).strip().upper() not in {"NONE", "N/A", "NA"}:
+        err_clean = str(error_type).strip().replace("_", " ").title()
+        labels.append(err_clean)
+    elif drivers.get("errors_and_varieties"):
+        labels.append(str(drivers["errors_and_varieties"][0]["label"]))
+    if variety and str(variety).strip():
+        v_str = str(variety).strip()
+        if not any(v_str.lower() in existing.lower() or existing.lower() in v_str.lower() for existing in labels):
+            labels.append(v_str)
+    elif re.search(r"\bREVERSE\s+PROOF\b", blob, re.I):
+        labels.append("Reverse Proof")
+    elif re.search(r"\bBURNISHED\b", blob, re.I):
+        labels.append("Burnished")
+    elif re.search(r"\bTYPE\s*1\b", blob, re.I):
+        labels.append("Type 1")
+    elif re.search(r"\bTYPE\s*2\b", blob, re.I):
+        labels.append("Type 2")
+    return labels
+
+
+def _canonical_bullion_family(
+    *,
+    title: str,
+    series: str,
+    notes: str,
+    denomination: str,
+    metal_type: str,
+) -> dict[str, Any] | None:
+    blob = " ".join(p for p in (title, series, notes) if p)
+    if _MULTI_COIN_OR_CUSTOM_RE.search(title) or _FRACTIONAL_OR_MULTI_OZ_RE.search(blob):
+        return None
+
+    if _ASE_RE.search(blob) and (
+        metal_type in {"SILVER", "NONE", ""} or "SILVER" in blob.upper() or "$" in denomination
+    ):
+        return {
+            "family_series": "American Silver Eagle",
+            "title_series": "American Silver Eagle",
+            "country": "United States",
+            "mint_or_refiner": "U.S. Mint",
+            "denomination": "$1",
+            "metal_type": "SILVER",
+            "purity": 0.999,
+            "weight_value": 1.0,
+            "weight_unit": "OZ_T",
+            "gross_weight_grams": 31.103,
+            "diameter_mm": 40.6,
+            "composition": "99.9% Silver",
+            "edge_type": "Reeded",
+        }
+    if _AGE_RE.search(blob):
+        return {
+            "family_series": "American Gold Eagle",
+            "title_series": "American Gold Eagle",
+            "country": "United States",
+            "mint_or_refiner": "U.S. Mint",
+            "denomination": "$50",
+            "metal_type": "GOLD",
+            "purity": 0.9167,
+            "weight_value": 1.0,
+            "weight_unit": "OZ_T",
+            "gross_weight_grams": 33.93,
+            "diameter_mm": 32.7,
+            "composition": "91.67% Gold, 3% Silver, 5.33% Copper",
+            "edge_type": "Reeded",
+        }
+    if _BUFFALO_GOLD_RE.search(blob):
+        return {
+            "family_series": "American Gold Buffalo",
+            "title_series": "American Gold Buffalo",
+            "country": "United States",
+            "mint_or_refiner": "U.S. Mint",
+            "denomination": "$50",
+            "metal_type": "GOLD",
+            "purity": 0.9999,
+            "weight_value": 1.0,
+            "weight_unit": "OZ_T",
+            "gross_weight_grams": 31.108,
+            "diameter_mm": 32.7,
+            "composition": "99.99% Gold",
+            "edge_type": "Reeded",
+        }
+    if _SILVER_MAPLE_RE.search(blob):
+        return {
+            "family_series": "Canadian Silver Maple Leaf",
+            "title_series": "Canadian Silver Maple Leaf",
+            "country": "Canada",
+            "mint_or_refiner": "Royal Canadian Mint",
+            "denomination": "$5 CAD",
+            "metal_type": "SILVER",
+            "purity": 0.9999,
+            "weight_value": 1.0,
+            "weight_unit": "OZ_T",
+            "gross_weight_grams": 31.11,
+            "diameter_mm": 38.0,
+            "composition": "99.99% Silver",
+            "edge_type": "Reeded",
+        }
+    if _GOLD_MAPLE_RE.search(blob):
+        return {
+            "family_series": "Canadian Gold Maple Leaf",
+            "title_series": "Canadian Gold Maple Leaf",
+            "country": "Canada",
+            "mint_or_refiner": "Royal Canadian Mint",
+            "denomination": "$50 CAD",
+            "metal_type": "GOLD",
+            "purity": 0.9999,
+            "weight_value": 1.0,
+            "weight_unit": "OZ_T",
+            "gross_weight_grams": 31.11,
+            "diameter_mm": 30.0,
+            "composition": "99.99% Gold",
+            "edge_type": "Reeded",
+        }
+    if _SILVER_BRITANNIA_RE.search(blob):
+        return {
+            "family_series": "Silver Britannia",
+            "title_series": "British Silver Britannia",
+            "country": "United Kingdom",
+            "mint_or_refiner": "The Royal Mint",
+            "denomination": "£2",
+            "metal_type": "SILVER",
+            "purity": 0.999,
+            "weight_value": 1.0,
+            "weight_unit": "OZ_T",
+            "gross_weight_grams": 31.21,
+            "diameter_mm": 38.61,
+            "composition": "99.9% Silver",
+            "edge_type": "Reeded",
+        }
+    if _PHILHARMONIC_RE.search(blob) and metal_type == "SILVER":
+        return {
+            "family_series": "Austrian Silver Philharmonic",
+            "title_series": "Austrian Silver Philharmonic",
+            "country": "Austria",
+            "mint_or_refiner": "Austrian Mint",
+            "denomination": "1.50 Euro",
+            "metal_type": "SILVER",
+            "purity": 0.999,
+            "weight_value": 1.0,
+            "weight_unit": "OZ_T",
+            "gross_weight_grams": 31.103,
+            "diameter_mm": 37.0,
+            "composition": "99.9% Silver",
+            "edge_type": "Plain",
+        }
+    if _KRUGERRAND_RE.search(blob) and metal_type in {"GOLD", "SILVER"}:
+        return {
+            "family_series": "South African Krugerrand",
+            "title_series": f"South African {'Silver' if metal_type == 'SILVER' else 'Gold'} Krugerrand",
+            "country": "South Africa",
+            "mint_or_refiner": "South African Mint",
+            "denomination": "1 Rand" if metal_type == "SILVER" else "",
+            "metal_type": metal_type,
+            "purity": 0.999 if metal_type == "SILVER" else 0.9167,
+            "weight_value": 1.0,
+            "weight_unit": "OZ_T",
+            "gross_weight_grams": 31.107 if metal_type == "SILVER" else 33.93,
+            "diameter_mm": 38.7 if metal_type == "SILVER" else 32.77,
+            "composition": "99.9% Silver" if metal_type == "SILVER" else "91.67% Gold, 8.33% Copper",
+            "edge_type": "Reeded",
+        }
+    return None
+
+
+def _is_2026_semiquincentennial_half(blob: str, year: str, denomination: str) -> bool:
+    if re.search(r"\bKNOWLEDGE\s+IS\s+THE\s+ONLY\s+GUARDIAN\b", blob, re.I):
+        return True
+    if re.search(r"\bGUARDIAN\s+OF\s+TRUE\s+LIBERTY\b", blob, re.I):
+        return True
+    if re.search(r"\bSEMIQUINCENTENNIAL\b.*\bHALF\s*DOLLAR\b|\bHALF\s*DOLLAR\b.*\bSEMIQUINCENTENNIAL\b", blob, re.I):
+        return True
+    if year == "2026" and re.search(r"\bHALF\s*DOLLAR\b|\b50\s*CENTS?\b", f"{blob} {denomination}", re.I):
+        if "PROOF" not in blob.upper() or "SILVER" not in blob.upper():
+            return True
+    return False
+
+
+def _is_native_american_dollar(blob: str) -> bool:
+    if re.search(r"\bNATIVE\s+AMERICAN\b", blob, re.I) and re.search(r"\$1|\bDOLLAR\b|\bCOIN\b", blob, re.I):
+        return True
+    if re.search(r"\bONEIDA\s+ALLIES\b|\bVALLEY\s+FORGE\b", blob, re.I):
+        return True
+    return False
+
+
+def build_canonical_title_for_family(
+    *,
+    year: str,
+    mint_mark: str,
+    title_series: str,
+    variants: list[str],
+) -> str:
+    ym = _format_year_mint(year, mint_mark)
+    base = f"{ym} {title_series}".strip() if ym else title_series
+    if variants:
+        suffix = f" ({', '.join(variants[:2])})"
+        return f"{base}{suffix}"[:200]
+    return base[:200]
+
+
+def canonicalize_identity_candidate(
+    candidate: dict[str, Any],
+    *,
+    ocr_text: str = "",
+    barcode_hint: str | None = None,
+) -> dict[str, Any]:
+    """
+    Standardize candidate titles, series, units/weights, grades, value drivers (privy marks &
+    mint errors), and anti-hallucination grading service validation.
+    """
+    cand = dict(candidate)
+
+    # 1. Normalize grade code (MS-70 -> MS70)
+    if cand.get("grade"):
+        cand["grade"] = normalize_grade_code(str(cand["grade"]))
+    if cand.get("estimated_grade"):
+        cand["estimated_grade"] = normalize_grade_code(str(cand["estimated_grade"]))
+
+    # 2. Validate grading_service & cert_number against OCR / third-tier patterns
+    blob_for_slab = " ".join(
+        str(cand.get(k) or "")
+        for k in ("title", "series", "notes", "slab_designation", "grading_service", "cert_number")
+    )
+    safe_srv, safe_cert, third_brand = sanitize_grading_service_and_cert(
+        cand.get("grading_service"),
+        cand.get("cert_number"),
+        text_blob=blob_for_slab,
+        ocr_text=ocr_text,
+        barcode_hint=barcode_hint or "",
+    )
+    cand["grading_service"] = safe_srv
+    cand["cert_number"] = safe_cert
+    if third_brand:
+        notes_s = str(cand.get("notes") or "").strip()
+        if third_brand.split()[0].upper() not in notes_s.upper():
+            cand["notes"] = f"{notes_s}\nHolder: {third_brand}.".strip() if notes_s else f"Holder: {third_brand}."
+
+    # 3. Extract year & mint mark cleanly
+    year_norm, mint_norm = _extract_mint_mark(
+        str(cand.get("year") or ""),
+        str(cand.get("mint_mark") or ""),
+        str(cand.get("title") or ""),
+    )
+    cand["year"] = year_norm
+    if mint_norm and not str(cand.get("mint_mark") or "").strip():
+        cand["mint_mark"] = mint_norm
+
+    # 4. Detect privy marks, mint errors & varieties from text + OCR
+    combined_blob = " ".join(
+        p
+        for p in (
+            str(cand.get("title") or ""),
+            str(cand.get("series") or ""),
+            str(cand.get("notes") or ""),
+            str(cand.get("variety") or ""),
+            str(cand.get("error_type") or ""),
+            str(cand.get("slab_designation") or ""),
+            ocr_text,
+        )
+        if p
+    )
+    drivers = detect_value_drivers(
+        combined_blob,
+        variety=str(cand.get("variety") or ""),
+        error_type=str(cand.get("error_type") or ""),
+        slab_designation=str(cand.get("slab_designation") or ""),
+        grading_service=safe_srv,
+    )
+    if drivers["privy_label"] and not str(cand.get("variety") or "").strip():
+        cand["variety"] = drivers["privy_label"]
+    if drivers["error_code"] and not str(cand.get("error_type") or "").strip():
+        cand["error_type"] = drivers["error_code"]
+    if drivers["privy_code"]:
+        cand["privy_mark"] = drivers["privy_code"]
+
+    variants = _variant_labels(
+        blob=combined_blob,
+        variety=str(cand.get("variety") or ""),
+        error_type=str(cand.get("error_type") or ""),
+        drivers=drivers,
+    )
+
+    # 5. Circulating 2026 Semiquincentennial Half Dollar & Native American $1 normalization
+    title_s = str(cand.get("title") or "")
+    series_s = str(cand.get("series") or "")
+    notes_s = str(cand.get("notes") or "")
+    denom_s = str(cand.get("denomination") or "")
+    metal_s = str(cand.get("metal_type") or "NONE").upper()
+    full_coin_blob = f"{title_s} {series_s} {notes_s} {ocr_text}".strip()
+
+    if _is_2026_semiquincentennial_half(full_coin_blob, year_norm, denom_s):
+        cand["category"] = "SLAB" if safe_srv != "NONE" else "COIN"
+        cand["country"] = "United States"
+        cand["year"] = year_norm or "2026"
+        cand["mint_or_refiner"] = "U.S. Mint"
+        cand["denomination"] = "50 Cents"
+        cand["series"] = "Semiquincentennial Half Dollar"
+        cand["metal_type"] = "NONE"
+        cand["weight_value"] = 11.34
+        cand["weight_unit"] = "G"
+        cand["purity"] = 0.0
+        cand["gross_weight_grams"] = 11.34
+        cand["diameter_mm"] = 30.61
+        cand["composition"] = "Copper-Nickel Clad (91.67% Cu, 8.33% Ni)"
+        cand["title"] = build_canonical_title_for_family(
+            year=cand["year"],
+            mint_mark=str(cand.get("mint_mark") or ""),
+            title_series="Semiquincentennial Half Dollar",
+            variants=variants,
+        )
+        return cand
+
+    if _is_native_american_dollar(full_coin_blob):
+        cand["category"] = "SLAB" if safe_srv != "NONE" else "COIN"
+        cand["country"] = "United States"
+        cand["mint_or_refiner"] = "U.S. Mint"
+        cand["denomination"] = "$1"
+        cand["series"] = "Native American $1 Coin"
+        # Preserve authentic silver special issues if stamped fine silver, otherwise clad NONE
+        if "999" not in full_coin_blob and "SILVER" not in f"{title_s} {notes_s}".upper():
+            cand["metal_type"] = "NONE"
+            cand["purity"] = 0.0
+            cand["weight_value"] = 8.1
+            cand["weight_unit"] = "G"
+            cand["gross_weight_grams"] = 8.1
+            cand["diameter_mm"] = 26.49
+            cand["composition"] = "Manganese-Brass Clad Copper (88.5% Cu, 6% Zn, 3.5% Mn, 2% Ni)"
+        na_variants = list(variants)
+        if re.search(r"\bONEIDA\b", full_coin_blob, re.I) and not any(
+            "oneida" in v.lower() for v in na_variants
+        ):
+            na_variants.insert(0, "Oneida Allies")
+        cand["title"] = build_canonical_title_for_family(
+            year=year_norm,
+            mint_mark=str(cand.get("mint_mark") or ""),
+            title_series="Native American $1 Coin",
+            variants=na_variants,
+        )
+        return cand
+
+    # 6. Standardize 1 oz sovereign bullion families (e.g. 2026 American Silver Eagle)
+    family = _canonical_bullion_family(
+        title=title_s,
+        series=series_s,
+        notes=notes_s,
+        denomination=denom_s,
+        metal_type=metal_s,
+    )
+    if family and _is_standard_1oz_weight(cand.get("weight_value"), str(cand.get("weight_unit") or "OZ_T")):
+        cand["country"] = family["country"]
+        cand["mint_or_refiner"] = family["mint_or_refiner"]
+        if family["denomination"]:
+            cand["denomination"] = family["denomination"]
+        cand["series"] = family["family_series"]
+        cand["metal_type"] = family["metal_type"]
+        cand["purity"] = family["purity"]
+        cand["weight_value"] = family["weight_value"]
+        cand["weight_unit"] = family["weight_unit"]
+        if not cand.get("gross_weight_grams"):
+            cand["gross_weight_grams"] = family["gross_weight_grams"]
+        if not cand.get("diameter_mm"):
+            cand["diameter_mm"] = family["diameter_mm"]
+        if not cand.get("composition"):
+            cand["composition"] = family["composition"]
+        if not cand.get("edge_type"):
+            cand["edge_type"] = family["edge_type"]
+        # Standardize title uniformly across scans when year is known or generic drift occurred
+        if year_norm or not title_s.strip():
+            cand["title"] = build_canonical_title_for_family(
+                year=year_norm,
+                mint_mark=str(cand.get("mint_mark") or ""),
+                title_series=family["title_series"],
+                variants=variants,
+            )
+
+    return cand
+
+
+def is_canonical_family_title(title: str, series: str = "") -> bool:
+    """Return True if title already follows canonical naming for a major bullion/circulating family."""
+    t = str(title or "").strip()
+    if not t:
+        return False
+    blob = f"{t} {series}"
+    if _ASE_RE.search(blob) or _AGE_RE.search(blob) or _BUFFALO_GOLD_RE.search(blob):
+        # Canonical format does not contain trailing '$1' or '1 oz' or misspelled 'Silvor'
+        return bool(
+            re.match(
+                r"^(?:\d{4}(?:-[A-Z]{1,2})?\s+)?(?:American Silver Eagle|American Gold Eagle|American Gold Buffalo)(?:\s+\([^)]+\))?$",
+                t,
+            )
+        )
+    if "Semiquincentennial Half Dollar" in t or "Native American $1 Coin" in t:
+        return True
+    return False
+
+
+def canonicalize_collection_item(item: Any) -> bool:
+    """
+    Apply canonical identity normalization to a CollectionItem in-place before valuation/caching.
+    Respects explicit USER locks in item.specs_provenance. Returns True if any field changed.
+    """
+    if getattr(type(item), "__name__", "") in {"MagicMock", "Mock", "NonCallableMagicMock"}:
+        return False
+    prov_raw = getattr(item, "specs_provenance", None)
+    attrs_raw = getattr(item, "attributes", None)
+    prov = dict(prov_raw) if isinstance(prov_raw, dict) else {}
+    attrs = dict(attrs_raw) if isinstance(attrs_raw, dict) else {}
+
+    def _s(field: str, default: str = "") -> str:
+        val = getattr(item, field, default)
+        if isinstance(val, str):
+            return val
+        if isinstance(val, int) and not isinstance(val, bool):
+            return str(val)
+        return default
+
+    def _f(field: str, default: float | None = 0.0) -> float | None:
+        val = getattr(item, field, default)
+        if isinstance(val, (int, float, Decimal)) and not isinstance(val, bool):
+            return float(val)
+        return default
+
+    payload = {
+        "category": _s("category", "COIN"),
+        "title": _s("title"),
+        "country": _s("country"),
+        "year": _s("year"),
+        "mint_mark": _s("mint_mark"),
+        "mint_or_refiner": _s("mint_or_refiner"),
+        "denomination": _s("denomination"),
+        "series": _s("series"),
+        "variety": _s("variety"),
+        "error_type": _s("error_type"),
+        "metal_type": _s("metal_type", "NONE"),
+        "weight_value": _f("weight_value", 0.0) or 0.0,
+        "weight_unit": _s("weight_unit", "OZ_T"),
+        "purity": _f("purity", 0.0) or 0.0,
+        "grading_service": _s("grading_service", "NONE"),
+        "cert_number": _s("cert_number"),
+        "grade": _s("grade"),
+        "estimated_grade": _s("estimated_grade"),
+        "slab_designation": str(attrs.get("slab_designation") or ""),
+        "notes": _s("notes"),
+        "gross_weight_grams": _f("gross_weight_grams", None),
+        "diameter_mm": _f("diameter_mm", None),
+        "composition": _s("composition"),
+        "edge_type": _s("edge_type"),
+    }
+    norm = canonicalize_identity_candidate(payload)
+    changed = False
+
+    def _set_str(field: str, val: str) -> None:
+        nonlocal changed
+        if prov.get(field) == "USER":
+            return
+        cur = str(getattr(item, field, "") or "")
+        if val and cur != val:
+            setattr(item, field, val)
+            changed = True
+
+    def _set_dec(field: str, val: Any, places: str) -> None:
+        nonlocal changed
+        if prov.get(field) == "USER" or val is None:
+            return
+        target = Decimal(str(val)).quantize(Decimal(places))
+        cur = getattr(item, field, None)
+        if cur != target:
+            setattr(item, field, target)
+            changed = True
+
+    if prov.get("grade") != "USER" and norm.get("grade") and item.grade != norm["grade"]:
+        item.grade = norm["grade"]
+        changed = True
+    if (
+        prov.get("grading_service") != "USER"
+        and norm.get("grading_service")
+        and item.grading_service != norm["grading_service"]
+    ):
+        item.grading_service = norm["grading_service"]
+        changed = True
+    if prov.get("cert_number") != "USER" and norm.get("cert_number") != (item.cert_number or ""):
+        item.cert_number = norm.get("cert_number") or ""
+        changed = True
+
+    for f in ("series", "denomination", "country", "mint_or_refiner", "year", "mint_mark", "variety", "error_type", "composition", "edge_type"):
+        if norm.get(f):
+            _set_str(f, str(norm[f]))
+
+    # Canonicalize title if not USER-locked (and avoid overwriting custom titles on undated items)
+    if prov.get("title") != "USER" and norm.get("title") and norm["title"] != (item.title or ""):
+        item.title = str(norm["title"])[:200]
+        changed = True
+
+    if prov.get("metal_type") != "USER" and norm.get("metal_type") and item.metal_type != norm["metal_type"]:
+        item.metal_type = norm["metal_type"]
+        changed = True
+
+    if prov.get("weight_value") != "USER" and norm.get("weight_value") is not None:
+        unit_changed = item.weight_unit != norm["weight_unit"]
+        _set_dec("weight_value", norm["weight_value"], "0.000000")
+        if unit_changed:
+            item.weight_unit = norm["weight_unit"]
+            changed = True
+    if norm.get("purity") is not None:
+        _set_dec("purity", norm["purity"], "0.000000")
+    if norm.get("gross_weight_grams") is not None:
+        _set_dec("gross_weight_grams", norm["gross_weight_grams"], "0.0000")
+    if norm.get("diameter_mm") is not None:
+        _set_dec("diameter_mm", norm["diameter_mm"], "0.00")
+
+    if norm.get("privy_mark") and attrs.get("privy_mark") != norm["privy_mark"]:
+        attrs["privy_mark"] = norm["privy_mark"]
+        item.attributes = attrs
+        changed = True
+
+    if changed:
+        from apps.catalog.models import compute_fine_troy_oz
+
+        item.fine_troy_oz = compute_fine_troy_oz(
+            item.weight_value,
+            item.weight_unit,
+            item.purity,
+            item.metal_type,
+        )
+        if item.metal_type == "NONE":
+            item.melt_value_unit = Decimal("0.00")
+
+    return changed

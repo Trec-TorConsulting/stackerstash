@@ -29,11 +29,12 @@ def test_match_memorial_and_maple_offline():
     mem = match_static_reference("1960-D LINCOLN MEMORIAL CENT", {"year": "1960"})
     assert mem is not None
     assert mem["matched"] is True
+    assert "MEMORIAL" in (mem["candidate"].get("series") or "").upper()
 
     maple = match_static_reference("2020 CANADIAN SILVER MAPLE LEAF 1 OZ", {"year": "2020"})
     assert maple is not None
     assert maple["matched"] is True
-    assert "MAPLE" in (maple["candidate"].get("series") or maple["specs"].get("series") or "").upper() or True
+    assert "MAPLE" in (maple["candidate"].get("series") or maple["specs"].get("series") or "").upper()
 
 
 @pytest.mark.django_db
