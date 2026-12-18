@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import logging
+import re
 from decimal import ROUND_HALF_UP, Decimal
 from statistics import median
 from typing import Any
@@ -868,8 +869,9 @@ def lookup_fractional_metal_benchmark(
     attributes: dict[str, Any] | None = None,
 ) -> dict[str, Any] | None:
     """
-    Retail premium band for micro / fractional bullion rounds (sub-0.05 ozt).
-    Typical novelty micro gold (e.g. 1/500 ozt cannabis rounds) trades ~2.5x–5x melt.
+    Retail premium band for micro / fractional precious-metal pieces (sub-0.05 ozt).
+    Splits tight refinery bullion bars (Valcambi, PAMP, Perth >=0.5g) from micro-novelty rounds.
+    Excludes copper (copper rounds use fixed retail bands, not melt multipliers).
     """
     from apps.catalog.fractional_metal import (
         MICRO_FINE_OZT_MAX,
@@ -878,7 +880,7 @@ def lookup_fractional_metal_benchmark(
         parse_fractional_metal_key,
     )
 
-    if metal_type in {"", "NONE"} or not melt_value_unit or melt_value_unit <= Decimal("0.00"):
+    if metal_type in {"", "NONE", "COPPER"} or not melt_value_unit or melt_value_unit <= Decimal("0.00"):
         return None
     if is_goldback_context(title, series, denomination, notes):
         return None
@@ -894,13 +896,22 @@ def lookup_fractional_metal_benchmark(
     if not is_micro or (fine <= Decimal("0") and not key):
         return None
 
-    # Tighter premium for larger fractionals; wider novelty premium for tiny dens.
-    if fine > Decimal("0.020000"):
+    combined = f"{title} {series} {denomination} {notes}".lower()
+    is_refinery_bar = bool(
+        re.search(
+            r"\b(?:valcambi|pamp|suisse|perth|credit\s+suisse|argor|heraeus|rcm|sunshine|assay)\b",
+            combined,
+        )
+    ) and "liberia" not in combined and "cannabis" not in combined
+
+    if is_refinery_bar and fine >= Decimal("0.015000"):
+        low_mult, mid_mult, high_mult = Decimal("1.15"), Decimal("1.28"), Decimal("1.45")
+    elif fine > Decimal("0.020000"):
         low_mult, mid_mult, high_mult = Decimal("1.40"), Decimal("1.80"), Decimal("2.40")
     elif fine > Decimal("0.005000"):
         low_mult, mid_mult, high_mult = Decimal("1.80"), Decimal("2.50"), Decimal("3.50")
     else:
-        low_mult, mid_mult, high_mult = Decimal("2.50"), Decimal("3.50"), Decimal("5.00")
+        low_mult, mid_mult, high_mult = Decimal("2.50"), Decimal("3.50"), Decimal("4.50")
 
     low = (melt_value_unit * low_mult).quantize(Decimal("0.01"))
     mid = (melt_value_unit * mid_mult).quantize(Decimal("0.01"))
@@ -913,7 +924,7 @@ def lookup_fractional_metal_benchmark(
         "low_usd": str(low),
         "mid_usd": str(mid),
         "high_usd": str(high),
-        "label": "Fractional / micro bullion retail premium",
+        "label": "Refinery fractional bullion retail premium" if is_refinery_bar else "Fractional / micro bullion retail premium",
     }
 
 

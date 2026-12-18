@@ -212,3 +212,26 @@ def snapshot_vault_valuations_task() -> dict[str, Any]:
         return snapshot_all_vaults()
     finally:
         cache.delete("lock:valuation:snapshot_vaults")
+
+
+@shared_task(
+    name="apps.valuation.tasks.sync_daily_local_pricing_task",
+    acks_late=True,
+    reject_on_worker_lost=True,
+    soft_time_limit=300,
+    time_limit=360,
+    autoretry_for=(httpx.TransportError, OperationalError),
+    retry_backoff=True,
+    retry_jitter=True,
+    max_retries=2,
+)
+def sync_daily_local_pricing_task(offline: bool = False) -> dict[str, Any]:
+    """Daily automated sync of LocalPriceEntry from internet feeds and curated curves."""
+    from .pricing_sync import run_daily_local_pricing_sync
+
+    if not cache.add("lock:valuation:sync_daily_local_pricing", True, timeout=900):
+        return {"skipped": "locked"}
+    try:
+        return run_daily_local_pricing_sync(offline=offline)
+    finally:
+        cache.delete("lock:valuation:sync_daily_local_pricing")

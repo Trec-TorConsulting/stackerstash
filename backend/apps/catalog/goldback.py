@@ -58,10 +58,21 @@ _FRAC_AFTER_GOLDBACK_RE = re.compile(
 _EXACT_DENOM_RE = re.compile(r"^\s*(1/4|1/2|100|50|25|10|5|2|1)(?:\s+goldbacks?)?\s*$", re.I)
 
 
+_NON_GOLDBACK_NOVELTY_RE = re.compile(
+    r"\b(?:liberia|cameroon|chad|samoa|niue|palau|solomon\s+islands|togo|"
+    r"gold\s+bar\s+in\s+assay|1/1000\s+oz\s+gold\s+bar)\b",
+    re.I,
+)
+
+
 def is_goldback_text(*parts: str | None) -> bool:
-    """Return True if any text field identifies a Goldback Aurum gold foil note."""
+    """Return True if text identifies a Goldback Aurum note rather than a foreign novelty bar."""
     combined = " ".join(p for p in parts if p).lower()
-    return "goldback" in combined
+    if "goldback" not in combined:
+        return False
+    if _NON_GOLDBACK_NOVELTY_RE.search(combined):
+        return False
+    return True
 
 
 def parse_goldback_denomination(

@@ -178,3 +178,127 @@ def reference_coverage(request: Any) -> dict[str, Any]:
     """Return per-domain factual corpus coverage counts and completeness gates."""
     _rl(request, "reference_coverage")
     return get_reference_coverage_status()
+
+
+@reference_router.get("/pricing/lookup")
+def reference_pricing_lookup(
+    request: Any,
+    q: str = Query("", max_length=200),
+    asset_class: str = Query("COIN", max_length=16),
+    year: str = Query("", max_length=16),
+    mint_mark: str = Query("", max_length=8),
+    grade: str = Query("", max_length=24),
+    grading_service: str = Query("NONE", max_length=20),
+    metal_type: str = Query("NONE", max_length=16),
+    fine_troy_oz: float = Query(0.0, ge=0.0, le=10000.0),
+) -> dict[str, Any]:
+    """Resolve deterministic local pricing for an item descriptor without exposing tenant data."""
+    from decimal import Decimal
+    from types import SimpleNamespace
+
+    from apps.valuation.local_pricing import build_canonical_pricing_keys, lookup_local_price
+    from apps.valuation.services import get_latest_spot_map
+
+    _rl(request, "reference_pricing_lookup")
+    if not math.isfinite(fine_troy_oz):
+        raise HttpError(400, "fine_troy_oz must be finite.")
+    probe = SimpleNamespace(
+        category=asset_class.upper() if asset_class.upper() in {"COIN", "PAPER", "BAR", "ROUND", "CARD", "SLAB"} else "COIN",
+        is_card_item=asset_class.upper() == "CARD",
+        title=q.strip(),
+        series="",
+        denomination="",
+        notes="",
+        country="",
+        year=year.strip(),
+        mint_mark=mint_mark.strip().upper(),
+        metal_type=metal_type.strip().upper() or "NONE",
+        fine_troy_oz=Decimal(str(fine_troy_oz)),
+        weight_value=Decimal(str(fine_troy_oz)),
+        weight_unit="OZ_T",
+        melt_value_unit=Decimal("0.00"),
+        grading_service=grading_service.strip().upper() or "NONE",
+        grade=grade.strip(),
+        estimated_grade=grade.strip(),
+        attributes={},
+        variety="",
+        error_type="",
+        is_key_date=False,
+    )
+    keys = build_canonical_pricing_keys(probe)
+    spots = get_latest_spot_map()
+    hit = lookup_local_price(probe, spots)
+    if not hit:
+        return {"matched": False, "canonical_key": keys["primary_key"], "grade_bucket": keys["grade_bucket"]}
+    return {
+        "matched": True,
+        "canonical_key": hit["canonical_key"],
+        "entry_source": hit["entry_source"],
+        "grading_tier": hit["grading_tier"],
+        "grade_bucket": hit["grade_bucket"],
+        "pricing_basis": hit["pricing_basis"],
+        "low_usd": hit["low_usd"],
+        "mid_usd": hit["mid_usd"],
+        "high_usd": hit["high_usd"],
+        "as_of_date": hit["as_of_date"],
+        "sample_count": hit["sample_count"],
+        "is_live_synced": hit["is_live_synced"],
+    }
+
+
+@reference_router.get("/pricing/status")
+def reference_pricing_status(request: Any) -> dict[str, Any]:
+    """Return active LocalPriceEntry counts by asset class/source and recent pricing sync logs."""
+    from django.db.models import Count, Max
+
+    from apps.valuation.models import LocalPriceEntry
+
+    _rl(request, "reference_pricing_status")
+    is_admin = bool(getattr(request.user, "is_staff", False) or getattr(request.user, "is_superuser", False))
+    by_class = list(
+        LocalPriceEntry.objects.filter(is_active=True)
+        .values("asset_class")
+        .annotate(count=Count("id"), latest_as_of=Max("as_of_date"))
+        .order_by("asset_class")
+    )
+    by_source = list(
+        LocalPriceEntry.objects.filter(is_active=True)
+        .values("source_name")
+        .annotate(count=Count("id"), latest_as_of=Max("as_of_date"))
+        .order_by("source_name")
+    )
+    logs = ReferenceSyncLog.objects.filter(sync_tier=ReferenceSyncLog.SyncTier.PRICING).order_by("-started_at")[:15]
+    return {
+        "total_active_entries": LocalPriceEntry.objects.filter(is_active=True).count(),
+        "by_asset_class": [
+            {
+                "asset_class": r["asset_class"],
+                "count": r["count"],
+                "latest_as_of": r["latest_as_of"].isoformat() if r["latest_as_of"] else None,
+            }
+            for r in by_class
+        ],
+        "by_source": [
+            {
+                "source_name": r["source_name"],
+                "count": r["count"],
+                "latest_as_of": r["latest_as_of"].isoformat() if r["latest_as_of"] else None,
+            }
+            for r in by_source
+        ],
+        "recent_logs": [
+            {
+                "source_name": log.source_name,
+                "status": log.status,
+                "records_upserted": log.records_upserted,
+                "error_message": (
+                    log.error_message
+                    if is_admin
+                    else ("Sync completed with warnings." if log.error_message else "")
+                ),
+                "started_at": log.started_at.isoformat() if log.started_at else None,
+                "completed_at": log.completed_at.isoformat() if log.completed_at else None,
+            }
+            for log in logs
+        ],
+    }

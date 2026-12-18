@@ -187,3 +187,62 @@ def test_user_locked_grade_survives_photo_cache_hit(mock_ai, _comps, _sha, user_
 
     assert updated.estimated_grade == "AU55"
     assert updated.specs_provenance["estimated_grade"] == "USER"
+
+
+@pytest.mark.django_db
+def test_duplicate_flipper_and_double_purity_share_cache_key(user_a):
+    from apps.valuation.appraisal_cache import APPRAISAL_CACHE_VERSION, canonical_cache_key
+
+    assert APPRAISAL_CACHE_VERSION == 4
+    _, ws, _ = user_a
+
+    # Identical NGC MS68 St. Helena coins entered via COIN vs FLIPPER scan must share cache key
+    coin_item = CollectionItem.objects.create(
+        workspace=ws,
+        category=CollectionItem.Category.COIN,
+        title="2020 St. Helena 10 Pence Spade Guinea",
+        series="Spade Guinea",
+        year="2020",
+        grading_service=CollectionItem.GradingService.NGC,
+        grade="MS68",
+        metal_type=CollectionItem.MetalType.NONE,
+    )
+    flipper_item = CollectionItem.objects.create(
+        workspace=ws,
+        category=CollectionItem.Category.FLIPPER,
+        title="2020 St. Helena 10 Pence Spade Guinea",
+        series="Spade Guinea",
+        year="2020",
+        grading_service=CollectionItem.GradingService.NGC,
+        grade="MS68",
+        metal_type=CollectionItem.MetalType.NONE,
+    )
+    assert canonical_cache_key(coin_item) == canonical_cache_key(flipper_item)
+
+    # Double-applied Morgan Dollar purity (0.7734 OZ_T with 0.90 purity -> normalized 0.773451)
+    # must match standard 26.73g * 0.90 Morgan Dollar in cache key computation
+    morgan_double = CollectionItem.objects.create(
+        workspace=ws,
+        category=CollectionItem.Category.COIN,
+        title="1880 Morgan Dollar",
+        series="Morgan Dollar",
+        year="1880",
+        metal_type=CollectionItem.MetalType.SILVER,
+        weight_value=Decimal("0.7734"),
+        weight_unit=CollectionItem.WeightUnit.OZ_T,
+        purity=Decimal("0.9000"),
+        estimated_grade="VF30",
+    )
+    morgan_gross = CollectionItem.objects.create(
+        workspace=ws,
+        category=CollectionItem.Category.COIN,
+        title="1880 Morgan Dollar",
+        series="Morgan Dollar",
+        year="1880",
+        metal_type=CollectionItem.MetalType.SILVER,
+        weight_value=Decimal("26.7300"),
+        weight_unit=CollectionItem.WeightUnit.G,
+        purity=Decimal("0.9000"),
+        estimated_grade="VF30",
+    )
+    assert canonical_cache_key(morgan_double) == canonical_cache_key(morgan_gross)

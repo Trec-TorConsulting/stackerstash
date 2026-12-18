@@ -196,3 +196,107 @@ class PhotoGradeCache(models.Model):
             )
         ]
 
+
+class LocalPriceEntry(models.Model):
+    """Deployment-wide normalized market pricing entry from daily open/API syncs and curated curves."""
+
+    class AssetClass(models.TextChoices):
+        COIN = "COIN", "Coin"
+        BULLION = "BULLION", "Bullion"
+        GOLDBACK = "GOLDBACK", "Goldback"
+        PAPER = "PAPER", "Paper Currency"
+        CARD = "CARD", "Trading Card"
+        OTHER = "OTHER", "Other Collectible"
+
+    class GradingTier(models.TextChoices):
+        RAW = "RAW", "Raw / Ungraded"
+        TIER_1 = "TIER_1", "Tier 1 (PCGS/NGC/PMG/PSA/CACG/BGS/SGC/CGC)"
+        TIER_2 = "TIER_2", "Tier 2 (ANACS/ICG/TAG)"
+        TIER_3 = "TIER_3", "Tier 3 (Third-Party/Generic)"
+
+    class PricingBasis(models.TextChoices):
+        FIXED_USD = "FIXED_USD", "Fixed USD"
+        SPOT_MULTIPLIER = "SPOT_MULTIPLIER", "Spot Multiplier"
+        SPOT_PLUS_PREMIUM = "SPOT_PLUS_PREMIUM", "Spot Plus Premium"
+        FACE_VALUE = "FACE_VALUE", "Face Value"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    asset_class = models.CharField(max_length=16, choices=AssetClass.choices, db_index=True)
+    canonical_key = models.CharField(max_length=180, db_index=True)
+    grading_tier = models.CharField(max_length=12, choices=GradingTier.choices, default=GradingTier.RAW)
+    grade_bucket = models.CharField(max_length=24, default="ANY")
+    finish_or_designation = models.CharField(max_length=48, blank=True, default="")
+    source_name = models.CharField(max_length=48, db_index=True)
+    source_priority = models.PositiveSmallIntegerField(default=50)
+    pricing_basis = models.CharField(
+        max_length=24, choices=PricingBasis.choices, default=PricingBasis.FIXED_USD
+    )
+    metal_type = models.CharField(max_length=16, default="NONE")
+    fine_troy_oz = models.DecimalField(max_digits=14, decimal_places=6, default=Decimal("0.000000"))
+    low_usd = models.DecimalField(max_digits=12, decimal_places=2, default=Decimal("0.00"))
+    mid_usd = models.DecimalField(max_digits=12, decimal_places=2, default=Decimal("0.00"))
+    high_usd = models.DecimalField(max_digits=12, decimal_places=2, default=Decimal("0.00"))
+    spot_multiplier = models.DecimalField(max_digits=10, decimal_places=4, null=True, blank=True)
+    premium_pct = models.DecimalField(max_digits=8, decimal_places=4, null=True, blank=True)
+    premium_usd = models.DecimalField(max_digits=12, decimal_places=2, null=True, blank=True)
+    face_value_usd = models.DecimalField(max_digits=12, decimal_places=2, null=True, blank=True)
+    sample_count = models.PositiveIntegerField(default=1)
+    as_of_date = models.DateField(db_index=True)
+    expires_at = models.DateTimeField(null=True, blank=True)
+    is_active = models.BooleanField(default=True, db_index=True)
+    raw_meta = models.JSONField(default=dict, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["source_priority", "-as_of_date"]
+        indexes = [
+            models.Index(fields=["asset_class", "canonical_key", "is_active"], name="lpe_cls_key_act_idx"),
+            models.Index(fields=["source_name", "as_of_date"], name="lpe_src_date_idx"),
+        ]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["canonical_key", "grading_tier", "grade_bucket", "finish_or_designation", "source_name"],
+                name="uniq_local_price_entry_key",
+            )
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.canonical_key} [{self.grading_tier}/{self.grade_bucket}] ({self.source_name}): ${self.mid_usd}"
+
+
+class LocalPriceHistory(models.Model):
+    """Daily historical snapshot of normalized local pricing registry entries."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    canonical_key = models.CharField(max_length=180, db_index=True)
+    grading_tier = models.CharField(max_length=12, default="RAW")
+    grade_bucket = models.CharField(max_length=24, default="ANY")
+    finish_or_designation = models.CharField(max_length=48, blank=True, default="")
+    source_name = models.CharField(max_length=48)
+    as_of_date = models.DateField(db_index=True)
+    pricing_basis = models.CharField(max_length=24, default="FIXED_USD")
+    low_usd = models.DecimalField(max_digits=12, decimal_places=2)
+    mid_usd = models.DecimalField(max_digits=12, decimal_places=2)
+    high_usd = models.DecimalField(max_digits=12, decimal_places=2)
+    recorded_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-as_of_date", "-recorded_at"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=[
+                    "canonical_key",
+                    "grading_tier",
+                    "grade_bucket",
+                    "finish_or_designation",
+                    "source_name",
+                    "as_of_date",
+                ],
+                name="uniq_local_price_history_day",
+            )
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.canonical_key} @ {self.as_of_date} ({self.source_name}): ${self.mid_usd}"
+

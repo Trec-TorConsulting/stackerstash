@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "description": "Offline-safe curated baseline pricing curves, face-value guardrails, and algorithmic series floors for LocalPriceEntry.",
+  "packs": [
+    {
+      "file": "bullion_and_copper_curves.json",
+      "domain": "bullion_and_copper",
+      "summary": "Spot-indexed sovereign bullion premiums, refinery fractional bars, micro-novelty rounds, 1 oz copper rounds, and Goldback parity curves."
+    },
+    {
+      "file": "us_circulating_and_paper_guardrails.json",
+      "domain": "us_circulating_and_paper",
+      "summary": "Post-1964 clad circulating US coin face-value baselines, plated novelty coin curves, and US paper currency FRN/Silver Certificate curves."
+    },
+    {
+      "file": "us_and_world_coin_baselines.json",
+      "domain": "us_and_world_coins",
+      "summary": "Common-date algorithmic baselines for US classic silver/nickel/cent series and common world issues."
+    }
+  ]
+}

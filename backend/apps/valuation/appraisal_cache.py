@@ -23,83 +23,117 @@ _MARKET_TTL_SECONDS = 60 * 60 * 24 * 7
 _GRADE_TTL_SECONDS = 60 * 60 * 24 * 90
 _SPOT_BAND = Decimal("0.01")
 _CONFIDENCE_FLOOR = 0.70
-APPRAISAL_CACHE_VERSION = 3
+APPRAISAL_CACHE_VERSION = 4
 
 
 def canonical_cache_key(item: CollectionItem, valuation_mode: str = VALUATION_MODE_RETAIL) -> str:
-    from apps.catalog.canonical_identity import canonicalize_identity_candidate, normalize_grade_code
+    from types import SimpleNamespace
+
+    from apps.catalog.canonical_identity import canonicalize_identity_candidate
     from apps.catalog.models import compute_fine_troy_oz
     from apps.catalog.reference_data.value_drivers import classify_grading_tier, detect_value_drivers
+    from apps.catalog.weight_and_metal import normalize_item_physical_specs
+    from apps.valuation.local_pricing import build_canonical_pricing_keys
 
     attrs = item.attributes if isinstance(item.attributes, dict) else {}
     slab_desig = str(attrs.get("slab_designation") or "").strip()
+    raw_cat = str(getattr(item, "category", "") or "COIN").upper()
+    eff_cat = "COIN" if raw_cat == "FLIPPER" else raw_cat
+
+    probe = SimpleNamespace(
+        category=eff_cat,
+        title=item.title or "",
+        year=item.year or "",
+        mint_mark=item.mint_mark or "",
+        denomination=item.denomination or "",
+        series=item.series or "",
+        variety=item.variety or "",
+        error_type=item.error_type or "",
+        country=getattr(item, "country", "") or "",
+        metal_type=item.metal_type or "NONE",
+        weight_value=Decimal(str(item.weight_value or 0)),
+        weight_unit=item.weight_unit or "OZ_T",
+        gross_weight_grams=getattr(item, "gross_weight_grams", None),
+        purity=Decimal(str(item.purity or 0)),
+        fine_troy_oz=Decimal(str(getattr(item, "fine_troy_oz", None) or 0)),
+        melt_value_unit=Decimal("0.00"),
+        grading_service=item.grading_service or "NONE",
+        cert_number=item.cert_number or "",
+        grade=item.grade or "",
+        estimated_grade=item.estimated_grade or "",
+        notes=item.notes or "",
+        attributes=attrs,
+        specs_provenance=dict(getattr(item, "specs_provenance", None) or {}),
+        is_card_item=bool(getattr(item, "is_card_item", False)),
+    )
+    normalize_item_physical_specs(probe)
+
     norm = canonicalize_identity_candidate(
         {
-            "category": item.category or "COIN",
-            "title": item.title or "",
-            "year": item.year or "",
-            "mint_mark": item.mint_mark or "",
-            "denomination": item.denomination or "",
-            "series": item.series or "",
-            "variety": item.variety or "",
-            "error_type": item.error_type or "",
-            "metal_type": item.metal_type or "NONE",
-            "weight_value": float(item.weight_value or 0),
-            "weight_unit": item.weight_unit or "OZ_T",
-            "purity": float(item.purity or 0),
-            "grading_service": item.grading_service or "NONE",
-            "cert_number": item.cert_number or "",
-            "grade": item.grade or item.estimated_grade or "",
+            "category": probe.category,
+            "title": probe.title,
+            "year": probe.year,
+            "mint_mark": probe.mint_mark,
+            "denomination": probe.denomination,
+            "series": probe.series,
+            "variety": probe.variety,
+            "error_type": probe.error_type,
+            "metal_type": probe.metal_type,
+            "weight_value": float(probe.weight_value or 0),
+            "weight_unit": probe.weight_unit or "OZ_T",
+            "purity": float(probe.purity or 0),
+            "grading_service": probe.grading_service or "NONE",
+            "cert_number": probe.cert_number or "",
+            "grade": probe.grade or probe.estimated_grade or "",
             "slab_designation": slab_desig,
-            "notes": item.notes or "",
+            "notes": probe.notes,
         }
     )
-    metal = str(norm.get("metal_type") or item.metal_type or "NONE").upper()
+    metal = str(norm.get("metal_type") or probe.metal_type or "NONE").upper()
     fine_oz = compute_fine_troy_oz(
-        norm.get("weight_value", item.weight_value),
-        str(norm.get("weight_unit") or item.weight_unit or "OZ_T"),
-        norm.get("purity", item.purity),
+        norm.get("weight_value", probe.weight_value),
+        str(norm.get("weight_unit") or probe.weight_unit or "OZ_T"),
+        norm.get("purity", probe.purity),
         metal,
     )
-    if fine_oz <= Decimal("0") and getattr(item, "fine_troy_oz", None):
-        fine_oz = Decimal(str(item.fine_troy_oz))
+    if fine_oz <= Decimal("0") and probe.fine_troy_oz:
+        fine_oz = Decimal(str(probe.fine_troy_oz))
     fine_key = (
         f"{fine_oz.quantize(Decimal('0.0001'))}"
         if fine_oz > Decimal("0")
         else f"{Decimal(str(norm.get('weight_value') or 0)).quantize(Decimal('0.0001'))}_{norm.get('weight_unit') or ''}"
     )
 
-    grading_srv = str(norm.get("grading_service") or item.grading_service or "NONE").upper()
+    grading_srv = str(norm.get("grading_service") or probe.grading_service or "NONE").upper()
     drivers = detect_value_drivers(
-        f"{norm.get('title', '')} {norm.get('series', '')} {item.notes or ''}",
-        variety=str(norm.get("variety") or item.variety or ""),
-        error_type=str(norm.get("error_type") or item.error_type or ""),
+        f"{norm.get('title', '')} {norm.get('series', '')} {probe.notes or ''}",
+        variety=str(norm.get("variety") or probe.variety or ""),
+        error_type=str(norm.get("error_type") or probe.error_type or ""),
         slab_designation=slab_desig,
         grading_service=grading_srv,
     )
-    grading_tier = classify_grading_tier(grading_srv, f"{item.title or ''} {item.notes or ''}")
-    canon_grade = normalize_grade_code(str(norm.get("grade") or item.grade or item.estimated_grade or ""))
+    grading_tier = classify_grading_tier(grading_srv, f"{probe.title or ''} {probe.notes or ''}")
+    pricing_keys = build_canonical_pricing_keys(probe)
     # Note: intentionally excludes item.cert_number / serial_number so identical
-    # coins differing only by cert number share deterministic valuation cache entries.
+    # coins differing only by cert number or COIN/FLIPPER holder share cache entries.
     parts = [
         f"v{APPRAISAL_CACHE_VERSION}",
         str(item.workspace_id),
         valuation_mode,
-        str(norm.get("category") or item.category or "").upper(),
-        str(norm.get("year") or item.year or "").strip(),
-        str(norm.get("mint_mark") or item.mint_mark or "").strip().upper(),
-        str(norm.get("denomination") or item.denomination or "").strip().lower(),
-        str(norm.get("series") or item.series or "").strip().lower(),
-        str(norm.get("variety") or item.variety or "").strip().lower(),
-        str(norm.get("error_type") or item.error_type or "").strip().lower(),
+        pricing_keys["primary_key"],
+        eff_cat,
+        str(norm.get("year") or probe.year or "").strip(),
+        str(norm.get("mint_mark") or probe.mint_mark or "").strip().upper(),
+        str(norm.get("variety") or probe.variety or "").strip().lower(),
+        str(norm.get("error_type") or probe.error_type or "").strip().lower(),
         str(drivers.get("privy_code") or ""),
         slab_desig.lower(),
         metal,
         fine_key,
-        str(Decimal(str(norm.get("purity") or item.purity or 0)).quantize(Decimal("0.0001"))),
+        str(Decimal(str(norm.get("purity") or probe.purity or 0)).quantize(Decimal("0.0001"))),
         grading_srv,
         grading_tier,
-        canon_grade,
+        pricing_keys["grade_bucket"],
     ]
     return hashlib.sha256("|".join(parts).encode()).hexdigest()
 

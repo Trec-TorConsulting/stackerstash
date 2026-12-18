@@ -443,6 +443,10 @@ CELERY_BEAT_SCHEDULE = {
         "task": "apps.catalog.tasks.sync_daily_reference_baselines_task",
         "schedule": crontab(minute=0, hour=4),
     },
+    "sync-daily-local-pricing": {
+        "task": "apps.valuation.tasks.sync_daily_local_pricing_task",
+        "schedule": crontab(minute=15, hour=4),
+    },
     "sync-hourly-market-baselines": {
         "task": "apps.catalog.tasks.sync_hourly_market_baselines_task",
         "schedule": crontab(minute=5),
@@ -591,5 +595,13 @@ WEBAUTHN_ORIGINS = [
     if o.strip()
 ]
 STEP_UP_TTL_SECONDS = int(os.getenv("STEP_UP_TTL_SECONDS", "300"))
+
+LOCAL_PRICING_MAX_SYNC_BYTES = int(os.getenv("LOCAL_PRICING_MAX_SYNC_BYTES", str(25 * 1024 * 1024)))
+LOCAL_PRICING_NUMISTA_DAILY_BUDGET = int(os.getenv("LOCAL_PRICING_NUMISTA_DAILY_BUDGET", "50"))
+LOCAL_PRICING_GROUNDED_DAILY_CAP = int(os.getenv("LOCAL_PRICING_GROUNDED_DAILY_CAP", "20"))
+NUMISTA_SYNC_API_KEY = os.getenv("NUMISTA_SYNC_API_KEY", "").strip()
+GEMINI_SEARCH_GROUNDING_ENABLED = (
+    os.getenv("GEMINI_SEARCH_GROUNDING_ENABLED", "true").strip().lower() in {"1", "true", "yes"}
+)
 
 
