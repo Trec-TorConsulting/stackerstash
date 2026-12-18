@@ -359,3 +359,82 @@ def test_recalibrate_corrects_misidentified_non_user_title_and_runs_with_workers
 
     user_title.refresh_from_db()
     assert user_title.title == "My Custom Morgan Title"
+
+
+@pytest.mark.django_db
+def test_decimal_conversion_rate_notes_paper_weight_and_skip_photo_complete(respx_mock):
+    from apps.catalog.weight_and_metal import parse_stamped_weight
+
+    # 1. Conversion rate "0.715 ozt/$1" in notes must NOT tear at decimal or parse as 715 ozt
+    rate_note = "Constitutional silver: $50.00 face × 0.715 ozt/$1 = 35.7500 fine ozt."
+    ase = CollectionItem(
+        category=CollectionItem.Category.COIN,
+        title="Demo 2024 American Silver Eagle",
+        denomination="$50.00 face",
+        notes=rate_note,
+        metal_type=CollectionItem.MetalType.SILVER,
+        weight_value=Decimal("1.000000"),
+        weight_unit=CollectionItem.WeightUnit.OZ_T,
+        purity=Decimal("0.999000"),
+    )
+    apply_stamped_weight_and_metal_to_item(ase)
+    assert ase.weight_value < Decimal("50.000000")
+    assert parse_stamped_weight("Rate 0.715 ozt/$1 per dollar") is None
+
+    # 2. Non-Goldback PAPER currency clears bogus weight (622g -> 0 ozt, 1.0g gross)
+    frn = CollectionItem(
+        category=CollectionItem.Category.PAPER,
+        title="United States One Dollar Federal Reserve Note",
+        metal_type=CollectionItem.MetalType.NONE,
+        weight_value=Decimal("622.000000"),
+        weight_unit=CollectionItem.WeightUnit.G,
+        gross_weight_grams=Decimal("622.0000"),
+    )
+    assert normalize_item_physical_specs(frn) is True
+    assert frn.weight_value == Decimal("0.000000")
+    assert frn.gross_weight_grams == Decimal("1.0000")
+
+    # 3. --skip-photo-complete skips vision call on items with VISION_PHOTO provenance
+    user = get_user_model().objects.create_user(email="skip_photo@example.com", password="pw")
+    ws = Workspace.objects.create(name="Skip Photo Vault", slug="skip-photo-vault", owner=user)
+    cred = ProviderCredential(workspace=ws, provider=ProviderCredential.Provider.GEMINI)
+    cred.set_secret("fake-gemini-key")
+    cred.save()
+    SpotPriceSnapshot.objects.create(metal_type=CollectionItem.MetalType.SILVER, price_usd_per_troy_oz=Decimal("42.0000"))
+    run_daily_local_pricing_sync(sources=["CURATED_PACKS"], offline=True)
+
+    done_item = CollectionItem.objects.create(
+        workspace=ws,
+        category=CollectionItem.Category.COIN,
+        title="1880 Morgan Dollar",
+        series="Morgan Dollar",
+        year="1880",
+        metal_type=CollectionItem.MetalType.SILVER,
+        weight_value=Decimal("26.730000"),
+        weight_unit=CollectionItem.WeightUnit.G,
+        purity=Decimal("0.900000"),
+        specs_provenance={"weight_value": "VISION_PHOTO"},
+    )
+    ItemPhoto.objects.create(
+        workspace=ws,
+        item=done_item,
+        label=ItemPhoto.Label.OBVERSE,
+        image=SimpleUploadedFile("done.png", _make_png_bytes(), content_type="image/png"),
+    )
+    route = respx_mock.post("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent").mock(
+        return_value=httpx.Response(200, json={"candidates": [{"content": {"parts": [{"text": "{}"}]}}]})
+    )
+
+    out = io.StringIO()
+    call_command(
+        "recalibrate_vault_valuations",
+        workspace=ws.slug,
+        inspect_photos=True,
+        skip_photo_complete=True,
+        apply=True,
+        stdout=out,
+    )
+    summary = json.loads(out.getvalue())
+    assert summary["scanned"] == 1
+    assert summary["photo_inspected"] == 0
+    assert route.call_count == 0
