@@ -396,11 +396,11 @@ _AVDP_OZ_RE = re.compile(
     re.I,
 )
 _EXPLICIT_TROY_OZ_RE = re.compile(
-    r"(?<![/\d.])(\d+(?:\.\d+)?|one)\s*(?:troy\s*(?:oz|ounces?)|oz\.?\s*t|ozt)\b",
+    r"(?<![/\d.])(\d+(?:\.\d+)?|one)\s*(?:troy\s*(?:oz|ounces?)|oz\.?\s*t|ozt)\b(?!\s*/\s*\$)",
     re.I,
 )
 _GENERIC_OZ_RE = re.compile(
-    r"(?<![/\d.])(\d+(?:\.\d+)?|one)\s*(?:oz\.?|ounces?)\b",
+    r"(?<![/\d.])(\d+(?:\.\d+)?|one)\s*(?:oz\.?|ounces?)\b(?!\s*/\s*\$)",
     re.I,
 )
 
@@ -604,7 +604,7 @@ def _strip_speculative_clauses(text: str) -> str:
         return ""
     kept = [
         seg.strip()
-        for seg in re.split(r"(?<=[.;\n])|[()]", text)
+        for seg in re.split(r"(?<=[.;\n])(?:\s+|$)|[()]", text)
         if seg.strip() and not _SPECULATIVE_CLAUSE_RE.search(seg)
     ]
     return " ".join(kept)
@@ -1056,6 +1056,16 @@ def normalize_item_physical_specs(item: Any) -> bool:
             )
             if should_sync_gross:
                 _set("gross_weight_grams", expected_g.quantize(Decimal("0.0001")))
+
+    # 10. Non-Goldback paper currency with metal=NONE should never carry precious-metal or bogus multi-ounce weights
+    eff_cat_now = str(getattr(item, "category", "") or "").upper()
+    eff_metal_now = str(getattr(item, "metal_type", "") or "NONE").upper()
+    if eff_cat_now == "PAPER" and eff_metal_now == "NONE":
+        _set("weight_value", Decimal("0.000000"))
+        _set("fine_troy_oz", Decimal("0.000000"))
+        paper_gross = Decimal(str(getattr(item, "gross_weight_grams", None) or 0))
+        if paper_gross <= Decimal("0") or paper_gross > Decimal("10.0000"):
+            _set("gross_weight_grams", Decimal("1.0000"))
 
     if changed:
         item.specs_provenance = prov

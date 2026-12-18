@@ -3330,7 +3330,7 @@ def inspect_item_weight_and_specs_from_photos(
                         _sanitize_error_message(str(exc)),
                     )
                     if _is_retryable_quota_error(exc) and attempt < 2:
-                        time.sleep(2.0 if attempt == 0 else 5.0)
+                        time.sleep(4.0 if attempt == 0 else 10.0)
                         continue
                     break
         return None

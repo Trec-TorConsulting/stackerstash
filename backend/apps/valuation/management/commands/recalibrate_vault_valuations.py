@@ -378,6 +378,7 @@ def _recalibrate_item(
     *,
     apply_changes: bool,
     inspect_photos: bool = False,
+    skip_photo_complete: bool = False,
     hydrate: bool = False,
     pcgs_token: str = "",
     numista_key: str = "",
@@ -391,7 +392,9 @@ def _recalibrate_item(
     old_source = item.valuation_source
     old_melt = item.melt_value_unit
 
-    photo_res = _apply_photo_inspection(item) if inspect_photos else None
+    already_photo_inspected = "VISION_PHOTO" in prov.values()
+    run_photo = inspect_photos and not (skip_photo_complete and already_photo_inspected)
+    photo_res = _apply_photo_inspection(item) if run_photo else None
     if hydrate:
         _apply_hydration(item, pcgs_token=pcgs_token, numista_key=numista_key)
 
@@ -604,6 +607,11 @@ class Command(BaseCommand):
             help="Inspect item photos via multimodal AI to verify stamped weights, metal, purity, and specs.",
         )
         parser.add_argument(
+            "--skip-photo-complete",
+            action="store_true",
+            help="With --inspect-photos, skip vision calls for items that already have VISION_PHOTO provenance.",
+        )
+        parser.add_argument(
             "--hydrate",
             action="store_true",
             help="Run static reference, PCGS/Numista BYOK, serial analysis, and narrative hydration.",
@@ -638,6 +646,7 @@ class Command(BaseCommand):
         dry_run = bool(options.get("dry_run")) or not bool(options.get("apply"))
         apply_changes = bool(options.get("apply")) and not bool(options.get("dry_run"))
         inspect_photos = bool(options.get("inspect_photos"))
+        skip_photo_complete = bool(options.get("skip_photo_complete"))
         hydrate = bool(options.get("hydrate"))
         sleep_opt = options.get("sleep")
         sleep_secs = float(sleep_opt) if sleep_opt is not None else (0.3 if inspect_photos else 0.0)
@@ -688,12 +697,13 @@ class Command(BaseCommand):
                     spots,
                     apply_changes=apply_changes,
                     inspect_photos=inspect_photos,
+                    skip_photo_complete=skip_photo_complete,
                     hydrate=hydrate,
                     pcgs_token=pcgs_tok,
                     numista_key=numista_tok,
                     defer_save=defer_save,
                 )
-                if sleep_secs > 0:
+                if sleep_secs > 0 and (res[1] or {}).get("photo_inspected"):
                     time.sleep(sleep_secs)
                 return res
             finally:
