@@ -323,6 +323,7 @@ export interface AuthUser {
   email: string;
   display_name: string;
   email_verified?: boolean;
+  mfa_enabled?: boolean;
   is_staff: boolean;
   is_superuser: boolean;
   onboarding_dismissed_at?: string | null;
@@ -1482,11 +1483,32 @@ export const api = {
       workspace: false,
     }),
   login: (payload: { email: string; password: string }) =>
-    apiFetch<{ access_token: string; user: AuthUser }>("/auth/login", {
+    apiFetch<{ access_token?: string; user?: AuthUser; mfa_required?: boolean; mfa_token?: string }>("/auth/login", {
       method: "POST",
       body: JSON.stringify(payload),
       auth: false,
       workspace: false,
+    }),
+  mfaSetup: () =>
+    apiFetch<{ secret: string; otpauth_uri: string }>("/auth/mfa/setup", {
+      method: "POST",
+    }),
+  mfaEnable: (code: string) =>
+    apiFetch<{ detail: string; recovery_codes: string[]; access_token: string }>("/auth/mfa/enable", {
+      method: "POST",
+      body: JSON.stringify({ code }),
+    }),
+  mfaVerify: (payload: { mfa_token: string; code: string }) =>
+    apiFetch<{ access_token: string; user: AuthUser }>("/auth/mfa/verify", {
+      method: "POST",
+      body: JSON.stringify(payload),
+      auth: false,
+      workspace: false,
+    }),
+  mfaDisable: (code: string) =>
+    apiFetch<{ detail: string }>("/auth/mfa/disable", {
+      method: "POST",
+      body: JSON.stringify({ code }),
     }),
   refresh: () =>
     apiFetch<{ access_token: string; user: AuthUser }>("/auth/refresh", {

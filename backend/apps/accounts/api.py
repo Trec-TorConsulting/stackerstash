@@ -182,6 +182,7 @@ class UserOut(Schema):
     email: str
     display_name: str
     email_verified: bool = False
+    mfa_enabled: bool = False
     is_staff: bool
     is_superuser: bool
     onboarding_dismissed_at: datetime | None = None
@@ -450,6 +451,7 @@ def _serialize_user(user: User, workspace=None) -> UserOut:
         email=user.email,
         display_name=user.display_name,
         email_verified=bool(user.email_verified),
+        mfa_enabled=UserMFADevice.objects.filter(user=user, is_verified=True).exists(),
         is_staff=user.is_staff,
         is_superuser=user.is_superuser,
         onboarding_dismissed_at=user.onboarding_dismissed_at,

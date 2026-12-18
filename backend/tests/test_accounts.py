@@ -1076,6 +1076,10 @@ def test_auth_hardening_mfa_refresh_reset_and_rate_limits(api_client, settings):
     fresh_hdr = {"HTTP_AUTHORIZATION": f"Bearer {fresh_tok}"}
     with override_settings(MFA_ENABLED=True, ADMIN_REQUIRE_MFA=True):
         assert api_client.get("/api/v1/admin/overview", **fresh_hdr).status_code == 403
+        passkey_tok = issue_access_token(u, amr=["webauthn"])
+        assert api_client.get(
+            "/api/v1/admin/overview", HTTP_AUTHORIZATION=f"Bearer {passkey_tok}"
+        ).status_code == 200
 
         setup_resp = api_client.post("/api/v1/auth/mfa/setup", **fresh_hdr)
         assert setup_resp.status_code == 200
