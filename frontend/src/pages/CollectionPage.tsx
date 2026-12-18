@@ -59,6 +59,13 @@ import {
 const PAGE_SIZE = 100;
 const VIRTUALIZE_THRESHOLD = 40;
 
+function getGridColumns(width: number): number {
+  if (width >= 1280) return 4;
+  if (width >= 1024) return 3;
+  if (width >= 640) return 2;
+  return 1;
+}
+
 function flattenContainers(
   nodes: ContainerNode[],
   depth = 0
@@ -426,21 +433,40 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
   const allSelected = items.length > 0 && items.every((i) => selectedIds.has(i.id));
 
   const shouldVirtualize = items.length > VIRTUALIZE_THRESHOLD && (viewMode === "grid" || viewMode === "table");
+  const [gridColumns, setGridColumns] = useState(() =>
+    typeof window === "undefined" ? 4 : getGridColumns(window.innerWidth)
+  );
+
+  useEffect(() => {
+    const onResize = () => {
+      const next = getGridColumns(window.innerWidth);
+      setGridColumns((prev) => (prev === next ? prev : next));
+    };
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+
   const gridRows = useMemo(() => {
     const rows: CollectionItem[][] = [];
-    for (let i = 0; i < items.length; i += 4) {
-      rows.push(items.slice(i, i + 4));
+    for (let i = 0; i < items.length; i += gridColumns) {
+      rows.push(items.slice(i, i + gridColumns));
     }
     return rows;
-  }, [items]);
+  }, [items, gridColumns]);
 
   const rowVirtualizer = useVirtualizer({
     count: viewMode === "grid" ? gridRows.length : items.length,
     getScrollElement: () => scrollContainerRef.current,
-    estimateSize: () => (viewMode === "grid" ? 360 : 52),
+    estimateSize: () => (viewMode === "grid" ? 440 : 52),
     overscan: 5,
     enabled: shouldVirtualize,
   });
+
+  useEffect(() => {
+    if (shouldVirtualize && typeof rowVirtualizer.measure === "function") {
+      rowVirtualizer.measure();
+    }
+  }, [gridColumns, viewMode, shouldVirtualize, rowVirtualizer]);
 
   const totalPortfolioPrintValue = useMemo(
     () => items.reduce((acc, i) => acc + Number(i.total_market_value || 0), 0),
@@ -1039,14 +1065,17 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
                 return (
                   <div
                     key={virtualRow.key}
+                    data-index={virtualRow.index}
+                    ref={rowVirtualizer.measureElement}
                     style={{
                       position: "absolute",
                       top: 0,
                       left: 0,
                       width: "100%",
                       transform: `translateY(${virtualRow.start}px)`,
+                      gridTemplateColumns: `repeat(${gridColumns}, minmax(0, 1fr))`,
                     }}
-                    className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 pb-4"
+                    className="grid gap-4 pb-4"
                   >
                     {rowItems.map((item) => (
                       <CollectionItemCard

@@ -1,5 +1,5 @@
 import { Sparkles, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   dismissWhatsNew,
   isWhatsNewDismissed,
@@ -14,6 +14,17 @@ interface WhatsNewDialogProps {
 export function WhatsNewDialog({ version = WHATS_NEW_VERSION }: WhatsNewDialogProps) {
   const [open, setOpen] = useState(() => !isWhatsNewDismissed(version));
 
+  useEffect(() => {
+    if (!open) return;
+    // Mark as seen as soon as it is shown once for this release so reloads don't re-open it.
+    dismissWhatsNew(version);
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open, version]);
+
   if (!open) return null;
 
   function handleDismiss() {
@@ -26,6 +37,9 @@ export function WhatsNewDialog({ version = WHATS_NEW_VERSION }: WhatsNewDialogPr
       role="dialog"
       aria-modal="true"
       aria-labelledby="whats-new-title"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) handleDismiss();
+      }}
       className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-xs"
     >
       <div className="w-full max-w-lg rounded-2xl bg-slate-900 border border-slate-800 p-6 shadow-2xl space-y-4">
