@@ -12,6 +12,7 @@ from statistics import median
 from typing import Any
 
 import httpx
+from django.conf import settings
 from django.core.cache import cache
 from PIL import Image
 from pillow_heif import register_heif_opener
@@ -2591,12 +2592,29 @@ def extract_grounding_market_comps(
     }
 
 
+def _resolve_grounding_status(
+    *,
+    grounding_enabled: bool,
+    use_grounding: bool,
+    grounded_sources: list[dict[str, str]],
+    grounded_comps: dict[str, Any] | None,
+) -> str:
+    if not grounding_enabled:
+        return "DISABLED"
+    if not use_grounding:
+        return "FALLBACK"
+    if grounded_sources or grounded_comps is not None:
+        return "OK"
+    return "NO_CITATIONS"
+
+
 def _normalize_ai_appraisal(
     parsed: dict[str, Any],
     photo_inspected: bool,
     is_raw_gradeable: bool = False,
     grounded_sources: list[dict[str, str]] | None = None,
     raw_text: str = "",
+    grounding_status: str = "DISABLED",
 ) -> tuple[Decimal | None, dict[str, Any]]:
     raw_mid = parsed.get("mid_usd") or parsed.get("estimated_value_usd") or 0
     try:
@@ -2643,6 +2661,7 @@ def _normalize_ai_appraisal(
     if raw_cond not in {"NM", "LP", "MP", "HP", "DMG"}:
         raw_cond = ""
 
+    grounded_comps = extract_grounding_market_comps(grounded_sources or [], text_context=raw_text)
     normalized = {
         "low_usd": low_str or str((mid_val * Decimal("0.85")).quantize(Decimal("0.01"))),
         "mid_usd": str(mid_val),
@@ -2653,7 +2672,8 @@ def _normalize_ai_appraisal(
         "inferred_specs": parsed.get("inferred_specs") if isinstance(parsed.get("inferred_specs"), dict) else {},
         "photo_inspected": photo_inspected,
         "grounded_sources": grounded_sources or [],
-        "grounded_comps": extract_grounding_market_comps(grounded_sources or [], text_context=raw_text),
+        "grounded_comps": grounded_comps,
+        "grounding_status": grounding_status,
         "estimated_grade": str(parsed.get("estimated_grade") or "").strip()[:32] if is_raw_gradeable else "",
         "estimated_grade_range": str(parsed.get("estimated_grade_range") or "").strip()[:32] if is_raw_gradeable else "",
         "estimated_grade_rationale": str(parsed.get("estimated_grade_rationale") or "").strip() if is_raw_gradeable else "",
@@ -2794,6 +2814,71 @@ def estimate_item_value_with_ai(
 
     deadline = time.monotonic() + 40.0
     gemini_quota_hit = False
+    grounding_enabled = bool(getattr(settings, "GEMINI_SEARCH_GROUNDING_ENABLED", True))
+
+    def _run_gemini_modes(
+        *,
+        url: str,
+        api_key: str,
+        parts: list[dict[str, Any]],
+        system_text: str,
+        grounding_modes: tuple[bool, ...],
+        model_label: str,
+    ) -> tuple[Decimal | None, dict[str, Any], bool, Exception | None]:
+        last_exc: Exception | None = None
+        for use_grounding in grounding_modes:
+            remaining = deadline - time.monotonic()
+            if remaining < 4.0:
+                break
+            payload_body: dict[str, Any] = {"contents": [{"parts": parts}]}
+            if system_text:
+                payload_body["systemInstruction"] = {"parts": [{"text": system_text}]}
+            payload_body["generationConfig"] = (
+                {"temperature": 0.1, "maxOutputTokens": 768, "thinkingConfig": {"thinkingBudget": 0}}
+                if use_grounding
+                else {
+                    "responseMimeType": "application/json",
+                    "temperature": 0.1,
+                    "maxOutputTokens": 768,
+                    "thinkingConfig": {"thinkingBudget": 0},
+                }
+            )
+            if use_grounding:
+                payload_body["tools"] = [{"google_search": {}}]
+            try:
+                with httpx.Client(timeout=min(25.0, remaining)) as client:
+                    resp = client.post(url, json=payload_body, headers={"x-goog-api-key": api_key})
+                    resp.raise_for_status()
+                    data = resp.json()
+                text_out = _extract_gemini_text(data)
+                parsed = _extract_json_block(text_out)
+                grounded = _extract_gemini_grounded_sources(data) if use_grounding else []
+                val, normalized = _normalize_ai_appraisal(
+                    parsed,
+                    photo_inspected,
+                    is_raw_gradeable=is_raw_gradeable,
+                    grounded_sources=grounded,
+                    raw_text=text_out,
+                )
+                if val is not None:
+                    normalized["grounding_status"] = _resolve_grounding_status(
+                        grounding_enabled=grounding_enabled,
+                        use_grounding=use_grounding,
+                        grounded_sources=grounded,
+                        grounded_comps=normalized.get("grounded_comps"),
+                    )
+                    return val, normalized, False, None
+            except Exception as exc:
+                last_exc = exc
+                logger.warning(
+                    "Gemini AI appraisal (model=%s, grounding=%s) failed: %s",
+                    model_label,
+                    use_grounding,
+                    _sanitize_error_message(str(exc)),
+                )
+                if _is_retryable_quota_error(exc):
+                    return None, {}, True, exc
+        return None, {}, False, last_exc
 
     if platform_key:
         from apps.vision.prompt_prefix import split_instruction_prefix
@@ -2814,43 +2899,28 @@ def estimate_item_value_with_ai(
         except PlatformVisionQuotaExceeded:
             raise
         try:
-            remaining = deadline - time.monotonic()
-            if remaining < 4.0:
+            if deadline - time.monotonic() < 4.0:
                 raise RuntimeError("Platform Gemini appraisal budget exhausted")
-            payload_body: dict[str, Any] = {
-                "contents": [{"parts": parts}],
-                "generationConfig": {
-                    "responseMimeType": "application/json",
-                    "temperature": 0.1,
-                    "maxOutputTokens": 768,
-                    "thinkingConfig": {"thinkingBudget": 0},
-                },
-            }
-            if system_text:
-                payload_body["systemInstruction"] = {"parts": [{"text": system_text}]}
-            with httpx.Client(timeout=min(25.0, remaining)) as client:
-                resp = client.post(
-                    url, json=payload_body, headers={"x-goog-api-key": platform_key}
-                )
-                resp.raise_for_status()
-                data = resp.json()
-            text_out = _extract_gemini_text(data)
-            parsed = _extract_json_block(text_out)
-            val, normalized = _normalize_ai_appraisal(
-                parsed,
-                photo_inspected,
-                is_raw_gradeable=is_raw_gradeable,
-                grounded_sources=[],
-                raw_text=text_out,
+            grounding_modes = (True, False) if grounding_enabled else (False,)
+            val, normalized, _quota_hit, last_exc = _run_gemini_modes(
+                url=url,
+                api_key=platform_key,
+                parts=parts,
+                system_text=system_text,
+                grounding_modes=grounding_modes,
+                model_label=model_name,
             )
             if val is not None:
                 normalized["ai_provider"] = "PLATFORM_GEMINI"
                 logger.info(
-                    "platform_gemini appraisal user_id=%s workspace_id=%s",
+                    "platform_gemini appraisal user_id=%s workspace_id=%s grounding=%s",
                     owner.id,
                     workspace.id,
+                    normalized.get("grounding_status"),
                 )
                 return val, normalized
+            if last_exc is not None:
+                raise last_exc
             raise RuntimeError("Platform Gemini appraisal returned no usable value")
         except PlatformVisionQuotaExceeded:
             raise
@@ -2881,61 +2951,26 @@ def estimate_item_value_with_ai(
                     "https://generativelanguage.googleapis.com/v1beta/models/"
                     f"{model_name}:generateContent"
                 )
-                quota_exhausted = False
-                # Ground only on primary flash model to conserve quota/tokens on lite fallback
-                grounding_modes = (True, False) if model_name == GEMINI_VISION_MODELS[0] else (False,)
-                for use_grounding in grounding_modes:
-                    remaining = deadline - time.monotonic()
-                    if remaining < 4.0:
-                        break
-                    payload_body: dict[str, Any] = {
-                        "contents": [{"parts": parts}],
-                    }
-                    if system_text:
-                        payload_body["systemInstruction"] = {"parts": [{"text": system_text}]}
-                    payload_body["generationConfig"] = (
-                        {"temperature": 0.1, "maxOutputTokens": 768, "thinkingConfig": {"thinkingBudget": 0}}
-                        if use_grounding
-                        else {
-                            "responseMimeType": "application/json",
-                            "temperature": 0.1,
-                            "maxOutputTokens": 768,
-                            "thinkingConfig": {"thinkingBudget": 0},
-                        }
-                    )
-                    if use_grounding:
-                        payload_body["tools"] = [{"google_search": {}}]
-                    try:
-                        with httpx.Client(timeout=min(25.0, remaining)) as client:
-                            resp = client.post(url, json=payload_body, headers={"x-goog-api-key": gemini_key})
-                            resp.raise_for_status()
-                            data = resp.json()
-                        text_out = _extract_gemini_text(data)
-                        parsed = _extract_json_block(text_out)
-                        grounded = _extract_gemini_grounded_sources(data) if use_grounding else []
-                        val, normalized = _normalize_ai_appraisal(
-                            parsed,
-                            photo_inspected,
-                            is_raw_gradeable=is_raw_gradeable,
-                            grounded_sources=grounded,
-                            raw_text=text_out,
-                        )
-                        if val is not None:
-                            normalized["ai_provider"] = "GEMINI"
-                            normalized["gemini_quota_hit"] = False
-                            return val, normalized
-                    except Exception as exc:
-                        logger.warning(
-                            "Gemini AI appraisal (model=%s, grounding=%s) failed: %s",
-                            model_name,
-                            use_grounding,
-                            _sanitize_error_message(str(exc)),
-                        )
-                        if _is_retryable_quota_error(exc):
-                            quota_exhausted = True
-                            gemini_quota_hit = True
-                            break
+                # Ground only on primary flash model when search grounding is enabled
+                grounding_modes = (
+                    (True, False)
+                    if (grounding_enabled and model_name == GEMINI_VISION_MODELS[0])
+                    else (False,)
+                )
+                val, normalized, quota_exhausted, _last_exc = _run_gemini_modes(
+                    url=url,
+                    api_key=gemini_key,
+                    parts=parts,
+                    system_text=system_text,
+                    grounding_modes=grounding_modes,
+                    model_label=model_name,
+                )
+                if val is not None:
+                    normalized["ai_provider"] = "GEMINI"
+                    normalized["gemini_quota_hit"] = False
+                    return val, normalized
                 if quota_exhausted:
+                    gemini_quota_hit = True
                     continue
             if gemini_quota_hit:
                 _mark_gemini_cooldown(workspace)

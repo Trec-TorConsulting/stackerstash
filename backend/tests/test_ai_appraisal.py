@@ -390,4 +390,172 @@ def test_estimate_item_value_with_ai_extracts_grounded_comps(mock_client_cls):
     assert payload["grounded_comps"]["source"] == "SEARCH_GROUNDING"
     assert payload["grounded_comps"]["count"] == 2
     assert payload["grounded_comps"]["median"] == Decimal("185.00")
+    assert payload["grounding_status"] == "OK"
+
+
+@pytest.mark.django_db
+def test_platform_gemini_uses_search_grounding_and_falls_back(respx_mock, settings):
+    import httpx
+
+    from apps.accounts.platform_vision import platform_gemini_model
+
+    settings.PLATFORM_GEMINI_API_KEY = "platform-test-key"
+    settings.GEMINI_SEARCH_GROUNDING_ENABLED = True
+
+    user = get_user_model().objects.create_user(email="ai_plat_ground@example.com", password="pw")
+    ws = Workspace.objects.create(name="Plat Ground Vault", slug="plat-ground-vault", owner=user)
+    item = CollectionItem.objects.create(
+        workspace=ws,
+        category=CollectionItem.Category.COIN,
+        title="2020 St. Helena 10p Spade Guinea Shield",
+        year="2020",
+        grading_service=CollectionItem.GradingService.NGC,
+        grade="MS68",
+        metal_type=CollectionItem.MetalType.NONE,
+    )
+
+    model_name = platform_gemini_model()
+    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent"
+    route = respx_mock.post(endpoint).mock(
+        side_effect=[
+            httpx.Response(400, json={"error": {"message": "tool unavailable"}}),
+            httpx.Response(
+                200,
+                json={
+                    "candidates": [
+                        {
+                            "content": {
+                                "parts": [
+                                    {
+                                        "text": json.dumps(
+                                            {
+                                                "low_usd": 30,
+                                                "mid_usd": 35,
+                                                "high_usd": 42,
+                                                "valuation_drivers": ["NGC MS68 population"],
+                                                "collectibility_tier": "NUMISMATIC",
+                                            }
+                                        )
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+            ),
+        ]
+    )
+
+    val, payload = estimate_item_value_with_ai(item, ws)
+    assert val == Decimal("35.00")
+    assert payload["ai_provider"] == "PLATFORM_GEMINI"
+    assert payload["grounding_status"] == "FALLBACK"
+    assert route.call_count == 2
+    first_req = json.loads(route.calls[0].request.content)
+    second_req = json.loads(route.calls[1].request.content)
+    assert first_req.get("tools") == [{"google_search": {}}]
+    assert "tools" not in second_req
+    assert second_req["generationConfig"]["responseMimeType"] == "application/json"
+
+    # Now verify grounding OK on Platform Gemini when groundingMetadata is returned
+    route_ok = respx_mock.post(endpoint).mock(
+        return_value=httpx.Response(
+            200,
+            json={
+                "candidates": [
+                    {
+                        "groundingMetadata": {
+                            "groundingChunks": [
+                                {
+                                    "web": {
+                                        "title": "2020 St Helena 10p NGC MS68 - Sold for $36.00",
+                                        "uri": "https://ebay.com/itm/123",
+                                    }
+                                }
+                            ]
+                        },
+                        "content": {
+                            "parts": [
+                                {
+                                    "text": json.dumps(
+                                        {
+                                            "low_usd": 32,
+                                            "mid_usd": 36,
+                                            "high_usd": 44,
+                                            "valuation_drivers": ["Grounded comp"],
+                                            "collectibility_tier": "NUMISMATIC",
+                                        }
+                                    )
+                                }
+                            ]
+                        },
+                    }
+                ]
+            },
+        )
+    )
+    val_ok, payload_ok = estimate_item_value_with_ai(item, ws)
+    assert val_ok == Decimal("36.00")
+    assert payload_ok["grounding_status"] == "OK"
+    assert payload_ok["grounded_comps"] is not None
+    assert route_ok.call_count >= 1
+
+
+@pytest.mark.django_db
+def test_byok_gemini_grounding_status_no_citations_and_disabled(respx_mock, settings):
+    import httpx
+
+    user = get_user_model().objects.create_user(email="ai_byok_ground@example.com", password="pw")
+    ws = Workspace.objects.create(name="BYOK Ground Vault", slug="byok-ground-vault", owner=user)
+    cred = ProviderCredential(workspace=ws, provider=ProviderCredential.Provider.GEMINI)
+    cred.set_secret("fake-gemini-key")
+    cred.save()
+    item = CollectionItem.objects.create(
+        workspace=ws,
+        category=CollectionItem.Category.COIN,
+        title="1921 Morgan Dollar",
+        year="1921",
+        metal_type=CollectionItem.MetalType.SILVER,
+        weight_value=Decimal("0.7734"),
+    )
+
+    flash_endpoint = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
+    route = respx_mock.post(flash_endpoint).mock(
+        return_value=httpx.Response(
+            200,
+            json={
+                "candidates": [
+                    {
+                        "content": {
+                            "parts": [
+                                {
+                                    "text": json.dumps(
+                                        {
+                                            "low_usd": 30,
+                                            "mid_usd": 34,
+                                            "high_usd": 38,
+                                            "valuation_drivers": ["Common 1921 Morgan"],
+                                            "collectibility_tier": "SEMI_NUMISMATIC",
+                                        }
+                                    )
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+        )
+    )
+
+    settings.GEMINI_SEARCH_GROUNDING_ENABLED = True
+    val1, p1 = estimate_item_value_with_ai(item, ws)
+    assert val1 == Decimal("34.00")
+    assert p1["grounding_status"] == "NO_CITATIONS"
+    assert json.loads(route.calls[0].request.content).get("tools") == [{"google_search": {}}]
+
+    settings.GEMINI_SEARCH_GROUNDING_ENABLED = False
+    val2, p2 = estimate_item_value_with_ai(item, ws)
+    assert val2 == Decimal("34.00")
+    assert p2["grounding_status"] == "DISABLED"
+    assert "tools" not in json.loads(route.calls[1].request.content)
 

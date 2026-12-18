@@ -2,6 +2,8 @@ from django.contrib import admin
 
 from .models import (
     FxRateSnapshot,
+    LocalPriceEntry,
+    LocalPriceHistory,
     SpotPriceSnapshot,
     ValuationHistory,
     VaultAllocationTarget,
@@ -37,3 +39,27 @@ class VaultValuationSnapshotAdmin(admin.ModelAdmin):
 @admin.register(VaultAllocationTarget)
 class VaultAllocationTargetAdmin(admin.ModelAdmin):
     list_display = ("workspace", "updated_at")
+
+
+@admin.register(LocalPriceEntry)
+class LocalPriceEntryAdmin(admin.ModelAdmin):
+    list_display = (
+        "canonical_key",
+        "asset_class",
+        "grading_tier",
+        "grade_bucket",
+        "source_name",
+        "pricing_basis",
+        "mid_usd",
+        "as_of_date",
+        "is_active",
+    )
+    list_filter = ("asset_class", "source_name", "pricing_basis", "as_of_date", "is_active")
+    search_fields = ("canonical_key", "source_name", "finish_or_designation")
+
+
+@admin.register(LocalPriceHistory)
+class LocalPriceHistoryAdmin(admin.ModelAdmin):
+    list_display = ("canonical_key", "grade_bucket", "source_name", "as_of_date", "mid_usd")
+    list_filter = ("source_name", "pricing_basis", "as_of_date")
+    search_fields = ("canonical_key", "source_name")

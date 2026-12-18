@@ -228,6 +228,7 @@ class ReferenceSyncLog(models.Model):
         WEEKLY = "WEEKLY", "Weekly Sync"
         DAILY = "DAILY", "Daily Sync"
         HOURLY = "HOURLY", "Hourly Benchmark"
+        PRICING = "PRICING", "Local Pricing Sync"
 
     class Status(models.TextChoices):
         RUNNING = "RUNNING", "Running"

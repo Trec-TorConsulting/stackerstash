@@ -129,10 +129,28 @@ def refresh_spot_prices(workspace: Workspace | None = None) -> dict[str, Decimal
             melt = (item.fine_troy_oz * spots[item.metal_type]).quantize(
                 Decimal("0.01"), rounding=ROUND_HALF_UP
             )
+            prov = dict(item.specs_provenance or {})
+            user_locked = prov.get("market_value_unit") == "USER"
+            item_changed = False
             if melt != old_melt:
                 item.melt_value_unit = melt
-                prov = dict(item.specs_provenance or {})
-                if prov.get("market_value_unit") != "USER" and (
+                item_changed = True
+            if not user_locked:
+                if item.valuation_source == CollectionItem.ValuationSource.LOCAL_GUIDE:
+                    from apps.valuation.local_pricing import lookup_local_price
+
+                    lp = lookup_local_price(item, spots)
+                    if lp and lp.get("market_value"):
+                        new_mkt = Decimal(str(lp["market_value"])).quantize(Decimal("0.01"))
+                        new_lo = Decimal(str(lp["low_usd"])).quantize(Decimal("0.01"))
+                        new_hi = Decimal(str(lp["high_usd"])).quantize(Decimal("0.01"))
+                        if (new_mkt, new_lo, new_hi) != (item.market_value_unit, item.market_value_low, item.market_value_high):
+                            item.market_value_unit = new_mkt
+                            item.market_value_low = new_lo
+                            item.market_value_high = new_hi
+                            item.valued_at = now
+                            item_changed = True
+                elif (item.fine_troy_oz or Decimal("0")) > Decimal("0") and melt > Decimal("0.00") and (
                     item.valuation_source == CollectionItem.ValuationSource.SPOT_MELT
                     or old_market == Decimal("0.00")
                 ):
@@ -140,6 +158,25 @@ def refresh_spot_prices(workspace: Workspace | None = None) -> dict[str, Decimal
                     item.valuation_source = CollectionItem.ValuationSource.SPOT_MELT
                     item.is_estimate = False
                     item.valued_at = now
+                    item_changed = True
+
+            # Always preserve melt <= low <= market <= high on changed items
+            eff_melt = item.melt_value_unit or Decimal("0.00")
+            eff_mkt = item.market_value_unit or Decimal("0.00")
+            if eff_melt > Decimal("0.00") and eff_mkt > Decimal("0.00") and eff_mkt < eff_melt:
+                item.market_value_unit = eff_melt
+                eff_mkt = eff_melt
+                item_changed = True
+            if item.market_value_low is not None:
+                floor_lo = max(eff_melt, Decimal("0.00"))
+                if item.market_value_low < floor_lo or item.market_value_low > eff_mkt:
+                    item.market_value_low = max(floor_lo, min(item.market_value_low, eff_mkt))
+                    item_changed = True
+            if item.market_value_high is not None and item.market_value_high < eff_mkt:
+                item.market_value_high = eff_mkt
+                item_changed = True
+
+            if item_changed:
                 changed.append(item)
         if changed:
             CollectionItem.objects.bulk_update(
@@ -147,6 +184,8 @@ def refresh_spot_prices(workspace: Workspace | None = None) -> dict[str, Decimal
                 [
                     "melt_value_unit",
                     "market_value_unit",
+                    "market_value_low",
+                    "market_value_high",
                     "valuation_source",
                     "is_estimate",
                     "valued_at",
@@ -340,17 +379,18 @@ def _theme_tokens(*parts: str | None) -> set[str]:
 def lookup_vault_like_item_anchor(item: CollectionItem) -> dict[str, Any] | None:
     """
     Soft-anchor appraisal to the median market value of similar vault peers.
-    For raw/round/coin items: peers share metal, fine troy oz within ~5%, and theme/fractional key.
-    For graded slabs: peers must match series, year, mint mark, grading service, canonical grade,
-    variety, error_type, and privy mark (never cert_number).
+    - Raw numismatic coins (`COIN`/`FLIPPER` with series or year): match metal, weight, series, year, mint_mark, grade_bucket.
+    - Bullion rounds/bars without year/series: match metal, fine_troy_oz within ~5%, and theme/fractional key.
+    - Graded slabs (including `metal_type == NONE`): match series (or normalized title), year, mint_mark,
+      grading_service, canonical grade, variety, error_type, and privy mark (never cert_number).
     """
     fine = item.fine_troy_oz or Decimal("0")
-    if item.metal_type in {"", CollectionItem.MetalType.NONE} or fine <= Decimal("0"):
-        return None
-    is_slab = (
+    is_slab = bool(
         item.category == CollectionItem.Category.SLAB
         or (item.grading_service and item.grading_service != CollectionItem.GradingService.NONE)
     )
+    if not is_slab and (item.metal_type in {"", CollectionItem.MetalType.NONE} or fine <= Decimal("0")):
+        return None
     if not is_slab and item.category not in {
         CollectionItem.Category.ROUND,
         CollectionItem.Category.COIN,
@@ -361,6 +401,7 @@ def lookup_vault_like_item_anchor(item: CollectionItem) -> dict[str, Any] | None
 
     from apps.catalog.canonical_identity import normalize_grade_code
     from apps.catalog.reference_data.value_drivers import detect_value_drivers
+    from apps.valuation.local_pricing import normalize_grade_bucket
 
     attrs = item.attributes if isinstance(item.attributes, dict) else {}
     self_key = str(attrs.get("fractional_metal_key") or "")
@@ -368,8 +409,6 @@ def lookup_vault_like_item_anchor(item: CollectionItem) -> dict[str, Any] | None
     if not self_key and not self_tokens:
         return None
 
-    lo = (fine * Decimal("0.95")).quantize(Decimal("0.000001"))
-    hi = (fine * Decimal("1.05")).quantize(Decimal("0.000001"))
     categories = (
         [CollectionItem.Category.SLAB, CollectionItem.Category.COIN]
         if is_slab
@@ -380,18 +419,17 @@ def lookup_vault_like_item_anchor(item: CollectionItem) -> dict[str, Any] | None
             CollectionItem.Category.FLIPPER,
         ]
     )
-    peers = (
-        CollectionItem.objects.filter(
-            workspace_id=item.workspace_id,
-            metal_type=item.metal_type,
-            fine_troy_oz__gte=lo,
-            fine_troy_oz__lte=hi,
-            category__in=categories,
-            market_value_unit__gt=Decimal("0"),
-        )
-        .exclude(pk=item.pk)
-        .order_by("-valued_at", "-updated_at")[:25]
+    peers_qs = CollectionItem.objects.filter(
+        workspace_id=item.workspace_id,
+        metal_type=item.metal_type,
+        category__in=categories,
+        market_value_unit__gt=Decimal("0"),
     )
+    if fine > Decimal("0"):
+        lo = (fine * Decimal("0.95")).quantize(Decimal("0.000001"))
+        hi = (fine * Decimal("1.05")).quantize(Decimal("0.000001"))
+        peers_qs = peers_qs.filter(fine_troy_oz__gte=lo, fine_troy_oz__lte=hi)
+    peers = peers_qs.exclude(pk=item.pk).order_by("-valued_at", "-updated_at")[:25]
 
     self_drivers = detect_value_drivers(
         f"{item.title} {item.series} {item.notes}",
@@ -401,6 +439,15 @@ def lookup_vault_like_item_anchor(item: CollectionItem) -> dict[str, Any] | None
         grading_service=item.grading_service or "",
     )
     self_grade = normalize_grade_code(item.grade or "")
+    self_grade_bucket = normalize_grade_bucket(item.grade or item.estimated_grade or "")
+    self_series = (item.series or "").strip().lower()
+    self_year = (item.year or "").strip()
+    self_mm = (item.mint_mark or "").strip().upper()
+    is_numismatic_raw = (
+        not is_slab
+        and item.category in {CollectionItem.Category.COIN, CollectionItem.Category.FLIPPER}
+        and bool(self_series or self_year)
+    )
 
     matched: list[Decimal] = []
     for peer in peers:
@@ -409,12 +456,17 @@ def lookup_vault_like_item_anchor(item: CollectionItem) -> dict[str, Any] | None
                 continue
             if normalize_grade_code(peer.grade or "") != self_grade:
                 continue
-            if (peer.year or "").strip() != (item.year or "").strip():
+            if (peer.year or "").strip() != self_year:
                 continue
-            if (peer.mint_mark or "").strip().upper() != (item.mint_mark or "").strip().upper():
+            if (peer.mint_mark or "").strip().upper() != self_mm:
                 continue
-            if (peer.series or "").strip().lower() != (item.series or "").strip().lower():
-                continue
+            peer_series = (peer.series or "").strip().lower()
+            if self_series or peer_series:
+                if peer_series != self_series:
+                    continue
+            else:
+                if (peer.title or "").strip().lower() != (item.title or "").strip().lower():
+                    continue
             if (peer.variety or "").strip().lower() != (item.variety or "").strip().lower():
                 continue
             if (peer.error_type or "").strip().lower() != (item.error_type or "").strip().lower():
@@ -428,6 +480,19 @@ def lookup_vault_like_item_anchor(item: CollectionItem) -> dict[str, Any] | None
                 grading_service=peer.grading_service or "",
             )
             if peer_drivers["privy_code"] != self_drivers["privy_code"]:
+                continue
+            matched.append(peer.market_value_unit)
+            continue
+
+        if is_numismatic_raw:
+            if (peer.series or "").strip().lower() != self_series:
+                continue
+            if (peer.year or "").strip() != self_year:
+                continue
+            if (peer.mint_mark or "").strip().upper() != self_mm:
+                continue
+            peer_bucket = normalize_grade_bucket(peer.grade or peer.estimated_grade or "")
+            if self_grade_bucket != "ANY" and peer_bucket != "ANY" and peer_bucket != self_grade_bucket:
                 continue
             matched.append(peer.market_value_unit)
             continue
@@ -452,10 +517,12 @@ def lookup_vault_like_item_anchor(item: CollectionItem) -> dict[str, Any] | None
         median = ((matched[mid_i - 1] + matched[mid_i]) / Decimal("2")).quantize(Decimal("0.01"))
     # Allow mark/condition noise: max($3, 15% of median)
     slack = max(Decimal("3.00"), (median * Decimal("0.15")).quantize(Decimal("0.01")))
+    melt_floor = item.melt_value_unit or Decimal("0.00")
+    low_usd = max(Decimal("0.00"), melt_floor, (median - slack).quantize(Decimal("0.01")))
     return {
         "median_usd": median,
         "count": len(matched),
-        "low_usd": (median - slack).quantize(Decimal("0.01")),
+        "low_usd": low_usd,
         "high_usd": (median + slack).quantize(Decimal("0.01")),
         "slack_usd": slack,
     }
@@ -471,6 +538,7 @@ def reconcile_item_valuation(
     card_guide_res: dict[str, Any] | None = None,
     pc_res: dict[str, Any] | None = None,
     comps_res: dict[str, Any] | None = None,
+    local_price_res: dict[str, Any] | None = None,
     ai_val: Decimal | None = None,
     ai_raw: dict[str, Any] | None = None,
     bullion_bench: dict[str, Any] | None = None,
@@ -487,6 +555,7 @@ def reconcile_item_valuation(
         card_guide_res = card_guide_res or results.get("card_guide")
         pc_res = pc_res or results.get("pricecharting")
         comps_res = comps_res or results.get("comps")
+        local_price_res = local_price_res or results.get("local_price")
         if ai_val is None and "ai" in results:
             ai_tuple = results.get("ai")
             ai_val, ai_raw = ai_tuple if isinstance(ai_tuple, tuple) else (ai_tuple, {})
@@ -585,6 +654,19 @@ def reconcile_item_valuation(
         sources_payload["PRICECHARTING"] = {"value": str(v), "status": "OK"}
         candidate_quotes.append((40, CollectionItem.ValuationSource.COMPS, v))
 
+    if local_price_res and local_price_res.get("market_value"):
+        v = Decimal(str(local_price_res["market_value"])).quantize(Decimal("0.01"))
+        sources_payload["LOCAL_PRICE_REGISTRY"] = {
+            "value": str(v),
+            "low": local_price_res.get("low_usd"),
+            "high": local_price_res.get("high_usd"),
+            "entry_source": local_price_res.get("entry_source"),
+            "canonical_key": local_price_res.get("canonical_key"),
+            "as_of_date": local_price_res.get("as_of_date"),
+            "status": "OK" if local_price_res.get("is_live_synced") else "CURATED",
+        }
+        candidate_quotes.append((45, CollectionItem.ValuationSource.LOCAL_GUIDE, v))
+
     if ai_val is not None:
         ai_dict = ai_raw or {}
         sources_payload["AI_ESTIMATE"] = {
@@ -656,7 +738,7 @@ def reconcile_item_valuation(
                 bullion_grounded = True
             elif quotes[0][0] == CollectionItem.ValuationSource.AI_ESTIMATE:
                 ai_quote = quotes[0][1]
-                # All sovereign bullion strikes have at least raw dealer low floor
+                # All sovereign bullion strikes (including Tier-1 PF67/MS68 below 70) have at least dealer low floor
                 if ai_quote < bench_low:
                     ai_quote = bench_mid if (grading_tier in {"RAW", "TIER_3"} and not value_drivers_meta["has_numismatic_premium_driver"]) else bench_low
                     quotes[0] = (CollectionItem.ValuationSource.AI_ESTIMATE, ai_quote)
@@ -675,6 +757,41 @@ def reconcile_item_valuation(
                     if quotes[0][1] < bench_high:
                         quotes[0] = (CollectionItem.ValuationSource.AI_ESTIMATE, bench_high)
                         bullion_grounded = True
+            elif quotes[0][0] == CollectionItem.ValuationSource.LOCAL_GUIDE and grading_tier == "TIER_1":
+                if quotes[0][1] < bench_low:
+                    quotes[0] = (CollectionItem.ValuationSource.LOCAL_GUIDE, bench_low)
+                    bullion_grounded = True
+
+    # Cap Tier-3 OTHER slabs (no verified Tier-1 comps/guide) to raw/circulating baseline
+    tier3_capped = False
+    if (
+        value_drivers_meta["grading_tier"] == "TIER_3"
+        and quotes
+        and quotes[0][0] == CollectionItem.ValuationSource.AI_ESTIMATE
+        and not (
+            (cert_res and cert_res.get("market_value"))
+            or (gs_res and gs_res.get("market_value"))
+            or (nm_res and nm_res.get("market_value"))
+            or (comps_res and comps_res.get("count", 0) >= 1 and not comps_res.get("is_ask"))
+        )
+    ):
+        cap_ceiling = (
+            Decimal(str(local_price_res["high_usd"]))
+            if local_price_res and local_price_res.get("high_usd")
+            else (
+                Decimal(str(bullion_bench["high_usd"]))
+                if bullion_bench
+                else None
+            )
+        )
+        if cap_ceiling and quotes[0][1] > cap_ceiling:
+            target_mid = (
+                Decimal(str(local_price_res["market_value"]))
+                if local_price_res and local_price_res.get("market_value")
+                else cap_ceiling
+            )
+            quotes[0] = (CollectionItem.ValuationSource.AI_ESTIMATE, target_mid.quantize(Decimal("0.01")))
+            tier3_capped = True
 
     goldback_grounded = False
     if goldback_bench:
@@ -746,7 +863,7 @@ def reconcile_item_valuation(
             "count": like_item_anchor["count"],
             "status": "ANCHOR",
         }
-        # Soft-clamp primary quote (AI or otherwise estimate) into peer band when no hard guide/sold comps
+        # Soft-clamp only ungrounded AI estimates when no local registry, hard guide, or sold comps exist
         has_sold_comps = bool(
             comps_res
             and comps_res.get("count", 0) >= 1
@@ -756,8 +873,9 @@ def reconcile_item_valuation(
             (cert_res and cert_res.get("market_value"))
             or (gs_res and gs_res.get("market_value"))
             or (nm_res and nm_res.get("market_value"))
+            or (local_price_res and local_price_res.get("market_value"))
         )
-        if not has_sold_comps and not has_price_guide:
+        if not has_sold_comps and not has_price_guide and quotes[0][0] == CollectionItem.ValuationSource.AI_ESTIMATE:
             primary_src, primary_quote = quotes[0]
             peer_low = Decimal(str(like_item_anchor["low_usd"]))
             peer_high = Decimal(str(like_item_anchor["high_usd"]))
@@ -798,6 +916,11 @@ def reconcile_item_valuation(
     if comps_res and comps_res.get("low") and comps_res.get("high"):
         low_val = Decimal(str(comps_res["low"]))
         high_val = Decimal(str(comps_res["high"]))
+    elif local_price_res and (
+        final_source == CollectionItem.ValuationSource.LOCAL_GUIDE or tier3_capped
+    ):
+        low_val = Decimal(str(local_price_res["low_usd"]))
+        high_val = Decimal(str(local_price_res["high_usd"]))
     elif goldback_bench and goldback_grounded:
         low_val = Decimal(goldback_bench["low_usd"])
         high_val = Decimal(goldback_bench["high_usd"])
@@ -819,14 +942,17 @@ def reconcile_item_valuation(
 
     if melt_val > Decimal("0.00") and low_val is not None and low_val < melt_val:
         low_val = melt_val
+    if final_val is not None and low_val is not None and low_val > final_val:
+        low_val = final_val
     if final_val is not None and high_val is not None and high_val < final_val:
         high_val = final_val
 
-    # 5. Confidence scoring
+    # 5. Confidence scoring (exclude VAULT_LIKE_ITEM peer consistency check from inflating HIGH)
     eval_sources = [
         k
         for k, s in sources_payload.items()
-        if isinstance(s, dict)
+        if k != "VAULT_LIKE_ITEM"
+        and isinstance(s, dict)
         and s.get("status") not in {"NOT_CONFIGURED", "N/A", "LINK_ONLY"}
         and s.get("value") is not None
         and Decimal(str(s["value"])) > Decimal("0.00")
@@ -838,6 +964,7 @@ def reconcile_item_valuation(
             CollectionItem.ValuationSource.PCGS,
             CollectionItem.ValuationSource.GREYSHEET,
             CollectionItem.ValuationSource.NUMISMEDIA,
+            CollectionItem.ValuationSource.LOCAL_GUIDE,
         }
         for s, _ in quotes
     )
@@ -877,7 +1004,13 @@ def reconcile_item_valuation(
     if gs_res and gs_res.get("market_value"):
         drivers.append(f"Greysheet CDN valuation: ${gs_res["market_value"]}.")
     if nm_res and nm_res.get("market_value"):
-        drivers.append(f"NumisMedia FMV: ${nm_res["market_value"]}.")
+        v_nm = nm_res["market_value"]
+        drivers.append(f"NumisMedia FMV: ${v_nm}.")
+    if local_price_res and local_price_res.get("market_value"):
+        drivers.append(
+            f"Local Pricing Registry ({local_price_res.get('entry_source')} / {local_price_res.get('canonical_key')}): "
+            f"${local_price_res['low_usd']}–${local_price_res['high_usd']} (mid ${local_price_res['mid_usd']})."
+        )
     if comps_res:
         if comps_res.get("source") == "SEARCH_GROUNDING":
             drivers.append(
@@ -997,6 +1130,7 @@ def _narrative_quotes(
     bullion_bench: Any,
     goldback_bench: Any,
     fractional_bench: Any,
+    local_price_res: Any = None,
 ) -> list[tuple[str, Any]]:
     return [
         ("PCGS price guide", cert_res),
@@ -1007,6 +1141,7 @@ def _narrative_quotes(
         ("TCGplayer", tcg_res),
         ("Collectr", collectr_res),
         ("Marketplace comps", comps_res),
+        ("Local Pricing Registry", local_price_res),
         ("Dealer benchmark", bullion_bench),
         ("Goldback exchange", goldback_bench),
         ("Fractional metal benchmark", fractional_bench),
@@ -1020,16 +1155,20 @@ def appraise_item(
     from apps.catalog.canonical_identity import canonicalize_collection_item
     from apps.catalog.fractional_metal import apply_fractional_specs_to_item
     from apps.catalog.us_circulating import apply_emerging_liberty_specs_to_item
-    from apps.catalog.weight_and_metal import apply_stamped_weight_and_metal_to_item
+    from apps.catalog.weight_and_metal import (
+        apply_stamped_weight_and_metal_to_item,
+        normalize_item_physical_specs,
+    )
 
-    # Correct circulating US mis-IDs (e.g. Emerging Liberty dime as micro gold) first.
+    # Correct circulating US mis-IDs (e.g. Emerging Liberty dime as micro gold) & spec guardrails first.
     if apply_emerging_liberty_specs_to_item(item):
         item.save()
     else:
-        # Fill stamped fractional/full/kg/avdp weight & metal before melt & valuation.
+        changed_guard = normalize_item_physical_specs(item)
         changed_frac = apply_fractional_specs_to_item(item)
         changed_weight = apply_stamped_weight_and_metal_to_item(item)
-        if changed_frac or changed_weight:
+        changed_post = normalize_item_physical_specs(item)
+        if changed_guard or changed_frac or changed_weight or changed_post:
             item.save()
 
     # Standardize canonical title, series, units, grade, and holder tier before melt & cache lookup.
@@ -1328,6 +1467,10 @@ def appraise_item(
     )
     like_item_anchor = None if is_card else lookup_vault_like_item_anchor(item)
 
+    from apps.valuation.local_pricing import lookup_local_price
+
+    local_price_res = lookup_local_price(item, spots)
+
     from apps.valuation.ai_gate import (
         coverage_gaps,
         note_platform_vision_use,
@@ -1374,6 +1517,7 @@ def appraise_item(
         tcg_res,
         collectr_res,
         comps_res,
+        local_price_res,
         bullion_bench,
         goldback_bench,
         fractional_bench,
@@ -1393,7 +1537,7 @@ def appraise_item(
         market=market_for_narrative,
         market_quotes=_narrative_quotes(
             cert_res, gs_res, nm_res, card_guide_res, pc_res, tcg_res, collectr_res, comps_res,
-            bullion_bench, goldback_bench, fractional_bench,
+            bullion_bench, goldback_bench, fractional_bench, local_price_res,
         ),
     )
 
@@ -1473,10 +1617,14 @@ def appraise_item(
             _merge_enriched_specs(item, [("AI", ai_raw["inferred_specs"])])
             if apply_emerging_liberty_specs_to_item(item):
                 item.save()
-            elif apply_fractional_specs_to_item(item):
-                item.save()
+            else:
+                changed_frac = apply_fractional_specs_to_item(item)
+                changed_guard = normalize_item_physical_specs(item)
+                if changed_frac or changed_guard:
+                    item.save()
             refresh_item_melt_from_latest_spot(item, spots)
             bullion_bench, goldback_bench, fractional_bench = _benchmarks()
+            local_price_res = lookup_local_price(item, spots)
     else:
         note_platform_vision_use(skipped=True)
     _update_job_step(job, "ai", "DONE")
@@ -1489,6 +1637,7 @@ def appraise_item(
         card_guide_res=card_guide_res,
         pc_res=pc_res,
         comps_res=comps_res,
+        local_price_res=local_price_res,
         ai_val=ai_val,
         ai_raw=ai_raw,
         bullion_bench=bullion_bench,
@@ -1513,7 +1662,7 @@ def appraise_item(
         market=final_val,
         market_quotes=_narrative_quotes(
             cert_res, gs_res, nm_res, card_guide_res, pc_res, tcg_res, collectr_res, comps_res,
-            bullion_bench, goldback_bench, fractional_bench,
+            bullion_bench, goldback_bench, fractional_bench, local_price_res,
         ),
         ai_raw=None if ai_status == "SKIPPED_COVERED" else ai_raw,
         base_drivers=reconciled["valuation_drivers"],
@@ -1665,6 +1814,7 @@ def appraise_item(
                 "hold_outlook": hold_outlook,
                 "valuation_drivers": drivers,
                 "grounded_sources": ai_raw.get("grounded_sources") or [],
+                "grounding_status": ai_raw.get("grounding_status") or ("DISABLED" if ai_status == "SKIPPED_COVERED" else "UNKNOWN"),
                 "title_updated": title_change,
                 "errors": errors,
                 "ai_status": ai_status,

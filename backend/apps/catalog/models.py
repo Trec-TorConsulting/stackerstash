@@ -218,6 +218,7 @@ class CollectionItem(models.Model):
         GREYSHEET = "GREYSHEET", "Greysheet CDN"
         NUMISMEDIA = "NUMISMEDIA", "NumisMedia FMV"
         COMPS = "COMPS", "Realized Sold Comps"
+        LOCAL_GUIDE = "LOCAL_GUIDE", "Local Pricing Registry"
         AI_ESTIMATE = "AI_ESTIMATE", "AI Estimate"
 
     class ValuationConfidence(models.TextChoices):
