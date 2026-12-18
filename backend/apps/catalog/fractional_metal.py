@@ -215,6 +215,17 @@ def is_micro_fractional_context(*parts: str | None) -> bool:
     return bool(_MICRO_CONTEXT_RE.search(text) or _FRACTION_PATTERNS[0][0].search(text))
 
 
+_EXPLICIT_GRAM_OR_FULL_OZ_RE = re.compile(
+    r"(?<![/\d.])(?:\d+\.\d+\s*(?:g|gram|grams)\b|"
+    r"(?:1|2|5|10)\s*(?:troy\s*oz|oz\.?\s*t|ozt|oz|ounce|ounces)\b)",
+    re.I,
+)
+_EXPLICIT_FRACTION_STAMP_RE = re.compile(
+    r"(?<![/\d.])1\s*/\s*(?:2[,.]?000|1[,.]?000|500|400|250|200|100|50|25|20|10|4|2)\b",
+    re.I,
+)
+
+
 def parse_fractional_metal_key(
     *parts: str | None,
     skip_goldback: bool = True,
@@ -229,6 +240,13 @@ def parse_fractional_metal_key(
     if skip_goldback and is_goldback_context(text):
         return None
     if _is_circulating_us_coin_text(*parts):
+        return None
+    # Do not let 1.6g or 1 oz / 5 oz items be misclassified as 1/500 ozt unless a fraction is explicitly stamped.
+    if _EXPLICIT_GRAM_OR_FULL_OZ_RE.search(text) and not _EXPLICIT_FRACTION_STAMP_RE.search(text):
+        # Allow exact catalogued decimal grams (0.25g, 0.5g, 2.5g) to match their gram key, but skip 1.6g / 1 oz.
+        for pat, key in _FRACTION_PATTERNS:
+            if key.endswith("_G") and pat.search(text):
+                return key
         return None
     for pat, key in _FRACTION_PATTERNS:
         if pat.search(text):

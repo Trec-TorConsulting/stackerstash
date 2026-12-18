@@ -66,7 +66,7 @@ def refresh_item_melt_from_latest_spot(
             Decimal("0.01"), rounding=ROUND_HALF_UP
         )
         item.melt_value_unit = melt
-        if (
+        if melt > Decimal("0.00") and (
             item.valuation_source == CollectionItem.ValuationSource.SPOT_MELT
             or item.market_value_unit == Decimal("0.00")
         ):
@@ -569,7 +569,7 @@ def reconcile_item_valuation(
         comps_res = ai_raw.get("grounded_comps")
 
     sources_payload: dict[str, Any] = {}
-    if not is_card:
+    if not is_card and item.metal_type not in {"", CollectionItem.MetalType.NONE}:
         sources_payload["SPOT_MELT"] = {
             "value": str(item.melt_value_unit),
             "status": "OK" if item.melt_value_unit > 0 else "N/A",
@@ -692,7 +692,7 @@ def reconcile_item_valuation(
         }
 
     from apps.catalog.canonical_identity import normalize_grade_code
-    from apps.catalog.reference_data.value_drivers import detect_value_drivers
+    from apps.catalog.reference_data.value_drivers import detect_valuation_anomalies, detect_value_drivers
 
     item_attrs = item.attributes if isinstance(item.attributes, dict) else {}
     slab_desig = str(item_attrs.get("slab_designation") or "")
@@ -702,6 +702,14 @@ def reconcile_item_valuation(
         error_type=str(item.error_type or ""),
         slab_designation=slab_desig,
         grading_service=str(item.grading_service or ""),
+    )
+    anomaly_meta = detect_valuation_anomalies(
+        title=str(item.title or ""),
+        series=str(item.series or ""),
+        year=str(item.year or ""),
+        grading_service=str(item.grading_service or ""),
+        grade=str(item.grade or item.estimated_grade or ""),
+        metal_type=str(item.metal_type or ""),
     )
     bullion_grounded = False
     if bullion_bench:
@@ -792,6 +800,24 @@ def reconcile_item_valuation(
             )
             quotes[0] = (CollectionItem.ValuationSource.AI_ESTIMATE, target_mid.quantize(Decimal("0.01")))
             tier3_capped = True
+    if (
+        anomaly_meta.get("impossible_ms70")
+        and quotes
+        and quotes[0][0] == CollectionItem.ValuationSource.AI_ESTIMATE
+        and quotes[0][1] > Decimal("5.00")
+        and not (
+            (cert_res and cert_res.get("market_value"))
+            or (gs_res and gs_res.get("market_value"))
+            or (nm_res and nm_res.get("market_value"))
+        )
+    ):
+        fallback_cap = (
+            Decimal(str(local_price_res["market_value"]))
+            if local_price_res and local_price_res.get("market_value")
+            else Decimal("2.50")
+        )
+        quotes[0] = (CollectionItem.ValuationSource.AI_ESTIMATE, fallback_cap.quantize(Decimal("0.01")))
+        tier3_capped = True
 
     goldback_grounded = False
     if goldback_bench:
@@ -905,7 +931,7 @@ def reconcile_item_valuation(
             CollectionItem.ValuationSource.AI_ESTIMATE,
             CollectionItem.ValuationSource.COMPS,
         }
-    elif melt_val > Decimal("0.00"):
+    elif melt_val > Decimal("0.00") and item.metal_type not in {"", CollectionItem.MetalType.NONE}:
         final_val = melt_val
         final_source = CollectionItem.ValuationSource.SPOT_MELT
         is_estimate = False
@@ -1070,6 +1096,9 @@ def reconcile_item_valuation(
         )
         if third_note not in drivers:
             drivers.append(third_note)
+    for w in anomaly_meta.get("warnings") or []:
+        if w not in drivers:
+            drivers.append(w)
     for d in (ai_raw or {}).get("valuation_drivers") or []:
         if d not in drivers:
             drivers.append(d)
