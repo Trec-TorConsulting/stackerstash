@@ -13,8 +13,15 @@ import {
 } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { useInfiniteQuery, useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { Image as ExpoImage } from 'expo-image';
 import { api, CollectionItem, ContainerNode, resolveMediaUrl } from '../../services/api';
 import { CachedMediaImage } from '../../components/CachedMediaImage';
+import { pickVariant, useDataSaver } from '../../lib/responsiveImage';
+import {
+  type QueuedScan,
+  retryQueuedScan,
+  subscribeOfflineQueue,
+} from '../../services/offlineQueue';
 import { formatVaultWeight } from '../../utils/itemSpecs';
 import { useAuth } from '../../context/AuthContext';
 import { useWorkspacePermissions } from '../../hooks/useWorkspacePermissions';
@@ -34,9 +41,12 @@ import { VaultManagementModal } from './VaultManagementModal';
 import { FilterModal, FilterCriteria } from './FilterModal';
 
 export const VaultHomeScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
-  const { currentWorkspace } = useAuth();
+  const { user, currentWorkspace } = useAuth();
   const { canEdit } = useWorkspacePermissions();
+  const { enabled: dataSaver } = useDataSaver();
   const queryClient = useQueryClient();
+  const [queuedScans, setQueuedScans] = useState<QueuedScan[]>([]);
+  const prefetchedRef = useRef<Set<string>>(new Set());
   const [createVisible, setCreateVisible] = useState(false);
   const [createError, setCreateError] = useState<string | null>(null);
   const [search, setSearch] = useState('');
@@ -127,6 +137,24 @@ export const VaultHomeScreen: React.FC<{ navigation: any }> = ({ navigation }) =
     () => pagesData?.pages.flatMap((p) => p.items) ?? [],
     [pagesData]
   );
+
+  useEffect(() => subscribeOfflineQueue(setQueuedScans), []);
+
+  useEffect(() => {
+    if (dataSaver || rawItems.length === 0) return;
+    const urls: string[] = [];
+    for (const item of rawItems.slice(0, 30)) {
+      const v = pickVariant(item.primary_variants ?? item.photos?.[0]?.variants, 120, undefined, false);
+      const u = resolveMediaUrl(v?.url || item.primary_thumbnail_url);
+      if (u && !prefetchedRef.current.has(u)) {
+        prefetchedRef.current.add(u);
+        urls.push(u);
+      }
+    }
+    if (urls.length > 0 && typeof ExpoImage?.prefetch === 'function') {
+      void ExpoImage.prefetch(urls, 'memory-disk').catch(() => {});
+    }
+  }, [rawItems, dataSaver]);
 
   const categories = [
     { label: 'All', value: '' },
@@ -241,6 +269,9 @@ export const VaultHomeScreen: React.FC<{ navigation: any }> = ({ navigation }) =
         {photoUrl ? (
           <CachedMediaImage
             uri={photoUrl}
+            variants={item.primary_variants ?? item.photos?.[0]?.variants}
+            displayWidth={120}
+            blurPlaceholder={item.primary_placeholder ?? item.photos?.[0]?.placeholder}
             style={styles.thumbnail}
             fallbackStyle={styles.thumbnailPlaceholder}
             contentFit="contain"
@@ -404,6 +435,32 @@ export const VaultHomeScreen: React.FC<{ navigation: any }> = ({ navigation }) =
           )}
         />
       </View>
+
+      {/* Offline Upload Queue Banner */}
+      {queuedScans.length > 0 ? (
+        <View style={{ marginHorizontal: 16, marginBottom: 8, padding: 10, borderRadius: 10, backgroundColor: '#1E293B', borderWidth: 1, borderColor: '#334155' }}>
+          {queuedScans.map((q) => {
+            const done = q.photos.filter((p) => p.uploaded).length;
+            const total = q.photos.length;
+            return (
+              <View key={q.id} style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 2 }}>
+                <Text style={{ color: '#E2E8F0', fontSize: 12, flex: 1 }} numberOfLines={1}>
+                  {q.item.title || 'Queued scan'} ({done}/{total} photos){q.lastError ? ` • ${q.lastError}` : ''}
+                </Text>
+                {user?.id && currentWorkspace?.id ? (
+                  <TouchableOpacity
+                    onPress={() => void retryQueuedScan(q.id, { userId: user.id, workspaceId: currentWorkspace.id })}
+                    style={{ marginLeft: 8, paddingHorizontal: 8, paddingVertical: 4, borderRadius: 6, backgroundColor: '#F59E0B' }}
+                    testID={`retry-queued-${q.id}`}
+                  >
+                    <Text style={{ color: '#0B0F19', fontSize: 11, fontWeight: '600' }}>Retry</Text>
+                  </TouchableOpacity>
+                ) : null}
+              </View>
+            );
+          })}
+        </View>
+      ) : null}
 
       {/* Item List */}
       {isLoading ? (

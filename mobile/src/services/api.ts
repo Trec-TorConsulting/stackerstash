@@ -1,3 +1,4 @@
+import type { PhotoVariants } from '../lib/responsiveImage';
 import { Linking, Platform } from 'react-native';
 import {
   getAuthToken,
@@ -218,6 +219,8 @@ export interface ItemPhoto {
   url?: string;
   image_url?: string;
   thumbnail_url?: string;
+  variants?: PhotoVariants;
+  placeholder?: string | null;
   label:
     | 'OBVERSE'
     | 'REVERSE'
@@ -325,6 +328,8 @@ export interface CollectionItem {
   photos: ItemPhoto[];
   primary_photo_url?: string | null;
   primary_thumbnail_url?: string | null;
+  primary_variants?: PhotoVariants;
+  primary_placeholder?: string | null;
   created_at?: string;
   updated_at?: string;
 }
@@ -733,7 +738,7 @@ export const api = {
     isPrimary = false,
     shapeHint?: string,
     removeBackground = true,
-    options: { autoCrop?: boolean } = {}
+    options: { autoCrop?: boolean; idempotencyKey?: string } = {}
   ) => {
     const form = new FormData();
     const filename = fileUri.split('/').pop() || 'photo.jpg';
@@ -748,10 +753,29 @@ export const api = {
       form.append('shape_hint', shapeHint);
     }
 
-    return apiFetch<ItemPhoto>(`/catalog/items/${itemId}/photos`, {
-      method: 'POST',
-      body: form,
-    });
+    const key =
+      options.idempotencyKey ||
+      `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
+    const maxRetries = 3;
+    let lastErr: unknown;
+    for (let attempt = 0; attempt <= maxRetries; attempt += 1) {
+      try {
+        return await apiFetch<ItemPhoto>(`/catalog/items/${itemId}/photos`, {
+          method: 'POST',
+          body: form,
+          headers: { 'Idempotency-Key': key },
+        });
+      } catch (err) {
+        lastErr = err;
+        const status = err instanceof ApiError ? err.status : undefined;
+        const retryable =
+          status === undefined || status === 408 || status === 425 || status === 429 || status >= 500;
+        if (attempt === maxRetries || !retryable) throw err;
+        const delayMs = Math.min(8000, 800 * 2 ** attempt);
+        await new Promise((r) => setTimeout(r, delayMs));
+      }
+    }
+    throw lastErr;
   },
 
   deletePhoto: (itemId: string, photoId: string) =>

@@ -8,7 +8,7 @@ from typing import Any
 from uuid import UUID
 
 from django.core.files.base import ContentFile
-from django.db import transaction
+from django.db import IntegrityError, transaction
 from django.db.models import Q
 from django.http import StreamingHttpResponse
 from django.shortcuts import get_object_or_404
@@ -25,6 +25,8 @@ from apps.accounts.models import (
 from apps.valuation.valuation_math import liquidation_value_unit, quantize_money
 from config.csv_safety import csv_safe_cell
 from config.media_signing import build_signed_media_url
+
+from .image_variants import apply_variants, variant_storage_names
 
 from .holds import HOLD_BLOCKED_STATUSES, assert_not_on_hold
 from .image_processing import (
@@ -44,7 +46,7 @@ from .importer import (
     normalize_weight_unit,
     preview_csv,
 )
-from .models import CollectionItem, Container, ItemPhoto, TaxonomyNode
+from .models import CollectionItem, Container, ItemPhoto, PhotoUploadKey, TaxonomyNode
 from .presets import ITEM_PRESETS
 from .reference_api import reference_router
 from .showcase_api import showcase_router
@@ -96,10 +98,19 @@ class ContainerOut(Schema):
 ContainerOut.model_rebuild()
 
 
+class PhotoVariantOut(Schema):
+    url: str
+    width: int
+    height: int
+    bytes: int
+
+
 class PhotoOut(Schema):
     id: UUID
     url: str
     thumbnail_url: str | None = None
+    variants: dict[str, PhotoVariantOut] = {}
+    placeholder: str | None = None
     label: str
     is_primary: bool
     sort_order: int
@@ -363,6 +374,8 @@ class ItemOut(Schema):
     notes: str
     primary_photo_url: str | None
     primary_thumbnail_url: str | None = None
+    primary_variants: dict[str, PhotoVariantOut] = {}
+    primary_placeholder: str | None = None
     photos: list[PhotoOut]
     created_at: datetime
     updated_at: datetime
@@ -435,10 +448,21 @@ def _signed_field_url(field) -> str | None:
 def _photo_to_out(photo: ItemPhoto) -> PhotoOut:
     url = _signed_field_url(photo.image) or ""
     thumb_url = _signed_field_url(photo.thumbnail) or (url or None)
+    variants_out: dict[str, PhotoVariantOut] = {}
+    for tier, meta in (photo.variants or {}).items():
+        if isinstance(meta, dict) and meta.get("path"):
+            variants_out[str(tier)] = PhotoVariantOut(
+                url=build_signed_media_url(meta["path"]),
+                width=int(meta.get("width") or 0),
+                height=int(meta.get("height") or 0),
+                bytes=int(meta.get("bytes") or 0),
+            )
     return PhotoOut(
         id=photo.id,
         url=url,
         thumbnail_url=thumb_url,
+        variants=variants_out,
+        placeholder=photo.placeholder or None,
         label=photo.label,
         is_primary=photo.is_primary,
         sort_order=photo.sort_order,
@@ -625,6 +649,8 @@ def _item_to_out(
         notes=item.notes,
         primary_photo_url=(primary_out.url or None) if primary_out else None,
         primary_thumbnail_url=primary_out.thumbnail_url if primary_out else None,
+        primary_variants=primary_out.variants if primary_out else {},
+        primary_placeholder=primary_out.placeholder if primary_out else None,
         photos=photo_outs,
         created_at=item.created_at,
         updated_at=item.updated_at,
@@ -639,6 +665,7 @@ def _delete_photo_files(photo: ItemPhoto) -> None:
         for n in (
             photo.image.name if photo.image else "",
             photo.thumbnail.name if photo.thumbnail else "",
+            *variant_storage_names(photo),
         )
         if n
     ]
@@ -1756,7 +1783,7 @@ def _upsert_item_photo(
     except Exception:
         thumb_content = None
     next_order = item.photos.count() + 1
-    return ItemPhoto.objects.create(
+    created = ItemPhoto.objects.create(
         workspace=workspace,
         item=item,
         image=ContentFile(processed_bytes, name=f"photo-{label.lower()}.{ext}"),
@@ -1767,6 +1794,8 @@ def _upsert_item_photo(
         width=width,
         height=height,
     )
+    apply_variants(created, processed_bytes)
+    return created
 
 
 def _item_shape_hint(item: CollectionItem, label: str) -> str | None:
@@ -1866,6 +1895,84 @@ def upload_item_photo(
     clean_cutout: bool = Form(False),
     shape_hint: str | None = Form(None),
 ):
+    """Upload a photo. Honors an optional ``Idempotency-Key`` header: a retry with the same key
+    returns the photo created by the first attempt instead of creating a duplicate."""
+    headers = getattr(request, "headers", None)
+    key = ((headers.get("Idempotency-Key") if headers else None) or "").strip()[:128]
+    if not key:
+        return _upload_item_photo_core(
+            request, item_id, file, label, is_primary, auto_crop,
+            remove_background, clean_cutout, shape_hint,
+        )
+    require_editor(request)
+    existing = (
+        PhotoUploadKey.objects.filter(
+            workspace=request.workspace, item_id=item_id, key=key, photo__isnull=False
+        )
+        .select_related("photo")
+        .first()
+    )
+    if existing is not None:
+        return Status(201, _photo_to_out(existing.photo))
+    result = _upload_item_photo_core(
+        request, item_id, file, label, is_primary, auto_crop,
+        remove_background, clean_cutout, shape_hint,
+    )
+    photo_id = getattr(result.value if hasattr(result, "value") else result, "id", None)
+    if photo_id:
+        try:
+            with transaction.atomic():
+                PhotoUploadKey.objects.create(
+                    workspace=request.workspace, item_id=item_id, key=key, photo_id=photo_id
+                )
+        except IntegrityError:
+            # Concurrent retry won the race: drop this duplicate, return the winner's photo.
+            winner = (
+                PhotoUploadKey.objects.filter(workspace=request.workspace, item_id=item_id, key=key)
+                .select_related("photo")
+                .first()
+            )
+            dup = ItemPhoto.objects.filter(id=photo_id).first()
+            if dup is not None and winner is not None and winner.photo_id != dup.id:
+                _delete_photo_files(dup)
+                dup.delete()
+                return Status(201, _photo_to_out(winner.photo))
+    return result
+
+
+def _enforce_image_pixel_limits(raw_bytes: bytes) -> None:
+    """Reject decompression bombs from the header alone (no full decode): 413 with a clear message."""
+    from .image_io import MAX_IMAGE_EDGE, MAX_IMAGE_PIXELS, configure_image_decoders
+
+    configure_image_decoders()
+    try:
+        with Image.open(io.BytesIO(raw_bytes)) as probe:
+            width, height = probe.size
+    except (Image.DecompressionBombError, Image.DecompressionBombWarning) as exc:
+        raise HttpError(
+            413, "Image is too large to process. Resize it below 25 megapixels and try again."
+        ) from exc
+    except Exception:
+        return  # malformed files are reported by the verify step with a 400
+    if width * height > MAX_IMAGE_PIXELS or max(width, height) > MAX_IMAGE_EDGE:
+        raise HttpError(
+            413,
+            f"Image is {width}x{height}px; the limit is {MAX_IMAGE_PIXELS // 1_000_000} megapixels "
+            f"and {MAX_IMAGE_EDGE}px per side. Resize it and try again.",
+        )
+
+
+def _upload_item_photo_core(
+    request,
+    item_id: UUID,
+    file: UploadedFile,
+    label: str,
+    is_primary: bool,
+    auto_crop: bool,
+    remove_background: bool,
+    clean_cutout: bool,
+    shape_hint: str | None,
+):
     """
     Upload a photo. When ``auto_crop`` is true (default) the server detects the
     item's edges and crops to them. When ``remove_background`` or ``clean_cutout``
@@ -1889,6 +1996,7 @@ def upload_item_photo(
     if len(raw_bytes) > MAX_UPLOAD_BYTES:
         raise HttpError(400, "Uploaded photo exceeds 10 MB size limit.")
 
+    _enforce_image_pixel_limits(raw_bytes)
     try:
         with Image.open(io.BytesIO(raw_bytes)) as img:
             img.verify()
@@ -2053,6 +2161,7 @@ def upload_item_photo(
         width=width,
         height=height,
     )
+    apply_variants(photo, processed_bytes)
 
     return Status(201, _photo_to_out(photo))
 
@@ -2090,6 +2199,7 @@ def rotate_item_photo(request, item_id: UUID, photo_id: UUID, payload: RotatePho
     photo.width = width
     photo.height = height
     photo.save(update_fields=["image", "thumbnail", "width", "height"])
+    apply_variants(photo, processed_bytes)
     if old_name and old_name != photo.image.name:
         photo.image.storage.delete(old_name)
     if old_thumb_name and old_thumb_name != (photo.thumbnail.name if photo.thumbnail else ""):

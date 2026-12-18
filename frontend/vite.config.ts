@@ -88,12 +88,21 @@ export default defineConfig({
             options: {
               cacheName: "item-media-cache",
               expiration: {
-                maxEntries: 300,
-                maxAgeSeconds: 60 * 60,
+                maxEntries: 600,
+                // Media paths are uuid-versioned (immutable), so a long TTL is safe.
+                maxAgeSeconds: 60 * 60 * 24 * 30,
+                purgeOnQuotaError: true,
               },
               cacheableResponse: {
                 statuses: [200],
               },
+              plugins: [
+                {
+                  // Key by the unsigned path so hourly URL re-signing never re-downloads an image.
+                  cacheKeyWillBeUsed: async ({ request }: { request: Request }) =>
+                    request.url.replace(/\/media\/s\/\d+\/[0-9a-f]{32}\//, "/media/"),
+                },
+              ],
             },
           },
         ],

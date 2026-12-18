@@ -554,6 +554,10 @@ class ItemPhoto(models.Model):
     thumbnail = models.ImageField(
         upload_to=item_photo_upload_path, max_length=255, null=True, blank=True
     )
+    # Responsive WebP variants keyed by width tier: {"320": {"path","width","height","bytes"}, ...}
+    variants = models.JSONField(default=dict, blank=True)
+    # Tiny (<=2KB) WebP data URI used for blur-up while the real image loads.
+    placeholder = models.TextField(blank=True, default="")
     label = models.CharField(max_length=16, choices=Label.choices, default=Label.OBVERSE)
     is_primary = models.BooleanField(default=False)
     sort_order = models.PositiveIntegerField(default=0)
@@ -584,10 +588,32 @@ class ItemPhoto(models.Model):
         return f"{self.item.title} [{self.label}]"
 
 
+class PhotoUploadKey(models.Model):
+    """Idempotency record so a retried photo upload returns the first result, never a duplicate."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    workspace = models.ForeignKey(
+        Workspace, on_delete=models.CASCADE, related_name="photo_upload_keys"
+    )
+    item = models.ForeignKey(CollectionItem, on_delete=models.CASCADE, related_name="+")
+    key = models.CharField(max_length=128)
+    photo = models.ForeignKey(ItemPhoto, null=True, blank=True, on_delete=models.CASCADE, related_name="+")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["workspace", "item", "key"], name="uniq_photo_upload_key_per_item"
+            )
+        ]
+        indexes = [models.Index(fields=["created_at"], name="cat_photokey_created_idx")]
+
+
 @receiver(post_delete, sender=ItemPhoto)
 def _cleanup_item_photo_files_on_delete(sender, instance: ItemPhoto, **kwargs) -> None:
     storage = instance.image.storage if instance.image else None
     names = [n for n in (instance.image.name if instance.image else "", instance.thumbnail.name if instance.thumbnail else "") if n]
+    names += [m["path"] for m in (instance.variants or {}).values() if isinstance(m, dict) and m.get("path")]
     if storage and names:
         transaction.on_commit(lambda: [storage.delete(n) for n in names])
 

@@ -22,6 +22,7 @@ from apps.accounts.models import (
 )
 from apps.valuation.services import refresh_item_melt_from_latest_spot
 
+from .image_variants import apply_variants
 from .image_processing import generate_image_thumbnail, process_item_image
 from .models import CollectionItem, Container, ItemPhoto
 
@@ -857,6 +858,7 @@ def import_mapped_csv(
             except Exception as exc:
                 logger.debug("Import thumbnail generation skipped for %s: %s", photo.id, exc)
             photo.image.save(f"import-{label.lower()}.{ext}", ContentFile(content), save=True)
+            apply_variants(photo, content)
 
     if auto_appraise and created_item_ids:
         _enqueue_csv_batch_appraisals(created_item_ids, workspace.id)

@@ -4,6 +4,13 @@ import { Image as ExpoImage, ImageContentFit, ImageStyle } from 'expo-image';
 import NetInfo from '@react-native-community/netinfo';
 import { QueryClientContext } from '@tanstack/react-query';
 import { Coins } from 'lucide-react-native';
+import {
+  pickVariant,
+  stableMediaCacheKey,
+  useDataSaver,
+  type PhotoVariants,
+} from '../lib/responsiveImage';
+import { resolveMediaUrl } from '../services/api';
 
 const SIGNED_URL_RECOVERY_COOLDOWN_MS = 30_000;
 const lastInvalidatedByKey = new Map<string, number>();
@@ -19,6 +26,10 @@ export function resetSignedUrlRecoveryThrottle(): void {
 export interface CachedMediaImageProps {
   uri?: string | null;
   placeholderUri?: string | null;
+  variants?: PhotoVariants | null;
+  displayWidth?: number;
+  blurPlaceholder?: string | null;
+  dataSaver?: boolean;
   style?: StyleProp<ImageStyle>;
   fallbackStyle?: StyleProp<ViewStyle>;
   contentFit?: ImageContentFit;
@@ -33,6 +44,10 @@ export interface CachedMediaImageProps {
 export function CachedMediaImage({
   uri,
   placeholderUri,
+  variants,
+  displayWidth,
+  blurPlaceholder,
+  dataSaver,
   style,
   fallbackStyle,
   contentFit = 'cover',
@@ -44,17 +59,22 @@ export function CachedMediaImage({
   onError,
 }: CachedMediaImageProps) {
   const queryClient = useContext(QueryClientContext);
+  const { enabled: hookDataSaver } = useDataSaver();
+  const effectiveDataSaver = dataSaver ?? hookDataSaver;
+  const pickedVariant =
+    variants && displayWidth ? pickVariant(variants, displayWidth, undefined, effectiveDataSaver) : undefined;
+  const effectiveUri = (pickedVariant?.url ? resolveMediaUrl(pickedVariant.url) : undefined) || uri;
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     setFailed(false);
-  }, [uri]);
+  }, [effectiveUri]);
 
   const handleImageError = () => {
     setFailed(true);
     onError?.();
 
-    if (!queryClient || !isSignedMediaUrl(uri) || !invalidateQueryKeys?.length) {
+    if (!queryClient || !isSignedMediaUrl(effectiveUri) || !invalidateQueryKeys?.length) {
       return;
     }
 
@@ -87,7 +107,7 @@ export function CachedMediaImage({
       });
   };
 
-  if (!uri || failed) {
+  if (!effectiveUri || failed) {
     return (
       <View
         style={[styles.fallback, style as StyleProp<ViewStyle>, fallbackStyle]}
@@ -99,15 +119,24 @@ export function CachedMediaImage({
     );
   }
 
+  const stableKey = stableMediaCacheKey(effectiveUri);
+  const source = stableKey ? { uri: effectiveUri, cacheKey: stableKey } : { uri: effectiveUri };
+  const resolvedPlaceholder =
+    placeholderUri && placeholderUri !== effectiveUri
+      ? { uri: placeholderUri }
+      : blurPlaceholder
+        ? { uri: blurPlaceholder }
+        : undefined;
+
   return (
     <ExpoImage
-      source={{ uri }}
-      placeholder={placeholderUri && placeholderUri !== uri ? { uri: placeholderUri } : undefined}
+      source={source}
+      placeholder={resolvedPlaceholder}
       placeholderContentFit={contentFit}
       contentFit={contentFit}
       cachePolicy="memory-disk"
       transition={150}
-      recyclingKey={recyclingKey ?? uri}
+      recyclingKey={recyclingKey ?? stableKey ?? effectiveUri}
       style={style}
       accessibilityLabel={accessibilityLabel}
       testID={testID}

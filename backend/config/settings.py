@@ -543,6 +543,8 @@ USE_X_ACCEL_REDIRECT = os.getenv("USE_X_ACCEL_REDIRECT", "false").lower() in {"1
 # Explicit operator acknowledgement that nginx and the backend share the media mount.
 MEDIA_ACCEL_VOLUME = os.getenv("MEDIA_ACCEL_VOLUME", "false").lower() in {"1", "true", "yes"}
 MEDIA_IMG_ORIGINS = os.getenv("MEDIA_IMG_ORIGINS", "").strip()
+# Seconds a client may reuse the 302 to the presigned S3/CDN URL (must stay below the URL lifetime).
+MEDIA_REDIRECT_MAX_AGE = int(os.getenv("MEDIA_REDIRECT_MAX_AGE_SECONDS", "3000"))
 if MEDIA_STORAGE_BACKEND == "s3":
     STORAGES = {
         "default": {
@@ -553,7 +555,12 @@ if MEDIA_STORAGE_BACKEND == "s3":
                 "region_name": os.getenv("AWS_S3_REGION_NAME", "auto"),
                 "default_acl": "private",
                 "querystring_auth": True,
-                "querystring_expire": 300,
+                # Presigned redirect target lifetime. Keep >= the redirect's own cache window
+                # (see MEDIA_REDIRECT_MAX_AGE) so a cached 302 never points at an expired URL.
+                "querystring_expire": int(os.getenv("MEDIA_S3_URL_EXPIRE_SECONDS", "3600")),
+                # Variant/original object paths are uuid-versioned, hence safe to cache forever.
+                "object_parameters": {"CacheControl": "private, max-age=31536000, immutable"},
+                "custom_domain": os.getenv("AWS_S3_CUSTOM_DOMAIN", "") or None,
                 "signature_version": "s3v4",
                 "file_overwrite": False,
             },

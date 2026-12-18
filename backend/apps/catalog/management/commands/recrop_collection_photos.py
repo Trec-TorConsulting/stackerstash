@@ -141,6 +141,9 @@ class Command(BaseCommand):
                 photo.width = new_w
                 photo.height = new_h
                 photo.save(update_fields=["image", "width", "height"])
+                from apps.catalog.image_variants import apply_variants
+
+                apply_variants(photo, processed_bytes)
 
                 if old_name and old_name != photo.image.name:
                     try:

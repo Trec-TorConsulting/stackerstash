@@ -1,3 +1,4 @@
+import { SignedImage } from "../components/SignedImage";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { ChevronLeft, ChevronRight, Mail, ShieldCheck, X } from "lucide-react";
 import { useEffect, useId, useState, type FormEvent } from "react";
@@ -246,8 +247,12 @@ function Lightbox({
         <div className="space-y-2">
           <div className="relative rounded-xl bg-slate-950 border border-slate-800 aspect-square flex items-center justify-center overflow-hidden">
             {photo ? (
-              <img
+              <SignedImage
                 src={photo.url}
+                variants={photo.variants}
+                placeholder={photo.placeholder}
+                sizes="(min-width:768px) 50vw, 100vw"
+                displayWidth={640}
                 alt={`${item.title} — ${photo.label.toLowerCase().replace(/_/g, " ")}`}
                 className="h-full w-full object-contain"
               />
@@ -432,8 +437,12 @@ export function PublicShowcasePage() {
                       >
                         <div className="aspect-square bg-slate-950 flex items-center justify-center overflow-hidden">
                           {photo ? (
-                            <img
+                            <SignedImage
                               src={photo.thumbnail_url || photo.url}
+                              variants={photo.variants}
+                              placeholder={photo.placeholder}
+                              sizes="(min-width:1024px) 25vw, (min-width:640px) 33vw, 50vw"
+                              displayWidth={320}
                               alt={item.title}
                               loading="lazy"
                               decoding="async"

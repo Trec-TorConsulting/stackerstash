@@ -325,6 +325,12 @@ class WorkspaceMemberPatchIn(Schema):
     role: str
 
 
+def _photo_variant_names(photo) -> list[str]:
+    from apps.catalog.image_variants import variant_storage_names
+
+    return variant_storage_names(photo)
+
+
 def _serialize_workspace(
     ws: Workspace,
     item_count: int = 0,
@@ -1072,6 +1078,8 @@ def delete_me(request, payload: DeleteAccountIn):
                 media_cleanup.append((photo.image.storage, photo.image.name))
             if photo.thumbnail and photo.thumbnail.name:
                 media_cleanup.append((photo.thumbnail.storage, photo.thumbnail.name))
+            for _vn in _photo_variant_names(photo):
+                media_cleanup.append((photo.image.storage, _vn))
         Workspace.objects.filter(id__in=[ws.id for ws in owned_workspaces]).delete()
 
     user.delete()
@@ -1263,6 +1271,8 @@ def delete_workspace(request, workspace_id: UUID):
             media_cleanup.append((photo.image.storage, photo.image.name))
         if photo.thumbnail and photo.thumbnail.name:
             media_cleanup.append((photo.thumbnail.storage, photo.thumbnail.name))
+        for _vn in _photo_variant_names(photo):
+            media_cleanup.append((photo.image.storage, _vn))
 
     ws.delete()
     _schedule_media_cleanup(media_cleanup)

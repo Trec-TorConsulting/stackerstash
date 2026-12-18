@@ -5,6 +5,7 @@ import re
 import secrets
 from datetime import datetime
 from decimal import Decimal
+from typing import Any
 from uuid import UUID
 
 from django.db import IntegrityError, transaction
@@ -363,6 +364,8 @@ def delete_showcase(request, showcase_id: UUID):
 class PublicShowcasePhotoOut(Schema):
     url: str
     thumbnail_url: str | None = None
+    variants: dict[str, dict[str, Any]] = {}
+    placeholder: str | None = None
     label: str
     is_primary: bool
 
@@ -468,8 +471,23 @@ def _public_photo(photo: ItemPhoto) -> PublicShowcasePhotoOut | None:
         if photo.thumbnail and getattr(photo.thumbnail, "name", "")
         else url
     )
+    variants = {
+        str(tier): {
+            "url": build_signed_media_url(meta["path"]),
+            "width": int(meta.get("width") or 0),
+            "height": int(meta.get("height") or 0),
+            "bytes": int(meta.get("bytes") or 0),
+        }
+        for tier, meta in (photo.variants or {}).items()
+        if isinstance(meta, dict) and meta.get("path")
+    }
     return PublicShowcasePhotoOut(
-        url=url, thumbnail_url=thumb or None, label=photo.label, is_primary=photo.is_primary
+        url=url,
+        thumbnail_url=thumb or None,
+        variants=variants,
+        placeholder=photo.placeholder or None,
+        label=photo.label,
+        is_primary=photo.is_primary,
     )
 
 

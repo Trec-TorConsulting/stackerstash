@@ -775,6 +775,11 @@ function ItemDetailContent({
               >
                 <SignedImage
                   src={displayUrl}
+                  variants={activePhoto?.variants}
+                  placeholder={activePhoto?.placeholder}
+                  sizes="(min-width:1024px) 50vw, 100vw"
+                  displayWidth={640}
+                  loading="eager"
                   cacheKey={`item:${item.id}:${activePhoto?.id || "primary"}`}
                   onRefreshUrl={() => void refetch()}
                   alt={item.title}
@@ -829,6 +834,12 @@ function ItemDetailContent({
                 >
                   <SignedImage
                     src={p.thumbnail_url || p.url}
+                    variants={p.variants}
+                    placeholder={p.placeholder}
+                    sizes="64px"
+                    displayWidth={64}
+                    width={64}
+                    height={64}
                     cacheKey={`thumb:${item.id}:${p.id}`}
                     onRefreshUrl={() => void refetch()}
                     alt={p.label}
@@ -1962,7 +1973,11 @@ function ItemDetailContent({
 
       {isLightboxOpen && (() => {
         const currentPhoto = item.photos[lightboxIndex] || item.photos[0];
-        const photoUrl = currentPhoto?.url || displayUrl;
+        // Progressive: fit-to-screen uses the 1080 variant; the 2048px original loads only when zoomed.
+        const photoUrl =
+          (lightboxZoom <= 1 ? currentPhoto?.variants?.["1080"]?.url : undefined) ||
+          currentPhoto?.url ||
+          displayUrl;
         return (
           <Modal
             open={isLightboxOpen}

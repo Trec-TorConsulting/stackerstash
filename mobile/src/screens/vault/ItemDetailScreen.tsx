@@ -491,7 +491,7 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
         >
           {validPhotos.map((p, idx) => {
             const photoUri = resolveMediaUrl(p.url || p.image_url || p.thumbnail_url);
-            const thumbUri = resolveMediaUrl(p.thumbnail_url);
+            const thumbUri = resolveMediaUrl(p.variants?.['320']?.url || p.thumbnail_url);
             return (
               <TouchableOpacity
                 key={p.id || idx}
@@ -509,6 +509,9 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
                   <CachedMediaImage
                     uri={photoUri}
                     placeholderUri={thumbUri}
+                    variants={p.variants}
+                    displayWidth={slideWidth}
+                    blurPlaceholder={p.placeholder}
                     style={styles.heroImage}
                     contentFit="cover"
                     recyclingKey={p.id || `${id}-${idx}`}
@@ -543,6 +546,9 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
             <CachedMediaImage
               uri={fallbackPhoto}
               placeholderUri={resolveMediaUrl(item.primary_thumbnail_url)}
+              variants={item.primary_variants}
+              displayWidth={slideWidth}
+              blurPlaceholder={item.primary_placeholder}
               style={styles.heroImage}
               contentFit="cover"
               recyclingKey={`fallback-${id}`}

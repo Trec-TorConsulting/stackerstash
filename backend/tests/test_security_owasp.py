@@ -76,7 +76,7 @@ def test_a01_broken_access_control_and_media_signatures(api_client, user_a, user
     signed_ws_url = build_signed_media_url(ws_rel)
     ok_media = api_client.get(signed_ws_url)
     assert ok_media.status_code == 200
-    assert ok_media["Cache-Control"] == "private, max-age=3600, no-transform"
+    assert ok_media["Cache-Control"] == "private, max-age=31536000, immutable, no-transform"
     assert ok_media["X-Content-Type-Options"] == "nosniff"
     assert ok_media["Content-Security-Policy"] == "default-src 'none'; img-src 'self'"
     assert ok_media["Referrer-Policy"] == "same-origin"

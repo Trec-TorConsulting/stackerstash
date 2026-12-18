@@ -70,6 +70,11 @@ export function CollectionItemCard({
         {photoUrl ? (
           <SignedImage
             src={photoUrl}
+            variants={item.primary_variants}
+            placeholder={item.primary_placeholder}
+            sizes="(min-width:1280px) 20vw, (min-width:1024px) 25vw, (min-width:640px) 33vw, 50vw"
+            width={320}
+            height={320}
             cacheKey={`collection:${item.id}`}
             onRefreshUrl={onRefreshUrl}
             alt={item.title}

@@ -1,3 +1,6 @@
+import type { PhotoVariants } from "./responsiveImage";
+import { newIdempotencyKey, withUploadRetry } from "./uploadRetry";
+
 export const TOKEN_KEY = "stackerstash_token";
 export const WORKSPACE_ID_KEY = "stackerstash_workspace_id";
 
@@ -390,6 +393,10 @@ export interface ItemPhoto {
   id: string;
   url: string;
   thumbnail_url?: string | null;
+  /** Responsive WebP variants keyed by width tier ("320" | "720" | "1080"). */
+  variants?: PhotoVariants;
+  /** Tiny WebP data URI for blur-up while loading. */
+  placeholder?: string | null;
   label: string;
   is_primary: boolean;
   sort_order: number;
@@ -498,6 +505,8 @@ export interface CollectionItem {
   want_list_matches?: WantListMatch[];
   primary_photo_url: string | null;
   primary_thumbnail_url?: string | null;
+  primary_variants?: PhotoVariants;
+  primary_placeholder?: string | null;
   photos: ItemPhoto[];
   intake_source?: string;
   photo_verification_status?: string;
@@ -1394,6 +1403,8 @@ export interface ShowcaseInput {
 export interface PublicShowcasePhoto {
   url: string;
   thumbnail_url?: string | null;
+  variants?: PhotoVariants;
+  placeholder?: string | null;
   label: string;
   is_primary: boolean;
 }
@@ -1903,7 +1914,16 @@ export const api = {
     if (options.shapeHint) {
       form.append("shape_hint", options.shapeHint);
     }
-    return apiFetch<ItemPhoto>(`/catalog/items/${encodePathSegment(itemId)}/photos`, { method: "POST", body: form });
+    // One key per logical upload: retries after a dropped connection return the first result
+    // instead of creating a duplicate photo.
+    const idempotencyKey = newIdempotencyKey();
+    return withUploadRetry(() =>
+      apiFetch<ItemPhoto>(`/catalog/items/${encodePathSegment(itemId)}/photos`, {
+        method: "POST",
+        body: form,
+        headers: { "Idempotency-Key": idempotencyKey },
+      })
+    );
   },
   rotatePhoto: (itemId: string, photoId: string, degrees: number = 90) =>
     apiFetch<ItemPhoto>(
