@@ -320,40 +320,28 @@ def parse_ocr_numismatic_hints(
 
     # 7. Metal, purity, weight
     # Circulating / plated novelty must not inherit bullion defaults.
-    plated = bool(re.search(r"\b(?:\d{1,2}\s*K(?:T|ARAT)?\s+)?GOLD[-\s]?PLATED\b|\bPLATED\b|\bGOLD\s+PLATE\b", upper))
-    metal_type = "NONE"
-    if "PLATINUM" in upper and not plated:
-        metal_type = "PLATINUM"
-    elif "PALLADIUM" in upper and not plated:
-        metal_type = "PALLADIUM"
-    elif re.search(r"\bSTEEL\b", upper) and re.search(r"\b(?:CENT|PENNY|WHEAT)\b", upper):
-        metal_type = "NONE"  # wartime steel cent — not gold/copper bullion
-    elif "GOLD" in upper and "CERTIFICATE" not in upper and not plated:
-        metal_type = "GOLD"
-    elif "SILVER" in upper and "CERTIFICATE" not in upper and not plated:
-        metal_type = "SILVER"
-    elif "COPPER" in upper and not plated:
-        metal_type = "COPPER"
+    plated = bool(
+        re.search(
+            r"\b(?:\d{1,2}\s*K(?:T|ARAT)?\s+)?GOLD[-\s]?PLATED\b|\bPLATED\b|\bGOLD\s+PLATE\b",
+            upper,
+        )
+    )
+    from apps.catalog.weight_and_metal import (
+        parse_stamped_metal,
+        parse_stamped_purity,
+        parse_stamped_weight,
+    )
 
-    # Only claim purity when a fineness stamp is visible — never default to .999.
-    purity = 0.0
-    purity_match = re.search(r"(?:^|\s|\.)(9999|999|995|925|900)\b", upper)
-    if purity_match and not plated:
-        raw_p = purity_match.group(1)
-        purity = float(f"0.{raw_p}")
+    metal_type = parse_stamped_metal(text) or "NONE" if not plated else "NONE"
+    purity_dec = parse_stamped_purity(text) if not plated else None
+    purity = float(purity_dec) if purity_dec is not None else 0.0
 
     weight_value = 0.0
     weight_unit = "OZ_T"
-    wt_match = re.search(r"\b(\d+(?:\.\d+)?)\s*(TROY\s*OZ|OZ\s*T|OZ|OUNCE|G|GRAMS?|KG|KILO)\b", upper)
-    if wt_match:
-        weight_value = float(wt_match.group(1))
-        unit_tok = wt_match.group(2)
-        if unit_tok.startswith("K"):
-            weight_unit = "KG"
-        elif unit_tok.startswith("G"):
-            weight_unit = "G"
-        else:
-            weight_unit = "OZ_T"
+    parsed_wt = parse_stamped_weight(text, metal_hint=metal_type)
+    if parsed_wt is not None:
+        weight_value = float(parsed_wt.weight_value)
+        weight_unit = parsed_wt.weight_unit
 
     # 8. Country & series hints
     country = ""

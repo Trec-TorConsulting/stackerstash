@@ -1020,13 +1020,17 @@ def appraise_item(
     from apps.catalog.canonical_identity import canonicalize_collection_item
     from apps.catalog.fractional_metal import apply_fractional_specs_to_item
     from apps.catalog.us_circulating import apply_emerging_liberty_specs_to_item
+    from apps.catalog.weight_and_metal import apply_stamped_weight_and_metal_to_item
 
     # Correct circulating US mis-IDs (e.g. Emerging Liberty dime as micro gold) first.
     if apply_emerging_liberty_specs_to_item(item):
         item.save()
-    # Fill stamped fractional weight/diameter before melt so micro rounds get a real floor.
-    elif apply_fractional_specs_to_item(item):
-        item.save()
+    else:
+        # Fill stamped fractional/full/kg/avdp weight & metal before melt & valuation.
+        changed_frac = apply_fractional_specs_to_item(item)
+        changed_weight = apply_stamped_weight_and_metal_to_item(item)
+        if changed_frac or changed_weight:
+            item.save()
 
     # Standardize canonical title, series, units, grade, and holder tier before melt & cache lookup.
     if canonicalize_collection_item(item):

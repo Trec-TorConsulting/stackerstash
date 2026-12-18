@@ -29,7 +29,10 @@ _MULTI_COIN_OR_CUSTOM_RE = re.compile(
     re.I,
 )
 _FRACTIONAL_OR_MULTI_OZ_RE = re.compile(
-    r"\b(?:1/10|1/4|1/2|1/20|1/25|1/40|1/100|1/500|1/1000|1/2000|2\s*OZ|5\s*OZ|10\s*OZ|KILO|1\s*KG|100\s*G|50\s*G|10\s*G|5\s*G|2\.5\s*G|1\s*G)\b",
+    r"\b(?:1/10|1/8|1/5|1/4|1/2|1/20|1/25|1/50|1/100|1/200|1/250|1/400|1/500|1/1000|1/2000|1/4000|"
+    r"2\s*OZ|5\s*OZ|10\s*OZ|20\s*OZ|25\s*OZ|50\s*OZ|100\s*OZ|KILO|KILOGRAM|\d+\s*KG|"
+    r"1000\s*G|500\s*G|250\s*G|100\s*G|50\s*G|20\s*G|10\s*G|5\s*G|2\.5\s*G|1\s*G|0\.5\s*G|"
+    r"\d+\s*LB|\d+\s*POUND|AVDP)\b",
     re.I,
 )
 
@@ -470,6 +473,8 @@ def canonicalize_identity_candidate(
         drivers=drivers,
     )
 
+    from apps.catalog.weight_and_metal import enforce_stamped_weight_and_metal_candidate
+
     # 5. Circulating 2026 Semiquincentennial Half Dollar & Native American $1 normalization
     title_s = str(cand.get("title") or "")
     series_s = str(cand.get("series") or "")
@@ -563,6 +568,7 @@ def canonicalize_identity_candidate(
                 variants=variants,
             )
 
+    cand = enforce_stamped_weight_and_metal_candidate(cand, ocr_text=ocr_text)
     return cand
 
 
@@ -592,6 +598,9 @@ def canonicalize_collection_item(item: Any) -> bool:
     """
     if getattr(type(item), "__name__", "") in {"MagicMock", "Mock", "NonCallableMagicMock"}:
         return False
+    from apps.catalog.weight_and_metal import apply_stamped_weight_and_metal_to_item
+
+    weight_metal_changed = apply_stamped_weight_and_metal_to_item(item)
     prov_raw = getattr(item, "specs_provenance", None)
     attrs_raw = getattr(item, "attributes", None)
     prov = dict(prov_raw) if isinstance(prov_raw, dict) else {}
@@ -638,7 +647,7 @@ def canonicalize_collection_item(item: Any) -> bool:
         "edge_type": _s("edge_type"),
     }
     norm = canonicalize_identity_candidate(payload)
-    changed = False
+    changed = weight_metal_changed
 
     def _set_str(field: str, val: str) -> None:
         nonlocal changed

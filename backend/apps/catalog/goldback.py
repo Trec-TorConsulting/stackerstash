@@ -51,6 +51,10 @@ _WORD_TO_DENOM: tuple[tuple[re.Pattern[str], str], ...] = (
 _NUM_BEFORE_GOLDBACK_RE = re.compile(
     r"\b(1/4|1/2|100|50|25|10|5|2|1)\s*[-]?\s*goldbacks?\b", re.I
 )
+_FRAC_AFTER_GOLDBACK_RE = re.compile(
+    r"\bgoldbacks?\b[\w\s,.-]{0,24}?(?<![/\d.])(1/4|1/2|1/4000|1/2000|1/1000|1/500|1/200|1/100|1/40|1/20|1/10)\b",
+    re.I,
+)
 _EXACT_DENOM_RE = re.compile(r"^\s*(1/4|1/2|100|50|25|10|5|2|1)(?:\s+goldbacks?)?\s*$", re.I)
 
 
@@ -81,6 +85,12 @@ def parse_goldback_denomination(
     for text in (denomination, title, notes):
         if not text:
             continue
+        m_after = _FRAC_AFTER_GOLDBACK_RE.search(text)
+        if m_after:
+            tok = m_after.group(1)
+            for pat, canon in _WORD_TO_DENOM:
+                if pat.search(tok):
+                    return canon
         for pat, canon in _WORD_TO_DENOM:
             if pat.search(text):
                 return canon

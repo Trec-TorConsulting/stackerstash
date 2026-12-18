@@ -264,8 +264,8 @@
       "domain": "us_coins",
       "tier": "EXTENDED",
       "record_model": "StaticNumismaticSpec",
-      "row_count": 10,
-      "summary": "2026 Semiquincentennial circulating coins, key privy marks, and major error varieties"
+      "row_count": 14,
+      "summary": "2026 Semiquincentennial circulating coins, key privy marks, major error varieties, and KG/AVDP bullion bars"
     }
   ]
 }

@@ -888,10 +888,10 @@ def lookup_fractional_metal_benchmark(
         denomination, title, notes, series
     )
     fine = fine_troy_oz if isinstance(fine_troy_oz, Decimal) else Decimal(str(fine_troy_oz or 0))
-    is_micro = bool(key) or is_micro_fractional_context(title, notes, series, denomination)
-    if not is_micro and fine > MICRO_FINE_OZT_MAX:
+    if fine > MICRO_FINE_OZT_MAX:
         return None
-    if fine <= Decimal("0") and not key:
+    is_micro = bool(key) or is_micro_fractional_context(title, notes, series, denomination)
+    if not is_micro or (fine <= Decimal("0") and not key):
         return None
 
     # Tighter premium for larger fractionals; wider novelty premium for tiny dens.
