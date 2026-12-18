@@ -2,13 +2,15 @@ from __future__ import annotations
 
 import json
 import sys
+import threading
 import time
 import uuid
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from decimal import ROUND_HALF_UP, Decimal
 from typing import Any
 
 from django.core.management.base import BaseCommand, CommandError
-from django.db import transaction
+from django.db import close_old_connections, transaction
 from django.utils import timezone
 
 from apps.accounts.models import ProviderCredential, Workspace, resolve_workspace_secret
@@ -159,11 +161,44 @@ def _apply_photo_inspection(item: CollectionItem) -> dict[str, Any] | None:
         _set_unlocked("category", res_cat)
 
     conf = res.get("weight_confidence") or "LOW"
+    corrected_title = str(res.get("corrected_title") or "").strip()
+    is_slabbed = item.grading_service != CollectionItem.GradingService.NONE
+    if corrected_title and conf == "HIGH":
+        if prov.get("title") != "USER" and corrected_title != item.title:
+            _set_unlocked("title", corrected_title)
+        for id_field in ("series", "denomination", "year", "mint_mark"):
+            cand = str(res.get(id_field) or "").strip()
+            if cand and prov.get(id_field) != "USER" and cand != str(getattr(item, id_field, "") or "").strip():
+                _set_unlocked(id_field, cand)
+        cert_cand = str(res.get("cert_number") or "").strip()
+        if (
+            is_slabbed
+            and cert_cand
+            and prov.get("cert_number") != "USER"
+            and cert_cand.lower() != str(item.cert_number or "").strip().lower()
+            and not CollectionItem.objects.filter(
+                workspace=item.workspace, cert_number__iexact=cert_cand
+            )
+            .exclude(pk=item.pk)
+            .exists()
+        ):
+            _set_unlocked("cert_number", cert_cand)
+
     res_metal = res.get("metal_type") or ""
     res_wt = res.get("weight_value")
     res_unit = res.get("weight_unit") or "OZ_T"
     res_purity = res.get("purity")
     res_gross = res.get("gross_weight_grams")
+
+    if (
+        res_purity is not None
+        and res_purity < Decimal("0.98")
+        and res_unit == "OZ_T"
+        and res_gross is not None
+        and res_gross > Decimal("0")
+    ):
+        res_wt = res_gross
+        res_unit = "G"
 
     if conf in {"HIGH", "MEDIUM"}:
         if res_metal and prov.get("metal_type") != "USER":
@@ -201,9 +236,17 @@ def _apply_photo_inspection(item: CollectionItem) -> dict[str, Any] | None:
 
     # Backfill empty descriptive/catalog specs (never overwriting populated values)
     for field in _EMPTY_SPEC_TEXT_FIELDS:
+        if field == "cert_number" and not is_slabbed:
+            continue
         cur = str(getattr(item, field, "") or "").strip()
         cand = str(res.get(field) or "").strip()
         if not cur and cand:
+            if field == "cert_number" and (
+                CollectionItem.objects.filter(workspace=item.workspace, cert_number__iexact=cand)
+                .exclude(pk=item.pk)
+                .exists()
+            ):
+                continue
             _set_unlocked(field, cand)
     for field in _EMPTY_SPEC_NUM_FIELDS:
         cur = getattr(item, field, None)
@@ -338,7 +381,8 @@ def _recalibrate_item(
     hydrate: bool = False,
     pcgs_token: str = "",
     numista_key: str = "",
-) -> tuple[str, dict[str, Any] | None]:
+    defer_save: bool = False,
+) -> tuple[str, dict[str, Any] | None, Any | None]:
     prov = dict(item.specs_provenance) if isinstance(item.specs_provenance, dict) else {}
     old_state = _snapshot_item_state(item)
     old_market = item.market_value_unit
@@ -357,8 +401,10 @@ def _recalibrate_item(
 
     if prov.get("market_value_unit") == "USER":
         spec_changed = _snapshot_item_state(item) != old_state
-        if apply_changes and spec_changed:
-            item.save()
+        persist_locked = (lambda: item.save()) if (apply_changes and spec_changed) else None
+        if persist_locked is not None and not defer_save:
+            persist_locked()
+            persist_locked = None
         return (
             "SKIPPED_USER_LOCKED",
             {
@@ -371,6 +417,7 @@ def _recalibrate_item(
                 "spec_changed": spec_changed,
                 "photo_inspected": photo_res is not None,
             },
+            persist_locked,
         )
 
     is_card = bool(item.category == CollectionItem.Category.CARD or item.is_card_item)
@@ -486,9 +533,9 @@ def _recalibrate_item(
     any_changed = new_state != old_state
     spec_changed = new_state[:29] != old_state[:29]
     if not any_changed:
-        return "UNCHANGED", None
+        return "UNCHANGED", None, None
 
-    if apply_changes:
+    def _persist() -> None:
         with transaction.atomic():
             item.save()
             if market_changed and new_source is not None:
@@ -509,6 +556,11 @@ def _recalibrate_item(
                     },
                 )
 
+    persist_fn = _persist if apply_changes else None
+    if persist_fn is not None and not defer_save:
+        persist_fn()
+        persist_fn = None
+
     return (
         "UPDATED",
         {
@@ -523,6 +575,7 @@ def _recalibrate_item(
             "spec_changed": spec_changed,
             "photo_inspected": photo_res is not None,
         },
+        persist_fn,
     )
 
 
@@ -573,6 +626,12 @@ class Command(BaseCommand):
             default=0,
             help="Optional max number of items to process (0 = all).",
         )
+        parser.add_argument(
+            "--workers",
+            type=int,
+            default=1,
+            help="Number of concurrent worker threads for photo/API recalibration (default 1).",
+        )
 
     def handle(self, *args, **options) -> None:
         workspace = _resolve_workspace(options.get("workspace"))
@@ -584,6 +643,7 @@ class Command(BaseCommand):
         sleep_secs = float(sleep_opt) if sleep_opt is not None else (0.3 if inspect_photos else 0.0)
         offset = max(0, int(options.get("offset") or 0))
         limit = max(0, int(options.get("limit") or 0))
+        workers = max(1, min(8, int(options.get("workers") or 1)))
 
         qs = (
             CollectionItem.objects.select_related("workspace")
@@ -602,13 +662,14 @@ class Command(BaseCommand):
         spots = get_latest_spot_map()
         creds_cache: dict[str, tuple[str, str]] = {}
 
-        def _ws_creds(ws: Workspace) -> tuple[str, str]:
-            key = str(ws.id)
-            if key not in creds_cache:
-                pcgs_tok = resolve_workspace_secret(ws, ProviderCredential.Provider.PCGS)
-                numista_tok = resolve_workspace_secret(ws, ProviderCredential.Provider.NUMISTA_KEY)
-                creds_cache[key] = (pcgs_tok, numista_tok)
-            return creds_cache[key]
+        if hydrate:
+            for item in items:
+                key = str(item.workspace_id)
+                if key not in creds_cache:
+                    creds_cache[key] = (
+                        resolve_workspace_secret(item.workspace, ProviderCredential.Provider.PCGS),
+                        resolve_workspace_secret(item.workspace, ProviderCredential.Provider.NUMISTA_KEY),
+                    )
 
         scanned = 0
         updated = 0
@@ -617,40 +678,63 @@ class Command(BaseCommand):
         photo_inspected_count = 0
         changes: list[dict[str, Any]] = []
         total = len(items)
+        stats_lock = threading.Lock()
 
-        for idx, item in enumerate(items, start=1):
-            scanned += 1
-            pcgs_tok, numista_tok = _ws_creds(item.workspace) if hydrate else ("", "")
-            status_flag, detail = _recalibrate_item(
-                item,
-                spots,
-                apply_changes=apply_changes,
-                inspect_photos=inspect_photos,
-                hydrate=hydrate,
-                pcgs_token=pcgs_tok,
-                numista_key=numista_tok,
-            )
-            if detail and detail.get("photo_inspected"):
-                photo_inspected_count += 1
-            if status_flag == "UPDATED":
-                updated += 1
-                if detail:
-                    changes.append(detail)
-            elif status_flag == "SKIPPED_USER_LOCKED":
-                skipped_user_locked += 1
-                if detail and detail.get("spec_changed"):
-                    changes.append(detail)
-            else:
-                unchanged += 1
-
-            if idx % 10 == 0 or idx == total:
-                sys.stderr.write(
-                    f"[recalibrate] {idx}/{total} scanned (updated={updated}, photo_inspected={photo_inspected_count}, unchanged={unchanged})\n"
+        def _process_one(item: CollectionItem, *, defer_save: bool) -> tuple[str, dict[str, Any] | None, Any | None]:
+            try:
+                pcgs_tok, numista_tok = creds_cache.get(str(item.workspace_id), ("", "")) if hydrate else ("", "")
+                res = _recalibrate_item(
+                    item,
+                    spots,
+                    apply_changes=apply_changes,
+                    inspect_photos=inspect_photos,
+                    hydrate=hydrate,
+                    pcgs_token=pcgs_tok,
+                    numista_key=numista_tok,
+                    defer_save=defer_save,
                 )
-                sys.stderr.flush()
+                if sleep_secs > 0:
+                    time.sleep(sleep_secs)
+                return res
+            finally:
+                if defer_save:
+                    close_old_connections()
 
-            if sleep_secs > 0 and idx < total:
-                time.sleep(sleep_secs)
+        def _record_result(done_idx: int, status_flag: str, detail: dict[str, Any] | None, persist_fn: Any | None) -> None:
+            nonlocal scanned, updated, skipped_user_locked, unchanged, photo_inspected_count
+            if persist_fn is not None:
+                persist_fn()
+            with stats_lock:
+                scanned += 1
+                if detail and detail.get("photo_inspected"):
+                    photo_inspected_count += 1
+                if status_flag == "UPDATED":
+                    updated += 1
+                    if detail:
+                        changes.append(detail)
+                elif status_flag == "SKIPPED_USER_LOCKED":
+                    skipped_user_locked += 1
+                    if detail and detail.get("spec_changed"):
+                        changes.append(detail)
+                else:
+                    unchanged += 1
+
+                if done_idx % 10 == 0 or done_idx == total:
+                    sys.stderr.write(
+                        f"[recalibrate] {done_idx}/{total} scanned (updated={updated}, photo_inspected={photo_inspected_count}, unchanged={unchanged})\n"
+                    )
+                    sys.stderr.flush()
+
+        if workers > 1 and total > 1:
+            with ThreadPoolExecutor(max_workers=workers) as pool:
+                futures = [pool.submit(_process_one, item, defer_save=True) for item in items]
+                for done_idx, fut in enumerate(as_completed(futures), start=1):
+                    status_flag, detail, persist_fn = fut.result()
+                    _record_result(done_idx, status_flag, detail, persist_fn)
+        else:
+            for done_idx, item in enumerate(items, start=1):
+                status_flag, detail, persist_fn = _process_one(item, defer_save=False)
+                _record_result(done_idx, status_flag, detail, persist_fn)
 
         summary = {
             "workspace": workspace.slug if workspace is not None else "ALL",

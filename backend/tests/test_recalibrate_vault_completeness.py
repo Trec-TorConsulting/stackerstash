@@ -244,3 +244,118 @@ def test_photo_weight_inspector_and_recalibrate_completeness(respx_mock):
     # Also verify inspect_item_weight_and_specs_from_photos returns None when item has no photos
     bare = CollectionItem.objects.create(workspace=ws, title="No Photo Coin")
     assert inspect_item_weight_and_specs_from_photos(bare, ws) is None
+
+
+@pytest.mark.django_db(transaction=True)
+def test_recalibrate_corrects_misidentified_non_user_title_and_runs_with_workers(respx_mock):
+    user = get_user_model().objects.create_user(email="workers_photo@example.com", password="pw")
+    ws = Workspace.objects.create(name="Workers Vault", slug="workers-vault", owner=user)
+    cred = ProviderCredential(workspace=ws, provider=ProviderCredential.Provider.GEMINI)
+    cred.set_secret("fake-gemini-key")
+    cred.save()
+    SpotPriceSnapshot.objects.create(metal_type=CollectionItem.MetalType.SILVER, price_usd_per_troy_oz=Decimal("42.0000"))
+    run_daily_local_pricing_sync(sources=["CURATED_PACKS"], offline=True)
+
+    mis_id = CollectionItem.objects.create(
+        workspace=ws,
+        category=CollectionItem.Category.SLAB,
+        title="1995-S American Silver Eagle Proof",
+        series="Silver Eagle",
+        year="1995",
+        mint_mark="S",
+        denomination="25C",
+        cert_number="60260132",
+        grading_service=CollectionItem.GradingService.NGC,
+        grade="PF67",
+        metal_type=CollectionItem.MetalType.SILVER,
+        weight_value=Decimal("1.000000"),
+        weight_unit=CollectionItem.WeightUnit.OZ_T,
+        purity=Decimal("0.999000"),
+        specs_provenance={"title": "AI", "series": "AI"},
+    )
+    ItemPhoto.objects.create(
+        workspace=ws,
+        item=mis_id,
+        label=ItemPhoto.Label.OBVERSE,
+        image=SimpleUploadedFile("qtr.png", _make_png_bytes(), content_type="image/png"),
+    )
+
+    user_title = CollectionItem.objects.create(
+        workspace=ws,
+        category=CollectionItem.Category.COIN,
+        title="My Custom Morgan Title",
+        series="Morgan Dollar",
+        year="1880",
+        metal_type=CollectionItem.MetalType.SILVER,
+        weight_value=Decimal("26.730000"),
+        weight_unit=CollectionItem.WeightUnit.G,
+        purity=Decimal("0.900000"),
+        specs_provenance={"title": "USER"},
+    )
+    ItemPhoto.objects.create(
+        workspace=ws,
+        item=user_title,
+        label=ItemPhoto.Label.OBVERSE,
+        image=SimpleUploadedFile("mrg.png", _make_png_bytes(), content_type="image/png"),
+    )
+
+    gemini_url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
+    respx_mock.post(gemini_url).mock(
+        return_value=httpx.Response(
+            200,
+            json={
+                "candidates": [
+                    {
+                        "content": {
+                            "parts": [
+                                {
+                                    "text": json.dumps(
+                                        {
+                                            "corrected_title": "1995-S Washington Quarter Silver Proof",
+                                            "category": "SLAB",
+                                            "metal_type": "SILVER",
+                                            "weight_value": 0.2008,
+                                            "weight_unit": "OZ_T",
+                                            "purity": 0.90,
+                                            "gross_weight_grams": 6.25,
+                                            "weight_confidence": "HIGH",
+                                            "weight_evidence": "NGC 1995-S 25C PF67 Ultra Cameo",
+                                            "series": "Washington Quarter",
+                                            "denomination": "25C",
+                                            "cert_number": "8870305-321",
+                                        }
+                                    )
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+        )
+    )
+
+    out = io.StringIO()
+    call_command(
+        "recalibrate_vault_valuations",
+        workspace=ws.slug,
+        inspect_photos=True,
+        apply=True,
+        workers=2,
+        sleep=0.0,
+        stdout=out,
+    )
+    summary = json.loads(out.getvalue())
+    assert summary["scanned"] == 2
+    assert summary["photo_inspected"] == 2
+
+    mis_id.refresh_from_db()
+    assert mis_id.title == "1995-S Washington Quarter Silver Proof"
+    assert mis_id.series == "Washington Quarter"
+    assert mis_id.cert_number == "8870305-321"
+    assert mis_id.weight_value == Decimal("6.250000")
+    assert mis_id.weight_unit == CollectionItem.WeightUnit.G
+    assert mis_id.purity == Decimal("0.900000")
+    assert mis_id.valuation_source == CollectionItem.ValuationSource.LOCAL_GUIDE
+
+    user_title.refresh_from_db()
+    assert user_title.title == "My Custom Morgan Title"
