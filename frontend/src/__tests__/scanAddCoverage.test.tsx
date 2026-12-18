@@ -165,54 +165,12 @@ describe("ScanAddPage full coverage", () => {
       },
     } as unknown as apiModule.VisionIdentifyResponse);
 
-    // 1. Disappearing getUserMedia between init and effect (hits line 167-169)
-    let mdReads = 0;
+    // 1. Setup mediaDevices & unmount during pending autoCrop & harmonize
     const origMediaDevices = navigator.mediaDevices;
     Object.defineProperty(navigator, "mediaDevices", {
       configurable: true,
-      get: () => {
-        mdReads += 1;
-        return mdReads === 1 ? { getUserMedia: vi.fn() } : undefined;
-      },
+      value: { getUserMedia: vi.fn().mockResolvedValue({ getTracks: () => [{ stop: vi.fn() }] }) },
     });
-    const { unmount: u1 } = renderScan();
-    fireEvent.click(screen.getByRole("button", { name: "Open Camera" }));
-    u1();
-
-    // 2. Cancelled unmount while getUserMedia is pending (resolve AND reject), plus unmounts during pending autoCrop & harmonize
-    const stoppedTrack = { stop: vi.fn() };
-    let resMedia: (s: unknown) => void = () => {};
-    let rejMedia: (e: unknown) => void = () => {};
-    Object.defineProperty(navigator, "mediaDevices", {
-      configurable: true,
-      value: {
-        getUserMedia: vi
-          .fn()
-          .mockImplementationOnce(
-            () =>
-              new Promise((res) => {
-                resMedia = res;
-              }),
-          )
-          .mockImplementationOnce(
-            () =>
-              new Promise((_, rej) => {
-                rejMedia = rej;
-              }),
-          )
-          .mockResolvedValue({ getTracks: () => [stoppedTrack] }),
-      },
-    });
-    const { unmount: u2 } = renderScan();
-    fireEvent.click(screen.getByRole("button", { name: "Open Camera" }));
-    u2();
-    resMedia({ getTracks: () => [stoppedTrack] });
-    await waitFor(() => expect(stoppedTrack.stop).toHaveBeenCalled());
-
-    const { unmount: u2b } = renderScan();
-    fireEvent.click(screen.getByRole("button", { name: "Open Camera" }));
-    u2b();
-    rejMedia(new Error("late deny"));
 
     // Unmount during pending autoCropImageFile & pending harmonizeCropPair
     let resCrop: (v: autoCrop.AutoCropResult) => void = () => {};
@@ -259,52 +217,16 @@ describe("ScanAddPage full coverage", () => {
     // Next harmonize returns null once so initial OBVERSE+REVERSE both get preview URLs, then succeeds on 3rd photo
     harmSpy.mockResolvedValueOnce(null);
 
-    // 3. Rejected getUserMedia -> cameraError, then Open Camera with working stream
-    const activeTrack = { stop: vi.fn() };
-    Object.defineProperty(navigator, "mediaDevices", {
-      configurable: true,
-      value: {
-        getUserMedia: vi
-          .fn()
-          .mockRejectedValueOnce(new Error("Cam denied"))
-          .mockResolvedValue({ getTracks: () => [activeTrack] }),
+    const { container } = renderScan();
+    const uploadMain = container.querySelector('input[type="file"][multiple]') as HTMLInputElement;
+    fireEvent.change(uploadMain, {
+      target: {
+        files: [
+          new File(["front"], "front.jpg", { type: "image/jpeg" }),
+          new File(["back"], "back.jpg", { type: "image/jpeg" }),
+        ],
       },
     });
-    const { container } = renderScan();
-    fireEvent.click(screen.getByRole("button", { name: "Open Camera" }));
-    expect(await screen.findByText(/Cam denied/i)).toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole("button", { name: "Open Camera" }));
-    const video = container.querySelector("video") as HTMLVideoElement;
-    fireEvent.loadedMetadata(video);
-
-    // captureFromViewfinder guards: videoWidth=0 -> null ctx -> null toBlob -> success OBVERSE & REVERSE
-    const snapFront = screen.getByRole("button", { name: /Snap Front Photo/i });
-    fireEvent.click(snapFront); // videoWidth = 0
-    Object.defineProperty(video, "videoWidth", { configurable: true, value: 640 });
-    Object.defineProperty(video, "videoHeight", { configurable: true, value: 480 });
-
-    const ctxSpy = vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValueOnce(null);
-    fireEvent.click(snapFront); // !ctx
-
-    ctxSpy.mockImplementation(
-      (() => ({ drawImage: vi.fn() })) as unknown as typeof HTMLCanvasElement.prototype.getContext,
-    );
-    const toBlobSpy = vi
-      .spyOn(HTMLCanvasElement.prototype, "toBlob")
-      .mockImplementationOnce((cb) => cb(null))
-      .mockImplementation((cb) => cb(new Blob(["cap"], { type: "image/jpeg" })));
-    fireEvent.click(snapFront); // !blob
-    fireEvent.click(snapFront); // captures OBVERSE
-
-    // Close Camera then reopen to test Snap Back closing camera automatically
-    fireEvent.click(screen.getByRole("button", { name: "Close Camera" }));
-    fireEvent.click(screen.getByRole("button", { name: "Open Camera" }));
-    const vid2 = container.querySelector("video") as HTMLVideoElement;
-    Object.defineProperty(vid2, "videoWidth", { configurable: true, value: 640 });
-    Object.defineProperty(vid2, "videoHeight", { configurable: true, value: 480 });
-    fireEvent.loadedMetadata(vid2);
-    fireEvent.click(await screen.findByRole("button", { name: /Snap Back Photo/i }));
 
     // Guided Scan modal open and close
     fireEvent.click(screen.getByRole("button", { name: /Guided Scan/i }));
@@ -386,7 +308,7 @@ describe("ScanAddPage full coverage", () => {
     fireEvent.click(screen.getByRole("button", { name: "Save Changes" }));
 
     // Drag&drop 2 more images -> total 4 -> auto-enables batch mode!
-    const dropZone = screen.getByText("Open Camera").closest("div.p-5")!;
+    const dropZone = screen.getByText(/Guided Scan/i).closest("div.p-5")!;
     fireEvent.dragOver(dropZone);
     fireEvent.dragLeave(dropZone);
     fireEvent.drop(dropZone, {
@@ -493,7 +415,6 @@ describe("ScanAddPage full coverage", () => {
     fireEvent.click(screen.getByRole("button", { name: /Save Item to Vault/i }));
     await waitFor(() => expect(apiModule.api.uploadPhoto).toHaveBeenCalled());
 
-    toBlobSpy.mockRestore();
     Object.defineProperty(navigator, "mediaDevices", { configurable: true, value: origMediaDevices });
   }, 20000);
 

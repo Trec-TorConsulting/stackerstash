@@ -206,3 +206,30 @@ describe("ScanAddPage photo editor", () => {
     await waitFor(() => expect(screen.queryByRole("dialog", { name: "Edit Draft Photo" })).toBeNull());
   });
 });
+
+describe("ScanAddPage KISS workflow controls", () => {
+  it("opens manual entry and toggles More Details & Reference Specs", () => {
+    renderScan();
+    fireEvent.click(screen.getByRole("button", { name: /Enter details manually →/i }));
+    expect(screen.getByLabelText(/Title \*/i)).toBeInTheDocument();
+    expect(screen.queryByTestId("taxonomy-path-input")).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: /More Details & Reference Specs/i }));
+    expect(screen.getByTestId("taxonomy-path-input")).toBeInTheDocument();
+  });
+
+  it("swaps Front & Back photos and clears all staged photos", async () => {
+    const { container } = renderScan();
+    upload(container, [jpg("front.jpg"), jpg("back.jpg")]);
+    const swapBtn = await screen.findByRole("button", { name: /Swap Front & Back/i });
+    fireEvent.click(swapBtn);
+
+    const selects = screen.getAllByRole("combobox", { name: /Photo \d+ side/i }) as HTMLSelectElement[];
+    expect(selects[0].value).toBe("OBVERSE");
+    expect(selects[1].value).toBe("REVERSE");
+
+    fireEvent.click(screen.getByRole("button", { name: /Clear/i }));
+    expect(screen.queryByRole("button", { name: /Swap Front & Back/i })).toBeNull();
+    expect(screen.getByRole("button", { name: /Enter details manually/i })).toBeInTheDocument();
+  });
+});
