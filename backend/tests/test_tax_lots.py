@@ -486,7 +486,7 @@ def test_export_is_gated_to_unlimited_and_dedicated(api_client, user_a, settings
         assert resp.status_code == 402
         body = resp.json()
         assert body["code"] == "PLAN_LIMIT_REACHED" and body["limit_type"] == "tax_export"
-    for tier in (PlanTier.UNLIMITED, PlanTier.DEDICATED):
+    for tier in (PlanTier.UNLIMITED, PlanTier.DEALER_PRO):
         _tier(owner, tier)
         assert api_client.get(url, **_h(token)).status_code == 200
     _tier(owner, PlanTier.FREE)

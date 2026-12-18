@@ -7,7 +7,6 @@ export const IAP_PRODUCT_IDS = [
   'com.stackerstash.plus.monthly',
   'com.stackerstash.unlimited.monthly',
   'com.stackerstash.dealer_pro.monthly',
-  'com.stackerstash.dedicated.monthly',
 ] as const;
 
 export type IapProductId = (typeof IAP_PRODUCT_IDS)[number];

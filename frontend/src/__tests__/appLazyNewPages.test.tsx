@@ -34,7 +34,6 @@ const USER: apiModule.AuthUser = {
     owned_vault_count: 1,
     active_item_count: 0,
     enforce_tiers: true,
-    dedicated_server: false,
     dealer_suite: true,
   },
 };

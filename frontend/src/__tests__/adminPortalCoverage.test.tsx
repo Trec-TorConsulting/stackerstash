@@ -70,20 +70,6 @@ describe("AdminPortalPage full coverage", () => {
       created_at: "2026-01-01T00:00:00Z",
     };
 
-    const dedData: apiModule.AdminDedicatedInstanceRecord = {
-      id: "inst-1",
-      user_id: "u-2",
-      user_email: "collector@example.com",
-      user_display_name: "Collector",
-      status: "REQUESTED",
-      requested_subdomain: "collector",
-      dedicated_url: "",
-      admin_notes: "",
-      provisioned_at: null,
-      created_at: "2026-01-01T00:00:00Z",
-      updated_at: "2026-01-01T00:00:00Z",
-    };
-
     const overviewSpy = vi
       .spyOn(apiModule.api, "adminOverview")
       .mockRejectedValueOnce(new Error("Overview fail"))
@@ -94,7 +80,6 @@ describe("AdminPortalPage full coverage", () => {
     vi.spyOn(apiModule.api, "adminWorkspaces")
       .mockRejectedValueOnce(new Error("Workspaces fail"))
       .mockResolvedValue([wsData]);
-    vi.spyOn(apiModule.api, "adminListDedicatedInstances").mockResolvedValue([dedData]);
 
     vi.spyOn(apiModule.api, "adminUpdateUserSubscription").mockRejectedValueOnce(
       new Error("Override fail"),
@@ -107,9 +92,6 @@ describe("AdminPortalPage full coverage", () => {
       .mockResolvedValue({
         detail: "Password reset email sent to collector@example.com.",
       });
-    vi.spyOn(apiModule.api, "adminUpdateDedicatedInstance").mockRejectedValueOnce(
-      new Error("Dedicated fail"),
-    );
 
     const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     render(
@@ -169,13 +151,6 @@ describe("AdminPortalPage full coverage", () => {
     );
 
     fireEvent.click(screen.getByRole("tab", { name: /Users & Accounts/i }));
-    fireEvent.click(screen.getByRole("tab", { name: /Dedicated Servers/i }));
-
-    // 6. Dedicated instance notes input + Save Instance error
-    const notesInput = await screen.findByLabelText("Admin notes for collector@example.com");
-    fireEvent.change(notesInput, { target: { value: "Cluster B" } });
-    fireEvent.click(screen.getByRole("button", { name: "Save Instance" }));
-    expect((await screen.findAllByText("Dedicated fail")).length).toBeGreaterThan(0);
     expect(overviewSpy).toHaveBeenCalled();
   });
 });

@@ -10,7 +10,6 @@ import { SiteFooter } from "../components/SiteFooter";
 import {
   ASSET_CATEGORIES,
   BRAND_NAME,
-  DEDICATED_INQUIRY_MAILTO,
   FAQ_ITEMS,
   FEATURE_PILLARS,
   GITHUB_REPO_URL,
@@ -265,7 +264,6 @@ describe("Public Header, Footer, Marketing Catalog & Prerender", () => {
       "Plus",
       "Unlimited",
       "Dealer Pro",
-      "Dedicated Server",
     ]);
     expect(SELF_HOSTED_OPTION.name).toBe("Self-Hosted / Open Source");
     expect(GRADING_SERVICES.numismatic).toContain("PCGS Banknote");
@@ -336,7 +334,7 @@ describe("Public Header, Footer, Marketing Catalog & Prerender", () => {
 
     expect(screen.getByText(/Track Every Coin, Note & Bar/i)).toBeInTheDocument();
     expect(screen.getByText("Collector Vault (Free)")).toBeInTheDocument();
-    expect(screen.getByText("Dedicated Server")).toBeInTheDocument();
+    expect(screen.getByText("Dealer Pro")).toBeInTheDocument();
     expect(screen.getByText("Self-Hosted / Open Source")).toBeInTheDocument();
 
     // Switch showcase tab
@@ -548,10 +546,6 @@ describe("Marketing & Specifications Uplift", () => {
     expect(screen.getByRole("link", { name: "Start Dealer Pro" })).toHaveAttribute(
       "href",
       "/register?plan=dealer_pro",
-    );
-    expect(screen.getByRole("link", { name: "Request Dedicated" })).toHaveAttribute(
-      "href",
-      DEDICATED_INQUIRY_MAILTO,
     );
     expect(screen.getByRole("link", { name: /GitHub releases/i })).toHaveAttribute("rel", "noopener noreferrer");
   });

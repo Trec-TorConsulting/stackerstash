@@ -7,11 +7,6 @@ export const GITHUB_RELEASES_URL = `${GITHUB_REPO_URL}/releases`;
 export const GITHUB_MOBILE_URL = `${GITHUB_REPO_URL}/tree/main/mobile`;
 export const APP_STORE_URL = "";
 export const PLAY_STORE_URL = "";
-export const DEDICATED_INQUIRY_MAILTO = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(
-  "Dedicated Server inquiry",
-)}&body=${encodeURIComponent(
-  "Hi Stacker Stash team,\n\nI'm interested in the Dedicated Server tier ($99.99/mo).\n\nOrganization / use case:\nExpected vaults & items:\nPreferred subdomain:\n",
-)}`;
 export const NEWSLETTER_MAILTO = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(
   "Subscribe me to Stacker Stash product updates",
 )}&body=${encodeURIComponent(
@@ -173,7 +168,7 @@ export interface ShowcaseTab {
 }
 
 export interface PricingTier {
-  id: "free" | "plus" | "unlimited" | "dealer_pro" | "dedicated";
+  id: "free" | "plus" | "unlimited" | "dealer_pro";
   name: string;
   price: string;
   cadence: string;
@@ -374,7 +369,7 @@ export const FEATURE_PILLARS: FeaturePillar[] = [
       "Native iOS & Android apps (React Native / Expo) alongside the installable Web PWA",
       "IndexedDB offline item & valuation snapshots for low-signal halls",
       "CSV formula-injection protection and print-ready insurance sheets",
-      "Global Operator Admin portal for user tiers and dedicated hosting",
+      "Global Operator Admin portal for user tiers and platform health",
     ],
   },
 ];
@@ -513,25 +508,6 @@ export const PRICING_TIERS: PricingTier[] = [
       "Live-spot Buy Desk with ID capture & police holds",
       "Consignment & Memo-Out ledgers",
       "Customer CRM, resale certificates & want-list auto-match",
-    ],
-  },
-  {
-    id: "dedicated",
-    name: "Dedicated Server",
-    price: "$99.99",
-    cadence: "/mo",
-    priceNumeric: "99.99",
-    annualPrice: "$999",
-    annualPriceNumeric: "999.00",
-    summary: "Dedicated Servers with Dedicated Unlimited Vaults / Unlimited Items.",
-    accent: "emerald",
-    ctaLabel: "Request Dedicated",
-    features: [
-      "Isolated Dedicated Instance",
-      "Unlimited Vaults & Items",
-      "5000 platform scans / month (BYOK unlimited)",
-      "Custom Subdomain Hosting",
-      "Dedicated DB & Media Storage",
     ],
   },
 ];

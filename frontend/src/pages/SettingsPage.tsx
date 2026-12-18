@@ -1,7 +1,7 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { CheckCircle2, CreditCard, Download, KeyRound, Smartphone, UserCheck, Vault } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useLocation, useSearchParams } from "react-router-dom";
 import { PwaInstallModal } from "../components/PwaInstallModal";
 import { BillingPlansSection } from "../components/settings/BillingPlansSection";
 import { ByokCredentialsSection } from "../components/settings/ByokCredentialsSection";
@@ -14,9 +14,8 @@ import { useToast } from "../components/ToastProvider";
 import { usePwaInstall } from "../hooks/usePwaInstall";
 import { api, getWorkspaceRole, type AuthUser } from "../lib/api";
 
-type SettingsTab = "all" | "profile" | "vaults" | "credentials" | "billing";
+type SettingsTab = "profile" | "vaults" | "credentials" | "billing";
 const VALID_TABS: readonly SettingsTab[] = [
-  "all",
   "profile",
   "vaults",
   "credentials",
@@ -41,6 +40,7 @@ export function SettingsPage({
   const qc = useQueryClient();
   const toast = useToast();
   const [searchParams, setSearchParams] = useSearchParams();
+  const location = useLocation();
   const [notice, setNotice] = useState<string | null>(null);
   const [reconcilingCheckout, setReconcilingCheckout] = useState(false);
   const [installModalOpen, setInstallModalOpen] = useState(false);
@@ -87,13 +87,15 @@ export function SettingsPage({
   const requestedTab: SettingsTab =
     rawTab && (VALID_TABS as readonly string[]).includes(rawTab)
       ? (rawTab as SettingsTab)
-      : "all";
+      : location.hash === "#billing"
+        ? "billing"
+        : "profile";
   const currentTab: SettingsTab =
-    requestedTab === "credentials" && (!isOwner || isSharedActive) ? "all" : requestedTab;
+    requestedTab === "credentials" && (!isOwner || isSharedActive) ? "profile" : requestedTab;
 
   const handleSelectTab = (tab: SettingsTab) => {
     const next = new URLSearchParams(searchParams);
-    if (tab === "all") {
+    if (tab === "profile") {
       next.delete("tab");
     } else {
       next.set("tab", tab);
@@ -210,21 +212,6 @@ export function SettingsPage({
         className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-900 border border-slate-800 overflow-x-auto text-xs"
       >
         <button
-          id="settings-tab-all"
-          type="button"
-          role="tab"
-          aria-selected={currentTab === "all"}
-          aria-controls="settings-panel"
-          onClick={() => handleSelectTab("all")}
-          className={`flex items-center gap-2 px-3.5 py-2 rounded-lg font-semibold transition shrink-0 ${
-            currentTab === "all"
-              ? "bg-amber-500 text-slate-950 shadow"
-              : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/60"
-          }`}
-        >
-          <span>All Settings</span>
-        </button>
-        <button
           id="settings-tab-profile"
           type="button"
           role="tab"
@@ -301,7 +288,7 @@ export function SettingsPage({
         className="space-y-6"
       >
 
-      {(currentTab === "all" || currentTab === "billing") && (
+      {currentTab === "billing" && (
         <BillingPlansSection
           billingStatus={billingStatusQuery.data}
           isLoading={billingStatusQuery.isLoading}
@@ -313,7 +300,7 @@ export function SettingsPage({
         />
       )}
 
-      {(currentTab === "all" || currentTab === "vaults") && (
+      {currentTab === "vaults" && (
         <>
           <VaultsManagementSection
             vaults={vaultsQuery.data ?? []}
@@ -342,7 +329,7 @@ export function SettingsPage({
         </>
       )}
 
-      {(currentTab === "all" || currentTab === "profile") && (
+      {currentTab === "profile" && (
         <>
           <section className="rounded-2xl border border-slate-800 bg-slate-900 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-start gap-3">
@@ -403,7 +390,7 @@ export function SettingsPage({
         </>
       )}
 
-      {(currentTab === "all" || currentTab === "credentials") && (
+      {currentTab === "credentials" && (
         <>
           <ByokCredentialsSection
             activeWorkspaceId={activeWorkspaceId}

@@ -10,7 +10,6 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from apps.accounts.auth import issue_access_token
 from apps.accounts.models import (
     AccountSubscription,
-    DedicatedServerInstance,
     PlanTier,
     User,
     Workspace,
@@ -35,7 +34,7 @@ def test_public_plans_and_default_free_status(api_client, user_a):
     plans_resp = api_client.get("/api/v1/billing/plans")
     assert plans_resp.status_code == 200
     plans = plans_resp.json()
-    assert [p["tier"] for p in plans] == ["FREE", "PLUS", "UNLIMITED", "DEALER_PRO", "DEDICATED"]
+    assert [p["tier"] for p in plans] == ["FREE", "PLUS", "UNLIMITED", "DEALER_PRO"]
     assert plans[0]["max_vaults"] == 1
     assert plans[0]["max_items"] == 100
     assert plans[1]["monthly_price_cents"] == 999
@@ -45,8 +44,6 @@ def test_public_plans_and_default_free_status(api_client, user_a):
     assert plans[3]["monthly_price_cents"] == 5999
     assert plans[3]["annual_price_cents"] == 59900
     assert plans[3]["dealer_suite"] is True
-    assert plans[4]["monthly_price_cents"] == 9999
-    assert plans[4]["dedicated_server"] is True
 
     status_resp = api_client.get("/api/v1/billing/status", **_headers(token))
     assert status_resp.status_code == 200
@@ -387,7 +384,7 @@ def test_stripe_checkout_portal_webhook_and_override_precedence(
     settings.STRIPE_WEBHOOK_SECRET = "whsec_123"
     settings.STRIPE_PRICE_PLUS = "price_plus_999"
     settings.STRIPE_PRICE_UNLIMITED = "price_unlim_1999"
-    settings.STRIPE_PRICE_DEDICATED = "price_ded_9999"
+    settings.STRIPE_PRICE_DEALER_PRO = "price_dealer_5999"
 
     from types import SimpleNamespace
 
@@ -411,14 +408,12 @@ def test_stripe_checkout_portal_webhook_and_override_precedence(
     with patch("apps.accounts.billing_api._get_stripe_client", return_value=fake_client):
         co_resp = api_client.post(
             "/api/v1/billing/checkout",
-            data=json.dumps({"tier": "DEDICATED", "requested_subdomain": "alice-vault"}),
+            data=json.dumps({"tier": "DEALER_PRO"}),
             content_type="application/json",
             **_headers(alice_token),
         )
         assert co_resp.status_code == 200
         assert co_resp.json()["url"] == "https://checkout.stripe.com/pay/cs_test_1"
-        # DedicatedServerInstance is NOT created before paid webhook confirmation
-        assert not DedicatedServerInstance.objects.filter(user=alice).exists()
 
         portal_resp = api_client.post("/api/v1/billing/portal", **_headers(alice_token))
         assert portal_resp.status_code == 200
@@ -465,7 +460,7 @@ def test_stripe_checkout_portal_webhook_and_override_precedence(
     assert sub.tier == PlanTier.UNLIMITED
     assert sub.source == AccountSubscription.Source.STRIPE
 
-    # customer.subscription.updated -> DEDICATED creates DedicatedServerInstance
+    # customer.subscription.updated -> DEALER_PRO
     period_ts = int(datetime(2027, 1, 1, tzinfo=UTC).timestamp())
     updated_event = {
         "type": "customer.subscription.updated",
@@ -476,7 +471,7 @@ def test_stripe_checkout_portal_webhook_and_override_precedence(
                 "status": "active",
                 "cancel_at_period_end": False,
                 "current_period_end": period_ts,
-                "items": {"data": [{"price": {"id": "price_ded_9999"}}]},
+                "items": {"data": [{"price": {"id": "price_dealer_5999"}}]},
             }
         },
     }
@@ -495,12 +490,11 @@ def test_stripe_checkout_portal_webhook_and_override_precedence(
         )
 
     sub.refresh_from_db()
-    assert sub.tier == PlanTier.DEDICATED
-    assert DedicatedServerInstance.objects.filter(user=alice).exists()
+    assert sub.tier == PlanTier.DEALER_PRO
 
     # Global Admin sets ADMIN_OVERRIDE -> subsequent customer.subscription.deleted preserves override
     sub.source = AccountSubscription.Source.ADMIN_OVERRIDE
-    sub.tier = PlanTier.DEDICATED
+    sub.tier = PlanTier.DEALER_PRO
     sub.save()
 
     deleted_event = {
@@ -522,7 +516,7 @@ def test_stripe_checkout_portal_webhook_and_override_precedence(
         )
 
     sub.refresh_from_db()
-    assert sub.tier == PlanTier.DEDICATED
+    assert sub.tier == PlanTier.DEALER_PRO
     assert sub.source == AccountSubscription.Source.ADMIN_OVERRIDE
 
     # Normal Stripe subscription deletion (non-override) reverts to FREE
@@ -556,49 +550,20 @@ def test_billing_hardening_idempotency_ordering_and_deletion_v2(api_client, sett
     from apps.accounts.auth import issue_access_token
     from apps.accounts.models import (
         AccountSubscription,
-        DedicatedServerInstance,
         PlanTier,
         User,
         create_default_workspace_for_user,
-        validate_dedicated_subdomain,
-        validate_dedicated_url,
     )
 
     settings.STRIPE_SECRET_KEY = "sk_test_hardening"
     settings.STRIPE_WEBHOOK_SECRET = "whsec_hardening"
     settings.STRIPE_PRICE_PLUS = "price_plus_h"
-    settings.STRIPE_PRICE_DEDICATED = "price_ded_h"
-    settings.DEDICATED_HOST_BASE_DOMAIN = "stackerstash.com"
+    settings.STRIPE_PRICE_DEALER_PRO = "price_dealer_h"
 
     user = User.objects.create_user(email="billhard@example.com", password="Password123!")
     create_default_workspace_for_user(user)
     tok = issue_access_token(user)
     hdr = {"HTTP_AUTHORIZATION": f"Bearer {tok}"}
-
-    # Subdomain & URL validators
-    assert validate_dedicated_subdomain("valid-node1") == "valid-node1"
-    with pytest.raises(ValueError):
-        validate_dedicated_subdomain("admin")
-    with pytest.raises(ValueError):
-        validate_dedicated_subdomain("A!")
-    with pytest.raises(ValueError):
-        validate_dedicated_url("http://insecure.stackerstash.com")
-    with pytest.raises(ValueError):
-        validate_dedicated_url("https://evil.example.com")
-    with pytest.raises(ValueError):
-        validate_dedicated_url("https://" + "a" * 200 + ".stackerstash.com")
-    assert validate_dedicated_url("https://vip.stackerstash.com") == "https://vip.stackerstash.com"
-
-    # Bad subdomain rejected on /checkout with 400
-    assert (
-        api_client.post(
-            "/api/v1/billing/checkout",
-            data=json.dumps({"tier": "DEDICATED", "requested_subdomain": "admin"}),
-            content_type="application/json",
-            **hdr,
-        ).status_code
-        == 400
-    )
 
     # Unpaid checkout.session.completed does NOT activate subscription
     unpaid_evt = {
@@ -610,7 +575,7 @@ def test_billing_hardening_idempotency_ordering_and_deletion_v2(api_client, sett
                 "customer": "cus_bh",
                 "subscription": "sub_bh",
                 "payment_status": "unpaid",
-                "metadata": {"user_id": str(user.id), "tier": "DEDICATED", "requested_subdomain": "bh-node"},
+                "metadata": {"user_id": str(user.id), "tier": "DEALER_PRO"},
             }
         },
     }
@@ -624,7 +589,7 @@ def test_billing_hardening_idempotency_ordering_and_deletion_v2(api_client, sett
     sub = AccountSubscription.objects.get(user=user)
     assert sub.tier == PlanTier.FREE
 
-    # Paid async_payment_succeeded activates DEDICATED & creates DedicatedServerInstance
+    # Paid async_payment_succeeded activates DEALER_PRO
     paid_evt = {
         "id": "evt_paid_2",
         "type": "checkout.session.async_payment_succeeded",
@@ -634,15 +599,14 @@ def test_billing_hardening_idempotency_ordering_and_deletion_v2(api_client, sett
                 "customer": "cus_bh",
                 "subscription": "sub_bh",
                 "payment_status": "paid",
-                "metadata": {"user_id": str(user.id), "tier": "DEDICATED", "requested_subdomain": "bh-node"},
+                "metadata": {"user_id": str(user.id), "tier": "DEALER_PRO"},
             }
         },
     }
     with patch("apps.accounts.billing_api.stripe.Webhook.construct_event", return_value=paid_evt):
         assert api_client.post("/api/v1/billing/webhook", data=b"{}", content_type="application/json", HTTP_STRIPE_SIGNATURE="ok").status_code == 200
     sub.refresh_from_db()
-    assert sub.tier == PlanTier.DEDICATED
-    assert DedicatedServerInstance.objects.filter(user=user, requested_subdomain="bh-node").exists()
+    assert sub.tier == PlanTier.DEALER_PRO
 
     # Duplicate active subscription blocked on /checkout with 409
     assert (
@@ -1229,11 +1193,10 @@ def test_single_billing_rail_exclusivity_stripe_and_google(api_client, user_a, u
 
 
 @pytest.mark.django_db
-def test_delete_account_with_subscription_and_dedicated_instance(api_client):
+def test_delete_account_with_subscription(api_client):
     user = User.objects.create_user(email="cleanup@example.com", password="Password123!")
     create_default_workspace_for_user(user, name="Temp Vault")
-    AccountSubscription.objects.create(user=user, tier=PlanTier.DEDICATED)
-    DedicatedServerInstance.objects.create(user=user, requested_subdomain="temp")
+    AccountSubscription.objects.create(user=user, tier=PlanTier.DEALER_PRO)
     token = issue_access_token(user)
 
     resp = api_client.delete(
@@ -1248,7 +1211,7 @@ def test_delete_account_with_subscription_and_dedicated_instance(api_client):
 
 @pytest.mark.django_db
 def test_billing_edge_branches_and_webhook_fallbacks(api_client, settings, user_a):
-    from apps.accounts.billing_api import _serialize_dedicated_instance, _tier_for_price_id
+    from apps.accounts.billing_api import _tier_for_price_id
 
     user, _, token = user_a
     headers = _headers(token)
@@ -1257,11 +1220,10 @@ def test_billing_edge_branches_and_webhook_fallbacks(api_client, settings, user_
     settings.STRIPE_WEBHOOK_SECRET = "whsec_dummy"
     settings.STRIPE_PRICE_PLUS = "price_plus"
     settings.STRIPE_PRICE_UNLIMITED = "price_unl"
-    settings.STRIPE_PRICE_DEDICATED = "price_ded"
+    settings.STRIPE_PRICE_DEALER_PRO = "price_dealer"
 
     assert _tier_for_price_id("") is None
     assert _tier_for_price_id("price_unknown") is None
-    assert _serialize_dedicated_instance(None) is None
 
     # Invalid tier checkout -> 400; portal without customer -> 400
     assert (
@@ -1317,7 +1279,7 @@ def test_billing_edge_branches_and_webhook_fallbacks(api_client, settings, user_
     sub.refresh_from_db()
     assert sub.stripe_customer_id == "cus_backfill"
 
-    # Webhook checkout.session.completed for DEDICATED creates DedicatedServerInstance
+    # Webhook checkout.session.completed for DEALER_PRO
     sub.source = AccountSubscription.Source.STRIPE
     sub.save()
     with patch(
@@ -1331,8 +1293,7 @@ def test_billing_edge_branches_and_webhook_fallbacks(api_client, settings, user_
                     "payment_status": "paid",
                     "metadata": {
                         "user_id": str(user.id),
-                        "tier": "DEDICATED",
-                        "requested_subdomain": "gold-node",
+                        "tier": "DEALER_PRO",
                     },
                 }
             },
@@ -1347,12 +1308,9 @@ def test_billing_edge_branches_and_webhook_fallbacks(api_client, settings, user_
             ).status_code
             == 200
         )
-    assert DedicatedServerInstance.objects.filter(
-        user=user, requested_subdomain="gold-node"
-    ).exists()
     ded_status = api_client.get("/api/v1/billing/status", **headers)
     assert ded_status.status_code == 200
-    assert ded_status.json()["dedicated_instance"]["requested_subdomain"] == "gold-node"
+    assert ded_status.json()["tier"] == "DEALER_PRO"
 
     # Webhook customer.subscription.updated with status='canceled' resets tier to FREE
     with patch(

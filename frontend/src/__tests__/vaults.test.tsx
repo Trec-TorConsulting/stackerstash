@@ -173,19 +173,22 @@ describe("Multiple Vaults", () => {
       />
     );
 
+    fireEvent.click(screen.getByRole("tab", { name: /Vaults & Sharing/i }));
     expect(screen.getByText("My Vaults")).toBeInTheDocument();
-    expect(await screen.findByText(/Inherited from Personal Stack \(••••9999\)/i)).toBeInTheDocument();
-    expect(screen.getByText(/Vault Override Configured \(••••1111\)/i)).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Remove Google Gemini API" })).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Remove PCGS API Token" })).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: /Set Default/i }));
+    fireEvent.click(await screen.findByRole("button", { name: /Set Default/i }));
     await waitFor(() => expect(setDefSpy).toHaveBeenCalledWith("ws-ira"));
 
     fireEvent.click(screen.getByRole("button", { name: "Delete vault IRA Bullion" }));
     expect(screen.getByRole("dialog")).toHaveTextContent(/Delete Vault\?/i);
     fireEvent.click(screen.getByRole("button", { name: "Delete Vault" }));
     await waitFor(() => expect(delVaultSpy).toHaveBeenCalledWith("ws-ira"));
+
+    fireEvent.click(screen.getByRole("tab", { name: /API Keys \(BYOK\)/i }));
+    expect(await screen.findByText(/Inherited from Personal Stack \(••••9999\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/Vault Override Configured \(••••1111\)/i)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Remove Google Gemini API" })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Remove PCGS API Token" })).toBeInTheDocument();
   });
 
   it("partitions offlineCache snapshots by active workspaceId and clears all on clearOfflineCache", async () => {

@@ -23,7 +23,6 @@ from apps.accounts.models import (
     assert_can_add_active_items,
     assert_can_create_vault,
     create_default_workspace_for_user,
-    ensure_dedicated_instance,
     get_remaining_active_item_slots,
 )
 from config import health
@@ -235,8 +234,6 @@ def test_crypto_auth_and_account_model_helpers():
         source=AccountSubscription.Source.STRIPE,
         status=AccountSubscription.Status.CANCELED,
     )
-    inst = ensure_dedicated_instance(owner, "")
-    updated_inst = ensure_dedicated_instance(owner, "custom-node")
 
     assert str(owner) == "owner-m@example.com"
     assert "Primary (" in str(ws)
@@ -244,8 +241,6 @@ def test_crypto_auth_and_account_model_helpers():
     assert "invitee@example.com" in str(invite)
     assert "GEMINI" in str(cred)
     assert "PLUS" in str(sub)
-    assert "pending" in str(inst)
-    assert updated_inst.requested_subdomain == "custom-node"
     assert _resolve_effective_tier(sub) == PlanTier.FREE
 
     # Role lookup paths when request lacks cached workspace_role

@@ -167,7 +167,7 @@ describe("Auto-sort UI flows", () => {
         <WorkspaceProvider
           value={{ id: "ws-1", name: "Test Vault", slug: "test", default_currency: "USD", role: "OWNER" }}
         >
-          <MemoryRouter>
+          <MemoryRouter initialEntries={["/settings?tab=vaults"]}>
             <SettingsPage />
           </MemoryRouter>
         </WorkspaceProvider>

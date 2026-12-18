@@ -173,7 +173,7 @@ export function resolveSeoConfig(pathname: string): SeoConfig {
       return {
         title: `Pricing & Self-Hosting — ${BRAND_NAME}`,
         description:
-          "Compare Stacker Stash plans from Collector Vault (Free) to Dedicated Server ($99.99/mo), or self-host unmetered on Docker & Kubernetes.",
+          "Compare Stacker Stash plans from Collector Vault (Free) to Dealer Pro ($59.99/mo), or self-host unmetered on Docker & Kubernetes.",
         canonical: `${SITE_ORIGIN}/pricing`,
         robots: "index, follow",
         ogType: "website",

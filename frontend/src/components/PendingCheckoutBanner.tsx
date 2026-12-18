@@ -2,12 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { api, ApiError, type AuthUser } from "../lib/api";
 
-const PAID_TIERS: Record<string, "PLUS" | "UNLIMITED" | "DEALER_PRO" | "DEDICATED"> = {
+const PAID_TIERS: Record<string, "PLUS" | "UNLIMITED" | "DEALER_PRO"> = {
   plus: "PLUS",
   unlimited: "UNLIMITED",
   dealer_pro: "DEALER_PRO",
   "dealer-pro": "DEALER_PRO",
-  dedicated: "DEDICATED",
 };
 
 interface PendingCheckoutBannerProps {

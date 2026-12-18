@@ -128,9 +128,8 @@ describe("api client coverage gaps", () => {
     await api.inquirePublicShowcase("slug1", { email: "b@example.com", message: "Buy?" });
 
     await api.createCheckoutSession({
-      tier: "DEDICATED",
+      tier: "DEALER_PRO",
       billing_interval: "annual",
-      requested_subdomain: "myvault",
     });
     await api.adminUpdateUserSubscription("u1", { tier: "PLUS", clear_override: true, admin_notes: "ok" });
 

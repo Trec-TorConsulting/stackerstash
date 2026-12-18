@@ -1,4 +1,4 @@
-"""Dealer Buy Desk, Consignment/Memo ledgers, Customer CRM and Want Lists (DEALER_PRO / DEDICATED)."""
+"""Dealer Buy Desk, Consignment/Memo ledgers, Customer CRM and Want Lists (DEALER_PRO)."""
 
 import base64
 import binascii

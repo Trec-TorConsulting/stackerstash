@@ -119,12 +119,11 @@ def test_plans_catalog_exposes_monthly_annual_and_dealer_suite(api_client, setti
     settings.STRIPE_PRICE_DEALER_PRO = "price_dp_m"
     settings.STRIPE_PRICE_DEALER_PRO_ANNUAL = "price_dp_y"
     plans = {p["tier"]: p for p in api_client.get("/api/v1/billing/plans").json()}
-    assert list(plans) == ["FREE", "PLUS", "UNLIMITED", "DEALER_PRO", "DEDICATED"]
+    assert list(plans) == ["FREE", "PLUS", "UNLIMITED", "DEALER_PRO"]
     assert (plans["PLUS"]["annual_price_cents"], plans["PLUS"]["annual_price_display"]) == (9900, "$99/yr")
     assert plans["UNLIMITED"]["annual_price_cents"] == 19900
     assert plans["DEALER_PRO"]["price_display"] == "$59.99/mo"
     assert plans["DEALER_PRO"]["annual_price_display"] == "$599/yr"
-    assert plans["DEDICATED"]["annual_price_cents"] == 99900
     assert plans["DEALER_PRO"]["max_vaults"] is None and plans["DEALER_PRO"]["max_items"] is None
     assert plans["DEALER_PRO"]["dealer_suite"] is True and plans["UNLIMITED"]["dealer_suite"] is False
     assert plans["DEALER_PRO"]["checkout_enabled"] and plans["DEALER_PRO"]["annual_checkout_enabled"]
@@ -239,7 +238,7 @@ def test_checkout_rejects_bad_interval_and_unconfigured_annual_price(api_client,
 @pytest.mark.django_db
 def test_require_tier_helper_respects_enforcement_and_rank(user_a, settings):
     user, _, _ = user_a
-    assert tier_includes(PlanTier.DEDICATED, PlanTier.DEALER_PRO)
+    assert tier_includes(PlanTier.DEALER_PRO, PlanTier.UNLIMITED)
     assert not tier_includes(PlanTier.UNLIMITED, PlanTier.DEALER_PRO)
     _tier(user, PlanTier.UNLIMITED)
     with pytest.raises(PlanLimitExceeded) as exc:
@@ -250,9 +249,8 @@ def test_require_tier_helper_respects_enforcement_and_rank(user_a, settings):
     assert require_dealer_pro(user)["tier"] == "UNLIMITED"
     assert has_dealer_suite(user)
     settings.BILLING_ENFORCE_TIERS = True
-    _tier(user, PlanTier.DEDICATED)
-    assert has_dealer_suite(user)
     _tier(user, PlanTier.DEALER_PRO)
+    assert has_dealer_suite(user)
     assert form_8949_export_allowed(user)
     assert get_user_entitlement_status(user)["plan"]["name"] == "Dealer / Shop Pro"
 

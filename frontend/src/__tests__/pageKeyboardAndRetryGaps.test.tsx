@@ -53,27 +53,11 @@ const STAFF: apiModule.AuthUser = {
   workspaces: [],
 };
 
-describe("AdminPortalPage keyboard tabs and dedicated URL validation", () => {
-  it("moves between tabs with arrow keys and rejects non-http dedicated URLs", async () => {
+describe("AdminPortalPage keyboard tabs", () => {
+  it("moves between tabs with arrow keys", async () => {
     vi.spyOn(apiModule.api, "adminOverview").mockResolvedValue({} as never);
     vi.spyOn(apiModule.api, "adminUsers").mockResolvedValue([]);
     vi.spyOn(apiModule.api, "adminWorkspaces").mockResolvedValue([]);
-    const update = vi.spyOn(apiModule.api, "adminUpdateDedicatedInstance").mockResolvedValue({} as never);
-    vi.spyOn(apiModule.api, "adminListDedicatedInstances").mockResolvedValue([
-      {
-        id: "i1",
-        user_id: "u",
-        user_email: "c@example.com",
-        user_display_name: "C",
-        status: "REQUESTED",
-        requested_subdomain: "c",
-        dedicated_url: "",
-        admin_notes: "",
-        provisioned_at: null,
-        created_at: "2026-01-01T00:00:00Z",
-        updated_at: "2026-01-01T00:00:00Z",
-      },
-    ]);
     shell(<AdminPortalPage currentUser={STAFF} />);
     const tablist = await screen.findByRole("tablist", { name: "Admin sections" });
     const tabs = screen.getAllByRole("tab");
@@ -87,12 +71,6 @@ describe("AdminPortalPage keyboard tabs and dedicated URL validation", () => {
     expect(tabs[0]).toHaveAttribute("aria-selected", "true");
     fireEvent.keyDown(tablist, { key: "ArrowLeft" }); // wraps to last tab
     expect(tabs.at(-1)).toHaveAttribute("aria-selected", "true");
-
-    const urlInput = await screen.findByLabelText("Dedicated URL for c@example.com");
-    fireEvent.change(urlInput, { target: { value: "ftp://files.example.com" } });
-    fireEvent.click(screen.getByRole("button", { name: "Save Instance" }));
-    expect(await screen.findByText("Dedicated URL must be a valid http(s) URL.")).toBeInTheDocument();
-    expect(update).not.toHaveBeenCalled();
   });
 });
 
