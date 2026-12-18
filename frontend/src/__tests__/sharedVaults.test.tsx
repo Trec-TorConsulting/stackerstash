@@ -474,8 +474,9 @@ describe("Shared Vaults & RBAC UI", () => {
     );
     expect(await screen.findByText("1921 Morgan Dollar")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Select All/i })).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /Import \/ Migrate CSV/i })).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Export CSV/i })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Vault tools menu" }));
+    expect(screen.queryByRole("menuitem", { name: /Import \/ Migrate CSV/i })).not.toBeInTheDocument();
+    expect(screen.getByRole("menuitem", { name: /Export CSV/i })).toBeInTheDocument();
     cView.unmount();
 
     // Containers
@@ -528,7 +529,8 @@ describe("Shared Vaults & RBAC UI", () => {
     );
     expect(await screen.findByRole("button", { name: /Edit Details/i })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Appraise Now/i })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Duplicate Item/i })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "More actions" }));
+    expect(screen.getByRole("menuitem", { name: /Duplicate Item/i })).toBeInTheDocument();
   });
 
   it("purges IndexedDB offlineCache and both Workbox caches when switching to a shared vault", async () => {

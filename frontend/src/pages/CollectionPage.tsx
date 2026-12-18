@@ -16,6 +16,7 @@ import {
   FolderTree,
   Grid,
   List,
+  MoreHorizontal,
   Printer,
   Search,
   Share2,
@@ -29,6 +30,7 @@ import {
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { CollectionItemCard } from "../components/collection/CollectionItemCard";
+import { CollectionFilterModal } from "../components/collection/CollectionFilterModal";
 import { ConfirmDialog } from "../components/ConfirmDialog";
 import { ImportWizardModal } from "../components/ImportWizardModal";
 import { ShowcaseManagerModal } from "../components/showcase/ShowcaseManagerModal";
@@ -46,7 +48,6 @@ import { useWorkspacePermissions } from "../lib/workspaceContext";
 import {
   CARD_GRADING_SERVICES,
   CATEGORY_LABELS,
-  METAL_LABELS,
   SORT_CATEGORY_LABELS,
   SORT_CATEGORY_ORDER,
   STATUS_LABELS,
@@ -99,8 +100,9 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
   const [isExportListOpen, setIsExportListOpen] = useState(false);
   const [exportingFormat, setExportingFormat] = useState<"csv" | "json" | "insurance" | null>(null);
   const [eagerImages, setEagerImages] = useState(false);
-  const [mobileControlsOpen, setMobileControlsOpen] = useState(false);
-  const [advancedFiltersOpen, setAdvancedFiltersOpen] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [toolsMenuOpen, setToolsMenuOpen] = useState(false);
+  const toolsMenuRef = useRef<HTMLDivElement | null>(null);
 
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [bulkCategory, setBulkCategory] = useState("");
@@ -112,6 +114,24 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
   const [bulkMsg, setBulkMsg] = useState<string | null>(null);
 
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!toolsMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setToolsMenuOpen(false);
+    };
+    const onPointerDown = (e: MouseEvent) => {
+      if (toolsMenuRef.current && !toolsMenuRef.current.contains(e.target as Node)) {
+        setToolsMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("mousedown", onPointerDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("mousedown", onPointerDown);
+    };
+  }, [toolsMenuOpen]);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setDebouncedQ(q), 250);
@@ -474,105 +494,120 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
               : `${items.length} of ${totalCount} catalog entries`}
           </span>
         </div>
-        <div
-          className={`${
-            mobileControlsOpen ? "flex" : "hidden md:flex"
-          } flex-wrap items-center gap-2 no-print`}
-        >
+
+        <div className="flex items-center gap-2 no-print">
           {canEdit && (
-            <>
-              <Link
-                to="/scan"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-semibold shadow-sm transition"
+            <Link
+              to="/scan"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-semibold shadow-sm transition min-h-[38px]"
+            >
+              + Scan / Add
+            </Link>
+          )}
+
+          <div ref={toolsMenuRef} className="relative">
+            <button
+              type="button"
+              aria-label="Vault tools menu"
+              aria-haspopup="menu"
+              aria-expanded={toolsMenuOpen}
+              onClick={() => setToolsMenuOpen((v) => !v)}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-amber-500/40 text-slate-200 text-xs font-medium transition min-h-[38px]"
+            >
+              <MoreHorizontal className="h-4 w-4" />
+              <span className="hidden sm:inline">More</span>
+            </button>
+
+            {toolsMenuOpen && (
+              <div
+                role="menu"
+                aria-label="Vault tools"
+                className="absolute right-0 mt-2 w-52 rounded-xl border border-slate-800 bg-slate-900 shadow-2xl py-1.5 z-30"
               >
-                + Scan / Add
-              </Link>
-              {items.length > 0 && (
+                {canEdit && (
+                  <>
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        setToolsMenuOpen(false);
+                        setIsImportOpen(true);
+                      }}
+                      className="w-full flex items-center gap-2.5 px-3.5 py-2 text-left text-xs font-medium text-slate-200 hover:bg-slate-800/80 transition"
+                    >
+                      <Upload className="h-3.5 w-3.5 text-slate-400" />
+                      <span>Import / Migrate CSV</span>
+                    </button>
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        setToolsMenuOpen(false);
+                        setIsShowcaseOpen(true);
+                      }}
+                      className="w-full flex items-center gap-2.5 px-3.5 py-2 text-left text-xs font-medium text-slate-200 hover:bg-slate-800/80 transition"
+                    >
+                      <Share2 className="h-3.5 w-3.5 text-slate-400" />
+                      <span>Share Showcase</span>
+                    </button>
+                    <div className="my-1 border-t border-slate-800" />
+                  </>
+                )}
                 <button
                   type="button"
-                  onClick={toggleSelectAll}
-                  className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-medium transition ${
-                    allSelected
-                      ? "bg-amber-500/15 border-amber-500/40 text-amber-300"
-                      : "bg-slate-900 border-slate-800 hover:border-slate-700 text-slate-200"
-                  }`}
+                  role="menuitem"
+                  disabled={exportingFormat !== null}
+                  onClick={() => {
+                    setToolsMenuOpen(false);
+                    void handleExport("csv");
+                  }}
+                  className="w-full flex items-center gap-2.5 px-3.5 py-2 text-left text-xs font-medium text-slate-200 hover:bg-slate-800/80 disabled:opacity-50 transition"
                 >
-                  {allSelected ? (
-                    <CheckSquare className="h-3.5 w-3.5" />
-                  ) : (
-                    <Square className="h-3.5 w-3.5" />
-                  )}
-                  {allSelected ? "Deselect All" : "Select All"}
+                  <Download className="h-3.5 w-3.5 text-slate-400" />
+                  <span>{exportingFormat === "csv" ? "Exporting CSV..." : "Export CSV"}</span>
                 </button>
-              )}
-              <div className="inline-flex items-center rounded-xl bg-slate-900 border border-slate-800 p-0.5">
                 <button
                   type="button"
-                  aria-label="Import / Migrate CSV"
-                  title="Import / Migrate CSV"
-                  onClick={() => setIsImportOpen(true)}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-slate-800 text-xs font-medium text-slate-200 transition"
+                  role="menuitem"
+                  disabled={exportingFormat !== null}
+                  onClick={() => {
+                    setToolsMenuOpen(false);
+                    void handleExport("json");
+                  }}
+                  className="w-full flex items-center gap-2.5 px-3.5 py-2 text-left text-xs font-medium text-slate-200 hover:bg-slate-800/80 disabled:opacity-50 transition"
                 >
-                  <Upload className="h-3.5 w-3.5 text-slate-400" />
-                  <span>Import</span>
+                  <Download className="h-3.5 w-3.5 text-slate-400" />
+                  <span>{exportingFormat === "json" ? "Exporting JSON..." : "Export JSON"}</span>
                 </button>
                 <button
                   type="button"
-                  aria-label="Share Showcase"
-                  title="Share Showcase"
-                  onClick={() => setIsShowcaseOpen(true)}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-slate-800 text-xs font-medium text-slate-200 transition"
+                  role="menuitem"
+                  disabled={exportingFormat !== null}
+                  onClick={() => {
+                    setToolsMenuOpen(false);
+                    void handleExport("insurance");
+                  }}
+                  className="w-full flex items-center gap-2.5 px-3.5 py-2 text-left text-xs font-medium text-slate-200 hover:bg-slate-800/80 disabled:opacity-50 transition"
                 >
-                  <Share2 className="h-3.5 w-3.5 text-slate-400" />
-                  <span>Showcase</span>
+                  <FileText className="h-3.5 w-3.5 text-slate-400" />
+                  <span>
+                    {exportingFormat === "insurance" ? "Exporting Insurance Report..." : "Insurance Report"}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setToolsMenuOpen(false);
+                    handlePrintReport();
+                  }}
+                  className="w-full flex items-center gap-2.5 px-3.5 py-2 text-left text-xs font-medium text-slate-200 hover:bg-slate-800/80 transition"
+                >
+                  <Printer className="h-3.5 w-3.5 text-slate-400" />
+                  <span>Print Report</span>
                 </button>
               </div>
-            </>
-          )}
-          <div className="inline-flex items-center rounded-xl bg-slate-900 border border-slate-800 p-0.5">
-            <button
-              type="button"
-              aria-label={exportingFormat === "csv" ? "Exporting CSV..." : "Export CSV"}
-              title="Export CSV"
-              disabled={exportingFormat !== null}
-              onClick={() => void handleExport("csv")}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-slate-800 text-xs font-medium text-slate-200 disabled:opacity-50 transition"
-            >
-              <Download className="h-3.5 w-3.5 text-slate-400" />
-              <span>{exportingFormat === "csv" ? "Exporting..." : "CSV"}</span>
-            </button>
-            <button
-              type="button"
-              aria-label={exportingFormat === "json" ? "Exporting JSON..." : "Export JSON"}
-              title="Export JSON"
-              disabled={exportingFormat !== null}
-              onClick={() => void handleExport("json")}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-slate-800 text-xs font-medium text-slate-200 disabled:opacity-50 transition"
-            >
-              <Download className="h-3.5 w-3.5 text-slate-400" />
-              <span>{exportingFormat === "json" ? "Exporting..." : "JSON"}</span>
-            </button>
-            <button
-              type="button"
-              aria-label={exportingFormat === "insurance" ? "Exporting Insurance Report..." : "Insurance Report"}
-              title="Insurance Report"
-              disabled={exportingFormat !== null}
-              onClick={() => void handleExport("insurance")}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-slate-800 text-xs font-medium text-slate-200 disabled:opacity-50 transition"
-            >
-              <FileText className="h-3.5 w-3.5 text-slate-400" />
-              <span>{exportingFormat === "insurance" ? "Exporting..." : "Insurance"}</span>
-            </button>
-            <button
-              type="button"
-              aria-label="Print Report"
-              title="Print Report"
-              onClick={handlePrintReport}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-slate-800 text-xs font-medium text-slate-200 transition"
-            >
-              <Printer className="h-3.5 w-3.5 text-slate-400" />
-              <span>Print</span>
-            </button>
+            )}
           </div>
         </div>
       </div>
@@ -594,283 +629,137 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
         </div>
       )}
 
-      {/* Filter & Sort Toolbar */}
-      <div className="no-print space-y-2.5 p-2.5 md:p-3 rounded-2xl bg-slate-900 border border-slate-800">
-        <div className="flex items-center gap-2 md:hidden">
-          <div className="flex-1 min-w-0 relative">
-            <Search className="h-4 w-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
-            <input
-              id="collection-search-mobile"
-              name="q"
-              aria-label="Search collection items (mobile)"
-              type="text"
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              placeholder="Search title, cert #, serial #..."
-              className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm focus:outline-none focus:border-amber-500"
-            />
-          </div>
+      {/* Streamlined Search + Filter + View Toolbar */}
+      <div className="no-print flex flex-wrap items-center gap-2 p-2.5 md:p-3 rounded-2xl bg-slate-900 border border-slate-800">
+        <div className="flex-1 min-w-[200px] relative">
+          <Search className="h-4 w-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+          <input
+            id="collection-search"
+            name="q"
+            aria-label="Search collection items"
+            type="text"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="Search title, cert #, serial #, mint..."
+            className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm focus:outline-none focus:border-amber-500"
+          />
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setFiltersOpen(true)}
+          aria-label="Filters"
+          className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-semibold transition shrink-0 min-h-[38px] ${
+            activeFilterCount > 0
+              ? "border-amber-500/40 bg-amber-500/15 text-amber-300"
+              : "border-slate-800 bg-slate-950 text-slate-300 hover:border-slate-700"
+          }`}
+        >
+          <SlidersHorizontal className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <span>Filters</span>
+          {activeFilterCount > 0 && (
+            <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-amber-500 px-1 text-[10px] font-bold text-slate-950">
+              {activeFilterCount}
+            </span>
+          )}
+        </button>
+
+        {canEdit && items.length > 0 && (
           <button
             type="button"
-            onClick={() => setMobileControlsOpen((prev) => !prev)}
-            aria-expanded={mobileControlsOpen}
-            aria-controls="vault-controls-panel"
-            aria-label={mobileControlsOpen ? "Hide filters and actions" : "Show filters and actions"}
-            className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-semibold transition ${
-              mobileControlsOpen || activeFilterCount > 0
-                ? "border-amber-500/40 bg-amber-500/15 text-amber-300"
-                : "border-slate-800 bg-slate-950 text-slate-300 hover:border-slate-700"
+            onClick={toggleSelectAll}
+            className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-medium transition min-h-[38px] ${
+              allSelected
+                ? "bg-amber-500/15 border-amber-500/40 text-amber-300"
+                : "bg-slate-950 border-slate-800 hover:border-slate-700 text-slate-200"
             }`}
           >
-            <SlidersHorizontal className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>Tools</span>
-            {activeFilterCount > 0 && (
-              <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-amber-500 px-1 text-[10px] font-bold text-slate-950">
-                {activeFilterCount}
-              </span>
+            {allSelected ? (
+              <CheckSquare className="h-3.5 w-3.5" />
+            ) : (
+              <Square className="h-3.5 w-3.5" />
             )}
+            <span className="hidden sm:inline">{allSelected ? "Deselect All" : "Select All"}</span>
+          </button>
+        )}
+
+        <div className="shrink-0 flex items-center rounded-xl bg-slate-950 border border-slate-800 p-0.5">
+          <button
+            type="button"
+            onClick={() => setViewMode("grid")}
+            aria-label="Grid view"
+            title="Grid view"
+            className={`p-1.5 rounded-lg transition ${
+              viewMode === "grid"
+                ? "bg-amber-500/20 text-amber-300"
+                : "text-slate-400 hover:text-slate-200"
+            }`}
+          >
+            <Grid className="h-4 w-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setViewMode("grouped")}
+            aria-label="Grouped by category view"
+            title="By Category view"
+            className={`p-1.5 rounded-lg transition ${
+              viewMode === "grouped"
+                ? "bg-amber-500/20 text-amber-300"
+                : "text-slate-400 hover:text-slate-200"
+            }`}
+          >
+            <FolderTree className="h-4 w-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setViewMode("table")}
+            aria-label="Table view"
+            title="Table view"
+            className={`p-1.5 rounded-lg transition ${
+              viewMode === "table"
+                ? "bg-amber-500/20 text-amber-300"
+                : "text-slate-400 hover:text-slate-200"
+            }`}
+          >
+            <List className="h-4 w-4" />
           </button>
         </div>
-
-        <div
-          id="vault-controls-panel"
-          className={mobileControlsOpen ? "space-y-2.5" : "hidden md:block md:space-y-2.5"}
-        >
-        <div className="flex flex-col md:flex-row md:items-center gap-2.5">
-          <div className="hidden md:block flex-1 min-w-0 relative">
-            <Search className="h-4 w-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
-            <input
-              id="collection-search"
-              name="q"
-              aria-label="Search collection items"
-              type="text"
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              placeholder="Search title, cert #, serial #, mint..."
-              className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm focus:outline-none focus:border-amber-500"
-            />
-          </div>
-
-          <select
-            id="collection-sort-category"
-            name="sort_category"
-            aria-label="Filter by sort category"
-            value={sortCategory}
-            onChange={(e) => {
-              setSortCategory(e.target.value);
-              setSortSubcategory("");
-            }}
-            className="md:w-44 px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm"
-          >
-            <option value="">All Primary Groups</option>
-            {SORT_CATEGORY_ORDER.map((k) => (
-              <option key={k} value={k}>
-                {SORT_CATEGORY_LABELS[k]}
-              </option>
-            ))}
-          </select>
-
-          <div className="flex items-center gap-2 min-w-0">
-            <select
-              id="collection-sort-order"
-              name="sort"
-              aria-label="Sort items"
-              value={sort}
-              onChange={(e) => setSort(e.target.value)}
-              className="flex-1 md:w-40 min-w-0 px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm"
-            >
-              <option value="-created_at">Newest First</option>
-              <option value="-market_value_total">Highest Value</option>
-              <option value="market_value_total">Lowest Value</option>
-              <option value="-melt_value_total">Highest Melt</option>
-              <option value="-gain_loss">Best Gain/Loss</option>
-              <option value="title">Title A–Z</option>
-            </select>
-
-            <button
-              type="button"
-              onClick={() => setAdvancedFiltersOpen((prev) => !prev)}
-              aria-expanded={advancedFiltersOpen}
-              aria-controls="vault-advanced-filters"
-              className={`hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-semibold transition shrink-0 ${
-                advancedFiltersOpen || activeFilterCount > 0
-                  ? "border-amber-500/40 bg-amber-500/15 text-amber-300"
-                  : "border-slate-800 bg-slate-950 text-slate-300 hover:border-slate-700"
-              }`}
-            >
-              <SlidersHorizontal className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>Filters</span>
-              {activeFilterCount > 0 && (
-                <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-amber-500 px-1 text-[10px] font-bold text-slate-950">
-                  {activeFilterCount}
-                </span>
-              )}
-            </button>
-
-            <div className="shrink-0 flex items-center rounded-xl bg-slate-950 border border-slate-800 p-0.5">
-              <button
-                type="button"
-                onClick={() => setViewMode("grid")}
-                aria-label="Grid view"
-                title="Grid view"
-                className={`p-1.5 rounded-lg transition ${
-                  viewMode === "grid"
-                    ? "bg-amber-500/20 text-amber-300"
-                    : "text-slate-400 hover:text-slate-200"
-                }`}
-              >
-                <Grid className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewMode("grouped")}
-                aria-label="Grouped by category view"
-                title="By Category view"
-                className={`p-1.5 rounded-lg transition ${
-                  viewMode === "grouped"
-                    ? "bg-amber-500/20 text-amber-300"
-                    : "text-slate-400 hover:text-slate-200"
-                }`}
-              >
-                <FolderTree className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewMode("table")}
-                aria-label="Table view"
-                title="Table view"
-                className={`p-1.5 rounded-lg transition ${
-                  viewMode === "table"
-                    ? "bg-amber-500/20 text-amber-300"
-                    : "text-slate-400 hover:text-slate-200"
-                }`}
-              >
-                <List className="h-4 w-4" />
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div
-          id="vault-advanced-filters"
-          className={`${
-            advancedFiltersOpen ? "grid" : "grid md:hidden"
-          } grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-1 border-t border-slate-800/70`}
-        >
-          <select
-            id="collection-sort-subcategory"
-            name="sort_subcategory"
-            aria-label="Filter by sub-category"
-            value={sortSubcategory}
-            onChange={(e) => setSortSubcategory(e.target.value)}
-            className="px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300"
-          >
-            <option value="">All Sub-Categories</option>
-            {subcategoryOptions.map((sub) => (
-              <option key={sub} value={sub}>
-                {sub}
-              </option>
-            ))}
-          </select>
-
-          <select
-            id="collection-graded-filter"
-            name="graded_filter"
-            aria-label="Filter by graded status"
-            value={gradedFilter}
-            onChange={(e) => setGradedFilter(e.target.value)}
-            className="px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300"
-          >
-            <option value="">All Grading</option>
-            <option value="true">Graded Only</option>
-            <option value="false">Raw / Ungraded</option>
-          </select>
-
-          <select
-            aria-label="Filter by category"
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-            className="px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300"
-          >
-            <option value="">All Raw Item Types</option>
-            {Object.entries(CATEGORY_LABELS).map(([k, v]) => (
-              <option key={k} value={k}>
-                {v}
-              </option>
-            ))}
-          </select>
-
-          <select
-            aria-label="Filter by container"
-            value={containerId}
-            onChange={(e) => {
-              const next = new URLSearchParams(searchParams);
-              if (e.target.value) {
-                next.set("container_id", e.target.value);
-              } else {
-                next.delete("container_id");
-              }
-              setSearchParams(next, { replace: true });
-            }}
-            className="px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300"
-          >
-            <option value="">All Containers</option>
-            {flatContainers.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.label}
-              </option>
-            ))}
-          </select>
-
-          <input
-            aria-label="Filter by taxonomy path"
-            data-testid="taxonomy-path-filter"
-            value={taxonomyPath}
-            onChange={(e) => setTaxonomyPath(e.target.value)}
-            placeholder="Taxonomy path (e.g. Coins/World)"
-            className="px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300"
-          />
-
-          <select
-            aria-label="Filter by metal"
-            value={metalType}
-            onChange={(e) => setMetalType(e.target.value)}
-            className="px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300"
-          >
-            <option value="">All Metals</option>
-            {Object.entries(METAL_LABELS).map(([k, v]) => (
-              <option key={k} value={k}>
-                {v}
-              </option>
-            ))}
-          </select>
-
-          <select
-            aria-label="Filter by status"
-            value={status}
-            onChange={(e) => setStatus(e.target.value)}
-            className="px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300"
-          >
-            <option value="">All Statuses</option>
-            <option value="IN_COLLECTION">In Collection</option>
-            <option value="FOR_SALE">For Sale</option>
-            <option value="FOR_TRADE">For Trade</option>
-            <option value="SOLD">Sold</option>
-            <option value="WISHLIST">Wishlist</option>
-          </select>
-
-          {(activeFilterCount > 0 || q) && (
-            <button
-              type="button"
-              onClick={clearAllFilters}
-              className="px-3 py-1.5 rounded-xl border border-slate-700 hover:bg-slate-800 text-xs font-medium text-slate-300 transition text-left sm:text-center"
-            >
-              Clear all filters
-            </button>
-          )}
-        </div>
-        </div>
       </div>
+
+      <CollectionFilterModal
+        open={filtersOpen}
+        onClose={() => setFiltersOpen(false)}
+        sort={sort}
+        onSortChange={setSort}
+        sortCategory={sortCategory}
+        onSortCategoryChange={setSortCategory}
+        sortSubcategory={sortSubcategory}
+        onSortSubcategoryChange={setSortSubcategory}
+        subcategoryOptions={subcategoryOptions}
+        gradedFilter={gradedFilter}
+        onGradedFilterChange={setGradedFilter}
+        category={category}
+        onCategoryChange={setCategory}
+        containerId={containerId}
+        onContainerIdChange={(val) => {
+          const next = new URLSearchParams(searchParams);
+          if (val) {
+            next.set("container_id", val);
+          } else {
+            next.delete("container_id");
+          }
+          setSearchParams(next, { replace: true });
+        }}
+        flatContainers={flatContainers}
+        metalType={metalType}
+        onMetalTypeChange={setMetalType}
+        status={status}
+        onStatusChange={setStatus}
+        taxonomyPath={taxonomyPath}
+        onTaxonomyPathChange={setTaxonomyPath}
+        activeFilterCount={activeFilterCount}
+        onClearAll={clearAllFilters}
+      />
 
       {/* Bulk Actions Bar */}
       {canEdit && selectedIds.size > 0 && (

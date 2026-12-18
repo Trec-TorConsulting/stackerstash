@@ -184,8 +184,10 @@ describe("ItemDetailPage slab removal & quantity updates", () => {
 
     renderItemDetail(cardSlab);
     expect(await screen.findByText("Charizard Holo")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("tab", { name: /Specs & Grading/i }));
     expect(screen.getByText("Card Specifications")).toBeInTheDocument();
     expect(screen.queryByText("Numismatic Specifications")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("tab", { name: /Overview & Valuation/i }));
 
     fireEvent.click(screen.getByRole("button", { name: /Edit Details/i }));
     fireEvent.click(screen.getByRole("button", { name: /Remove Slab \/ Mark Raw/i }));
@@ -252,6 +254,7 @@ describe("ItemDetailPage slab removal & quantity updates", () => {
     expect(screen.getByText("Series / Year")).toBeInTheDocument();
     expect(screen.getByText("Issuing Bank / Printer")).toBeInTheDocument();
     expect(screen.getByText("Denomination")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("tab", { name: /Specs & Grading/i }));
     expect(screen.getByText("Banknote Specifications")).toBeInTheDocument();
     expect(screen.queryByText("Numismatic Specifications")).not.toBeInTheDocument();
 
@@ -289,6 +292,7 @@ describe("ItemDetailPage slab removal & quantity updates", () => {
     expect(screen.queryByText("Denomination")).not.toBeInTheDocument();
     expect(screen.getByText("Release Year")).toBeInTheDocument();
     expect(screen.getByText("Manufacturer / Publisher")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("tab", { name: /Specs & Grading/i }));
     expect(screen.getByText("Card Specifications")).toBeInTheDocument();
   });
 
@@ -317,6 +321,7 @@ describe("ItemDetailPage slab removal & quantity updates", () => {
     expect(screen.queryByText("Denomination")).not.toBeInTheDocument();
     expect(screen.getByText("Production Year / Vintage")).toBeInTheDocument();
     expect(screen.getByText("Mint / Refiner")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("tab", { name: /Specs & Grading/i }));
     expect(screen.getByText("Numismatic Specifications")).toBeInTheDocument();
   });
 });

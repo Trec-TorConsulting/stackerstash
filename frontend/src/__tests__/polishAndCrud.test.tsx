@@ -222,14 +222,18 @@ describe("Enterprise Polish & Full CRUD", () => {
       )
     );
 
+    fireEvent.click(screen.getByRole("button", { name: "Filters" }));
     await screen.findByRole("option", { name: /Slab Binder/i });
     const containerSelect = screen.getByLabelText("Filter by container") as HTMLSelectElement;
     expect(containerSelect.value).toBe("ctr-99");
+    fireEvent.click(screen.getByRole("button", { name: "Done" }));
 
-    fireEvent.click(screen.getByRole("button", { name: /Export CSV/i }));
+    fireEvent.click(screen.getByRole("button", { name: "Vault tools menu" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: /Export CSV/i }));
     await waitFor(() => expect(exportCsvSpy).toHaveBeenCalledTimes(1));
 
-    fireEvent.click(screen.getByRole("button", { name: /Export JSON/i }));
+    fireEvent.click(screen.getByRole("button", { name: "Vault tools menu" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: /Export JSON/i }));
     await waitFor(() => expect(exportJsonSpy).toHaveBeenCalledTimes(1));
     expect(clickSpy).toHaveBeenCalledTimes(2);
   });
@@ -370,7 +374,8 @@ describe("Enterprise Polish & Full CRUD", () => {
       )
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /Duplicate Item/i }));
+    fireEvent.click(screen.getByRole("button", { name: "More actions" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: /Duplicate Item/i }));
     await waitFor(() => expect(dupSpy).toHaveBeenCalledWith("item-1"));
   });
 

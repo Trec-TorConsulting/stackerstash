@@ -180,9 +180,9 @@ describe("Change 5: WCAG 2.1 AA Accessibility Remediation", () => {
     expect(within(desktopNav).queryByRole("link", { name: "Deal Finder" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Dealer" })).not.toBeInTheDocument();
 
-    const sets = within(desktopNav).getByRole("button", { name: "Sets" });
+    const sets = within(desktopNav).getByRole("button", { name: "Tools" });
     expect(sets).toHaveAttribute("aria-expanded", "false");
-    expect(sets).toHaveAttribute("aria-controls", "nav-section-sets");
+    expect(sets).toHaveAttribute("aria-controls", "nav-section-tools");
     fireEvent.click(sets);
     expect(sets).toHaveAttribute("aria-expanded", "true");
     expect(within(desktopNav).getByRole("link", { name: "Albums" })).toHaveAttribute("href", "/albums");
@@ -190,15 +190,15 @@ describe("Change 5: WCAG 2.1 AA Accessibility Remediation", () => {
 
     const second = render(ui);
     const reopened = screen.getByRole("navigation", { name: "Primary navigation" });
-    expect(within(reopened).getByRole("button", { name: "Sets" })).toHaveAttribute("aria-expanded", "true");
-    fireEvent.click(within(reopened).getByRole("button", { name: "Sets" }));
+    expect(within(reopened).getByRole("button", { name: "Tools" })).toHaveAttribute("aria-expanded", "true");
+    fireEvent.click(within(reopened).getByRole("button", { name: "Tools" }));
     expect(within(reopened).queryByRole("link", { name: "Albums" })).not.toBeInTheDocument();
     second.unmount();
 
     render(ui);
     expect(
       within(screen.getByRole("navigation", { name: "Primary navigation" })).getByRole("button", {
-        name: "Sets",
+        name: "Tools",
       }),
     ).toHaveAttribute("aria-expanded", "false");
     localStorage.clear();

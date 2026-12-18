@@ -1,4 +1,4 @@
-export const WHATS_NEW_VERSION = "2026.12.18";
+export const WHATS_NEW_VERSION = "2026.12.18.2";
 
 export interface WhatsNewEntry {
   title: string;
@@ -7,19 +7,19 @@ export interface WhatsNewEntry {
 
 export const WHATS_NEW_ENTRIES: WhatsNewEntry[] = [
   {
-    title: "Collection Completeness & Local Pricing Registry",
+    title: "Streamlined Scan & Add Flow",
     description:
-      "Track owned vs. missing coins across US Mint and world checklists on Reports, backed by daily-synced local pricing baselines, spec guardrails, and vault recalibration.",
+      "iOS-inspired 2-path capture (Guided Scan + Upload Photos), clean Front/Back photo review cards with one-tap Swap, and progressive-disclosure item details.",
   },
   {
-    title: "US Mint 1793–Present Corpus & SEGS Grading",
+    title: "Tabbed Item Detail & Vault Filter Sheet",
     description:
-      "Expanded static reference packs cover US Mint series from 1793 to present, fractional bullion, and numismatic holders, plus full SEGS slab support and photo weight/identity checks.",
+      "Item Detail now organizes Overview, Photos, Specs & Grading, and Verification into clean tabs with a More Actions menu; Collection Vault features a dedicated Filter & Sort modal.",
   },
   {
-    title: "iPhone PWA Shell & Install Guide",
+    title: "Focused Navigation & Dashboard Skeletons",
     description:
-      "Surface Install App everywhere with step-by-step iOS/browser instructions, a native-parity mobile More sheet, theme sync, and a compact Vault Tools drawer.",
+      "Everyday destinations stay front-and-center in Core navigation while specialized tools live neatly under Tools, paired with smoother Portfolio loading states.",
   },
 ];
 

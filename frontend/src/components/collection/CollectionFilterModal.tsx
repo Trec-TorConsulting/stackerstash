@@ -1,0 +1,297 @@
+import { RotateCcw, SlidersHorizontal, X } from "lucide-react";
+import { Modal } from "../Modal";
+import {
+  CATEGORY_LABELS,
+  METAL_LABELS,
+  SORT_CATEGORY_LABELS,
+  SORT_CATEGORY_ORDER,
+} from "../../lib/format";
+
+interface CollectionFilterModalProps {
+  open: boolean;
+  onClose: () => void;
+  sort: string;
+  onSortChange: (value: string) => void;
+  sortCategory: string;
+  onSortCategoryChange: (value: string) => void;
+  sortSubcategory: string;
+  onSortSubcategoryChange: (value: string) => void;
+  subcategoryOptions: string[];
+  gradedFilter: string;
+  onGradedFilterChange: (value: string) => void;
+  category: string;
+  onCategoryChange: (value: string) => void;
+  containerId: string;
+  onContainerIdChange: (value: string) => void;
+  flatContainers: Array<{ id: string; label: string }>;
+  metalType: string;
+  onMetalTypeChange: (value: string) => void;
+  status: string;
+  onStatusChange: (value: string) => void;
+  taxonomyPath: string;
+  onTaxonomyPathChange: (value: string) => void;
+  activeFilterCount: number;
+  onClearAll: () => void;
+}
+
+/**
+ * Dedicated Filter & Sort modal for Collection Vault, modeled after the iOS FilterModal.
+ */
+export function CollectionFilterModal({
+  open,
+  onClose,
+  sort,
+  onSortChange,
+  sortCategory,
+  onSortCategoryChange,
+  sortSubcategory,
+  onSortSubcategoryChange,
+  subcategoryOptions,
+  gradedFilter,
+  onGradedFilterChange,
+  category,
+  onCategoryChange,
+  containerId,
+  onContainerIdChange,
+  flatContainers,
+  metalType,
+  onMetalTypeChange,
+  status,
+  onStatusChange,
+  taxonomyPath,
+  onTaxonomyPathChange,
+  activeFilterCount,
+  onClearAll,
+}: CollectionFilterModalProps) {
+  return (
+    <Modal
+      open={open}
+      onClose={onClose}
+      ariaLabel="Filter Collection"
+      backdropClassName="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
+      panelClassName="w-full max-w-lg rounded-2xl border border-slate-800 bg-slate-900 shadow-2xl overflow-hidden"
+    >
+      <div className="flex items-center justify-between border-b border-slate-800 px-5 py-3.5">
+        <div className="flex items-center gap-2">
+          <SlidersHorizontal className="h-4 w-4 text-amber-400" />
+          <h2 className="text-sm font-semibold text-slate-100">Filter &amp; Sort</h2>
+          {activeFilterCount > 0 && (
+            <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-amber-500 px-1.5 text-[11px] font-bold text-slate-950">
+              {activeFilterCount}
+            </span>
+          )}
+        </div>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close filters"
+          className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white transition"
+        >
+          <X className="h-4 w-4" />
+        </button>
+      </div>
+
+      <div className="p-5 space-y-4 max-h-[75vh] overflow-y-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label htmlFor="collection-sort-order" className="block text-xs text-slate-400 mb-1">
+              Sort Order
+            </label>
+            <select
+              id="collection-sort-order"
+              name="sort"
+              aria-label="Sort items"
+              value={sort}
+              onChange={(e) => onSortChange(e.target.value)}
+              className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-100"
+            >
+              <option value="-created_at">Newest First</option>
+              <option value="-market_value_total">Highest Value</option>
+              <option value="market_value_total">Lowest Value</option>
+              <option value="-melt_value_total">Highest Melt</option>
+              <option value="-gain_loss">Best Gain/Loss</option>
+              <option value="title">Title A–Z</option>
+            </select>
+          </div>
+
+          <div>
+            <label htmlFor="collection-sort-category" className="block text-xs text-slate-400 mb-1">
+              Primary Group
+            </label>
+            <select
+              id="collection-sort-category"
+              name="sort_category"
+              aria-label="Filter by sort category"
+              value={sortCategory}
+              onChange={(e) => {
+                onSortCategoryChange(e.target.value);
+                onSortSubcategoryChange("");
+              }}
+              className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-100"
+            >
+              <option value="">All Primary Groups</option>
+              {SORT_CATEGORY_ORDER.map((k) => (
+                <option key={k} value={k}>
+                  {SORT_CATEGORY_LABELS[k]}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label htmlFor="collection-sort-subcategory" className="block text-xs text-slate-400 mb-1">
+              Sub-Category
+            </label>
+            <select
+              id="collection-sort-subcategory"
+              name="sort_subcategory"
+              aria-label="Filter by sub-category"
+              value={sortSubcategory}
+              onChange={(e) => onSortSubcategoryChange(e.target.value)}
+              className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-100"
+            >
+              <option value="">All Sub-Categories</option>
+              {subcategoryOptions.map((sub) => (
+                <option key={sub} value={sub}>
+                  {sub}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label htmlFor="collection-graded-filter" className="block text-xs text-slate-400 mb-1">
+              Grading
+            </label>
+            <select
+              id="collection-graded-filter"
+              name="graded_filter"
+              aria-label="Filter by graded status"
+              value={gradedFilter}
+              onChange={(e) => onGradedFilterChange(e.target.value)}
+              className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-100"
+            >
+              <option value="">All Grading</option>
+              <option value="true">Graded Only</option>
+              <option value="false">Raw / Ungraded</option>
+            </select>
+          </div>
+
+          <div>
+            <label htmlFor="collection-category-filter" className="block text-xs text-slate-400 mb-1">
+              Item Type
+            </label>
+            <select
+              id="collection-category-filter"
+              aria-label="Filter by category"
+              value={category}
+              onChange={(e) => onCategoryChange(e.target.value)}
+              className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-100"
+            >
+              <option value="">All Raw Item Types</option>
+              {Object.entries(CATEGORY_LABELS).map(([k, v]) => (
+                <option key={k} value={k}>
+                  {v}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label htmlFor="collection-metal-filter" className="block text-xs text-slate-400 mb-1">
+              Metal
+            </label>
+            <select
+              id="collection-metal-filter"
+              aria-label="Filter by metal"
+              value={metalType}
+              onChange={(e) => onMetalTypeChange(e.target.value)}
+              className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-100"
+            >
+              <option value="">All Metals</option>
+              {Object.entries(METAL_LABELS).map(([k, v]) => (
+                <option key={k} value={k}>
+                  {v}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label htmlFor="collection-container-filter" className="block text-xs text-slate-400 mb-1">
+              Container
+            </label>
+            <select
+              id="collection-container-filter"
+              aria-label="Filter by container"
+              value={containerId}
+              onChange={(e) => onContainerIdChange(e.target.value)}
+              className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-100"
+            >
+              <option value="">All Containers</option>
+              {flatContainers.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.label}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label htmlFor="collection-status-filter" className="block text-xs text-slate-400 mb-1">
+              Status
+            </label>
+            <select
+              id="collection-status-filter"
+              aria-label="Filter by status"
+              value={status}
+              onChange={(e) => onStatusChange(e.target.value)}
+              className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-100"
+            >
+              <option value="">All Statuses</option>
+              <option value="IN_COLLECTION">In Collection</option>
+              <option value="FOR_SALE">For Sale</option>
+              <option value="FOR_TRADE">For Trade</option>
+              <option value="SOLD">Sold</option>
+              <option value="WISHLIST">Wishlist</option>
+            </select>
+          </div>
+
+          <div className="sm:col-span-2">
+            <label htmlFor="collection-taxonomy-filter" className="block text-xs text-slate-400 mb-1">
+              Taxonomy Path
+            </label>
+            <input
+              id="collection-taxonomy-filter"
+              aria-label="Filter by taxonomy path"
+              data-testid="taxonomy-path-filter"
+              value={taxonomyPath}
+              onChange={(e) => onTaxonomyPathChange(e.target.value)}
+              placeholder="e.g. Coins/World"
+              className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-100"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div className="flex items-center justify-between border-t border-slate-800 px-5 py-3.5 bg-slate-950/60">
+        <button
+          type="button"
+          onClick={onClearAll}
+          disabled={activeFilterCount === 0}
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-300 hover:text-amber-300 disabled:opacity-40 transition"
+        >
+          <RotateCcw className="h-3.5 w-3.5" />
+          Clear Filters
+        </button>
+        <button
+          type="button"
+          onClick={onClose}
+          className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-semibold transition"
+        >
+          Done
+        </button>
+      </div>
+    </Modal>
+  );
+}

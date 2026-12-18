@@ -178,12 +178,13 @@ describe("CollectionPage full coverage", () => {
     fireEvent.click(screen.getByRole("button", { name: "Retry" }));
     expect(await screen.findByText("1921 Morgan Dollar")).toBeInTheDocument();
 
-    // 2. All filters + Print + Export JSON error/success
+    // 2. All filters (via Filter modal) + Print + Export JSON error/success
+    fireEvent.change(screen.getByLabelText("Search collection items"), { target: { value: "Morgan" } });
+    fireEvent.click(screen.getByRole("button", { name: "Filters" }));
     fireEvent.change(screen.getByLabelText("Filter by sort category"), { target: { value: "COIN" } });
     await screen.findByRole("option", { name: "Silver Eagles" });
     fireEvent.change(screen.getByLabelText("Filter by sub-category"), { target: { value: "Silver Eagles" } });
     expect((screen.getByLabelText("Filter by sub-category") as HTMLSelectElement).value).toBe("Silver Eagles");
-    fireEvent.change(screen.getByLabelText("Search collection items"), { target: { value: "Morgan" } });
     fireEvent.change(screen.getByLabelText("Filter by graded status"), { target: { value: "true" } });
     fireEvent.change(screen.getByLabelText("Sort items"), { target: { value: "title" } });
     fireEvent.change(screen.getByLabelText("Filter by category"), { target: { value: "COIN" } });
@@ -193,13 +194,17 @@ describe("CollectionPage full coverage", () => {
     fireEvent.change(screen.getByLabelText("Filter by status"), { target: { value: "IN_COLLECTION" } });
     fireEvent.change(screen.getByLabelText("Filter by taxonomy path"), { target: { value: "Coins/US" } });
     fireEvent.change(screen.getByLabelText("Filter by taxonomy path"), { target: { value: "" } });
+    fireEvent.click(screen.getByRole("button", { name: "Done" }));
 
-    fireEvent.click(screen.getByRole("button", { name: /Print Report/i }));
+    fireEvent.click(screen.getByRole("button", { name: "Vault tools menu" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: /Print Report/i }));
     await waitFor(() => expect(printSpy).toHaveBeenCalled());
 
-    fireEvent.click(screen.getByRole("button", { name: /Export JSON/i }));
+    fireEvent.click(screen.getByRole("button", { name: "Vault tools menu" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: /Export JSON/i }));
     expect(await screen.findByText("Export JSON failed")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: /Export JSON/i }));
+    fireEvent.click(screen.getByRole("button", { name: "Vault tools menu" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: /Export JSON/i }));
     expect(await screen.findByText("Exported collection JSON.")).toBeInTheDocument();
 
     // 3. View modes: Grouped (collapse/expand group & sub) -> Table (select row & all) -> Grid
@@ -270,7 +275,8 @@ describe("CollectionPage full coverage", () => {
     fireEvent.click(screen.getByRole("button", { name: "Dismiss notice" }));
 
     // 5. Import modal open -> preview -> import -> onImported -> close
-    fireEvent.click(screen.getByRole("button", { name: /Import \/ Migrate CSV/i }));
+    fireEvent.click(screen.getByRole("button", { name: "Vault tools menu" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: /Import \/ Migrate CSV/i }));
     const fileInput = document.querySelector('input[type="file"]') as HTMLInputElement;
     const csv = new File(["Title\nASE"], "a.csv", { type: "text/csv" });
     fireEvent.change(fileInput, { target: { files: [csv] } });
@@ -280,7 +286,8 @@ describe("CollectionPage full coverage", () => {
     expect(await screen.findByText("Imported 1 items.")).toBeInTheDocument();
 
     vi.spyOn(apiModule.api, "listShowcases").mockResolvedValue([]);
-    fireEvent.click(screen.getByRole("button", { name: /Share Showcase/i }));
+    fireEvent.click(screen.getByRole("button", { name: "Vault tools menu" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: /Share Showcase/i }));
     fireEvent.click(await screen.findByRole("button", { name: "Close showcase manager" }));
 
     fireEvent.click(screen.getByRole("button", { name: "Table view" }));

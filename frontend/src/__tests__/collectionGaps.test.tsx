@@ -110,11 +110,14 @@ describe("CollectionPage server pagination and exports", () => {
     await screen.findByText("Item a");
 
     vi.useFakeTimers({ shouldAdvanceTime: true });
-    fireEvent.click(screen.getByRole("button", { name: /Export CSV/i }));
+    fireEvent.click(screen.getByRole("button", { name: "Vault tools menu" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: /Export CSV/i }));
     await waitFor(() => expect(csv).toHaveBeenCalled());
-    fireEvent.click(screen.getByRole("button", { name: /Export JSON/i }));
+    fireEvent.click(screen.getByRole("button", { name: "Vault tools menu" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: /Export JSON/i }));
     await waitFor(() => expect(json).toHaveBeenCalled());
-    fireEvent.click(screen.getByRole("button", { name: /Insurance Report/i }));
+    fireEvent.click(screen.getByRole("button", { name: "Vault tools menu" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: /Insurance Report/i }));
     await waitFor(() => expect(pdf).toHaveBeenCalled());
     await waitFor(() => expect(clickSpy).toHaveBeenCalledTimes(3));
     expect(await screen.findByText("Exported insurance report.")).toBeInTheDocument();

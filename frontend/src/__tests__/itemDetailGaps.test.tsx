@@ -101,7 +101,8 @@ describe("ItemDetailPage remaining interactions", () => {
     vi.spyOn(apiModule.api, "getItem").mockResolvedValue(ITEM);
     mount();
     await screen.findByText("Gap Coin");
-    fireEvent.click(screen.getByRole("button", { name: "Get 3 Quotes" }));
+    fireEvent.click(screen.getByRole("button", { name: "More actions" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: "Get 3 Quotes" }));
     const dialog = await screen.findByRole("dialog");
     fireEvent.click(within(dialog).getByRole("button", { name: "Close" }));
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());

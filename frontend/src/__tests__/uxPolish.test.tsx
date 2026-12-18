@@ -83,25 +83,25 @@ describe("polish-collector-web-experience", () => {
   });
 
   it("shows What's New once per version key and stays dismissed after reload", () => {
-    const { unmount } = render(<WhatsNewDialog version="2026.12.18" />);
+    const { unmount } = render(<WhatsNewDialog version="2026.12.18.2" />);
     expect(screen.getByText(/What's New in Stacker Stash/i)).toBeInTheDocument();
-    expect(screen.getByText(/Collection Completeness & Local Pricing Registry/i)).toBeInTheDocument();
-    expect(screen.getByText(/US Mint 1793–Present Corpus & SEGS Grading/i)).toBeInTheDocument();
-    expect(screen.getByText(/iPhone PWA Shell & Install Guide/i)).toBeInTheDocument();
+    expect(screen.getByText(/Streamlined Scan & Add Flow/i)).toBeInTheDocument();
+    expect(screen.getByText(/Tabbed Item Detail & Vault Filter Sheet/i)).toBeInTheDocument();
+    expect(screen.getByText(/Focused Navigation & Dashboard Skeletons/i)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /Got it/i }));
     expect(screen.queryByText(/What's New in Stacker Stash/i)).not.toBeInTheDocument();
     unmount();
 
     // Reload same version -> stays dismissed
-    const second = render(<WhatsNewDialog version="2026.12.18" />);
+    const second = render(<WhatsNewDialog version="2026.12.18.2" />);
     expect(screen.queryByText(/What's New in Stacker Stash/i)).not.toBeInTheDocument();
     second.unmount();
 
     // Prior version dismissed does not suppress a newer key
     localStorage.clear();
-    localStorage.setItem("stackerstash.whatsnew.2026.12.15", "1");
-    render(<WhatsNewDialog version="2026.12.18" />);
-    expect(screen.getByText(/Release 2026.12.18/i)).toBeInTheDocument();
+    localStorage.setItem("stackerstash.whatsnew.2026.12.18", "1");
+    render(<WhatsNewDialog version="2026.12.18.2" />);
+    expect(screen.getByText(/Release 2026.12.18.2/i)).toBeInTheDocument();
   });
 
   it("navigates with CommandPalette and searches active-vault items", async () => {
