@@ -17,9 +17,25 @@ function isStandaloneDisplayMode(): boolean {
   return mediaMatch || iosStandalone;
 }
 
+export type PwaInstallPlatform = "ios" | "macos-safari" | "chromium" | "other";
+
+function detectInstallPlatform(): PwaInstallPlatform {
+  if (typeof navigator === "undefined") return "other";
+  const ua = navigator.userAgent || "";
+  const isIos =
+    /iPhone|iPad|iPod/i.test(ua) ||
+    (/Macintosh/i.test(ua) && typeof navigator.maxTouchPoints === "number" && navigator.maxTouchPoints > 1);
+  if (isIos) return "ios";
+  const isSafari = /Safari/i.test(ua) && !/Chrome|Chromium|Edg|OPR|Firefox|FxiOS|CriOS/i.test(ua);
+  if (isSafari && /Macintosh/i.test(ua)) return "macos-safari";
+  if (/Chrome|Chromium|Edg/i.test(ua)) return "chromium";
+  return "other";
+}
+
 export function usePwaInstall() {
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [installed, setInstalled] = useState<boolean>(isStandaloneDisplayMode);
+  const [platform] = useState<PwaInstallPlatform>(detectInstallPlatform);
 
   useEffect(() => {
     const onBeforeInstall = (e: Event) => {
@@ -52,6 +68,7 @@ export function usePwaInstall() {
   return {
     canInstall: Boolean(deferredPrompt) && !installed,
     installed,
+    platform,
     promptInstall,
   };
 }

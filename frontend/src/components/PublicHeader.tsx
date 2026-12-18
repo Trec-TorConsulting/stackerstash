@@ -1,8 +1,10 @@
-import { ArrowRight, Check, Menu, Share2, X } from "lucide-react";
+import { ArrowRight, Check, Download, Menu, Share2, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { SITE_ORIGIN } from "../data/marketingCatalog";
+import { usePwaInstall } from "../hooks/usePwaInstall";
 import { BrandLogo } from "./BrandLogo";
+import { PwaInstallModal } from "./PwaInstallModal";
 
 const NAV_LINKS = [
   { to: "/features", label: "Features" },
@@ -16,6 +18,8 @@ export function PublicHeader() {
   const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [shareFeedback, setShareFeedback] = useState<string>("");
+  const [installModalOpen, setInstallModalOpen] = useState(false);
+  const { canInstall, installed, platform, promptInstall } = usePwaInstall();
   const feedbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -102,6 +106,23 @@ export function PublicHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
+          {!installed && (
+            <button
+              type="button"
+              onClick={() => {
+                if (canInstall) {
+                  void promptInstall();
+                } else {
+                  setInstallModalOpen(true);
+                }
+              }}
+              aria-label="Install Stacker Stash App"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium text-amber-300 border border-amber-500/30 bg-amber-500/10 hover:bg-amber-500/20 transition"
+            >
+              <Download className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Install App</span>
+            </button>
+          )}
           <button
             type="button"
             onClick={() => void handleShare()}
@@ -178,6 +199,14 @@ export function PublicHeader() {
           </div>
         </nav>
       )}
+      <PwaInstallModal
+        open={installModalOpen}
+        onClose={() => setInstallModalOpen(false)}
+        platform={platform}
+        canInstall={canInstall}
+        installed={installed}
+        onPromptInstall={promptInstall}
+      />
     </header>
   );
 }

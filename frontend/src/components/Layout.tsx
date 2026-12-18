@@ -9,6 +9,7 @@ import {
   ChevronDown,
   ClipboardList,
   Coins,
+  Download,
   Eye,
   EyeOff,
   FolderTree,
@@ -39,12 +40,14 @@ import {
   getWorkspaceRole,
   type AuthUser,
 } from "../lib/api";
+import { usePwaInstall } from "../hooks/usePwaInstall";
 import { PrivacyBlurProvider, usePrivacyBlur } from "../lib/privacyBlur";
 import { WorkspaceProvider } from "../lib/workspaceContext";
 import { BrandLogo } from "./BrandLogo";
 import { CommandPalette } from "./CommandPalette";
 import { FeedbackDialog } from "./FeedbackDialog";
 import { OfflineBanner } from "./OfflineBanner";
+import { PwaInstallModal } from "./PwaInstallModal";
 import { SiteFooter } from "./SiteFooter";
 import { useToast } from "./ToastProvider";
 import { VaultSwitcher } from "./VaultSwitcher";
@@ -415,6 +418,8 @@ interface MobileMoreSheetProps {
   onLogout: () => void;
   onOpenFeedback: () => void;
   onOpenSearch: () => void;
+  showInstallApp: boolean;
+  onInstallApp: () => void;
 }
 
 function MobileMoreSheet({
@@ -426,6 +431,8 @@ function MobileMoreSheet({
   onLogout,
   onOpenFeedback,
   onOpenSearch,
+  showInstallApp,
+  onInstallApp,
 }: MobileMoreSheetProps) {
   useEffect(() => {
     if (!open) return;
@@ -542,6 +549,20 @@ function MobileMoreSheet({
             </button>
           </div>
 
+          {showInstallApp && (
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                onInstallApp();
+              }}
+              className="w-full flex items-center justify-center gap-2 rounded-2xl border border-amber-500/35 bg-amber-500/10 px-3 py-3 text-xs font-semibold text-amber-300 hover:bg-amber-500/20 transition"
+            >
+              <Download className="h-4 w-4" aria-hidden="true" />
+              Install App (PWA)
+            </button>
+          )}
+
           <div className="rounded-2xl border border-slate-800 bg-slate-950/60 p-3 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-0">
               <div
@@ -590,6 +611,8 @@ function LayoutShell({ user, onLogout, onSwitchWorkspace }: LayoutProps) {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
+  const [installModalOpen, setInstallModalOpen] = useState(false);
+  const { canInstall, installed, platform, promptInstall } = usePwaInstall();
   const activeRole = getWorkspaceRole(user.workspace);
   const sections = useVisibleSections(user);
   const visibleItems = sections.flatMap((section) => section.items);
@@ -881,6 +904,23 @@ function LayoutShell({ user, onLogout, onSwitchWorkspace }: LayoutProps) {
         onLogout={onLogout}
         onOpenFeedback={() => setFeedbackOpen(true)}
         onOpenSearch={() => setPaletteOpen(true)}
+        showInstallApp={!installed}
+        onInstallApp={() => {
+          if (canInstall) {
+            void promptInstall();
+          } else {
+            setInstallModalOpen(true);
+          }
+        }}
+      />
+
+      <PwaInstallModal
+        open={installModalOpen}
+        onClose={() => setInstallModalOpen(false)}
+        platform={platform}
+        canInstall={canInstall}
+        installed={installed}
+        onPromptInstall={promptInstall}
       />
 
       <CommandPalette

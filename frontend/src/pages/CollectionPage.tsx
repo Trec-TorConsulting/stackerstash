@@ -100,6 +100,7 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
   const [exportingFormat, setExportingFormat] = useState<"csv" | "json" | "insurance" | null>(null);
   const [eagerImages, setEagerImages] = useState(false);
   const [mobileControlsOpen, setMobileControlsOpen] = useState(false);
+  const [advancedFiltersOpen, setAdvancedFiltersOpen] = useState(false);
 
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [bulkCategory, setBulkCategory] = useState("");
@@ -437,8 +438,24 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
     containerId,
   ].filter(Boolean).length;
 
+  const clearAllFilters = () => {
+    setQ("");
+    setCategory("");
+    setSortCategory("");
+    setSortSubcategory("");
+    setTaxonomyPath("");
+    setGradedFilter("");
+    setMetalType("");
+    setStatus("");
+    if (containerId) {
+      const next = new URLSearchParams(searchParams);
+      next.delete("container_id");
+      setSearchParams(next, { replace: true });
+    }
+  };
+
   return (
-    <div className="space-y-3 md:space-y-5">
+    <div className="space-y-3 md:space-y-4">
       {/* Print-Only Insurance Summary Header */}
       <div className="hidden print-only border-b border-slate-300 pb-3 mb-4">
         <h1 className="text-xl font-bold">Stacker Stash — Vault Inventory &amp; Insurance Report</h1>
@@ -448,14 +465,14 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
         </p>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 md:gap-3">
-        <div className="flex items-baseline gap-2 md:block">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 md:gap-3">
+        <div className="flex items-center gap-2.5">
           <h1 className="text-xl md:text-2xl font-bold tracking-tight">Collection Vault</h1>
-          <p className="text-xs md:text-sm text-slate-400">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-slate-900 border border-slate-800 text-xs font-medium text-slate-300">
             {items.length === totalCount
               ? `${items.length} catalog entries`
               : `${items.length} of ${totalCount} catalog entries`}
-          </p>
+          </span>
         </div>
         <div
           className={`${
@@ -466,7 +483,7 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
             <>
               <Link
                 to="/scan"
-                className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-semibold"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-semibold shadow-sm transition"
               >
                 + Scan / Add
               </Link>
@@ -474,7 +491,7 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
                 <button
                   type="button"
                   onClick={toggleSelectAll}
-                  className={`flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-medium transition ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-medium transition ${
                     allSelected
                       ? "bg-amber-500/15 border-amber-500/40 text-amber-300"
                       : "bg-slate-900 border-slate-800 hover:border-slate-700 text-slate-200"
@@ -488,55 +505,75 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
                   {allSelected ? "Deselect All" : "Select All"}
                 </button>
               )}
-              <button
-                onClick={() => setIsImportOpen(true)}
-                className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-xs font-medium"
-              >
-                <Upload className="h-3.5 w-3.5" /> Import / Migrate CSV
-              </button>
-              <button
-                type="button"
-                onClick={() => setIsShowcaseOpen(true)}
-                className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-xs font-medium"
-              >
-                <Share2 className="h-3.5 w-3.5" /> Share Showcase
-              </button>
+              <div className="inline-flex items-center rounded-xl bg-slate-900 border border-slate-800 p-0.5">
+                <button
+                  type="button"
+                  aria-label="Import / Migrate CSV"
+                  title="Import / Migrate CSV"
+                  onClick={() => setIsImportOpen(true)}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-slate-800 text-xs font-medium text-slate-200 transition"
+                >
+                  <Upload className="h-3.5 w-3.5 text-slate-400" />
+                  <span>Import</span>
+                </button>
+                <button
+                  type="button"
+                  aria-label="Share Showcase"
+                  title="Share Showcase"
+                  onClick={() => setIsShowcaseOpen(true)}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-slate-800 text-xs font-medium text-slate-200 transition"
+                >
+                  <Share2 className="h-3.5 w-3.5 text-slate-400" />
+                  <span>Showcase</span>
+                </button>
+              </div>
             </>
           )}
-          <button
-            type="button"
-            disabled={exportingFormat !== null}
-            onClick={() => void handleExport("csv")}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-xs font-medium disabled:opacity-50"
-          >
-            <Download className="h-3.5 w-3.5" />{" "}
-            {exportingFormat === "csv" ? "Exporting..." : "Export CSV"}
-          </button>
-          <button
-            type="button"
-            disabled={exportingFormat !== null}
-            onClick={() => void handleExport("json")}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-xs font-medium disabled:opacity-50"
-          >
-            <Download className="h-3.5 w-3.5" />{" "}
-            {exportingFormat === "json" ? "Exporting..." : "Export JSON"}
-          </button>
-          <button
-            type="button"
-            disabled={exportingFormat !== null}
-            onClick={() => void handleExport("insurance")}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-xs font-medium disabled:opacity-50"
-          >
-            <FileText className="h-3.5 w-3.5" />{" "}
-            {exportingFormat === "insurance" ? "Exporting..." : "Insurance Report"}
-          </button>
-          <button
-            type="button"
-            onClick={handlePrintReport}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-xs font-medium"
-          >
-            <Printer className="h-3.5 w-3.5" /> Print Report
-          </button>
+          <div className="inline-flex items-center rounded-xl bg-slate-900 border border-slate-800 p-0.5">
+            <button
+              type="button"
+              aria-label={exportingFormat === "csv" ? "Exporting CSV..." : "Export CSV"}
+              title="Export CSV"
+              disabled={exportingFormat !== null}
+              onClick={() => void handleExport("csv")}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-slate-800 text-xs font-medium text-slate-200 disabled:opacity-50 transition"
+            >
+              <Download className="h-3.5 w-3.5 text-slate-400" />
+              <span>{exportingFormat === "csv" ? "Exporting..." : "CSV"}</span>
+            </button>
+            <button
+              type="button"
+              aria-label={exportingFormat === "json" ? "Exporting JSON..." : "Export JSON"}
+              title="Export JSON"
+              disabled={exportingFormat !== null}
+              onClick={() => void handleExport("json")}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-slate-800 text-xs font-medium text-slate-200 disabled:opacity-50 transition"
+            >
+              <Download className="h-3.5 w-3.5 text-slate-400" />
+              <span>{exportingFormat === "json" ? "Exporting..." : "JSON"}</span>
+            </button>
+            <button
+              type="button"
+              aria-label={exportingFormat === "insurance" ? "Exporting Insurance Report..." : "Insurance Report"}
+              title="Insurance Report"
+              disabled={exportingFormat !== null}
+              onClick={() => void handleExport("insurance")}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-slate-800 text-xs font-medium text-slate-200 disabled:opacity-50 transition"
+            >
+              <FileText className="h-3.5 w-3.5 text-slate-400" />
+              <span>{exportingFormat === "insurance" ? "Exporting..." : "Insurance"}</span>
+            </button>
+            <button
+              type="button"
+              aria-label="Print Report"
+              title="Print Report"
+              onClick={handlePrintReport}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-slate-800 text-xs font-medium text-slate-200 transition"
+            >
+              <Printer className="h-3.5 w-3.5 text-slate-400" />
+              <span>Print</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -599,8 +636,8 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
           id="vault-controls-panel"
           className={mobileControlsOpen ? "space-y-2.5" : "hidden md:block md:space-y-2.5"}
         >
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
-          <div className="hidden md:block lg:col-span-2 relative">
+        <div className="flex flex-col md:flex-row md:items-center gap-2.5">
+          <div className="hidden md:block flex-1 min-w-0 relative">
             <Search className="h-4 w-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               id="collection-search"
@@ -623,7 +660,7 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
               setSortCategory(e.target.value);
               setSortSubcategory("");
             }}
-            className="px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm"
+            className="md:w-44 px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm"
           >
             <option value="">All Primary Groups</option>
             {SORT_CATEGORY_ORDER.map((k) => (
@@ -633,43 +670,14 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
             ))}
           </select>
 
-          <select
-            id="collection-sort-subcategory"
-            name="sort_subcategory"
-            aria-label="Filter by sub-category"
-            value={sortSubcategory}
-            onChange={(e) => setSortSubcategory(e.target.value)}
-            className="px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm"
-          >
-            <option value="">All Sub-Categories</option>
-            {subcategoryOptions.map((sub) => (
-              <option key={sub} value={sub}>
-                {sub}
-              </option>
-            ))}
-          </select>
-
-          <select
-            id="collection-graded-filter"
-            name="graded_filter"
-            aria-label="Filter by graded status"
-            value={gradedFilter}
-            onChange={(e) => setGradedFilter(e.target.value)}
-            className="px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm"
-          >
-            <option value="">All Grading</option>
-            <option value="true">Graded Only</option>
-            <option value="false">Raw / Ungraded</option>
-          </select>
-
-          <div className="flex items-center gap-1.5 min-w-0">
+          <div className="flex items-center gap-2 min-w-0">
             <select
               id="collection-sort-order"
               name="sort"
               aria-label="Sort items"
               value={sort}
               onChange={(e) => setSort(e.target.value)}
-              className="flex-1 min-w-0 px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm"
+              className="flex-1 md:w-40 min-w-0 px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm"
             >
               <option value="-created_at">Newest First</option>
               <option value="-market_value_total">Highest Value</option>
@@ -678,6 +686,27 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
               <option value="-gain_loss">Best Gain/Loss</option>
               <option value="title">Title A–Z</option>
             </select>
+
+            <button
+              type="button"
+              onClick={() => setAdvancedFiltersOpen((prev) => !prev)}
+              aria-expanded={advancedFiltersOpen}
+              aria-controls="vault-advanced-filters"
+              className={`hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-semibold transition shrink-0 ${
+                advancedFiltersOpen || activeFilterCount > 0
+                  ? "border-amber-500/40 bg-amber-500/15 text-amber-300"
+                  : "border-slate-800 bg-slate-950 text-slate-300 hover:border-slate-700"
+              }`}
+            >
+              <SlidersHorizontal className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>Filters</span>
+              {activeFilterCount > 0 && (
+                <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-amber-500 px-1 text-[10px] font-bold text-slate-950">
+                  {activeFilterCount}
+                </span>
+              )}
+            </button>
+
             <div className="shrink-0 flex items-center rounded-xl bg-slate-950 border border-slate-800 p-0.5">
               <button
                 type="button"
@@ -722,7 +751,41 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+        <div
+          id="vault-advanced-filters"
+          className={`${
+            advancedFiltersOpen ? "grid" : "grid md:hidden"
+          } grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-1 border-t border-slate-800/70`}
+        >
+          <select
+            id="collection-sort-subcategory"
+            name="sort_subcategory"
+            aria-label="Filter by sub-category"
+            value={sortSubcategory}
+            onChange={(e) => setSortSubcategory(e.target.value)}
+            className="px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300"
+          >
+            <option value="">All Sub-Categories</option>
+            {subcategoryOptions.map((sub) => (
+              <option key={sub} value={sub}>
+                {sub}
+              </option>
+            ))}
+          </select>
+
+          <select
+            id="collection-graded-filter"
+            name="graded_filter"
+            aria-label="Filter by graded status"
+            value={gradedFilter}
+            onChange={(e) => setGradedFilter(e.target.value)}
+            className="px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300"
+          >
+            <option value="">All Grading</option>
+            <option value="true">Graded Only</option>
+            <option value="false">Raw / Ungraded</option>
+          </select>
+
           <select
             aria-label="Filter by category"
             value={category}
@@ -795,6 +858,16 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
             <option value="SOLD">Sold</option>
             <option value="WISHLIST">Wishlist</option>
           </select>
+
+          {(activeFilterCount > 0 || q) && (
+            <button
+              type="button"
+              onClick={clearAllFilters}
+              className="px-3 py-1.5 rounded-xl border border-slate-700 hover:bg-slate-800 text-xs font-medium text-slate-300 transition text-left sm:text-center"
+            >
+              Clear all filters
+            </button>
+          )}
         </div>
         </div>
       </div>
