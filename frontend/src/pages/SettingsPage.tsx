@@ -1,7 +1,8 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { CreditCard, KeyRound, UserCheck, Vault } from "lucide-react";
+import { CheckCircle2, CreditCard, Download, KeyRound, Smartphone, UserCheck, Vault } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import { PwaInstallModal } from "../components/PwaInstallModal";
 import { BillingPlansSection } from "../components/settings/BillingPlansSection";
 import { ByokCredentialsSection } from "../components/settings/ByokCredentialsSection";
 import { DeveloperIntegrationsSection } from "../components/settings/DeveloperIntegrationsSection";
@@ -10,6 +11,7 @@ import { PublicShowcaseSection } from "../components/settings/PublicShowcaseSect
 import { VaultSharingSection } from "../components/settings/VaultSharingSection";
 import { VaultsManagementSection } from "../components/settings/VaultsManagementSection";
 import { useToast } from "../components/ToastProvider";
+import { usePwaInstall } from "../hooks/usePwaInstall";
 import { api, getWorkspaceRole, type AuthUser } from "../lib/api";
 
 type SettingsTab = "all" | "profile" | "vaults" | "credentials" | "billing";
@@ -41,6 +43,8 @@ export function SettingsPage({
   const [searchParams, setSearchParams] = useSearchParams();
   const [notice, setNotice] = useState<string | null>(null);
   const [reconcilingCheckout, setReconcilingCheckout] = useState(false);
+  const [installModalOpen, setInstallModalOpen] = useState(false);
+  const { canInstall, installed, platform, promptInstall } = usePwaInstall();
 
   const meQuery = useQuery({
     queryKey: ["auth-me"],
@@ -339,16 +343,64 @@ export function SettingsPage({
       )}
 
       {(currentTab === "all" || currentTab === "profile") && (
-        <ProfileSecuritySection
-          resolvedUser={resolvedUser}
-          isLoading={!currentUser && meQuery.isLoading}
-          isError={!currentUser && meQuery.isError}
-          error={meQuery.error as Error | null}
-          onRetry={() => void meQuery.refetch()}
-          onNotice={setNotice}
-          onUserUpdated={onUserUpdated}
-          onAccountDeleted={onAccountDeleted}
-        />
+        <>
+          <section className="rounded-2xl border border-slate-800 bg-slate-900 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-start gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300">
+                <Smartphone className="h-5 w-5" />
+              </div>
+              <div>
+                <div className="flex items-center gap-2">
+                  <h2 className="text-sm font-semibold text-slate-100">Install Stacker Stash App (PWA)</h2>
+                  {installed && (
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[11px] font-medium text-emerald-300">
+                      <CheckCircle2 className="h-3 w-3" /> Installed
+                    </span>
+                  )}
+                </div>
+                <p className="text-xs text-slate-400 mt-0.5">
+                  {installed
+                    ? "Running in standalone app mode with offline vault caching."
+                    : "Install on iOS, Android, or desktop for instant launch and offline vault access."}
+                </p>
+              </div>
+            </div>
+            {!installed && (
+              <button
+                type="button"
+                onClick={() => {
+                  if (canInstall) {
+                    void promptInstall();
+                  } else {
+                    setInstallModalOpen(true);
+                  }
+                }}
+                className="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-semibold transition"
+              >
+                <Download className="h-4 w-4" />
+                Install App
+              </button>
+            )}
+          </section>
+          <PwaInstallModal
+            open={installModalOpen}
+            onClose={() => setInstallModalOpen(false)}
+            platform={platform}
+            canInstall={canInstall}
+            installed={installed}
+            onPromptInstall={promptInstall}
+          />
+          <ProfileSecuritySection
+            resolvedUser={resolvedUser}
+            isLoading={!currentUser && meQuery.isLoading}
+            isError={!currentUser && meQuery.isError}
+            error={meQuery.error as Error | null}
+            onRetry={() => void meQuery.refetch()}
+            onNotice={setNotice}
+            onUserUpdated={onUserUpdated}
+            onAccountDeleted={onAccountDeleted}
+          />
+        </>
       )}
 
       {(currentTab === "all" || currentTab === "credentials") && (

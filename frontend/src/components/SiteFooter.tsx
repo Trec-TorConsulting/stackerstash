@@ -1,4 +1,5 @@
 import { Download } from "lucide-react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
   BRAND_NAME,
@@ -9,14 +10,24 @@ import {
 import { usePwaInstall } from "../hooks/usePwaInstall";
 import { getAuthToken } from "../lib/api";
 import { BrandLogo } from "./BrandLogo";
+import { PwaInstallModal } from "./PwaInstallModal";
 
 interface SiteFooterProps {
   compact?: boolean;
 }
 
 export function SiteFooter({ compact = false }: SiteFooterProps) {
-  const { canInstall, promptInstall } = usePwaInstall();
+  const { canInstall, installed, platform, promptInstall } = usePwaInstall();
+  const [installModalOpen, setInstallModalOpen] = useState(false);
   const isSignedIn = typeof localStorage !== "undefined" && Boolean(getAuthToken());
+
+  const handleInstallClick = () => {
+    if (canInstall) {
+      void promptInstall();
+    } else {
+      setInstallModalOpen(true);
+    }
+  };
 
   return (
     <footer className="no-print border-t border-slate-800/80 bg-slate-950/90 text-slate-400">
@@ -79,10 +90,10 @@ export function SiteFooter({ compact = false }: SiteFooterProps) {
           <Link to={isSignedIn ? "/collection" : "/login"} className="hover:text-amber-400 transition">
             {isSignedIn ? "Vault" : "Vault Sign In"}
           </Link>
-          {canInstall && (
+          {!installed && (
             <button
               type="button"
-              onClick={() => void promptInstall()}
+              onClick={handleInstallClick}
               className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25 transition font-medium"
             >
               <Download className="h-3.5 w-3.5" />
@@ -94,6 +105,14 @@ export function SiteFooter({ compact = false }: SiteFooterProps) {
           </span>
         </div>
       </div>
+      <PwaInstallModal
+        open={installModalOpen}
+        onClose={() => setInstallModalOpen(false)}
+        platform={platform}
+        canInstall={canInstall}
+        installed={installed}
+        onPromptInstall={promptInstall}
+      />
     </footer>
   );
 }

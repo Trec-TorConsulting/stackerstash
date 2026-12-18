@@ -207,4 +207,42 @@ describe("iPhone PWA Shell & Theme Parity", () => {
     fireEvent.change(screen.getByLabelText("Filter by metal"), { target: { value: "SILVER" } });
     expect(screen.getByRole("button", { name: "Hide filters and actions" })).toHaveTextContent("1");
   });
+
+  it("toggles desktop advanced filters and clears active filters on Vault", async () => {
+    vi.spyOn(api, "getItems").mockResolvedValue([]);
+    vi.spyOn(api, "getContainers").mockResolvedValue([]);
+
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    render(
+      <QueryClientProvider client={qc}>
+        <MemoryRouter initialEntries={["/collection"]}>
+          <CollectionPage activeWorkspace={OWNER_USER.workspace} />
+        </MemoryRouter>
+      </QueryClientProvider>
+    );
+
+    const filtersBtn = screen.getByRole("button", { name: "Filters" });
+    expect(filtersBtn).toHaveAttribute("aria-expanded", "false");
+    expect(document.getElementById("vault-advanced-filters")).toHaveClass("md:hidden");
+
+    fireEvent.click(filtersBtn);
+    expect(filtersBtn).toHaveAttribute("aria-expanded", "true");
+    expect(document.getElementById("vault-advanced-filters")).not.toHaveClass("md:hidden");
+
+    fireEvent.change(screen.getByLabelText("Filter by metal"), { target: { value: "SILVER" } });
+    expect(filtersBtn).toHaveTextContent("1");
+
+    fireEvent.click(screen.getByRole("button", { name: "Clear all filters" }));
+    expect((screen.getByLabelText("Filter by metal") as HTMLSelectElement).value).toBe("");
+  });
+
+  it("shows Install App (PWA) in MobileMoreSheet and opens install guide modal when beforeinstallprompt is unavailable", async () => {
+    renderLayout(OWNER_USER, "/collection");
+
+    fireEvent.click(screen.getByRole("button", { name: /More/i }));
+    const installBtn = await screen.findByRole("button", { name: /Install App \(PWA\)/i });
+    fireEvent.click(installBtn);
+
+    expect(await screen.findByRole("dialog", { name: /Install Stacker Stash App/i })).toBeInTheDocument();
+  });
 });
