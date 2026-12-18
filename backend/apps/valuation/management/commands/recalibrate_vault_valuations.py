@@ -605,17 +605,8 @@ class Command(BaseCommand):
         def _ws_creds(ws: Workspace) -> tuple[str, str]:
             key = str(ws.id)
             if key not in creds_cache:
-                pcgs_tok = ""
-                numista_tok = ""
-                for cred in ProviderCredential.objects.filter(
-                    workspace=ws,
-                    provider__in=[ProviderCredential.Provider.PCGS, ProviderCredential.Provider.NUMISTA_KEY],
-                ):
-                    secret = resolve_workspace_secret(cred)
-                    if cred.provider == ProviderCredential.Provider.PCGS:
-                        pcgs_tok = secret
-                    elif cred.provider == ProviderCredential.Provider.NUMISTA_KEY:
-                        numista_tok = secret
+                pcgs_tok = resolve_workspace_secret(ws, ProviderCredential.Provider.PCGS)
+                numista_tok = resolve_workspace_secret(ws, ProviderCredential.Provider.NUMISTA_KEY)
                 creds_cache[key] = (pcgs_tok, numista_tok)
             return creds_cache[key]
 
