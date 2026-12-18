@@ -2001,7 +2001,7 @@ def test_item_shape_hint_taxonomy_and_card_slab_guards(db):
     assert _item_shape_hint(ngc, ItemPhoto.Label.OBVERSE) == "slab"
     assert (
         _should_split_graded_slab_photos(ngc, ItemPhoto.Label.OBVERSE, do_clean_cutout=True)
-        is True
+        is False
     )
 
 

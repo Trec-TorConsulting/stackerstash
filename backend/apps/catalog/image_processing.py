@@ -994,7 +994,7 @@ def extract_rectangular_cutout(
     )
     mask = np.clip((0.75 - sdf) / 1.5, 0.0, 1.0) * 255.0
     arr[:, :, 3] = np.minimum(arr[:, :, 3], mask.astype(np.uint8))
-    return _crop_to_subject(Image.fromarray(arr, mode="RGBA"), padding_ratio=pad_ratio)
+    return _crop_to_subject(Image.fromarray(arr, mode="RGBA"), padding_ratio=0.0)
 
 
 def _crop_to_subject(
@@ -2884,7 +2884,12 @@ def detect_subject_crop_box(
     ):
         return None
 
-    pad = max(bw, bh) * padding_ratio + 2.0
+    eff_padding = (
+        CROP_PADDING_RATIO
+        if shape_hint == "slab" and padding_ratio == AUTO_CROP_PADDING_RATIO
+        else padding_ratio
+    )
+    pad = max(bw, bh) * eff_padding + 2.0
     left -= pad
     top -= pad
     right += pad
@@ -3473,7 +3478,7 @@ def _detect_textured_dark_mat_holder_bounds(img: Image.Image) -> tuple[int, int,
             continue
         if area > best_area:
             best_area = int(area)
-            pad = max(2, int(min(bw, bh) * 0.02))
+            pad = max(1, int(min(bw, bh) * 0.005))
             best = (
                 max(0, int(x) - pad),
                 max(0, int(y) - pad),
@@ -3775,7 +3780,12 @@ def _isolate_rectangular_holder(
         if ratio < 0.46 or ratio > 0.72:
             return None
         rect = _axis_aligned_rect_from_bounds(bounds)
-        cut = extract_rectangular_cutout(rgba_src, rect, corner_ratio=0.015)
+        cut = extract_rectangular_cutout(
+            rgba_src,
+            rect,
+            corner_ratio=0.015,
+            padding_ratio=0.005 if shape_hint == "slab" else None,
+        )
         if require_grader_label and not _source_has_grader_label(cut):  # pragma: no cover — label detector is stochastic
             return None  # pragma: no cover
         alpha = cut.convert("RGBA").getchannel("A")
@@ -3794,7 +3804,9 @@ def _isolate_rectangular_holder(
     if shape_hint == "slab":
         corners = detect_quadrilateral_corners(src)
         if corners is not None and _quad_looks_like_slab_holder(corners, src.size):
-            cut = _finalize_holder(extract_deskewed_note_cutout(rgba_src, corners))
+            cut = _finalize_holder(
+                extract_deskewed_note_cutout(rgba_src, corners, expand_ratio=0.005)
+            )
             if cut is not None:
                 return cut
 
@@ -3811,8 +3823,23 @@ def _isolate_rectangular_holder(
             return finalized
 
     if card_rect is not None:
+        if shape_hint == "slab":
+            _cx, _cy, _rw, _rh, ang = card_rect
+            tilt = abs(float(ang)) % 90.0
+            if 2.0 <= tilt <= 88.0:
+                deskewed_slab = extract_deskewed_note_cutout(
+                    rgba_src, _corners_from_card_rect(card_rect), expand_ratio=0.005
+                )
+                cut = _finalize_holder(deskewed_slab)
+                if cut is not None:
+                    return cut
         cut = _finalize_holder(
-            extract_rectangular_cutout(rgba_src, card_rect, corner_ratio=0.04)
+            extract_rectangular_cutout(
+                rgba_src,
+                card_rect,
+                corner_ratio=0.025 if shape_hint == "slab" else 0.04,
+                padding_ratio=0.005 if shape_hint == "slab" else None,
+            )
         )
         if cut is not None:
             return cut

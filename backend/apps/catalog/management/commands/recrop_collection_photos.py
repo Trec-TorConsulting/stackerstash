@@ -102,7 +102,12 @@ class Command(BaseCommand):
                     orig_w, orig_h = img.size
 
                 shape_hint = _item_shape_hint(photo.item, photo.label)
-                if shape_hint is None and photo.label in _RECTANGULAR_DOCUMENT_LABELS:
+                if shape_hint is None and photo.label in (
+                    ItemPhoto.Label.SLAB_FRONT,
+                    ItemPhoto.Label.SLAB_BACK,
+                ):
+                    shape_hint = "slab"
+                elif shape_hint is None and photo.label in _RECTANGULAR_DOCUMENT_LABELS:
                     shape_hint = "rect"
 
                 deskewed, applied_deg = deskew_tilted_rectangle(img, shape_hint=shape_hint)
