@@ -280,6 +280,10 @@ export function computeSubjectCropRect(
   return { sx, sy, sw, sh };
 }
 
+/** Typical upload budget (2MB); hard client cap is 5MB. */
+export const UPLOAD_TARGET_BYTES = 2 * 1024 * 1024;
+export const UPLOAD_HARD_CAP_BYTES = 5 * 1024 * 1024;
+
 export interface OptimizedBlobResult {
   blob: Blob;
   mimeType: "image/webp" | "image/jpeg";
@@ -304,6 +308,41 @@ export async function canvasToOptimizedBlob(
   );
   if (!jpegBlob) return null;
   return { blob: jpegBlob, mimeType: "image/jpeg", ext: "jpg" };
+}
+
+/**
+ * Encode a canvas within a byte budget by stepping quality down (then dimensions) until it fits,
+ * so uploads stay small on cellular links. Never returns more than the best-effort smallest result.
+ */
+export async function canvasToBudgetedBlob(
+  canvas: HTMLCanvasElement,
+  quality = 0.92,
+  maxBytes = UPLOAD_TARGET_BYTES,
+): Promise<OptimizedBlobResult | null> {
+  let encoded = await canvasToOptimizedBlob(canvas, quality);
+  if (!encoded) return null;
+  let q = quality;
+  while (encoded.blob.size > maxBytes && q > 0.5) {
+    q = Math.max(0.5, q - 0.1);
+    const next = await canvasToOptimizedBlob(canvas, q);
+    if (!next) break;
+    encoded = next;
+  }
+  if (encoded.blob.size > maxBytes && Math.max(canvas.width, canvas.height) > 1280) {
+    const scale = Math.sqrt(maxBytes / encoded.blob.size) * 0.95;
+    const small = document.createElement("canvas");
+    small.width = Math.max(1, Math.round(canvas.width * scale));
+    small.height = Math.max(1, Math.round(canvas.height * scale));
+    const sctx = small.getContext("2d");
+    if (sctx) {
+      sctx.drawImage(canvas, 0, 0, small.width, small.height);
+      const resized = await canvasToOptimizedBlob(small, Math.max(0.6, q));
+      small.width = 0;
+      small.height = 0;
+      if (resized && resized.blob.size < encoded.blob.size) encoded = resized;
+    }
+  }
+  return encoded;
 }
 
 /**
@@ -389,7 +428,7 @@ export async function renderCroppedRotatedImage(
       outCtx.rotate(rad);
       outCtx.drawImage(drawSource, -srcW / 2, -srcH / 2);
 
-      const encoded = await canvasToOptimizedBlob(outCanvas, quality);
+      const encoded = await canvasToBudgetedBlob(outCanvas, quality);
       if (!encoded) return null;
       const baseName = filename.replace(/\.[^.]+$/, "") || "cropped";
       return new File([encoded.blob], `${baseName}.${encoded.ext}`, { type: encoded.mimeType });
@@ -482,7 +521,7 @@ export async function normalizeImageFileForUpload(
     }
     ctx.drawImage(drawSource, 0, 0, targetW, targetH);
 
-    const encoded = await canvasToOptimizedBlob(canvas, quality);
+    const encoded = await canvasToBudgetedBlob(canvas, quality);
     if (!encoded) {
       return sourceFile;
     }

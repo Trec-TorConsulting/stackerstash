@@ -1,3 +1,4 @@
+import { buildSrcSet } from "../lib/responsiveImage";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   AlertCircle,
@@ -624,6 +625,10 @@ export function DashboardPage({
                   {item.primary_thumbnail_url || item.primary_photo_url ? (
                     <img
                       src={(item.primary_thumbnail_url || item.primary_photo_url)!}
+                      srcSet={buildSrcSet(item.primary_variants)}
+                      sizes="56px"
+                      width={56}
+                      height={56}
                       alt={item.title}
                       loading="lazy"
                       decoding="async"

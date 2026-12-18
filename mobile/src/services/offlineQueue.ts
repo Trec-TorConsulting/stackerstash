@@ -10,6 +10,8 @@ export type QueuedPhoto = {
   label: 'OBVERSE' | 'REVERSE';
   isPrimary: boolean;
   uploaded?: boolean;
+  /** Stable per-photo key so retries/resumes never create duplicate photos on the server. */
+  idempotencyKey?: string;
 };
 
 export interface QueuedScan {
@@ -93,8 +95,14 @@ export async function enqueueScan(
   entry: Omit<QueuedScan, 'id' | 'createdAt' | 'attempts' | 'createdItemId' | 'lastError'>
 ): Promise<QueuedScan> {
   const photos: QueuedPhoto[] = [];
-  for (const p of entry.photos) {
-    photos.push({ ...p, uri: await persistPhotoForQueue(p.uri), uploaded: false });
+  for (let i = 0; i < entry.photos.length; i += 1) {
+    const p = entry.photos[i];
+    photos.push({
+      ...p,
+      uri: await persistPhotoForQueue(p.uri),
+      uploaded: false,
+      idempotencyKey: p.idempotencyKey || `oq_${Date.now()}_${i}_${Math.floor(Math.random() * 1e6)}`,
+    });
   }
   const queued: QueuedScan = {
     ...entry,
@@ -165,7 +173,9 @@ export async function processOfflineQueue(opts: {
         }
         for (const photo of entry.photos) {
           if (photo.uploaded) continue;
-          await api.uploadPhoto(itemId, photo.uri, photo.label, photo.isPrimary, entry.shapeHint, true);
+          await api.uploadPhoto(itemId, photo.uri, photo.label, photo.isPrimary, entry.shapeHint, true, {
+            idempotencyKey: photo.idempotencyKey,
+          });
           photo.uploaded = true;
           await writeQueue(queue.map((q) => (q.id === entry.id ? entry : q)));
         }
@@ -196,4 +206,12 @@ export async function processOfflineQueue(opts: {
   } finally {
     processing = false;
   }
+}
+
+/** Reset attempt counter for a failed queued scan and replay it. */
+export async function retryQueuedScan(id: string, opts: { userId: string; workspaceId: string }): Promise<ProcessResult> {
+  const queue = await readQueue();
+  const next = queue.map((q) => (q.id === id ? { ...q, attempts: 0, lastError: null } : q));
+  await writeQueue(next);
+  return processOfflineQueue(opts);
 }

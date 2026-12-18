@@ -51,7 +51,10 @@ describe('CachedMediaImage', () => {
       />
     );
     const img = getByTestId('hero');
-    expect(img.props.source).toEqual({ uri: 'https://stackerstash.com/media/s/123/sig/full.jpg' });
+    expect(img.props.source).toEqual({
+      uri: 'https://stackerstash.com/media/s/123/sig/full.jpg',
+      cacheKey: 'https://stackerstash.com/media/full.jpg',
+    });
     expect(img.props.placeholder).toEqual({
       uri: 'https://stackerstash.com/media/s/123/sig/thumb.webp',
     });

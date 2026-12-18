@@ -82,6 +82,22 @@ def record_vision_outcome(outcome: str) -> None:
         return
 
 
+def record_image_event(event: str, amount: int = 1) -> None:
+    """Increment an image-pipeline counter (variant generation, media serves by tier, 304s)."""
+    client = _get_metrics_redis()
+    if client is None:
+        return
+    safe = (event or "unknown").replace('"', "").replace("\n", "")[:64]
+    try:
+        client.hincrby("metrics:image:events", safe, int(amount))
+    except Exception:
+        return
+
+
+def record_variant_result(ok: bool) -> None:
+    record_image_event("variant_generation_ok" if ok else "variant_generation_failed")
+
+
 def record_jobs_heartbeat(now_ts: float | None = None) -> None:
     client = _get_metrics_redis()
     if client is None:
@@ -181,6 +197,7 @@ def metrics_view(request):
     duration_buckets: dict[str, str] = {}
     celery_failures: dict[str, str] = {}
     vision_outcomes: dict[str, str] = {}
+    image_events: dict[str, str] = {}
     if client is not None:
         try:
             http_requests = client.hgetall("metrics:http:requests") or {}
@@ -188,6 +205,7 @@ def metrics_view(request):
             duration_buckets = client.hgetall("metrics:http:duration_bucket") or {}
             celery_failures = client.hgetall("metrics:celery:failures") or {}
             vision_outcomes = client.hgetall("metrics:vision:outcomes") or {}
+            image_events = client.hgetall("metrics:image:events") or {}
             redis_ok = True
         except Exception:
             redis_ok = False
@@ -239,6 +257,14 @@ def metrics_view(request):
             lines.append(
                 f'stackerstash_vision_outcomes_total{{outcome="{outcome}"}} {int(val)}'
             )
+        lines.extend(
+            [
+                "# HELP stackerstash_image_events_total Image pipeline events (variant generation, media serves by tier, 304 cache validations, variant bytes)",
+                "# TYPE stackerstash_image_events_total counter",
+            ]
+        )
+        for event, val in sorted(image_events.items()):
+            lines.append(f'stackerstash_image_events_total{{event="{event}"}} {int(val)}')
 
     return HttpResponse(
         "\n".join(lines) + "\n",

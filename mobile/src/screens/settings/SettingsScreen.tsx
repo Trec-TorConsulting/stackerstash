@@ -19,6 +19,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useWorkspacePermissions } from '../../hooks/useWorkspacePermissions';
 import { exportInsuranceReport } from '../../services/insuranceReport';
 import { clearOfflineQueue } from '../../services/offlineQueue';
+import { useDataSaver } from '../../lib/responsiveImage';
 import {
   fetchSubscriptionProducts,
   IapUnavailableError,
@@ -104,6 +105,7 @@ const PROVIDER_NAMES: Record<string, { name: string; desc: string }> = {
 
 export const SettingsScreen: React.FC = () => {
   const { user, currentWorkspace, logout, refreshProfile } = useAuth();
+  const { manual: dataSaverManual, setManual: setDataSaverManual } = useDataSaver();
   const queryClient = useQueryClient();
   const { isOwner } = useWorkspacePermissions();
   const insets = useSafeAreaInsets();
@@ -651,6 +653,23 @@ export const SettingsScreen: React.FC = () => {
                 checked: wsSettings?.collection_completeness_report_enabled ?? true,
                 disabled: !isOwner,
               }}
+              trackColor={{ false: '#334155', true: '#F59E0B' }}
+              thumbColor="#FFFFFF"
+            />
+          </View>
+          <View style={[styles.switchRow, { marginTop: 12 }]}>
+            <View style={{ flex: 1, marginRight: 12 }}>
+              <Text style={styles.prefLabel}>Data Saver (Images)</Text>
+              <Text style={styles.prefDesc}>
+                Cap photo downloads at 720px and skip thumbnail prefetching on slow or metered links.
+              </Text>
+            </View>
+            <Switch
+              value={dataSaverManual}
+              onValueChange={(val) => void setDataSaverManual(val)}
+              accessibilityRole="switch"
+              accessibilityLabel="Data Saver for images"
+              accessibilityState={{ checked: dataSaverManual }}
               trackColor={{ false: '#334155', true: '#F59E0B' }}
               thumbColor="#FFFFFF"
             />
