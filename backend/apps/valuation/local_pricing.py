@@ -542,11 +542,21 @@ def build_canonical_pricing_keys(item: Any) -> dict[str, Any]:
         }
 
     # 9. US classic & modern circulating coins
+    is_key_or_variety = bool(
+        getattr(item, "is_key_date", False)
+        or str(getattr(item, "variety", "") or "").strip()
+        or re.search(
+            r"\b(small\s+date|doubled?\s+die|ddo|ddr|no\s+s|wide\s+am|close\s+am|"
+            r"cheerios|extra\s+leaf|1922\s+no\s+d|1955\s+double|1972\s+double|1909-?s\s+vdb)\b",
+            f"{title} {notes}",
+            re.I,
+        )
+    )
     for pat, series_slug in _US_COIN_SERIES_PATTERNS:
         if pat.search(lower):
             if series_slug == "washington_quarter" and ("silver" in lower or (year.isdigit() and int(year) <= 1964)):
                 series_slug = "washington_silver_quarter" if (year.isdigit() and int(year) <= 1964) else "washington_silver_proof_quarter"
-            elif _is_post_1964_clad_us_coin(title, year, mint_mark, metal):
+            elif not is_key_or_variety and _is_post_1964_clad_us_coin(title, year, mint_mark, metal):
                 denom_slug = _detect_us_denom_slug(title, denom)
                 return {
                     "asset_class": LocalPriceEntry.AssetClass.COIN,
@@ -557,8 +567,8 @@ def build_canonical_pricing_keys(item: Any) -> dict[str, Any]:
                     "finish_or_designation": "",
                 }
             exact_key = f"coin:us:{series_slug}:{year}:{mint_mark}"
-            fallbacks = [f"coin:us:{series_slug}:common"]
-            if year.isdigit() and int(year) >= 1965 and series_slug in {"washington_quarter", "roosevelt_dime", "jefferson_nickel", "lincoln_cent"}:
+            fallbacks = [] if is_key_or_variety else [f"coin:us:{series_slug}:common"]
+            if not is_key_or_variety and year.isdigit() and int(year) >= 1965 and series_slug in {"washington_quarter", "roosevelt_dime", "jefferson_nickel", "lincoln_cent"}:
                 fallbacks.append(f"coin:us:circulating_clad:{_detect_us_denom_slug(title, denom)}")
             return {
                 "asset_class": LocalPriceEntry.AssetClass.COIN,

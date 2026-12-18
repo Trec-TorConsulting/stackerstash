@@ -381,3 +381,62 @@ def detect_value_drivers(
         "has_numismatic_premium_driver": has_numismatic_premium_driver,
         "prompt_summary": "\n".join(prompt_lines),
     }
+
+
+SERIES_YEAR_RANGES: tuple[tuple[re.Pattern[str], str, int, int], ...] = (
+    (re.compile(r"\bbarber\s+half\b", re.I), "Barber Half Dollar", 1892, 1915),
+    (re.compile(r"\bbarber\s+quarter\b", re.I), "Barber Quarter", 1892, 1916),
+    (re.compile(r"\bbarber\s+dime\b", re.I), "Barber Dime", 1892, 1916),
+    (re.compile(r"\bmorgan\b.*\bdollar\b|\bdollar\b.*\bmorgan\b", re.I), "Morgan Dollar", 1878, 1921),
+    (re.compile(r"\bpeace\b.*\bdollar\b|\bdollar\b.*\bpeace\b", re.I), "Peace Dollar", 1921, 1935),
+    (re.compile(r"\bcapped\s+bust\s+half\b", re.I), "Capped Bust Half Dollar", 1807, 1839),
+    (re.compile(r"\bwalking\s+liberty\s+half\b", re.I), "Walking Liberty Half Dollar", 1916, 1947),
+    (re.compile(r"\bfranklin\s+half\b", re.I), "Franklin Half Dollar", 1948, 1963),
+    (re.compile(r"\bmercury\s+dime\b", re.I), "Mercury Dime", 1916, 1945),
+    (re.compile(r"\bstanding\s+liberty\s+quarter\b", re.I), "Standing Liberty Quarter", 1916, 1930),
+    (re.compile(r"\bbuffalo\s+nickel\b", re.I), "Buffalo Nickel", 1913, 1938),
+)
+
+
+def detect_valuation_anomalies(
+    *,
+    title: str = "",
+    series: str = "",
+    year: str = "",
+    grading_service: str = "",
+    grade: str = "",
+    metal_type: str = "",
+) -> dict[str, Any]:
+    """Detect impossible series years or implausible Tier-3 MS70 business-strike grades."""
+    warnings: list[str] = []
+    combined = f"{title} {series}".strip()
+    yr_match = re.search(r"\b(1[7-9]\d{2}|20[0-3]\d)\b", str(year or "") or title)
+    yr_int = int(yr_match.group(1)) if yr_match else None
+
+    if yr_int is not None and combined:
+        for pat, label, min_y, max_y in SERIES_YEAR_RANGES:
+            if pat.search(combined) and not (min_y <= yr_int <= max_y):
+                warnings.append(
+                    f"Series-year mismatch: {label} was minted {min_y}-{max_y}, not {yr_int}; verify date/OCR before trusting price."
+                )
+                break
+
+    tier = classify_grading_tier(grading_service, combined)
+    grade_up = re.sub(r"[\s-]+", "", str(grade or "").upper())
+    is_ms70 = grade_up.startswith(("MS70", "PF70", "PR70"))
+    is_business_us_circ = bool(
+        re.search(r"\b(quarter|dime|nickel|cent|penny|half\s+dollar)\b", combined, re.I)
+        and not re.search(r"\b(silver\s+eagle|gold\s+eagle|proof|commemorative)\b", combined, re.I)
+        and str(metal_type or "").upper() in {"", "NONE", "COPPER"}
+    )
+    impossible_ms70 = bool(is_ms70 and tier == "TIER_3" and is_business_us_circ)
+    if impossible_ms70:
+        warnings.append(
+            "Implausible MS70 on third-tier/OTHER business-strike circulating coin; capped to raw/circulating baseline."
+        )
+
+    return {
+        "warnings": warnings,
+        "impossible_ms70": impossible_ms70,
+        "has_year_mismatch": any(w.startswith("Series-year mismatch") for w in warnings),
+    }
