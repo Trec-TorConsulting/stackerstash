@@ -403,8 +403,8 @@ def test_patterned_background_removal_and_slab_coin_extraction(api_client, user_
     )
     assert obv_resp.status_code == 201
     obv_data = obv_resp.json()
-    # Response is the full-holder companion (vault hero), not the tiny window coin.
-    assert obv_data["label"] == "SLAB_FRONT"
+    # Response is the tightly cropped front of the slab (OBVERSE), not a split coin/SLAB_FRONT pair.
+    assert obv_data["label"] == "OBVERSE"
     assert obv_data["height"] > obv_data["width"]
     assert obv_data["is_primary"] is True
 
@@ -416,19 +416,16 @@ def test_patterned_background_removal_and_slab_coin_extraction(api_client, user_
     )
     assert rev_resp.status_code == 201
     rev_data = rev_resp.json()
-    assert rev_data["label"] == "SLAB_BACK"
+    assert rev_data["label"] == "REVERSE"
     assert rev_data["height"] > rev_data["width"]
 
     detail = api_client.get(f"/api/v1/catalog/items/{item['id']}", **headers_a).json()
     by_label = {p["label"]: p for p in detail["photos"]}
-    assert set(by_label) == {"OBVERSE", "REVERSE", "SLAB_FRONT", "SLAB_BACK"}
-    # Full holder is the vault hero; window coin cutout is secondary detail.
-    assert by_label["SLAB_FRONT"]["is_primary"] is True
-    assert by_label["OBVERSE"]["is_primary"] is False
-    # Full holders stay portrait / taller than coin crops
-    assert by_label["SLAB_FRONT"]["height"] > by_label["SLAB_FRONT"]["width"]
-    assert by_label["SLAB_FRONT"]["height"] > by_label["OBVERSE"]["height"]
-    assert by_label["SLAB_BACK"]["height"] > by_label["SLAB_BACK"]["width"]
+    assert set(by_label) == {"OBVERSE", "REVERSE"}
+    assert by_label["OBVERSE"]["is_primary"] is True
+    assert by_label["REVERSE"]["is_primary"] is False
+    assert by_label["OBVERSE"]["height"] > by_label["OBVERSE"]["width"]
+    assert by_label["REVERSE"]["height"] > by_label["REVERSE"]["width"]
 
     # PMG banknote slabs must NOT dual-split into coin cutouts
     pmg_item = api_client.post(
@@ -523,16 +520,11 @@ def test_graded_slab_upload_recovers_rectangular_holder_when_dual_returns_portho
 
     detail = api_client.get(f"/api/v1/catalog/items/{item['id']}", **headers_a).json()
     by_label = {p["label"]: p for p in detail["photos"]}
-    assert "SLAB_FRONT" in by_label
-    assert by_label["SLAB_FRONT"]["height"] > by_label["SLAB_FRONT"]["width"]
+    assert set(by_label) == {"OBVERSE"}
+    assert by_label["OBVERSE"]["height"] > by_label["OBVERSE"]["width"]
     # Must be a tight holder crop, not the 1100×1500 desk frame.
-    assert by_label["SLAB_FRONT"]["width"] < 900
-    assert by_label["SLAB_FRONT"]["height"] < 1200
-    # Porthole coin must not remain as the vault-only face.
-    if "OBVERSE" in by_label:
-        assert max(by_label["OBVERSE"]["width"], by_label["OBVERSE"]["height"]) < 0.72 * min(
-            by_label["SLAB_FRONT"]["width"], by_label["SLAB_FRONT"]["height"]
-        )
+    assert by_label["OBVERSE"]["width"] < 400
+    assert by_label["OBVERSE"]["height"] < 700
 
 
 @pytest.mark.django_db
@@ -612,6 +604,88 @@ def test_graded_slab_upload_never_saves_coin_window_as_sole_face(api_client, use
     # Must not be the 160×160 circular coin window as the only/hero face.
     assert not (primary["width"] == 160 and primary["height"] == 160)
     assert primary["height"] >= primary["width"]
+
+
+@pytest.mark.django_db
+def test_slab_upload_keeps_only_tight_front_and_back(api_client, user_a):
+    """Graded slab uploads keep only tightly cropped front (OBVERSE) and back (REVERSE) photos."""
+    from PIL import ImageDraw
+
+    _, _, token_a = user_a
+    headers_a = {"HTTP_AUTHORIZATION": f"Bearer {token_a}"}
+
+    def _make_slab_photo(*, is_back: bool) -> bytes:
+        desk = Image.new("RGB", (1100, 1500), (28, 28, 32))
+        d = ImageDraw.Draw(desk)
+        for y in range(0, 1500, 8):
+            for x in range(0, 1100, 8):
+                if ((x // 8) + (y // 8)) % 2 == 0:
+                    d.rectangle((x, y, x + 5, y + 5), fill=(46, 46, 50))
+        if is_back:
+            # Simulate a shirt / desk edge at the bottom of the frame.
+            d.rectangle((0, 1320, 1100, 1500), fill=(95, 90, 85))
+        sx, sy, sw, sh = 340, 320, 420, 680
+        d.rounded_rectangle(
+            (sx, sy, sx + sw, sy + sh),
+            radius=18,
+            fill=(68, 70, 74),
+            outline=(140, 145, 155),
+            width=3,
+        )
+        if not is_back:
+            d.rectangle((sx + 24, sy + 24, sx + sw - 24, sy + 130), fill=(242, 244, 246), outline=(40, 80, 160), width=3)
+        else:
+            d.rectangle((sx + 140, sy + 40, sx + sw - 140, sy + 100), fill=(210, 215, 220))
+        cx, cy = sx + sw // 2, sy + int(sh * 0.56)
+        d.ellipse((cx - 110, cy - 110, cx + 110, cy + 110), fill=(235, 238, 242), outline=(40, 60, 120), width=4)
+        d.ellipse((cx - 28, cy - 28, cx + 28, cy + 28), fill=(210, 175, 70))
+        buf = io.BytesIO()
+        desk.save(buf, format="JPEG", quality=92)
+        return buf.getvalue()
+
+    item = api_client.post(
+        "/api/v1/catalog/items",
+        data=json.dumps({
+            "title": "Royal Flush 1/500 Oz Gold Round",
+            "category": "SLAB",
+            "grading_service": "PCGS",
+            "grade": "PR 70 DCAM",
+        }),
+        content_type="application/json",
+        **headers_a,
+    ).json()
+
+    front_resp = api_client.post(
+        f"/api/v1/catalog/items/{item['id']}/photos",
+        data={
+            "file": SimpleUploadedFile("front.jpg", _make_slab_photo(is_back=False), content_type="image/jpeg"),
+            "label": "OBVERSE",
+            "is_primary": "true",
+            "remove_background": "true",
+        },
+        **headers_a,
+    )
+    assert front_resp.status_code == 201
+
+    back_resp = api_client.post(
+        f"/api/v1/catalog/items/{item['id']}/photos",
+        data={
+            "file": SimpleUploadedFile("back.jpg", _make_slab_photo(is_back=True), content_type="image/jpeg"),
+            "label": "REVERSE",
+            "is_primary": "false",
+            "remove_background": "true",
+        },
+        **headers_a,
+    )
+    assert back_resp.status_code == 201
+
+    detail = api_client.get(f"/api/v1/catalog/items/{item['id']}", **headers_a).json()
+    by_label = {p["label"]: p for p in detail["photos"]}
+    assert set(by_label) == {"OBVERSE", "REVERSE"}
+    for side in ("OBVERSE", "REVERSE"):
+        assert by_label[side]["height"] > by_label[side]["width"]
+        assert by_label[side]["width"] < 470
+        assert by_label[side]["height"] < 730
 
 
 @pytest.mark.django_db

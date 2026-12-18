@@ -1736,24 +1736,9 @@ def _should_extract_coin_from_slab(item: CollectionItem, label: str) -> bool:
 def _should_split_graded_slab_photos(
     item: CollectionItem, label: str, *, do_clean_cutout: bool
 ) -> bool:
-    """True when OBVERSE/REVERSE upload should produce coin + full-slab companion photos."""
-    if not do_clean_cutout:
-        return False
-    if label not in (ItemPhoto.Label.OBVERSE, ItemPhoto.Label.REVERSE):
-        return False
-    if item.is_card_item:
-        return False
-    if item.grading_service in CollectionItem.CARD_GRADING_SERVICES:
-        return False
-    if item.grading_service in _PAPER_GRADING_SERVICES:
-        return False
-    tax = (item.taxonomy_path or "").lower()
-    if "/frack" in f"/{tax}" or tax.endswith("frack") or "/trading" in f"/{tax}":
-        return False
-    return (
-        item.category == CollectionItem.Category.SLAB
-        or item.grading_service not in ("", CollectionItem.GradingService.NONE)
-    )
+    """Slabs keep only tight front/back holder photos rather than splitting out coin circles."""
+    del item, label, do_clean_cutout
+    return False
 
 
 def _upsert_item_photo(
@@ -2111,7 +2096,12 @@ def _upload_item_photo_core(
             and server_shape_hint in {"note", "rect", "slab", "bar"}
         ):
             effective_shape_hint = server_shape_hint
-        if effective_shape_hint is None and label in _RECTANGULAR_DOCUMENT_LABELS:
+        if effective_shape_hint is None and label in (
+            ItemPhoto.Label.SLAB_FRONT,
+            ItemPhoto.Label.SLAB_BACK,
+        ):
+            effective_shape_hint = "slab"
+        elif effective_shape_hint is None and label in _RECTANGULAR_DOCUMENT_LABELS:
             # Receipts, slab labels and assay cards are flat documents: crop to the
             # sheet's edges, never to a coin printed or pictured on them.
             effective_shape_hint = "rect"

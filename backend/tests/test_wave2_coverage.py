@@ -912,17 +912,11 @@ def test_catalog_api_remaining_branches(api_client, user_a):
         p2 = cat_api._upsert_item_photo(item=it, workspace=ws, label="OBVERSE", processed_bytes=_jpeg(), width=32, height=32, ext="jpg", is_primary=False)
         assert p2.is_primary is True and p1.id != p2.id
 
-    # upload_item_photo slab split error/partial/empty & process_item_image error (lines 1563-1564, 1596, 1599, 1629-1630)
+    # upload_item_photo slab upload keeps OBVERSE without splitting & process_item_image error
     slab_it = CollectionItem.objects.create(workspace=ws, title="Slab", category="SLAB", grading_service="PCGS")
     up = SimpleUploadedFile("s.jpg", _jpeg(), content_type="image/jpeg")
-    with patch("apps.catalog.api.extract_coin_and_slab_images", side_effect=RuntimeError("bad img")):
-        assert api_client.post(f"/api/v1/catalog/items/{slab_it.id}/photos", data={"file": up, "label": "OBVERSE", "clean_cutout": "true"}, **headers).status_code == 400
-    up2 = SimpleUploadedFile("s2.jpg", _jpeg(), content_type="image/jpeg")
-    with patch("apps.catalog.api.extract_coin_and_slab_images", return_value=(None, (_jpeg(), 32, 32, "jpg"))):
-        assert api_client.post(f"/api/v1/catalog/items/{slab_it.id}/photos", data={"file": up2, "label": "OBVERSE", "clean_cutout": "true"}, **headers).status_code == 201
-    up3 = SimpleUploadedFile("s3.jpg", _jpeg(), content_type="image/jpeg")
-    with patch("apps.catalog.api.extract_coin_and_slab_images", return_value=(None, None)):
-        assert api_client.post(f"/api/v1/catalog/items/{slab_it.id}/photos", data={"file": up3, "label": "OBVERSE", "clean_cutout": "true"}, **headers).status_code == 400
+    resp_slab = api_client.post(f"/api/v1/catalog/items/{slab_it.id}/photos", data={"file": up, "label": "OBVERSE", "clean_cutout": "true"}, **headers)
+    assert resp_slab.status_code == 201 and resp_slab.json()["label"] == "OBVERSE"
     up4 = SimpleUploadedFile("s4.jpg", _jpeg(), content_type="image/jpeg")
     with patch("apps.catalog.api.process_item_image", side_effect=RuntimeError("proc err")):
         assert api_client.post(f"/api/v1/catalog/items/{it.id}/photos", data={"file": up4, "label": "REVERSE"}, **headers).status_code == 400
