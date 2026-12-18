@@ -37,6 +37,8 @@ export function AuthPage({ onAuth, initialMode = "login" }: AuthPageProps) {
   const [showPassword, setShowPassword] = useState(false);
   const [displayName, setDisplayName] = useState("");
   const [legalAccepted, setLegalAccepted] = useState(false);
+  const [mfaToken, setMfaToken] = useState<string | null>(null);
+  const [mfaCode, setMfaCode] = useState("");
   const [providers, setProviders] = useState<{
     google_client_id: string;
     apple_client_id: string;
@@ -67,6 +69,11 @@ export function AuthPage({ onAuth, initialMode = "login" }: AuthPageProps) {
         optionsJSON: options as unknown as Parameters<typeof startAuthentication>[0]["optionsJSON"],
       });
       const res = await api.passkeyLoginVerify({ challenge_id, credential: assertion });
+      if (res.mfa_required && res.mfa_token) {
+        setMfaToken(res.mfa_token);
+        setMfaCode("");
+        return;
+      }
       if (res.access_token) setAuthToken(res.access_token);
       if (res.user) onAuth(res.user);
     } catch (err) {
@@ -98,6 +105,15 @@ export function AuthPage({ onAuth, initialMode = "login" }: AuthPageProps) {
         setInfo(res.detail || "If that account exists, a reset link has been sent.");
         return;
       }
+      if (mfaToken) {
+        const res = await api.mfaVerify({ mfa_token: mfaToken, code: mfaCode.trim() });
+        setAuthToken(res.access_token);
+        onAuth(res.user);
+        if (safeNext) {
+          navigate(safeNext, { replace: true });
+        }
+        return;
+      }
       const res =
         mode === "register"
           ? await api.register({
@@ -109,8 +125,13 @@ export function AuthPage({ onAuth, initialMode = "login" }: AuthPageProps) {
               plan: searchParams.get("plan") || undefined,
             })
           : await api.login({ email, password });
-      setAuthToken(res.access_token);
-      onAuth(res.user);
+      if ("mfa_required" in res && res.mfa_required && res.mfa_token) {
+        setMfaToken(res.mfa_token);
+        setMfaCode("");
+        return;
+      }
+      if (res.access_token) setAuthToken(res.access_token);
+      if (res.user) onAuth(res.user);
       if (safeNext) {
         navigate(safeNext, { replace: true });
       }
@@ -199,6 +220,41 @@ export function AuthPage({ onAuth, initialMode = "login" }: AuthPageProps) {
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
+          {mfaToken ? (
+            <div className="space-y-3">
+              <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-2.5 text-xs text-amber-200">
+                Enter the 6-digit code from your authenticator app (or a recovery code) to finish signing in.
+              </div>
+              <div>
+                <label htmlFor="auth-mfa-code" className="block text-xs font-medium text-slate-400 mb-1">
+                  Two-Factor Authentication Code
+                </label>
+                <input
+                  id="auth-mfa-code"
+                  type="text"
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  required
+                  value={mfaCode}
+                  onChange={(e) => setMfaCode(e.target.value)}
+                  placeholder="123456"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 text-sm font-mono tracking-widest focus:outline-none focus:border-amber-500"
+                />
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setMfaToken(null);
+                  setMfaCode("");
+                  setError(null);
+                }}
+                className="text-xs text-slate-400 hover:text-amber-300 transition"
+              >
+                ← Back to sign in
+              </button>
+            </div>
+          ) : (
+          <>
           {mode === "register" && (
             <div>
               <label htmlFor="auth-display-name" className="block text-xs font-medium text-slate-400 mb-1">
@@ -300,6 +356,8 @@ export function AuthPage({ onAuth, initialMode = "login" }: AuthPageProps) {
                 .
               </span>
             </label>
+          )}
+          </>
           )}
           <button
             type="submit"

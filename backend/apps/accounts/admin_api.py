@@ -49,7 +49,8 @@ class GlobalAdminAuth(JWTUserAuth):
         if getattr(settings, "MFA_ENABLED", False):
             has_mfa = UserMFADevice.objects.filter(user=user, is_verified=True).exists()
             require_mfa = getattr(settings, "ADMIN_REQUIRE_MFA", False)
-            if (has_mfa or require_mfa) and "totp" not in getattr(request, "token_amr", []):
+            amr = set(getattr(request, "token_amr", []) or [])
+            if (has_mfa or require_mfa) and not ({"totp", "webauthn"} & amr):
                 raise HttpError(403, "MFA verification required for Global Admin access.")
         return user
 

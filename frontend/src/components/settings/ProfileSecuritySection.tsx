@@ -1,6 +1,18 @@
 import { startRegistration } from "@simplewebauthn/browser";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { KeyRound, Lock, LogOut, MonitorSmartphone, RefreshCw, Trash2, UserCheck } from "lucide-react";
+import {
+  Check,
+  Copy,
+  KeyRound,
+  Lock,
+  LogOut,
+  MonitorSmartphone,
+  RefreshCw,
+  ShieldCheck,
+  Trash2,
+  UserCheck,
+} from "lucide-react";
+import QRCode from "qrcode";
 import { useEffect, useState } from "react";
 import { ConfirmDialog } from "../ConfirmDialog";
 import { useToast } from "../ToastProvider";
@@ -16,6 +28,17 @@ interface ProfileSecuritySectionProps {
   onNotice: (msg: string) => void;
   onUserUpdated?: (user: AuthUser) => void;
   onAccountDeleted?: () => void;
+}
+
+function inferDevicePasskeyLabel(): string {
+  if (typeof navigator === "undefined") return "Passkey";
+  const ua = navigator.userAgent || "";
+  if (/iPhone/i.test(ua)) return "iPhone Face ID";
+  if (/iPad/i.test(ua)) return "iPad Passkey";
+  if (/Macintosh|Mac OS X/i.test(ua)) return "Mac Touch ID";
+  if (/Android/i.test(ua)) return "Android Passkey";
+  if (/Windows/i.test(ua)) return "Windows Hello";
+  return "Passkey";
 }
 
 export function ProfileSecuritySection({
@@ -38,6 +61,14 @@ export function ProfileSecuritySection({
   const [deletePassword, setDeletePassword] = useState("");
   const [passkeyLabel, setPasskeyLabel] = useState("");
   const [passkeyBusy, setPasskeyBusy] = useState(false);
+  const [mfaSetupData, setMfaSetupData] = useState<{ secret: string; otpauth_uri: string } | null>(null);
+  const [mfaQrDataUrl, setMfaQrDataUrl] = useState<string | null>(null);
+  const [mfaCode, setMfaCode] = useState("");
+  const [mfaRecoveryCodes, setMfaRecoveryCodes] = useState<string[] | null>(null);
+  const [mfaDisableOpen, setMfaDisableOpen] = useState(false);
+  const [mfaDisableCode, setMfaDisableCode] = useState("");
+  const [mfaBusy, setMfaBusy] = useState(false);
+  const [copiedSecret, setCopiedSecret] = useState(false);
 
   const { data: passkeys = [], refetch: refetchPasskeys } = useQuery({
     queryKey: ["auth-passkeys"],
@@ -45,10 +76,68 @@ export function ProfileSecuritySection({
     enabled: Boolean(resolvedUser),
   });
 
+  async function handleStartMfaSetup() {
+    setMfaBusy(true);
+    setMfaRecoveryCodes(null);
+    try {
+      const setup = await api.mfaSetup();
+      setMfaSetupData(setup);
+      setMfaCode("");
+      try {
+        const url = await QRCode.toDataURL(setup.otpauth_uri, { width: 180, margin: 1 });
+        setMfaQrDataUrl(url);
+      } catch {
+        setMfaQrDataUrl(null);
+      }
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Could not start 2FA setup.");
+    } finally {
+      setMfaBusy(false);
+    }
+  }
+
+  async function handleConfirmMfaEnable(e: React.FormEvent) {
+    e.preventDefault();
+    if (!mfaCode.trim()) return;
+    setMfaBusy(true);
+    try {
+      const res = await api.mfaEnable(mfaCode.trim());
+      if (res.access_token) setAuthToken(res.access_token);
+      setMfaSetupData(null);
+      setMfaQrDataUrl(null);
+      setMfaCode("");
+      setMfaRecoveryCodes(res.recovery_codes || []);
+      qc.invalidateQueries({ queryKey: ["me"] });
+      onNotice("Two-factor authentication (2FA) enabled.");
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Invalid verification code.");
+    } finally {
+      setMfaBusy(false);
+    }
+  }
+
+  async function handleDisableMfa(e: React.FormEvent) {
+    e.preventDefault();
+    if (!mfaDisableCode.trim()) return;
+    setMfaBusy(true);
+    try {
+      await api.mfaDisable(mfaDisableCode.trim());
+      setMfaDisableOpen(false);
+      setMfaDisableCode("");
+      setMfaRecoveryCodes(null);
+      qc.invalidateQueries({ queryKey: ["me"] });
+      onNotice("Two-factor authentication (2FA) disabled.");
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Invalid verification code.");
+    } finally {
+      setMfaBusy(false);
+    }
+  }
+
   async function handleAddPasskey() {
     setPasskeyBusy(true);
     try {
-      const label = passkeyLabel.trim() || "Passkey";
+      const label = passkeyLabel.trim() || inferDevicePasskeyLabel();
       const { challenge_id, options } = await api.passkeyRegisterOptions(label);
       const att = await startRegistration({
         optionsJSON: options as unknown as Parameters<typeof startRegistration>[0]["optionsJSON"],
@@ -395,19 +484,179 @@ export function ProfileSecuritySection({
         </div>
 
         <div className="pt-3 border-t border-slate-800/80 space-y-3">
-          <div className="flex items-center gap-2">
-            <KeyRound className="h-4 w-4 text-amber-400" />
-            <h3 className="text-xs font-semibold text-slate-200">Passkeys (WebAuthn)</h3>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <ShieldCheck className="h-4 w-4 text-amber-400" />
+              <h3 className="text-xs font-semibold text-slate-200">
+                Two-Factor Authentication (Authenticator App)
+              </h3>
+              <span
+                className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border ${
+                  resolvedUser?.mfa_enabled
+                    ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/30"
+                    : "bg-slate-800 text-slate-400 border-slate-700"
+                }`}
+              >
+                {resolvedUser?.mfa_enabled ? "Enabled" : "Not enabled"}
+              </span>
+            </div>
+            {!resolvedUser?.mfa_enabled && !mfaSetupData && (
+              <button
+                type="button"
+                disabled={mfaBusy}
+                onClick={handleStartMfaSetup}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-semibold disabled:opacity-50"
+              >
+                <ShieldCheck className="h-3.5 w-3.5" />
+                {mfaBusy ? "Starting…" : "Enable 2FA"}
+              </button>
+            )}
+            {resolvedUser?.mfa_enabled && !mfaDisableOpen && (
+              <button
+                type="button"
+                onClick={() => setMfaDisableOpen(true)}
+                className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-500/20 text-slate-300 hover:text-rose-200 text-xs font-semibold"
+              >
+                Disable 2FA
+              </button>
+            )}
           </div>
-          <div className="flex flex-wrap gap-2">
-            <input
-              type="text"
-              value={passkeyLabel}
-              onChange={(e) => setPasskeyLabel(e.target.value)}
-              placeholder="Passkey label (e.g. MacBook Touch ID)"
-              aria-label="Passkey label"
-              className="flex-1 min-w-[180px] px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-slate-100"
-            />
+          <p className="text-[11px] text-slate-400">
+            Required (alongside Passkeys) for Global Admin access. Scan with Apple Passwords, 1Password, or Google Authenticator.
+          </p>
+
+          {mfaSetupData && (
+            <form
+              onSubmit={handleConfirmMfaEnable}
+              className="rounded-xl border border-amber-500/30 bg-slate-950 p-4 space-y-3"
+            >
+              <div className="flex flex-col sm:flex-row items-center gap-4">
+                {mfaQrDataUrl && (
+                  <img
+                    src={mfaQrDataUrl}
+                    alt="2FA QR Code"
+                    className="h-36 w-36 rounded-xl bg-white p-2 shrink-0"
+                  />
+                )}
+                <div className="space-y-2 flex-1 min-w-0 text-xs">
+                  <p className="text-slate-300">
+                    1. Scan the QR code with your authenticator app, or copy the setup key:
+                  </p>
+                  <div className="flex items-center gap-2">
+                    <code className="flex-1 truncate rounded-lg bg-slate-900 border border-slate-800 px-2.5 py-1.5 font-mono text-[11px] text-amber-300">
+                      {mfaSetupData.secret}
+                    </code>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        void navigator.clipboard?.writeText(mfaSetupData.secret);
+                        setCopiedSecret(true);
+                        window.setTimeout(() => setCopiedSecret(false), 1500);
+                      }}
+                      className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-[11px] text-slate-200 hover:bg-slate-800"
+                    >
+                      {copiedSecret ? <Check className="h-3 w-3 text-emerald-400" /> : <Copy className="h-3 w-3" />}
+                      {copiedSecret ? "Copied" : "Copy"}
+                    </button>
+                  </div>
+                  <p className="text-slate-300 pt-1">
+                    2. Enter the 6-digit code from your app to confirm:
+                  </p>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <input
+                      type="text"
+                      inputMode="numeric"
+                      required
+                      aria-label="2FA confirmation code"
+                      value={mfaCode}
+                      onChange={(e) => setMfaCode(e.target.value)}
+                      placeholder="123456"
+                      className="w-32 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-mono text-slate-100"
+                    />
+                    <button
+                      type="submit"
+                      disabled={mfaBusy}
+                      className="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-semibold disabled:opacity-50"
+                    >
+                      {mfaBusy ? "Verifying…" : "Verify & Enable"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMfaSetupData(null);
+                        setMfaQrDataUrl(null);
+                        setMfaCode("");
+                      }}
+                      className="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 text-xs"
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </form>
+          )}
+
+          {mfaDisableOpen && (
+            <form
+              onSubmit={handleDisableMfa}
+              className="rounded-xl border border-rose-500/30 bg-slate-950 p-3 flex flex-wrap items-center gap-2"
+            >
+              <input
+                type="text"
+                inputMode="numeric"
+                required
+                aria-label="Current 2FA code to disable"
+                value={mfaDisableCode}
+                onChange={(e) => setMfaDisableCode(e.target.value)}
+                placeholder="6-digit code"
+                className="w-36 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-mono text-slate-100"
+              />
+              <button
+                type="submit"
+                disabled={mfaBusy}
+                className="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold disabled:opacity-50"
+              >
+                {mfaBusy ? "Disabling…" : "Confirm Disable"}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMfaDisableOpen(false);
+                  setMfaDisableCode("");
+                }}
+                className="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 text-xs"
+              >
+                Cancel
+              </button>
+            </form>
+          )}
+
+          {mfaRecoveryCodes && mfaRecoveryCodes.length > 0 && (
+            <div className="rounded-xl border border-emerald-500/30 bg-emerald-950/20 p-3.5 space-y-2 text-xs">
+              <div className="font-semibold text-emerald-300">
+                Save your one-time recovery codes
+              </div>
+              <p className="text-[11px] text-slate-300">
+                Store these somewhere safe. Each code can be used once if you lose your authenticator app.
+              </p>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 font-mono text-[11px] text-slate-100">
+                {mfaRecoveryCodes.map((c) => (
+                  <div key={c} className="rounded bg-slate-950 border border-slate-800 px-2 py-1 text-center">
+                    {c}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+
+        <div className="pt-3 border-t border-slate-800/80 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <KeyRound className="h-4 w-4 text-amber-400" />
+              <h3 className="text-xs font-semibold text-slate-200">Passkeys (WebAuthn)</h3>
+            </div>
             <button
               type="button"
               disabled={passkeyBusy}
@@ -415,8 +664,21 @@ export function ProfileSecuritySection({
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-semibold disabled:opacity-50"
             >
               <KeyRound className="h-3.5 w-3.5" />
-              {passkeyBusy ? "Registering…" : "Add Passkey"}
+              {passkeyBusy ? "Registering…" : "Set up Passkey"}
             </button>
+          </div>
+          <p className="text-[11px] text-slate-400">
+            Sign in with Face ID, Touch ID, or a security key — no password or TOTP code needed.
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <input
+              type="text"
+              value={passkeyLabel}
+              onChange={(e) => setPasskeyLabel(e.target.value)}
+              placeholder={`Optional label (defaults to "${inferDevicePasskeyLabel()}")`}
+              aria-label="Passkey label"
+              className="flex-1 min-w-[180px] px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-slate-100"
+            />
           </div>
           {passkeys.length > 0 && (
             <ul className="space-y-2">
