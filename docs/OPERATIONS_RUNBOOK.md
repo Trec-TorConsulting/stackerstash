@@ -64,3 +64,8 @@ Local DEBUG remains exempt. `manage.py` / container startup fails when `DJANGO_D
 - **Readiness (`/readyz`):** Verifies PostgreSQL `SELECT 1` and Redis `PING` (returns generic `{"status": "error", "detail": "service unavailable"}` when `DJANGO_DEBUG=false`).
 - **Metrics (`/metrics`):** Internal-only Prometheus exposition endpoint (not exposed via public `HTTPRoute`).
 - **Audit Trail:** Inspect `accounts_auditlog` and `security.audit` JSON logs correlated via `X-Request-ID`.
+
+## 7. Catalog Packs, Local Pricing Sync & Vault Recalibration
+- **Seed Collection Completeness Packs:** `python manage.py seed_collection_packs` populates/updates static set checklists for Collection Completeness reports.
+- **Local Pricing Registry Sync:** Celery Beat runs the daily local pricing sync; operators can also trigger `python manage.py sync_local_pricing` manually.
+- **Vault Valuation Recalibration:** `python manage.py recalibrate_vault_valuations` re-runs completeness, photo weight/identity checks, and spec-guarded valuation recalibration across vaults.

@@ -1,4 +1,4 @@
-export const WHATS_NEW_VERSION = "2026.12.15";
+export const WHATS_NEW_VERSION = "2026.12.18";
 
 export interface WhatsNewEntry {
   title: string;
@@ -7,19 +7,19 @@ export interface WhatsNewEntry {
 
 export const WHATS_NEW_ENTRIES: WhatsNewEntry[] = [
   {
-    title: "Platform Scans Without a Vision Key",
+    title: "Collection Completeness & Local Pricing Registry",
     description:
-      "Try AI identification with a monthly platform scan allowance on Free and paid tiers. Bring-your-own-key stays unlimited and is never metered against that allowance.",
+      "Track owned vs. missing coins across US Mint and world checklists on Reports, backed by daily-synced local pricing baselines, spec guardrails, and vault recalibration.",
   },
   {
-    title: "Coins in 2×2 Flips",
+    title: "US Mint 1793–Present Corpus & SEGS Grading",
     description:
-      "Guided capture and clean cutout now frame the circulating coin inside a cardboard 2×2, so a Lincoln cent is identified as the coin—not the flip packaging.",
+      "Expanded static reference packs cover US Mint series from 1793 to present, fractional bullion, and numismatic holders, plus full SEGS slab support and photo weight/identity checks.",
   },
   {
-    title: "Graded Slab Vault Photos",
+    title: "iPhone PWA Shell & Install Guide",
     description:
-      "PCGS/NGC-style slabs keep a tight rectangular holder cutout plus a coin-face crop when dual extract succeeds—no circular portholes of the full plastic holder.",
+      "Surface Install App everywhere with step-by-step iOS/browser instructions, a native-parity mobile More sheet, theme sync, and a compact Vault Tools drawer.",
   },
 ];
 

@@ -463,10 +463,10 @@ describe("Marketing & Specifications Uplift", () => {
     expect(screen.queryByText(/Tesseract/)).not.toBeInTheDocument();
   });
 
-  it("keeps marketing and specifications catalogs in parity (13 services, 1/4-100 Goldbacks, native apps)", () => {
-    expect(GRADING_SERVICES_CATALOG.length).toBe(13);
-    expect(GRADING_SERVICES_COUNT).toBe(13);
-    expect(GRADING_SERVICES.numismatic.length + GRADING_SERVICES.cards.length).toBe(13);
+  it("keeps marketing and specifications catalogs in parity (14 services, 1/4-100 Goldbacks, native apps)", () => {
+    expect(GRADING_SERVICES_CATALOG.length).toBe(14);
+    expect(GRADING_SERVICES_COUNT).toBe(14);
+    expect(GRADING_SERVICES.numismatic.length + GRADING_SERVICES.cards.length).toBe(14);
     const denoms = GOLDBACK_AURUM_DENOMINATIONS.map((d) => d.denomination);
     expect(denoms).toEqual(expect.arrayContaining(["1/4", "1/2", "2", "100"]));
 

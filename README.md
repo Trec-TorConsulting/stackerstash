@@ -2,7 +2,7 @@
 
 **Status: Live in Production** — [stackerstash.com](https://stackerstash.com) · [System Status](https://stackerstash.com/status) · [Public Tools](https://stackerstash.com/tools/melt) · [Releases](https://github.com/Trec-TorConsulting/stackerstash/releases)
 
-An enterprise-grade, multi-tenant SaaS & self-hosted PWA for collectors and precious-metals stackers. Catalog coins, paper banknotes, 1 kg copper bars, Geiger silver slabs, rounds, coin flips, and PCGS/NGC/PMG graded slabs in one unified vault.
+An enterprise-grade, multi-tenant SaaS & self-hosted PWA for collectors and precious-metals stackers. Catalog coins, paper banknotes, 1 kg copper bars, Geiger silver slabs, rounds, coin flips, trading cards, and PCGS/NGC/PMG/CACG/ANACS/ICG/SEGS graded slabs in one unified vault.
 
 > **New to Stacker Stash?** Read the [User Guide & Migration How-Tos](docs/USER_GUIDE.md) for step-by-step instructions on scanning items, configuring BYOK keys, and migrating from CoinSnap, Numista, or PCGS/NGC.
 
@@ -21,14 +21,16 @@ An enterprise-grade, multi-tenant SaaS & self-hosted PWA for collectors and prec
   - Interactive column mapper with live sample preview, currency/metal/grade normalization, title synthesis, and optional best-effort photo URL importing.
 - **Trading Cards & Collectible Cards**: First-class `CARD` category with card-specific specs (game, set, card number), PSA/BGS/CGC/SGC grading services and cert lookups, and card pricing sources (PriceCharting, Pokémon TCG API, TCGplayer, Collectr).
 - **Goldbacks & Silverbacks**: Dedicated currency taxonomy with all official Goldback denominations and states, 24K `.9999` purity (1 Goldback = 1/1000 ozt), and live-spot melt pricing.
-- **Local-First OCR & Intake**: Server-side RapidOCR (`rapidocr-onnxruntime`) reads slab labels and cert numbers before any cloud call, with a client-side Vision worker, per-photo caching, and a deferred AI-enrichment queue for fast bulk intake.
-- **Vision AI & Valuation Waterfall (BYOK)**:
-  - **Vision AI**: Workspace Bring-Your-Own-Key **Gemini Vision** primary with automatic fallback to **OpenAI**, **Anthropic Claude**, **Groq**, **OpenRouter**, and self-hosted **Ollama** vision models, plus manual entry.
-  - **Collector Pricing**: PCGS cert lookup, Greysheet CDN (BYOK), NumisMedia FMV, Numista, eBay sold/active comps, official cert verification URLs (PCGS, NGC, PMG, PCGS Banknote, CACG, ANACS), and clearly labeled AI Estimates (`is_estimate=true`).
+- **Local-First OCR, Corpus & Intake**: Server-side RapidOCR (`rapidocr-onnxruntime`) reads slab labels and cert numbers before any cloud call, backed by an expanded static reference corpus (US Mint 1793–present, world coins, fractional bullion, and numismatic holders), client-side Vision worker, per-photo caching, and a deferred AI-enrichment queue for fast bulk intake.
+- **Vision AI & Valuation Waterfall (BYOK + Platform Scans)**:
+  - **Vision AI**: Metered monthly platform scan allowance (Free & paid tiers) with no BYOK required, or unlimited Bring-Your-Own-Key **Gemini Vision** primary with automatic fallback to **OpenAI**, **Anthropic Claude**, **Groq**, **OpenRouter**, and self-hosted **Ollama** vision models, plus manual entry.
+  - **Collector Pricing & Local Registry**: Local pricing registry with daily sync and spec guardrails, PCGS cert lookup, Greysheet CDN (BYOK), NumisMedia FMV, Numista, eBay sold/active comps, official cert verification URLs (PCGS, NGC, PMG, PCGS Banknote, CACG, CAC, ANACS, ICG, SEGS), clearly labeled AI Estimates (`is_estimate=true`), and vault-wide valuation recalibration (`recalibrate_vault_valuations`).
+  - **Photo Forensics & Integrity**: Automated weight/metal inspection, photo identity correction, cert-uniqueness guards, upload resume, and signed media delivery (`MEDIA_SIGNING_KEY`, S3/R2 or X-Accel-Redirect).
   - **All 20 BYOK providers** (encrypted at rest, per-vault override or inherited from your Default vault): `GEMINI`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GROQ_API_KEY`, `OPENROUTER_API_KEY`, `PCGS`, `GREYSHEET_KEY`, `GREYSHEET_TOKEN`, `NUMISTA_KEY`, `NUMISMEDIA_KEY`, `EBAY_CLIENT_ID`, `EBAY_CLIENT_SECRET`, `PRICECHARTING_API_KEY`, `PSA_API_TOKEN`, `POKEMON_TCG_API_KEY`, `TCGPLAYER_CLIENT_ID`, `TCGPLAYER_CLIENT_SECRET`, `COLLECTR_API_KEY`, `OLLAMA_URL`, `OLLAMA_MODEL`.
 - **Multiple & Shared Vaults, Roles and Billing**: Isolated multi-vault workspaces, role-based sharing (`OWNER` / `EDITOR` / `VIEWER`) with invite links, and tiered plans (Free, Plus, Unlimited, Dealer Pro, Dedicated Server) with Monthly/Annual billing, Stripe Checkout & Billing Portal. Self-hosters can disable paywalls with `BILLING_ENFORCE_TIERS=false`.
 - **Native Mobile App (`mobile/`)**: React Native iOS & Android client with a guided camera, offline queue, vault/portfolio parity, and secure-store sessions. Local Xcode / Android builds only — see [`mobile/README.md`](mobile/README.md).
-- **Portfolio Analytics & Reporting**: Total Market vs. Melt Value, Cost Basis & Unrealized P&L, Gold/Silver Ratio (GSR), Average Cost per Troy Oz (DCA), Top Valuable Items, CSV/JSON exports, and print-ready Insurance Reports.
+- **Portfolio Analytics, Vault Reports & Completeness**: Total Market vs. Melt Value, Cost Basis & Unrealized P&L, Gold/Silver Ratio (GSR), Average Cost per Troy Oz (DCA), Top Valuable Items, **Vault Reports** (sell comparison, metal allocation, missing weight, premium/cost-basis gaps, and **Collection Completeness** set gap tracking), CSV/JSON exports, and print-ready Insurance Reports.
+- **Installable PWA & iOS/Mobile Shell**: Installable Web PWA with an in-app iOS/browser install guide, native-parity mobile `More` sheet, compact mobile Vault `Tools` drawer, safe-area & theme sync, and Workbox/IndexedDB offline coin-show caching.
 
 ---
 

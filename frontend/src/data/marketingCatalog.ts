@@ -233,9 +233,9 @@ export const NATIVE_APP_PLATFORMS: NativeAppPlatform[] = [
   {
     id: "pwa",
     label: "Installable Web PWA",
-    badge: "Offline Coin-Show Mode",
+    badge: "iOS & Desktop Install Guide",
     detail:
-      "Install from any browser with Workbox caching and IndexedDB snapshots for low-signal convention halls.",
+      "Install from any browser with an in-app iOS/desktop guide, native-parity mobile More sheet, and Workbox + IndexedDB offline snapshots for low-signal convention halls.",
   },
 ];
 
@@ -311,33 +311,33 @@ export const FEATURE_PILLARS: FeaturePillar[] = [
     bullets: [
       "Live focus, glare, and highlight clipping checks before capture",
       "2×2 flip coins framed to the rim; graded slabs keep tight holder cutouts",
-      "Automatic edge crop, tilt deskew, and non-destructive crop undo",
-      "Anti-pic-of-a-pic screen/moire authenticity checks on uploads",
+      "Automatic edge crop, tilt deskew, photo weight checks & identity correction",
+      "Resumable uploads and anti-pic-of-a-pic screen/moire authenticity checks",
     ],
   },
   {
     id: "local-first-ai",
-    title: "Local-First OCR, Barcode & Vision Cascade",
+    title: "Local-First OCR, Corpus & Vision Cascade",
     badge: "Zero-Wait AI",
     summary:
-      "Identify items locally before spending external AI tokens: barcode/QR + RapidOCR + static reference catalog, then tiered platform vision scans or BYOK Gemini / Ollama.",
+      "Identify items locally before spending external AI tokens: barcode/QR + RapidOCR + US Mint (1793–present) & world static corpus, then tiered platform vision scans or BYOK Gemini / Ollama.",
     bullets: [
       "Monthly platform scans without a personal vision key; BYOK stays unlimited",
-      "Accordion-organized scan details auto-expand right after AI ID",
+      "US Mint 1793–present, world coins, fractional bullion & holder corpus",
       "Fast Bulk Mode for high-volume coin, slab, and card intake",
       "Background Auto-Sort classification keeps categories organized",
     ],
   },
   {
     id: "multi-source-valuation",
-    title: "Multi-Source Appraisal, Grading ROI & Locks",
+    title: "Multi-Source Appraisal, Completeness & Locks",
     badge: "Valuation Engine",
     summary:
-      "Combine live 5-metal spot melt floors with grade-weighted marketplace comps, IQR outlier trimming, and raw-to-slab grading ROI.",
+      "Combine live 5-metal spot melt floors and a daily-synced local pricing registry with grade-weighted comps, IQR outlier trimming, raw-to-slab ROI, and set completeness.",
     bullets: [
       "PCGS, Greysheet, NumisMedia, Numista, PriceCharting & TCG sources",
-      "Estimated raw grade + grading fee break-even & ROI projections",
-      "Valuation freshness timestamps, scheduled re-appraisal & manual locks",
+      "Collection Completeness reports track owned vs. missing set items",
+      "Valuation freshness timestamps, spec guardrails & manual value locks",
     ],
   },
   {
