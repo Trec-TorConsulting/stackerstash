@@ -2,6 +2,8 @@ export type ThemePreference = "light" | "dark" | "system";
 export type ResolvedTheme = "light" | "dark";
 
 export const THEME_STORAGE_KEY = "stackerstash_theme";
+export const THEME_COLOR_DARK = "#0b0f19";
+export const THEME_COLOR_LIGHT = "#f8fafc";
 
 export function getStoredTheme(): ThemePreference {
   if (typeof localStorage === "undefined") return "system";
@@ -25,6 +27,13 @@ export function applyTheme(pref: ThemePreference): ResolvedTheme {
     root.classList.remove("light", "dark");
     root.classList.add(resolved);
     root.dataset.theme = resolved;
+    const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute(
+        "content",
+        resolved === "light" ? THEME_COLOR_LIGHT : THEME_COLOR_DARK
+      );
+    }
   }
   return resolved;
 }

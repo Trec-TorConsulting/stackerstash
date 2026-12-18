@@ -36,8 +36,8 @@ export function Modal({
   ariaLabel,
   ariaLabelledBy,
   ariaDescribedBy,
-  backdropClassName = "fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4",
-  panelClassName = "w-full max-w-md rounded-2xl bg-slate-900 border border-slate-800 p-5 shadow-2xl",
+  backdropClassName = "fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 pt-[max(1rem,env(safe-area-inset-top,0px))] pb-[max(1rem,env(safe-area-inset-bottom,0px))]",
+  panelClassName = "w-full max-w-md max-h-[calc(100dvh-2rem-env(safe-area-inset-top,0px)-env(safe-area-inset-bottom,0px))] overflow-y-auto rounded-2xl bg-slate-900 border border-slate-800 p-5 shadow-2xl",
   portal = false,
   children,
 }: ModalProps) {

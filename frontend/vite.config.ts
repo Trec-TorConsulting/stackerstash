@@ -116,6 +116,30 @@ export default defineConfig({
         display: "standalone",
         start_url: "/",
         scope: "/",
+        categories: ["finance", "productivity", "utilities"],
+        shortcuts: [
+          {
+            name: "My Vault",
+            short_name: "Vault",
+            description: "Browse your collection vault",
+            url: "/collection",
+            icons: [{ src: "/icon-192.png", sizes: "192x192", type: "image/png" }],
+          },
+          {
+            name: "Scan Item",
+            short_name: "Scan",
+            description: "Scan & identify a coin, note, or slab",
+            url: "/scan",
+            icons: [{ src: "/icon-192.png", sizes: "192x192", type: "image/png" }],
+          },
+          {
+            name: "Portfolio & Spots",
+            short_name: "Portfolio",
+            description: "View portfolio totals and spot prices",
+            url: "/",
+            icons: [{ src: "/icon-192.png", sizes: "192x192", type: "image/png" }],
+          },
+        ],
         icons: [
           {
             src: "/icon-192.png",
