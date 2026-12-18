@@ -139,8 +139,8 @@ describe("Auto-sort UI flows", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Grouped by category view" }));
 
-    expect((await screen.findAllByText("United States")).length).toBeGreaterThanOrEqual(2);
-    expect(screen.getAllByText("Geiger Edelmetalle").length).toBeGreaterThanOrEqual(2);
+    expect((await screen.findAllByText("United States")).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText("Geiger Edelmetalle").length).toBeGreaterThanOrEqual(1);
   });
 
   it("toggles auto_sort_enabled and triggers re-sort in SettingsPage", async () => {

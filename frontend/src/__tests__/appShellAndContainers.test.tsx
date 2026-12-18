@@ -478,17 +478,17 @@ describe("Layout and ContainersPage", () => {
   });
 
   it("auto-expands a collapsed section after navigating into it from another area", async () => {
-    localStorage.setItem("stackers.sidebar.collapsed", JSON.stringify(["collection"]));
+    localStorage.setItem("stackers.sidebar.collapsed", JSON.stringify(["core"]));
     const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     vi.spyOn(apiModule.api, "listPendingInvites").mockResolvedValue([]);
     vi.spyOn(apiModule.api, "listAlertRules").mockResolvedValue([]);
     render(
       <QueryClientProvider client={qc}>
         <ToastProvider>
-          <MemoryRouter initialEntries={["/alerts"]}>
+          <MemoryRouter initialEntries={["/deals"]}>
             <Routes>
               <Route element={<Layout user={BASE_USER} onLogout={vi.fn()} onSwitchWorkspace={vi.fn()} />}>
-                <Route path="/alerts" element={<div>Alerts outlet</div>} />
+                <Route path="/deals" element={<div>Deals outlet</div>} />
                 <Route path="/collection" element={<div>Collection outlet</div>} />
               </Route>
             </Routes>
@@ -496,7 +496,7 @@ describe("Layout and ContainersPage", () => {
         </ToastProvider>
       </QueryClientProvider>,
     );
-    expect(await screen.findByText("Alerts outlet")).toBeInTheDocument();
+    expect(await screen.findByText("Deals outlet")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("link", { name: /^Vault$/i }));
     expect(await screen.findByText("Collection outlet")).toBeInTheDocument();
   });

@@ -2,22 +2,15 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   AlertCircle,
   AlertTriangle,
-  Camera,
   Check,
   ChevronLeft,
   ChevronRight,
-  Copy,
   ExternalLink,
   Lock,
-  Maximize2,
   Pencil,
-  Receipt,
-  RotateCw,
   Sparkles,
-  Star,
   Trash2,
   Unlock,
-  Upload,
   WifiOff,
   X,
   ZoomIn,
@@ -29,7 +22,6 @@ import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { ConfirmDialog } from "../components/ConfirmDialog";
 import { GetQuotesModal } from "../components/liquidity/GetQuotesModal";
 import { RecordSaleModal } from "../components/tax/RecordSaleModal";
-import { SignedImage } from "../components/SignedImage";
 import { VerificationLabPanel } from "../components/VerificationLabPanel";
 import { useToast } from "../components/ToastProvider";
 import { useAppraisalJob } from "../hooks/useAppraisalJob";
@@ -63,7 +55,6 @@ import {
   isCardItem,
 } from "../lib/format";
 import {
-  SUPPORTED_IMAGE_ACCEPT,
   convertHeicToJpeg,
   isHeicFile,
   isSupportedImageFile,
@@ -71,12 +62,9 @@ import {
 } from "../lib/imageUtils";
 import { cacheItemSnapshot, getCachedItemSnapshot } from "../lib/offlineCache";
 import { AppraisalProgressBanner } from "../components/valuation/AppraisalProgressBanner";
-import { BanknoteSpecsCard } from "../components/valuation/BanknoteSpecsCard";
-import { CardSpecsCard } from "../components/valuation/CardSpecsCard";
-import { CollectibilityThesisCard } from "../components/valuation/CollectibilityThesisCard";
-import { EstimatedGradeCard } from "../components/valuation/EstimatedGradeCard";
-import { NumismaticSpecsCard } from "../components/valuation/NumismaticSpecsCard";
-import { ValuationBreakdownCard } from "../components/valuation/ValuationBreakdownCard";
+import { ItemMoreActionsMenu } from "../components/item/ItemMoreActionsMenu";
+import { ItemPhotosPanel } from "../components/item/ItemPhotosPanel";
+import { ItemSpecsPanel } from "../components/item/ItemSpecsPanel";
 
 function flattenContainers(nodes: ContainerNode[], depth = 0): Array<{ id: string; label: string }> {
   const out: Array<{ id: string; label: string }> = [];
@@ -261,6 +249,7 @@ function ItemDetailContent({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isLightboxOpen, item?.photos?.length]);
 
+  const [activeTab, setActiveTab] = useState<"overview" | "photos" | "specs" | "history">("overview");
   const { data: containers = [] } = useQuery({
     queryKey: ["containers", activeWorkspaceId],
     queryFn: api.getContainers,
@@ -690,38 +679,14 @@ function ItemDetailContent({
                   ? "Appraising..."
                   : "Appraise Now"}
               </button>
-              <button
-                type="button"
-                disabled={!isOnline || duplicateMut.isPending}
-                onClick={() => duplicateMut.mutate()}
-                className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-amber-500/40 text-slate-200 text-sm font-medium transition disabled:opacity-50"
-              >
-                <Copy className="h-4 w-4" />
-                {duplicateMut.isPending ? "Duplicating..." : "Duplicate Item"}
-              </button>
-              {item.status !== "SOLD" && item.status !== "WISHLIST" && (
-                <>
-                  <button
-                    type="button"
-                    disabled={!isOnline}
-                    onClick={() => setIsQuotesOpen(true)}
-                    title={!isOnline ? "Unavailable while offline" : "Get buyback/consignment quotes without sharing your address"}
-                    className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-amber-500/40 text-slate-200 text-sm font-medium transition disabled:opacity-50"
-                  >
-                    Get 3 Quotes
-                  </button>
-                  <button
-                    type="button"
-                    disabled={!isOnline}
-                    onClick={() => setIsSaleOpen(true)}
-                    title={!isOnline ? "Unavailable while offline" : "Record a full or partial sale (tax lots)"}
-                    className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-amber-500/40 text-slate-200 text-sm font-medium transition disabled:opacity-50"
-                  >
-                    <Receipt className="h-4 w-4 text-amber-400" />
-                    Record Sale
-                  </button>
-                </>
-              )}
+              <ItemMoreActionsMenu
+                isOnline={isOnline}
+                isDuplicating={duplicateMut.isPending}
+                showSaleAndQuotes={item.status !== "SOLD" && item.status !== "WISHLIST"}
+                onDuplicate={() => duplicateMut.mutate()}
+                onOpenQuotes={() => setIsQuotesOpen(true)}
+                onOpenSale={() => setIsSaleOpen(true)}
+              />
               <button
                 type="button"
                 onClick={() => setConfirmDeleteItem(true)}
@@ -752,168 +717,133 @@ function ItemDetailContent({
         onRetry={canEdit ? () => appraiseMut.mutate() : undefined}
       />
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Photo Gallery */}
-        <div className="space-y-3">
-          <div
-            className={`w-full ${getItemPhotoAspectClass(
-              item
-            )} rounded-2xl bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 border border-slate-800 shadow-xl overflow-hidden flex items-center justify-center relative group/photo`}
-          >
-            {displayUrl ? (
-              <button
-                type="button"
-                onClick={() => {
-                  const photoIdx = item.photos.findIndex((p) => p.url === displayUrl);
-                  setLightboxIndex(photoIdx >= 0 ? photoIdx : 0);
-                  setLightboxZoom(1);
-                  setIsLightboxOpen(true);
-                }}
-                className="h-full w-full flex items-center justify-center relative cursor-zoom-in focus:outline-none focus:ring-2 focus:ring-amber-500/50 rounded-2xl"
-                title="Click to view full screen"
-                aria-label="Open high-resolution photo in full screen lightbox"
-              >
-                <SignedImage
-                  src={displayUrl}
-                  variants={activePhoto?.variants}
-                  placeholder={activePhoto?.placeholder}
-                  sizes="(min-width:1024px) 50vw, 100vw"
-                  displayWidth={640}
-                  loading="eager"
-                  cacheKey={`item:${item.id}:${activePhoto?.id || "primary"}`}
-                  onRefreshUrl={() => void refetch()}
-                  alt={item.title}
-                  className="h-full w-full object-contain p-3.5 transition-transform duration-200 group-hover/photo:scale-[1.02]"
-                />
-                <div className="absolute bottom-3 left-3 bg-slate-950/80 backdrop-blur border border-slate-800 text-slate-300 text-xs px-2.5 py-1 rounded-lg opacity-0 group-hover/photo:opacity-100 transition flex items-center gap-1.5 pointer-events-none">
-                  <Maximize2 className="h-3.5 w-3.5 text-amber-400" />
-                  <span>Expand</span>
-                </div>
-              </button>
-            ) : (
-              <span className="text-sm text-slate-500">No photos attached</span>
-            )}
-            {canEdit && displayUrl && isOnline && activePhoto && (
-                <div className="absolute top-3 right-3 flex items-center gap-1.5 z-10">
-                  <button
-                    type="button"
-                    disabled={isRotating}
-                    title="Rotate 90° clockwise"
-                    onClick={async (e) => {
-                      e.stopPropagation();
-                      setIsRotating(true);
-                      try {
-                        const updated = await api.rotatePhoto(item.id, activePhoto.id, 90);
-                        setActivePhotoId(updated.id);
-                        toast.success("Photo rotated.");
-                        qc.invalidateQueries({ queryKey: ["item", activeWorkspaceId, id] });
-                        qc.invalidateQueries({ queryKey: ["items"] });
-                      } catch (err) {
-                        toast.error(err instanceof Error ? err.message : "Failed to rotate photo.");
-                      } finally {
-                        setIsRotating(false);
-                      }
-                    }}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-slate-950/85 hover:bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-xs text-slate-200 transition disabled:opacity-50"
-                  >
-                    <RotateCw className={`h-3.5 w-3.5 ${isRotating ? "animate-spin" : ""}`} />
-                    Rotate 90°
-                  </button>
-                </div>
-              )}
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            {item.photos.map((p) => (
-              <div key={p.id} className="relative group">
-                <button
-                  type="button"
-                  onClick={() => setActivePhotoId(p.id)}
-                  className={`h-16 w-16 rounded-xl overflow-hidden border relative ${
-                    activePhoto?.id === p.id ? "border-amber-400" : "border-slate-800"
-                  }`}
-                >
-                  <SignedImage
-                    src={p.thumbnail_url || p.url}
-                    variants={p.variants}
-                    placeholder={p.placeholder}
-                    sizes="64px"
-                    displayWidth={64}
-                    width={64}
-                    height={64}
-                    cacheKey={`thumb:${item.id}:${p.id}`}
-                    onRefreshUrl={() => void refetch()}
-                    alt={p.label}
-                    className="h-full w-full object-cover"
-                  />
-                  <span className="absolute inset-x-0 bottom-0 bg-slate-950/80 text-[9px] text-slate-200 px-1 py-0.5 text-center truncate">
-                    {PHOTO_LABEL_SHORT[p.label] || p.label}
-                  </span>
-                </button>
-                {canEdit && (
-                  <>
-                    <button
-                      type="button"
-                      title="Set as primary"
-                      onClick={async () => {
-                        try {
-                          await api.setPrimaryPhoto(item.id, p.id);
-                          toast.success("Primary photo updated.");
-                          qc.invalidateQueries({ queryKey: ["item", id] });
-                        } catch (err) {
-                          toast.error(err instanceof Error ? err.message : "Failed to set primary photo.");
-                        }
-                      }}
-                      className={`absolute -top-1 -right-1 p-1 rounded-full bg-slate-950 border border-slate-700 ${
-                        p.is_primary ? "text-amber-400" : "text-slate-500 opacity-0 group-hover:opacity-100"
-                      }`}
-                    >
-                      <Star className="h-3 w-3 fill-current" />
-                    </button>
-                    <button
-                      type="button"
-                      title="Delete photo"
-                      aria-label={`Delete photo ${p.label}`}
-                      onClick={() => setPendingDeletePhoto(p)}
-                      className="absolute -top-1 -left-1 p-1 rounded-full bg-slate-950 border border-slate-700 text-slate-400 hover:text-rose-400 opacity-0 group-hover:opacity-100 focus:opacity-100 transition"
-                    >
-                      <Trash2 className="h-3 w-3" />
-                    </button>
-                  </>
-                )}
-              </div>
-            ))}
-            {canEdit && (
-              <>
-                <label className="h-16 w-16 rounded-xl border border-dashed border-amber-500/60 hover:border-amber-400 bg-amber-500/10 flex flex-col items-center justify-center text-amber-300 cursor-pointer text-[10px] focus-within:ring-2 focus-within:ring-amber-400">
-                  <Camera className="h-4 w-4 mb-0.5" />
-                  Camera
-                  <input type="file" accept={SUPPORTED_IMAGE_ACCEPT} capture="environment" className="sr-only" onChange={handleAddPhoto} />
-                </label>
-                <label className="h-16 w-16 rounded-xl border border-dashed border-slate-700 hover:border-amber-500/50 flex flex-col items-center justify-center text-slate-400 cursor-pointer text-[10px] focus-within:ring-2 focus-within:ring-amber-400">
-                  <Upload className="h-4 w-4 mb-0.5" />
-                  Upload
-                  <input type="file" accept={SUPPORTED_IMAGE_ACCEPT} className="sr-only" onChange={handleAddPhoto} />
-                </label>
-                <select
-                  aria-label="Upload photo label"
-                  value={uploadLabel}
-                  onChange={(e) => setUploadLabel(e.target.value)}
-                  className="h-9 px-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-300"
-                >
-                  <option value="AUTO">Label: Auto</option>
-                  <option value="OBVERSE">Front Coin</option>
-                  <option value="REVERSE">Back Coin</option>
-                  <option value="SLAB_FRONT">Full Slab Front</option>
-                  <option value="SLAB_BACK">Full Slab Back</option>
-                  <option value="SLAB_LABEL">Slab Label</option>
-                  <option value="ASSAY">Assay / CoA</option>
-                  <option value="RECEIPT">Receipt</option>
-                  <option value="OTHER">Other</option>
-                </select>
-              </>
-            )}
-          </div>
+      {/* Section Tabs */}
+      <div
+        role="tablist"
+        aria-label="Item detail sections"
+        className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-slate-800 bg-slate-900/70 p-1.5"
+      >
+        {(
+          [
+            { id: "overview", label: "Overview & Valuation" },
+            { id: "photos", label: `Photos (${item.photos.length})` },
+            { id: "specs", label: "Specs & Grading" },
+            { id: "history", label: "History & Verification" },
+          ] as const
+        ).map((tab) => {
+          const selected = activeTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={selected}
+              onClick={() => setActiveTab(tab.id)}
+              className={`flex-1 sm:flex-none px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition min-h-[38px] ${
+                selected
+                  ? "bg-amber-500 text-slate-950 font-semibold shadow-sm"
+                  : "text-slate-300 hover:bg-slate-800/70 hover:text-white"
+              }`}
+            >
+              {tab.label}
+            </button>
+          );
+        })}
+      </div>
+
+      {activeTab === "photos" && (
+        <div role="tabpanel" aria-label="Photos">
+          <ItemPhotosPanel
+            item={item}
+            activePhoto={activePhoto}
+            displayUrl={displayUrl}
+            aspectClass={getItemPhotoAspectClass(item)}
+            canEdit={canEdit}
+            isOnline={isOnline}
+            isRotating={isRotating}
+            uploadLabel={uploadLabel}
+            onSelectPhoto={setActivePhotoId}
+            onOpenLightbox={(idx) => {
+              setLightboxIndex(idx);
+              setLightboxZoom(1);
+              setIsLightboxOpen(true);
+            }}
+            onRotatePhoto={async (photoId) => {
+              setIsRotating(true);
+              try {
+                const updated = await api.rotatePhoto(item.id, photoId, 90);
+                setActivePhotoId(updated.id);
+                toast.success("Photo rotated.");
+                qc.invalidateQueries({ queryKey: ["item", activeWorkspaceId, id] });
+                qc.invalidateQueries({ queryKey: ["items"] });
+              } catch (err) {
+                toast.error(err instanceof Error ? err.message : "Failed to rotate photo.");
+              } finally {
+                setIsRotating(false);
+              }
+            }}
+            onSetPrimaryPhoto={async (photoId) => {
+              try {
+                await api.setPrimaryPhoto(item.id, photoId);
+                toast.success("Primary photo updated.");
+                qc.invalidateQueries({ queryKey: ["item", id] });
+              } catch (err) {
+                toast.error(err instanceof Error ? err.message : "Failed to set primary photo.");
+              }
+            }}
+            onRequestDeletePhoto={setPendingDeletePhoto}
+            onAddPhoto={handleAddPhoto}
+            onUploadLabelChange={setUploadLabel}
+            onRefreshUrl={() => void refetch()}
+          />
         </div>
+      )}
+
+      {activeTab === "overview" && (
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <ItemPhotosPanel
+          item={item}
+          activePhoto={activePhoto}
+          displayUrl={displayUrl}
+          aspectClass={getItemPhotoAspectClass(item)}
+          canEdit={canEdit}
+          isOnline={isOnline}
+          isRotating={isRotating}
+          uploadLabel={uploadLabel}
+          onSelectPhoto={setActivePhotoId}
+          onOpenLightbox={(idx) => {
+            setLightboxIndex(idx);
+            setLightboxZoom(1);
+            setIsLightboxOpen(true);
+          }}
+          onRotatePhoto={async (photoId) => {
+            setIsRotating(true);
+            try {
+              const updated = await api.rotatePhoto(item.id, photoId, 90);
+              setActivePhotoId(updated.id);
+              toast.success("Photo rotated.");
+              qc.invalidateQueries({ queryKey: ["item", activeWorkspaceId, id] });
+              qc.invalidateQueries({ queryKey: ["items"] });
+            } catch (err) {
+              toast.error(err instanceof Error ? err.message : "Failed to rotate photo.");
+            } finally {
+              setIsRotating(false);
+            }
+          }}
+          onSetPrimaryPhoto={async (photoId) => {
+            try {
+              await api.setPrimaryPhoto(item.id, photoId);
+              toast.success("Primary photo updated.");
+              qc.invalidateQueries({ queryKey: ["item", id] });
+            } catch (err) {
+              toast.error(err instanceof Error ? err.message : "Failed to set primary photo.");
+            }
+          }}
+          onRequestDeletePhoto={setPendingDeletePhoto}
+          onAddPhoto={handleAddPhoto}
+          onUploadLabelChange={setUploadLabel}
+          onRefreshUrl={() => void refetch()}
+        />
 
         {/* Valuation & Specs */}
         <div className="space-y-4">
@@ -1857,79 +1787,45 @@ function ItemDetailContent({
           )}
         </div>
       </div>
+      )}
 
-      {/* Collector Intelligence: Why It's Valued Here, Collectibility & Numismatic Specs */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="space-y-6">
-          <ValuationBreakdownCard
-            key={`val-${item.id}`}
+      {/* Collector Intelligence: Overview Valuation OR Specs & Grading Tab */}
+      {activeTab === "overview" && (
+        <ItemSpecsPanel
+          item={item}
+          latestHistory={effectiveValuations[0] || null}
+          canEdit={canEdit}
+          isSaving={updateMut.isPending}
+          reappraising={appraiseMut.isPending || isJobPolling}
+          mode="valuation"
+          onReappraise={() => appraiseMut.mutate()}
+          onUpdateItem={(patch) => updateMut.mutateAsync(patch)}
+        />
+      )}
+
+      {activeTab === "specs" && (
+        <div role="tabpanel" aria-label="Specs and Grading">
+          <ItemSpecsPanel
             item={item}
             latestHistory={effectiveValuations[0] || null}
-            onReappraise={canEdit ? () => appraiseMut.mutate() : undefined}
-            reappraising={appraiseMut.isPending || isJobPolling}
-          />
-          <CollectibilityThesisCard key={`thesis-${item.id}`} item={item} />
-          <EstimatedGradeCard
-            key={`grade-${item.id}`}
-            item={item}
+            canEdit={canEdit}
             isSaving={updateMut.isPending}
-            onSaveGrade={
-              canEdit
-                ? async (estimated_grade) => {
-                    await updateMut.mutateAsync({ estimated_grade });
-                  }
-                : undefined
-            }
+            reappraising={appraiseMut.isPending || isJobPolling}
+            mode="specs"
+            onReappraise={() => appraiseMut.mutate()}
+            onUpdateItem={(patch) => updateMut.mutateAsync(patch)}
           />
         </div>
-        {isCardItem(item) ? (
-          <CardSpecsCard
-            key={`card-specs-${item.id}`}
-            item={item}
-            isSaving={updateMut.isPending}
-            onSaveSpecs={
-              canEdit
-                ? async (patch) => {
-                    await updateMut.mutateAsync(patch);
-                  }
-                : undefined
-            }
-          />
-        ) : isBanknoteItem(item) ? (
-          <BanknoteSpecsCard
-            key={`banknote-specs-${item.id}`}
-            item={item}
-            isSaving={updateMut.isPending}
-            onSaveSpecs={
-              canEdit
-                ? async (patch) => {
-                    await updateMut.mutateAsync(patch);
-                  }
-                : undefined
-            }
-          />
-        ) : (
-          <NumismaticSpecsCard
-            key={`numismatic-specs-${item.id}`}
-            item={item}
-            isSaving={updateMut.isPending}
-            onSaveSpecs={
-              canEdit
-                ? async (patch) => {
-                    await updateMut.mutateAsync(patch);
-                  }
-                : undefined
-            }
-          />
-        )}
-      </div>
+      )}
 
-      <section className="mt-2" aria-label="Verification Lab">
-        <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-400 mb-2">
-          Verification
-        </h2>
-        <VerificationLabPanel itemId={item.id} physicallyVerified={item.physically_verified} />
-      </section>
+      {activeTab === "history" && (
+        <section role="tabpanel" aria-label="Verification Lab" className="mt-2">
+          <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-400 mb-2">
+            Verification
+          </h2>
+          <VerificationLabPanel itemId={item.id} physicallyVerified={item.physically_verified} />
+        </section>
+      )}
 
       <ConfirmDialog
         open={confirmDeleteItem}

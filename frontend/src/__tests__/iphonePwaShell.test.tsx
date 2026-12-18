@@ -192,23 +192,21 @@ describe("iPhone PWA Shell & Theme Parity", () => {
       </QueryClientProvider>
     );
 
-    const mobileSearch = screen.getByRole("textbox", { name: "Search collection items (mobile)" });
-    fireEvent.change(mobileSearch, { target: { value: "Morgan" } });
-    expect(mobileSearch).toHaveValue("Morgan");
+    const searchInput = screen.getByRole("textbox", { name: "Search collection items" });
+    fireEvent.change(searchInput, { target: { value: "Morgan" } });
+    expect(searchInput).toHaveValue("Morgan");
 
-    const toggleBtn = screen.getByRole("button", { name: "Show filters and actions" });
-    expect(toggleBtn).toHaveAttribute("aria-expanded", "false");
-    expect(document.getElementById("vault-controls-panel")).toHaveClass("hidden");
-
-    fireEvent.click(toggleBtn);
-    expect(screen.getByRole("button", { name: "Hide filters and actions" })).toHaveAttribute("aria-expanded", "true");
-    expect(document.getElementById("vault-controls-panel")).not.toHaveClass("hidden");
+    const filtersBtn = screen.getByRole("button", { name: "Filters" });
+    fireEvent.click(filtersBtn);
+    expect(screen.getByRole("dialog", { name: "Filter Collection" })).toBeInTheDocument();
 
     fireEvent.change(screen.getByLabelText("Filter by metal"), { target: { value: "SILVER" } });
-    expect(screen.getByRole("button", { name: "Hide filters and actions" })).toHaveTextContent("1");
+    expect(filtersBtn).toHaveTextContent("1");
+    fireEvent.click(screen.getByRole("button", { name: "Done" }));
+    expect(screen.queryByRole("dialog", { name: "Filter Collection" })).not.toBeInTheDocument();
   });
 
-  it("toggles desktop advanced filters and clears active filters on Vault", async () => {
+  it("opens Filter Collection modal and clears active filters on Vault", async () => {
     vi.spyOn(api, "getItems").mockResolvedValue([]);
     vi.spyOn(api, "getContainers").mockResolvedValue([]);
 
@@ -222,18 +220,15 @@ describe("iPhone PWA Shell & Theme Parity", () => {
     );
 
     const filtersBtn = screen.getByRole("button", { name: "Filters" });
-    expect(filtersBtn).toHaveAttribute("aria-expanded", "false");
-    expect(document.getElementById("vault-advanced-filters")).toHaveClass("md:hidden");
-
     fireEvent.click(filtersBtn);
-    expect(filtersBtn).toHaveAttribute("aria-expanded", "true");
-    expect(document.getElementById("vault-advanced-filters")).not.toHaveClass("md:hidden");
+    expect(screen.getByRole("dialog", { name: "Filter Collection" })).toBeInTheDocument();
 
     fireEvent.change(screen.getByLabelText("Filter by metal"), { target: { value: "SILVER" } });
     expect(filtersBtn).toHaveTextContent("1");
 
-    fireEvent.click(screen.getByRole("button", { name: "Clear all filters" }));
+    fireEvent.click(screen.getByRole("button", { name: "Clear Filters" }));
     expect((screen.getByLabelText("Filter by metal") as HTMLSelectElement).value).toBe("");
+    fireEvent.click(screen.getByRole("button", { name: "Done" }));
   });
 
   it("shows Install App (PWA) in MobileMoreSheet and opens install guide modal when beforeinstallprompt is unavailable", async () => {

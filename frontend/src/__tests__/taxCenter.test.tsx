@@ -538,7 +538,8 @@ describe("Item Detail \"Record Sale\" entry point", () => {
 
   it("opens and closes the sale modal for editors on held items", async () => {
     renderDetail(baseItem);
-    fireEvent.click(await screen.findByRole("button", { name: /Record Sale/ }));
+    fireEvent.click(await screen.findByRole("button", { name: "More actions" }));
+    fireEvent.click(await screen.findByRole("menuitem", { name: /Record Sale/ }));
     expect(await screen.findByRole("heading", { name: "Record Sale / Partial Disposition" })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Close" }));
     await waitFor(() => expect(screen.queryByRole("heading", { name: "Record Sale / Partial Disposition" })).toBeNull());

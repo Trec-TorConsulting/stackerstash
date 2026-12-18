@@ -207,6 +207,7 @@ describe("Layout header toggle masks views and persists across navigation", () =
     expect(screen.getAllByRole("button", { name: /Privacy Blur on/i }).length).toBeGreaterThan(0);
 
     // Route navigation keeps the blur active.
+    fireEvent.click(screen.getByRole("button", { name: "Tools" }));
     fireEvent.click(screen.getAllByRole("link", { name: /Containers/i })[0]);
     expect(await screen.findByText("Liberty Safe")).toBeInTheDocument();
     expect(screen.queryByText(/Behind the closet/)).toBeNull();

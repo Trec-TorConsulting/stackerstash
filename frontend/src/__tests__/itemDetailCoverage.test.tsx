@@ -344,7 +344,8 @@ describe("ItemDetailPage full coverage", () => {
     vi.spyOn(apiModule.api, "duplicateItem")
       .mockRejectedValueOnce(new Error("Dup err"))
       .mockResolvedValueOnce({ ...BASE_COIN, id: "cloned-1", title: "1999 Charizard Copy" });
-    fireEvent.click(screen.getByRole("button", { name: /Duplicate Item/i }));
+    fireEvent.click(screen.getByRole("button", { name: "More actions" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: /Duplicate Item/i }));
     expect(await screen.findByText("Dup err")).toBeInTheDocument();
 
     // Delete item cancel, error, success
@@ -488,9 +489,11 @@ describe("ItemDetailPage full coverage", () => {
     fireEvent.click(screen.getAllByRole("button", { name: "Cancel" })[0]);
 
     // Inline CardSpecsCard save callback + Cancel in edit form + Reset to Auto-Sort
+    fireEvent.click(screen.getByRole("tab", { name: /Specs & Grading/i }));
     fireEvent.click(screen.getByRole("button", { name: /Edit Specs/i }));
     fireEvent.click(screen.getByRole("button", { name: /Save Specs/i }));
     await waitFor(() => expect(apiModule.api.updateItem).toHaveBeenCalledTimes(2));
+    fireEvent.click(screen.getByRole("tab", { name: /Overview & Valuation/i }));
 
     fireEvent.click(screen.getByRole("button", { name: /Edit Details/i }));
     fireEvent.click(screen.getByRole("button", { name: "Reset to Auto-Sort" }));
@@ -498,7 +501,8 @@ describe("ItemDetailPage full coverage", () => {
     await waitFor(() => expect(apiModule.api.updateItem).toHaveBeenCalledTimes(3));
 
     // Duplicate succeeds -> navigates
-    fireEvent.click(screen.getByRole("button", { name: /Duplicate Item/i }));
+    fireEvent.click(screen.getByRole("button", { name: "More actions" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: /Duplicate Item/i }));
     unmount();
 
     // 2. Raw Coin item: EstimatedGradeCard save & NumismaticSpecsCard save
@@ -517,6 +521,8 @@ describe("ItemDetailPage full coverage", () => {
     };
     vi.spyOn(apiModule.api, "getItem").mockResolvedValue(rawCoin);
     const rawView = renderPage("/items/item-raw-coin");
+    expect(await screen.findByText(/1999 Charizard Holo/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("tab", { name: /Specs & Grading/i }));
     expect(await screen.findByText("Numismatic Specifications")).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: /Override/i }));
@@ -539,6 +545,8 @@ describe("ItemDetailPage full coverage", () => {
       photos: [],
     });
     renderPage("/items/item-stale-photo");
+    expect(await screen.findByText(/1999 Charizard Holo/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("tab", { name: /Specs & Grading/i }));
     expect(await screen.findByText("Numismatic Specifications")).toBeInTheDocument();
   });
 

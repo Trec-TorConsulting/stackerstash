@@ -62,7 +62,7 @@ interface LayoutProps {
 const SIDEBAR_COLLAPSED_KEY = "stackers.sidebar.collapsed";
 
 /** Secondary groups start closed so the sidebar opens on daily work, not every tool. */
-const DEFAULT_COLLAPSED_SECTIONS = ["sets", "market", "grading", "estate"];
+const DEFAULT_COLLAPSED_SECTIONS = ["tools"];
 
 /** Primary 4 mobile route tabs matching the iOS app (plus the More sheet button as the 5th slot). */
 const MOBILE_PRIMARY_PATHS = ["/collection", "/scan", "/alerts", "/", "/settings"] as const;
@@ -113,44 +113,26 @@ interface NavSection {
 
 const NAV_SECTIONS: NavSection[] = [
   {
-    id: "collection",
-    label: "Collection",
+    id: "core",
+    label: "Core",
     items: [
       { to: "/", label: "Dashboard", icon: LayoutDashboard },
       { to: "/collection", label: "Vault", icon: Coins },
       { to: "/scan", label: "Scan / Add", icon: Camera, requiresEdit: true },
-      { to: "/containers", label: "Containers", icon: FolderTree },
+      { to: "/alerts", label: "Alerts", icon: Bell },
     ],
   },
   {
-    id: "sets",
-    label: "Sets",
+    id: "tools",
+    label: "Tools",
     items: [
+      { to: "/containers", label: "Containers", icon: FolderTree },
       { to: "/albums", label: "Albums", icon: BookOpen },
       { to: "/wantlist", label: "Want-List", icon: Heart },
-    ],
-  },
-  {
-    id: "market",
-    label: "Market",
-    items: [
-      { to: "/alerts", label: "Alerts", icon: Bell },
       { to: "/deals", label: "Deal Finder", icon: TrendingDown },
-    ],
-  },
-  {
-    id: "grading",
-    label: "Grading",
-    items: [
       { to: "/submissions", label: "Submissions", icon: ClipboardList },
       { to: "/group-grading", label: "Group Grading", icon: Users },
       { to: "/verification", label: "Verify Lab", icon: Mic },
-    ],
-  },
-  {
-    id: "estate",
-    label: "Tax & Estate",
-    items: [
       { to: "/reports", label: "Reports", icon: PieChart },
       { to: "/tax", label: "Tax Center", icon: Receipt },
       { to: "/insurance", label: "Insurance", icon: Shield },
