@@ -15,6 +15,7 @@ import {
   Heart,
   KeyRound,
   LayoutDashboard,
+  LayoutGrid,
   LogOut,
   MessageSquarePlus,
   Mic,
@@ -43,6 +44,7 @@ import { WorkspaceProvider } from "../lib/workspaceContext";
 import { BrandLogo } from "./BrandLogo";
 import { CommandPalette } from "./CommandPalette";
 import { FeedbackDialog } from "./FeedbackDialog";
+import { OfflineBanner } from "./OfflineBanner";
 import { SiteFooter } from "./SiteFooter";
 import { useToast } from "./ToastProvider";
 import { VaultSwitcher } from "./VaultSwitcher";
@@ -59,8 +61,37 @@ const SIDEBAR_COLLAPSED_KEY = "stackers.sidebar.collapsed";
 /** Secondary groups start closed so the sidebar opens on daily work, not every tool. */
 const DEFAULT_COLLAPSED_SECTIONS = ["sets", "market", "grading", "estate"];
 
-/** Bottom bar stays on the five everyday destinations. Alerts fills the fifth slot for view-only vaults. */
-const MOBILE_NAV_ORDER = ["/", "/collection", "/scan", "/containers", "/settings", "/alerts"];
+/** Primary 4 mobile route tabs matching the iOS app (plus the More sheet button as the 5th slot). */
+const MOBILE_PRIMARY_PATHS = ["/collection", "/scan", "/alerts", "/", "/settings"] as const;
+
+const ROUTE_TITLES: Array<{ match: (path: string) => boolean; title: string }> = [
+  { match: (p) => p === "/", title: "Portfolio" },
+  { match: (p) => p === "/collection", title: "My Vault" },
+  { match: (p) => p.startsWith("/items/"), title: "Collectible" },
+  { match: (p) => p === "/scan", title: "Scan & Add" },
+  { match: (p) => p === "/containers" || p.startsWith("/container/"), title: "Containers" },
+  { match: (p) => p === "/albums", title: "Albums" },
+  { match: (p) => p === "/wantlist", title: "Want-List" },
+  { match: (p) => p === "/alerts", title: "Alerts" },
+  { match: (p) => p === "/deals", title: "Deal Finder" },
+  { match: (p) => p === "/submissions", title: "Submissions" },
+  { match: (p) => p === "/group-grading", title: "Group Grading" },
+  { match: (p) => p === "/verification", title: "Verify Lab" },
+  { match: (p) => p === "/reports", title: "Reports" },
+  { match: (p) => p === "/tax", title: "Tax Center" },
+  { match: (p) => p === "/insurance", title: "Insurance" },
+  { match: (p) => p === "/emergency", title: "Emergency" },
+  { match: (p) => p === "/dealer", title: "Dealer Desk" },
+  { match: (p) => p === "/pos", title: "POS" },
+  { match: (p) => p === "/settings", title: "Settings" },
+  { match: (p) => p === "/docs", title: "Help" },
+  { match: (p) => p === "/admin", title: "Admin" },
+];
+
+function getMobilePageTitle(pathname: string): string {
+  const hit = ROUTE_TITLES.find((r) => r.match(pathname));
+  return hit ? hit.title : "Stacker Stash";
+}
 
 interface NavItem {
   to: string;
@@ -345,7 +376,13 @@ function AccountFooter({ user, onLogout }: { user: AuthUser; onLogout: () => voi
   );
 }
 
-function PrivacyBlurToggle({ className = "" }: { className?: string }) {
+function PrivacyBlurToggle({
+  className = "",
+  compact = false,
+}: {
+  className?: string;
+  compact?: boolean;
+}) {
   const { enabled, toggle } = usePrivacyBlur();
   const Icon = enabled ? EyeOff : Eye;
   return (
@@ -355,15 +392,186 @@ function PrivacyBlurToggle({ className = "" }: { className?: string }) {
       aria-pressed={enabled}
       aria-label={enabled ? "Privacy Blur on — show values" : "Privacy Blur off — hide values"}
       title={`Privacy Blur (Alt+Shift+P): ${enabled ? "values hidden" : "tap to hide totals & locations"}`}
-      className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
+      className={`inline-flex items-center justify-center gap-1.5 rounded-xl border text-xs font-semibold transition cursor-pointer ${
+        compact ? "h-10 w-10 p-0" : "px-2.5 py-1.5"
+      } ${
         enabled
           ? "border-amber-500/50 bg-amber-500/15 text-amber-300"
           : "border-slate-700 text-slate-400 hover:text-slate-100 hover:bg-slate-800/60"
       } ${className}`}
     >
-      <Icon className="h-4 w-4" aria-hidden="true" />
-      <span>{enabled ? "Privacy on" : "Privacy"}</span>
+      <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+      {!compact && <span>{enabled ? "Privacy on" : "Privacy"}</span>}
     </button>
+  );
+}
+
+interface MobileMoreSheetProps {
+  open: boolean;
+  onClose: () => void;
+  sections: NavSection[];
+  pathname: string;
+  user: AuthUser;
+  onLogout: () => void;
+  onOpenFeedback: () => void;
+  onOpenSearch: () => void;
+}
+
+function MobileMoreSheet({
+  open,
+  onClose,
+  sections,
+  pathname,
+  user,
+  onLogout,
+  onOpenFeedback,
+  onOpenSearch,
+}: MobileMoreSheetProps) {
+  useEffect(() => {
+    if (!open) return;
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        onClose();
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open, onClose]);
+
+  if (!open) return null;
+
+  const secondarySections = sections
+    .map((section) => ({
+      ...section,
+      items: section.items.filter(
+        (item) =>
+          item.to !== "/" &&
+          item.to !== "/collection" &&
+          item.to !== "/scan" &&
+          item.to !== "/settings"
+      ),
+    }))
+    .filter((section) => section.items.length > 0);
+
+  const name = user.display_name?.trim() || user.email;
+
+  return (
+    <div
+      id="mobile-more-sheet"
+      role="dialog"
+      aria-modal="true"
+      aria-label="More tools and account"
+      className="no-print md:hidden fixed inset-0 z-50 flex flex-col justify-end bg-slate-950/75 backdrop-blur-sm"
+      onClick={onClose}
+    >
+      <div
+        className="w-full max-h-[85dvh] rounded-t-3xl border-t border-slate-800 bg-slate-900 shadow-2xl flex flex-col overflow-hidden pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] pl-[env(safe-area-inset-left,0px)] pr-[env(safe-area-inset-right,0px)]"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="mx-auto mt-2.5 h-1 w-10 rounded-full bg-slate-700" aria-hidden="true" />
+        <div className="flex items-center justify-between px-5 py-3 border-b border-slate-800/80">
+          <div>
+            <h2 className="text-base font-bold text-slate-100">More</h2>
+            <p className="text-xs text-slate-400 truncate max-w-[240px]">{user.workspace.name}</p>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close More menu"
+            className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-800/80 text-slate-300 hover:text-slate-100 transition"
+          >
+            <X className="h-5 w-5" aria-hidden="true" />
+          </button>
+        </div>
+
+        <div className="flex-1 overflow-y-auto px-4 py-4 space-y-5">
+          {secondarySections.map((section) => (
+            <div key={section.id} className="space-y-2">
+              <div className="px-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                {section.label}
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                {section.items.map((item) => {
+                  const Icon = item.icon;
+                  const active = isNavItemActive(pathname, item.to);
+                  return (
+                    <NavLink
+                      key={item.to}
+                      to={item.to}
+                      onClick={onClose}
+                      className={`flex items-center gap-2.5 rounded-2xl border px-3 py-3 text-sm font-medium transition active:scale-[0.98] ${
+                        active
+                          ? "border-amber-500/40 bg-amber-500/15 text-amber-200"
+                          : "border-slate-800 bg-slate-950/60 text-slate-200 hover:border-slate-700"
+                      }`}
+                    >
+                      <Icon
+                        className={`h-4 w-4 shrink-0 ${active ? "text-amber-300" : "text-slate-400"}`}
+                        aria-hidden="true"
+                      />
+                      <span className="truncate">{item.label}</span>
+                    </NavLink>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+
+          <div className="grid grid-cols-2 gap-2 pt-1">
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                onOpenSearch();
+              }}
+              className="flex items-center justify-center gap-2 rounded-2xl border border-slate-800 bg-slate-950/60 px-3 py-3 text-xs font-semibold text-slate-200 hover:border-slate-700 transition"
+            >
+              <Search className="h-4 w-4 text-slate-400" aria-hidden="true" />
+              Quick Search
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                onOpenFeedback();
+              }}
+              className="flex items-center justify-center gap-2 rounded-2xl border border-slate-800 bg-slate-950/60 px-3 py-3 text-xs font-semibold text-slate-200 hover:border-slate-700 transition"
+            >
+              <MessageSquarePlus className="h-4 w-4 text-slate-400" aria-hidden="true" />
+              Send Feedback
+            </button>
+          </div>
+
+          <div className="rounded-2xl border border-slate-800 bg-slate-950/60 p-3 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div
+                aria-hidden="true"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-800 text-xs font-semibold text-slate-200"
+              >
+                {userInitials(user)}
+              </div>
+              <div className="min-w-0">
+                <div className="truncate text-sm font-medium text-slate-100">{name}</div>
+                {user.display_name?.trim() && (
+                  <div className="truncate text-[11px] text-slate-400">{user.email}</div>
+                )}
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                onLogout();
+              }}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs font-semibold text-rose-300 hover:bg-rose-500/20 transition shrink-0"
+            >
+              <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+              Sign out
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -378,8 +586,10 @@ export function Layout(props: LayoutProps) {
 function LayoutShell({ user, onLogout, onSwitchWorkspace }: LayoutProps) {
   const qc = useQueryClient();
   const toast = useToast();
+  const location = useLocation();
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const activeRole = getWorkspaceRole(user.workspace);
   const sections = useVisibleSections(user);
   const visibleItems = sections.flatMap((section) => section.items);
@@ -396,6 +606,10 @@ function LayoutShell({ user, onLogout, onSwitchWorkspace }: LayoutProps) {
   );
 
   useEffect(() => {
+    setMoreOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
@@ -405,10 +619,25 @@ function LayoutShell({ user, onLogout, onSwitchWorkspace }: LayoutProps) {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
-  const mobileItems = MOBILE_NAV_ORDER.flatMap((path) => {
+
+  const canEdit = canEditWorkspace(user.workspace);
+  const mobileTabPaths = canEdit
+    ? ["/collection", "/scan", "/", "/settings"]
+    : ["/collection", "/alerts", "/", "/settings"];
+  const mobileTabs = mobileTabPaths.flatMap((path) => {
     const item = visibleItems.find((candidate) => candidate.to === path);
-    return item ? [item] : [];
-  }).slice(0, 5);
+    if (!item) return [];
+    return [
+      {
+        ...item,
+        label: item.to === "/" ? "Portfolio" : item.to === "/scan" ? "Scan" : item.label,
+      },
+    ];
+  });
+  const isSecondaryRoute =
+    !MOBILE_PRIMARY_PATHS.some((p) => isNavItemActive(location.pathname, p)) &&
+    !location.pathname.startsWith("/items/");
+  const mobileTitle = getMobilePageTitle(location.pathname);
 
   const pendingInvitesQuery = useQuery({
     queryKey: ["pendingInvites", user.id],
@@ -499,30 +728,30 @@ function LayoutShell({ user, onLogout, onSwitchWorkspace }: LayoutProps) {
       </aside>
 
       {/* Mobile Top Bar */}
-      <header className="no-print md:hidden flex items-center justify-between gap-2 px-4 py-3 pt-[calc(0.75rem+env(safe-area-inset-top,0px))] border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-30">
-        <BrandLogo size="sm" />
-        <div className="flex items-center gap-2">
+      <header className="no-print md:hidden pwa-no-callout flex items-center justify-between gap-2 px-4 py-2.5 pt-[calc(0.625rem+env(safe-area-inset-top,0px))] pl-[max(1rem,env(safe-area-inset-left,0px))] pr-[max(1rem,env(safe-area-inset-right,0px))] border-b border-slate-800/90 bg-slate-900/90 backdrop-blur-xl sticky top-0 z-30">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <BrandLogo size="sm" showWordmark={false} />
+          <span className="truncate text-base font-bold tracking-tight text-slate-100">
+            {mobileTitle}
+          </span>
+        </div>
+        <div className="flex items-center gap-1.5 shrink-0">
+          <VaultSwitcher user={user} onSwitchWorkspace={onSwitchWorkspace} compact />
+          <PrivacyBlurToggle compact />
           <button
             type="button"
             onClick={() => setPaletteOpen(true)}
             aria-label="Search"
-            className="p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-amber-300"
+            className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-700 bg-slate-900/80 text-slate-300 hover:text-amber-300 transition"
           >
-            <Search className="h-4 w-4" />
-          </button>
-          <PrivacyBlurToggle />
-          <VaultSwitcher user={user} onSwitchWorkspace={onSwitchWorkspace} compact />
-          <button
-            onClick={onLogout}
-            className="text-xs text-slate-400 hover:text-rose-300 flex items-center gap-1 shrink-0"
-          >
-            <LogOut className="h-3.5 w-3.5" /> Sign out
+            <Search className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
       </header>
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0">
+        <OfflineBanner />
         <main className="flex-1 pb-10 md:pb-8 px-4 py-5 md:px-8 md:py-7 max-w-7xl w-full mx-auto">
           {pendingInvites.length > 0 && (
             <section
@@ -584,33 +813,75 @@ function LayoutShell({ user, onLogout, onSwitchWorkspace }: LayoutProps) {
             </div>
           </WorkspaceProvider>
         </main>
-        <div className="pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))] md:pb-0">
+        <div className="hidden md:block">
           <SiteFooter compact />
         </div>
+        <div className="md:hidden h-[calc(4.25rem+env(safe-area-inset-bottom,0px))]" aria-hidden="true" />
       </div>
 
-      {/* Mobile Bottom Nav (capped at <= 5 items) */}
+      {/* Mobile Bottom Nav (iOS-aligned 5-tab bar: Vault, Scan/Alerts, Portfolio, More, Settings) */}
       <nav
         aria-label="Mobile navigation"
-        className="no-print md:hidden fixed bottom-0 inset-x-0 bg-slate-900/95 backdrop-blur border-t border-slate-800 flex justify-around pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))] pl-[env(safe-area-inset-left,0px)] pr-[env(safe-area-inset-right,0px)] z-40 transform translate-z-0 will-change-transform"
+        className="no-print md:hidden pwa-no-callout fixed bottom-0 inset-x-0 bg-slate-900/95 backdrop-blur-xl border-t border-slate-800/90 grid grid-cols-5 pt-1.5 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))] pl-[env(safe-area-inset-left,0px)] pr-[env(safe-area-inset-right,0px)] z-40 transform translate-z-0 will-change-transform"
         style={{ WebkitTransform: "translateZ(0)" }}
       >
-        {mobileItems.map(({ to, label, icon: Icon }) => (
+        {mobileTabs.slice(0, 3).map(({ to, label, icon: Icon }) => (
           <NavLink
             key={to}
             to={to}
             end={to === "/"}
             className={({ isActive }) =>
-              `flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-[11px] font-medium ${
+              `flex flex-col items-center justify-center gap-0.5 min-h-[44px] px-1 py-1 rounded-xl text-[11px] font-medium transition active:scale-[0.96] ${
                 isActive ? "text-amber-400" : "text-slate-400"
               }`
             }
           >
-            <Icon className="h-5 w-5" />
-            <span>{label}</span>
+            <Icon className="h-5 w-5" aria-hidden="true" />
+            <span className="truncate max-w-full">{label}</span>
           </NavLink>
         ))}
+        <button
+          type="button"
+          onClick={() => setMoreOpen(true)}
+          aria-expanded={moreOpen}
+          aria-controls="mobile-more-sheet"
+          className={`flex flex-col items-center justify-center gap-0.5 min-h-[44px] px-1 py-1 rounded-xl text-[11px] font-medium transition active:scale-[0.96] cursor-pointer ${
+            moreOpen || isSecondaryRoute ? "text-amber-400" : "text-slate-400"
+          }`}
+        >
+          <LayoutGrid className="h-5 w-5" aria-hidden="true" />
+          <span>More</span>
+        </button>
+        {mobileTabs[3] && (() => {
+          const SettingsTab = mobileTabs[3];
+          const Icon = SettingsTab.icon;
+          return (
+            <NavLink
+              key={SettingsTab.to}
+              to={SettingsTab.to}
+              className={({ isActive }) =>
+                `flex flex-col items-center justify-center gap-0.5 min-h-[44px] px-1 py-1 rounded-xl text-[11px] font-medium transition active:scale-[0.96] ${
+                  isActive ? "text-amber-400" : "text-slate-400"
+                }`
+              }
+            >
+              <Icon className="h-5 w-5" aria-hidden="true" />
+              <span className="truncate max-w-full">{SettingsTab.label}</span>
+            </NavLink>
+          );
+        })()}
       </nav>
+
+      <MobileMoreSheet
+        open={moreOpen}
+        onClose={() => setMoreOpen(false)}
+        sections={sections}
+        pathname={location.pathname}
+        user={user}
+        onLogout={onLogout}
+        onOpenFeedback={() => setFeedbackOpen(true)}
+        onOpenSearch={() => setPaletteOpen(true)}
+      />
 
       <CommandPalette
         open={paletteOpen}

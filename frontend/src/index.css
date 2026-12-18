@@ -74,6 +74,7 @@ html.light .text-amber-400 {
 html,
 body {
   overscroll-behavior-y: none;
+  overflow-x: clip;
   -webkit-overflow-scrolling: touch;
   -webkit-tap-highlight-color: transparent;
 }
@@ -84,6 +85,21 @@ input,
 select,
 textarea {
   touch-action: manipulation;
+}
+
+.pwa-no-callout {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Prevent iOS Safari / standalone PWA from auto-zooming when focusing inputs < 16px */
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
 }
 
 :focus-visible {

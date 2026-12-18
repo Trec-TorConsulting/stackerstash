@@ -74,7 +74,7 @@ export function PublicHeader() {
   }
 
   return (
-    <header className="border-b border-slate-800/80 bg-slate-950/90 backdrop-blur sticky top-0 z-30">
+    <header className="border-b border-slate-800/80 bg-slate-950/90 backdrop-blur sticky top-0 z-30 pt-[env(safe-area-inset-top,0px)]">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:px-3 focus:py-2 focus:rounded-lg focus:bg-amber-500 focus:text-slate-950 focus:text-xs focus:font-bold"
