@@ -100,8 +100,13 @@ describe("polish-collector-web-experience", () => {
     // Prior version dismissed does not suppress a newer key
     localStorage.clear();
     localStorage.setItem("stackerstash.whatsnew.2026.12.18", "1");
-    render(<WhatsNewDialog version="2026.12.18.2" />);
+    const third = render(<WhatsNewDialog version="2026.12.18.2" />);
     expect(screen.getByText(/Release 2026.12.18.2/i)).toBeInTheDocument();
+    third.unmount();
+
+    // Reload without clicking "Got it" -> still stays dismissed after being shown once
+    render(<WhatsNewDialog version="2026.12.18.2" />);
+    expect(screen.queryByText(/What's New in Stacker Stash/i)).not.toBeInTheDocument();
   });
 
   it("navigates with CommandPalette and searches active-vault items", async () => {
