@@ -23,6 +23,42 @@ EMERGING_LIBERTY_DIME: dict[str, Any] = {
     "edge_type": "Reeded",
 }
 
+SEMIQUINCENTENNIAL_HALF_DOLLAR: dict[str, Any] = {
+    "category": "COIN",
+    "title": "2026 Semiquincentennial Half Dollar",
+    "country": "United States",
+    "year": "2026",
+    "denomination": "50 Cents",
+    "series": "Semiquincentennial Half Dollar",
+    "metal_type": "NONE",
+    "weight_value": Decimal("11.340"),
+    "weight_unit": "G",
+    "purity": Decimal("0"),
+    "gross_weight_grams": Decimal("11.340"),
+    "diameter_mm": Decimal("30.61"),
+    "thickness_mm": Decimal("2.15"),
+    "composition": "Copper-Nickel Clad (91.67% Cu, 8.33% Ni)",
+    "edge_type": "Reeded",
+}
+
+NATIVE_AMERICAN_DOLLAR: dict[str, Any] = {
+    "category": "COIN",
+    "title": "Native American $1 Coin",
+    "country": "United States",
+    "year": "",
+    "denomination": "$1",
+    "series": "Native American $1 Coin",
+    "metal_type": "NONE",
+    "weight_value": Decimal("8.100"),
+    "weight_unit": "G",
+    "purity": Decimal("0"),
+    "gross_weight_grams": Decimal("8.100"),
+    "diameter_mm": Decimal("26.49"),
+    "thickness_mm": Decimal("2.00"),
+    "composition": "Manganese-Brass Clad Copper (88.5% Cu, 6% Zn, 3.5% Mn, 2% Ni)",
+    "edge_type": "Lettered",
+}
+
 _CIRCULATING_US_LEGEND_RE = re.compile(
     r"\b(?:UNITED\s+STATES(?:\s+OF\s+AMERICA)?|E\s+PLURIBUS\s+UNUM|IN\s+GOD\s+WE\s+TRUST)\b",
     re.I,
@@ -71,16 +107,85 @@ def is_emerging_liberty_dime(*parts: str | None) -> bool:
     return False
 
 
+def is_semiquincentennial_half_dollar(*parts: str | None) -> bool:
+    """Detect 2026 Semiquincentennial Half Dollar ('Knowledge is the Only Guardian of True Liberty')."""
+    text = _combined(*parts)
+    if not text:
+        return False
+    if _BULLION_STAMP_RE.search(text) and not re.search(r"\bHALF\s*DOLLAR\b|\b50\s*CENTS?\b", text, re.I):
+        return False
+    if re.search(r"\bKNOWLEDGE\s+IS\s+THE\s+ONLY\s+GUARDIAN\b|\bGUARDIAN\s+OF\s+TRUE\s+LIBERTY\b", text, re.I):
+        return True
+    if re.search(r"\bSEMIQUINCENTENNIAL\b.*\bHALF\s*DOLLAR\b|\bHALF\s*DOLLAR\b.*\bSEMIQUINCENTENNIAL\b", text, re.I):
+        return True
+    return False
+
+
+def is_native_american_dollar(*parts: str | None) -> bool:
+    """Detect US Native American $1 manganese-brass clad coins."""
+    text = _combined(*parts)
+    if not text:
+        return False
+    if re.search(r"\bNATIVE\s+AMERICAN\b", text, re.I) and re.search(r"\$1|\bDOLLAR\b|\bCOIN\b", text, re.I):
+        return True
+    return bool(re.search(r"\bONEIDA\s+ALLIES\b|\bVALLEY\s+FORGE\b", text, re.I))
+
+
 def normalize_us_circulating_candidate(candidate: dict[str, Any]) -> dict[str, Any]:
     """
-    Force correct taxonomy for 2026 Emerging Liberty dimes when Vision/OCR
-    mislabels them as micro gold/silver rounds.
+    Force correct taxonomy for 2026 Emerging Liberty dimes, 2026 Semiquincentennial
+    Half Dollars, and Native American $1 coins when Vision/OCR mislabels them as bullion.
     """
     title = str(candidate.get("title") or "")
     notes = str(candidate.get("notes") or "")
     series = str(candidate.get("series") or "")
     denomination = str(candidate.get("denomination") or "")
     mint = str(candidate.get("mint_or_refiner") or "")
+
+    if is_semiquincentennial_half_dollar(title, notes, series, denomination, mint):
+        spec = SEMIQUINCENTENNIAL_HALF_DOLLAR
+        if str(candidate.get("grading_service") or "NONE").upper() in {"", "NONE"}:
+            candidate["category"] = spec["category"]
+        candidate["title"] = spec["title"]
+        candidate["country"] = spec["country"]
+        candidate["year"] = str(candidate.get("year") or spec["year"])
+        candidate["denomination"] = spec["denomination"]
+        candidate["series"] = spec["series"]
+        candidate["metal_type"] = spec["metal_type"]
+        candidate["weight_value"] = float(spec["weight_value"])
+        candidate["weight_unit"] = spec["weight_unit"]
+        candidate["purity"] = float(spec["purity"])
+        candidate["gross_weight_grams"] = float(spec["gross_weight_grams"])
+        candidate["diameter_mm"] = float(spec["diameter_mm"])
+        candidate["thickness_mm"] = float(spec["thickness_mm"])
+        candidate["composition"] = spec["composition"]
+        candidate["edge_type"] = spec["edge_type"]
+        if not str(candidate.get("mint_or_refiner") or "").strip():
+            candidate["mint_or_refiner"] = "U.S. Mint"
+        candidate.pop("fractional_metal_key", None)
+        return candidate
+
+    if is_native_american_dollar(title, notes, series, denomination, mint):
+        spec = NATIVE_AMERICAN_DOLLAR
+        if str(candidate.get("grading_service") or "NONE").upper() in {"", "NONE"}:
+            candidate["category"] = spec["category"]
+        candidate["country"] = spec["country"]
+        candidate["denomination"] = spec["denomination"]
+        candidate["series"] = spec["series"]
+        if "999" not in f"{title} {notes}" and "SILVER" not in f"{title} {notes}".upper():
+            candidate["metal_type"] = spec["metal_type"]
+            candidate["weight_value"] = float(spec["weight_value"])
+            candidate["weight_unit"] = spec["weight_unit"]
+            candidate["purity"] = float(spec["purity"])
+            candidate["gross_weight_grams"] = float(spec["gross_weight_grams"])
+            candidate["diameter_mm"] = float(spec["diameter_mm"])
+            candidate["thickness_mm"] = float(spec["thickness_mm"])
+            candidate["composition"] = spec["composition"]
+            candidate["edge_type"] = spec["edge_type"]
+        if not str(candidate.get("mint_or_refiner") or "").strip():
+            candidate["mint_or_refiner"] = "U.S. Mint"
+        candidate.pop("fractional_metal_key", None)
+        return candidate
 
     if not is_emerging_liberty_dime(title, notes, series, denomination, mint):
         return candidate

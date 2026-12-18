@@ -23,24 +23,83 @@ _MARKET_TTL_SECONDS = 60 * 60 * 24 * 7
 _GRADE_TTL_SECONDS = 60 * 60 * 24 * 90
 _SPOT_BAND = Decimal("0.01")
 _CONFIDENCE_FLOOR = 0.70
+APPRAISAL_CACHE_VERSION = 3
 
 
 def canonical_cache_key(item: CollectionItem, valuation_mode: str = VALUATION_MODE_RETAIL) -> str:
+    from apps.catalog.canonical_identity import canonicalize_identity_candidate, normalize_grade_code
+    from apps.catalog.models import compute_fine_troy_oz
+    from apps.catalog.reference_data.value_drivers import classify_grading_tier, detect_value_drivers
+
+    attrs = item.attributes if isinstance(item.attributes, dict) else {}
+    slab_desig = str(attrs.get("slab_designation") or "").strip()
+    norm = canonicalize_identity_candidate(
+        {
+            "category": item.category or "COIN",
+            "title": item.title or "",
+            "year": item.year or "",
+            "mint_mark": item.mint_mark or "",
+            "denomination": item.denomination or "",
+            "series": item.series or "",
+            "variety": item.variety or "",
+            "error_type": item.error_type or "",
+            "metal_type": item.metal_type or "NONE",
+            "weight_value": float(item.weight_value or 0),
+            "weight_unit": item.weight_unit or "OZ_T",
+            "purity": float(item.purity or 0),
+            "grading_service": item.grading_service or "NONE",
+            "cert_number": item.cert_number or "",
+            "grade": item.grade or item.estimated_grade or "",
+            "slab_designation": slab_desig,
+            "notes": item.notes or "",
+        }
+    )
+    metal = str(norm.get("metal_type") or item.metal_type or "NONE").upper()
+    fine_oz = compute_fine_troy_oz(
+        norm.get("weight_value", item.weight_value),
+        str(norm.get("weight_unit") or item.weight_unit or "OZ_T"),
+        norm.get("purity", item.purity),
+        metal,
+    )
+    if fine_oz <= Decimal("0") and getattr(item, "fine_troy_oz", None):
+        fine_oz = Decimal(str(item.fine_troy_oz))
+    fine_key = (
+        f"{fine_oz.quantize(Decimal('0.0001'))}"
+        if fine_oz > Decimal("0")
+        else f"{Decimal(str(norm.get('weight_value') or 0)).quantize(Decimal('0.0001'))}_{norm.get('weight_unit') or ''}"
+    )
+
+    grading_srv = str(norm.get("grading_service") or item.grading_service or "NONE").upper()
+    drivers = detect_value_drivers(
+        f"{norm.get('title', '')} {norm.get('series', '')} {item.notes or ''}",
+        variety=str(norm.get("variety") or item.variety or ""),
+        error_type=str(norm.get("error_type") or item.error_type or ""),
+        slab_designation=slab_desig,
+        grading_service=grading_srv,
+    )
+    grading_tier = classify_grading_tier(grading_srv, f"{item.title or ''} {item.notes or ''}")
+    canon_grade = normalize_grade_code(str(norm.get("grade") or item.grade or item.estimated_grade or ""))
+    # Note: intentionally excludes item.cert_number / serial_number so identical
+    # coins differing only by cert number share deterministic valuation cache entries.
     parts = [
+        f"v{APPRAISAL_CACHE_VERSION}",
         str(item.workspace_id),
         valuation_mode,
-        item.category or "",
-        item.year or "",
-        item.mint_mark or "",
-        item.denomination or "",
-        item.series or "",
-        item.variety or "",
-        item.metal_type or "",
-        str(item.weight_value),
-        str(item.purity),
-        item.grading_service or "",
-        (item.grade or item.estimated_grade or ""),
-        item.cert_number or "",
+        str(norm.get("category") or item.category or "").upper(),
+        str(norm.get("year") or item.year or "").strip(),
+        str(norm.get("mint_mark") or item.mint_mark or "").strip().upper(),
+        str(norm.get("denomination") or item.denomination or "").strip().lower(),
+        str(norm.get("series") or item.series or "").strip().lower(),
+        str(norm.get("variety") or item.variety or "").strip().lower(),
+        str(norm.get("error_type") or item.error_type or "").strip().lower(),
+        str(drivers.get("privy_code") or ""),
+        slab_desig.lower(),
+        metal,
+        fine_key,
+        str(Decimal(str(norm.get("purity") or item.purity or 0)).quantize(Decimal("0.0001"))),
+        grading_srv,
+        grading_tier,
+        canon_grade,
     ]
     return hashlib.sha256("|".join(parts).encode()).hexdigest()
 
@@ -117,6 +176,8 @@ def store_market_appraisal(
     *,
     spots: dict[str, Decimal] | None = None,
 ) -> None:
+    if not isinstance(getattr(getattr(workspace, "_state", None), "db", None), str):
+        return
     if not should_store_ai_payload(value, raw):
         return
     from apps.valuation.services import get_latest_spot_map
@@ -144,6 +205,8 @@ def lookup_market_appraisal(
     *,
     spots: dict[str, Decimal] | None = None,
 ) -> tuple[Decimal, dict[str, Any]] | None:
+    if not isinstance(getattr(getattr(workspace, "_state", None), "db", None), str):
+        return None
     from apps.valuation.services import get_latest_spot_map
 
     digest = canonical_cache_key(item)

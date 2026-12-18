@@ -104,8 +104,8 @@
       "domain": "bullion",
       "tier": "CORE",
       "record_model": "StaticNumismaticSpec",
-      "row_count": 42,
-      "summary": "American Silver Eagle bullion years 1986-2025"
+      "row_count": 43,
+      "summary": "American Silver Eagle bullion years 1986-2026"
     },
     {
       "file": "numismatics/varieties_major.json",
@@ -258,6 +258,14 @@
       "record_model": "StaticNumismaticSpec",
       "row_count": 115,
       "summary": "CA/UK/MX circulating majors"
+    },
+    {
+      "file": "numismatics/us_privy_errors_2026.json",
+      "domain": "us_coins",
+      "tier": "EXTENDED",
+      "record_model": "StaticNumismaticSpec",
+      "row_count": 10,
+      "summary": "2026 Semiquincentennial circulating coins, key privy marks, and major error varieties"
     }
   ]
 }

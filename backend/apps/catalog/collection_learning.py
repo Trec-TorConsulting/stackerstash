@@ -222,9 +222,21 @@ def maybe_promote(row: CollectionLearning) -> CollectionPack | None:
 
 def lookup_identity_from_learnings(identity: dict[str, Any]) -> dict[str, Any] | None:
     """Return factual identity enrichment from item→set or set cache without AI."""
+    if not isinstance(identity, dict):
+        return None
+    series = str(identity.get("series") or "").strip()
+    set_name = str(identity.get("set_name") or "").strip()
+    set_code = str(identity.get("set_code") or "").strip()
+    has_set_anchor = bool(series or set_name or set_code)
+    has_secondary_fact = any(
+        str(identity.get(k) or "").strip() for k in ("year", "denomination", "card_number")
+    )
+    if not (has_set_anchor and has_secondary_fact):
+        return None
+
     fp = item_fingerprint(identity)
     row = CollectionLearning.objects.filter(cache_key=item_cache_key(fp)).first()
-    if row and row.set_key:
+    if row and row.set_key and (row.confidence or 0.0) >= PROMOTE_MIN_CONFIDENCE:
         record_hit(row)
         pack = CollectionPack.objects.filter(set_key=row.set_key).first()
         return {
@@ -233,11 +245,16 @@ def lookup_identity_from_learnings(identity: dict[str, Any]) -> dict[str, Any] |
             "set_name": pack.name if pack else row.set_key,
             "confidence": row.confidence,
         }
-    series = str(identity.get("series") or "").strip()
     if series:
         set_key = re.sub(r"[^a-z0-9]+", "-", series.lower()).strip("-")
+        if not set_key:
+            return None
         set_row = CollectionLearning.objects.filter(cache_key=set_cache_key(set_key)).first()
-        if set_row and _valid_set_payload(set_row.payload_json):
+        if (
+            set_row
+            and _valid_set_payload(set_row.payload_json)
+            and (set_row.confidence or 0.0) >= PROMOTE_MIN_CONFIDENCE
+        ):
             record_hit(set_row)
             return {
                 "provider": "COLLECTION_LEARNING",

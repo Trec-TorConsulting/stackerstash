@@ -73,7 +73,7 @@ def rule_hold_outlook(tier: str, grading_upside: Decimal | None) -> str:
         text = "Key date. Hold for long-term numismatic demand."
     else:
         text = "Carries collector premium above melt; hold for numismatic demand."
-    if grading_upside is not None:
+    if isinstance(grading_upside, (int, float, Decimal)) and not isinstance(grading_upside, bool):
         return f"{text} Grading ROI is ${grading_upside:.2f}."
     return f"{text} Grading upside is unknown."
 

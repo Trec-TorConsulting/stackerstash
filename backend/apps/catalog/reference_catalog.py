@@ -18,6 +18,8 @@ from apps.catalog.reference_data.storage_fit import recommend_storage_fit
 
 logger = logging.getLogger(__name__)
 
+CATALOG_MATCHER_VERSION = 3
+
 # Goldback fractional denominations -> fine troy ounces of 24K (.9999) gold
 GOLDBACK_DENOM_OZT: dict[str, str] = {
     "1/4": "0.00025",
@@ -79,8 +81,8 @@ STATIC_REFERENCE_CATALOG: tuple[ReferenceItem, ...] = (
         weight_value="1.0000",
         weight_unit="OZ_T",
         purity="0.999000",
-        keywords=("AMERICAN SILVER EAGLE", "WALKING LIBERTY", "1 OZ. FINE SILVER"),
-        secondary_keywords=("ONE DOLLAR", "E PLURIBUS UNUM", "IN GOD WE TRUST", "UNITED STATES OF AMERICA"),
+        keywords=("AMERICAN SILVER EAGLE", "SILVER EAGLE"),
+        secondary_keywords=("WALKING LIBERTY", "1 OZ. FINE SILVER", "ONE DOLLAR", "E PLURIBUS UNUM", "IN GOD WE TRUST", "UNITED STATES OF AMERICA"),
         diameter_mm="40.6",
         thickness_mm="2.98",
         gross_weight_grams="31.103",
@@ -100,8 +102,8 @@ STATIC_REFERENCE_CATALOG: tuple[ReferenceItem, ...] = (
         weight_value="1.0000",
         weight_unit="OZ_T",
         purity="0.916700",
-        keywords=("50 DOLLARS", "1 OZ. FINE GOLD", "AMERICAN GOLD EAGLE"),
-        secondary_keywords=("UNITED STATES OF AMERICA", "IN GOD WE TRUST"),
+        keywords=("AMERICAN GOLD EAGLE", "GOLD EAGLE"),
+        secondary_keywords=("50 DOLLARS", "1 OZ. FINE GOLD", "UNITED STATES OF AMERICA", "IN GOD WE TRUST"),
         diameter_mm="32.7",
         thickness_mm="2.87",
         gross_weight_grams="33.93",
@@ -121,8 +123,8 @@ STATIC_REFERENCE_CATALOG: tuple[ReferenceItem, ...] = (
         weight_value="1.0000",
         weight_unit="OZ_T",
         purity="0.999900",
-        keywords=("1 OZ. .9999 FINE GOLD", "GOLD BUFFALO"),
-        secondary_keywords=("UNITED STATES OF AMERICA", "$50"),
+        keywords=("GOLD BUFFALO", "AMERICAN GOLD BUFFALO"),
+        secondary_keywords=("1 OZ. .9999 FINE GOLD", "UNITED STATES OF AMERICA", "$50"),
         diameter_mm="32.7",
         thickness_mm="2.95",
         gross_weight_grams="31.103",
@@ -163,8 +165,8 @@ STATIC_REFERENCE_CATALOG: tuple[ReferenceItem, ...] = (
         weight_value="1.0000",
         weight_unit="OZ_T",
         purity="0.999900",
-        keywords=("FINE GOLD 1 OZ OR PUR", "50 DOLLARS"),
-        secondary_keywords=("CANADA", "9999"),
+        keywords=("CANADIAN GOLD MAPLE", "GOLD MAPLE LEAF", "FINE GOLD 1 OZ OR PUR"),
+        secondary_keywords=("50 DOLLARS", "CANADA", "9999"),
         diameter_mm="30.0",
         thickness_mm="2.80",
         gross_weight_grams="31.103",
@@ -184,8 +186,8 @@ STATIC_REFERENCE_CATALOG: tuple[ReferenceItem, ...] = (
         weight_value="1.0000",
         weight_unit="OZ_T",
         purity="0.999000",
-        keywords=("BRITANNIA", "999 FINE SILVER", "2 POUNDS"),
-        secondary_keywords=("1 OZ", "ELIZABETH II", "CHARLES III"),
+        keywords=("BRITANNIA", "SILVER BRITANNIA"),
+        secondary_keywords=("999 FINE SILVER", "2 POUNDS", "1 OZ", "ELIZABETH II", "CHARLES III"),
         diameter_mm="38.61",
         thickness_mm="3.0",
         gross_weight_grams="31.103",
@@ -226,8 +228,8 @@ STATIC_REFERENCE_CATALOG: tuple[ReferenceItem, ...] = (
         weight_value="1.0000",
         weight_unit="OZ_T",
         purity="0.999000",
-        keywords=("1 ONZA PLATA PURA", "LEY .999", "LIBERTAD"),
-        secondary_keywords=("ESTADOS UNIDOS MEXICANOS", "MEXICO"),
+        keywords=("LIBERTAD", "1 ONZA PLATA PURA"),
+        secondary_keywords=("LEY .999", "ESTADOS UNIDOS MEXICANOS", "MEXICO"),
         diameter_mm="40.0",
         thickness_mm="3.0",
         gross_weight_grams="31.103",
@@ -268,7 +270,7 @@ STATIC_REFERENCE_CATALOG: tuple[ReferenceItem, ...] = (
         weight_value="0.7734",
         weight_unit="OZ_T",
         purity="0.900000",
-        keywords=("PEACE", "PEACE DOLLAR"),
+        keywords=("PEACE DOLLAR", "PEACE SILVER DOLLAR"),
         secondary_keywords=("ONE DOLLAR", "TRVST", "LIBERTY"),
         diameter_mm="38.1",
         thickness_mm="2.4",
@@ -289,8 +291,8 @@ STATIC_REFERENCE_CATALOG: tuple[ReferenceItem, ...] = (
         weight_value="1.0000",
         weight_unit="OZ_T",
         purity="0.999000",
-        keywords=("GEIGER", "EDELMETALLE", "FEINSILBER"),
-        secondary_keywords=("999", "1 OZ", "31.1"),
+        keywords=("GEIGER", "GEIGER EDELMETALLE"),
+        secondary_keywords=("EDELMETALLE", "FEINSILBER", "999", "1 OZ", "31.1"),
         gross_weight_grams="31.103",
         composition="99.9% Silver",
         confidence=0.88,
@@ -307,8 +309,8 @@ STATIC_REFERENCE_CATALOG: tuple[ReferenceItem, ...] = (
         weight_value="1.0000",
         weight_unit="OZ_T",
         purity="0.999900",
-        keywords=("PAMP", "SUISSE", "ESSAYEUR FONDEUR"),
-        secondary_keywords=("999.9", "FINE GOLD", "1 OZ"),
+        keywords=("PAMP SUISSE", "PAMP FORTUNA"),
+        secondary_keywords=("PAMP", "SUISSE", "ESSAYEUR FONDEUR", "999.9", "FINE GOLD", "1 OZ"),
         gross_weight_grams="31.103",
         composition="99.99% Gold",
         confidence=0.89,
@@ -380,6 +382,7 @@ def _match_goldback(upper: str, hints: dict[str, Any]) -> dict[str, Any] | None:
             "serial_number": hints.get("serial_number") or "",
             "ai_confidence": 0.92 if (state and denom) else 0.82,
             "notes": "Matched locally from static Goldback reference catalog.",
+            "catalog_matcher_version": CATALOG_MATCHER_VERSION,
         },
         "specs": {
             "composition": "99.99% 24K Gold (Polymer Foil)",
@@ -498,6 +501,348 @@ def _variety_candidates_for(num: Any) -> list[dict[str, Any]]:
     return candidates
 
 
+_GENERIC_STANDALONE_KEYWORDS = frozenset(
+    {
+        "SILVER",
+        "GOLD",
+        "COPPER",
+        "NICKEL",
+        "PLATINUM",
+        "PALLADIUM",
+        "CLAD",
+        "DOLLAR",
+        "DOLLARS",
+        "QUARTER",
+        "QUARTER DOLLAR",
+        "DIME",
+        "HALF",
+        "HALF DOLLAR",
+        "CENT",
+        "CENTS",
+        "PENNY",
+        "5 CENTS",
+        "10 CENTS",
+        "25 CENTS",
+        "50 CENTS",
+        "1 CENT",
+        "1 OZ",
+        "1/2 OZ",
+        "1/4 OZ",
+        "1/10 OZ",
+        "FINE SILVER",
+        "FINE GOLD",
+        "1 OZ FINE SILVER",
+        "1 OZ. FINE SILVER",
+        "1 OZ FINE GOLD",
+        "1 OZ. FINE GOLD",
+        "999 FINE SILVER",
+        "999+",
+        "9999",
+        "9999 GOLD",
+        "1 OZ 9999 GOLD",
+        "UNITED STATES",
+        "UNITED STATES OF AMERICA",
+        "USA",
+        "CANADA",
+        "MEXICO",
+        "AUSTRALIA",
+        "AUSTRIA",
+        "SOUTH AFRICA",
+        "GREAT BRITAIN",
+        "UNITED KINGDOM",
+        "LIBERTY",
+        "E PLURIBUS UNUM",
+        "IN GOD WE TRUST",
+        "ONE DOLLAR",
+        "FIVE CENTS",
+        "ONE CENT",
+        "ONE DIME",
+        "PESO",
+        "POUND",
+        "ONE POUND",
+        "TWO POUND",
+        "SEATED",
+        "WASHINGTON",
+        "EAGLE",
+        "PRESIDENTIAL",
+        "PRIVATE",
+        "STATE QUARTER",
+        "1_10OZ",
+        "1_4OZ",
+        "1_2OZ",
+        "1OZ",
+        "AGE",
+        "ATB",
+        "POURED",
+        "EXTRUDED",
+        "PRESSED BAR",
+        "P SERIES",
+        "P PREFIX",
+        "C SERIES",
+        "C PREFIX",
+        "P LOAF",
+        "PROSPECTOR",
+    }
+)
+_BARE_YEAR_OR_MINT_RE = re.compile(r"^(?:17|18|19|20)\d{2}(?:[- ]?[A-Z]{1,2})?$")
+
+
+def _is_distinctive_keyword(kw: str) -> bool:
+    s = str(kw or "").strip().upper()
+    if len(s) < 4:
+        return False
+    if _BARE_YEAR_OR_MINT_RE.fullmatch(s):
+        return False
+    return s not in _GENERIC_STANDALONE_KEYWORDS
+
+
+def _keyword_in_text(kw: str, upper: str) -> bool:
+    s = str(kw or "").strip().upper()
+    if not s:
+        return False
+    escaped = re.escape(s).replace(r"\-", r"[-\s]?").replace(r"\ ", r"\s+")
+    return bool(re.search(rf"(?<![A-Z0-9]){escaped}(?![A-Z0-9])", upper))
+
+
+def _extract_ocr_year_and_mint(upper: str, hints: dict[str, Any]) -> tuple[int | None, str | None, bool]:
+    has_date_range_or_undated = bool(
+        "UNDATED" in upper
+        or re.search(r"(?<![0-9])(1[7-9]\d{2}|20[0-3]\d)\s*[~\-–—]\s*(1[7-9]\d{2}|20[0-3]\d)(?![0-9])", upper)
+    )
+    query_year: int | None = None
+    if not has_date_range_or_undated:
+        ym = re.search(r"(?<![0-9])((?:18|19|20)\d{2})(?![0-9])", upper)
+        if ym:
+            query_year = int(ym.group(1))
+    query_mint: str | None = None
+    mm = (
+        re.search(r"(?<![0-9])(?:18|19|20)\d{2}\s*-\s*([PDSCOW])(?![A-Z0-9])", upper)
+        or re.search(r"(?<![0-9])(?:18|19|20)\d{2}\s*([PDSCOW])(?=$|[^A-Z0-9]|S1\b|AUSTR)", upper)
+        or re.search(
+            r"\b([PDSCOW])\s+(?:MINT|MORGAN|PEACE|MERCURY|LINCOLN|BUFFALO|WALKING|WASHINGTON)\b",
+            upper,
+        )
+    )
+    if mm:
+        query_mint = mm.group(1)
+    elif hints.get("mint_mark"):
+        hm = str(hints["mint_mark"]).strip().upper()
+        if hm in {"P", "D", "S", "C", "O", "W", "CC"} and re.search(rf"(?<![A-Z0-9]){hm}(?![A-Z0-9])", upper):
+            query_mint = hm
+    return query_year, query_mint, has_date_range_or_undated
+
+
+def _normalize_country_name(country: str) -> str:
+    c = str(country or "").strip().upper()
+    if c in {"US", "USA", "U.S.", "U.S.A.", "UNITED STATES", "UNITED STATES OF AMERICA"}:
+        return "UNITED STATES"
+    if c in {"UK", "GB", "GREAT BRITAIN", "UNITED KINGDOM"}:
+        return "UNITED KINGDOM"
+    return c
+
+
+def _candidate_denom_family(denomination: str) -> str | None:
+    d = str(denomination or "").strip().upper()
+    if not d:
+        return None
+    if any(t in d for t in ("HALF DOLLAR", "50 CENTS", "50C")):
+        return "HALF"
+    if any(t in d for t in ("QUARTER", "25 CENTS", "25C")):
+        return "QUARTER"
+    if any(t in d for t in ("DIME", "10 CENTS", "10C")):
+        return "DIME"
+    if any(t in d for t in ("NICKEL", "5 CENTS", "5C")):
+        return "NICKEL"
+    if any(t in d for t in ("1 CENT", "ONE CENT", "PENNY", "1C")) or d == "CENT":
+        return "CENT"
+    if d in {"$1", "1 DOLLAR", "ONE DOLLAR"}:
+        return "DOLLAR"
+    if d in {"$2", "2 DOLLARS", "TWO DOLLARS"}:
+        return "TWO_DOLLARS"
+    if d in {"$5", "5 DOLLARS"}:
+        return "FIVE_DOLLARS"
+    if d in {"$10", "10 DOLLARS"}:
+        return "TEN_DOLLARS"
+    if d in {"$20", "20 DOLLARS"}:
+        return "TWENTY_DOLLARS"
+    if d in {"$25", "25 DOLLARS"}:
+        return "TWENTYFIVE_DOLLARS"
+    if d in {"$50", "50 DOLLARS"}:
+        return "FIFTY_DOLLARS"
+    if "PESO" in d:
+        return "PESO"
+    if d in {"£1", "1 POUND", "ONE POUND"}:
+        return "ONE_POUND"
+    if d in {"£2", "2 POUNDS", "TWO POUND"}:
+        return "TWO_POUND"
+    return None
+
+
+def _ocr_denom_family(upper: str) -> str | None:
+    if re.search(r"S\$2|SS2|(?<![A-Z0-9])\$2(?![0-9])|\bTWO\s+DOLLARS?\b", upper):
+        return "TWO_DOLLARS"
+    if re.search(r"\b(?:50\s*CENTS?|50C|HALF\s+DOLLAR)\b", upper):
+        return "HALF"
+    if re.search(r"\b(?:25\s*CENTS?|25C|QUARTER\s+DOLLAR)\b", upper):
+        return "QUARTER"
+    if re.search(r"\b(?:10\s*CENTS?|10C|ONE\s+DIME)\b", upper):
+        return "DIME"
+    if re.search(r"\b(?:5\s*CENTS?|5C|FIVE\s+CENTS?)\b", upper):
+        return "NICKEL"
+    if re.search(r"\b(?:1\s*CENT|1C|ONE\s+CENT|PENNY)\b", upper):
+        return "CENT"
+    if re.search(r"PESO", upper):
+        return "PESO"
+    if re.search(
+        r"(?<![A-Z0-9])\$1(?![0-9])|\bONE\s+DOLLAR\b|(?:18|19|20)\d{2}[PDSCOW]?S1(?![A-Z0-9])|(?<![A-Z0-9])S1(?![A-Z0-9])",
+        upper,
+    ):
+        return "DOLLAR"
+    if re.search(r"(?<![A-Z0-9])\$5(?![0-9])|\b5\s+DOLLARS?\b|\bFIVE\s+DOLLARS?\b", upper):
+        return "FIVE_DOLLARS"
+    if re.search(r"(?<![A-Z0-9])\$10(?![0-9])|\b10\s+DOLLARS?\b|\bTEN\s+DOLLARS?\b", upper):
+        return "TEN_DOLLARS"
+    if re.search(r"(?<![A-Z0-9])\$25(?![0-9])|\b25\s+DOLLARS?\b", upper):
+        return "TWENTYFIVE_DOLLARS"
+    if re.search(r"(?<![A-Z0-9])\$50(?![0-9])|\b50\s+DOLLARS?\b|\bFIFTY\s+DOLLARS?\b", upper):
+        return "FIFTY_DOLLARS"
+    return None
+
+
+def _candidate_contradicts_ocr(
+    upper: str,
+    hints: dict[str, Any],
+    *,
+    title: str,
+    series: str,
+    country: str,
+    denomination: str,
+    metal_type: str,
+    year_start: int | None = None,
+    year_end: int | None = None,
+    valid_mint_marks: list[str] | None = None,
+    weight_value: Any = None,
+    extra_specs: dict[str, Any] | None = None,
+    allow_unspecified_metal: bool = False,
+) -> bool:
+    """Return True when OCR text clearly contradicts key factual attributes of a candidate."""
+    cand_country = _normalize_country_name(country)
+    # 1. Country contradiction
+    country_cues = (
+        ("AUSTRALIA", ("AUSTRALIA", "AUSTRALLA", "PERTH MINT")),
+        ("MEXICO", ("MEXICO", "MEXICOPESO", "MEXICAN", "ESTADOS UNIDOS MEXICANOS")),
+        ("CANADA", ("CANADA", "CANADIAN", "ROYAL CANADIAN MINT", "ARGENT PUR", "OR PUR")),
+        ("UNITED KINGDOM", ("UNITED KINGDOM", "GREAT BRITAIN", "BRITANNIA", "THE ROYAL MINT", "PENCE")),
+        ("SOUTH AFRICA", ("SOUTH AFRICA", "KRUGERRAND", "SUID-AFRIKA", "FYNGOUD")),
+        ("AUSTRIA", ("AUSTRIA", "AUSTRIAN", "PHILHARMONIC", "WIENER")),
+        ("CHINA", ("CHINESE PANDA", "PEOPLE'S REPUBLIC OF CHINA")),
+        ("UNITED STATES", ("UNITED STATES", "E PLURIBUS UNUM", "IN GOD WE TRUST")),
+    )
+    for ocr_country, patterns in country_cues:
+        if any(p in upper for p in patterns):
+            if cand_country and cand_country != ocr_country:
+                return True
+
+    # 2. Metal contradiction
+    cand_metal = str(metal_type or "NONE").upper()
+    title_u_check = str(title or "").upper()
+    metal_unspecified = allow_unspecified_metal and cand_metal in {"", "NONE"} and not any(
+        tok in title_u_check for tok in ("GOLD", "SILVER", "PLATINUM", "PALLADIUM", "COPPER", "NICKEL", "CLAD")
+    )
+    has_silver_ocr = bool(
+        re.search(r"(?:SILVER|SILVOR|PLATA|ARGENT)", upper) and "SILVER CERTIFICATE" not in upper
+    )
+    has_gold_ocr = bool(
+        re.search(r"\bGOLD\b", upper)
+        and not re.search(r"GOLD\s+CERTIFICATE|GOLD[-\s]?PLATED|GOLDBACK", upper)
+    )
+    has_plat_ocr = bool(re.search(r"\bPLATINUM\b", upper))
+    has_pall_ocr = bool(re.search(r"\bPALLADIUM\b", upper))
+    if not metal_unspecified:
+        if has_silver_ocr and cand_metal != "SILVER":
+            return True
+        if has_gold_ocr and cand_metal != "GOLD":
+            return True
+        if has_plat_ocr and cand_metal != "PLATINUM":
+            return True
+        if has_pall_ocr and cand_metal != "PALLADIUM":
+            return True
+
+    # 3. Denomination family contradiction
+    ocr_denom = _ocr_denom_family(upper)
+    cand_denom = _candidate_denom_family(denomination)
+    if ocr_denom and cand_denom and ocr_denom != cand_denom:
+        return True
+
+    # 4. Year / Undated / Date-range contradiction
+    query_year, query_mint, has_date_range_or_undated = _extract_ocr_year_and_mint(upper, hints)
+    if has_date_range_or_undated and year_start is not None and year_end is not None and year_start == year_end:
+        return True
+    if query_year is not None and year_start is not None and year_end is not None:
+        if not (year_start <= query_year <= year_end):
+            return True
+
+    # 5. Mint-mark contradiction
+    if query_mint and valid_mint_marks:
+        marks = [str(m or "").upper() for m in valid_mint_marks]
+        if query_mint not in marks and not (query_mint == "P" and "" in marks):
+            return True
+
+    # 6. Fractional / bullion weight contradiction
+    title_u = str(title or "").upper()
+    series_u = str(series or "").upper()
+    extra_u = json.dumps(extra_specs or {}, default=str).upper()
+    cand_blob = f"{title_u} {series_u} {extra_u}"
+    frac_map = {
+        "1/10": ("1/10", "0.10", "1_10", "$5", "5 DOLLARS"),
+        "1/4": ("1/4", "0.25", "1_4", "$10", "10 DOLLARS"),
+        "1/2": ("1/2", "0.50", "1_2", "$25", "25 DOLLARS"),
+        "1/20": ("1/20", "0.05", "1_20"),
+    }
+    for frac_tok, acceptable in frac_map.items():
+        if frac_tok in title_u or f'"{frac_tok.replace("/", "_")}' in extra_u:
+            if not any(tok in upper for tok in acceptable):
+                return True
+            break
+    else:
+        try:
+            wt = float(weight_value or 0)
+        except (TypeError, ValueError):
+            wt = 0.0
+        if ("1 OZ" in title_u or abs(wt - 1.0) < 1e-4) and re.search(
+            r"\b(?:1/10|1/4|1/2|1/20|1/100|1/500|1/1000|1/2000|2\s*OZ|5\s*OZ|10\s*OZ|100\s*OZ)\b",
+            upper,
+        ):
+            return True
+
+    # 7. Distinguishing design/issue qualifier veto
+    qualifier_vetoes = (
+        ("PRIVATE ISSUE", ("PRIVATE ISSUE", "PRIVATELSSU", "PRIVATE LSSU")),
+        ("WEDGE-TAILED", ("WEDGE-TAILED", "WEDGE-TALLED", "WEDGETAILED")),
+        ("KOOKABURRA", ("KOOKABURRA",)),
+        ("KOALA", ("KOALA",)),
+        ("PANDA", ("PANDA",)),
+        ("NATIVE AMERICAN", ("NATIVE AMERICAN",)),
+        ("ONEIDA", ("ONEIDA", "GNEIDA")),
+        ("VALLEY FORGE", ("VALLEY FORGE", "VALLEYFORGE")),
+        ("BALD EAGLE", ("BALD EAGLE", "BALDEAGLE")),
+        ("FIRST PRESIDENT", ("FIRST PRESIDENT", "FIRSTPRESIDENT")),
+        ("PRESIDENTIAL", ("PRESIDENTIAL",)),
+        ("REPLICA", ("REPLICA", "COPY", "NOVELTY")),
+    )
+    for canon, aliases in qualifier_vetoes:
+        if any(a in upper for a in aliases):
+            if canon not in cand_blob and not any(a in cand_blob for a in aliases):
+                return True
+
+    if ("50 STATE QUARTERS" in series_u or "WASHINGTON QUARTER" in series_u) and any(
+        tok in upper for tok in ("GEORGE WASHINGTON", "FIRST PRESIDENT", "FIRSTPRESIDENT", "PRESIDENTIAL", "S1", "$1", "DOLLAR")
+    ):
+        return True
+
+    return False
+
+
 def _match_from_database(
     upper: str,
     hints: dict[str, Any],
@@ -532,7 +877,7 @@ def _match_from_database(
                 "confidence": 0.95,
                 "source": "STATIC_CATALOG",
                 "candidate": {
-                    "category": "CARD",
+                    "category": "SLAB" if str(hints.get("grading_service") or "NONE").upper() != "NONE" else "CARD",
                     "title": cand_title,
                     "country": "",
                     "year": str(card.release_year or ""),
@@ -549,6 +894,7 @@ def _match_from_database(
                     "serial_number": str(hints.get("serial_number") or ""),
                     "ai_confidence": 0.95,
                     "notes": "Matched from static trading card catalog.",
+                    "catalog_matcher_version": CATALOG_MATCHER_VERSION,
                     "card_game": card.card_game,
                     "set_name": card.set_name,
                     "set_code": card.set_code,
@@ -598,7 +944,7 @@ def _match_from_database(
                     "confidence": 0.93,
                     "source": "STATIC_CATALOG",
                     "candidate": {
-                        "category": "PAPER",
+                        "category": "SLAB" if str(hints.get("grading_service") or "NONE").upper() != "NONE" else "PAPER",
                         "title": cand_title,
                         "country": bn.country,
                         "year": bn.series,
@@ -615,6 +961,7 @@ def _match_from_database(
                         "serial_number": str(hints.get("serial_number") or ""),
                         "ai_confidence": 0.93,
                         "notes": "Matched from static banknote reference database.",
+                        "catalog_matcher_version": CATALOG_MATCHER_VERSION,
                     },
                     "specs": {
                         "catalog_number": bn.friedberg_number or bn.pick_number,
@@ -633,38 +980,26 @@ def _match_from_database(
         # C. Numismatics: keyword score from DB (no [:200] truncation)
         best_num: StaticNumismaticSpec | None = None
         best_score = 0
-        import re as _re
 
-        query_year = None
-        ym = _re.search(r"\b(18|19|20)\d{2}\b", upper)
-        if ym:
-            query_year = int(ym.group(0))
-        query_mint = None
-        mm = _re.search(r"\b(?:18|19|20)\d{2}\s*[- ]\s*([PDSCOW])\b", upper) or _re.search(
-            r"\b([PDSCOW])\s+(?:MINT|MORGAN|PEACE|MERCURY|LINCOLN|BUFFALO|WALKING|WASHINGTON)\b",
-            upper,
-        )
-        if mm:
-            query_mint = mm.group(1)
+        query_year, query_mint, _ = _extract_ocr_year_and_mint(upper, hints)
 
-        # Distinctive series tokens in the query — candidates missing them are heavily penalized.
+        # Unambiguous distinctive series tokens in the query — candidates missing them are penalized.
         _SERIES_ANCHORS = (
             "MORGAN",
-            "PEACE",
+            "PEACE DOLLAR",
             "MERCURY",
             "LINCOLN",
             "BUFFALO",
-            "WALKING",
+            "WALKING LIBERTY",
             "FRANKLIN",
             "KENNEDY",
-            "WASHINGTON",
-            "STANDING",
+            "STANDING LIBERTY",
             "BARBER",
             "JEFFERSON",
-            "INDIAN",
+            "INDIAN HEAD",
             "EISENHOWER",
             "SACAGAWEA",
-            "MAPLE",
+            "MAPLE LEAF",
             "LIBERTAD",
             "KRUGERRAND",
             "BRITANNIA",
@@ -679,29 +1014,40 @@ def _match_from_database(
         query_anchors = [a for a in _SERIES_ANCHORS if a in upper]
 
         for num in StaticNumismaticSpec.objects.all().iterator(chunk_size=200):
-            # Ignore 1–2 char mint-only keywords as primary hits (too noisy at guru scale).
-            usable_kw = [kw for kw in (num.keywords or []) if len(str(kw).strip()) > 2]
-            p_hits = sum(1 for kw in usable_kw if kw.upper() in upper)
-            s_hits = sum(1 for kw in num.secondary_keywords if len(str(kw).strip()) > 2 and kw.upper() in upper)
-            # Token fallback: require multiple distinctive tokens when phrase keywords miss
-            if p_hits == 0 and usable_kw:
-                for kw in usable_kw:
-                    tokens = [t for t in kw.upper().replace("-", " ").split() if len(t) > 2]
-                    if not tokens:
-                        continue
-                    hit_tokens = sum(1 for t in tokens if t in upper)
-                    if hit_tokens >= max(3, len(tokens) - 1) and hit_tokens >= 3:
-                        p_hits = max(p_hits, 1)
-                        s_hits += hit_tokens
-                        break
-            # Series / title anchors count as primary evidence
+            # Ignore short, bare-year, or generic standalone keywords (too noisy at guru scale).
+            usable_kw = [kw for kw in (num.keywords or []) if _is_distinctive_keyword(str(kw))]
+            p_hits = sum(1 for kw in usable_kw if _keyword_in_text(str(kw), upper))
+            s_hits = sum(
+                1
+                for kw in (num.secondary_keywords or [])
+                if _is_distinctive_keyword(str(kw)) and _keyword_in_text(str(kw), upper)
+            )
+            # Series / title anchors count as primary evidence only when non-contradictory
             series_u = (num.series or "").upper()
             title_u = (num.title or "").upper()
+            anchor_hits = 0
             for anchor in query_anchors:
                 if anchor in series_u or anchor in title_u:
-                    p_hits += 2
-                    s_hits += 2
+                    anchor_hits += 1
+            if anchor_hits > 0:
+                p_hits += anchor_hits * 2
+                s_hits += anchor_hits * 2
             if p_hits > 0:
+                if _candidate_contradicts_ocr(
+                    upper,
+                    hints,
+                    title=num.title or "",
+                    series=num.series or "",
+                    country=num.country or "",
+                    denomination=num.denomination or "",
+                    metal_type=num.metal_type or "NONE",
+                    year_start=num.year_start,
+                    year_end=num.year_end,
+                    valid_mint_marks=list(num.valid_mint_marks or []),
+                    weight_value=num.weight_value,
+                    extra_specs=num.extra_specs or {},
+                ):
+                    continue
                 sc = p_hits * 3 + s_hits
                 # Prefer exact year + mint-mark alignment for date/mint corpus rows
                 if query_year and num.year_start == query_year:
@@ -716,8 +1062,8 @@ def _match_from_database(
                     sc += 4
                 # Prefer longer/more specific primary keyword hits (e.g. 1893-S vs 1893)
                 for kw in usable_kw:
-                    ku = kw.upper()
-                    if ku in upper:
+                    ku = str(kw).upper()
+                    if _keyword_in_text(ku, upper):
                         sc += min(len(ku) // 8, 6)
                 if num.ref_key and num.ref_key.upper().replace("_", "-") in upper.replace(" ", "-"):
                     sc += 3
@@ -746,7 +1092,10 @@ def _match_from_database(
                 if yr
                 else f"{best_num.series} {best_num.denomination}".strip()
             )
-            if best_num.item_kind == StaticNumismaticSpec.ItemKind.VINTAGE_BAR:
+            grading_service_val = str(hints.get("grading_service") or "NONE").upper()
+            if grading_service_val != "NONE":
+                cat = "SLAB"
+            elif best_num.item_kind == StaticNumismaticSpec.ItemKind.VINTAGE_BAR:
                 cat = "BAR"
             elif best_num.item_kind in ("COIN", "BAR", "ROUND"):
                 cat = best_num.item_kind
@@ -783,12 +1132,13 @@ def _match_from_database(
                     "weight_value": str(best_num.weight_value or "0.0000"),
                     "weight_unit": best_num.weight_unit,
                     "purity": str(best_num.purity or "0.000000"),
-                    "grading_service": str(hints.get("grading_service") or "NONE"),
+                    "grading_service": grading_service_val,
                     "cert_number": str(hints.get("cert_number") or ""),
                     "grade": str(hints.get("grade") or ""),
                     "serial_number": str(hints.get("serial_number") or ""),
                     "ai_confidence": 0.90,
                     "notes": "Matched from static numismatic reference database.",
+                    "catalog_matcher_version": CATALOG_MATCHER_VERSION,
                     "mintage": best_num.mintage,
                     "mint_mark": mint_mark,
                     "composition": best_num.composition,
@@ -841,7 +1191,7 @@ def match_static_reference(
         cache_ver = cache.get("ref:match:version") or 1
     except Exception:
         cache_ver = 1
-    cache_key = f"ref:match:v{cache_ver}:{hashlib.sha256((upper + json.dumps(hints, sort_keys=True, default=str)).encode()).hexdigest()}"
+    cache_key = f"ref:match:m{CATALOG_MATCHER_VERSION}:v{cache_ver}:{hashlib.sha256((upper + json.dumps(hints, sort_keys=True, default=str)).encode()).hexdigest()}"
     try:
         cached = cache.get(cache_key)
         if cached is not None:
@@ -873,9 +1223,20 @@ def match_static_reference(
     best_item: ReferenceItem | None = None
     best_score = 0
     for item in STATIC_REFERENCE_CATALOG:
-        primary_hits = sum(1 for kw in item.keywords if kw in upper)
-        secondary_hits = sum(1 for kw in item.secondary_keywords if kw in upper)
+        primary_hits = sum(1 for kw in item.keywords if _keyword_in_text(kw, upper))
+        secondary_hits = sum(1 for kw in item.secondary_keywords if _keyword_in_text(kw, upper))
         if primary_hits == 0:
+            continue
+        if _candidate_contradicts_ocr(
+            upper,
+            hints,
+            title=item.title,
+            series=item.series,
+            country=item.country,
+            denomination=item.denomination,
+            metal_type=item.metal_type,
+            weight_value=item.weight_value,
+        ):
             continue
         score = primary_hits * 3 + secondary_hits
         # Require either a very specific primary phrase or corroborating context
@@ -914,6 +1275,7 @@ def match_static_reference(
             "serial_number": str(hints.get("serial_number") or ""),
             "ai_confidence": best_item.confidence,
             "notes": "Matched locally from static collectible reference catalog.",
+            "catalog_matcher_version": CATALOG_MATCHER_VERSION,
         },
         "specs": {
             "diameter_mm": best_item.diameter_mm,

@@ -213,3 +213,11 @@ def lookup_glossary_term(term: str) -> dict[str, str] | None:
         b = BANKNOTE_DESIGNATIONS[key]
         return {"term": b["code"], "category": "PAPER", "full_name": b["name"], "desc": b["desc"]}
     return None
+
+
+from .value_drivers import (  # noqa: E402, F401
+    GRADING_SERVICE_TIERS,
+    classify_grading_tier,
+    detect_third_tier_slab_brand,
+    detect_value_drivers,
+)

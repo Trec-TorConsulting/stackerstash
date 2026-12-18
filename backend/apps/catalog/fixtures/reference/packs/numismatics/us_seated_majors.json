@@ -17,10 +17,7 @@
     "is_high_counterfeit_risk": false,
     "catalog_numbers": {},
     "keywords": [
-      "SEATED",
-      "LIBERTY",
-      "HALF",
-      "DIME"
+      "SEATED LIBERTY HALF DIME"
     ],
     "secondary_keywords": [
       "SEATED LIBERTY HALF DIME"
@@ -59,9 +56,7 @@
     "is_high_counterfeit_risk": false,
     "catalog_numbers": {},
     "keywords": [
-      "SEATED",
-      "LIBERTY",
-      "DIME"
+      "SEATED LIBERTY DIME"
     ],
     "secondary_keywords": [
       "SEATED LIBERTY DIME"
@@ -100,9 +95,7 @@
     "is_high_counterfeit_risk": false,
     "catalog_numbers": {},
     "keywords": [
-      "SEATED",
-      "LIBERTY",
-      "QUARTER"
+      "SEATED LIBERTY QUARTER"
     ],
     "secondary_keywords": [
       "SEATED LIBERTY QUARTER"
@@ -141,10 +134,7 @@
     "is_high_counterfeit_risk": false,
     "catalog_numbers": {},
     "keywords": [
-      "SEATED",
-      "LIBERTY",
-      "HALF",
-      "DOLLAR"
+      "SEATED LIBERTY HALF DOLLAR"
     ],
     "secondary_keywords": [
       "SEATED LIBERTY HALF DOLLAR"
@@ -183,9 +173,7 @@
     "is_high_counterfeit_risk": false,
     "catalog_numbers": {},
     "keywords": [
-      "SEATED",
-      "LIBERTY",
-      "DOLLAR"
+      "SEATED LIBERTY DOLLAR"
     ],
     "secondary_keywords": [
       "SEATED LIBERTY DOLLAR"
@@ -227,10 +215,8 @@
     "is_high_counterfeit_risk": true,
     "catalog_numbers": {},
     "keywords": [
-      "1873",
-      "CC",
-      "SEATED",
-      "SEATED LIBERTY DIME"
+      "1873-CC SEATED LIBERTY DIME",
+      "1873 SEATED LIBERTY DIME"
     ],
     "secondary_keywords": [
       "SEATED LIBERTY DIME"
@@ -269,10 +255,8 @@
     "is_high_counterfeit_risk": true,
     "catalog_numbers": {},
     "keywords": [
-      "1870",
-      "CC",
-      "SEATED",
-      "SEATED LIBERTY QUARTER"
+      "1870-CC SEATED LIBERTY QUARTER",
+      "1870 SEATED LIBERTY QUARTER"
     ],
     "secondary_keywords": [
       "SEATED LIBERTY QUARTER"
@@ -311,10 +295,8 @@
     "is_high_counterfeit_risk": true,
     "catalog_numbers": {},
     "keywords": [
-      "1878",
-      "S",
-      "SEATED",
-      "SEATED LIBERTY HALF DOLLAR"
+      "1878-S SEATED LIBERTY HALF DOLLAR",
+      "1878 SEATED LIBERTY HALF DOLLAR"
     ],
     "secondary_keywords": [
       "SEATED LIBERTY HALF DOLLAR"
@@ -353,10 +335,8 @@
     "is_high_counterfeit_risk": true,
     "catalog_numbers": {},
     "keywords": [
-      "1870",
-      "S",
-      "SEATED",
-      "SEATED LIBERTY DOLLAR"
+      "1870-S SEATED LIBERTY DOLLAR",
+      "1870 SEATED LIBERTY DOLLAR"
     ],
     "secondary_keywords": [
       "SEATED LIBERTY DOLLAR"

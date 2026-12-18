@@ -334,8 +334,11 @@ def row(
         "is_high_counterfeit_risk": bool(is_key and item_kind in {"COIN", "BULLION"}),
         "catalog_numbers": {},
         "keywords": keywords
-        or ([str(year)] if year else [])
-        + [series.upper(), denomination.upper().replace("$", ""), country.upper()],
+        or (
+            [f"{year}{mark} {series.upper()}", f"{year} {series.upper()}"]
+            if year and mark
+            else ([f"{year} {series.upper()}"] if year else [series.upper()])
+        ),
         "secondary_keywords": [series.upper()],
         "extra_specs": dict(extra or {}),
         "sync_tier": "STATIC",
@@ -403,8 +406,11 @@ def year_mint_grid(
                     source=source if mintage is not None else CURATED,
                     item_kind=item_kind,
                     extra=extra_fn(y, m) if extra_fn else None,
-                    keywords=[str(y), series.upper(), denomination.upper()]
-                    + ([f"{y}-{m}"] if m else [str(y)]),
+                    keywords=(
+                        [f"{y}-{m} {series.upper()}", f"{y} {series.upper()}"]
+                        if m
+                        else [f"{y} {series.upper()}"]
+                    ),
                 )
             )
     return rows
@@ -513,7 +519,10 @@ def us_lincoln_memorial_shield() -> list[dict]:
                     mint=m,
                     source=SOURCE,
                     extra={"bicentennial_design": design},
-                    keywords=["2009", "LINCOLN", design.upper(), "BICENTENNIAL"],
+                    keywords=[
+                        f"2009-{m} LINCOLN {design.upper()}" if m else f"2009 LINCOLN {design.upper()}",
+                        f"2009 LINCOLN BICENTENNIAL {design.upper()}",
+                    ],
                 )
             )
     return memorial + shield + bicent
@@ -590,7 +599,7 @@ def us_jefferson_nickels() -> list[dict]:
                         mint=m,
                         source=SOURCE,
                         extra={"war_nickel": True},
-                        keywords=[str(y), "WAR NICKEL", "JEFFERSON", "SILVER"],
+                        keywords=[f"{y}-{m} JEFFERSON WAR NICKEL", f"{y} JEFFERSON WAR NICKEL"],
                     )
                 )
     return rows
@@ -657,7 +666,7 @@ def us_barber() -> list[dict]:
             is_key=True,
             source=SOURCE,
             extra={"key_tier": "KEY_DATE", "legendary": True},
-            keywords=["1894", "BARBER", "DIME", "S"],
+            keywords=["1894-S BARBER DIME", "1894 BARBER DIME"],
         )
     )
     return rows
@@ -696,7 +705,7 @@ def us_seated_majors() -> list[dict]:
                     "fine_troy_oz": "0.773440",
                     "composition": "90% Silver, 10% Copper",
                 },
-                keywords=["SEATED", "LIBERTY", "DOLLAR"],
+                keywords=["SEATED LIBERTY DOLLAR"],
             )
             r.update(
                 dict(
@@ -723,7 +732,7 @@ def us_seated_majors() -> list[dict]:
                     year_end=y1,
                     source=CURATED,
                     extra={"type_row": True},
-                    keywords=["SEATED", "LIBERTY"] + series.upper().split(),
+                    keywords=[series.upper()],
                 )
             )
     # Famous keys
@@ -747,7 +756,7 @@ def us_seated_majors() -> list[dict]:
             source=SOURCE,
             mint_name=f"U.S. Mint ({'Carson City' if mint == 'CC' else mint})",
             extra={"key_tier": "KEY_DATE"},
-            keywords=[str(year), mint, "SEATED", series.upper()],
+            keywords=[f"{year}-{mint} {series.upper()}", f"{year} {series.upper()}"],
         )
         if denom == "$1":
             r.update(
@@ -823,6 +832,12 @@ def us_modern_dollars() -> list[dict]:
                 break
             name = presidents[idx]
             for m in ["P", "D", "S"]:
+                pres_kw = [
+                    f"{year}-{m} {name.upper()} PRESIDENTIAL DOLLAR",
+                    f"{year} {name.upper()} PRESIDENTIAL DOLLAR",
+                ]
+                if name == "Washington":
+                    pres_kw.append(f"{year}-{m} GEORGE WASHINGTON PRESIDENTIAL DOLLAR")
                 rows.append(
                     row(
                         ref_key=f"us_pres_{year}_{name.lower()}_{m.lower()}",
@@ -835,7 +850,7 @@ def us_modern_dollars() -> list[dict]:
                         mint=m,
                         source=SOURCE,
                         extra={"president": name},
-                        keywords=[str(year), "PRESIDENTIAL", name.upper(), m],
+                        keywords=pres_kw,
                     )
                 )
             idx += 1
@@ -883,7 +898,7 @@ def us_state_atb_quarters() -> list[dict]:
                     mint=m,
                     source=SOURCE,
                     extra={"state": name, "state_code": code},
-                    keywords=[str(year), name.upper(), "STATE QUARTER", code, m],
+                    keywords=[f"{year}-{m} {name.upper()} STATE QUARTER", f"{year} {name.upper()} STATE QUARTER"],
                 )
             )
     # DC and territories 2009
@@ -908,7 +923,7 @@ def us_state_atb_quarters() -> list[dict]:
                     mint=m,
                     source=SOURCE,
                     extra={"territory": name, "code": code},
-                    keywords=["2009", name.upper(), "QUARTER", m],
+                    keywords=[f"2009-{m} {name.upper()} QUARTER", f"2009 {name.upper()} QUARTER"],
                 )
             )
     # ATB sample of all years 2010-2021 as type-per-year + note full park set INDEX
@@ -926,7 +941,11 @@ def us_state_atb_quarters() -> list[dict]:
                     mint=m,
                     source=SOURCE,
                     extra={"program": "ATB", "designs_per_year": 5},
-                    keywords=[str(year), "ATB", "AMERICA THE BEAUTIFUL", "QUARTER", m],
+                    keywords=[
+                        f"{year}-{m} AMERICA THE BEAUTIFUL QUARTER",
+                        f"{year} AMERICA THE BEAUTIFUL QUARTER",
+                        f"{year}-{m} ATB QUARTER",
+                    ],
                 )
             )
     return rows
@@ -935,11 +954,11 @@ def us_state_atb_quarters() -> list[dict]:
 def us_age_years() -> list[dict]:
     rows = []
     for year in range(1986, 2027):
-        for size, preset, denom in [
-            ("1oz", "gold_1oz", "$50"),
-            ("1_2oz", "gold_half", "$25"),
-            ("1_4oz", "gold_quarter", "$10"),
-            ("1_10oz", "gold_tenth", "$5"),
+        for size, size_label, preset, denom in [
+            ("1oz", "1 OZ", "gold_1oz", "$50"),
+            ("1_2oz", "1/2 OZ", "gold_half", "$25"),
+            ("1_4oz", "1/4 OZ", "gold_quarter", "$10"),
+            ("1_10oz", "1/10 OZ", "gold_tenth", "$5"),
         ]:
             rows.append(
                 row(
@@ -954,7 +973,7 @@ def us_age_years() -> list[dict]:
                     source=SOURCE,
                     mint_name="U.S. Mint (West Point)",
                     extra={"bullion": True, "size": size},
-                    keywords=[str(year), "AGE", "AMERICAN GOLD EAGLE", size.upper(), "GOLD"],
+                    keywords=[f"{year} AMERICAN GOLD EAGLE {size_label}", f"{year} GOLD EAGLE {size_label}"],
                 )
             )
     return rows
@@ -986,7 +1005,7 @@ def us_constitutional() -> list[dict]:
                     "factor_code": code,
                     "fine_oz_per_dollar_fv": factor,
                 },
-                keywords=["CONSTITUTIONAL", "JUNK SILVER", code, title.upper()],
+                keywords=[f"CONSTITUTIONAL {title.upper()}", f"JUNK SILVER {title.upper()}", code],
             )
         )
         rows[-1]["fine_troy_oz"] = factor
@@ -1019,7 +1038,7 @@ def world_bullion_years() -> list[dict]:
                 source="ROYAL_CANADIAN_MINT",
                 mint_name="Royal Canadian Mint",
                 extra={"bullion": True, "radial_lines_from": 2014},
-                keywords=[str(year), "MAPLE", "MAPLE LEAF", "CANADA", "SILVER", "1 OZ"],
+                keywords=[f"{year} CANADIAN SILVER MAPLE LEAF", f"{year} SILVER MAPLE LEAF"],
             )
         )
     for year in range(1979, 2027):
@@ -1036,7 +1055,7 @@ def world_bullion_years() -> list[dict]:
                 source="ROYAL_CANADIAN_MINT",
                 mint_name="Royal Canadian Mint",
                 extra={"bullion": True},
-                keywords=[str(year), "MAPLE", "GOLD", "CANADA", "1 OZ"],
+                keywords=[f"{year} CANADIAN GOLD MAPLE LEAF", f"{year} GOLD MAPLE LEAF"],
             )
         )
     # Libertad
@@ -1054,7 +1073,7 @@ def world_bullion_years() -> list[dict]:
                 source="BANXICO",
                 mint_name="Casa de Moneda de México",
                 extra={"bullion": True},
-                keywords=[str(year), "LIBERTAD", "MEXICO", "SILVER", "ONZA"],
+                keywords=[f"{year} MEXICAN SILVER LIBERTAD", f"{year} SILVER LIBERTAD"],
             )
         )
     # Krugerrand
@@ -1074,7 +1093,7 @@ def world_bullion_years() -> list[dict]:
                 is_key=(year == 1967),
                 mintage=50000 if year == 1967 else None,
                 extra={"bullion": True},
-                keywords=[str(year), "KRUGERRAND", "GOLD", "SOUTH AFRICA"],
+                keywords=[f"{year} GOLD KRUGERRAND", f"{year} SOUTH AFRICAN KRUGERRAND"],
             )
         )
     # Britannia Ag/Au
@@ -1092,7 +1111,7 @@ def world_bullion_years() -> list[dict]:
                 source="ROYAL_MINT_UK",
                 mint_name="The Royal Mint",
                 extra={"bullion": True, "purity_note": "0.999 from 2013; earlier 0.958"},
-                keywords=[str(year), "BRITANNIA", "SILVER", "UK"],
+                keywords=[f"{year} SILVER BRITANNIA", f"{year} BRITANNIA SILVER"],
             )
         )
     for year in range(1987, 2027):
@@ -1109,7 +1128,7 @@ def world_bullion_years() -> list[dict]:
                 source="ROYAL_MINT_UK",
                 mint_name="The Royal Mint",
                 extra={"bullion": True},
-                keywords=[str(year), "BRITANNIA", "GOLD", "UK"],
+                keywords=[f"{year} GOLD BRITANNIA", f"{year} BRITANNIA GOLD"],
             )
         )
     # Vienna Philharmonic
@@ -1127,7 +1146,7 @@ def world_bullion_years() -> list[dict]:
                 source=CURATED,
                 mint_name="Münze Österreich",
                 extra={"bullion": True},
-                keywords=[str(year), "PHILHARMONIC", "AUSTRIA", "SILVER"],
+                keywords=[f"{year} AUSTRIAN SILVER PHILHARMONIC", f"{year} SILVER PHILHARMONIC"],
             )
         )
     for year in range(1989, 2027):
@@ -1144,7 +1163,7 @@ def world_bullion_years() -> list[dict]:
                 source=CURATED,
                 mint_name="Münze Österreich",
                 extra={"bullion": True},
-                keywords=[str(year), "PHILHARMONIC", "AUSTRIA", "GOLD"],
+                keywords=[f"{year} AUSTRIAN GOLD PHILHARMONIC", f"{year} GOLD PHILHARMONIC"],
             )
         )
     return rows
@@ -1168,7 +1187,7 @@ def world_circulating_majors() -> list[dict]:
                 is_key=year in {1947, 1948},
                 mintage=18398 if year == 1948 else (21835 if year == 1947 else None),
                 extra={"silver_80": True},
-                keywords=[str(year), "CANADA", "DOLLAR", "SILVER"],
+                keywords=[f"{year} CANADIAN SILVER DOLLAR", f"{year} CANADA SILVER DOLLAR"],
             )
         )
     # Canadian 10c / 25c 80% type rows
@@ -1189,7 +1208,7 @@ def world_circulating_majors() -> list[dict]:
                 year_end=y1,
                 source="ROYAL_CANADIAN_MINT",
                 extra={"type_row": True, "fine_oz_per_dollar_fv": "0.60"},
-                keywords=["CANADA", "80%", "SILVER", series.upper()],
+                keywords=[series.upper(), f"CANADA 80% {series.upper()}"],
             )
         )
     # UK predecimal silver type norms
@@ -1211,7 +1230,7 @@ def world_circulating_majors() -> list[dict]:
                 year_end=y1,
                 source="ROYAL_MINT_UK",
                 extra={"type_row": True, "cupronickel_from": 1947},
-                keywords=["UK", "STERLING", series.upper()],
+                keywords=[series.upper(), f"{series.upper()} STERLING"],
             )
         )
     # Modern UK £1 / £2 type
@@ -1227,7 +1246,7 @@ def world_circulating_majors() -> list[dict]:
                 year=year,
                 source="ROYAL_MINT_UK",
                 extra={"round_pound": True},
-                keywords=[str(year), "POUND", "UK", "ONE POUND"],
+                keywords=[f"{year} UK ONE POUND", f"{year} UK ROUND POUND"],
             )
         )
     for year in range(2017, 2027):
@@ -1242,7 +1261,7 @@ def world_circulating_majors() -> list[dict]:
                 year=year,
                 source="ROYAL_MINT_UK",
                 extra={"bimetallic": True, "sides": 12},
-                keywords=[str(year), "POUND", "UK", "12-SIDED"],
+                keywords=[f"{year} UK 12-SIDED POUND", f"{year} UK ONE POUND 12-SIDED"],
             )
         )
     for year in range(1997, 2027):
@@ -1257,25 +1276,34 @@ def world_circulating_majors() -> list[dict]:
                 year=year,
                 source="ROYAL_MINT_UK",
                 extra={"bimetallic": True},
-                keywords=[str(year), "TWO POUND", "UK"],
+                keywords=[f"{year} UK TWO POUND"],
             )
         )
-    # Mexican circulating silver types
-    rows.append(
-        row(
-            ref_key="mx_peso_silver_type",
-            title="Mexican silver peso circulating types",
-            country="Mexico",
-            series="Mexican Silver Peso",
-            denomination="1 Peso",
-            preset="ag_1oz999_mx",
-            year=1920,
-            year_end=1945,
-            source="BANXICO",
-            extra={"type_row": True},
-            keywords=["MEXICO", "PESO", "SILVER"],
+    # Mexican circulating silver types (1920-1945 0.720 fine silver peso)
+    mx_peso = row(
+        ref_key="mx_peso_silver_type",
+        title="Mexican silver peso circulating types",
+        country="Mexico",
+        series="Mexican Silver Peso",
+        denomination="1 Peso",
+        preset="ag_1oz999_mx",
+        year=1920,
+        year_end=1945,
+        source="BANXICO",
+        extra={"type_row": True},
+        keywords=["MEXICAN SILVER PESO", "MEXICO 0.720 PESO"],
+    )
+    mx_peso.update(
+        dict(
+            purity="0.720000",
+            weight_value="0.385800",
+            fine_troy_oz="0.385800",
+            gross_weight_grams="16.6667",
+            diameter_mm="34.00",
+            composition="72% Silver, 28% Copper",
         )
     )
+    rows.append(mx_peso)
     return rows
 
 

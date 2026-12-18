@@ -51,16 +51,16 @@ jest.mock('react-native-vision-camera', () => {
       requestPermission: jest.fn(async () => true),
     }),
     useFrameOutput: () => ({ kind: 'frame' }),
-    usePhotoOutput: () => ({
+    usePhotoOutput: jest.fn(() => ({
       capturePhotoToFile: jest.fn(async () => ({
         filePath: '/tmp/mock_capture.jpg',
         width: 1600,
         height: 1600,
       })),
       prepareSettings: jest.fn(async () => undefined),
-    }),
+    })),
     CommonResolutions: { UHD_4_3: { width: 3024, height: 4032 } },
-    useCameraDevice: () => ({ id: 'back' }),
+    useCameraDevice: jest.fn(() => ({ id: 'back' })),
   };
 });
 

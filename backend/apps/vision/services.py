@@ -94,6 +94,8 @@ Return ONLY valid JSON with these exact keys:
   "cert_number": "",
   "grade": "",
   "slab_designation": "",
+  "variety": "",
+  "error_type": "",
   "estimated_grade": "",
   "serial_number": "",
   "card_game": "",
@@ -123,12 +125,18 @@ Strict rules:
 - NEVER invent or guess a cert_number or serial_number. Only populate them if clearly legible in the image or barcode hint.
 - Check carefully whether the image shows a real physical item vs. a photo of a screen/monitor, a printed photo, a screenshot, or a synthetic/edited image. Set authenticity flags and add concise warnings if suspicious.
 - If the item is encapsulated in a third-party grading slab (PCGS, NGC, PMG, PCGS Banknote, CACG, ANACS, ICG, PSA, BGS, CGC, SGC, TAG, etc.), set "category" to "SLAB", populate "grading_service", "grade", "cert_number" (the slab certification/registry number), and "slab_designation" (e.g., First Strike, Early Releases, DCAM, UCAM, PL, DMPL, EPQ, PPQ, Star, CAC, Pedigree, Gem Mint, Pristine). PCGS labels print the coin spec and the certification number as spec/cert (for example 5875.64/53646429). Put only the digits after the slash in "cert_number".
+- STRICT ANTI-HALLUCINATION SLAB RULE: ONLY set "grading_service" to "PCGS", "NGC", "CACG", "ANACS", "ICG", "PMG", "PSA", "BGS", "CGC", "SGC", or "TAG" if that EXACT company name or logo is visibly legible on the slab label! Third-tier or unbranded holders (such as SGS / Star Grading Service with eagle/flag labels and 15-20 digit barcodes, NNC, INB, PCI, SEGS) MUST use "grading_service": "OTHER". NEVER insert hyphens into barcodes that do not visibly have hyphens.
+- CANONICAL SOVEREIGN BULLION RULE: For 1 oz sovereign bullion coins (American Silver Eagle, American Gold Eagle, American Gold Buffalo, Canadian Maple Leaf, British Britannia, Austrian Philharmonic, South African Krugerrand), ALWAYS set weight_value=1.0 and weight_unit="OZ_T" (NEVER "31.1 G"), use the official year printed on the coin/holder, and use canonical series/titles like "2026 American Silver Eagle" (without trailing "$1" or "1 oz").
+- PRIVY MARKS, MINT ERRORS & DIE VARIETIES (HIGH-VALUE FACTORS): Carefully inspect obverse and reverse fields for privy marks (2026 250th Anniversary Liberty Bell privy, 9/11 privy, 2020 V75 WWII privy, 2021 O/CC privies, 2024 Star privy, 2025 Eagle/Army/Navy/Marine Corps privies) and mint errors/varieties (Missing Edge Lettering, Wounded Eagle, Cheerios Dollar, DDO/DDR Doubled Die, RPM/OMM, Off-Center, Broadstrike, Wrong Planchet, Cud, Clipped Planchet). Record any detected privy/variety in "variety" (and include it in "title"), and any mint error in "error_type".
 - For trading cards, Pokémon cards, Magic: The Gathering, Yu-Gi-Oh!, Lorcana, One Piece, or sports cards (Topps, Panini, Upper Deck, Bowman, etc.): set "category" to "CARD" (or "SLAB" if inside a PSA/BGS/CGC/SGC/TAG slab), default "metal_type" to "NONE" and "weight_value" to 0 for paper/cardstock, BUT if the card is an actual precious-metal card (solid gold/silver/copper metal card, minted metal collectible, stated troy weight or .999 fineness on the card/COA), set metal_type/weight/purity accordingly and keep category="CARD". Do not confuse finish names like "Gold Parallel" or "Gold Holofoil" with actual metal content. Populate "card_game" (e.g. "Pokémon", "Magic: The Gathering", "Basketball", "Baseball", "Football"), "set_name" (including insert/subset name like "Quest for the Crown"), "set_code", "card_number" (e.g. "4/102", "256", "QC-7"), "serial_number" (for numbered parallels like "0644/2026" or "15/99" on front or back), "rarity", "card_finish" (Holo, Reverse Holo, Full Art, Alt Art, Foil, Refractor, Gold Parallel, Rookie Card / RC, etc.), "card_edition" (1st Edition, Shadowless, Unlimited, etc.), "language", and "raw_condition" (NM, LP, MP, HP, DMG) if ungraded.
 - For paper currency (including slabbed banknotes) or serialized bars, put the note/bar serial number in "serial_number" (separate from the slab "cert_number").
 - For Goldbacks (Aurum/Goldback Inc. 24K .9999 gold foil voluntary currency notes across Utah, Nevada, New Hampshire, Wyoming, South Dakota, Florida, Oklahoma, Arizona, Idaho, California, etc.), NEVER confuse fractional Goldbacks with troy-ounce bullion: 1/4 = 0.00025 ozt (1/4,000), 1/2 = 0.0005 ozt (1/2,000), 1 = 0.001 ozt (1/1,000), 2 = 0.002 ozt (1/500), 5 = 0.005 ozt (1/200), 10 = 0.01 ozt (1/100), 25 = 0.025 ozt (1/40), 50 = 0.05 ozt (1/20), 100 = 0.1 ozt (1/10). Set category="PAPER", metal_type="GOLD", purity=0.9999, weight_unit="OZ_T", and read the exact year and serial number printed on the note.
 - For micro / fractional precious-metal ROUNDS and tiny capsule pieces (Air-Tite / direct-fit capsules, "micro gold", novelty themes like 420/cannabis leaf, Liquid Bullion, Monarch Precious Metals, etc.): ALWAYS read stamped weight legends such as "1/500 OZT", "1/1000 oz", "1/2000 oz", "0.5g", "1g" before guessing. Set category="ROUND", weight_unit to match the stamp (OZ_T for troy fractions, G for gram stamps), purity from the stamp (.999 / .9999), and NEVER invent 1 oz bullion weight or leave weight_value=0 when a fractional legend is visible or strongly implied. Typical dens: 1/2000 ozt=0.0005, 1/1000 ozt=0.001, 1/500 ozt=0.002, 1/250 ozt=0.004, 1/10 g=0.1g, 0.5g, 1g. Put the stamped fraction into "denomination" (e.g. "1/500 ozt").
 - For pieces housed in a cardboard 2x2 coin flip: the subject is the piece, not the holder. If a circulating denomination is visible (cent, nickel, dime, quarter, half dollar, or dollar), set category="COIN" and do NOT copy handwritten fineness or troy weight off the cardboard. Record the holder in notes (for example "Housed in a 2x2.") and keep the title as the coin. If the flip or the piece shows fineness and weight and there is no circulating denomination, populate metal_type, weight_value, weight_unit, and purity from those notations and set category="COIN" for a round or "BAR" for a bar.
-- For 2026 United States Semiquincentennial circulating coins: the Emerging Liberty dime shows Liberty with dual date "1776 ~ 2026" (or 1776-2026) and reverse eagle with "ONE DIME" / "LIBERTY OVER TYRANNY" / "UNITED STATES OF AMERICA". This is a clad circulating 10-cent coin (NOT micro gold/silver, NOT 1/1000 oz bullion). Set category="COIN", title like "2026 Emerging Liberty Dime", year="2026", denomination="10 Cents", series="Emerging Liberty", metal_type="NONE", weight_value=2.268, weight_unit="G", country="United States". Never invent .9999 fineness or fractional troy-oz weights for ONE DIME legends.
+- For 2026 United States Semiquincentennial circulating coins:
+  * Emerging Liberty dime ("1776 ~ 2026", "ONE DIME", "LIBERTY OVER TYRANNY"): set category="COIN", title="2026 Emerging Liberty Dime", year="2026", denomination="10 Cents", series="Emerging Liberty", metal_type="NONE", weight_value=2.268, weight_unit="G", country="United States". Never invent .9999 fineness or fractional troy-oz weights for ONE DIME legends.
+  * Semiquincentennial Half Dollar ("KNOWLEDGE IS THE ONLY GUARDIAN OF TRUE LIBERTY", "HALF DOLLAR", passing the torch, dual-date 1776-2026): set category="COIN", title="2026 Semiquincentennial Half Dollar", year="2026", denomination="50 Cents", series="Semiquincentennial Half Dollar", metal_type="NONE", weight_value=11.34, weight_unit="G", country="United States".
+  * Native American $1 Coin ("ONEIDA ALLIES", "VALLEY FORGE", "$1"): clad manganese-brass dollar, set category="COIN" (or "SLAB" if graded), series="Native American $1 Coin", denomination="$1", metal_type="NONE", weight_value=8.1, weight_unit="G", country="United States".
 - If the item is packaged in an Assay Card, Certificate of Authenticity (CoA) card, or Proof Set, treat the printed specifications on the card/CoA (Issuing Country, Year, Face Value, Metal, Fineness/Purity, Weight, Mintage, Serial Number) as authoritative over any design-name guess, and set "category" to "COIN" (or "BAR" if a bar) rather than "ROUND".
 - Put certified slab grades in "grade" ONLY if it is a third-party slab; put raw/unverified condition estimates in "estimated_grade".
 - Set "ai_confidence" between 0.0 and 1.0.
@@ -357,7 +365,12 @@ def _apply_lincoln_memorial_copper_specs(candidate: dict[str, Any]) -> None:
     candidate.pop("fractional_metal_key", None)
 
 
-def _normalize_candidate(raw: dict[str, Any], barcode_hint: str | None = None) -> dict[str, Any]:
+def _normalize_candidate(
+    raw: dict[str, Any],
+    barcode_hint: str | None = None,
+    *,
+    ocr_text: str = "",
+) -> dict[str, Any]:
     grading_service = str(raw.get("grading_service") or "NONE").upper()
     card_game = str(raw.get("card_game") or "").strip()
     coin_context = _looks_like_coin_context(raw)
@@ -474,6 +487,7 @@ def _normalize_candidate(raw: dict[str, Any], barcode_hint: str | None = None) -
     if _is_circulating_cent_face(candidate, is_card=is_card):
         _clear_circulating_cent_bullion(candidate, saw_flip=saw_flip)
 
+    from apps.catalog.canonical_identity import canonicalize_identity_candidate
     from apps.catalog.fractional_metal import normalize_fractional_metal_candidate
     from apps.catalog.goldback import normalize_goldback_candidate
     from apps.catalog.silverback import normalize_silverback_candidate
@@ -483,6 +497,11 @@ def _normalize_candidate(raw: dict[str, Any], barcode_hint: str | None = None) -
     candidate = normalize_silverback_candidate(candidate)
     candidate = normalize_us_circulating_candidate(candidate)
     candidate = normalize_fractional_metal_candidate(candidate)
+    candidate = canonicalize_identity_candidate(
+        candidate,
+        ocr_text=ocr_text,
+        barcode_hint=barcode_hint,
+    )
     # Paper/cardstock TCG & sports cards default to no metal. Keep bullion only when
     # the payload looks like a real precious-metal card (not "Gold Parallel" finishes).
     if is_card and not _looks_like_precious_metal_card(candidate):
@@ -510,6 +529,10 @@ def _normalize_candidate(raw: dict[str, Any], barcode_hint: str | None = None) -
         else:
             field_confidences[key] = base_conf
     candidate["field_confidences"] = field_confidences
+    if raw.get("catalog_matcher_version") is not None:
+        candidate["catalog_matcher_version"] = raw["catalog_matcher_version"]
+    if raw.get("collection_set_key"):
+        candidate["collection_set_key"] = raw["collection_set_key"]
     return candidate
 
 
@@ -1097,6 +1120,12 @@ _COIN_DENOM_OCR_RE = re.compile(
     re.I,
 )
 _EMPTY_DENOM = frozenset({"", "NOT APPLICABLE", "N/A", "NONE", "NA"})
+_GENERIC_PLACEHOLDER_TITLE_RE = re.compile(
+    r"^(?:(?:NGC|PCGS|PCGS\s+BANKNOTE|ANACS|ICG|CACG|CAC|PMG|PSA|BGS|CGC|SGC|TAG)\s*)?"
+    r"(?:(?:MS|PR|PF|AU|XF|EF|VF|VG|AG|FR|PO)\s*-?\s*\d{1,2}\s*)?"
+    r"(?:COIN|SLAB|NOTE|BANKNOTE|CARD|ITEM|UNKNOWN)$",
+    re.I,
+)
 
 
 def _ocr_text_candidate_is_grounded(
@@ -1115,6 +1144,38 @@ def _ocr_text_candidate_is_grounded(
     category = str(cand.get("category") or hints.get("category") or "").upper()
     metal = str(cand.get("metal_type") or hints.get("metal_type") or "NONE").upper()
     denom = str(cand.get("denomination") or hints.get("denomination") or "").upper().strip()
+
+    if not title.strip() or _GENERIC_PLACEHOLDER_TITLE_RE.fullmatch(title.strip()):
+        return False
+
+    try:
+        conf = float(cand.get("ai_confidence") or 0.0)
+    except (TypeError, ValueError):
+        conf = 0.0
+    if 0.0 < conf < 0.75:
+        return False
+
+    if hints.get("looks_like_slab"):
+        svc = str(cand.get("grading_service") or "NONE").upper()
+        if not svc or svc == "NONE":
+            return False
+        if not str(cand.get("grade") or "").strip() and not str(cand.get("cert_number") or "").strip():
+            return False
+
+    from apps.catalog.reference_catalog import _candidate_contradicts_ocr
+
+    if _candidate_contradicts_ocr(
+        text,
+        hints,
+        title=str(cand.get("title") or ""),
+        series=str(cand.get("series") or ""),
+        country=str(cand.get("country") or ""),
+        denomination=str(cand.get("denomination") or ""),
+        metal_type=str(cand.get("metal_type") or "NONE"),
+        weight_value=cand.get("weight_value"),
+        allow_unspecified_metal=True,
+    ):
+        return False
 
     # Strong slab / card evidence may short-circuit without Vision.
     if hints.get("grading_service") not in (None, "", "NONE") and hints.get("cert_number"):
@@ -1182,12 +1243,28 @@ def _ocr_text_candidate_is_grounded(
 
 
 def _cached_ocr_text_hit_is_safe(provider_used: str | None, candidate: dict[str, Any] | None) -> bool:
-    """Reject poisoned OCR_TEXT cache entries that look like speculative bullion/medals."""
-    if (provider_used or "").upper() != "OCR_TEXT":
-        return True
+    """Reject poisoned OCR_TEXT or pre-v2 LOCAL_CATALOG/COLLECTION_LEARNING cache entries."""
+    prov = (provider_used or "").upper()
     cand = candidate or {}
-    metal = str(cand.get("metal_type") or "NONE").upper()
+    if prov in ("LOCAL_CATALOG", "COLLECTION_LEARNING"):
+        from apps.catalog.reference_catalog import CATALOG_MATCHER_VERSION
+
+        try:
+            return int(cand.get("catalog_matcher_version") or 0) >= CATALOG_MATCHER_VERSION
+        except (TypeError, ValueError):
+            return False
+    if prov != "OCR_TEXT":
+        return True
     title = str(cand.get("title") or "").upper()
+    if not title.strip() or _GENERIC_PLACEHOLDER_TITLE_RE.fullmatch(title.strip()):
+        return False
+    try:
+        conf = float(cand.get("ai_confidence") or 0.0)
+    except (TypeError, ValueError):
+        conf = 0.0
+    if 0.0 < conf < 0.70:
+        return False
+    metal = str(cand.get("metal_type") or "NONE").upper()
     denom = str(cand.get("denomination") or "").upper().strip()
     if denom not in _EMPTY_DENOM:
         return True
@@ -1339,7 +1416,7 @@ def _attempt_ocr_fallback(
             logger.debug("OCR text-only LLM (%s) failed: %s", label, _sanitize_error_message(str(exc)))
 
     raw_parsed = parsed_res["parsed"] if parsed_res else hints
-    candidate = _normalize_candidate(raw_parsed, barcode_hint)
+    candidate = _normalize_candidate(raw_parsed, barcode_hint, ocr_text=ocr_text)
     candidate = _enrich_candidate_from_catalog(candidate, workspace)
 
     job = IdentificationJob.objects.create(
@@ -1439,7 +1516,7 @@ def _build_vision_composite(
             canvas.thumbnail((max_side, max_side), Image.Resampling.LANCZOS)
         clean = strip_image_metadata(canvas)
         out = io.BytesIO()
-        clean.save(out, format="JPEG", quality=85, optimize=True)
+        clean.save(out, format="JPEG", quality=90, optimize=True)
         return [(out.getvalue(), "image/jpeg")]
     except Exception:
         return images
@@ -1455,8 +1532,15 @@ def _record_vision_success(
     warning: str | None = None,
     quota_deferred: bool = False,
     cache_result: bool = True,
+    *,
+    ocr_text: str = "",
 ) -> dict[str, Any]:
-    candidate = _normalize_candidate(res["parsed"], barcode_hint)
+    effective_ocr = ocr_text or str((res.get("raw") or {}).get("ocr_text") or "")
+    candidate = _normalize_candidate(res["parsed"], barcode_hint, ocr_text=effective_ocr)
+    if provider_used in ("LOCAL_CATALOG", "COLLECTION_LEARNING") and "catalog_matcher_version" not in candidate:
+        from apps.catalog.reference_catalog import CATALOG_MATCHER_VERSION
+
+        candidate["catalog_matcher_version"] = CATALOG_MATCHER_VERSION
     grounded = bool(
         barcode_hint
         or str(candidate.get("cert_number") or "").strip()
@@ -1546,6 +1630,8 @@ def _identify_with_platform_gemini(
     intake_mode: str,
     deadline: float,
     provider_errors: list[str],
+    cache_result: bool = True,
+    ocr_text: str = "",
 ) -> dict[str, Any] | None:
     """Metered server-key Gemini when the vault has no vision BYOK credential."""
     from apps.accounts.platform_vision import (
@@ -1585,7 +1671,14 @@ def _identify_with_platform_gemini(
             workspace.id,
         )
         return _record_vision_success(
-            workspace, "PLATFORM_GEMINI", res, images, barcode_hint, intake_mode
+            workspace,
+            "PLATFORM_GEMINI",
+            res,
+            images,
+            barcode_hint,
+            intake_mode,
+            cache_result=cache_result,
+            ocr_text=ocr_text,
         )
     except Exception as exc:
         if reserved:
@@ -1731,8 +1824,30 @@ def identify_images(
             if cert_cached.get("grade") and not hints.get("grade"):
                 hints["grade"] = cert_cached["grade"]
 
+    if identify_mode != "fast_local":
+        cert_hit = _try_live_cert_identification(
+            workspace=workspace,
+            hints=hints,
+            images=images,
+            barcode_hint=barcode_hint,
+            intake_mode=intake_mode,
+            deadline=deadline,
+        )
+        if cert_hit is not None:
+            return cert_hit
+
+    incomplete_slab = bool(
+        identify_mode != "fast_local"
+        and hints.get("looks_like_slab")
+        and (
+            str(hints.get("grading_service") or "NONE").upper() == "NONE"
+            or not str(hints.get("grade") or "").strip()
+            or not str(hints.get("cert_number") or "").strip()
+        )
+    )
+
     static_match = match_static_reference(ocr_text, hints)
-    if static_match and static_match.get("candidate"):
+    if static_match and static_match.get("candidate") and not incomplete_slab:
         merged_raw = dict(static_match["candidate"])
         specs = dict(static_match.get("specs") or {})
         for key in (
@@ -1774,9 +1889,11 @@ def identify_images(
         )
 
     # Global collection learnings + static packs before Vision AI (community / non-BYOK path)
+    learned_set_key: str | None = None
     try:
-        from apps.catalog.collection_learning import lookup_identity_from_learnings
+        from apps.catalog.collection_learning import PROMOTE_MIN_CONFIDENCE, lookup_identity_from_learnings
         from apps.catalog.collection_models import CollectionPack
+        from apps.catalog.reference_catalog import CATALOG_MATCHER_VERSION, _candidate_contradicts_ocr
 
         learned = lookup_identity_from_learnings(
             {
@@ -1785,30 +1902,61 @@ def identify_images(
                 "year": hints.get("year"),
                 "mint_mark": hints.get("mint_mark"),
                 "denomination": hints.get("denomination"),
+                "card_number": hints.get("card_number"),
+                "set_code": hints.get("set_code"),
             }
         )
         if learned and learned.get("set_key"):
-            pack = CollectionPack.objects.filter(set_key=learned["set_key"]).first()
-            candidate = _normalize_candidate(
-                {
-                    "title": (pack.name if pack else learned.get("set_name")) or hints.get("title") or learned["set_key"],
-                    "series": pack.name if pack else hints.get("series"),
-                    "year": hints.get("year"),
-                    "mint_mark": hints.get("mint_mark"),
-                    "category": hints.get("category") or "COIN",
-                },
-                barcode_hint,
+            learned_set_key = learned["set_key"]
+            has_grounded_identity = bool(
+                hints.get("year")
+                and (
+                    hints.get("denomination")
+                    or (hints.get("metal_type") not in (None, "", "NONE"))
+                    or hints.get("card_number")
+                )
             )
-            candidate["collection_set_key"] = learned["set_key"]
-            return _record_vision_success(
-                workspace,
-                "COLLECTION_LEARNING",
-                {"parsed": candidate, "raw": {"learning": learned, "ocr_text": ocr_text}},
-                images,
-                barcode_hint,
-                intake_mode,
-                warning="Identified via global collection learnings / static packs (0 AI tokens).",
-            )
+            if (
+                not incomplete_slab
+                and float(learned.get("confidence") or 0.0) >= PROMOTE_MIN_CONFIDENCE
+                and has_grounded_identity
+            ):
+                pack = CollectionPack.objects.filter(set_key=learned["set_key"]).first()
+                learned_payload = dict(hints)
+                learned_payload.update(
+                    {
+                        "title": (
+                            hints.get("title")
+                            or (pack.name if pack else learned.get("set_name"))
+                            or learned["set_key"]
+                        ),
+                        "series": (pack.name if pack else None) or hints.get("series") or learned.get("set_name"),
+                        "category": hints.get("category") or "COIN",
+                        "ai_confidence": learned.get("confidence"),
+                        "collection_set_key": learned["set_key"],
+                        "catalog_matcher_version": CATALOG_MATCHER_VERSION,
+                    }
+                )
+                candidate = _normalize_candidate(learned_payload, barcode_hint)
+                if not _candidate_contradicts_ocr(
+                    (ocr_text or "").upper(),
+                    hints,
+                    title=str(candidate.get("title") or ""),
+                    series=str(candidate.get("series") or ""),
+                    country=str(candidate.get("country") or ""),
+                    denomination=str(candidate.get("denomination") or ""),
+                    metal_type=str(candidate.get("metal_type") or "NONE"),
+                    weight_value=candidate.get("weight_value"),
+                ):
+                    return _record_vision_success(
+                        workspace,
+                        "COLLECTION_LEARNING",
+                        {"parsed": candidate, "raw": {"learning": learned, "ocr_text": ocr_text}},
+                        images,
+                        barcode_hint,
+                        intake_mode,
+                        warning="Identified via global collection learnings / static packs (0 AI tokens).",
+                    )
     except Exception as exc:
         logger.debug("Collection learning lookup skipped: %s", exc)
 
@@ -1844,20 +1992,53 @@ def identify_images(
             "quota_deferred": True,
         }
 
-    cert_hit = _try_live_cert_identification(
-        workspace=workspace,
-        hints=hints,
-        images=images,
-        barcode_hint=barcode_hint,
-        intake_mode=intake_mode,
-        deadline=deadline,
-    )
-    if cert_hit is not None:
-        return cert_hit
+    # Pre-Vision image focus / blur guard: avoid sending pure out-of-focus bokeh
+    # to Vision AI (which causes hallucinated coin identities on blurry capsules).
+    any_severely_blurry = False
+    all_severely_blurry = False
+    if images:
+        from apps.catalog.image_processing import analyze_image_quality_and_forensics
+
+        blur_flags: list[bool] = []
+        for raw_img, _ in images:
+            try:
+                q_res = analyze_image_quality_and_forensics(raw_img, mode=intake_mode)
+                blur_flags.append(bool((q_res.get("metrics") or {}).get("is_severely_blurry")))
+            except Exception:
+                blur_flags.append(False)
+        any_severely_blurry = any(blur_flags)
+        all_severely_blurry = bool(blur_flags) and all(blur_flags)
+
+    ocr_alnum_len = len(re.sub(r"[^A-Za-z0-9]", "", ocr_text or ""))
+    has_cert_or_barcode = bool(barcode_hint or hints.get("cert_number"))
+    if all_severely_blurry and ocr_alnum_len < 15 and not has_cert_or_barcode:
+        fallback_candidate = _normalize_candidate({}, barcode_hint, ocr_text=ocr_text)
+        job = IdentificationJob.objects.create(
+            workspace=workspace,
+            status=IdentificationJob.Status.MANUAL_FALLBACK,
+            provider_used="MANUAL",
+            parsed_candidate=fallback_candidate,
+            error_message="Images failed interior focus/blur check prior to Vision AI",
+        )
+        v_status, v_warnings = _run_image_verification(images, None, intake_mode)
+        return {
+            "job_id": str(job.id),
+            "provider_used": "MANUAL",
+            "candidate": fallback_candidate,
+            "warning": (
+                "Photos are too blurry to read coin details reliably. "
+                "Move the camera slightly farther back (or let focus lock) and retake."
+            ),
+            "verification_status": v_status,
+            "verification_warnings": v_warnings,
+            "quota_deferred": False,
+        }
 
     prompt = IDENTIFICATION_PROMPT
     if barcode_hint:
         prompt += f"\nDetected slab barcode/QR hint: {barcode_hint}\n"
+    if learned_set_key:
+        prompt += f"\nHint: collection learning candidate set_key={learned_set_key} (verify visually).\n"
 
     gemini_key = _get_secret(workspace, ProviderCredential.Provider.GEMINI)
     openai_key = _get_secret(workspace, ProviderCredential.Provider.OPENAI_API_KEY)
@@ -1926,7 +2107,7 @@ def identify_images(
     # 4. Compact composite Vision AI escalation
     if ocr_text and ocr_text.strip():
         prompt += f"\nLocal OCR text extracted from the image(s) (verify visually, may be partial):\n{ocr_text.strip()[:600]}\n"
-    compact_vision_images = _build_vision_composite(vision_images, max_side=1280)
+    compact_vision_images = _build_vision_composite(vision_images, max_side=1600)
 
     has_byok = bool(
         gemini_key or openai_key or anthropic_key or groq_key or openrouter_key or ollama_url
@@ -1941,6 +2122,8 @@ def identify_images(
             intake_mode=intake_mode,
             deadline=deadline,
             provider_errors=provider_errors,
+            cache_result=not any_severely_blurry,
+            ocr_text=ocr_text,
         )
         if platform_hit is not None:
             return platform_hit
@@ -1959,7 +2142,14 @@ def identify_images(
                     timeout=min(25.0, max(5.0, remaining)),
                 )
                 return _record_vision_success(
-                    workspace, "GEMINI", res, images, barcode_hint, intake_mode
+                    workspace,
+                    "GEMINI",
+                    res,
+                    images,
+                    barcode_hint,
+                    intake_mode,
+                    cache_result=not any_severely_blurry,
+                    ocr_text=ocr_text,
                 )
             except Exception as exc:
                 err_msg = _sanitize_error_message(str(exc))
@@ -1987,7 +2177,14 @@ def identify_images(
                         timeout=min(25.0, remaining),
                     )
                     return _record_vision_success(
-                        workspace, "OPENAI", res, images, barcode_hint, intake_mode
+                        workspace,
+                        "OPENAI",
+                        res,
+                        images,
+                        barcode_hint,
+                        intake_mode,
+                        cache_result=not any_severely_blurry,
+                        ocr_text=ocr_text,
                     )
                 except Exception as exc:
                     err_msg = _sanitize_error_message(str(exc))
@@ -2014,7 +2211,14 @@ def identify_images(
                         timeout=min(25.0, remaining),
                     )
                     return _record_vision_success(
-                        workspace, "CLAUDE", res, images, barcode_hint, intake_mode
+                        workspace,
+                        "CLAUDE",
+                        res,
+                        images,
+                        barcode_hint,
+                        intake_mode,
+                        cache_result=not any_severely_blurry,
+                        ocr_text=ocr_text,
                     )
                 except Exception as exc:
                     err_msg = _sanitize_error_message(str(exc))
@@ -2043,7 +2247,14 @@ def identify_images(
                         timeout=min(25.0, remaining),
                     )
                     return _record_vision_success(
-                        workspace, "GROQ", res, images, barcode_hint, intake_mode
+                        workspace,
+                        "GROQ",
+                        res,
+                        images,
+                        barcode_hint,
+                        intake_mode,
+                        cache_result=not any_severely_blurry,
+                        ocr_text=ocr_text,
                     )
                 except Exception as exc:
                     err_msg = _sanitize_error_message(str(exc))
@@ -2071,7 +2282,14 @@ def identify_images(
                         timeout=min(25.0, remaining),
                     )
                     return _record_vision_success(
-                        workspace, "OPENROUTER", res, images, barcode_hint, intake_mode
+                        workspace,
+                        "OPENROUTER",
+                        res,
+                        images,
+                        barcode_hint,
+                        intake_mode,
+                        cache_result=not any_severely_blurry,
+                        ocr_text=ocr_text,
                     )
                 except Exception as exc:
                     err_msg = _sanitize_error_message(str(exc))
@@ -2122,6 +2340,8 @@ def identify_images(
                     intake_mode,
                     warning=warn,
                     quota_deferred=gemini_quota_hit,
+                    cache_result=not any_severely_blurry,
+                    ocr_text=ocr_text,
                 )
             except Exception as exc:
                 ollama_failed = True
@@ -2441,11 +2661,11 @@ def estimate_item_value_with_ai(
 ) -> tuple[Decimal | None, dict[str, Any]]:
     """Multimodal AI appraisal using item photos (when present), optional search grounding, and raw grade estimation."""
     from apps.accounts.platform_vision import (
+        PlatformVisionQuotaExceeded,
         platform_gemini_api_key,
         platform_gemini_model,
         refund_platform_vision_unit,
         reserve_platform_vision_unit,
-        PlatformVisionQuotaExceeded,
     )
 
     gemini_key = _get_secret(workspace, ProviderCredential.Provider.GEMINI)
@@ -2495,6 +2715,23 @@ def estimate_item_value_with_ai(
         )
         expert_role = "numismatist and bullion appraiser"
 
+    attrs = dict(getattr(item, "attributes", None) or {})
+    slab_desig = str(attrs.get("slab_designation") or "")
+    from apps.catalog.reference_data.value_drivers import detect_value_drivers
+
+    val_drivers = detect_value_drivers(
+        f"{item.title} {item.series} {item.notes}",
+        variety=str(item.variety or ""),
+        error_type=str(item.error_type or ""),
+        slab_designation=slab_desig,
+        grading_service=str(item.grading_service or ""),
+    )
+    driver_prompt_block = (
+        f"\nDetected key value drivers / holder tier (MUST factor into valuation):\n{val_drivers['prompt_summary']}\n"
+        if val_drivers.get("prompt_summary")
+        else ""
+    )
+
     prompt = (
         f"You are an expert {expert_role}. Analyze the item metadata"
         + (" and attached obverse/reverse/slab photos" if photo_inspected else " (no photos attached)")
@@ -2514,10 +2751,13 @@ def estimate_item_value_with_ai(
         "sub-0.05 ozt novelty/fractional gold, not 10x+.\n"
         "- Always populate inferred_specs.gross_weight_grams and diameter_mm when the fraction or capsule size is known.\n"
         "- If melt floor is near $0 but the piece is clearly stamped fractional gold/silver, infer the stamped weight "
-        "into inferred_specs rather than pricing as a zero-metal novelty token.\n\n"
+        "into inferred_specs rather than pricing as a zero-metal novelty token.\n"
+        + driver_prompt_block
+        + "\n"
         f"Title: {item.title}\nCategory: {item.category}\nCountry: {item.country}\n"
         f"Year: {item.year}\nMint/Refiner: {item.mint_or_refiner}\nMint Mark: {item.mint_mark}\n"
         f"Denomination: {item.denomination}\nSeries: {item.series}\nVariety: {item.variety}\n"
+        f"Error Type: {item.error_type}\nSlab Designation: {slab_desig}\n"
         f"Grading: {item.grading_service} {item.grade} (Est: {item.estimated_grade})\n"
         f"Metal: {item.metal_type} {item.fine_troy_oz} fine ozt | Melt floor: ${item.melt_value_unit}\n"
         f"Weight: {item.weight_value} {item.weight_unit} | Diameter mm: {item.diameter_mm}\n"
