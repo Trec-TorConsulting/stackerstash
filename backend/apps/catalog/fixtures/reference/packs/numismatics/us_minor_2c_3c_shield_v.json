@@ -1,0 +1,4207 @@
+[
+  {
+    "ref_key": "us_two_cent_1864",
+    "item_kind": "COIN",
+    "title": "1864 Two-Cent Piece",
+    "country": "United States",
+    "series": "Two-Cent Piece",
+    "denomination": "2 Cents",
+    "year_start": 1864,
+    "year_end": 1864,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1864 TWO CENT",
+      "TWO CENTS"
+    ],
+    "secondary_keywords": [
+      "TWO-CENT PIECE"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "6.2200",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "6.2200",
+    "diameter_mm": "23.00",
+    "thickness_mm": "1.80",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_two_cent_1865",
+    "item_kind": "COIN",
+    "title": "1865 Two-Cent Piece",
+    "country": "United States",
+    "series": "Two-Cent Piece",
+    "denomination": "2 Cents",
+    "year_start": 1865,
+    "year_end": 1865,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1865 TWO CENT",
+      "TWO CENTS"
+    ],
+    "secondary_keywords": [
+      "TWO-CENT PIECE"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "6.2200",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "6.2200",
+    "diameter_mm": "23.00",
+    "thickness_mm": "1.80",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_two_cent_1866",
+    "item_kind": "COIN",
+    "title": "1866 Two-Cent Piece",
+    "country": "United States",
+    "series": "Two-Cent Piece",
+    "denomination": "2 Cents",
+    "year_start": 1866,
+    "year_end": 1866,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1866 TWO CENT",
+      "TWO CENTS"
+    ],
+    "secondary_keywords": [
+      "TWO-CENT PIECE"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "6.2200",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "6.2200",
+    "diameter_mm": "23.00",
+    "thickness_mm": "1.80",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_two_cent_1867",
+    "item_kind": "COIN",
+    "title": "1867 Two-Cent Piece",
+    "country": "United States",
+    "series": "Two-Cent Piece",
+    "denomination": "2 Cents",
+    "year_start": 1867,
+    "year_end": 1867,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1867 TWO CENT",
+      "TWO CENTS"
+    ],
+    "secondary_keywords": [
+      "TWO-CENT PIECE"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "6.2200",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "6.2200",
+    "diameter_mm": "23.00",
+    "thickness_mm": "1.80",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_two_cent_1868",
+    "item_kind": "COIN",
+    "title": "1868 Two-Cent Piece",
+    "country": "United States",
+    "series": "Two-Cent Piece",
+    "denomination": "2 Cents",
+    "year_start": 1868,
+    "year_end": 1868,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1868 TWO CENT",
+      "TWO CENTS"
+    ],
+    "secondary_keywords": [
+      "TWO-CENT PIECE"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "6.2200",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "6.2200",
+    "diameter_mm": "23.00",
+    "thickness_mm": "1.80",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_two_cent_1869",
+    "item_kind": "COIN",
+    "title": "1869 Two-Cent Piece",
+    "country": "United States",
+    "series": "Two-Cent Piece",
+    "denomination": "2 Cents",
+    "year_start": 1869,
+    "year_end": 1869,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1869 TWO CENT",
+      "TWO CENTS"
+    ],
+    "secondary_keywords": [
+      "TWO-CENT PIECE"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "6.2200",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "6.2200",
+    "diameter_mm": "23.00",
+    "thickness_mm": "1.80",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_two_cent_1870",
+    "item_kind": "COIN",
+    "title": "1870 Two-Cent Piece",
+    "country": "United States",
+    "series": "Two-Cent Piece",
+    "denomination": "2 Cents",
+    "year_start": 1870,
+    "year_end": 1870,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1870 TWO CENT",
+      "TWO CENTS"
+    ],
+    "secondary_keywords": [
+      "TWO-CENT PIECE"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "6.2200",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "6.2200",
+    "diameter_mm": "23.00",
+    "thickness_mm": "1.80",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_two_cent_1871",
+    "item_kind": "COIN",
+    "title": "1871 Two-Cent Piece",
+    "country": "United States",
+    "series": "Two-Cent Piece",
+    "denomination": "2 Cents",
+    "year_start": 1871,
+    "year_end": 1871,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1871 TWO CENT",
+      "TWO CENTS"
+    ],
+    "secondary_keywords": [
+      "TWO-CENT PIECE"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "6.2200",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "6.2200",
+    "diameter_mm": "23.00",
+    "thickness_mm": "1.80",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_two_cent_1872",
+    "item_kind": "COIN",
+    "title": "1872 Two-Cent Piece",
+    "country": "United States",
+    "series": "Two-Cent Piece",
+    "denomination": "2 Cents",
+    "year_start": 1872,
+    "year_end": 1872,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1872 TWO CENT",
+      "TWO CENTS"
+    ],
+    "secondary_keywords": [
+      "TWO-CENT PIECE"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "6.2200",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "6.2200",
+    "diameter_mm": "23.00",
+    "thickness_mm": "1.80",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_two_cent_1873",
+    "item_kind": "COIN",
+    "title": "1873 Two-Cent Piece",
+    "country": "United States",
+    "series": "Two-Cent Piece",
+    "denomination": "2 Cents",
+    "year_start": 1873,
+    "year_end": 1873,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1873 TWO CENT",
+      "TWO CENTS"
+    ],
+    "secondary_keywords": [
+      "TWO-CENT PIECE"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "COPPER",
+    "purity": "0.950000",
+    "weight_value": "6.2200",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "6.2200",
+    "diameter_mm": "23.00",
+    "thickness_mm": "1.80",
+    "edge_type": "Plain",
+    "composition": "95% Copper, 5% Tin/Zinc"
+  },
+  {
+    "ref_key": "us_three_cent_silver_1851",
+    "item_kind": "COIN",
+    "title": "1851 Three-Cent Silver (Trime)",
+    "country": "United States",
+    "series": "Three-Cent Silver",
+    "denomination": "3 Cents",
+    "year_start": 1851,
+    "year_end": 1851,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1851 THREE CENT SILVER",
+      "TRIME",
+      "3C SILVER"
+    ],
+    "secondary_keywords": [
+      "THREE-CENT SILVER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.021700",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.021700",
+    "gross_weight_grams": "0.7500",
+    "diameter_mm": "14.00",
+    "thickness_mm": "0.70",
+    "edge_type": "Plain",
+    "composition": "75%–90% Silver"
+  },
+  {
+    "ref_key": "us_three_cent_silver_1852",
+    "item_kind": "COIN",
+    "title": "1852 Three-Cent Silver (Trime)",
+    "country": "United States",
+    "series": "Three-Cent Silver",
+    "denomination": "3 Cents",
+    "year_start": 1852,
+    "year_end": 1852,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1852 THREE CENT SILVER",
+      "TRIME",
+      "3C SILVER"
+    ],
+    "secondary_keywords": [
+      "THREE-CENT SILVER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.021700",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.021700",
+    "gross_weight_grams": "0.7500",
+    "diameter_mm": "14.00",
+    "thickness_mm": "0.70",
+    "edge_type": "Plain",
+    "composition": "75%–90% Silver"
+  },
+  {
+    "ref_key": "us_three_cent_silver_1853",
+    "item_kind": "COIN",
+    "title": "1853 Three-Cent Silver (Trime)",
+    "country": "United States",
+    "series": "Three-Cent Silver",
+    "denomination": "3 Cents",
+    "year_start": 1853,
+    "year_end": 1853,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1853 THREE CENT SILVER",
+      "TRIME",
+      "3C SILVER"
+    ],
+    "secondary_keywords": [
+      "THREE-CENT SILVER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.021700",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.021700",
+    "gross_weight_grams": "0.7500",
+    "diameter_mm": "14.00",
+    "thickness_mm": "0.70",
+    "edge_type": "Plain",
+    "composition": "75%–90% Silver"
+  },
+  {
+    "ref_key": "us_three_cent_silver_1854",
+    "item_kind": "COIN",
+    "title": "1854 Three-Cent Silver (Trime)",
+    "country": "United States",
+    "series": "Three-Cent Silver",
+    "denomination": "3 Cents",
+    "year_start": 1854,
+    "year_end": 1854,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1854 THREE CENT SILVER",
+      "TRIME",
+      "3C SILVER"
+    ],
+    "secondary_keywords": [
+      "THREE-CENT SILVER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.021700",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.021700",
+    "gross_weight_grams": "0.7500",
+    "diameter_mm": "14.00",
+    "thickness_mm": "0.70",
+    "edge_type": "Plain",
+    "composition": "75%–90% Silver"
+  },
+  {
+    "ref_key": "us_three_cent_silver_1855",
+    "item_kind": "COIN",
+    "title": "1855 Three-Cent Silver (Trime)",
+    "country": "United States",
+    "series": "Three-Cent Silver",
+    "denomination": "3 Cents",
+    "year_start": 1855,
+    "year_end": 1855,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1855 THREE CENT SILVER",
+      "TRIME",
+      "3C SILVER"
+    ],
+    "secondary_keywords": [
+      "THREE-CENT SILVER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.021700",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.021700",
+    "gross_weight_grams": "0.7500",
+    "diameter_mm": "14.00",
+    "thickness_mm": "0.70",
+    "edge_type": "Plain",
+    "composition": "75%–90% Silver"
+  },
+  {
+    "ref_key": "us_three_cent_silver_1856",
+    "item_kind": "COIN",
+    "title": "1856 Three-Cent Silver (Trime)",
+    "country": "United States",
+    "series": "Three-Cent Silver",
+    "denomination": "3 Cents",
+    "year_start": 1856,
+    "year_end": 1856,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1856 THREE CENT SILVER",
+      "TRIME",
+      "3C SILVER"
+    ],
+    "secondary_keywords": [
+      "THREE-CENT SILVER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.021700",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.021700",
+    "gross_weight_grams": "0.7500",
+    "diameter_mm": "14.00",
+    "thickness_mm": "0.70",
+    "edge_type": "Plain",
+    "composition": "75%–90% Silver"
+  },
+  {
+    "ref_key": "us_three_cent_silver_1857",
+    "item_kind": "COIN",
+    "title": "1857 Three-Cent Silver (Trime)",
+    "country": "United States",
+    "series": "Three-Cent Silver",
+    "denomination": "3 Cents",
+    "year_start": 1857,
+    "year_end": 1857,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1857 THREE CENT SILVER",
+      "TRIME",
+      "3C SILVER"
+    ],
+    "secondary_keywords": [
+      "THREE-CENT SILVER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.021700",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.021700",
+    "gross_weight_grams": "0.7500",
+    "diameter_mm": "14.00",
+    "thickness_mm": "0.70",
+    "edge_type": "Plain",
+    "composition": "75%–90% Silver"
+  },
+  {
+    "ref_key": "us_three_cent_silver_1858",
+    "item_kind": "COIN",
+    "title": "1858 Three-Cent Silver (Trime)",
+    "country": "United States",
+    "series": "Three-Cent Silver",
+    "denomination": "3 Cents",
+    "year_start": 1858,
+    "year_end": 1858,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1858 THREE CENT SILVER",
+      "TRIME",
+      "3C SILVER"
+    ],
+    "secondary_keywords": [
+      "THREE-CENT SILVER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.021700",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.021700",
+    "gross_weight_grams": "0.7500",
+    "diameter_mm": "14.00",
+    "thickness_mm": "0.70",
+    "edge_type": "Plain",
+    "composition": "75%–90% Silver"
+  },
+  {
+    "ref_key": "us_three_cent_silver_1859",
+    "item_kind": "COIN",
+    "title": "1859 Three-Cent Silver (Trime)",
+    "country": "United States",
+    "series": "Three-Cent Silver",
+    "denomination": "3 Cents",
+    "year_start": 1859,
+    "year_end": 1859,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1859 THREE CENT SILVER",
+      "TRIME",
+      "3C SILVER"
+    ],
+    "secondary_keywords": [
+      "THREE-CENT SILVER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.021700",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.021700",
+    "gross_weight_grams": "0.7500",
+    "diameter_mm": "14.00",
+    "thickness_mm": "0.70",
+    "edge_type": "Plain",
+    "composition": "75%–90% Silver"
+  },
+  {
+    "ref_key": "us_three_cent_silver_1860",
+    "item_kind": "COIN",
+    "title": "1860 Three-Cent Silver (Trime)",
+    "country": "United States",
+    "series": "Three-Cent Silver",
+    "denomination": "3 Cents",
+    "year_start": 1860,
+    "year_end": 1860,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1860 THREE CENT SILVER",
+      "TRIME",
+      "3C SILVER"
+    ],
+    "secondary_keywords": [
+      "THREE-CENT SILVER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.021700",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.021700",
+    "gross_weight_grams": "0.7500",
+    "diameter_mm": "14.00",
+    "thickness_mm": "0.70",
+    "edge_type": "Plain",
+    "composition": "75%–90% Silver"
+  },
+  {
+    "ref_key": "us_three_cent_silver_1861",
+    "item_kind": "COIN",
+    "title": "1861 Three-Cent Silver (Trime)",
+    "country": "United States",
+    "series": "Three-Cent Silver",
+    "denomination": "3 Cents",
+    "year_start": 1861,
+    "year_end": 1861,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1861 THREE CENT SILVER",
+      "TRIME",
+      "3C SILVER"
+    ],
+    "secondary_keywords": [
+      "THREE-CENT SILVER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.021700",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.021700",
+    "gross_weight_grams": "0.7500",
+    "diameter_mm": "14.00",
+    "thickness_mm": "0.70",
+    "edge_type": "Plain",
+    "composition": "75%–90% Silver"
+  },
+  {
+    "ref_key": "us_three_cent_silver_1862",
+    "item_kind": "COIN",
+    "title": "1862 Three-Cent Silver (Trime)",
+    "country": "United States",
+    "series": "Three-Cent Silver",
+    "denomination": "3 Cents",
+    "year_start": 1862,
+    "year_end": 1862,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1862 THREE CENT SILVER",
+      "TRIME",
+      "3C SILVER"
+    ],
+    "secondary_keywords": [
+      "THREE-CENT SILVER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.021700",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.021700",
+    "gross_weight_grams": "0.7500",
+    "diameter_mm": "14.00",
+    "thickness_mm": "0.70",
+    "edge_type": "Plain",
+    "composition": "75%–90% Silver"
+  },
+  {
+    "ref_key": "us_three_cent_silver_1863",
+    "item_kind": "COIN",
+    "title": "1863 Three-Cent Silver (Trime)",
+    "country": "United States",
+    "series": "Three-Cent Silver",
+    "denomination": "3 Cents",
+    "year_start": 1863,
+    "year_end": 1863,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1863 THREE CENT SILVER",
+      "TRIME",
+      "3C SILVER"
+    ],
+    "secondary_keywords": [
+      "THREE-CENT SILVER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.021700",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.021700",
+    "gross_weight_grams": "0.7500",
+    "diameter_mm": "14.00",
+    "thickness_mm": "0.70",
+    "edge_type": "Plain",
+    "composition": "75%–90% Silver"
+  },
+  {
+    "ref_key": "us_three_cent_silver_1864",
+    "item_kind": "COIN",
+    "title": "1864 Three-Cent Silver (Trime)",
+    "country": "United States",
+    "series": "Three-Cent Silver",
+    "denomination": "3 Cents",
+    "year_start": 1864,
+    "year_end": 1864,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1864 THREE CENT SILVER",
+      "TRIME",
+      "3C SILVER"
+    ],
+    "secondary_keywords": [
+      "THREE-CENT SILVER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.021700",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.021700",
+    "gross_weight_grams": "0.7500",
+    "diameter_mm": "14.00",
+    "thickness_mm": "0.70",
+    "edge_type": "Plain",
+    "composition": "75%–90% Silver"
+  },
+  {
+    "ref_key": "us_three_cent_silver_1865",
+    "item_kind": "COIN",
+    "title": "1865 Three-Cent Silver (Trime)",
+    "country": "United States",
+    "series": "Three-Cent Silver",
+    "denomination": "3 Cents",
+    "year_start": 1865,
+    "year_end": 1865,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1865 THREE CENT SILVER",
+      "TRIME",
+      "3C SILVER"
+    ],
+    "secondary_keywords": [
+      "THREE-CENT SILVER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.021700",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.021700",
+    "gross_weight_grams": "0.7500",
+    "diameter_mm": "14.00",
+    "thickness_mm": "0.70",
+    "edge_type": "Plain",
+    "composition": "75%–90% Silver"
+  },
+  {
+    "ref_key": "us_three_cent_silver_1866",
+    "item_kind": "COIN",
+    "title": "1866 Three-Cent Silver (Trime)",
+    "country": "United States",
+    "series": "Three-Cent Silver",
+    "denomination": "3 Cents",
+    "year_start": 1866,
+    "year_end": 1866,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1866 THREE CENT SILVER",
+      "TRIME",
+      "3C SILVER"
+    ],
+    "secondary_keywords": [
+      "THREE-CENT SILVER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.021700",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.021700",
+    "gross_weight_grams": "0.7500",
+    "diameter_mm": "14.00",
+    "thickness_mm": "0.70",
+    "edge_type": "Plain",
+    "composition": "75%–90% Silver"
+  },
+  {
+    "ref_key": "us_three_cent_silver_1867",
+    "item_kind": "COIN",
+    "title": "1867 Three-Cent Silver (Trime)",
+    "country": "United States",
+    "series": "Three-Cent Silver",
+    "denomination": "3 Cents",
+    "year_start": 1867,
+    "year_end": 1867,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1867 THREE CENT SILVER",
+      "TRIME",
+      "3C SILVER"
+    ],
+    "secondary_keywords": [
+      "THREE-CENT SILVER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.021700",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.021700",
+    "gross_weight_grams": "0.7500",
+    "diameter_mm": "14.00",
+    "thickness_mm": "0.70",
+    "edge_type": "Plain",
+    "composition": "75%–90% Silver"
+  },
+  {
+    "ref_key": "us_three_cent_silver_1868",
+    "item_kind": "COIN",
+    "title": "1868 Three-Cent Silver (Trime)",
+    "country": "United States",
+    "series": "Three-Cent Silver",
+    "denomination": "3 Cents",
+    "year_start": 1868,
+    "year_end": 1868,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1868 THREE CENT SILVER",
+      "TRIME",
+      "3C SILVER"
+    ],
+    "secondary_keywords": [
+      "THREE-CENT SILVER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.021700",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.021700",
+    "gross_weight_grams": "0.7500",
+    "diameter_mm": "14.00",
+    "thickness_mm": "0.70",
+    "edge_type": "Plain",
+    "composition": "75%–90% Silver"
+  },
+  {
+    "ref_key": "us_three_cent_silver_1869",
+    "item_kind": "COIN",
+    "title": "1869 Three-Cent Silver (Trime)",
+    "country": "United States",
+    "series": "Three-Cent Silver",
+    "denomination": "3 Cents",
+    "year_start": 1869,
+    "year_end": 1869,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1869 THREE CENT SILVER",
+      "TRIME",
+      "3C SILVER"
+    ],
+    "secondary_keywords": [
+      "THREE-CENT SILVER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.021700",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.021700",
+    "gross_weight_grams": "0.7500",
+    "diameter_mm": "14.00",
+    "thickness_mm": "0.70",
+    "edge_type": "Plain",
+    "composition": "75%–90% Silver"
+  },
+  {
+    "ref_key": "us_three_cent_silver_1870",
+    "item_kind": "COIN",
+    "title": "1870 Three-Cent Silver (Trime)",
+    "country": "United States",
+    "series": "Three-Cent Silver",
+    "denomination": "3 Cents",
+    "year_start": 1870,
+    "year_end": 1870,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1870 THREE CENT SILVER",
+      "TRIME",
+      "3C SILVER"
+    ],
+    "secondary_keywords": [
+      "THREE-CENT SILVER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.021700",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.021700",
+    "gross_weight_grams": "0.7500",
+    "diameter_mm": "14.00",
+    "thickness_mm": "0.70",
+    "edge_type": "Plain",
+    "composition": "75%–90% Silver"
+  },
+  {
+    "ref_key": "us_three_cent_silver_1871",
+    "item_kind": "COIN",
+    "title": "1871 Three-Cent Silver (Trime)",
+    "country": "United States",
+    "series": "Three-Cent Silver",
+    "denomination": "3 Cents",
+    "year_start": 1871,
+    "year_end": 1871,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1871 THREE CENT SILVER",
+      "TRIME",
+      "3C SILVER"
+    ],
+    "secondary_keywords": [
+      "THREE-CENT SILVER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.021700",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.021700",
+    "gross_weight_grams": "0.7500",
+    "diameter_mm": "14.00",
+    "thickness_mm": "0.70",
+    "edge_type": "Plain",
+    "composition": "75%–90% Silver"
+  },
+  {
+    "ref_key": "us_three_cent_silver_1872",
+    "item_kind": "COIN",
+    "title": "1872 Three-Cent Silver (Trime)",
+    "country": "United States",
+    "series": "Three-Cent Silver",
+    "denomination": "3 Cents",
+    "year_start": 1872,
+    "year_end": 1872,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1872 THREE CENT SILVER",
+      "TRIME",
+      "3C SILVER"
+    ],
+    "secondary_keywords": [
+      "THREE-CENT SILVER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.021700",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.021700",
+    "gross_weight_grams": "0.7500",
+    "diameter_mm": "14.00",
+    "thickness_mm": "0.70",
+    "edge_type": "Plain",
+    "composition": "75%–90% Silver"
+  },
+  {
+    "ref_key": "us_three_cent_silver_1873",
+    "item_kind": "COIN",
+    "title": "1873 Three-Cent Silver (Trime)",
+    "country": "United States",
+    "series": "Three-Cent Silver",
+    "denomination": "3 Cents",
+    "year_start": 1873,
+    "year_end": 1873,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1873 THREE CENT SILVER",
+      "TRIME",
+      "3C SILVER"
+    ],
+    "secondary_keywords": [
+      "THREE-CENT SILVER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.021700",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.021700",
+    "gross_weight_grams": "0.7500",
+    "diameter_mm": "14.00",
+    "thickness_mm": "0.70",
+    "edge_type": "Plain",
+    "composition": "75%–90% Silver"
+  },
+  {
+    "ref_key": "us_three_cent_nickel_1865",
+    "item_kind": "COIN",
+    "title": "1865 Three-Cent Nickel",
+    "country": "United States",
+    "series": "Three-Cent Nickel",
+    "denomination": "3 Cents",
+    "year_start": 1865,
+    "year_end": 1865,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1865 THREE CENT NICKEL",
+      "3C NICKEL"
+    ],
+    "secondary_keywords": [
+      "THREE-CENT NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "1.9400",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "1.9400",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.00",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_three_cent_nickel_1866",
+    "item_kind": "COIN",
+    "title": "1866 Three-Cent Nickel",
+    "country": "United States",
+    "series": "Three-Cent Nickel",
+    "denomination": "3 Cents",
+    "year_start": 1866,
+    "year_end": 1866,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1866 THREE CENT NICKEL",
+      "3C NICKEL"
+    ],
+    "secondary_keywords": [
+      "THREE-CENT NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "1.9400",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "1.9400",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.00",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_three_cent_nickel_1867",
+    "item_kind": "COIN",
+    "title": "1867 Three-Cent Nickel",
+    "country": "United States",
+    "series": "Three-Cent Nickel",
+    "denomination": "3 Cents",
+    "year_start": 1867,
+    "year_end": 1867,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1867 THREE CENT NICKEL",
+      "3C NICKEL"
+    ],
+    "secondary_keywords": [
+      "THREE-CENT NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "1.9400",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "1.9400",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.00",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_three_cent_nickel_1868",
+    "item_kind": "COIN",
+    "title": "1868 Three-Cent Nickel",
+    "country": "United States",
+    "series": "Three-Cent Nickel",
+    "denomination": "3 Cents",
+    "year_start": 1868,
+    "year_end": 1868,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1868 THREE CENT NICKEL",
+      "3C NICKEL"
+    ],
+    "secondary_keywords": [
+      "THREE-CENT NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "1.9400",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "1.9400",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.00",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_three_cent_nickel_1869",
+    "item_kind": "COIN",
+    "title": "1869 Three-Cent Nickel",
+    "country": "United States",
+    "series": "Three-Cent Nickel",
+    "denomination": "3 Cents",
+    "year_start": 1869,
+    "year_end": 1869,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1869 THREE CENT NICKEL",
+      "3C NICKEL"
+    ],
+    "secondary_keywords": [
+      "THREE-CENT NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "1.9400",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "1.9400",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.00",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_three_cent_nickel_1870",
+    "item_kind": "COIN",
+    "title": "1870 Three-Cent Nickel",
+    "country": "United States",
+    "series": "Three-Cent Nickel",
+    "denomination": "3 Cents",
+    "year_start": 1870,
+    "year_end": 1870,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1870 THREE CENT NICKEL",
+      "3C NICKEL"
+    ],
+    "secondary_keywords": [
+      "THREE-CENT NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "1.9400",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "1.9400",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.00",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_three_cent_nickel_1871",
+    "item_kind": "COIN",
+    "title": "1871 Three-Cent Nickel",
+    "country": "United States",
+    "series": "Three-Cent Nickel",
+    "denomination": "3 Cents",
+    "year_start": 1871,
+    "year_end": 1871,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1871 THREE CENT NICKEL",
+      "3C NICKEL"
+    ],
+    "secondary_keywords": [
+      "THREE-CENT NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "1.9400",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "1.9400",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.00",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_three_cent_nickel_1872",
+    "item_kind": "COIN",
+    "title": "1872 Three-Cent Nickel",
+    "country": "United States",
+    "series": "Three-Cent Nickel",
+    "denomination": "3 Cents",
+    "year_start": 1872,
+    "year_end": 1872,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1872 THREE CENT NICKEL",
+      "3C NICKEL"
+    ],
+    "secondary_keywords": [
+      "THREE-CENT NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "1.9400",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "1.9400",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.00",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_three_cent_nickel_1873",
+    "item_kind": "COIN",
+    "title": "1873 Three-Cent Nickel",
+    "country": "United States",
+    "series": "Three-Cent Nickel",
+    "denomination": "3 Cents",
+    "year_start": 1873,
+    "year_end": 1873,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1873 THREE CENT NICKEL",
+      "3C NICKEL"
+    ],
+    "secondary_keywords": [
+      "THREE-CENT NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "1.9400",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "1.9400",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.00",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_three_cent_nickel_1874",
+    "item_kind": "COIN",
+    "title": "1874 Three-Cent Nickel",
+    "country": "United States",
+    "series": "Three-Cent Nickel",
+    "denomination": "3 Cents",
+    "year_start": 1874,
+    "year_end": 1874,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1874 THREE CENT NICKEL",
+      "3C NICKEL"
+    ],
+    "secondary_keywords": [
+      "THREE-CENT NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "1.9400",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "1.9400",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.00",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_three_cent_nickel_1875",
+    "item_kind": "COIN",
+    "title": "1875 Three-Cent Nickel",
+    "country": "United States",
+    "series": "Three-Cent Nickel",
+    "denomination": "3 Cents",
+    "year_start": 1875,
+    "year_end": 1875,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1875 THREE CENT NICKEL",
+      "3C NICKEL"
+    ],
+    "secondary_keywords": [
+      "THREE-CENT NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "1.9400",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "1.9400",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.00",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_three_cent_nickel_1876",
+    "item_kind": "COIN",
+    "title": "1876 Three-Cent Nickel",
+    "country": "United States",
+    "series": "Three-Cent Nickel",
+    "denomination": "3 Cents",
+    "year_start": 1876,
+    "year_end": 1876,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1876 THREE CENT NICKEL",
+      "3C NICKEL"
+    ],
+    "secondary_keywords": [
+      "THREE-CENT NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "1.9400",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "1.9400",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.00",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_three_cent_nickel_1877",
+    "item_kind": "COIN",
+    "title": "1877 Three-Cent Nickel",
+    "country": "United States",
+    "series": "Three-Cent Nickel",
+    "denomination": "3 Cents",
+    "year_start": 1877,
+    "year_end": 1877,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1877 THREE CENT NICKEL",
+      "3C NICKEL"
+    ],
+    "secondary_keywords": [
+      "THREE-CENT NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "1.9400",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "1.9400",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.00",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_three_cent_nickel_1878",
+    "item_kind": "COIN",
+    "title": "1878 Three-Cent Nickel",
+    "country": "United States",
+    "series": "Three-Cent Nickel",
+    "denomination": "3 Cents",
+    "year_start": 1878,
+    "year_end": 1878,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1878 THREE CENT NICKEL",
+      "3C NICKEL"
+    ],
+    "secondary_keywords": [
+      "THREE-CENT NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "1.9400",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "1.9400",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.00",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_three_cent_nickel_1879",
+    "item_kind": "COIN",
+    "title": "1879 Three-Cent Nickel",
+    "country": "United States",
+    "series": "Three-Cent Nickel",
+    "denomination": "3 Cents",
+    "year_start": 1879,
+    "year_end": 1879,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1879 THREE CENT NICKEL",
+      "3C NICKEL"
+    ],
+    "secondary_keywords": [
+      "THREE-CENT NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "1.9400",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "1.9400",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.00",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_three_cent_nickel_1880",
+    "item_kind": "COIN",
+    "title": "1880 Three-Cent Nickel",
+    "country": "United States",
+    "series": "Three-Cent Nickel",
+    "denomination": "3 Cents",
+    "year_start": 1880,
+    "year_end": 1880,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1880 THREE CENT NICKEL",
+      "3C NICKEL"
+    ],
+    "secondary_keywords": [
+      "THREE-CENT NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "1.9400",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "1.9400",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.00",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_three_cent_nickel_1881",
+    "item_kind": "COIN",
+    "title": "1881 Three-Cent Nickel",
+    "country": "United States",
+    "series": "Three-Cent Nickel",
+    "denomination": "3 Cents",
+    "year_start": 1881,
+    "year_end": 1881,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1881 THREE CENT NICKEL",
+      "3C NICKEL"
+    ],
+    "secondary_keywords": [
+      "THREE-CENT NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "1.9400",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "1.9400",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.00",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_three_cent_nickel_1882",
+    "item_kind": "COIN",
+    "title": "1882 Three-Cent Nickel",
+    "country": "United States",
+    "series": "Three-Cent Nickel",
+    "denomination": "3 Cents",
+    "year_start": 1882,
+    "year_end": 1882,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1882 THREE CENT NICKEL",
+      "3C NICKEL"
+    ],
+    "secondary_keywords": [
+      "THREE-CENT NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "1.9400",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "1.9400",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.00",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_three_cent_nickel_1883",
+    "item_kind": "COIN",
+    "title": "1883 Three-Cent Nickel",
+    "country": "United States",
+    "series": "Three-Cent Nickel",
+    "denomination": "3 Cents",
+    "year_start": 1883,
+    "year_end": 1883,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1883 THREE CENT NICKEL",
+      "3C NICKEL"
+    ],
+    "secondary_keywords": [
+      "THREE-CENT NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "1.9400",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "1.9400",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.00",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_three_cent_nickel_1884",
+    "item_kind": "COIN",
+    "title": "1884 Three-Cent Nickel",
+    "country": "United States",
+    "series": "Three-Cent Nickel",
+    "denomination": "3 Cents",
+    "year_start": 1884,
+    "year_end": 1884,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1884 THREE CENT NICKEL",
+      "3C NICKEL"
+    ],
+    "secondary_keywords": [
+      "THREE-CENT NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "1.9400",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "1.9400",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.00",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_three_cent_nickel_1885",
+    "item_kind": "COIN",
+    "title": "1885 Three-Cent Nickel",
+    "country": "United States",
+    "series": "Three-Cent Nickel",
+    "denomination": "3 Cents",
+    "year_start": 1885,
+    "year_end": 1885,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1885 THREE CENT NICKEL",
+      "3C NICKEL"
+    ],
+    "secondary_keywords": [
+      "THREE-CENT NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "1.9400",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "1.9400",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.00",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_three_cent_nickel_1886",
+    "item_kind": "COIN",
+    "title": "1886 Three-Cent Nickel",
+    "country": "United States",
+    "series": "Three-Cent Nickel",
+    "denomination": "3 Cents",
+    "year_start": 1886,
+    "year_end": 1886,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1886 THREE CENT NICKEL",
+      "3C NICKEL"
+    ],
+    "secondary_keywords": [
+      "THREE-CENT NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "1.9400",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "1.9400",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.00",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_three_cent_nickel_1887",
+    "item_kind": "COIN",
+    "title": "1887 Three-Cent Nickel",
+    "country": "United States",
+    "series": "Three-Cent Nickel",
+    "denomination": "3 Cents",
+    "year_start": 1887,
+    "year_end": 1887,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1887 THREE CENT NICKEL",
+      "3C NICKEL"
+    ],
+    "secondary_keywords": [
+      "THREE-CENT NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "1.9400",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "1.9400",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.00",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_three_cent_nickel_1888",
+    "item_kind": "COIN",
+    "title": "1888 Three-Cent Nickel",
+    "country": "United States",
+    "series": "Three-Cent Nickel",
+    "denomination": "3 Cents",
+    "year_start": 1888,
+    "year_end": 1888,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1888 THREE CENT NICKEL",
+      "3C NICKEL"
+    ],
+    "secondary_keywords": [
+      "THREE-CENT NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "1.9400",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "1.9400",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.00",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_three_cent_nickel_1889",
+    "item_kind": "COIN",
+    "title": "1889 Three-Cent Nickel",
+    "country": "United States",
+    "series": "Three-Cent Nickel",
+    "denomination": "3 Cents",
+    "year_start": 1889,
+    "year_end": 1889,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1889 THREE CENT NICKEL",
+      "3C NICKEL"
+    ],
+    "secondary_keywords": [
+      "THREE-CENT NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "1.9400",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "1.9400",
+    "diameter_mm": "17.90",
+    "thickness_mm": "1.00",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_shield_nickel_1866",
+    "item_kind": "COIN",
+    "title": "1866 Shield Nickel",
+    "country": "United States",
+    "series": "Shield Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1866,
+    "year_end": 1866,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1866 SHIELD NICKEL",
+      "SHIELD NICKEL"
+    ],
+    "secondary_keywords": [
+      "SHIELD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "20.50",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_shield_nickel_1867",
+    "item_kind": "COIN",
+    "title": "1867 Shield Nickel",
+    "country": "United States",
+    "series": "Shield Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1867,
+    "year_end": 1867,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1867 SHIELD NICKEL",
+      "SHIELD NICKEL"
+    ],
+    "secondary_keywords": [
+      "SHIELD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "20.50",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_shield_nickel_1868",
+    "item_kind": "COIN",
+    "title": "1868 Shield Nickel",
+    "country": "United States",
+    "series": "Shield Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1868,
+    "year_end": 1868,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1868 SHIELD NICKEL",
+      "SHIELD NICKEL"
+    ],
+    "secondary_keywords": [
+      "SHIELD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "20.50",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_shield_nickel_1869",
+    "item_kind": "COIN",
+    "title": "1869 Shield Nickel",
+    "country": "United States",
+    "series": "Shield Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1869,
+    "year_end": 1869,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1869 SHIELD NICKEL",
+      "SHIELD NICKEL"
+    ],
+    "secondary_keywords": [
+      "SHIELD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "20.50",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_shield_nickel_1870",
+    "item_kind": "COIN",
+    "title": "1870 Shield Nickel",
+    "country": "United States",
+    "series": "Shield Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1870,
+    "year_end": 1870,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1870 SHIELD NICKEL",
+      "SHIELD NICKEL"
+    ],
+    "secondary_keywords": [
+      "SHIELD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "20.50",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_shield_nickel_1871",
+    "item_kind": "COIN",
+    "title": "1871 Shield Nickel",
+    "country": "United States",
+    "series": "Shield Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1871,
+    "year_end": 1871,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1871 SHIELD NICKEL",
+      "SHIELD NICKEL"
+    ],
+    "secondary_keywords": [
+      "SHIELD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "20.50",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_shield_nickel_1872",
+    "item_kind": "COIN",
+    "title": "1872 Shield Nickel",
+    "country": "United States",
+    "series": "Shield Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1872,
+    "year_end": 1872,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1872 SHIELD NICKEL",
+      "SHIELD NICKEL"
+    ],
+    "secondary_keywords": [
+      "SHIELD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "20.50",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_shield_nickel_1873",
+    "item_kind": "COIN",
+    "title": "1873 Shield Nickel",
+    "country": "United States",
+    "series": "Shield Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1873,
+    "year_end": 1873,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1873 SHIELD NICKEL",
+      "SHIELD NICKEL"
+    ],
+    "secondary_keywords": [
+      "SHIELD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "20.50",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_shield_nickel_1874",
+    "item_kind": "COIN",
+    "title": "1874 Shield Nickel",
+    "country": "United States",
+    "series": "Shield Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1874,
+    "year_end": 1874,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1874 SHIELD NICKEL",
+      "SHIELD NICKEL"
+    ],
+    "secondary_keywords": [
+      "SHIELD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "20.50",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_shield_nickel_1875",
+    "item_kind": "COIN",
+    "title": "1875 Shield Nickel",
+    "country": "United States",
+    "series": "Shield Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1875,
+    "year_end": 1875,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1875 SHIELD NICKEL",
+      "SHIELD NICKEL"
+    ],
+    "secondary_keywords": [
+      "SHIELD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "20.50",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_shield_nickel_1876",
+    "item_kind": "COIN",
+    "title": "1876 Shield Nickel",
+    "country": "United States",
+    "series": "Shield Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1876,
+    "year_end": 1876,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1876 SHIELD NICKEL",
+      "SHIELD NICKEL"
+    ],
+    "secondary_keywords": [
+      "SHIELD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "20.50",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_shield_nickel_1877",
+    "item_kind": "COIN",
+    "title": "1877 Shield Nickel",
+    "country": "United States",
+    "series": "Shield Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1877,
+    "year_end": 1877,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1877 SHIELD NICKEL",
+      "SHIELD NICKEL"
+    ],
+    "secondary_keywords": [
+      "SHIELD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "20.50",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_shield_nickel_1878",
+    "item_kind": "COIN",
+    "title": "1878 Shield Nickel",
+    "country": "United States",
+    "series": "Shield Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1878,
+    "year_end": 1878,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1878 SHIELD NICKEL",
+      "SHIELD NICKEL"
+    ],
+    "secondary_keywords": [
+      "SHIELD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "20.50",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_shield_nickel_1879",
+    "item_kind": "COIN",
+    "title": "1879 Shield Nickel",
+    "country": "United States",
+    "series": "Shield Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1879,
+    "year_end": 1879,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1879 SHIELD NICKEL",
+      "SHIELD NICKEL"
+    ],
+    "secondary_keywords": [
+      "SHIELD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "20.50",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_shield_nickel_1880",
+    "item_kind": "COIN",
+    "title": "1880 Shield Nickel",
+    "country": "United States",
+    "series": "Shield Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1880,
+    "year_end": 1880,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1880 SHIELD NICKEL",
+      "SHIELD NICKEL"
+    ],
+    "secondary_keywords": [
+      "SHIELD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "20.50",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_shield_nickel_1881",
+    "item_kind": "COIN",
+    "title": "1881 Shield Nickel",
+    "country": "United States",
+    "series": "Shield Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1881,
+    "year_end": 1881,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1881 SHIELD NICKEL",
+      "SHIELD NICKEL"
+    ],
+    "secondary_keywords": [
+      "SHIELD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "20.50",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_shield_nickel_1882",
+    "item_kind": "COIN",
+    "title": "1882 Shield Nickel",
+    "country": "United States",
+    "series": "Shield Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1882,
+    "year_end": 1882,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1882 SHIELD NICKEL",
+      "SHIELD NICKEL"
+    ],
+    "secondary_keywords": [
+      "SHIELD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "20.50",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_shield_nickel_1883",
+    "item_kind": "COIN",
+    "title": "1883 Shield Nickel",
+    "country": "United States",
+    "series": "Shield Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1883,
+    "year_end": 1883,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1883 SHIELD NICKEL",
+      "SHIELD NICKEL"
+    ],
+    "secondary_keywords": [
+      "SHIELD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "20.50",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_v_nickel_1883",
+    "item_kind": "COIN",
+    "title": "1883 Liberty Head V Nickel",
+    "country": "United States",
+    "series": "Liberty Head Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1883,
+    "year_end": 1883,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1883 V NICKEL",
+      "1883 LIBERTY NICKEL",
+      "LIBERTY HEAD NICKEL"
+    ],
+    "secondary_keywords": [
+      "LIBERTY HEAD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_v_nickel_1884",
+    "item_kind": "COIN",
+    "title": "1884 Liberty Head V Nickel",
+    "country": "United States",
+    "series": "Liberty Head Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1884,
+    "year_end": 1884,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1884 V NICKEL",
+      "1884 LIBERTY NICKEL",
+      "LIBERTY HEAD NICKEL"
+    ],
+    "secondary_keywords": [
+      "LIBERTY HEAD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_v_nickel_1885",
+    "item_kind": "COIN",
+    "title": "1885 Liberty Head V Nickel",
+    "country": "United States",
+    "series": "Liberty Head Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1885,
+    "year_end": 1885,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1885 V NICKEL",
+      "1885 LIBERTY NICKEL",
+      "LIBERTY HEAD NICKEL"
+    ],
+    "secondary_keywords": [
+      "LIBERTY HEAD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_v_nickel_1886",
+    "item_kind": "COIN",
+    "title": "1886 Liberty Head V Nickel",
+    "country": "United States",
+    "series": "Liberty Head Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1886,
+    "year_end": 1886,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1886 V NICKEL",
+      "1886 LIBERTY NICKEL",
+      "LIBERTY HEAD NICKEL"
+    ],
+    "secondary_keywords": [
+      "LIBERTY HEAD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_v_nickel_1887",
+    "item_kind": "COIN",
+    "title": "1887 Liberty Head V Nickel",
+    "country": "United States",
+    "series": "Liberty Head Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1887,
+    "year_end": 1887,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1887 V NICKEL",
+      "1887 LIBERTY NICKEL",
+      "LIBERTY HEAD NICKEL"
+    ],
+    "secondary_keywords": [
+      "LIBERTY HEAD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_v_nickel_1888",
+    "item_kind": "COIN",
+    "title": "1888 Liberty Head V Nickel",
+    "country": "United States",
+    "series": "Liberty Head Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1888,
+    "year_end": 1888,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1888 V NICKEL",
+      "1888 LIBERTY NICKEL",
+      "LIBERTY HEAD NICKEL"
+    ],
+    "secondary_keywords": [
+      "LIBERTY HEAD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_v_nickel_1889",
+    "item_kind": "COIN",
+    "title": "1889 Liberty Head V Nickel",
+    "country": "United States",
+    "series": "Liberty Head Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1889,
+    "year_end": 1889,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1889 V NICKEL",
+      "1889 LIBERTY NICKEL",
+      "LIBERTY HEAD NICKEL"
+    ],
+    "secondary_keywords": [
+      "LIBERTY HEAD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_v_nickel_1890",
+    "item_kind": "COIN",
+    "title": "1890 Liberty Head V Nickel",
+    "country": "United States",
+    "series": "Liberty Head Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1890,
+    "year_end": 1890,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1890 V NICKEL",
+      "1890 LIBERTY NICKEL",
+      "LIBERTY HEAD NICKEL"
+    ],
+    "secondary_keywords": [
+      "LIBERTY HEAD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_v_nickel_1891",
+    "item_kind": "COIN",
+    "title": "1891 Liberty Head V Nickel",
+    "country": "United States",
+    "series": "Liberty Head Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1891,
+    "year_end": 1891,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1891 V NICKEL",
+      "1891 LIBERTY NICKEL",
+      "LIBERTY HEAD NICKEL"
+    ],
+    "secondary_keywords": [
+      "LIBERTY HEAD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_v_nickel_1892",
+    "item_kind": "COIN",
+    "title": "1892 Liberty Head V Nickel",
+    "country": "United States",
+    "series": "Liberty Head Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1892,
+    "year_end": 1892,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1892 V NICKEL",
+      "1892 LIBERTY NICKEL",
+      "LIBERTY HEAD NICKEL"
+    ],
+    "secondary_keywords": [
+      "LIBERTY HEAD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_v_nickel_1893",
+    "item_kind": "COIN",
+    "title": "1893 Liberty Head V Nickel",
+    "country": "United States",
+    "series": "Liberty Head Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1893,
+    "year_end": 1893,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1893 V NICKEL",
+      "1893 LIBERTY NICKEL",
+      "LIBERTY HEAD NICKEL"
+    ],
+    "secondary_keywords": [
+      "LIBERTY HEAD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_v_nickel_1894",
+    "item_kind": "COIN",
+    "title": "1894 Liberty Head V Nickel",
+    "country": "United States",
+    "series": "Liberty Head Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1894,
+    "year_end": 1894,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1894 V NICKEL",
+      "1894 LIBERTY NICKEL",
+      "LIBERTY HEAD NICKEL"
+    ],
+    "secondary_keywords": [
+      "LIBERTY HEAD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_v_nickel_1895",
+    "item_kind": "COIN",
+    "title": "1895 Liberty Head V Nickel",
+    "country": "United States",
+    "series": "Liberty Head Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1895,
+    "year_end": 1895,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1895 V NICKEL",
+      "1895 LIBERTY NICKEL",
+      "LIBERTY HEAD NICKEL"
+    ],
+    "secondary_keywords": [
+      "LIBERTY HEAD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_v_nickel_1896",
+    "item_kind": "COIN",
+    "title": "1896 Liberty Head V Nickel",
+    "country": "United States",
+    "series": "Liberty Head Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1896,
+    "year_end": 1896,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1896 V NICKEL",
+      "1896 LIBERTY NICKEL",
+      "LIBERTY HEAD NICKEL"
+    ],
+    "secondary_keywords": [
+      "LIBERTY HEAD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_v_nickel_1897",
+    "item_kind": "COIN",
+    "title": "1897 Liberty Head V Nickel",
+    "country": "United States",
+    "series": "Liberty Head Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1897,
+    "year_end": 1897,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1897 V NICKEL",
+      "1897 LIBERTY NICKEL",
+      "LIBERTY HEAD NICKEL"
+    ],
+    "secondary_keywords": [
+      "LIBERTY HEAD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_v_nickel_1898",
+    "item_kind": "COIN",
+    "title": "1898 Liberty Head V Nickel",
+    "country": "United States",
+    "series": "Liberty Head Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1898,
+    "year_end": 1898,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1898 V NICKEL",
+      "1898 LIBERTY NICKEL",
+      "LIBERTY HEAD NICKEL"
+    ],
+    "secondary_keywords": [
+      "LIBERTY HEAD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_v_nickel_1899",
+    "item_kind": "COIN",
+    "title": "1899 Liberty Head V Nickel",
+    "country": "United States",
+    "series": "Liberty Head Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1899,
+    "year_end": 1899,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1899 V NICKEL",
+      "1899 LIBERTY NICKEL",
+      "LIBERTY HEAD NICKEL"
+    ],
+    "secondary_keywords": [
+      "LIBERTY HEAD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_v_nickel_1900",
+    "item_kind": "COIN",
+    "title": "1900 Liberty Head V Nickel",
+    "country": "United States",
+    "series": "Liberty Head Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1900,
+    "year_end": 1900,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1900 V NICKEL",
+      "1900 LIBERTY NICKEL",
+      "LIBERTY HEAD NICKEL"
+    ],
+    "secondary_keywords": [
+      "LIBERTY HEAD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_v_nickel_1901",
+    "item_kind": "COIN",
+    "title": "1901 Liberty Head V Nickel",
+    "country": "United States",
+    "series": "Liberty Head Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1901,
+    "year_end": 1901,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1901 V NICKEL",
+      "1901 LIBERTY NICKEL",
+      "LIBERTY HEAD NICKEL"
+    ],
+    "secondary_keywords": [
+      "LIBERTY HEAD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_v_nickel_1902",
+    "item_kind": "COIN",
+    "title": "1902 Liberty Head V Nickel",
+    "country": "United States",
+    "series": "Liberty Head Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1902,
+    "year_end": 1902,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1902 V NICKEL",
+      "1902 LIBERTY NICKEL",
+      "LIBERTY HEAD NICKEL"
+    ],
+    "secondary_keywords": [
+      "LIBERTY HEAD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_v_nickel_1903",
+    "item_kind": "COIN",
+    "title": "1903 Liberty Head V Nickel",
+    "country": "United States",
+    "series": "Liberty Head Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1903,
+    "year_end": 1903,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1903 V NICKEL",
+      "1903 LIBERTY NICKEL",
+      "LIBERTY HEAD NICKEL"
+    ],
+    "secondary_keywords": [
+      "LIBERTY HEAD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_v_nickel_1904",
+    "item_kind": "COIN",
+    "title": "1904 Liberty Head V Nickel",
+    "country": "United States",
+    "series": "Liberty Head Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1904,
+    "year_end": 1904,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1904 V NICKEL",
+      "1904 LIBERTY NICKEL",
+      "LIBERTY HEAD NICKEL"
+    ],
+    "secondary_keywords": [
+      "LIBERTY HEAD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_v_nickel_1905",
+    "item_kind": "COIN",
+    "title": "1905 Liberty Head V Nickel",
+    "country": "United States",
+    "series": "Liberty Head Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1905,
+    "year_end": 1905,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1905 V NICKEL",
+      "1905 LIBERTY NICKEL",
+      "LIBERTY HEAD NICKEL"
+    ],
+    "secondary_keywords": [
+      "LIBERTY HEAD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_v_nickel_1906",
+    "item_kind": "COIN",
+    "title": "1906 Liberty Head V Nickel",
+    "country": "United States",
+    "series": "Liberty Head Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1906,
+    "year_end": 1906,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1906 V NICKEL",
+      "1906 LIBERTY NICKEL",
+      "LIBERTY HEAD NICKEL"
+    ],
+    "secondary_keywords": [
+      "LIBERTY HEAD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_v_nickel_1907",
+    "item_kind": "COIN",
+    "title": "1907 Liberty Head V Nickel",
+    "country": "United States",
+    "series": "Liberty Head Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1907,
+    "year_end": 1907,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1907 V NICKEL",
+      "1907 LIBERTY NICKEL",
+      "LIBERTY HEAD NICKEL"
+    ],
+    "secondary_keywords": [
+      "LIBERTY HEAD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_v_nickel_1908",
+    "item_kind": "COIN",
+    "title": "1908 Liberty Head V Nickel",
+    "country": "United States",
+    "series": "Liberty Head Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1908,
+    "year_end": 1908,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1908 V NICKEL",
+      "1908 LIBERTY NICKEL",
+      "LIBERTY HEAD NICKEL"
+    ],
+    "secondary_keywords": [
+      "LIBERTY HEAD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_v_nickel_1909",
+    "item_kind": "COIN",
+    "title": "1909 Liberty Head V Nickel",
+    "country": "United States",
+    "series": "Liberty Head Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1909,
+    "year_end": 1909,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1909 V NICKEL",
+      "1909 LIBERTY NICKEL",
+      "LIBERTY HEAD NICKEL"
+    ],
+    "secondary_keywords": [
+      "LIBERTY HEAD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_v_nickel_1910",
+    "item_kind": "COIN",
+    "title": "1910 Liberty Head V Nickel",
+    "country": "United States",
+    "series": "Liberty Head Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1910,
+    "year_end": 1910,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1910 V NICKEL",
+      "1910 LIBERTY NICKEL",
+      "LIBERTY HEAD NICKEL"
+    ],
+    "secondary_keywords": [
+      "LIBERTY HEAD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_v_nickel_1911",
+    "item_kind": "COIN",
+    "title": "1911 Liberty Head V Nickel",
+    "country": "United States",
+    "series": "Liberty Head Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1911,
+    "year_end": 1911,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1911 V NICKEL",
+      "1911 LIBERTY NICKEL",
+      "LIBERTY HEAD NICKEL"
+    ],
+    "secondary_keywords": [
+      "LIBERTY HEAD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_v_nickel_1912",
+    "item_kind": "COIN",
+    "title": "1912 Liberty Head V Nickel",
+    "country": "United States",
+    "series": "Liberty Head Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1912,
+    "year_end": 1912,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1912 V NICKEL",
+      "1912 LIBERTY NICKEL",
+      "LIBERTY HEAD NICKEL"
+    ],
+    "secondary_keywords": [
+      "LIBERTY HEAD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  },
+  {
+    "ref_key": "us_v_nickel_1913",
+    "item_kind": "COIN",
+    "title": "1913 Liberty Head V Nickel",
+    "country": "United States",
+    "series": "Liberty Head Nickel",
+    "denomination": "5 Cents",
+    "year_start": 1913,
+    "year_end": 1913,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1913 V NICKEL",
+      "1913 LIBERTY NICKEL",
+      "LIBERTY HEAD NICKEL"
+    ],
+    "secondary_keywords": [
+      "LIBERTY HEAD NICKEL"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.0000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": "21.20",
+    "thickness_mm": "1.95",
+    "edge_type": "Plain",
+    "composition": "75% Copper, 25% Nickel"
+  }
+]

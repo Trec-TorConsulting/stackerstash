@@ -120,7 +120,7 @@
       "domain": "bullion",
       "tier": "EXTENDED",
       "record_model": "StaticNumismaticSpec",
-      "row_count": 42,
+      "row_count": 55,
       "summary": "Sovereign bullion fractionals and vintage hallmarks"
     },
     {
@@ -266,6 +266,118 @@
       "record_model": "StaticNumismaticSpec",
       "row_count": 14,
       "summary": "2026 Semiquincentennial circulating coins, key privy marks, major error varieties, and KG/AVDP bullion bars"
+    },
+    {
+      "file": "numismatics/us_early_copper_1793_1857.json",
+      "domain": "us_coins",
+      "tier": "EXTENDED",
+      "record_model": "StaticNumismaticSpec",
+      "row_count": 102,
+      "summary": "Half Cents, Large Cents, and Flying Eagle Cents (1793-1858)"
+    },
+    {
+      "file": "numismatics/us_early_silver_bust_1794_1839.json",
+      "domain": "us_coins",
+      "tier": "EXTENDED",
+      "record_model": "StaticNumismaticSpec",
+      "row_count": 127,
+      "summary": "Early/Bust Half Dimes, Dimes, Quarters, Halves, and Dollars (1794-1839)"
+    },
+    {
+      "file": "numismatics/us_seated_liberty_full.json",
+      "domain": "us_coins",
+      "tier": "EXTENDED",
+      "record_model": "StaticNumismaticSpec",
+      "row_count": 241,
+      "summary": "Seated Liberty Half Dimes through Dollars and Twenty-Cent Piece (1837-1891)"
+    },
+    {
+      "file": "numismatics/us_minor_2c_3c_shield_v.json",
+      "domain": "us_coins",
+      "tier": "EXTENDED",
+      "record_model": "StaticNumismaticSpec",
+      "row_count": 107,
+      "summary": "Two-Cent, Three-Cent Silver/Nickel, Shield and Liberty V Nickels"
+    },
+    {
+      "file": "numismatics/us_trade_dollars.json",
+      "domain": "us_coins",
+      "tier": "EXTENDED",
+      "record_model": "StaticNumismaticSpec",
+      "row_count": 25,
+      "summary": "US Trade Dollars (1873-1885)"
+    },
+    {
+      "file": "numismatics/us_pre1933_gold.json",
+      "domain": "us_coins",
+      "tier": "EXTENDED",
+      "record_model": "StaticNumismaticSpec",
+      "row_count": 573,
+      "summary": "Pre-1933 US Gold $1 through $20 Double Eagles"
+    },
+    {
+      "file": "numismatics/us_classic_commemoratives.json",
+      "domain": "us_coins",
+      "tier": "EXTENDED",
+      "record_model": "StaticNumismaticSpec",
+      "row_count": 7,
+      "summary": "Classic US Silver and Gold Commemoratives (1892-1954)"
+    },
+    {
+      "file": "numismatics/us_modern_commemoratives.json",
+      "domain": "us_coins",
+      "tier": "EXTENDED",
+      "record_model": "StaticNumismaticSpec",
+      "row_count": 3,
+      "summary": "Modern US Silver and Gold Commemoratives (1982-present)"
+    },
+    {
+      "file": "numismatics/us_modern_quarters_2022_2026.json",
+      "domain": "us_coins",
+      "tier": "CORE",
+      "record_model": "StaticNumismaticSpec",
+      "row_count": 21,
+      "summary": "American Women Quarters (2022-2025) and 2026 Semiquincentennial Quarters"
+    },
+    {
+      "file": "numismatics/us_innovation_dollars.json",
+      "domain": "us_coins",
+      "tier": "EXTENDED",
+      "record_model": "StaticNumismaticSpec",
+      "row_count": 9,
+      "summary": "American Innovation $1 Coins (2018-2026)"
+    },
+    {
+      "file": "numismatics/us_platinum_palladium_buffalo.json",
+      "domain": "bullion",
+      "tier": "CORE",
+      "record_model": "StaticNumismaticSpec",
+      "row_count": 7,
+      "summary": "American Platinum/Palladium Eagles and 2023+ Morgan/Peace Dollars"
+    },
+    {
+      "file": "numismatics/us_silver_proof_sets_ogp.json",
+      "domain": "us_coins",
+      "tier": "EXTENDED",
+      "record_model": "StaticNumismaticSpec",
+      "row_count": 8,
+      "summary": "US Silver Proof Sets (1992-2018 90% vs 2019+ .999) and OGP"
+    },
+    {
+      "file": "numismatics/world_lmu_sovereign_gold.json",
+      "domain": "bullion",
+      "tier": "EXTENDED",
+      "record_model": "StaticNumismaticSpec",
+      "row_count": 6,
+      "summary": "World LMU 20 Francs, British Sovereigns, Mexican 50 Pesos, Austrian Ducats/Corona"
+    },
+    {
+      "file": "numismatics/world_constitutional_silver.json",
+      "domain": "bullion",
+      "tier": "EXTENDED",
+      "record_model": "StaticNumismaticSpec",
+      "row_count": 4,
+      "summary": "Pre-1965 World Constitutional Silver (Swiss, German, Australian, Mexican)"
     }
   ]
 }

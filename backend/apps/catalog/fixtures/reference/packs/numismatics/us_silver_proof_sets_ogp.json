@@ -1,0 +1,318 @@
+[
+  {
+    "ref_key": "us_silver_proof_1992_2018_dime",
+    "item_kind": "COIN",
+    "title": "US Silver Proof Set Dime (1992-2018 90% Ag)",
+    "country": "United States",
+    "series": "US Silver Proof Set",
+    "denomination": "10 Cents",
+    "year_start": 1992,
+    "year_end": 2018,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "SILVER PROOF DIME 1992-2018"
+    ],
+    "secondary_keywords": [
+      "US SILVER PROOF SET"
+    ],
+    "extra_specs": {
+      "proof_silver_era": "90_PERCENT_PRE_2019"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.072340",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.072340",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.91",
+    "thickness_mm": "1.35",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_silver_proof_2019_plus_dime",
+    "item_kind": "COIN",
+    "title": "US Silver Proof Set Dime (2019+ .999 Ag)",
+    "country": "United States",
+    "series": "US Silver Proof Set",
+    "denomination": "10 Cents",
+    "year_start": 2019,
+    "year_end": 2030,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "SILVER PROOF DIME 2019+"
+    ],
+    "secondary_keywords": [
+      "US SILVER PROOF SET"
+    ],
+    "extra_specs": {
+      "proof_silver_era": "999_FINE_2019_PLUS"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "0.080300",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.080300",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": "17.91",
+    "thickness_mm": "1.35",
+    "edge_type": "Reeded",
+    "composition": "99.9% Fine Silver"
+  },
+  {
+    "ref_key": "us_silver_proof_1992_2018_quarter",
+    "item_kind": "COIN",
+    "title": "US Silver Proof Set Quarter (1992-2018 90% Ag)",
+    "country": "United States",
+    "series": "US Silver Proof Set",
+    "denomination": "25 Cents",
+    "year_start": 1992,
+    "year_end": 2018,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "SILVER PROOF QUARTER 1992-2018"
+    ],
+    "secondary_keywords": [
+      "US SILVER PROOF SET"
+    ],
+    "extra_specs": {
+      "proof_silver_era": "90_PERCENT_PRE_2019"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.180840",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.180840",
+    "gross_weight_grams": "6.2500",
+    "diameter_mm": "24.26",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_silver_proof_2019_plus_quarter",
+    "item_kind": "COIN",
+    "title": "US Silver Proof Set Quarter (2019+ .999 Ag)",
+    "country": "United States",
+    "series": "US Silver Proof Set",
+    "denomination": "25 Cents",
+    "year_start": 2019,
+    "year_end": 2030,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "SILVER PROOF QUARTER 2019+"
+    ],
+    "secondary_keywords": [
+      "US SILVER PROOF SET"
+    ],
+    "extra_specs": {
+      "proof_silver_era": "999_FINE_2019_PLUS"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "0.203900",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.203900",
+    "gross_weight_grams": "6.3400",
+    "diameter_mm": "24.26",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "99.9% Fine Silver"
+  },
+  {
+    "ref_key": "us_silver_proof_1992_2018_half",
+    "item_kind": "COIN",
+    "title": "US Silver Proof Set Half Dollar (1992-2018 90% Ag)",
+    "country": "United States",
+    "series": "US Silver Proof Set",
+    "denomination": "50 Cents",
+    "year_start": 1992,
+    "year_end": 2018,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "SILVER PROOF HALF 1992-2018"
+    ],
+    "secondary_keywords": [
+      "US SILVER PROOF SET"
+    ],
+    "extra_specs": {
+      "proof_silver_era": "90_PERCENT_PRE_2019"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.61",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_silver_proof_2019_plus_half",
+    "item_kind": "COIN",
+    "title": "US Silver Proof Set Half Dollar (2019+ .999 Ag)",
+    "country": "United States",
+    "series": "US Silver Proof Set",
+    "denomination": "50 Cents",
+    "year_start": 2019,
+    "year_end": 2030,
+    "mint_or_refiner": "U.S. Mint (San Francisco)",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "SILVER PROOF HALF 2019+"
+    ],
+    "secondary_keywords": [
+      "US SILVER PROOF SET"
+    ],
+    "extra_specs": {
+      "proof_silver_era": "999_FINE_2019_PLUS"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "0.401500",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.401500",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.61",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "99.9% Fine Silver"
+  },
+  {
+    "ref_key": "us_ogp_gsa_morgan",
+    "item_kind": "COIN",
+    "title": "GSA Hoard Morgan Silver Dollar (OGP Hard Case)",
+    "country": "United States",
+    "series": "GSA Hoard Morgan Dollar",
+    "denomination": "$1",
+    "year_start": 1878,
+    "year_end": 1891,
+    "mint_or_refiner": "U.S. Mint (Carson City)",
+    "valid_mint_marks": [
+      "CC"
+    ],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "GSA MORGAN",
+      "GSA HOARD",
+      "UNCIRCULATED SILVER DOLLAR GSA"
+    ],
+    "secondary_keywords": [
+      "GSA HOARD MORGAN DOLLAR"
+    ],
+    "extra_specs": {
+      "ogp_packaging": true,
+      "ogp_premium": "HIGH"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_ogp_2009_uhr_gold",
+    "item_kind": "COIN",
+    "title": "2009 Ultra High Relief Double Eagle (OGP)",
+    "country": "United States",
+    "series": "Ultra High Relief $20 Gold",
+    "denomination": "$20",
+    "year_start": 2009,
+    "year_end": 2009,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2009 ULTRA HIGH RELIEF",
+      "UHR DOUBLE EAGLE"
+    ],
+    "secondary_keywords": [
+      "ULTRA HIGH RELIEF $20 GOLD"
+    ],
+    "extra_specs": {
+      "ogp_packaging": true
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": "27.00",
+    "thickness_mm": "4.00",
+    "edge_type": "Lettered",
+    "composition": "99.99% Gold"
+  }
+]

@@ -1,0 +1,157 @@
+[
+  {
+    "ref_key": "ch_silver_5_francs_pre1968",
+    "item_kind": "COIN",
+    "title": "Swiss 5 Francs Silver (1931-1967)",
+    "country": "Switzerland",
+    "series": "Swiss Silver Francs",
+    "denomination": "5 Francs",
+    "year_start": 1931,
+    "year_end": 1967,
+    "mint_or_refiner": "Swiss Mint",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "SWISS 5 FRANCS",
+      "CONFOEDERATIO HELVETICA 5 FR"
+    ],
+    "secondary_keywords": [
+      "SWISS SILVER FRANCS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.835000",
+    "weight_value": "0.402700",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.402700",
+    "gross_weight_grams": "15.0000",
+    "diameter_mm": "31.45",
+    "thickness_mm": "2.35",
+    "edge_type": "Lettered",
+    "composition": "83.5% Silver, 16.5% Copper"
+  },
+  {
+    "ref_key": "de_silver_5_mark_1951_1974",
+    "item_kind": "COIN",
+    "title": "German 5 Deutsche Mark Silver (1951-1974)",
+    "country": "Germany",
+    "series": "German Silver 5 DM",
+    "denomination": "5 Deutsche Mark",
+    "year_start": 1951,
+    "year_end": 1974,
+    "mint_or_refiner": "German Mint",
+    "valid_mint_marks": [
+      "D",
+      "F",
+      "G",
+      "J"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "5 DEUTSCHE MARK",
+      "5 DM SILBERADLER"
+    ],
+    "secondary_keywords": [
+      "GERMAN SILVER 5 DM"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.625000",
+    "weight_value": "0.225100",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.225100",
+    "gross_weight_grams": "11.2000",
+    "diameter_mm": "29.00",
+    "thickness_mm": "2.07",
+    "edge_type": "Lettered",
+    "composition": "62.5% Silver, 37.5% Copper"
+  },
+  {
+    "ref_key": "au_silver_florin_pre1946",
+    "item_kind": "COIN",
+    "title": "Australian Silver Florin (1910-1945 .925)",
+    "country": "Australia",
+    "series": "Australian Silver Florin",
+    "denomination": "2 Shillings",
+    "year_start": 1910,
+    "year_end": 1945,
+    "mint_or_refiner": "Royal Australian Mint",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "AUSTRALIAN FLORIN",
+      "ONE FLORIN TWO SHILLINGS"
+    ],
+    "secondary_keywords": [
+      "AUSTRALIAN SILVER FLORIN"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.925000",
+    "weight_value": "0.336300",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.336300",
+    "gross_weight_grams": "11.3100",
+    "diameter_mm": "28.50",
+    "thickness_mm": "2.00",
+    "edge_type": "Reeded",
+    "composition": "92.5% Sterling Silver"
+  },
+  {
+    "ref_key": "mx_silver_un_peso_720",
+    "item_kind": "COIN",
+    "title": "Mexican Un Peso Silver (.720)",
+    "country": "Mexico",
+    "series": "Mexican Un Peso 0.720",
+    "denomination": "1 Peso",
+    "year_start": 1920,
+    "year_end": 1945,
+    "mint_or_refiner": "Casa de Moneda de México",
+    "valid_mint_marks": [
+      "Mo"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "UN PESO 0.720",
+      "MEXICO UN PESO 720"
+    ],
+    "secondary_keywords": [
+      "MEXICAN UN PESO 0.720"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.720000",
+    "weight_value": "0.385800",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.385800",
+    "gross_weight_grams": "16.6660",
+    "diameter_mm": "34.00",
+    "thickness_mm": "2.20",
+    "edge_type": "Lettered",
+    "composition": "72% Silver, 28% Copper"
+  }
+]

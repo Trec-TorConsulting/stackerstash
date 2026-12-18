@@ -431,7 +431,14 @@ def _enrich_specs(
             item_type=cat,
             diameter_mm=dia,
             thickness_mm=thick,
+            series=str(candidate.get("series") or ""),
             point_thickness=point_th,
+            holder_type=str(candidate.get("holder_type") or hints.get("holder_type") or ""),
+            holder_material=str(candidate.get("holder_material") or hints.get("holder_material") or ""),
+            weight_value=candidate.get("weight_value"),
+            weight_unit=str(candidate.get("weight_unit") or "OZ_T"),
+            metal_type=str(candidate.get("metal_type") or ""),
+            is_sealed_assay=bool(candidate.get("is_sealed_assay")),
         )
 
     # 4. Ancient coinage legend decoding

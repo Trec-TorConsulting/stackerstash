@@ -1,0 +1,4883 @@
+[
+  {
+    "ref_key": "us_bust_half_dime_1794",
+    "item_kind": "COIN",
+    "title": "1794 Early/Bust Half Dime",
+    "country": "United States",
+    "series": "Early Half Dime",
+    "denomination": "5 Cents",
+    "year_start": 1794,
+    "year_end": 1794,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1794 HALF DIME",
+      "CAPPED BUST HALF DIME"
+    ],
+    "secondary_keywords": [
+      "EARLY HALF DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.038700",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.038700",
+    "gross_weight_grams": "1.3500",
+    "diameter_mm": "15.50",
+    "thickness_mm": "0.90",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_dime_1795",
+    "item_kind": "COIN",
+    "title": "1795 Early/Bust Half Dime",
+    "country": "United States",
+    "series": "Early Half Dime",
+    "denomination": "5 Cents",
+    "year_start": 1795,
+    "year_end": 1795,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1795 HALF DIME",
+      "CAPPED BUST HALF DIME"
+    ],
+    "secondary_keywords": [
+      "EARLY HALF DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.038700",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.038700",
+    "gross_weight_grams": "1.3500",
+    "diameter_mm": "15.50",
+    "thickness_mm": "0.90",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_dime_1796",
+    "item_kind": "COIN",
+    "title": "1796 Early/Bust Half Dime",
+    "country": "United States",
+    "series": "Early Half Dime",
+    "denomination": "5 Cents",
+    "year_start": 1796,
+    "year_end": 1796,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1796 HALF DIME",
+      "CAPPED BUST HALF DIME"
+    ],
+    "secondary_keywords": [
+      "EARLY HALF DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.038700",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.038700",
+    "gross_weight_grams": "1.3500",
+    "diameter_mm": "15.50",
+    "thickness_mm": "0.90",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_dime_1797",
+    "item_kind": "COIN",
+    "title": "1797 Early/Bust Half Dime",
+    "country": "United States",
+    "series": "Early Half Dime",
+    "denomination": "5 Cents",
+    "year_start": 1797,
+    "year_end": 1797,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1797 HALF DIME",
+      "CAPPED BUST HALF DIME"
+    ],
+    "secondary_keywords": [
+      "EARLY HALF DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.038700",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.038700",
+    "gross_weight_grams": "1.3500",
+    "diameter_mm": "15.50",
+    "thickness_mm": "0.90",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_dime_1800",
+    "item_kind": "COIN",
+    "title": "1800 Early/Bust Half Dime",
+    "country": "United States",
+    "series": "Early Half Dime",
+    "denomination": "5 Cents",
+    "year_start": 1800,
+    "year_end": 1800,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1800 HALF DIME",
+      "CAPPED BUST HALF DIME"
+    ],
+    "secondary_keywords": [
+      "EARLY HALF DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.038700",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.038700",
+    "gross_weight_grams": "1.3500",
+    "diameter_mm": "15.50",
+    "thickness_mm": "0.90",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_dime_1801",
+    "item_kind": "COIN",
+    "title": "1801 Early/Bust Half Dime",
+    "country": "United States",
+    "series": "Early Half Dime",
+    "denomination": "5 Cents",
+    "year_start": 1801,
+    "year_end": 1801,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1801 HALF DIME",
+      "CAPPED BUST HALF DIME"
+    ],
+    "secondary_keywords": [
+      "EARLY HALF DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.038700",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.038700",
+    "gross_weight_grams": "1.3500",
+    "diameter_mm": "15.50",
+    "thickness_mm": "0.90",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_dime_1802",
+    "item_kind": "COIN",
+    "title": "1802 Early/Bust Half Dime",
+    "country": "United States",
+    "series": "Early Half Dime",
+    "denomination": "5 Cents",
+    "year_start": 1802,
+    "year_end": 1802,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1802 HALF DIME",
+      "CAPPED BUST HALF DIME"
+    ],
+    "secondary_keywords": [
+      "EARLY HALF DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.038700",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.038700",
+    "gross_weight_grams": "1.3500",
+    "diameter_mm": "15.50",
+    "thickness_mm": "0.90",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_dime_1803",
+    "item_kind": "COIN",
+    "title": "1803 Early/Bust Half Dime",
+    "country": "United States",
+    "series": "Early Half Dime",
+    "denomination": "5 Cents",
+    "year_start": 1803,
+    "year_end": 1803,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1803 HALF DIME",
+      "CAPPED BUST HALF DIME"
+    ],
+    "secondary_keywords": [
+      "EARLY HALF DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.038700",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.038700",
+    "gross_weight_grams": "1.3500",
+    "diameter_mm": "15.50",
+    "thickness_mm": "0.90",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_dime_1805",
+    "item_kind": "COIN",
+    "title": "1805 Early/Bust Half Dime",
+    "country": "United States",
+    "series": "Early Half Dime",
+    "denomination": "5 Cents",
+    "year_start": 1805,
+    "year_end": 1805,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1805 HALF DIME",
+      "CAPPED BUST HALF DIME"
+    ],
+    "secondary_keywords": [
+      "EARLY HALF DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.038700",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.038700",
+    "gross_weight_grams": "1.3500",
+    "diameter_mm": "15.50",
+    "thickness_mm": "0.90",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_dime_1829",
+    "item_kind": "COIN",
+    "title": "1829 Early/Bust Half Dime",
+    "country": "United States",
+    "series": "Early Half Dime",
+    "denomination": "5 Cents",
+    "year_start": 1829,
+    "year_end": 1829,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1829 HALF DIME",
+      "CAPPED BUST HALF DIME"
+    ],
+    "secondary_keywords": [
+      "EARLY HALF DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.038700",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.038700",
+    "gross_weight_grams": "1.3500",
+    "diameter_mm": "15.50",
+    "thickness_mm": "0.90",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_dime_1830",
+    "item_kind": "COIN",
+    "title": "1830 Early/Bust Half Dime",
+    "country": "United States",
+    "series": "Early Half Dime",
+    "denomination": "5 Cents",
+    "year_start": 1830,
+    "year_end": 1830,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1830 HALF DIME",
+      "CAPPED BUST HALF DIME"
+    ],
+    "secondary_keywords": [
+      "EARLY HALF DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.038700",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.038700",
+    "gross_weight_grams": "1.3500",
+    "diameter_mm": "15.50",
+    "thickness_mm": "0.90",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_dime_1831",
+    "item_kind": "COIN",
+    "title": "1831 Early/Bust Half Dime",
+    "country": "United States",
+    "series": "Early Half Dime",
+    "denomination": "5 Cents",
+    "year_start": 1831,
+    "year_end": 1831,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1831 HALF DIME",
+      "CAPPED BUST HALF DIME"
+    ],
+    "secondary_keywords": [
+      "EARLY HALF DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.038700",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.038700",
+    "gross_weight_grams": "1.3500",
+    "diameter_mm": "15.50",
+    "thickness_mm": "0.90",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_dime_1832",
+    "item_kind": "COIN",
+    "title": "1832 Early/Bust Half Dime",
+    "country": "United States",
+    "series": "Early Half Dime",
+    "denomination": "5 Cents",
+    "year_start": 1832,
+    "year_end": 1832,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1832 HALF DIME",
+      "CAPPED BUST HALF DIME"
+    ],
+    "secondary_keywords": [
+      "EARLY HALF DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.038700",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.038700",
+    "gross_weight_grams": "1.3500",
+    "diameter_mm": "15.50",
+    "thickness_mm": "0.90",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_dime_1833",
+    "item_kind": "COIN",
+    "title": "1833 Early/Bust Half Dime",
+    "country": "United States",
+    "series": "Early Half Dime",
+    "denomination": "5 Cents",
+    "year_start": 1833,
+    "year_end": 1833,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1833 HALF DIME",
+      "CAPPED BUST HALF DIME"
+    ],
+    "secondary_keywords": [
+      "EARLY HALF DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.038700",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.038700",
+    "gross_weight_grams": "1.3500",
+    "diameter_mm": "15.50",
+    "thickness_mm": "0.90",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_dime_1834",
+    "item_kind": "COIN",
+    "title": "1834 Early/Bust Half Dime",
+    "country": "United States",
+    "series": "Early Half Dime",
+    "denomination": "5 Cents",
+    "year_start": 1834,
+    "year_end": 1834,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1834 HALF DIME",
+      "CAPPED BUST HALF DIME"
+    ],
+    "secondary_keywords": [
+      "EARLY HALF DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.038700",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.038700",
+    "gross_weight_grams": "1.3500",
+    "diameter_mm": "15.50",
+    "thickness_mm": "0.90",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_dime_1835",
+    "item_kind": "COIN",
+    "title": "1835 Early/Bust Half Dime",
+    "country": "United States",
+    "series": "Early Half Dime",
+    "denomination": "5 Cents",
+    "year_start": 1835,
+    "year_end": 1835,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1835 HALF DIME",
+      "CAPPED BUST HALF DIME"
+    ],
+    "secondary_keywords": [
+      "EARLY HALF DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.038700",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.038700",
+    "gross_weight_grams": "1.3500",
+    "diameter_mm": "15.50",
+    "thickness_mm": "0.90",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_dime_1836",
+    "item_kind": "COIN",
+    "title": "1836 Early/Bust Half Dime",
+    "country": "United States",
+    "series": "Early Half Dime",
+    "denomination": "5 Cents",
+    "year_start": 1836,
+    "year_end": 1836,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1836 HALF DIME",
+      "CAPPED BUST HALF DIME"
+    ],
+    "secondary_keywords": [
+      "EARLY HALF DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.038700",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.038700",
+    "gross_weight_grams": "1.3500",
+    "diameter_mm": "15.50",
+    "thickness_mm": "0.90",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_dime_1837",
+    "item_kind": "COIN",
+    "title": "1837 Early/Bust Half Dime",
+    "country": "United States",
+    "series": "Early Half Dime",
+    "denomination": "5 Cents",
+    "year_start": 1837,
+    "year_end": 1837,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1837 HALF DIME",
+      "CAPPED BUST HALF DIME"
+    ],
+    "secondary_keywords": [
+      "EARLY HALF DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.038700",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.038700",
+    "gross_weight_grams": "1.3500",
+    "diameter_mm": "15.50",
+    "thickness_mm": "0.90",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_dime_1796",
+    "item_kind": "COIN",
+    "title": "1796 Early/Bust Dime",
+    "country": "United States",
+    "series": "Capped Bust Dime",
+    "denomination": "10 Cents",
+    "year_start": 1796,
+    "year_end": 1796,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1796 BUST DIME",
+      "CAPPED BUST DIME"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.077400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.077400",
+    "gross_weight_grams": "2.7000",
+    "diameter_mm": "18.80",
+    "thickness_mm": "1.20",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_dime_1797",
+    "item_kind": "COIN",
+    "title": "1797 Early/Bust Dime",
+    "country": "United States",
+    "series": "Capped Bust Dime",
+    "denomination": "10 Cents",
+    "year_start": 1797,
+    "year_end": 1797,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1797 BUST DIME",
+      "CAPPED BUST DIME"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.077400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.077400",
+    "gross_weight_grams": "2.7000",
+    "diameter_mm": "18.80",
+    "thickness_mm": "1.20",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_dime_1798",
+    "item_kind": "COIN",
+    "title": "1798 Early/Bust Dime",
+    "country": "United States",
+    "series": "Capped Bust Dime",
+    "denomination": "10 Cents",
+    "year_start": 1798,
+    "year_end": 1798,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1798 BUST DIME",
+      "CAPPED BUST DIME"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.077400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.077400",
+    "gross_weight_grams": "2.7000",
+    "diameter_mm": "18.80",
+    "thickness_mm": "1.20",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_dime_1800",
+    "item_kind": "COIN",
+    "title": "1800 Early/Bust Dime",
+    "country": "United States",
+    "series": "Capped Bust Dime",
+    "denomination": "10 Cents",
+    "year_start": 1800,
+    "year_end": 1800,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1800 BUST DIME",
+      "CAPPED BUST DIME"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.077400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.077400",
+    "gross_weight_grams": "2.7000",
+    "diameter_mm": "18.80",
+    "thickness_mm": "1.20",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_dime_1801",
+    "item_kind": "COIN",
+    "title": "1801 Early/Bust Dime",
+    "country": "United States",
+    "series": "Capped Bust Dime",
+    "denomination": "10 Cents",
+    "year_start": 1801,
+    "year_end": 1801,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1801 BUST DIME",
+      "CAPPED BUST DIME"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.077400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.077400",
+    "gross_weight_grams": "2.7000",
+    "diameter_mm": "18.80",
+    "thickness_mm": "1.20",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_dime_1802",
+    "item_kind": "COIN",
+    "title": "1802 Early/Bust Dime",
+    "country": "United States",
+    "series": "Capped Bust Dime",
+    "denomination": "10 Cents",
+    "year_start": 1802,
+    "year_end": 1802,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1802 BUST DIME",
+      "CAPPED BUST DIME"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.077400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.077400",
+    "gross_weight_grams": "2.7000",
+    "diameter_mm": "18.80",
+    "thickness_mm": "1.20",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_dime_1803",
+    "item_kind": "COIN",
+    "title": "1803 Early/Bust Dime",
+    "country": "United States",
+    "series": "Capped Bust Dime",
+    "denomination": "10 Cents",
+    "year_start": 1803,
+    "year_end": 1803,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1803 BUST DIME",
+      "CAPPED BUST DIME"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.077400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.077400",
+    "gross_weight_grams": "2.7000",
+    "diameter_mm": "18.80",
+    "thickness_mm": "1.20",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_dime_1804",
+    "item_kind": "COIN",
+    "title": "1804 Early/Bust Dime",
+    "country": "United States",
+    "series": "Capped Bust Dime",
+    "denomination": "10 Cents",
+    "year_start": 1804,
+    "year_end": 1804,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1804 BUST DIME",
+      "CAPPED BUST DIME"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.077400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.077400",
+    "gross_weight_grams": "2.7000",
+    "diameter_mm": "18.80",
+    "thickness_mm": "1.20",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_dime_1805",
+    "item_kind": "COIN",
+    "title": "1805 Early/Bust Dime",
+    "country": "United States",
+    "series": "Capped Bust Dime",
+    "denomination": "10 Cents",
+    "year_start": 1805,
+    "year_end": 1805,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1805 BUST DIME",
+      "CAPPED BUST DIME"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.077400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.077400",
+    "gross_weight_grams": "2.7000",
+    "diameter_mm": "18.80",
+    "thickness_mm": "1.20",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_dime_1807",
+    "item_kind": "COIN",
+    "title": "1807 Early/Bust Dime",
+    "country": "United States",
+    "series": "Capped Bust Dime",
+    "denomination": "10 Cents",
+    "year_start": 1807,
+    "year_end": 1807,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1807 BUST DIME",
+      "CAPPED BUST DIME"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.077400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.077400",
+    "gross_weight_grams": "2.7000",
+    "diameter_mm": "18.80",
+    "thickness_mm": "1.20",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_dime_1809",
+    "item_kind": "COIN",
+    "title": "1809 Early/Bust Dime",
+    "country": "United States",
+    "series": "Capped Bust Dime",
+    "denomination": "10 Cents",
+    "year_start": 1809,
+    "year_end": 1809,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1809 BUST DIME",
+      "CAPPED BUST DIME"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.077400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.077400",
+    "gross_weight_grams": "2.7000",
+    "diameter_mm": "18.80",
+    "thickness_mm": "1.20",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_dime_1811",
+    "item_kind": "COIN",
+    "title": "1811 Early/Bust Dime",
+    "country": "United States",
+    "series": "Capped Bust Dime",
+    "denomination": "10 Cents",
+    "year_start": 1811,
+    "year_end": 1811,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1811 BUST DIME",
+      "CAPPED BUST DIME"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.077400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.077400",
+    "gross_weight_grams": "2.7000",
+    "diameter_mm": "18.80",
+    "thickness_mm": "1.20",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_dime_1814",
+    "item_kind": "COIN",
+    "title": "1814 Early/Bust Dime",
+    "country": "United States",
+    "series": "Capped Bust Dime",
+    "denomination": "10 Cents",
+    "year_start": 1814,
+    "year_end": 1814,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1814 BUST DIME",
+      "CAPPED BUST DIME"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.077400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.077400",
+    "gross_weight_grams": "2.7000",
+    "diameter_mm": "18.80",
+    "thickness_mm": "1.20",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_dime_1820",
+    "item_kind": "COIN",
+    "title": "1820 Early/Bust Dime",
+    "country": "United States",
+    "series": "Capped Bust Dime",
+    "denomination": "10 Cents",
+    "year_start": 1820,
+    "year_end": 1820,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1820 BUST DIME",
+      "CAPPED BUST DIME"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.077400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.077400",
+    "gross_weight_grams": "2.7000",
+    "diameter_mm": "18.80",
+    "thickness_mm": "1.20",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_dime_1821",
+    "item_kind": "COIN",
+    "title": "1821 Early/Bust Dime",
+    "country": "United States",
+    "series": "Capped Bust Dime",
+    "denomination": "10 Cents",
+    "year_start": 1821,
+    "year_end": 1821,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1821 BUST DIME",
+      "CAPPED BUST DIME"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.077400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.077400",
+    "gross_weight_grams": "2.7000",
+    "diameter_mm": "18.80",
+    "thickness_mm": "1.20",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_dime_1822",
+    "item_kind": "COIN",
+    "title": "1822 Early/Bust Dime",
+    "country": "United States",
+    "series": "Capped Bust Dime",
+    "denomination": "10 Cents",
+    "year_start": 1822,
+    "year_end": 1822,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1822 BUST DIME",
+      "CAPPED BUST DIME"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.077400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.077400",
+    "gross_weight_grams": "2.7000",
+    "diameter_mm": "18.80",
+    "thickness_mm": "1.20",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_dime_1823",
+    "item_kind": "COIN",
+    "title": "1823 Early/Bust Dime",
+    "country": "United States",
+    "series": "Capped Bust Dime",
+    "denomination": "10 Cents",
+    "year_start": 1823,
+    "year_end": 1823,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1823 BUST DIME",
+      "CAPPED BUST DIME"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.077400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.077400",
+    "gross_weight_grams": "2.7000",
+    "diameter_mm": "18.80",
+    "thickness_mm": "1.20",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_dime_1824",
+    "item_kind": "COIN",
+    "title": "1824 Early/Bust Dime",
+    "country": "United States",
+    "series": "Capped Bust Dime",
+    "denomination": "10 Cents",
+    "year_start": 1824,
+    "year_end": 1824,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1824 BUST DIME",
+      "CAPPED BUST DIME"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.077400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.077400",
+    "gross_weight_grams": "2.7000",
+    "diameter_mm": "18.80",
+    "thickness_mm": "1.20",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_dime_1825",
+    "item_kind": "COIN",
+    "title": "1825 Early/Bust Dime",
+    "country": "United States",
+    "series": "Capped Bust Dime",
+    "denomination": "10 Cents",
+    "year_start": 1825,
+    "year_end": 1825,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1825 BUST DIME",
+      "CAPPED BUST DIME"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.077400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.077400",
+    "gross_weight_grams": "2.7000",
+    "diameter_mm": "18.80",
+    "thickness_mm": "1.20",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_dime_1827",
+    "item_kind": "COIN",
+    "title": "1827 Early/Bust Dime",
+    "country": "United States",
+    "series": "Capped Bust Dime",
+    "denomination": "10 Cents",
+    "year_start": 1827,
+    "year_end": 1827,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1827 BUST DIME",
+      "CAPPED BUST DIME"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.077400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.077400",
+    "gross_weight_grams": "2.7000",
+    "diameter_mm": "18.80",
+    "thickness_mm": "1.20",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_dime_1828",
+    "item_kind": "COIN",
+    "title": "1828 Early/Bust Dime",
+    "country": "United States",
+    "series": "Capped Bust Dime",
+    "denomination": "10 Cents",
+    "year_start": 1828,
+    "year_end": 1828,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1828 BUST DIME",
+      "CAPPED BUST DIME"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.077400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.077400",
+    "gross_weight_grams": "2.7000",
+    "diameter_mm": "18.80",
+    "thickness_mm": "1.20",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_dime_1829",
+    "item_kind": "COIN",
+    "title": "1829 Early/Bust Dime",
+    "country": "United States",
+    "series": "Capped Bust Dime",
+    "denomination": "10 Cents",
+    "year_start": 1829,
+    "year_end": 1829,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1829 BUST DIME",
+      "CAPPED BUST DIME"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.077400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.077400",
+    "gross_weight_grams": "2.7000",
+    "diameter_mm": "18.80",
+    "thickness_mm": "1.20",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_dime_1830",
+    "item_kind": "COIN",
+    "title": "1830 Early/Bust Dime",
+    "country": "United States",
+    "series": "Capped Bust Dime",
+    "denomination": "10 Cents",
+    "year_start": 1830,
+    "year_end": 1830,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1830 BUST DIME",
+      "CAPPED BUST DIME"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.077400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.077400",
+    "gross_weight_grams": "2.7000",
+    "diameter_mm": "18.80",
+    "thickness_mm": "1.20",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_dime_1831",
+    "item_kind": "COIN",
+    "title": "1831 Early/Bust Dime",
+    "country": "United States",
+    "series": "Capped Bust Dime",
+    "denomination": "10 Cents",
+    "year_start": 1831,
+    "year_end": 1831,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1831 BUST DIME",
+      "CAPPED BUST DIME"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.077400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.077400",
+    "gross_weight_grams": "2.7000",
+    "diameter_mm": "18.80",
+    "thickness_mm": "1.20",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_dime_1832",
+    "item_kind": "COIN",
+    "title": "1832 Early/Bust Dime",
+    "country": "United States",
+    "series": "Capped Bust Dime",
+    "denomination": "10 Cents",
+    "year_start": 1832,
+    "year_end": 1832,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1832 BUST DIME",
+      "CAPPED BUST DIME"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.077400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.077400",
+    "gross_weight_grams": "2.7000",
+    "diameter_mm": "18.80",
+    "thickness_mm": "1.20",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_dime_1833",
+    "item_kind": "COIN",
+    "title": "1833 Early/Bust Dime",
+    "country": "United States",
+    "series": "Capped Bust Dime",
+    "denomination": "10 Cents",
+    "year_start": 1833,
+    "year_end": 1833,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1833 BUST DIME",
+      "CAPPED BUST DIME"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.077400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.077400",
+    "gross_weight_grams": "2.7000",
+    "diameter_mm": "18.80",
+    "thickness_mm": "1.20",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_dime_1834",
+    "item_kind": "COIN",
+    "title": "1834 Early/Bust Dime",
+    "country": "United States",
+    "series": "Capped Bust Dime",
+    "denomination": "10 Cents",
+    "year_start": 1834,
+    "year_end": 1834,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1834 BUST DIME",
+      "CAPPED BUST DIME"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.077400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.077400",
+    "gross_weight_grams": "2.7000",
+    "diameter_mm": "18.80",
+    "thickness_mm": "1.20",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_dime_1835",
+    "item_kind": "COIN",
+    "title": "1835 Early/Bust Dime",
+    "country": "United States",
+    "series": "Capped Bust Dime",
+    "denomination": "10 Cents",
+    "year_start": 1835,
+    "year_end": 1835,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1835 BUST DIME",
+      "CAPPED BUST DIME"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.077400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.077400",
+    "gross_weight_grams": "2.7000",
+    "diameter_mm": "18.80",
+    "thickness_mm": "1.20",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_dime_1836",
+    "item_kind": "COIN",
+    "title": "1836 Early/Bust Dime",
+    "country": "United States",
+    "series": "Capped Bust Dime",
+    "denomination": "10 Cents",
+    "year_start": 1836,
+    "year_end": 1836,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1836 BUST DIME",
+      "CAPPED BUST DIME"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.077400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.077400",
+    "gross_weight_grams": "2.7000",
+    "diameter_mm": "18.80",
+    "thickness_mm": "1.20",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_dime_1837",
+    "item_kind": "COIN",
+    "title": "1837 Early/Bust Dime",
+    "country": "United States",
+    "series": "Capped Bust Dime",
+    "denomination": "10 Cents",
+    "year_start": 1837,
+    "year_end": 1837,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1837 BUST DIME",
+      "CAPPED BUST DIME"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST DIME"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.077400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.077400",
+    "gross_weight_grams": "2.7000",
+    "diameter_mm": "18.80",
+    "thickness_mm": "1.20",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_quarter_1796",
+    "item_kind": "COIN",
+    "title": "1796 Early/Bust Quarter",
+    "country": "United States",
+    "series": "Capped Bust Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1796,
+    "year_end": 1796,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1796 BUST QUARTER",
+      "CAPPED BUST QUARTER"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.193500",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.193500",
+    "gross_weight_grams": "6.7400",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.60",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_quarter_1804",
+    "item_kind": "COIN",
+    "title": "1804 Early/Bust Quarter",
+    "country": "United States",
+    "series": "Capped Bust Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1804,
+    "year_end": 1804,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1804 BUST QUARTER",
+      "CAPPED BUST QUARTER"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.193500",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.193500",
+    "gross_weight_grams": "6.7400",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.60",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_quarter_1805",
+    "item_kind": "COIN",
+    "title": "1805 Early/Bust Quarter",
+    "country": "United States",
+    "series": "Capped Bust Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1805,
+    "year_end": 1805,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1805 BUST QUARTER",
+      "CAPPED BUST QUARTER"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.193500",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.193500",
+    "gross_weight_grams": "6.7400",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.60",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_quarter_1806",
+    "item_kind": "COIN",
+    "title": "1806 Early/Bust Quarter",
+    "country": "United States",
+    "series": "Capped Bust Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1806,
+    "year_end": 1806,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1806 BUST QUARTER",
+      "CAPPED BUST QUARTER"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.193500",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.193500",
+    "gross_weight_grams": "6.7400",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.60",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_quarter_1807",
+    "item_kind": "COIN",
+    "title": "1807 Early/Bust Quarter",
+    "country": "United States",
+    "series": "Capped Bust Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1807,
+    "year_end": 1807,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1807 BUST QUARTER",
+      "CAPPED BUST QUARTER"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.193500",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.193500",
+    "gross_weight_grams": "6.7400",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.60",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_quarter_1815",
+    "item_kind": "COIN",
+    "title": "1815 Early/Bust Quarter",
+    "country": "United States",
+    "series": "Capped Bust Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1815,
+    "year_end": 1815,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1815 BUST QUARTER",
+      "CAPPED BUST QUARTER"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.193500",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.193500",
+    "gross_weight_grams": "6.7400",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.60",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_quarter_1818",
+    "item_kind": "COIN",
+    "title": "1818 Early/Bust Quarter",
+    "country": "United States",
+    "series": "Capped Bust Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1818,
+    "year_end": 1818,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1818 BUST QUARTER",
+      "CAPPED BUST QUARTER"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.193500",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.193500",
+    "gross_weight_grams": "6.7400",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.60",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_quarter_1819",
+    "item_kind": "COIN",
+    "title": "1819 Early/Bust Quarter",
+    "country": "United States",
+    "series": "Capped Bust Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1819,
+    "year_end": 1819,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1819 BUST QUARTER",
+      "CAPPED BUST QUARTER"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.193500",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.193500",
+    "gross_weight_grams": "6.7400",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.60",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_quarter_1820",
+    "item_kind": "COIN",
+    "title": "1820 Early/Bust Quarter",
+    "country": "United States",
+    "series": "Capped Bust Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1820,
+    "year_end": 1820,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1820 BUST QUARTER",
+      "CAPPED BUST QUARTER"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.193500",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.193500",
+    "gross_weight_grams": "6.7400",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.60",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_quarter_1821",
+    "item_kind": "COIN",
+    "title": "1821 Early/Bust Quarter",
+    "country": "United States",
+    "series": "Capped Bust Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1821,
+    "year_end": 1821,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1821 BUST QUARTER",
+      "CAPPED BUST QUARTER"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.193500",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.193500",
+    "gross_weight_grams": "6.7400",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.60",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_quarter_1822",
+    "item_kind": "COIN",
+    "title": "1822 Early/Bust Quarter",
+    "country": "United States",
+    "series": "Capped Bust Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1822,
+    "year_end": 1822,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1822 BUST QUARTER",
+      "CAPPED BUST QUARTER"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.193500",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.193500",
+    "gross_weight_grams": "6.7400",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.60",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_quarter_1823",
+    "item_kind": "COIN",
+    "title": "1823 Early/Bust Quarter",
+    "country": "United States",
+    "series": "Capped Bust Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1823,
+    "year_end": 1823,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1823 BUST QUARTER",
+      "CAPPED BUST QUARTER"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.193500",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.193500",
+    "gross_weight_grams": "6.7400",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.60",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_quarter_1824",
+    "item_kind": "COIN",
+    "title": "1824 Early/Bust Quarter",
+    "country": "United States",
+    "series": "Capped Bust Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1824,
+    "year_end": 1824,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1824 BUST QUARTER",
+      "CAPPED BUST QUARTER"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.193500",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.193500",
+    "gross_weight_grams": "6.7400",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.60",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_quarter_1825",
+    "item_kind": "COIN",
+    "title": "1825 Early/Bust Quarter",
+    "country": "United States",
+    "series": "Capped Bust Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1825,
+    "year_end": 1825,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1825 BUST QUARTER",
+      "CAPPED BUST QUARTER"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.193500",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.193500",
+    "gross_weight_grams": "6.7400",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.60",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_quarter_1827",
+    "item_kind": "COIN",
+    "title": "1827 Early/Bust Quarter",
+    "country": "United States",
+    "series": "Capped Bust Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1827,
+    "year_end": 1827,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1827 BUST QUARTER",
+      "CAPPED BUST QUARTER"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.193500",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.193500",
+    "gross_weight_grams": "6.7400",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.60",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_quarter_1828",
+    "item_kind": "COIN",
+    "title": "1828 Early/Bust Quarter",
+    "country": "United States",
+    "series": "Capped Bust Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1828,
+    "year_end": 1828,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1828 BUST QUARTER",
+      "CAPPED BUST QUARTER"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.193500",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.193500",
+    "gross_weight_grams": "6.7400",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.60",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_quarter_1831",
+    "item_kind": "COIN",
+    "title": "1831 Early/Bust Quarter",
+    "country": "United States",
+    "series": "Capped Bust Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1831,
+    "year_end": 1831,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1831 BUST QUARTER",
+      "CAPPED BUST QUARTER"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.193500",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.193500",
+    "gross_weight_grams": "6.7400",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.60",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_quarter_1832",
+    "item_kind": "COIN",
+    "title": "1832 Early/Bust Quarter",
+    "country": "United States",
+    "series": "Capped Bust Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1832,
+    "year_end": 1832,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1832 BUST QUARTER",
+      "CAPPED BUST QUARTER"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.193500",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.193500",
+    "gross_weight_grams": "6.7400",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.60",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_quarter_1833",
+    "item_kind": "COIN",
+    "title": "1833 Early/Bust Quarter",
+    "country": "United States",
+    "series": "Capped Bust Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1833,
+    "year_end": 1833,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1833 BUST QUARTER",
+      "CAPPED BUST QUARTER"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.193500",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.193500",
+    "gross_weight_grams": "6.7400",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.60",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_quarter_1834",
+    "item_kind": "COIN",
+    "title": "1834 Early/Bust Quarter",
+    "country": "United States",
+    "series": "Capped Bust Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1834,
+    "year_end": 1834,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1834 BUST QUARTER",
+      "CAPPED BUST QUARTER"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.193500",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.193500",
+    "gross_weight_grams": "6.7400",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.60",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_quarter_1835",
+    "item_kind": "COIN",
+    "title": "1835 Early/Bust Quarter",
+    "country": "United States",
+    "series": "Capped Bust Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1835,
+    "year_end": 1835,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1835 BUST QUARTER",
+      "CAPPED BUST QUARTER"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.193500",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.193500",
+    "gross_weight_grams": "6.7400",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.60",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_quarter_1836",
+    "item_kind": "COIN",
+    "title": "1836 Early/Bust Quarter",
+    "country": "United States",
+    "series": "Capped Bust Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1836,
+    "year_end": 1836,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1836 BUST QUARTER",
+      "CAPPED BUST QUARTER"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.193500",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.193500",
+    "gross_weight_grams": "6.7400",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.60",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_quarter_1837",
+    "item_kind": "COIN",
+    "title": "1837 Early/Bust Quarter",
+    "country": "United States",
+    "series": "Capped Bust Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1837,
+    "year_end": 1837,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1837 BUST QUARTER",
+      "CAPPED BUST QUARTER"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.193500",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.193500",
+    "gross_weight_grams": "6.7400",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.60",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_quarter_1838",
+    "item_kind": "COIN",
+    "title": "1838 Early/Bust Quarter",
+    "country": "United States",
+    "series": "Capped Bust Quarter",
+    "denomination": "25 Cents",
+    "year_start": 1838,
+    "year_end": 1838,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1838 BUST QUARTER",
+      "CAPPED BUST QUARTER"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST QUARTER"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.193500",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.193500",
+    "gross_weight_grams": "6.7400",
+    "diameter_mm": "24.30",
+    "thickness_mm": "1.60",
+    "edge_type": "Reeded",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_1794",
+    "item_kind": "COIN",
+    "title": "1794 Early/Bust Half Dollar",
+    "country": "United States",
+    "series": "Capped Bust Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1794,
+    "year_end": 1794,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1794 BUST HALF DOLLAR",
+      "CAPPED BUST HALF"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST HALF DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.386900",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.386900",
+    "gross_weight_grams": "13.4800",
+    "diameter_mm": "32.50",
+    "thickness_mm": "2.10",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_1795",
+    "item_kind": "COIN",
+    "title": "1795 Early/Bust Half Dollar",
+    "country": "United States",
+    "series": "Capped Bust Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1795,
+    "year_end": 1795,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1795 BUST HALF DOLLAR",
+      "CAPPED BUST HALF"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST HALF DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.386900",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.386900",
+    "gross_weight_grams": "13.4800",
+    "diameter_mm": "32.50",
+    "thickness_mm": "2.10",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_1796",
+    "item_kind": "COIN",
+    "title": "1796 Early/Bust Half Dollar",
+    "country": "United States",
+    "series": "Capped Bust Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1796,
+    "year_end": 1796,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1796 BUST HALF DOLLAR",
+      "CAPPED BUST HALF"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST HALF DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.386900",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.386900",
+    "gross_weight_grams": "13.4800",
+    "diameter_mm": "32.50",
+    "thickness_mm": "2.10",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_1797",
+    "item_kind": "COIN",
+    "title": "1797 Early/Bust Half Dollar",
+    "country": "United States",
+    "series": "Capped Bust Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1797,
+    "year_end": 1797,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1797 BUST HALF DOLLAR",
+      "CAPPED BUST HALF"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST HALF DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.386900",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.386900",
+    "gross_weight_grams": "13.4800",
+    "diameter_mm": "32.50",
+    "thickness_mm": "2.10",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_1801",
+    "item_kind": "COIN",
+    "title": "1801 Early/Bust Half Dollar",
+    "country": "United States",
+    "series": "Capped Bust Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1801,
+    "year_end": 1801,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1801 BUST HALF DOLLAR",
+      "CAPPED BUST HALF"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST HALF DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.386900",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.386900",
+    "gross_weight_grams": "13.4800",
+    "diameter_mm": "32.50",
+    "thickness_mm": "2.10",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_1802",
+    "item_kind": "COIN",
+    "title": "1802 Early/Bust Half Dollar",
+    "country": "United States",
+    "series": "Capped Bust Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1802,
+    "year_end": 1802,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1802 BUST HALF DOLLAR",
+      "CAPPED BUST HALF"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST HALF DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.386900",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.386900",
+    "gross_weight_grams": "13.4800",
+    "diameter_mm": "32.50",
+    "thickness_mm": "2.10",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_1803",
+    "item_kind": "COIN",
+    "title": "1803 Early/Bust Half Dollar",
+    "country": "United States",
+    "series": "Capped Bust Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1803,
+    "year_end": 1803,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1803 BUST HALF DOLLAR",
+      "CAPPED BUST HALF"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST HALF DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.386900",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.386900",
+    "gross_weight_grams": "13.4800",
+    "diameter_mm": "32.50",
+    "thickness_mm": "2.10",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_1805",
+    "item_kind": "COIN",
+    "title": "1805 Early/Bust Half Dollar",
+    "country": "United States",
+    "series": "Capped Bust Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1805,
+    "year_end": 1805,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1805 BUST HALF DOLLAR",
+      "CAPPED BUST HALF"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST HALF DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.386900",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.386900",
+    "gross_weight_grams": "13.4800",
+    "diameter_mm": "32.50",
+    "thickness_mm": "2.10",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_1806",
+    "item_kind": "COIN",
+    "title": "1806 Early/Bust Half Dollar",
+    "country": "United States",
+    "series": "Capped Bust Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1806,
+    "year_end": 1806,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1806 BUST HALF DOLLAR",
+      "CAPPED BUST HALF"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST HALF DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.386900",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.386900",
+    "gross_weight_grams": "13.4800",
+    "diameter_mm": "32.50",
+    "thickness_mm": "2.10",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_1807",
+    "item_kind": "COIN",
+    "title": "1807 Early/Bust Half Dollar",
+    "country": "United States",
+    "series": "Capped Bust Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1807,
+    "year_end": 1807,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1807 BUST HALF DOLLAR",
+      "CAPPED BUST HALF"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST HALF DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.386900",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.386900",
+    "gross_weight_grams": "13.4800",
+    "diameter_mm": "32.50",
+    "thickness_mm": "2.10",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_1808",
+    "item_kind": "COIN",
+    "title": "1808 Early/Bust Half Dollar",
+    "country": "United States",
+    "series": "Capped Bust Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1808,
+    "year_end": 1808,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1808 BUST HALF DOLLAR",
+      "CAPPED BUST HALF"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST HALF DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.386900",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.386900",
+    "gross_weight_grams": "13.4800",
+    "diameter_mm": "32.50",
+    "thickness_mm": "2.10",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_1809",
+    "item_kind": "COIN",
+    "title": "1809 Early/Bust Half Dollar",
+    "country": "United States",
+    "series": "Capped Bust Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1809,
+    "year_end": 1809,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1809 BUST HALF DOLLAR",
+      "CAPPED BUST HALF"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST HALF DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.386900",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.386900",
+    "gross_weight_grams": "13.4800",
+    "diameter_mm": "32.50",
+    "thickness_mm": "2.10",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_1810",
+    "item_kind": "COIN",
+    "title": "1810 Early/Bust Half Dollar",
+    "country": "United States",
+    "series": "Capped Bust Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1810,
+    "year_end": 1810,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1810 BUST HALF DOLLAR",
+      "CAPPED BUST HALF"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST HALF DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.386900",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.386900",
+    "gross_weight_grams": "13.4800",
+    "diameter_mm": "32.50",
+    "thickness_mm": "2.10",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_1811",
+    "item_kind": "COIN",
+    "title": "1811 Early/Bust Half Dollar",
+    "country": "United States",
+    "series": "Capped Bust Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1811,
+    "year_end": 1811,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1811 BUST HALF DOLLAR",
+      "CAPPED BUST HALF"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST HALF DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.386900",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.386900",
+    "gross_weight_grams": "13.4800",
+    "diameter_mm": "32.50",
+    "thickness_mm": "2.10",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_1812",
+    "item_kind": "COIN",
+    "title": "1812 Early/Bust Half Dollar",
+    "country": "United States",
+    "series": "Capped Bust Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1812,
+    "year_end": 1812,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1812 BUST HALF DOLLAR",
+      "CAPPED BUST HALF"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST HALF DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.386900",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.386900",
+    "gross_weight_grams": "13.4800",
+    "diameter_mm": "32.50",
+    "thickness_mm": "2.10",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_1813",
+    "item_kind": "COIN",
+    "title": "1813 Early/Bust Half Dollar",
+    "country": "United States",
+    "series": "Capped Bust Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1813,
+    "year_end": 1813,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1813 BUST HALF DOLLAR",
+      "CAPPED BUST HALF"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST HALF DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.386900",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.386900",
+    "gross_weight_grams": "13.4800",
+    "diameter_mm": "32.50",
+    "thickness_mm": "2.10",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_1814",
+    "item_kind": "COIN",
+    "title": "1814 Early/Bust Half Dollar",
+    "country": "United States",
+    "series": "Capped Bust Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1814,
+    "year_end": 1814,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1814 BUST HALF DOLLAR",
+      "CAPPED BUST HALF"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST HALF DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.386900",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.386900",
+    "gross_weight_grams": "13.4800",
+    "diameter_mm": "32.50",
+    "thickness_mm": "2.10",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_1815",
+    "item_kind": "COIN",
+    "title": "1815 Early/Bust Half Dollar",
+    "country": "United States",
+    "series": "Capped Bust Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1815,
+    "year_end": 1815,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1815 BUST HALF DOLLAR",
+      "CAPPED BUST HALF"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST HALF DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.386900",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.386900",
+    "gross_weight_grams": "13.4800",
+    "diameter_mm": "32.50",
+    "thickness_mm": "2.10",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_1816",
+    "item_kind": "COIN",
+    "title": "1816 Early/Bust Half Dollar",
+    "country": "United States",
+    "series": "Capped Bust Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1816,
+    "year_end": 1816,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1816 BUST HALF DOLLAR",
+      "CAPPED BUST HALF"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST HALF DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.386900",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.386900",
+    "gross_weight_grams": "13.4800",
+    "diameter_mm": "32.50",
+    "thickness_mm": "2.10",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_1817",
+    "item_kind": "COIN",
+    "title": "1817 Early/Bust Half Dollar",
+    "country": "United States",
+    "series": "Capped Bust Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1817,
+    "year_end": 1817,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1817 BUST HALF DOLLAR",
+      "CAPPED BUST HALF"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST HALF DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.386900",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.386900",
+    "gross_weight_grams": "13.4800",
+    "diameter_mm": "32.50",
+    "thickness_mm": "2.10",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_1818",
+    "item_kind": "COIN",
+    "title": "1818 Early/Bust Half Dollar",
+    "country": "United States",
+    "series": "Capped Bust Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1818,
+    "year_end": 1818,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1818 BUST HALF DOLLAR",
+      "CAPPED BUST HALF"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST HALF DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.386900",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.386900",
+    "gross_weight_grams": "13.4800",
+    "diameter_mm": "32.50",
+    "thickness_mm": "2.10",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_1819",
+    "item_kind": "COIN",
+    "title": "1819 Early/Bust Half Dollar",
+    "country": "United States",
+    "series": "Capped Bust Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1819,
+    "year_end": 1819,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1819 BUST HALF DOLLAR",
+      "CAPPED BUST HALF"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST HALF DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.386900",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.386900",
+    "gross_weight_grams": "13.4800",
+    "diameter_mm": "32.50",
+    "thickness_mm": "2.10",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_1820",
+    "item_kind": "COIN",
+    "title": "1820 Early/Bust Half Dollar",
+    "country": "United States",
+    "series": "Capped Bust Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1820,
+    "year_end": 1820,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1820 BUST HALF DOLLAR",
+      "CAPPED BUST HALF"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST HALF DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.386900",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.386900",
+    "gross_weight_grams": "13.4800",
+    "diameter_mm": "32.50",
+    "thickness_mm": "2.10",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_1821",
+    "item_kind": "COIN",
+    "title": "1821 Early/Bust Half Dollar",
+    "country": "United States",
+    "series": "Capped Bust Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1821,
+    "year_end": 1821,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1821 BUST HALF DOLLAR",
+      "CAPPED BUST HALF"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST HALF DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.386900",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.386900",
+    "gross_weight_grams": "13.4800",
+    "diameter_mm": "32.50",
+    "thickness_mm": "2.10",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_1822",
+    "item_kind": "COIN",
+    "title": "1822 Early/Bust Half Dollar",
+    "country": "United States",
+    "series": "Capped Bust Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1822,
+    "year_end": 1822,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1822 BUST HALF DOLLAR",
+      "CAPPED BUST HALF"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST HALF DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.386900",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.386900",
+    "gross_weight_grams": "13.4800",
+    "diameter_mm": "32.50",
+    "thickness_mm": "2.10",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_1823",
+    "item_kind": "COIN",
+    "title": "1823 Early/Bust Half Dollar",
+    "country": "United States",
+    "series": "Capped Bust Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1823,
+    "year_end": 1823,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1823 BUST HALF DOLLAR",
+      "CAPPED BUST HALF"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST HALF DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.386900",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.386900",
+    "gross_weight_grams": "13.4800",
+    "diameter_mm": "32.50",
+    "thickness_mm": "2.10",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_1824",
+    "item_kind": "COIN",
+    "title": "1824 Early/Bust Half Dollar",
+    "country": "United States",
+    "series": "Capped Bust Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1824,
+    "year_end": 1824,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1824 BUST HALF DOLLAR",
+      "CAPPED BUST HALF"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST HALF DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.386900",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.386900",
+    "gross_weight_grams": "13.4800",
+    "diameter_mm": "32.50",
+    "thickness_mm": "2.10",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_1825",
+    "item_kind": "COIN",
+    "title": "1825 Early/Bust Half Dollar",
+    "country": "United States",
+    "series": "Capped Bust Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1825,
+    "year_end": 1825,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1825 BUST HALF DOLLAR",
+      "CAPPED BUST HALF"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST HALF DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.386900",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.386900",
+    "gross_weight_grams": "13.4800",
+    "diameter_mm": "32.50",
+    "thickness_mm": "2.10",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_1826",
+    "item_kind": "COIN",
+    "title": "1826 Early/Bust Half Dollar",
+    "country": "United States",
+    "series": "Capped Bust Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1826,
+    "year_end": 1826,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1826 BUST HALF DOLLAR",
+      "CAPPED BUST HALF"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST HALF DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.386900",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.386900",
+    "gross_weight_grams": "13.4800",
+    "diameter_mm": "32.50",
+    "thickness_mm": "2.10",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_1827",
+    "item_kind": "COIN",
+    "title": "1827 Early/Bust Half Dollar",
+    "country": "United States",
+    "series": "Capped Bust Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1827,
+    "year_end": 1827,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1827 BUST HALF DOLLAR",
+      "CAPPED BUST HALF"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST HALF DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.386900",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.386900",
+    "gross_weight_grams": "13.4800",
+    "diameter_mm": "32.50",
+    "thickness_mm": "2.10",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_1828",
+    "item_kind": "COIN",
+    "title": "1828 Early/Bust Half Dollar",
+    "country": "United States",
+    "series": "Capped Bust Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1828,
+    "year_end": 1828,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1828 BUST HALF DOLLAR",
+      "CAPPED BUST HALF"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST HALF DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.386900",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.386900",
+    "gross_weight_grams": "13.4800",
+    "diameter_mm": "32.50",
+    "thickness_mm": "2.10",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_1829",
+    "item_kind": "COIN",
+    "title": "1829 Early/Bust Half Dollar",
+    "country": "United States",
+    "series": "Capped Bust Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1829,
+    "year_end": 1829,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1829 BUST HALF DOLLAR",
+      "CAPPED BUST HALF"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST HALF DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.386900",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.386900",
+    "gross_weight_grams": "13.4800",
+    "diameter_mm": "32.50",
+    "thickness_mm": "2.10",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_1830",
+    "item_kind": "COIN",
+    "title": "1830 Early/Bust Half Dollar",
+    "country": "United States",
+    "series": "Capped Bust Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1830,
+    "year_end": 1830,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1830 BUST HALF DOLLAR",
+      "CAPPED BUST HALF"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST HALF DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.386900",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.386900",
+    "gross_weight_grams": "13.4800",
+    "diameter_mm": "32.50",
+    "thickness_mm": "2.10",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_1831",
+    "item_kind": "COIN",
+    "title": "1831 Early/Bust Half Dollar",
+    "country": "United States",
+    "series": "Capped Bust Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1831,
+    "year_end": 1831,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1831 BUST HALF DOLLAR",
+      "CAPPED BUST HALF"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST HALF DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.386900",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.386900",
+    "gross_weight_grams": "13.4800",
+    "diameter_mm": "32.50",
+    "thickness_mm": "2.10",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_1832",
+    "item_kind": "COIN",
+    "title": "1832 Early/Bust Half Dollar",
+    "country": "United States",
+    "series": "Capped Bust Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1832,
+    "year_end": 1832,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1832 BUST HALF DOLLAR",
+      "CAPPED BUST HALF"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST HALF DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.386900",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.386900",
+    "gross_weight_grams": "13.4800",
+    "diameter_mm": "32.50",
+    "thickness_mm": "2.10",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_1833",
+    "item_kind": "COIN",
+    "title": "1833 Early/Bust Half Dollar",
+    "country": "United States",
+    "series": "Capped Bust Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1833,
+    "year_end": 1833,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1833 BUST HALF DOLLAR",
+      "CAPPED BUST HALF"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST HALF DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.386900",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.386900",
+    "gross_weight_grams": "13.4800",
+    "diameter_mm": "32.50",
+    "thickness_mm": "2.10",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_1834",
+    "item_kind": "COIN",
+    "title": "1834 Early/Bust Half Dollar",
+    "country": "United States",
+    "series": "Capped Bust Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1834,
+    "year_end": 1834,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1834 BUST HALF DOLLAR",
+      "CAPPED BUST HALF"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST HALF DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.386900",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.386900",
+    "gross_weight_grams": "13.4800",
+    "diameter_mm": "32.50",
+    "thickness_mm": "2.10",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_1835",
+    "item_kind": "COIN",
+    "title": "1835 Early/Bust Half Dollar",
+    "country": "United States",
+    "series": "Capped Bust Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1835,
+    "year_end": 1835,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1835 BUST HALF DOLLAR",
+      "CAPPED BUST HALF"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST HALF DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.386900",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.386900",
+    "gross_weight_grams": "13.4800",
+    "diameter_mm": "32.50",
+    "thickness_mm": "2.10",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_1836",
+    "item_kind": "COIN",
+    "title": "1836 Early/Bust Half Dollar",
+    "country": "United States",
+    "series": "Capped Bust Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1836,
+    "year_end": 1836,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1836 BUST HALF DOLLAR",
+      "CAPPED BUST HALF"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST HALF DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.386900",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.386900",
+    "gross_weight_grams": "13.4800",
+    "diameter_mm": "32.50",
+    "thickness_mm": "2.10",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_1837",
+    "item_kind": "COIN",
+    "title": "1837 Early/Bust Half Dollar",
+    "country": "United States",
+    "series": "Capped Bust Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1837,
+    "year_end": 1837,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1837 BUST HALF DOLLAR",
+      "CAPPED BUST HALF"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST HALF DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.386900",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.386900",
+    "gross_weight_grams": "13.4800",
+    "diameter_mm": "32.50",
+    "thickness_mm": "2.10",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_1838",
+    "item_kind": "COIN",
+    "title": "1838 Early/Bust Half Dollar",
+    "country": "United States",
+    "series": "Capped Bust Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1838,
+    "year_end": 1838,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1838 BUST HALF DOLLAR",
+      "CAPPED BUST HALF"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST HALF DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.386900",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.386900",
+    "gross_weight_grams": "13.4800",
+    "diameter_mm": "32.50",
+    "thickness_mm": "2.10",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_bust_half_1839",
+    "item_kind": "COIN",
+    "title": "1839 Early/Bust Half Dollar",
+    "country": "United States",
+    "series": "Capped Bust Half Dollar",
+    "denomination": "50 Cents",
+    "year_start": 1839,
+    "year_end": 1839,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1839 BUST HALF DOLLAR",
+      "CAPPED BUST HALF"
+    ],
+    "secondary_keywords": [
+      "CAPPED BUST HALF DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.386900",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.386900",
+    "gross_weight_grams": "13.4800",
+    "diameter_mm": "32.50",
+    "thickness_mm": "2.10",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_early_dollar_1794",
+    "item_kind": "COIN",
+    "title": "1794 Early Silver / Gobrecht Dollar",
+    "country": "United States",
+    "series": "Early Silver Dollar",
+    "denomination": "$1",
+    "year_start": 1794,
+    "year_end": 1794,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1794 BUST DOLLAR",
+      "1794 FLOWING HAIR DOLLAR",
+      "EARLY DOLLAR"
+    ],
+    "secondary_keywords": [
+      "EARLY SILVER DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.9600",
+    "diameter_mm": "39.50",
+    "thickness_mm": "2.40",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_early_dollar_1795",
+    "item_kind": "COIN",
+    "title": "1795 Early Silver / Gobrecht Dollar",
+    "country": "United States",
+    "series": "Early Silver Dollar",
+    "denomination": "$1",
+    "year_start": 1795,
+    "year_end": 1795,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1795 BUST DOLLAR",
+      "1795 FLOWING HAIR DOLLAR",
+      "EARLY DOLLAR"
+    ],
+    "secondary_keywords": [
+      "EARLY SILVER DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.9600",
+    "diameter_mm": "39.50",
+    "thickness_mm": "2.40",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_early_dollar_1796",
+    "item_kind": "COIN",
+    "title": "1796 Early Silver / Gobrecht Dollar",
+    "country": "United States",
+    "series": "Early Silver Dollar",
+    "denomination": "$1",
+    "year_start": 1796,
+    "year_end": 1796,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1796 BUST DOLLAR",
+      "1796 FLOWING HAIR DOLLAR",
+      "EARLY DOLLAR"
+    ],
+    "secondary_keywords": [
+      "EARLY SILVER DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.9600",
+    "diameter_mm": "39.50",
+    "thickness_mm": "2.40",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_early_dollar_1797",
+    "item_kind": "COIN",
+    "title": "1797 Early Silver / Gobrecht Dollar",
+    "country": "United States",
+    "series": "Early Silver Dollar",
+    "denomination": "$1",
+    "year_start": 1797,
+    "year_end": 1797,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1797 BUST DOLLAR",
+      "1797 FLOWING HAIR DOLLAR",
+      "EARLY DOLLAR"
+    ],
+    "secondary_keywords": [
+      "EARLY SILVER DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.9600",
+    "diameter_mm": "39.50",
+    "thickness_mm": "2.40",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_early_dollar_1798",
+    "item_kind": "COIN",
+    "title": "1798 Early Silver / Gobrecht Dollar",
+    "country": "United States",
+    "series": "Early Silver Dollar",
+    "denomination": "$1",
+    "year_start": 1798,
+    "year_end": 1798,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1798 BUST DOLLAR",
+      "1798 FLOWING HAIR DOLLAR",
+      "EARLY DOLLAR"
+    ],
+    "secondary_keywords": [
+      "EARLY SILVER DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.9600",
+    "diameter_mm": "39.50",
+    "thickness_mm": "2.40",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_early_dollar_1799",
+    "item_kind": "COIN",
+    "title": "1799 Early Silver / Gobrecht Dollar",
+    "country": "United States",
+    "series": "Early Silver Dollar",
+    "denomination": "$1",
+    "year_start": 1799,
+    "year_end": 1799,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1799 BUST DOLLAR",
+      "1799 FLOWING HAIR DOLLAR",
+      "EARLY DOLLAR"
+    ],
+    "secondary_keywords": [
+      "EARLY SILVER DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.9600",
+    "diameter_mm": "39.50",
+    "thickness_mm": "2.40",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_early_dollar_1800",
+    "item_kind": "COIN",
+    "title": "1800 Early Silver / Gobrecht Dollar",
+    "country": "United States",
+    "series": "Early Silver Dollar",
+    "denomination": "$1",
+    "year_start": 1800,
+    "year_end": 1800,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1800 BUST DOLLAR",
+      "1800 FLOWING HAIR DOLLAR",
+      "EARLY DOLLAR"
+    ],
+    "secondary_keywords": [
+      "EARLY SILVER DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.9600",
+    "diameter_mm": "39.50",
+    "thickness_mm": "2.40",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_early_dollar_1801",
+    "item_kind": "COIN",
+    "title": "1801 Early Silver / Gobrecht Dollar",
+    "country": "United States",
+    "series": "Early Silver Dollar",
+    "denomination": "$1",
+    "year_start": 1801,
+    "year_end": 1801,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1801 BUST DOLLAR",
+      "1801 FLOWING HAIR DOLLAR",
+      "EARLY DOLLAR"
+    ],
+    "secondary_keywords": [
+      "EARLY SILVER DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.9600",
+    "diameter_mm": "39.50",
+    "thickness_mm": "2.40",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_early_dollar_1802",
+    "item_kind": "COIN",
+    "title": "1802 Early Silver / Gobrecht Dollar",
+    "country": "United States",
+    "series": "Early Silver Dollar",
+    "denomination": "$1",
+    "year_start": 1802,
+    "year_end": 1802,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1802 BUST DOLLAR",
+      "1802 FLOWING HAIR DOLLAR",
+      "EARLY DOLLAR"
+    ],
+    "secondary_keywords": [
+      "EARLY SILVER DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.9600",
+    "diameter_mm": "39.50",
+    "thickness_mm": "2.40",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_early_dollar_1803",
+    "item_kind": "COIN",
+    "title": "1803 Early Silver / Gobrecht Dollar",
+    "country": "United States",
+    "series": "Early Silver Dollar",
+    "denomination": "$1",
+    "year_start": 1803,
+    "year_end": 1803,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1803 BUST DOLLAR",
+      "1803 FLOWING HAIR DOLLAR",
+      "EARLY DOLLAR"
+    ],
+    "secondary_keywords": [
+      "EARLY SILVER DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.9600",
+    "diameter_mm": "39.50",
+    "thickness_mm": "2.40",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_early_dollar_1836",
+    "item_kind": "COIN",
+    "title": "1836 Early Silver / Gobrecht Dollar",
+    "country": "United States",
+    "series": "Early Silver Dollar",
+    "denomination": "$1",
+    "year_start": 1836,
+    "year_end": 1836,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1836 BUST DOLLAR",
+      "1836 FLOWING HAIR DOLLAR",
+      "EARLY DOLLAR"
+    ],
+    "secondary_keywords": [
+      "EARLY SILVER DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.9600",
+    "diameter_mm": "39.50",
+    "thickness_mm": "2.40",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_early_dollar_1838",
+    "item_kind": "COIN",
+    "title": "1838 Early Silver / Gobrecht Dollar",
+    "country": "United States",
+    "series": "Early Silver Dollar",
+    "denomination": "$1",
+    "year_start": 1838,
+    "year_end": 1838,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1838 BUST DOLLAR",
+      "1838 FLOWING HAIR DOLLAR",
+      "EARLY DOLLAR"
+    ],
+    "secondary_keywords": [
+      "EARLY SILVER DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.9600",
+    "diameter_mm": "39.50",
+    "thickness_mm": "2.40",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  },
+  {
+    "ref_key": "us_early_dollar_1839",
+    "item_kind": "COIN",
+    "title": "1839 Early Silver / Gobrecht Dollar",
+    "country": "United States",
+    "series": "Early Silver Dollar",
+    "denomination": "$1",
+    "year_start": 1839,
+    "year_end": 1839,
+    "mint_or_refiner": "U.S. Mint (Philadelphia)",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1839 BUST DOLLAR",
+      "1839 FLOWING HAIR DOLLAR",
+      "EARLY DOLLAR"
+    ],
+    "secondary_keywords": [
+      "EARLY SILVER DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.892400",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.9600",
+    "diameter_mm": "39.50",
+    "thickness_mm": "2.40",
+    "edge_type": "Lettered",
+    "composition": "89.24% Silver, 10.76% Copper"
+  }
+]

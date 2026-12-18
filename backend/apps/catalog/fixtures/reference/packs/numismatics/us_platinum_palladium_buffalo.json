@@ -1,0 +1,278 @@
+[
+  {
+    "ref_key": "us_ape_1oz",
+    "item_kind": "BULLION",
+    "title": "American Platinum Eagle 1 oz",
+    "country": "United States",
+    "series": "American Platinum Eagle",
+    "denomination": "$100",
+    "year_start": 1997,
+    "year_end": 2030,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "AMERICAN PLATINUM EAGLE",
+      "1 OZ .9995 PLATINUM",
+      "$100 PLATINUM"
+    ],
+    "secondary_keywords": [
+      "AMERICAN PLATINUM EAGLE"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "PLATINUM",
+    "purity": "0.999500",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1200",
+    "diameter_mm": "32.70",
+    "thickness_mm": "2.39",
+    "edge_type": "Reeded",
+    "composition": "99.95% Platinum"
+  },
+  {
+    "ref_key": "us_ape_1_2oz",
+    "item_kind": "BULLION",
+    "title": "American Platinum Eagle 1/2 oz",
+    "country": "United States",
+    "series": "American Platinum Eagle",
+    "denomination": "$50",
+    "year_start": 1997,
+    "year_end": 2008,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "PLATINUM EAGLE 1/2 OZ",
+      "$50 PLATINUM"
+    ],
+    "secondary_keywords": [
+      "AMERICAN PLATINUM EAGLE"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "PLATINUM",
+    "purity": "0.999500",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "15.5600",
+    "diameter_mm": "27.00",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "99.95% Platinum"
+  },
+  {
+    "ref_key": "us_ape_1_4oz",
+    "item_kind": "BULLION",
+    "title": "American Platinum Eagle 1/4 oz",
+    "country": "United States",
+    "series": "American Platinum Eagle",
+    "denomination": "$25",
+    "year_start": 1997,
+    "year_end": 2008,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "PLATINUM EAGLE 1/4 OZ",
+      "$25 PLATINUM"
+    ],
+    "secondary_keywords": [
+      "AMERICAN PLATINUM EAGLE"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "PLATINUM",
+    "purity": "0.999500",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "7.7800",
+    "diameter_mm": "22.00",
+    "thickness_mm": "1.32",
+    "edge_type": "Reeded",
+    "composition": "99.95% Platinum"
+  },
+  {
+    "ref_key": "us_ape_1_10oz",
+    "item_kind": "BULLION",
+    "title": "American Platinum Eagle 1/10 oz",
+    "country": "United States",
+    "series": "American Platinum Eagle",
+    "denomination": "$10",
+    "year_start": 1997,
+    "year_end": 2008,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "PLATINUM EAGLE 1/10 OZ",
+      "$10 PLATINUM"
+    ],
+    "secondary_keywords": [
+      "AMERICAN PLATINUM EAGLE"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "PLATINUM",
+    "purity": "0.999500",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.1120",
+    "diameter_mm": "16.50",
+    "thickness_mm": "0.95",
+    "edge_type": "Reeded",
+    "composition": "99.95% Platinum"
+  },
+  {
+    "ref_key": "us_apde_1oz",
+    "item_kind": "BULLION",
+    "title": "American Palladium Eagle 1 oz",
+    "country": "United States",
+    "series": "American Palladium Eagle",
+    "denomination": "$25",
+    "year_start": 2017,
+    "year_end": 2030,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "W"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "AMERICAN PALLADIUM EAGLE",
+      "1 OZ .9995 PALLADIUM"
+    ],
+    "secondary_keywords": [
+      "AMERICAN PALLADIUM EAGLE"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "PALLADIUM",
+    "purity": "0.999500",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1200",
+    "diameter_mm": "34.00",
+    "thickness_mm": "2.80",
+    "edge_type": "Reeded",
+    "composition": "99.95% Palladium"
+  },
+  {
+    "ref_key": "us_morgan_modern_2023_plus",
+    "item_kind": "COIN",
+    "title": "Modern Morgan Silver Dollar (2023+ .999)",
+    "country": "United States",
+    "series": "Morgan Dollar (Modern)",
+    "denomination": "$1",
+    "year_start": 2023,
+    "year_end": 2030,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2023 MORGAN DOLLAR",
+      "2024 MORGAN DOLLAR",
+      "2025 MORGAN DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MORGAN DOLLAR (MODERN)"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "0.859000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.859000",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "99.9% Fine Silver"
+  },
+  {
+    "ref_key": "us_peace_modern_2023_plus",
+    "item_kind": "COIN",
+    "title": "Modern Peace Silver Dollar (2023+ .999)",
+    "country": "United States",
+    "series": "Peace Dollar (Modern)",
+    "denomination": "$1",
+    "year_start": 2023,
+    "year_end": 2030,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2023 PEACE DOLLAR",
+      "2024 PEACE DOLLAR",
+      "2025 PEACE DOLLAR"
+    ],
+    "secondary_keywords": [
+      "PEACE DOLLAR (MODERN)"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "0.859000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.859000",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "99.9% Fine Silver"
+  }
+]

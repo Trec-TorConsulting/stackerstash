@@ -1,0 +1,842 @@
+[
+  {
+    "ref_key": "us_awq_2022_1",
+    "item_kind": "COIN",
+    "title": "2022 American Women Quarter - Maya Angelou",
+    "country": "United States",
+    "series": "American Women Quarters",
+    "denomination": "25 Cents",
+    "year_start": 2022,
+    "year_end": 2022,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "P",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2022 MAYA ANGELOU",
+      "AMERICAN WOMEN QUARTERS"
+    ],
+    "secondary_keywords": [
+      "AMERICAN WOMEN QUARTERS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.6700",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.6700",
+    "diameter_mm": "24.26",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "Copper-Nickel Clad"
+  },
+  {
+    "ref_key": "us_awq_2022_2",
+    "item_kind": "COIN",
+    "title": "2022 American Women Quarter - Dr. Sally Ride",
+    "country": "United States",
+    "series": "American Women Quarters",
+    "denomination": "25 Cents",
+    "year_start": 2022,
+    "year_end": 2022,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "P",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2022 DR. SALLY RIDE",
+      "AMERICAN WOMEN QUARTERS"
+    ],
+    "secondary_keywords": [
+      "AMERICAN WOMEN QUARTERS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.6700",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.6700",
+    "diameter_mm": "24.26",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "Copper-Nickel Clad"
+  },
+  {
+    "ref_key": "us_awq_2022_3",
+    "item_kind": "COIN",
+    "title": "2022 American Women Quarter - Wilma Mankiller",
+    "country": "United States",
+    "series": "American Women Quarters",
+    "denomination": "25 Cents",
+    "year_start": 2022,
+    "year_end": 2022,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "P",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2022 WILMA MANKILLER",
+      "AMERICAN WOMEN QUARTERS"
+    ],
+    "secondary_keywords": [
+      "AMERICAN WOMEN QUARTERS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.6700",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.6700",
+    "diameter_mm": "24.26",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "Copper-Nickel Clad"
+  },
+  {
+    "ref_key": "us_awq_2022_4",
+    "item_kind": "COIN",
+    "title": "2022 American Women Quarter - Nina Otero-Warren",
+    "country": "United States",
+    "series": "American Women Quarters",
+    "denomination": "25 Cents",
+    "year_start": 2022,
+    "year_end": 2022,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "P",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2022 NINA OTERO-WARREN",
+      "AMERICAN WOMEN QUARTERS"
+    ],
+    "secondary_keywords": [
+      "AMERICAN WOMEN QUARTERS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.6700",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.6700",
+    "diameter_mm": "24.26",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "Copper-Nickel Clad"
+  },
+  {
+    "ref_key": "us_awq_2022_5",
+    "item_kind": "COIN",
+    "title": "2022 American Women Quarter - Anna May Wong",
+    "country": "United States",
+    "series": "American Women Quarters",
+    "denomination": "25 Cents",
+    "year_start": 2022,
+    "year_end": 2022,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "P",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2022 ANNA MAY WONG",
+      "AMERICAN WOMEN QUARTERS"
+    ],
+    "secondary_keywords": [
+      "AMERICAN WOMEN QUARTERS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.6700",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.6700",
+    "diameter_mm": "24.26",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "Copper-Nickel Clad"
+  },
+  {
+    "ref_key": "us_awq_2023_1",
+    "item_kind": "COIN",
+    "title": "2023 American Women Quarter - Bessie Coleman",
+    "country": "United States",
+    "series": "American Women Quarters",
+    "denomination": "25 Cents",
+    "year_start": 2023,
+    "year_end": 2023,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "P",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2023 BESSIE COLEMAN",
+      "AMERICAN WOMEN QUARTERS"
+    ],
+    "secondary_keywords": [
+      "AMERICAN WOMEN QUARTERS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.6700",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.6700",
+    "diameter_mm": "24.26",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "Copper-Nickel Clad"
+  },
+  {
+    "ref_key": "us_awq_2023_2",
+    "item_kind": "COIN",
+    "title": "2023 American Women Quarter - Edith Kanaka'ole",
+    "country": "United States",
+    "series": "American Women Quarters",
+    "denomination": "25 Cents",
+    "year_start": 2023,
+    "year_end": 2023,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "P",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2023 EDITH KANAKA'OLE",
+      "AMERICAN WOMEN QUARTERS"
+    ],
+    "secondary_keywords": [
+      "AMERICAN WOMEN QUARTERS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.6700",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.6700",
+    "diameter_mm": "24.26",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "Copper-Nickel Clad"
+  },
+  {
+    "ref_key": "us_awq_2023_3",
+    "item_kind": "COIN",
+    "title": "2023 American Women Quarter - Eleanor Roosevelt",
+    "country": "United States",
+    "series": "American Women Quarters",
+    "denomination": "25 Cents",
+    "year_start": 2023,
+    "year_end": 2023,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "P",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2023 ELEANOR ROOSEVELT",
+      "AMERICAN WOMEN QUARTERS"
+    ],
+    "secondary_keywords": [
+      "AMERICAN WOMEN QUARTERS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.6700",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.6700",
+    "diameter_mm": "24.26",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "Copper-Nickel Clad"
+  },
+  {
+    "ref_key": "us_awq_2023_4",
+    "item_kind": "COIN",
+    "title": "2023 American Women Quarter - Jovita Idar",
+    "country": "United States",
+    "series": "American Women Quarters",
+    "denomination": "25 Cents",
+    "year_start": 2023,
+    "year_end": 2023,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "P",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2023 JOVITA IDAR",
+      "AMERICAN WOMEN QUARTERS"
+    ],
+    "secondary_keywords": [
+      "AMERICAN WOMEN QUARTERS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.6700",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.6700",
+    "diameter_mm": "24.26",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "Copper-Nickel Clad"
+  },
+  {
+    "ref_key": "us_awq_2023_5",
+    "item_kind": "COIN",
+    "title": "2023 American Women Quarter - Maria Tallchief",
+    "country": "United States",
+    "series": "American Women Quarters",
+    "denomination": "25 Cents",
+    "year_start": 2023,
+    "year_end": 2023,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "P",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2023 MARIA TALLCHIEF",
+      "AMERICAN WOMEN QUARTERS"
+    ],
+    "secondary_keywords": [
+      "AMERICAN WOMEN QUARTERS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.6700",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.6700",
+    "diameter_mm": "24.26",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "Copper-Nickel Clad"
+  },
+  {
+    "ref_key": "us_awq_2024_1",
+    "item_kind": "COIN",
+    "title": "2024 American Women Quarter - Rev. Dr. Pauli Murray",
+    "country": "United States",
+    "series": "American Women Quarters",
+    "denomination": "25 Cents",
+    "year_start": 2024,
+    "year_end": 2024,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "P",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2024 REV. DR. PAULI MURRAY",
+      "AMERICAN WOMEN QUARTERS"
+    ],
+    "secondary_keywords": [
+      "AMERICAN WOMEN QUARTERS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.6700",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.6700",
+    "diameter_mm": "24.26",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "Copper-Nickel Clad"
+  },
+  {
+    "ref_key": "us_awq_2024_2",
+    "item_kind": "COIN",
+    "title": "2024 American Women Quarter - Patsy Takemoto Mink",
+    "country": "United States",
+    "series": "American Women Quarters",
+    "denomination": "25 Cents",
+    "year_start": 2024,
+    "year_end": 2024,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "P",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2024 PATSY TAKEMOTO MINK",
+      "AMERICAN WOMEN QUARTERS"
+    ],
+    "secondary_keywords": [
+      "AMERICAN WOMEN QUARTERS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.6700",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.6700",
+    "diameter_mm": "24.26",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "Copper-Nickel Clad"
+  },
+  {
+    "ref_key": "us_awq_2024_3",
+    "item_kind": "COIN",
+    "title": "2024 American Women Quarter - Dr. Mary Edwards Walker",
+    "country": "United States",
+    "series": "American Women Quarters",
+    "denomination": "25 Cents",
+    "year_start": 2024,
+    "year_end": 2024,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "P",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2024 DR. MARY EDWARDS WALKER",
+      "AMERICAN WOMEN QUARTERS"
+    ],
+    "secondary_keywords": [
+      "AMERICAN WOMEN QUARTERS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.6700",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.6700",
+    "diameter_mm": "24.26",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "Copper-Nickel Clad"
+  },
+  {
+    "ref_key": "us_awq_2024_4",
+    "item_kind": "COIN",
+    "title": "2024 American Women Quarter - Celia Cruz",
+    "country": "United States",
+    "series": "American Women Quarters",
+    "denomination": "25 Cents",
+    "year_start": 2024,
+    "year_end": 2024,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "P",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2024 CELIA CRUZ",
+      "AMERICAN WOMEN QUARTERS"
+    ],
+    "secondary_keywords": [
+      "AMERICAN WOMEN QUARTERS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.6700",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.6700",
+    "diameter_mm": "24.26",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "Copper-Nickel Clad"
+  },
+  {
+    "ref_key": "us_awq_2024_5",
+    "item_kind": "COIN",
+    "title": "2024 American Women Quarter - Zitkala-Sa",
+    "country": "United States",
+    "series": "American Women Quarters",
+    "denomination": "25 Cents",
+    "year_start": 2024,
+    "year_end": 2024,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "P",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2024 ZITKALA-SA",
+      "AMERICAN WOMEN QUARTERS"
+    ],
+    "secondary_keywords": [
+      "AMERICAN WOMEN QUARTERS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.6700",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.6700",
+    "diameter_mm": "24.26",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "Copper-Nickel Clad"
+  },
+  {
+    "ref_key": "us_awq_2025_1",
+    "item_kind": "COIN",
+    "title": "2025 American Women Quarter - Ida B. Wells",
+    "country": "United States",
+    "series": "American Women Quarters",
+    "denomination": "25 Cents",
+    "year_start": 2025,
+    "year_end": 2025,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "P",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2025 IDA B. WELLS",
+      "AMERICAN WOMEN QUARTERS"
+    ],
+    "secondary_keywords": [
+      "AMERICAN WOMEN QUARTERS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.6700",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.6700",
+    "diameter_mm": "24.26",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "Copper-Nickel Clad"
+  },
+  {
+    "ref_key": "us_awq_2025_2",
+    "item_kind": "COIN",
+    "title": "2025 American Women Quarter - Juliette Gordon Low",
+    "country": "United States",
+    "series": "American Women Quarters",
+    "denomination": "25 Cents",
+    "year_start": 2025,
+    "year_end": 2025,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "P",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2025 JULIETTE GORDON LOW",
+      "AMERICAN WOMEN QUARTERS"
+    ],
+    "secondary_keywords": [
+      "AMERICAN WOMEN QUARTERS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.6700",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.6700",
+    "diameter_mm": "24.26",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "Copper-Nickel Clad"
+  },
+  {
+    "ref_key": "us_awq_2025_3",
+    "item_kind": "COIN",
+    "title": "2025 American Women Quarter - Dr. Vera Rubin",
+    "country": "United States",
+    "series": "American Women Quarters",
+    "denomination": "25 Cents",
+    "year_start": 2025,
+    "year_end": 2025,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "P",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2025 DR. VERA RUBIN",
+      "AMERICAN WOMEN QUARTERS"
+    ],
+    "secondary_keywords": [
+      "AMERICAN WOMEN QUARTERS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.6700",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.6700",
+    "diameter_mm": "24.26",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "Copper-Nickel Clad"
+  },
+  {
+    "ref_key": "us_awq_2025_4",
+    "item_kind": "COIN",
+    "title": "2025 American Women Quarter - Stacey Park Milbern",
+    "country": "United States",
+    "series": "American Women Quarters",
+    "denomination": "25 Cents",
+    "year_start": 2025,
+    "year_end": 2025,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "P",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2025 STACEY PARK MILBERN",
+      "AMERICAN WOMEN QUARTERS"
+    ],
+    "secondary_keywords": [
+      "AMERICAN WOMEN QUARTERS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.6700",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.6700",
+    "diameter_mm": "24.26",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "Copper-Nickel Clad"
+  },
+  {
+    "ref_key": "us_awq_2025_5",
+    "item_kind": "COIN",
+    "title": "2025 American Women Quarter - Althea Gibson",
+    "country": "United States",
+    "series": "American Women Quarters",
+    "denomination": "25 Cents",
+    "year_start": 2025,
+    "year_end": 2025,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "P",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2025 ALTHEA GIBSON",
+      "AMERICAN WOMEN QUARTERS"
+    ],
+    "secondary_keywords": [
+      "AMERICAN WOMEN QUARTERS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.6700",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.6700",
+    "diameter_mm": "24.26",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "Copper-Nickel Clad"
+  },
+  {
+    "ref_key": "us_semiquin_quarter_2026",
+    "item_kind": "COIN",
+    "title": "2026 Semiquincentennial Quarter",
+    "country": "United States",
+    "series": "Semiquincentennial Quarters",
+    "denomination": "25 Cents",
+    "year_start": 2026,
+    "year_end": 2026,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "P",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2026 SEMIQUINCENTENNIAL QUARTER",
+      "1776-2026 QUARTER"
+    ],
+    "secondary_keywords": [
+      "SEMIQUINCENTENNIAL QUARTERS"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED",
+    "metal_type": "NONE",
+    "purity": "0.000000",
+    "weight_value": "5.6700",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "5.6700",
+    "diameter_mm": "24.26",
+    "thickness_mm": "1.75",
+    "edge_type": "Reeded",
+    "composition": "Copper-Nickel Clad"
+  }
+]

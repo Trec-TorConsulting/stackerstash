@@ -150,7 +150,96 @@ _SLAB_GENERATION_PATTERNS: list[tuple[re.Pattern[str], dict[str, str]]] = [
             "notes": "Early PSA label without hologram or modern security features.",
         },
     ),
+    (
+        re.compile(r"\b(?:PCGS\s+BLUE\s+LABEL|GEN\s*4(?:\.\d)?)\b", re.I),
+        {
+            "service": "PCGS",
+            "generation": "Gen 4 (Blue Label)",
+            "era": "1998–2005",
+            "premium_tier": "LOW",
+            "notes": "Classic blue PCGS label transitional generation after OGH.",
+        },
+    ),
+    (
+        re.compile(r"\b(?:GOLD\s+SHIELD|PCGS\s+SECURE|NFC\s+SHIELD|GEN\s*[56])\b", re.I),
+        {
+            "service": "PCGS",
+            "generation": "Gen 5–6 (Secure / Gold Shield / NFC)",
+            "era": "2010–Present",
+            "premium_tier": "STANDARD",
+            "notes": "Modern PCGS tamper-evident holder with Gold Shield imaging and NFC chip.",
+        },
+    ),
+    (
+        re.compile(r"\b(?:EDGEVIEW|NGC\s+SCRATCH\s+RESISTANT|NGC\s+GEN\s*[4-6])\b", re.I),
+        {
+            "service": "NGC",
+            "generation": "NGC EdgeView / Modern",
+            "era": "2008–Present",
+            "premium_tier": "STANDARD",
+            "notes": "Modern NGC four-prong EdgeView clear-rim holder.",
+        },
+    ),
+    (
+        re.compile(r"\b(?:ANACS\s+SOAPBOX|SOAPBOX|SMALL\s+WHITE\s+HOLDER)\b", re.I),
+        {
+            "service": "ANACS",
+            "generation": "ANACS Small White 'Soapbox'",
+            "era": "1990–2006",
+            "premium_tier": "MEDIUM_HIGH",
+            "notes": "Compact white two-piece ANACS holder valued by variety collectors for conservative early grading.",
+        },
+    ),
+    (
+        re.compile(r"\bSAMPLE\s+SLAB\b", re.I),
+        {
+            "service": "ALL",
+            "generation": "Promotional Sample Slab",
+            "era": "1986–Present",
+            "premium_tier": "COLLECTIBLE",
+            "notes": "Show/promotional sample slab (00000000 or Sample cert); collected separately as exonumia.",
+        },
+    ),
 ]
+
+
+_DETAILS_REASON_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
+    (re.compile(r"\b(?:IMPROPERLY\s+)?CLEANED\b", re.I), "Cleaned"),
+    (re.compile(r"\bQUESTIONABLE\s+COLOR\b", re.I), "Questionable Color"),
+    (re.compile(r"\bENVIRONMENTAL\s+DAMAGE\b", re.I), "Environmental Damage"),
+    (re.compile(r"\bCORROSION\b", re.I), "Corrosion"),
+    (re.compile(r"\bSCRATCH(?:ED|ES)?\b", re.I), "Scratched"),
+    (re.compile(r"\bALTERED\s+SURFACES?\b", re.I), "Altered Surfaces"),
+    (re.compile(r"\bWHIZZED\b", re.I), "Whizzed"),
+    (re.compile(r"\bTOOLED\b", re.I), "Tooled"),
+    (re.compile(r"\bBENT\b", re.I), "Bent"),
+    (re.compile(r"\bPLUGGED\b", re.I), "Plugged"),
+    (re.compile(r"\bDAMAGE[D]?\b", re.I), "Damaged"),
+    (re.compile(r"\bGENUINE\b", re.I), "Genuine (No Numeric Grade)"),
+)
+_DETAILS_FLAG_RE = re.compile(r"\b(?:DETAILS|GENUINE|NOT\s+GRADABLE|NO\s+GRADE)\b", re.I)
+
+
+def parse_details_grade(grade_text: str, slab_designation: str = "") -> dict[str, Any]:
+    """
+    Detect non-numeric / problem-coin Details or Genuine slab labels so valuation
+    does not apply straight-grade MS/PF price-guide premiums.
+    """
+    combined = f"{grade_text or ''} {slab_designation or ''}".strip()
+    if not combined:
+        return {"is_details_grade": False, "details_reason": None}
+
+    reason = None
+    for pat, label in _DETAILS_REASON_PATTERNS:
+        if pat.search(combined):
+            reason = label
+            break
+
+    is_details = bool(_DETAILS_FLAG_RE.search(combined) or reason is not None)
+    return {
+        "is_details_grade": is_details,
+        "details_reason": reason or ("Details" if is_details else None),
+    }
 
 
 def detect_slab_generation(text: str) -> dict[str, str] | None:

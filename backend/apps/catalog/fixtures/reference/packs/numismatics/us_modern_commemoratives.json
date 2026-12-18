@@ -1,0 +1,124 @@
+[
+  {
+    "ref_key": "us_mod_commem_silver_dollar_pre2019",
+    "item_kind": "COIN",
+    "title": "Modern US Silver Commemorative Dollar (1983-2018)",
+    "country": "United States",
+    "series": "Modern Commemorative $1",
+    "denomination": "$1",
+    "year_start": 1983,
+    "year_end": 2018,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "P",
+      "D",
+      "S",
+      "W"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "MODERN COMMEMORATIVE DOLLAR",
+      "COMMEMORATIVE ONE DOLLAR"
+    ],
+    "secondary_keywords": [
+      "MODERN COMMEMORATIVE $1"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.773440",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.773440",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_mod_commem_silver_dollar_2019_plus",
+    "item_kind": "COIN",
+    "title": "Modern US Silver Commemorative Dollar (2019+)",
+    "country": "United States",
+    "series": "Modern Commemorative $1",
+    "denomination": "$1",
+    "year_start": 2019,
+    "year_end": 2030,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "P",
+      "D",
+      "S",
+      "W"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "2019+ COMMEMORATIVE DOLLAR",
+      "999 SILVER COMMEMORATIVE"
+    ],
+    "secondary_keywords": [
+      "MODERN COMMEMORATIVE $1"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "0.859000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.859000",
+    "gross_weight_grams": "26.7300",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.40",
+    "edge_type": "Reeded",
+    "composition": "99.9% Fine Silver"
+  },
+  {
+    "ref_key": "us_mod_commem_gold_5",
+    "item_kind": "COIN",
+    "title": "Modern US $5 Gold Commemorative (1986+)",
+    "country": "United States",
+    "series": "Modern Commemorative $5 Gold",
+    "denomination": "$5",
+    "year_start": 1986,
+    "year_end": 2030,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "W",
+      "P",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "MODERN GOLD $5 COMMEMORATIVE",
+      "FIVE DOLLARS GOLD"
+    ],
+    "secondary_keywords": [
+      "MODERN COMMEMORATIVE $5 GOLD"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "GOLD",
+    "purity": "0.900000",
+    "weight_value": "0.241870",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.241870",
+    "gross_weight_grams": "8.3590",
+    "diameter_mm": "21.59",
+    "thickness_mm": "1.50",
+    "edge_type": "Reeded",
+    "composition": "90% Gold, 10% Alloy"
+  }
+]

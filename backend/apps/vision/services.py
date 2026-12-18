@@ -137,7 +137,8 @@ Strict rules:
   * Troy fractions (NEVER invert or drop the denominator, and NEVER report `1000` for `1/1000` or `0.001` for `1/200`): `1/2000 oz`=0.0005, `1/1000 oz`=0.001, `1/500 oz`=0.002, `1/400 oz`=0.0025, `1/250 oz`=0.004, `1/200 oz`=0.005, `1/100 oz`=0.01, `1/20 oz`=0.05, `1/10 oz`=0.1, `1/4 oz`=0.25, `1/2 oz`=0.5, `1 oz`=1.0, `10 oz`=10.0 (`weight_unit="OZ_T"`).
   * Metric bars & coins: `1 KG` / `1 Kilogram` / `1000g` Silver or Copper bars MUST use `weight_value=1.0`, `weight_unit="KG"` (with `metal_type="SILVER"` or `"COPPER"` from the stamp); gram stamps like `5g`, `10g`, `100g`, `250g`, `500g` MUST use `weight_unit="G"`.
   * Avoirdupois Copper bullion (`1 AVDP OZ`, `1 Pound` / `1 LB` Copper bars/rounds): set `metal_type="COPPER"`, and `weight_value=1.0, weight_unit="OZ_AVDP"` for `1 AVDP OZ` or `weight_value=16.0, weight_unit="OZ_AVDP"` for `1 LB`. NEVER misclassify a `.999 FINE COPPER` bar or round as `GOLD` or `SILVER` or leave `weight_value=0`.
-- For pieces housed in a cardboard 2x2 coin flip: the subject is the piece, not the holder. If a circulating denomination is visible (cent, nickel, dime, quarter, half dollar, or dollar), set category="COIN" and do NOT copy handwritten fineness or troy weight off the cardboard. Record the holder in notes (for example "Housed in a 2x2.") and keep the title as the coin. If the flip or the piece shows fineness and weight and there is no circulating denomination, populate metal_type, weight_value, weight_unit, and purity from those notations and set category="COIN" for a round or "BAR" for a bar.
+- For pieces housed in a cardboard 2x2 or plastic 2x2 coin flip: the subject is the piece, not the holder. If a double-pocket plastic flip contains a paper ID/grade/price insert in the second pocket, read any grade/variety notes into "estimated_grade"/"variety"/"notes" and NEVER classify the paper insert as a banknote. Note the holder in "notes" (e.g. "Housed in a cardboard 2x2." or "Housed in a plastic 2x2 flip (soft PVC / archival Mylar)."). If a circulating denomination is visible (cent, nickel, dime, quarter, half dollar, or dollar), set category="COIN" and do NOT copy handwritten fineness or troy weight off the cardboard/insert.
+- For Details / Genuine / problem-coin slabs (e.g. "UNC Details", "AU Details", "Cleaned", "Questionable Color", "Environmental Damage", "Genuine"): preserve the exact "Details" or "Genuine" wording in "grade" and the reason in "slab_designation" — NEVER strip it to a straight numeric MS/PF grade.
 - For 2026 United States Semiquincentennial circulating coins:
   * Emerging Liberty dime ("1776 ~ 2026", "ONE DIME", "LIBERTY OVER TYRANNY"): set category="COIN", title="2026 Emerging Liberty Dime", year="2026", denomination="10 Cents", series="Emerging Liberty", metal_type="NONE", weight_value=2.268, weight_unit="G", country="United States". Never invent .9999 fineness or fractional troy-oz weights for ONE DIME legends.
   * Semiquincentennial Half Dollar ("KNOWLEDGE IS THE ONLY GUARDIAN OF TRUE LIBERTY", "HALF DOLLAR", passing the torch, dual-date 1776-2026): set category="COIN", title="2026 Semiquincentennial Half Dollar", year="2026", denomination="50 Cents", series="Semiquincentennial Half Dollar", metal_type="NONE", weight_value=11.34, weight_unit="G", country="United States".
@@ -323,6 +324,19 @@ def _clear_circulating_cent_bullion(candidate: dict[str, Any], *, saw_flip: bool
     if saw_flip or re.search(r"\b2\s*x\s*2\b|\bflips?\b", notes, re.I):
         if not re.search(r"\b2\s*x\s*2\b", notes, re.I):
             notes = f"{notes}\nHoused in a 2x2.".strip()
+        if not candidate.get("holder_type"):
+            if re.search(r"\b(?:PVC|VINYL)\b", notes, re.I):
+                candidate["holder_type"] = "PLASTIC_2X2_PVC"
+                candidate["holder_material"] = "PVC"
+                candidate["pvc_risk"] = True
+            elif re.search(r"\b(?:SAFLIP|MYLAR|PLASTIC\s+2\s*x\s*2)\b", notes, re.I):
+                candidate["holder_type"] = "PLASTIC_2X2_MYLAR"
+                candidate["holder_material"] = "MYLAR"
+                candidate["pvc_risk"] = False
+            else:
+                candidate["holder_type"] = "CARDBOARD_2X2"
+                candidate["holder_material"] = "CARDBOARD_MYLAR"
+                candidate["pvc_risk"] = False
     candidate["notes"] = re.sub(r"[ \t]{2,}", " ", notes).strip()
 
     year = str(candidate.get("year") or "")
