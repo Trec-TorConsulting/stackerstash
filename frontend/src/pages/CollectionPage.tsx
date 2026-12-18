@@ -19,6 +19,7 @@ import {
   Printer,
   Search,
   Share2,
+  SlidersHorizontal,
   Square,
   Store,
   Trash2,
@@ -98,6 +99,7 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
   const [isExportListOpen, setIsExportListOpen] = useState(false);
   const [exportingFormat, setExportingFormat] = useState<"csv" | "json" | "insurance" | null>(null);
   const [eagerImages, setEagerImages] = useState(false);
+  const [mobileControlsOpen, setMobileControlsOpen] = useState(false);
 
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [bulkCategory, setBulkCategory] = useState("");
@@ -424,8 +426,19 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
     [items]
   );
 
+  const activeFilterCount = [
+    category,
+    sortCategory,
+    sortSubcategory,
+    taxonomyPath,
+    gradedFilter,
+    metalType,
+    status,
+    containerId,
+  ].filter(Boolean).length;
+
   return (
-    <div className="space-y-5">
+    <div className="space-y-3 md:space-y-5">
       {/* Print-Only Insurance Summary Header */}
       <div className="hidden print-only border-b border-slate-300 pb-3 mb-4">
         <h1 className="text-xl font-bold">Stacker Stash — Vault Inventory &amp; Insurance Report</h1>
@@ -435,16 +448,20 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
         </p>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">Collection Vault</h1>
-          <p className="text-sm text-slate-400">
+      <div className="flex flex-wrap items-center justify-between gap-2 md:gap-3">
+        <div className="flex items-baseline gap-2 md:block">
+          <h1 className="text-xl md:text-2xl font-bold tracking-tight">Collection Vault</h1>
+          <p className="text-xs md:text-sm text-slate-400">
             {items.length === totalCount
               ? `${items.length} catalog entries`
               : `${items.length} of ${totalCount} catalog entries`}
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-2 no-print">
+        <div
+          className={`${
+            mobileControlsOpen ? "flex" : "hidden md:flex"
+          } flex-wrap items-center gap-2 no-print`}
+        >
           {canEdit && (
             <>
               <Link
@@ -541,9 +558,49 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
       )}
 
       {/* Filter & Sort Toolbar */}
-      <div className="no-print space-y-2.5 p-3 rounded-2xl bg-slate-900 border border-slate-800">
+      <div className="no-print space-y-2.5 p-2.5 md:p-3 rounded-2xl bg-slate-900 border border-slate-800">
+        <div className="flex items-center gap-2 md:hidden">
+          <div className="flex-1 min-w-0 relative">
+            <Search className="h-4 w-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+            <input
+              id="collection-search-mobile"
+              name="q"
+              aria-label="Search collection items (mobile)"
+              type="text"
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder="Search title, cert #, serial #..."
+              className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm focus:outline-none focus:border-amber-500"
+            />
+          </div>
+          <button
+            type="button"
+            onClick={() => setMobileControlsOpen((prev) => !prev)}
+            aria-expanded={mobileControlsOpen}
+            aria-controls="vault-controls-panel"
+            aria-label={mobileControlsOpen ? "Hide filters and actions" : "Show filters and actions"}
+            className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-semibold transition ${
+              mobileControlsOpen || activeFilterCount > 0
+                ? "border-amber-500/40 bg-amber-500/15 text-amber-300"
+                : "border-slate-800 bg-slate-950 text-slate-300 hover:border-slate-700"
+            }`}
+          >
+            <SlidersHorizontal className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>Tools</span>
+            {activeFilterCount > 0 && (
+              <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-amber-500 px-1 text-[10px] font-bold text-slate-950">
+                {activeFilterCount}
+              </span>
+            )}
+          </button>
+        </div>
+
+        <div
+          id="vault-controls-panel"
+          className={mobileControlsOpen ? "space-y-2.5" : "hidden md:block md:space-y-2.5"}
+        >
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
-          <div className="lg:col-span-2 relative">
+          <div className="hidden md:block lg:col-span-2 relative">
             <Search className="h-4 w-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               id="collection-search"
@@ -738,6 +795,7 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
             <option value="SOLD">Sold</option>
             <option value="WISHLIST">Wishlist</option>
           </select>
+        </div>
         </div>
       </div>
 

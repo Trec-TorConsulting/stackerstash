@@ -4,8 +4,9 @@ import { MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { Layout } from "../components/Layout";
 import { OfflineBanner } from "../components/OfflineBanner";
-import type { AuthUser } from "../lib/api";
+import { api, type AuthUser } from "../lib/api";
 import { applyTheme, THEME_COLOR_DARK, THEME_COLOR_LIGHT } from "../lib/theme";
+import { CollectionPage } from "../pages/CollectionPage";
 
 const OWNER_USER: AuthUser = {
   id: "u-pwa-1",
@@ -176,5 +177,34 @@ describe("iPhone PWA Shell & Theme Parity", () => {
     expect(screen.getByRole("status")).toBeInTheDocument();
 
     Object.defineProperty(navigator, "onLine", { value: originalOnLine, configurable: true });
+  });
+
+  it("hides Vault action buttons and filters on mobile by default behind a Tools button next to Search", async () => {
+    vi.spyOn(api, "getItems").mockResolvedValue([]);
+    vi.spyOn(api, "getContainers").mockResolvedValue([]);
+
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    render(
+      <QueryClientProvider client={qc}>
+        <MemoryRouter initialEntries={["/collection"]}>
+          <CollectionPage activeWorkspace={OWNER_USER.workspace} />
+        </MemoryRouter>
+      </QueryClientProvider>
+    );
+
+    const mobileSearch = screen.getByRole("textbox", { name: "Search collection items (mobile)" });
+    fireEvent.change(mobileSearch, { target: { value: "Morgan" } });
+    expect(mobileSearch).toHaveValue("Morgan");
+
+    const toggleBtn = screen.getByRole("button", { name: "Show filters and actions" });
+    expect(toggleBtn).toHaveAttribute("aria-expanded", "false");
+    expect(document.getElementById("vault-controls-panel")).toHaveClass("hidden");
+
+    fireEvent.click(toggleBtn);
+    expect(screen.getByRole("button", { name: "Hide filters and actions" })).toHaveAttribute("aria-expanded", "true");
+    expect(document.getElementById("vault-controls-panel")).not.toHaveClass("hidden");
+
+    fireEvent.change(screen.getByLabelText("Filter by metal"), { target: { value: "SILVER" } });
+    expect(screen.getByRole("button", { name: "Hide filters and actions" })).toHaveTextContent("1");
   });
 });
