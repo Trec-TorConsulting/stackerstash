@@ -47,6 +47,70 @@ PING_FREQUENCIES_HZ: dict[str, dict[str, Any]] = {
         "f3_harmonic_hz": 17200,
         "tolerance_pct": 3.0,
     },
+    "PEACE_SILVER_DOLLAR": {
+        "title": "Peace Silver Dollar (90% Silver)",
+        "diameter_mm": 38.1,
+        "f1_fundamental_hz": 6260,
+        "f2_harmonic_hz": 12520,
+        "f3_harmonic_hz": 17300,
+        "tolerance_pct": 3.0,
+    },
+    "AMERICAN_GOLD_BUFFALO_1OZ": {
+        "title": "American Gold Buffalo 1 oz (24K)",
+        "diameter_mm": 32.7,
+        "f1_fundamental_hz": 7450,
+        "f2_harmonic_hz": 14900,
+        "f3_harmonic_hz": 20600,
+        "tolerance_pct": 2.5,
+    },
+    "BRITISH_SILVER_BRITANNIA_1OZ": {
+        "title": "British Silver Britannia 1 oz",
+        "diameter_mm": 38.61,
+        "f1_fundamental_hz": 6350,
+        "f2_harmonic_hz": 12700,
+        "f3_harmonic_hz": 17550,
+        "tolerance_pct": 2.5,
+    },
+    "MEXICAN_SILVER_LIBERTAD_1OZ": {
+        "title": "Mexican Silver Libertad 1 oz",
+        "diameter_mm": 40.0,
+        "f1_fundamental_hz": 6080,
+        "f2_harmonic_hz": 12160,
+        "f3_harmonic_hz": 16800,
+        "tolerance_pct": 2.5,
+    },
+    "AUSTRIAN_SILVER_PHILHARMONIC_1OZ": {
+        "title": "Austrian Silver Philharmonic 1 oz",
+        "diameter_mm": 37.0,
+        "f1_fundamental_hz": 6720,
+        "f2_harmonic_hz": 13440,
+        "f3_harmonic_hz": 18550,
+        "tolerance_pct": 2.5,
+    },
+    "AMERICAN_GOLD_EAGLE_1_2OZ": {
+        "title": "American Gold Eagle 1/2 oz (22K)",
+        "diameter_mm": 27.0,
+        "f1_fundamental_hz": 9150,
+        "f2_harmonic_hz": 18300,
+        "f3_harmonic_hz": 24800,
+        "tolerance_pct": 3.0,
+    },
+    "AMERICAN_GOLD_EAGLE_1_4OZ": {
+        "title": "American Gold Eagle 1/4 oz (22K)",
+        "diameter_mm": 22.0,
+        "f1_fundamental_hz": 11200,
+        "f2_harmonic_hz": 22400,
+        "f3_harmonic_hz": 28500,
+        "tolerance_pct": 3.0,
+    },
+    "AMERICAN_GOLD_EAGLE_1_10OZ": {
+        "title": "American Gold Eagle 1/10 oz (22K)",
+        "diameter_mm": 16.5,
+        "f1_fundamental_hz": 14600,
+        "f2_harmonic_hz": 27800,
+        "f3_harmonic_hz": 34200,
+        "tolerance_pct": 3.5,
+    },
 }
 
 # ---------------------------------------------------------------------------
@@ -139,6 +203,67 @@ HIGH_RISK_COUNTERFEITS: list[tuple[re.Pattern[str], dict[str, Any]]] = [
                 "Must be Shadowless (no drop shadow on right border of character portrait frame).",
                 "Copyright date line must read: '©1995, 96, 98, 99 Nintendo, Creatures, GAMEFREAK. ©1999 Wizards.'",
                 "Holo foil must feature authentic starburst pattern, not modern vertical foil.",
+            ],
+        },
+    ),
+    (
+        re.compile(r"\bTRADE\s+DOLLAR\b", re.I),
+        {
+            "target": "US Trade Dollar (1873–1885)",
+            "risk_level": "HIGH",
+            "common_fakes": ["Base-metal/brass-core Asian cast counterfeits", "Wrong weight (<26.5g vs genuine 27.22g)", "Added CC mint mark"],
+            "diagnostics": [
+                "Weight must be 27.22g ±0.15g (420 grains .900 fine silver — heavier than Morgan 26.73g).",
+                "Diameter must be 38.1mm; non-magnetic.",
+                "Inspect Liberty's hand/olive branch and eagle's claw/arrows for soft cast details.",
+            ],
+        },
+    ),
+    (
+        re.compile(r"\b(?:QUARTER\s+EAGLE|HALF\s+EAGLE|DOUBLE\s+EAGLE|SAINT[- ]GAUDENS|\$2\.50|\$5\s+GOLD|\$10\s+GOLD|\$20\s+GOLD)\b", re.I),
+        {
+            "target": "Pre-1933 US Gold Coinage",
+            "risk_level": "HIGH",
+            "common_fakes": ["1960s–1970s Middle Eastern jewelry restrikes (often .900 gold but wrong die polish)", "Tungsten-core plated $20 Double Eagles", "Added C/D/CC mint marks"],
+            "diagnostics": [
+                "Verify exact weight ($2.50=4.18g, $5=8.359g, $10=16.718g, $20=33.436g) and thickness.",
+                "Sigma conductivity should match 90% gold alloy; check edge reeding sharpness.",
+            ],
+        },
+    ),
+    (
+        re.compile(r"\b1914[-\s]?D\b.*\b(?:LINCOLN|CENT|PENNY)\b", re.I),
+        {
+            "target": "1914-D Lincoln Wheat Cent",
+            "risk_level": "CRITICAL",
+            "common_fakes": ["Altered 1944-D (removed first 4)", "Added D mint mark on 1914-P"],
+            "diagnostics": [
+                "1914-D has NO V.D.B. initials on Lincoln's shoulder truncation (unlike 1944-D).",
+                "Check spacing between '1' and '9' vs '9' and '1' in date to rule out altered 1944-D.",
+            ],
+        },
+    ),
+    (
+        re.compile(r"\b1932[-\s]?[DS]\b.*\b(?:WASHINGTON|QUARTER)\b", re.I),
+        {
+            "target": "1932-D / 1932-S Washington Quarter",
+            "risk_level": "CRITICAL",
+            "common_fakes": ["Added D or S mint mark to 1932-P", "Tooling marks around mint mark on reverse"],
+            "diagnostics": [
+                "Inspect mint mark below wreath on reverse under 10x loupe for solder seam or depression.",
+                "Weight must be 6.25g (90% silver).",
+            ],
+        },
+    ),
+    (
+        re.compile(r"\b1955\b.*\b(?:DDO|DOUBLED\s+DIE)\b", re.I),
+        {
+            "target": "1955 Doubled Die Obverse (DDO) Lincoln Cent",
+            "risk_level": "CRITICAL",
+            "common_fakes": ["Cast counterfeits", "Spark-erosion dies", "Common 1955 poor-man's die deterioration sold as DDO"],
+            "diagnostics": [
+                "Genuine FS-101 shows dramatic clockwise doubling on LIBERTY, IN GOD WE TRUST, and 1955.",
+                "Check die polish lines on reverse T of CENT and E of ONE.",
             ],
         },
     ),

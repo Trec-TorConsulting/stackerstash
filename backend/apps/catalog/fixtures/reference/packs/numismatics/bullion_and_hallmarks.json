@@ -2034,5 +2034,449 @@
     "thickness_mm": null,
     "edge_type": "",
     "composition": "99.9% Fine Silver"
+  },
+  {
+    "ref_key": "cn_gold_panda_30g",
+    "item_kind": "BULLION",
+    "title": "Chinese Gold Panda 30 g (2016+)",
+    "country": "China",
+    "series": "Chinese Gold Panda",
+    "denomination": "500 Yuan",
+    "year_start": 2016,
+    "year_end": 2030,
+    "mint_or_refiner": "People's Bank of China",
+    "valid_mint_marks": [
+      ""
+    ],
+    "metal_type": "GOLD",
+    "purity": "0.999000",
+    "weight_value": "30.000000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.964522",
+    "gross_weight_grams": "30.0000",
+    "diameter_mm": "32.00",
+    "thickness_mm": "2.70",
+    "edge_type": "Reeded",
+    "composition": "99.9% Gold",
+    "keywords": [
+      "CHINESE GOLD PANDA 30G",
+      "30G AU .999",
+      "500 YUAN PANDA"
+    ],
+    "secondary_keywords": [
+      "PANDA",
+      "30G",
+      "AU .999"
+    ],
+    "extra_specs": {
+      "era": "2016+ Metric Gram Standard"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "cn_gold_panda_15g",
+    "item_kind": "BULLION",
+    "title": "Chinese Gold Panda 15 g (2016+)",
+    "country": "China",
+    "series": "Chinese Gold Panda",
+    "denomination": "200 Yuan",
+    "year_start": 2016,
+    "year_end": 2030,
+    "mint_or_refiner": "People's Bank of China",
+    "valid_mint_marks": [
+      ""
+    ],
+    "metal_type": "GOLD",
+    "purity": "0.999000",
+    "weight_value": "15.000000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.482261",
+    "gross_weight_grams": "15.0000",
+    "diameter_mm": "27.00",
+    "edge_type": "Reeded",
+    "composition": "99.9% Gold",
+    "keywords": [
+      "CHINESE GOLD PANDA 15G",
+      "15G AU .999",
+      "200 YUAN PANDA"
+    ],
+    "secondary_keywords": [
+      "PANDA",
+      "15G"
+    ],
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "cn_gold_panda_8g",
+    "item_kind": "BULLION",
+    "title": "Chinese Gold Panda 8 g (2016+)",
+    "country": "China",
+    "series": "Chinese Gold Panda",
+    "denomination": "100 Yuan",
+    "year_start": 2016,
+    "year_end": 2030,
+    "mint_or_refiner": "People's Bank of China",
+    "valid_mint_marks": [
+      ""
+    ],
+    "metal_type": "GOLD",
+    "purity": "0.999000",
+    "weight_value": "8.000000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.257206",
+    "gross_weight_grams": "8.0000",
+    "diameter_mm": "22.00",
+    "edge_type": "Reeded",
+    "composition": "99.9% Gold",
+    "keywords": [
+      "CHINESE GOLD PANDA 8G",
+      "8G AU .999",
+      "100 YUAN PANDA"
+    ],
+    "secondary_keywords": [
+      "PANDA",
+      "8G"
+    ],
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "cn_gold_panda_3g",
+    "item_kind": "BULLION",
+    "title": "Chinese Gold Panda 3 g (2016+)",
+    "country": "China",
+    "series": "Chinese Gold Panda",
+    "denomination": "50 Yuan",
+    "year_start": 2016,
+    "year_end": 2030,
+    "mint_or_refiner": "People's Bank of China",
+    "valid_mint_marks": [
+      ""
+    ],
+    "metal_type": "GOLD",
+    "purity": "0.999000",
+    "weight_value": "3.000000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.096452",
+    "gross_weight_grams": "3.0000",
+    "diameter_mm": "18.00",
+    "edge_type": "Reeded",
+    "composition": "99.9% Gold",
+    "keywords": [
+      "CHINESE GOLD PANDA 3G",
+      "3G AU .999",
+      "50 YUAN PANDA"
+    ],
+    "secondary_keywords": [
+      "PANDA",
+      "3G"
+    ],
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "cn_gold_panda_1g",
+    "item_kind": "BULLION",
+    "title": "Chinese Gold Panda 1 g (2016+)",
+    "country": "China",
+    "series": "Chinese Gold Panda",
+    "denomination": "10 Yuan",
+    "year_start": 2016,
+    "year_end": 2030,
+    "mint_or_refiner": "People's Bank of China",
+    "valid_mint_marks": [
+      ""
+    ],
+    "metal_type": "GOLD",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.032151",
+    "gross_weight_grams": "1.0000",
+    "diameter_mm": "10.00",
+    "edge_type": "Reeded",
+    "composition": "99.9% Gold",
+    "keywords": [
+      "CHINESE GOLD PANDA 1G",
+      "1G AU .999",
+      "10 YUAN PANDA"
+    ],
+    "secondary_keywords": [
+      "PANDA",
+      "1G"
+    ],
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "cn_silver_panda_30g",
+    "item_kind": "BULLION",
+    "title": "Chinese Silver Panda 30 g (2016+)",
+    "country": "China",
+    "series": "Chinese Silver Panda",
+    "denomination": "10 Yuan",
+    "year_start": 2016,
+    "year_end": 2030,
+    "mint_or_refiner": "People's Bank of China",
+    "valid_mint_marks": [
+      ""
+    ],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "30.000000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.964522",
+    "gross_weight_grams": "30.0000",
+    "diameter_mm": "40.00",
+    "edge_type": "Reeded",
+    "composition": "99.9% Silver",
+    "keywords": [
+      "CHINESE SILVER PANDA 30G",
+      "30G AG .999",
+      "10 YUAN SILVER PANDA"
+    ],
+    "secondary_keywords": [
+      "PANDA",
+      "30G AG"
+    ],
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "au_gold_kangaroo_1_10oz",
+    "item_kind": "BULLION",
+    "title": "Australian Gold Kangaroo 1/10 oz",
+    "country": "Australia",
+    "series": "Australian Gold Kangaroo",
+    "denomination": "$15",
+    "year_start": 1986,
+    "year_end": 2030,
+    "mint_or_refiner": "The Perth Mint",
+    "valid_mint_marks": [
+      "P"
+    ],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.1103",
+    "diameter_mm": "16.60",
+    "edge_type": "Reeded",
+    "composition": "99.99% Gold",
+    "keywords": [
+      "AUSTRALIAN KANGAROO 1/10 OZ GOLD",
+      "PERTH MINT KANGAROO 1/10"
+    ],
+    "secondary_keywords": [
+      "15 DOLLARS",
+      "AUSTRALIA 9999"
+    ],
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "au_silver_kookaburra_10oz",
+    "item_kind": "BULLION",
+    "title": "Australian Silver Kookaburra 10 oz",
+    "country": "Australia",
+    "series": "Australian Silver Kookaburra",
+    "denomination": "$10",
+    "year_start": 1991,
+    "year_end": 2030,
+    "mint_or_refiner": "The Perth Mint",
+    "valid_mint_marks": [
+      "P"
+    ],
+    "metal_type": "SILVER",
+    "purity": "0.999900",
+    "weight_value": "10.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "10.000000",
+    "gross_weight_grams": "311.0350",
+    "diameter_mm": "75.90",
+    "thickness_mm": "8.70",
+    "edge_type": "Reeded",
+    "composition": "99.99% Silver",
+    "keywords": [
+      "AUSTRALIAN KOOKABURRA 10 OZ",
+      "10 OZ KOOKABURRA"
+    ],
+    "secondary_keywords": [
+      "PERTH MINT",
+      "10 DOLLARS"
+    ],
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "at_gold_philharmonic_1_25oz",
+    "item_kind": "BULLION",
+    "title": "Austrian Gold Philharmonic 1/25 oz",
+    "country": "Austria",
+    "series": "Vienna Philharmonic",
+    "denomination": "€4",
+    "year_start": 2014,
+    "year_end": 2030,
+    "mint_or_refiner": "Austrian Mint",
+    "valid_mint_marks": [
+      ""
+    ],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "0.040000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.040000",
+    "gross_weight_grams": "1.2441",
+    "diameter_mm": "13.00",
+    "edge_type": "Reeded",
+    "composition": "99.99% Gold",
+    "keywords": [
+      "GOLD PHILHARMONIC 1/25 OZ",
+      "WIENER PHILHARMONIKER 1/25"
+    ],
+    "secondary_keywords": [
+      "4 EURO",
+      "REPUBLIK OSTERREICH"
+    ],
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "at_gold_philharmonic_1_10oz",
+    "item_kind": "BULLION",
+    "title": "Austrian Gold Philharmonic 1/10 oz",
+    "country": "Austria",
+    "series": "Vienna Philharmonic",
+    "denomination": "€10",
+    "year_start": 1991,
+    "year_end": 2030,
+    "mint_or_refiner": "Austrian Mint",
+    "valid_mint_marks": [
+      ""
+    ],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.1103",
+    "diameter_mm": "16.00",
+    "edge_type": "Reeded",
+    "composition": "99.99% Gold",
+    "keywords": [
+      "GOLD PHILHARMONIC 1/10 OZ",
+      "WIENER PHILHARMONIKER 1/10"
+    ],
+    "secondary_keywords": [
+      "10 EURO",
+      "REPUBLIK OSTERREICH"
+    ],
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "us_gold_buffalo_1_10oz_2008",
+    "item_kind": "BULLION",
+    "title": "2008-W American Gold Buffalo 1/10 oz",
+    "country": "United States",
+    "series": "American Gold Buffalo",
+    "denomination": "$5",
+    "year_start": 2008,
+    "year_end": 2008,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      "W"
+    ],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.1103",
+    "diameter_mm": "16.50",
+    "edge_type": "Reeded",
+    "composition": "99.99% Gold",
+    "is_key_date": true,
+    "keywords": [
+      "2008 GOLD BUFFALO 1/10 OZ",
+      "2008-W BUFFALO $5"
+    ],
+    "secondary_keywords": [
+      "1/10 OZ .9999 FINE GOLD",
+      "$5"
+    ],
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED"
+  },
+  {
+    "ref_key": "us_gold_buffalo_1_4oz_2008",
+    "item_kind": "BULLION",
+    "title": "2008-W American Gold Buffalo 1/4 oz",
+    "country": "United States",
+    "series": "American Gold Buffalo",
+    "denomination": "$10",
+    "year_start": 2008,
+    "year_end": 2008,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      "W"
+    ],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "7.7759",
+    "diameter_mm": "22.00",
+    "edge_type": "Reeded",
+    "composition": "99.99% Gold",
+    "is_key_date": true,
+    "keywords": [
+      "2008 GOLD BUFFALO 1/4 OZ",
+      "2008-W BUFFALO $10"
+    ],
+    "secondary_keywords": [
+      "1/4 OZ .9999 FINE GOLD",
+      "$10"
+    ],
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED"
+  },
+  {
+    "ref_key": "us_gold_buffalo_1_2oz_2008",
+    "item_kind": "BULLION",
+    "title": "2008-W American Gold Buffalo 1/2 oz",
+    "country": "United States",
+    "series": "American Gold Buffalo",
+    "denomination": "$25",
+    "year_start": 2008,
+    "year_end": 2008,
+    "mint_or_refiner": "U.S. Mint (West Point)",
+    "valid_mint_marks": [
+      "W"
+    ],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "15.5517",
+    "diameter_mm": "27.00",
+    "edge_type": "Reeded",
+    "composition": "99.99% Gold",
+    "is_key_date": true,
+    "keywords": [
+      "2008 GOLD BUFFALO 1/2 OZ",
+      "2008-W BUFFALO $25"
+    ],
+    "secondary_keywords": [
+      "1/2 OZ .9999 FINE GOLD",
+      "$25"
+    ],
+    "sync_tier": "STATIC",
+    "source_name": "US_MINT_PUBLISHED"
   }
 ]

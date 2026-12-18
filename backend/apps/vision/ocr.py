@@ -498,7 +498,21 @@ def parse_ocr_numismatic_hints(
     is_card = bool(card_game) or card_stat_match or (
         grading_service in {"PSA", "BGS", "CGC", "SGC", "TAG"} and not coinish_denom
     )
-    in_flip_2x2 = bool(re.search(r"\b(?:2\s*[xX]\s*2|COIN\s+FLIP|FLIPPER|IN\s+FLIP)\b", upper))
+    in_flip_2x2 = bool(re.search(r"\b(?:2\s*[xX]\s*2|COIN\s+FLIP|FLIPPER|IN\s+FLIP|SAFLIP)\b", upper))
+    shorthand = parse_2x2_collector_shorthand(text) if (in_flip_2x2 or re.search(r"\b(?:VAM|FS-\d+|PVC|MYLAR)\b", upper)) else {}
+    holder_type = ""
+    holder_material = ""
+    pvc_risk = False
+    if re.search(r"\b(?:PVC|VINYL\s+FLIP)\b", upper):
+        holder_type = "PLASTIC_2X2_PVC"
+        holder_material = "PVC"
+        pvc_risk = True
+    elif re.search(r"\b(?:SAFLIP|MYLAR\s+FLIP|ARCHIVAL\s+FLIP)\b", upper):
+        holder_type = "PLASTIC_2X2_MYLAR"
+        holder_material = "MYLAR"
+    elif in_flip_2x2:
+        holder_type = "CARDBOARD_2X2"
+        holder_material = "CARDBOARD_MYLAR"
 
     # 9. Category
     if grading_service != "NONE" and not (is_card and not coinish_denom):
@@ -572,7 +586,11 @@ def parse_ocr_numismatic_hints(
         "cert_number": cert_number,
         "grade": grade,
         "slab_designation": "",
-        "estimated_grade": "",
+        "estimated_grade": shorthand.get("estimated_grade", ""),
+        "variety": shorthand.get("variety", ""),
+        "holder_type": holder_type,
+        "holder_material": holder_material,
+        "pvc_risk": pvc_risk,
         "serial_number": serial_number,
         "card_game": card_game,
         "card_number": card_number,
@@ -582,4 +600,31 @@ def parse_ocr_numismatic_hints(
         "looks_like_slab": looks_like_slab,
         "has_usable_hints": has_usable_hints,
     }
+
+
+def parse_2x2_collector_shorthand(text: str) -> dict[str, str]:
+    """
+    Parse collector-written shorthand on cardboard 2x2s or plastic flip paper inserts
+    (grade, VAM/FS variety, price tag) without overriding coin denomination/purity.
+    """
+    raw = str(text or "").strip()
+    if not raw:
+        return {}
+    out: dict[str, str] = {}
+    grade_m = re.search(
+        r"\b((?:PO|FR|AG|G|VG|F|VF|EF|XF|AU|MS|PF|PR)[-\s]?(?:1|2|3|4|6|8|10|12|15|20|25|30|35|40|45|50|53|55|58|6[0-9]|70))\b",
+        raw,
+        re.I,
+    )
+    if grade_m:
+        out["estimated_grade"] = re.sub(r"\s+", "-", grade_m.group(1).upper())
+
+    var_m = re.search(r"\b(VAM[-\s]?\d+[A-Z]?|FS[-\s]?\d+|DDO|DDR|RPM)\b", raw, re.I)
+    if var_m:
+        out["variety"] = re.sub(r"\s+", "-", var_m.group(1).upper())
+
+    price_m = re.search(r"\$\s*(\d+(?:\.\d{2})?)", raw)
+    if price_m:
+        out["tag_price_usd"] = price_m.group(1)
+    return out
 

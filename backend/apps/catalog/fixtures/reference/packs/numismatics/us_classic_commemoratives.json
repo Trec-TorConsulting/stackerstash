@@ -1,0 +1,282 @@
+[
+  {
+    "ref_key": "us_commem_1892_columbian",
+    "item_kind": "COIN",
+    "title": "1892 Columbian Exposition Half Dollar",
+    "country": "United States",
+    "series": "Classic Silver Commemorative",
+    "denomination": "50 Cents",
+    "year_start": 1892,
+    "year_end": 1893,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1892 COLUMBIAN EXPOSITION HALF DOLLAR",
+      "CLASSIC SILVER COMMEMORATIVE"
+    ],
+    "secondary_keywords": [
+      "CLASSIC SILVER COMMEMORATIVE"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.61",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "90% Silver"
+  },
+  {
+    "ref_key": "us_commem_1915_panpac_50c",
+    "item_kind": "COIN",
+    "title": "1915-S Panama-Pacific Half Dollar",
+    "country": "United States",
+    "series": "Classic Silver Commemorative",
+    "denomination": "50 Cents",
+    "year_start": 1915,
+    "year_end": 1915,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1915-S PANAMA-PACIFIC HALF DOLLAR",
+      "CLASSIC SILVER COMMEMORATIVE"
+    ],
+    "secondary_keywords": [
+      "CLASSIC SILVER COMMEMORATIVE"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.61",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "90% Silver"
+  },
+  {
+    "ref_key": "us_commem_1926_oregon",
+    "item_kind": "COIN",
+    "title": "1926-1939 Oregon Trail Memorial Half Dollar",
+    "country": "United States",
+    "series": "Classic Silver Commemorative",
+    "denomination": "50 Cents",
+    "year_start": 1926,
+    "year_end": 1939,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1926-1939 OREGON TRAIL MEMORIAL HALF DOLLAR",
+      "CLASSIC SILVER COMMEMORATIVE"
+    ],
+    "secondary_keywords": [
+      "CLASSIC SILVER COMMEMORATIVE"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.61",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "90% Silver"
+  },
+  {
+    "ref_key": "us_commem_1934_texas",
+    "item_kind": "COIN",
+    "title": "1934-1938 Texas Independence Half Dollar",
+    "country": "United States",
+    "series": "Classic Silver Commemorative",
+    "denomination": "50 Cents",
+    "year_start": 1934,
+    "year_end": 1938,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1934-1938 TEXAS INDEPENDENCE HALF DOLLAR",
+      "CLASSIC SILVER COMMEMORATIVE"
+    ],
+    "secondary_keywords": [
+      "CLASSIC SILVER COMMEMORATIVE"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.61",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "90% Silver"
+  },
+  {
+    "ref_key": "us_commem_1946_btw",
+    "item_kind": "COIN",
+    "title": "1946-1951 Booker T. Washington Half Dollar",
+    "country": "United States",
+    "series": "Classic Silver Commemorative",
+    "denomination": "50 Cents",
+    "year_start": 1946,
+    "year_end": 1951,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1946-1951 BOOKER T. WASHINGTON HALF DOLLAR",
+      "CLASSIC SILVER COMMEMORATIVE"
+    ],
+    "secondary_keywords": [
+      "CLASSIC SILVER COMMEMORATIVE"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.61",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "90% Silver"
+  },
+  {
+    "ref_key": "us_commem_1951_carver",
+    "item_kind": "COIN",
+    "title": "1951-1954 Carver-Washington Half Dollar",
+    "country": "United States",
+    "series": "Classic Silver Commemorative",
+    "denomination": "50 Cents",
+    "year_start": 1951,
+    "year_end": 1954,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1951-1954 CARVER-WASHINGTON HALF DOLLAR",
+      "CLASSIC SILVER COMMEMORATIVE"
+    ],
+    "secondary_keywords": [
+      "CLASSIC SILVER COMMEMORATIVE"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.361690",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.361690",
+    "gross_weight_grams": "12.5000",
+    "diameter_mm": "30.61",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "90% Silver"
+  },
+  {
+    "ref_key": "us_commem_1915_panpac_50g",
+    "item_kind": "COIN",
+    "title": "1915-S Panama-Pacific $50 Gold",
+    "country": "United States",
+    "series": "Classic Gold Commemorative",
+    "denomination": "$50",
+    "year_start": 1915,
+    "year_end": 1915,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "",
+      "D",
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1915-S PANAMA-PACIFIC $50 GOLD",
+      "CLASSIC GOLD COMMEMORATIVE"
+    ],
+    "secondary_keywords": [
+      "CLASSIC GOLD COMMEMORATIVE"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "GOLD",
+    "purity": "0.900000",
+    "weight_value": "2.418700",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "2.418700",
+    "gross_weight_grams": "83.5900",
+    "diameter_mm": "44.00",
+    "thickness_mm": "2.15",
+    "edge_type": "Reeded",
+    "composition": "90% Gold"
+  }
+]

@@ -1,0 +1,233 @@
+[
+  {
+    "ref_key": "uk_gold_sovereign",
+    "item_kind": "BULLION",
+    "title": "British Gold Sovereign",
+    "country": "United Kingdom",
+    "series": "British Sovereign",
+    "denomination": "1 Sovereign",
+    "year_start": 1817,
+    "year_end": 2030,
+    "mint_or_refiner": "The Royal Mint",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "BRITISH SOVEREIGN",
+      "GOLD SOVEREIGN"
+    ],
+    "secondary_keywords": [
+      "BRITISH SOVEREIGN"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.235400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.235400",
+    "gross_weight_grams": "7.9881",
+    "diameter_mm": "22.05",
+    "thickness_mm": "1.52",
+    "edge_type": "Reeded",
+    "composition": "91.67% Gold (22K Crown Gold)"
+  },
+  {
+    "ref_key": "uk_gold_half_sovereign",
+    "item_kind": "BULLION",
+    "title": "British Gold Half Sovereign",
+    "country": "United Kingdom",
+    "series": "British Half Sovereign",
+    "denomination": "1/2 Sovereign",
+    "year_start": 1817,
+    "year_end": 2030,
+    "mint_or_refiner": "The Royal Mint",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "HALF SOVEREIGN",
+      "GOLD HALF SOVEREIGN"
+    ],
+    "secondary_keywords": [
+      "BRITISH HALF SOVEREIGN"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.117700",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.117700",
+    "gross_weight_grams": "3.9940",
+    "diameter_mm": "19.30",
+    "thickness_mm": "1.00",
+    "edge_type": "Reeded",
+    "composition": "91.67% Gold (22K Crown Gold)"
+  },
+  {
+    "ref_key": "lmu_gold_20_francs",
+    "item_kind": "BULLION",
+    "title": "LMU 20 Francs Gold (Swiss Vreneli / French Rooster)",
+    "country": "Switzerland",
+    "series": "LMU 20 Francs Gold",
+    "denomination": "20 Francs",
+    "year_start": 1850,
+    "year_end": 1949,
+    "mint_or_refiner": "Swiss / French Mint",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "20 FRANCS",
+      "VRENELI",
+      "GOLD ROOSTER",
+      "HELVETIA 20 FR"
+    ],
+    "secondary_keywords": [
+      "LMU 20 FRANCS GOLD"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "GOLD",
+    "purity": "0.900000",
+    "weight_value": "0.186700",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.186700",
+    "gross_weight_grams": "6.4516",
+    "diameter_mm": "21.00",
+    "thickness_mm": "1.30",
+    "edge_type": "Lettered",
+    "composition": "90% Gold, 10% Copper"
+  },
+  {
+    "ref_key": "mx_gold_50_pesos",
+    "item_kind": "BULLION",
+    "title": "Mexican 50 Pesos Centenario Gold",
+    "country": "Mexico",
+    "series": "Mexican Centenario",
+    "denomination": "50 Pesos",
+    "year_start": 1921,
+    "year_end": 1947,
+    "mint_or_refiner": "Casa de Moneda de México",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "50 PESOS",
+      "CENTENARIO",
+      "37.5G ORO PURO"
+    ],
+    "secondary_keywords": [
+      "MEXICAN CENTENARIO"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "GOLD",
+    "purity": "0.900000",
+    "weight_value": "1.205700",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.205700",
+    "gross_weight_grams": "41.6666",
+    "diameter_mm": "37.00",
+    "thickness_mm": "2.80",
+    "edge_type": "Lettered",
+    "composition": "90% Gold, 10% Copper"
+  },
+  {
+    "ref_key": "at_gold_100_corona",
+    "item_kind": "BULLION",
+    "title": "Austrian 100 Corona Gold",
+    "country": "Austria",
+    "series": "Austrian 100 Corona",
+    "denomination": "100 Corona",
+    "year_start": 1908,
+    "year_end": 1915,
+    "mint_or_refiner": "Austrian Mint",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "100 CORONA",
+      "AUSTRIAN 100 CORONA"
+    ],
+    "secondary_keywords": [
+      "AUSTRIAN 100 CORONA"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "GOLD",
+    "purity": "0.900000",
+    "weight_value": "0.980200",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.980200",
+    "gross_weight_grams": "33.8753",
+    "diameter_mm": "37.00",
+    "thickness_mm": "2.20",
+    "edge_type": "Lettered",
+    "composition": "90% Gold, 10% Copper"
+  },
+  {
+    "ref_key": "at_gold_1_ducat",
+    "item_kind": "BULLION",
+    "title": "Austrian 1 Ducat Gold",
+    "country": "Austria",
+    "series": "Austrian Ducat",
+    "denomination": "1 Ducat",
+    "year_start": 1915,
+    "year_end": 1915,
+    "mint_or_refiner": "Austrian Mint",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1 DUCAT",
+      "AUSTRIAN DUCAT"
+    ],
+    "secondary_keywords": [
+      "AUSTRIAN DUCAT"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "GOLD",
+    "purity": "0.986000",
+    "weight_value": "0.110700",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.110700",
+    "gross_weight_grams": "3.4909",
+    "diameter_mm": "20.00",
+    "thickness_mm": "0.75",
+    "edge_type": "Reeded",
+    "composition": "98.6% Gold"
+  }
+]

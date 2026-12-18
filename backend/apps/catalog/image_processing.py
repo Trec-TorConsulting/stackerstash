@@ -2428,14 +2428,42 @@ def _circle_centered_in_rect(
     return abs(cx - (left + right) / 2.0) <= 0.2 * bw and abs(cy - (top + bottom) / 2.0) <= 0.2 * bh
 
 
+def _is_double_pocket_flip_circle(
+    circle: tuple[int, int, int],
+    rect: tuple[float, float, float, float, float],
+) -> bool:
+    """True when a coin circle sits in one half of an unfolded ~2:1 double-pocket 2x2 flip."""
+    aspect = _rect_aspect(rect)
+    if aspect < 1.65 or aspect > 2.35:
+        return False
+    cx, cy, _r = circle
+    left, top, right, bottom = _rotated_rect_bounds(rect)
+    bw = right - left
+    bh = bottom - top
+    if bw < 1.0 or bh < 1.0:
+        return False
+    if bw >= bh:
+        in_y = abs(cy - (top + bottom) / 2.0) <= 0.25 * bh
+        in_left = abs(cx - (left + 0.25 * bw)) <= 0.20 * bw
+        in_right = abs(cx - (left + 0.75 * bw)) <= 0.20 * bw
+        return in_y and (in_left or in_right)
+    in_x = abs(cx - (left + right) / 2.0) <= 0.25 * bw
+    in_top = abs(cy - (top + 0.25 * bh)) <= 0.20 * bh
+    in_bot = abs(cy - (top + 0.75 * bh)) <= 0.20 * bh
+    return in_x and (in_top or in_bot)
+
+
 def _prefer_centered_circle(
     circle: tuple[int, int, int] | None,
     card_rect: tuple[float, float, float, float, float] | None,
 ) -> bool:
-    """A centered coin inside a near-square holder is the subject even when it is small."""
-    if circle is None or card_rect is None or not _rect_is_near_square(card_rect):
+    """A centered coin inside a near-square or double-pocket 2x2 holder is the subject even when small."""
+    if circle is None or card_rect is None:
         return False
-    return _circle_centered_in_rect(circle, card_rect)
+    return (
+        (_rect_is_near_square(card_rect) and _circle_centered_in_rect(circle, card_rect))
+        or _is_double_pocket_flip_circle(circle, card_rect)
+    )
 
 
 def _annulus_median_saturation(img: Image.Image, circle: tuple[int, int, int]) -> float:

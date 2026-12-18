@@ -727,8 +727,16 @@ def reconcile_item_valuation(
             bench_low = Decimal(str(bullion_bench["low_usd"])).quantize(Decimal("0.01"))
             bench_high = Decimal(str(bullion_bench["high_usd"])).quantize(Decimal("0.01"))
             bench_mid = ((bench_low + bench_high) / Decimal("2")).quantize(Decimal("0.01"))
+            from apps.catalog.reference_data.grading import parse_details_grade
+
             grading_tier = value_drivers_meta["grading_tier"]
             canon_grade = normalize_grade_code(str(item.grade or ""))
+            details_info = parse_details_grade(str(item.grade or ""), slab_desig)
+            is_straight_grade_70 = (
+                not details_info["is_details_grade"]
+                and grading_tier == "TIER_1"
+                and canon_grade.startswith(("MS70", "PF70", "PR70", "SP70"))
+            )
             is_special_finish = bool(
                 re.search(
                     r"\b(?:PROOF|REVERSE\s+PROOF|ENHANCED|BURNISHED|W75|V75|PRIVY|SPECIAL)\b",
@@ -737,11 +745,7 @@ def reconcile_item_valuation(
                 )
             )
             if not quotes:
-                target_val = (
-                    bench_high
-                    if grading_tier == "TIER_1" and canon_grade.startswith(("MS70", "PF70", "PR70", "SP70"))
-                    else bench_mid
-                )
+                target_val = bench_high if is_straight_grade_70 else bench_mid
                 quotes.append((CollectionItem.ValuationSource.AI_ESTIMATE, target_val))
                 bullion_grounded = True
             elif quotes[0][0] == CollectionItem.ValuationSource.AI_ESTIMATE:
@@ -761,7 +765,7 @@ def reconcile_item_valuation(
                     if quotes[0][1] < bench_low or quotes[0][1] > bullion_ceiling:
                         quotes[0] = (CollectionItem.ValuationSource.AI_ESTIMATE, bench_mid)
                         bullion_grounded = True
-                elif grading_tier == "TIER_1" and canon_grade.startswith(("MS70", "PF70", "PR70", "SP70")):
+                elif is_straight_grade_70:
                     if quotes[0][1] < bench_high:
                         quotes[0] = (CollectionItem.ValuationSource.AI_ESTIMATE, bench_high)
                         bullion_grounded = True

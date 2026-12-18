@@ -236,6 +236,13 @@ export function NumismaticSpecsCard({ item, onSaveSpecs, isSaving }: NumismaticS
               ))}
             </div>
           )}
+          {(storageFit?.pvc_risk || attrs.pvc_risk) && (
+            <div className="sm:col-span-2 rounded-xl p-3 bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs">
+              <span className="font-semibold block mb-0.5">⚠️ PVC Flip Preservation Alert:</span>
+              {storageFit?.flip_fit?.preservation_alert ||
+                "Soft PVC/vinyl flips can leach plasticizers over time. Re-house into archival Mylar (Saflip) or an Air-Tite capsule."}
+            </div>
+          )}
           {auth?.counterfeit_alert && (
             <div className="sm:col-span-2 rounded-xl p-3 bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs">
               <span className="font-semibold block mb-0.5">⚠️ High Risk Counterfeit Checklist:</span>
@@ -252,6 +259,31 @@ export function NumismaticSpecsCard({ item, onSaveSpecs, isSaving }: NumismaticS
               {storageFit?.air_tite_capsule && (
                 <span className="px-2 py-0.5 rounded-md bg-sky-500/10 border border-sky-500/30 text-[11px] font-mono text-sky-300">
                   Capsule: Air-Tite {storageFit.air_tite_capsule.model}
+                </span>
+              )}
+              {storageFit?.tube_od_family?.tube_model && (
+                <span className="px-2 py-0.5 rounded-md bg-sky-500/10 border border-sky-500/30 text-[11px] font-mono text-sky-200">
+                  Tube: {storageFit.tube_od_family.tube_model}
+                </span>
+              )}
+              {storageFit?.multi_brand_capsules?.lighthouse_caps?.series && (
+                <span className="px-2 py-0.5 rounded-md bg-cyan-500/10 border border-cyan-500/30 text-[11px] font-mono text-cyan-300">
+                  Lighthouse: {storageFit.multi_brand_capsules.lighthouse_caps.series}
+                </span>
+              )}
+              {storageFit?.flip_fit?.window_fit?.label && (
+                <span className="px-2 py-0.5 rounded-md bg-slate-700/60 border border-slate-600 text-[11px] font-mono text-slate-200">
+                  2x2 Flip: {storageFit.flip_fit.window_fit.label}
+                </span>
+              )}
+              {storageFit?.bar_capsule_fit?.capsule && (
+                <span className="px-2 py-0.5 rounded-md bg-sky-500/10 border border-sky-500/30 text-[11px] font-mono text-sky-300">
+                  Bar Capsule: {storageFit.bar_capsule_fit.capsule}
+                </span>
+              )}
+              {storageFit?.bar_holder?.label && (
+                <span className="px-2 py-0.5 rounded-md bg-indigo-500/10 border border-indigo-500/30 text-[11px] font-mono text-indigo-300">
+                  Bar Holder: {storageFit.bar_holder.label}
                 </span>
               )}
               {serialAnalysis?.is_star_note && (

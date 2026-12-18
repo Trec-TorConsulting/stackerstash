@@ -149,7 +149,154 @@ FRACTIONAL_METAL_CATALOG: dict[str, dict[str, Any]] = {
         "purity": Decimal("0.999900"),
         "label": "10 g",
     },
+    "3_G": {
+        "weight_value": Decimal("3.000000"),
+        "weight_unit": "G",
+        "diameter_mm": Decimal("18.0"),
+        "purity": Decimal("0.999000"),
+        "label": "3 g",
+    },
+    "8_G": {
+        "weight_value": Decimal("8.000000"),
+        "weight_unit": "G",
+        "diameter_mm": Decimal("22.0"),
+        "purity": Decimal("0.999000"),
+        "label": "8 g",
+    },
+    "15_G": {
+        "weight_value": Decimal("15.000000"),
+        "weight_unit": "G",
+        "diameter_mm": Decimal("27.0"),
+        "purity": Decimal("0.999000"),
+        "label": "15 g",
+    },
+    "30_G": {
+        "weight_value": Decimal("30.000000"),
+        "weight_unit": "G",
+        "diameter_mm": Decimal("40.0"),
+        "purity": Decimal("0.999000"),
+        "label": "30 g",
+    },
 }
+
+FRACTIONAL_MANUFACTURERS: dict[str, dict[str, Any]] = {
+    "VALCAMBI_COMBIBAR": {
+        "manufacturer": "Valcambi Suisse",
+        "offering": "CombiBar Breakaway Sheet",
+        "form_factor": "SCORED_BREAKAWAY_SHEET",
+        "premium_tier": "HIGH_LIQUIDITY_ASSAY",
+        "pattern": re.compile(r"\b(?:VALCAMBI|COMBIBAR)\b", re.I),
+        "notes": "Scored breakaway bar sheet (50x1g, 100x1g, 10x10g); intact sheet retains assay premium over snapped 1g pieces.",
+    },
+    "PAMP_MULTIGRAM": {
+        "manufacturer": "PAMP Suisse",
+        "offering": "Multigram / Veriscan Assay Bar",
+        "form_factor": "SEALED_BLISTER_ASSAY",
+        "premium_tier": "HIGH_LIQUIDITY_ASSAY",
+        "pattern": re.compile(r"\b(?:PAMP|MULTIGRAM|CERTIPAMP|VERISCAN)\b", re.I),
+        "notes": "Swiss LBMA refiner; individual sealed blisters carry Veriscan and CertiPAMP assay premium.",
+    },
+    "GEIGER_SQUARE": {
+        "manufacturer": "Geiger Edelmetalle",
+        "offering": "Original Square Minted Bar / Noah's Ark Fractional",
+        "form_factor": "SQUARE_MINTED_BAR",
+        "premium_tier": "HIGH_LIQUIDITY_MINTED",
+        "pattern": re.compile(r"\b(?:GEIGER|SCHLOSS\s+GULDENGOSSA|NOAH'?S\s+ARK)\b", re.I),
+        "notes": "German minted square bars with UV Schloss emblem and ribbed security edge.",
+    },
+    "MONARCH_POURED": {
+        "manufacturer": "Monarch Precious Metals",
+        "offering": "Hand-Poured / Stamped Fractional Rounds & Bars",
+        "form_factor": "POURED_OR_STAMPED",
+        "premium_tier": "BOUTIQUE_POURED",
+        "pattern": re.compile(r"\b(?:MONARCH\s+PRECIOUS|MPM)\b", re.I),
+        "notes": "Boutique US poured/stamped fractional silver and gold (1/10–1/2 oz, 0.5g–1g, novelty shapes).",
+    },
+    "SCOTTSDALE": {
+        "manufacturer": "Scottsdale Mint",
+        "offering": "Prey / Button / Reserve / Stacker Fractional",
+        "form_factor": "MINTED_OR_STACKER",
+        "premium_tier": "HIGH_LIQUIDITY_MINTED",
+        "pattern": re.compile(r"\bSCOTTSDALE\b", re.I),
+        "notes": "Minted fractional rounds, Lion buttons, and interlocking stackers.",
+    },
+    "SUNSHINE_SI": {
+        "manufacturer": "Sunshine Minting (SMI)",
+        "offering": "MintMark SI Security Fractional",
+        "form_factor": "MINTED_ROUND_OR_BAR",
+        "premium_tier": "STANDARD_BULLION",
+        "pattern": re.compile(r"\b(?:SUNSHINE\s+MINT|MINTMARK\s*SI)\b", re.I),
+        "notes": "Features MintMark SI decoder-lens security micro-engraving.",
+    },
+    "GSM": {
+        "manufacturer": "Golden State Mint",
+        "offering": "Walking Liberty / Buffalo / Incuse Indian Fractional",
+        "form_factor": "MINTED_ROUND",
+        "premium_tier": "STANDARD_BULLION",
+        "pattern": re.compile(r"\b(?:GOLDEN\s+STATE\s+MINT|GSM)\b", re.I),
+        "notes": "High-volume generic fractional silver and copper rounds.",
+    },
+    "PYROMET_CARD": {
+        "manufacturer": "Pyromet",
+        "offering": "The Silver Card (1 oz .999 Fine Silver)",
+        "form_factor": "CREDIT_CARD_BULLION",
+        "premium_tier": "SPECIALTY_BULLION",
+        "pattern": re.compile(r"\b(?:PYROMET|SILVER\s+CARD)\b", re.I),
+        "notes": "Credit-card-sized .999 fine silver bullion sheet with paper sleeve COA.",
+    },
+    "KARATBARS": {
+        "manufacturer": "Karatbars International",
+        "offering": "1g / 2.5g / 5g Gold Card",
+        "form_factor": "LAMINATED_GOLD_CARD",
+        "premium_tier": "RETAIL_CARD_HIGH_SPREAD",
+        "pattern": re.compile(r"\bKARATBARS?\b", re.I),
+        "notes": "Laminated carded 1g–5g gold; typically trades closer to generic gram gold melt on secondary market.",
+    },
+    "NOVELTY_MICRO": {
+        "manufacturer": "Novelty / Sovereign-Licensed Micro Mint",
+        "offering": "1/2000–1/500 ozt Micro Rounds & Novelty Foil Bars",
+        "form_factor": "MICRO_CAPSULE_OR_NOVELTY",
+        "premium_tier": "NOVELTY_MICRO",
+        "pattern": re.compile(r"\b(?:LIQUID\s+BULLION|420|CANNABIS|BLARS?|REPUBLIC\s+OF\s+UTOPIA)\b", re.I),
+        "notes": "Ultra-fractional novelty pieces; melt value is tiny relative to retail packaging.",
+    },
+}
+
+
+def detect_fractional_manufacturer(text: str) -> dict[str, Any] | None:
+    """Identify fractional metal manufacturer/offering and premium tier from text."""
+    raw = str(text or "").strip()
+    if not raw:
+        return None
+    for key, info in FRACTIONAL_MANUFACTURERS.items():
+        if info["pattern"].search(raw):
+            return {
+                "key": key,
+                "manufacturer": info["manufacturer"],
+                "offering": info["offering"],
+                "form_factor": info["form_factor"],
+                "premium_tier": info["premium_tier"],
+                "notes": info["notes"],
+            }
+    return None
+
+
+def resolve_panda_weight_standard(year: int | str | None, text: str = "") -> dict[str, Any] | None:
+    """
+    Chinese Gold/Silver Pandas switched from troy-ounce to metric gram denominations in 2016
+    (e.g., 1 oz -> 30 g, 1/2 oz -> 15 g, 1/4 oz -> 8 g, 1/10 oz -> 3 g, 1/20 oz -> 1 g).
+    """
+    if "PANDA" not in (text or "").upper():
+        return None
+    try:
+        yr = int(re.sub(r"\D", "", str(year or "")))
+    except (ValueError, TypeError):
+        return None
+    if yr >= 2016:
+        return {"standard": "METRIC_GRAMS", "weight_unit": "G", "era_note": "2016+ Metric Gram Panda (1g, 3g, 8g, 15g, 30g)"}
+    if yr >= 1982:
+        return {"standard": "TROY_OUNCE", "weight_unit": "OZ_T", "era_note": "1982–2015 Troy Ounce Panda (1/20, 1/10, 1/4, 1/2, 1 oz)"}
+    return None
 
 # Order matters: more specific / larger-denominator fractions first so 1/2000 beats 1/200, etc.
 _FRACTION_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
@@ -170,8 +317,12 @@ _FRACTION_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"(?<![/\d.])0\.25\s*(?:g|gram|grams)\b", re.I), "0.25_G"),
     (re.compile(r"(?<![/\d.])0\.5\s*(?:g|gram|grams)\b", re.I), "0.5_G"),
     (re.compile(r"(?<![/\d.])2\.5\s*(?:g|gram|grams)\b", re.I), "2.5_G"),
+    (re.compile(r"(?<![/\d.])30\s*(?:g|gram|grams)\b", re.I), "30_G"),
+    (re.compile(r"(?<![/\d.])15\s*(?:g|gram|grams)\b", re.I), "15_G"),
     (re.compile(r"(?<![/\d.])10\s*(?:g|gram|grams)\b", re.I), "10_G"),
+    (re.compile(r"(?<![/\d.])8\s*(?:g|gram|grams)\b", re.I), "8_G"),
     (re.compile(r"(?<![/\d.])5\s*(?:g|gram|grams)\b", re.I), "5_G"),
+    (re.compile(r"(?<![/\d.])3\s*(?:g|gram|grams)\b", re.I), "3_G"),
     (re.compile(r"(?<![/\d.])1\s*(?:g|gram|grams)\b", re.I), "1_G"),
     (re.compile(r"(?<![/\d.])0\.005\s*(?:ozt|oz\.?t|troy\s*oz|oz)\b", re.I), "1/200_OZ_T"),
     (re.compile(r"(?<![/\d.])0\.0025\s*(?:ozt|oz\.?t|troy\s*oz|oz)\b", re.I), "1/400_OZ_T"),
@@ -373,6 +524,12 @@ def normalize_fractional_metal_candidate(candidate: dict[str, Any]) -> dict[str,
         candidate["gross_weight_grams"] = float(stamped_weight)
 
     candidate["fractional_metal_key"] = key
+    mfg = detect_fractional_manufacturer(_combined_text(title, notes, series, mint))
+    if mfg:
+        candidate["fractional_manufacturer"] = mfg["key"]
+        candidate["fractional_premium_tier"] = mfg["premium_tier"]
+        if not str(candidate.get("mint_or_refiner") or "").strip():
+            candidate["mint_or_refiner"] = mfg["manufacturer"]
     return candidate
 
 

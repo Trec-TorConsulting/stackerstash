@@ -151,5 +151,26 @@ export function buildSpecCards(item: CollectionItem): SpecCard[] {
   ]);
   if (purchase.length) cards.push({ key: 'provenance', title: 'PURCHASE & STORAGE', rows: purchase });
 
+  const attrs = ((item as Record<string, unknown>).attributes || {}) as Record<string, unknown>;
+  const nestedSpecs = (attrs.specs || {}) as Record<string, unknown>;
+  const fit = (attrs.storage_fit || nestedSpecs.storage_fit) as Record<string, any> | undefined;
+  const pvcRisk = Boolean(fit?.pvc_risk || attrs.pvc_risk);
+  const storageRows = rows([
+    [
+      'Preservation Alert',
+      pvcRisk
+        ? fit?.flip_fit?.preservation_alert ||
+          'PVC Flip Detected: Re-house into archival Mylar (Saflip) or Air-Tite capsule.'
+        : null,
+    ],
+    ['Air-Tite Capsule', fit?.air_tite_capsule?.model],
+    ['Tube OD Family', fit?.tube_od_family?.tube_model],
+    ['Lighthouse CAPS', fit?.multi_brand_capsules?.lighthouse_caps?.series],
+    ['2x2 Flip Window', fit?.flip_fit?.window_fit?.label],
+    ['Bar Capsule', fit?.bar_capsule_fit?.capsule],
+    ['Bar Holder', fit?.bar_holder?.label],
+  ]);
+  if (storageRows.length) cards.push({ key: 'storage_fit', title: 'STORAGE & PRESERVATION', rows: storageRows });
+
   return cards;
 }

@@ -1,0 +1,977 @@
+[
+  {
+    "ref_key": "us_trade_dollar_1873_P",
+    "item_kind": "COIN",
+    "title": "1873 US Trade Dollar",
+    "country": "United States",
+    "series": "Trade Dollar",
+    "denomination": "$1",
+    "year_start": 1873,
+    "year_end": 1873,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1873 TRADE DOLLAR",
+      "TRADE DOLLAR",
+      "420 GRAINS 900 FINE"
+    ],
+    "secondary_keywords": [
+      "TRADE DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.787400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.787400",
+    "gross_weight_grams": "27.2200",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.45",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_trade_dollar_1873_S",
+    "item_kind": "COIN",
+    "title": "1873-S US Trade Dollar",
+    "country": "United States",
+    "series": "Trade Dollar",
+    "denomination": "$1",
+    "year_start": 1873,
+    "year_end": 1873,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1873-S TRADE DOLLAR",
+      "TRADE DOLLAR",
+      "420 GRAINS 900 FINE"
+    ],
+    "secondary_keywords": [
+      "TRADE DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.787400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.787400",
+    "gross_weight_grams": "27.2200",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.45",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_trade_dollar_1873_CC",
+    "item_kind": "COIN",
+    "title": "1873-CC US Trade Dollar",
+    "country": "United States",
+    "series": "Trade Dollar",
+    "denomination": "$1",
+    "year_start": 1873,
+    "year_end": 1873,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "CC"
+    ],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1873-CC TRADE DOLLAR",
+      "TRADE DOLLAR",
+      "420 GRAINS 900 FINE"
+    ],
+    "secondary_keywords": [
+      "TRADE DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.787400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.787400",
+    "gross_weight_grams": "27.2200",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.45",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_trade_dollar_1874_P",
+    "item_kind": "COIN",
+    "title": "1874 US Trade Dollar",
+    "country": "United States",
+    "series": "Trade Dollar",
+    "denomination": "$1",
+    "year_start": 1874,
+    "year_end": 1874,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1874 TRADE DOLLAR",
+      "TRADE DOLLAR",
+      "420 GRAINS 900 FINE"
+    ],
+    "secondary_keywords": [
+      "TRADE DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.787400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.787400",
+    "gross_weight_grams": "27.2200",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.45",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_trade_dollar_1874_S",
+    "item_kind": "COIN",
+    "title": "1874-S US Trade Dollar",
+    "country": "United States",
+    "series": "Trade Dollar",
+    "denomination": "$1",
+    "year_start": 1874,
+    "year_end": 1874,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1874-S TRADE DOLLAR",
+      "TRADE DOLLAR",
+      "420 GRAINS 900 FINE"
+    ],
+    "secondary_keywords": [
+      "TRADE DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.787400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.787400",
+    "gross_weight_grams": "27.2200",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.45",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_trade_dollar_1874_CC",
+    "item_kind": "COIN",
+    "title": "1874-CC US Trade Dollar",
+    "country": "United States",
+    "series": "Trade Dollar",
+    "denomination": "$1",
+    "year_start": 1874,
+    "year_end": 1874,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "CC"
+    ],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1874-CC TRADE DOLLAR",
+      "TRADE DOLLAR",
+      "420 GRAINS 900 FINE"
+    ],
+    "secondary_keywords": [
+      "TRADE DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.787400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.787400",
+    "gross_weight_grams": "27.2200",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.45",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_trade_dollar_1875_P",
+    "item_kind": "COIN",
+    "title": "1875 US Trade Dollar",
+    "country": "United States",
+    "series": "Trade Dollar",
+    "denomination": "$1",
+    "year_start": 1875,
+    "year_end": 1875,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1875 TRADE DOLLAR",
+      "TRADE DOLLAR",
+      "420 GRAINS 900 FINE"
+    ],
+    "secondary_keywords": [
+      "TRADE DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.787400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.787400",
+    "gross_weight_grams": "27.2200",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.45",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_trade_dollar_1875_S",
+    "item_kind": "COIN",
+    "title": "1875-S US Trade Dollar",
+    "country": "United States",
+    "series": "Trade Dollar",
+    "denomination": "$1",
+    "year_start": 1875,
+    "year_end": 1875,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1875-S TRADE DOLLAR",
+      "TRADE DOLLAR",
+      "420 GRAINS 900 FINE"
+    ],
+    "secondary_keywords": [
+      "TRADE DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.787400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.787400",
+    "gross_weight_grams": "27.2200",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.45",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_trade_dollar_1875_CC",
+    "item_kind": "COIN",
+    "title": "1875-CC US Trade Dollar",
+    "country": "United States",
+    "series": "Trade Dollar",
+    "denomination": "$1",
+    "year_start": 1875,
+    "year_end": 1875,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "CC"
+    ],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1875-CC TRADE DOLLAR",
+      "TRADE DOLLAR",
+      "420 GRAINS 900 FINE"
+    ],
+    "secondary_keywords": [
+      "TRADE DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.787400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.787400",
+    "gross_weight_grams": "27.2200",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.45",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_trade_dollar_1876_P",
+    "item_kind": "COIN",
+    "title": "1876 US Trade Dollar",
+    "country": "United States",
+    "series": "Trade Dollar",
+    "denomination": "$1",
+    "year_start": 1876,
+    "year_end": 1876,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1876 TRADE DOLLAR",
+      "TRADE DOLLAR",
+      "420 GRAINS 900 FINE"
+    ],
+    "secondary_keywords": [
+      "TRADE DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.787400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.787400",
+    "gross_weight_grams": "27.2200",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.45",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_trade_dollar_1876_S",
+    "item_kind": "COIN",
+    "title": "1876-S US Trade Dollar",
+    "country": "United States",
+    "series": "Trade Dollar",
+    "denomination": "$1",
+    "year_start": 1876,
+    "year_end": 1876,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1876-S TRADE DOLLAR",
+      "TRADE DOLLAR",
+      "420 GRAINS 900 FINE"
+    ],
+    "secondary_keywords": [
+      "TRADE DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.787400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.787400",
+    "gross_weight_grams": "27.2200",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.45",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_trade_dollar_1876_CC",
+    "item_kind": "COIN",
+    "title": "1876-CC US Trade Dollar",
+    "country": "United States",
+    "series": "Trade Dollar",
+    "denomination": "$1",
+    "year_start": 1876,
+    "year_end": 1876,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "CC"
+    ],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1876-CC TRADE DOLLAR",
+      "TRADE DOLLAR",
+      "420 GRAINS 900 FINE"
+    ],
+    "secondary_keywords": [
+      "TRADE DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.787400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.787400",
+    "gross_weight_grams": "27.2200",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.45",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_trade_dollar_1877_P",
+    "item_kind": "COIN",
+    "title": "1877 US Trade Dollar",
+    "country": "United States",
+    "series": "Trade Dollar",
+    "denomination": "$1",
+    "year_start": 1877,
+    "year_end": 1877,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1877 TRADE DOLLAR",
+      "TRADE DOLLAR",
+      "420 GRAINS 900 FINE"
+    ],
+    "secondary_keywords": [
+      "TRADE DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.787400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.787400",
+    "gross_weight_grams": "27.2200",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.45",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_trade_dollar_1877_S",
+    "item_kind": "COIN",
+    "title": "1877-S US Trade Dollar",
+    "country": "United States",
+    "series": "Trade Dollar",
+    "denomination": "$1",
+    "year_start": 1877,
+    "year_end": 1877,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1877-S TRADE DOLLAR",
+      "TRADE DOLLAR",
+      "420 GRAINS 900 FINE"
+    ],
+    "secondary_keywords": [
+      "TRADE DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.787400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.787400",
+    "gross_weight_grams": "27.2200",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.45",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_trade_dollar_1877_CC",
+    "item_kind": "COIN",
+    "title": "1877-CC US Trade Dollar",
+    "country": "United States",
+    "series": "Trade Dollar",
+    "denomination": "$1",
+    "year_start": 1877,
+    "year_end": 1877,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "CC"
+    ],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1877-CC TRADE DOLLAR",
+      "TRADE DOLLAR",
+      "420 GRAINS 900 FINE"
+    ],
+    "secondary_keywords": [
+      "TRADE DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.787400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.787400",
+    "gross_weight_grams": "27.2200",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.45",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_trade_dollar_1878_P",
+    "item_kind": "COIN",
+    "title": "1878 US Trade Dollar",
+    "country": "United States",
+    "series": "Trade Dollar",
+    "denomination": "$1",
+    "year_start": 1878,
+    "year_end": 1878,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1878 TRADE DOLLAR",
+      "TRADE DOLLAR",
+      "420 GRAINS 900 FINE"
+    ],
+    "secondary_keywords": [
+      "TRADE DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.787400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.787400",
+    "gross_weight_grams": "27.2200",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.45",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_trade_dollar_1878_S",
+    "item_kind": "COIN",
+    "title": "1878-S US Trade Dollar",
+    "country": "United States",
+    "series": "Trade Dollar",
+    "denomination": "$1",
+    "year_start": 1878,
+    "year_end": 1878,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "S"
+    ],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1878-S TRADE DOLLAR",
+      "TRADE DOLLAR",
+      "420 GRAINS 900 FINE"
+    ],
+    "secondary_keywords": [
+      "TRADE DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.787400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.787400",
+    "gross_weight_grams": "27.2200",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.45",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_trade_dollar_1878_CC",
+    "item_kind": "COIN",
+    "title": "1878-CC US Trade Dollar",
+    "country": "United States",
+    "series": "Trade Dollar",
+    "denomination": "$1",
+    "year_start": 1878,
+    "year_end": 1878,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      "CC"
+    ],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1878-CC TRADE DOLLAR",
+      "TRADE DOLLAR",
+      "420 GRAINS 900 FINE"
+    ],
+    "secondary_keywords": [
+      "TRADE DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.787400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.787400",
+    "gross_weight_grams": "27.2200",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.45",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_trade_dollar_1879_P",
+    "item_kind": "COIN",
+    "title": "1879 US Trade Dollar",
+    "country": "United States",
+    "series": "Trade Dollar",
+    "denomination": "$1",
+    "year_start": 1879,
+    "year_end": 1879,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1879 TRADE DOLLAR",
+      "TRADE DOLLAR",
+      "420 GRAINS 900 FINE"
+    ],
+    "secondary_keywords": [
+      "TRADE DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.787400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.787400",
+    "gross_weight_grams": "27.2200",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.45",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_trade_dollar_1880_P",
+    "item_kind": "COIN",
+    "title": "1880 US Trade Dollar",
+    "country": "United States",
+    "series": "Trade Dollar",
+    "denomination": "$1",
+    "year_start": 1880,
+    "year_end": 1880,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1880 TRADE DOLLAR",
+      "TRADE DOLLAR",
+      "420 GRAINS 900 FINE"
+    ],
+    "secondary_keywords": [
+      "TRADE DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.787400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.787400",
+    "gross_weight_grams": "27.2200",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.45",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_trade_dollar_1881_P",
+    "item_kind": "COIN",
+    "title": "1881 US Trade Dollar",
+    "country": "United States",
+    "series": "Trade Dollar",
+    "denomination": "$1",
+    "year_start": 1881,
+    "year_end": 1881,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1881 TRADE DOLLAR",
+      "TRADE DOLLAR",
+      "420 GRAINS 900 FINE"
+    ],
+    "secondary_keywords": [
+      "TRADE DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.787400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.787400",
+    "gross_weight_grams": "27.2200",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.45",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_trade_dollar_1882_P",
+    "item_kind": "COIN",
+    "title": "1882 US Trade Dollar",
+    "country": "United States",
+    "series": "Trade Dollar",
+    "denomination": "$1",
+    "year_start": 1882,
+    "year_end": 1882,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1882 TRADE DOLLAR",
+      "TRADE DOLLAR",
+      "420 GRAINS 900 FINE"
+    ],
+    "secondary_keywords": [
+      "TRADE DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.787400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.787400",
+    "gross_weight_grams": "27.2200",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.45",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_trade_dollar_1883_P",
+    "item_kind": "COIN",
+    "title": "1883 US Trade Dollar",
+    "country": "United States",
+    "series": "Trade Dollar",
+    "denomination": "$1",
+    "year_start": 1883,
+    "year_end": 1883,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1883 TRADE DOLLAR",
+      "TRADE DOLLAR",
+      "420 GRAINS 900 FINE"
+    ],
+    "secondary_keywords": [
+      "TRADE DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.787400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.787400",
+    "gross_weight_grams": "27.2200",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.45",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_trade_dollar_1884_P",
+    "item_kind": "COIN",
+    "title": "1884 US Trade Dollar",
+    "country": "United States",
+    "series": "Trade Dollar",
+    "denomination": "$1",
+    "year_start": 1884,
+    "year_end": 1884,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1884 TRADE DOLLAR",
+      "TRADE DOLLAR",
+      "420 GRAINS 900 FINE"
+    ],
+    "secondary_keywords": [
+      "TRADE DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.787400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.787400",
+    "gross_weight_grams": "27.2200",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.45",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  },
+  {
+    "ref_key": "us_trade_dollar_1885_P",
+    "item_kind": "COIN",
+    "title": "1885 US Trade Dollar",
+    "country": "United States",
+    "series": "Trade Dollar",
+    "denomination": "$1",
+    "year_start": 1885,
+    "year_end": 1885,
+    "mint_or_refiner": "U.S. Mint",
+    "valid_mint_marks": [
+      ""
+    ],
+    "mintage": null,
+    "is_key_date": true,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1885 TRADE DOLLAR",
+      "TRADE DOLLAR",
+      "420 GRAINS 900 FINE"
+    ],
+    "secondary_keywords": [
+      "TRADE DOLLAR"
+    ],
+    "extra_specs": {},
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "0.787400",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.787400",
+    "gross_weight_grams": "27.2200",
+    "diameter_mm": "38.10",
+    "thickness_mm": "2.45",
+    "edge_type": "Reeded",
+    "composition": "90% Silver, 10% Copper"
+  }
+]
