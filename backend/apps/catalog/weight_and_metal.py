@@ -593,6 +593,23 @@ def parse_stamped_weight(
 # ---------------------------------------------------------------------------
 # Authoritative Candidate & Model Enforcement
 # ---------------------------------------------------------------------------
+_SPECULATIVE_CLAUSE_RE = re.compile(
+    r"\b(?:likely|possibly|estimated|approx(?:imately)?|probably|appears\s+to\s+be|guessed|unverified)\b",
+    re.I,
+)
+
+
+def _strip_speculative_clauses(text: str) -> str:
+    if not text:
+        return ""
+    kept = [
+        seg.strip()
+        for seg in re.split(r"(?<=[.;\n])|[()]", text)
+        if seg.strip() and not _SPECULATIVE_CLAUSE_RE.search(seg)
+    ]
+    return " ".join(kept)
+
+
 def _first_parsed_weight(
     *,
     ocr_text: str = "",
@@ -603,11 +620,12 @@ def _first_parsed_weight(
     metal_hint: str = "",
 ) -> tuple[ParsedWeight | None, str]:
     """Resolve weight in strict priority order: OCR -> Denomination -> Title -> Notes -> Series."""
+    safe_notes = _strip_speculative_clauses(notes)
     for name, src in (
         ("ocr", ocr_text),
         ("denomination", denomination),
         ("title", title),
-        ("notes", notes),
+        ("notes", safe_notes),
         ("series", series),
     ):
         if not src:
@@ -861,17 +879,26 @@ def normalize_item_physical_specs(item: Any) -> bool:
     if getattr(type(item), "__name__", "") in {"MagicMock", "Mock", "NonCallableMagicMock"}:
         return False
     cat = str(getattr(item, "category", "") or "").upper()
-    if cat == "CARD":
-        return False
     attrs_raw = getattr(item, "attributes", None)
     attrs = dict(attrs_raw) if isinstance(attrs_raw, dict) else {}
-    if str(attrs.get("card_game") or "").strip():
+    card_game = str(attrs.get("card_game") or "").strip()
+    title = str(getattr(item, "title", "") or "")
+    series = str(getattr(item, "series", "") or "")
+    is_true_card = bool(card_game) or bool(
+        re.search(
+            r"\b(?:trading\s+card|sports\s+card|pokemon|pok[eé]mon|magic:\s+the\s+gathering|"
+            r"yu-gi-oh|panini|topps|fleer|upper\s+deck|bowman|baseball\s+card|football\s+card)\b",
+            f"{title} {series}",
+            re.I,
+        )
+    )
+    if cat == "CARD" and is_true_card:
+        return False
+    if card_game:
         return False
 
     prov_raw = getattr(item, "specs_provenance", None)
     prov = dict(prov_raw) if isinstance(prov_raw, dict) else {}
-    title = str(getattr(item, "title", "") or "")
-    series = str(getattr(item, "series", "") or "")
     denom = str(getattr(item, "denomination", "") or "")
     notes = str(getattr(item, "notes", "") or "")
     year_str = str(getattr(item, "year", "") or "").strip()
@@ -888,6 +915,16 @@ def normalize_item_physical_specs(item: Any) -> bool:
             setattr(item, field, val)
             prov[field] = tag
             changed = True
+
+    if (
+        cat == "CARD"
+        and not is_true_card
+        and str(getattr(item, "metal_type", "") or "").upper() in {"GOLD", "SILVER", "PLATINUM", "PALLADIUM", "COPPER"}
+        and re.search(r"\b(?:round|coin|bar|ingot)\b", f"{title} {series}", re.I)
+    ):
+        ts_lower = f"{title} {series}".lower()
+        target_cat = "BAR" if ("bar" in ts_lower or "ingot" in ts_lower) else ("COIN" if "coin" in ts_lower and "round" not in ts_lower else "ROUND")
+        _set("category", target_cat)
 
     # 1. Plated novelty coins never carry bullion melt
     if _PLATED_RE.search(combined):
@@ -1004,6 +1041,21 @@ def normalize_item_physical_specs(item: Any) -> bool:
             _set("gross_weight_grams", Decimal("26.7300"))
             _set("weight_value", Decimal("26.730000"))
             _set("weight_unit", "G")
+
+    # 9. Keep gross_weight_grams populated & consistent with stamped/bullion weights
+    wt_val_now = Decimal(str(getattr(item, "weight_value", None) or 0))
+    wt_unit_now = str(getattr(item, "weight_unit", "") or "OZ_T").upper()
+    purity_now = Decimal(str(getattr(item, "purity", None) or 0))
+    gross_now = Decimal(str(getattr(item, "gross_weight_grams", None) or 0))
+    if wt_val_now > Decimal("0") and wt_unit_now in {"OZ_T", "OZ_AVDP", "G", "KG"}:
+        expected_g = weight_to_grams(wt_val_now, wt_unit_now)
+        if expected_g is not None and expected_g > Decimal("0"):
+            should_sync_gross = gross_now <= Decimal("0") or (
+                (wt_unit_now in {"G", "KG"} or purity_now >= Decimal("0.98") or purity_now <= Decimal("0"))
+                and weights_contradict(gross_now, expected_g, tolerance=Decimal("0.20"))
+            )
+            if should_sync_gross:
+                _set("gross_weight_grams", expected_g.quantize(Decimal("0.0001")))
 
     if changed:
         item.specs_provenance = prov

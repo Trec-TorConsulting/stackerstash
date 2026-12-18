@@ -1,6 +1,9 @@
 from __future__ import annotations
 
 import json
+import sys
+import time
+import uuid
 from decimal import ROUND_HALF_UP, Decimal
 from typing import Any
 
@@ -8,29 +11,74 @@ from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 from django.utils import timezone
 
-from apps.accounts.models import Workspace
+from apps.accounts.models import ProviderCredential, Workspace, resolve_workspace_secret
 from apps.catalog.fractional_metal import apply_fractional_specs_to_item
-from apps.catalog.models import CollectionItem
+from apps.catalog.hydration import (
+    build_query_for_item,
+    hydrate_from_static_match,
+    hydrate_item_from_sources,
+)
+from apps.catalog.models import CollectionItem, compute_fine_troy_oz
+from apps.catalog.reference_catalog import match_static_reference
+from apps.catalog.reference_data.banknote_guru import analyze_us_serial
 from apps.catalog.weight_and_metal import (
     apply_stamped_weight_and_metal_to_item,
     normalize_item_physical_specs,
+    weight_to_grams,
+    weights_contradict,
 )
 from apps.valuation.local_pricing import lookup_local_price
 from apps.valuation.models import ValuationHistory
+from apps.valuation.narrative import finalize_narrative
 from apps.valuation.providers import (
     lookup_bullion_dealer_benchmark,
+    lookup_cert_metadata,
     lookup_fractional_metal_benchmark,
     lookup_goldback_exchange_benchmark,
+    lookup_numista_specs,
 )
-from apps.valuation.services import get_latest_spot_map, reconcile_item_valuation
+from apps.valuation.services import (
+    _narrative_quotes,
+    get_latest_spot_map,
+    reconcile_item_valuation,
+)
+from apps.vision.services import inspect_item_weight_and_specs_from_photos
+
+_EMPTY_SPEC_TEXT_FIELDS = (
+    "country",
+    "year",
+    "mint_mark",
+    "mint_or_refiner",
+    "denomination",
+    "series",
+    "variety",
+    "cert_number",
+    "composition",
+    "edge_type",
+    "designer",
+)
+_EMPTY_SPEC_NUM_FIELDS = ("mintage", "diameter_mm", "thickness_mm")
+_COIN_COMPLETENESS_FIELDS = (
+    "mintage",
+    "composition",
+    "gross_weight_grams",
+    "diameter_mm",
+    "thickness_mm",
+    "edge_type",
+    "designer",
+)
 
 
 def _resolve_workspace(selector: str | None) -> Workspace | None:
     if not selector:
         return None
     raw = str(selector).strip()
-    if raw.isdigit():
-        ws = Workspace.objects.filter(id=int(raw)).first()
+    try:
+        parsed_uuid = uuid.UUID(raw)
+    except ValueError:
+        parsed_uuid = None
+    if parsed_uuid is not None:
+        ws = Workspace.objects.filter(id=parsed_uuid).first()
         if ws is not None:
             return ws
     ws = Workspace.objects.filter(slug=raw).first()
@@ -60,10 +108,17 @@ def _norm_specs(item: CollectionItem) -> bool:
         item.purity,
         item.gross_weight_grams,
         item.category,
+        item.fine_troy_oz,
     )
     apply_fractional_specs_to_item(item)
     apply_stamped_weight_and_metal_to_item(item)
     normalize_item_physical_specs(item)
+    item.fine_troy_oz = compute_fine_troy_oz(
+        item.weight_value,
+        item.weight_unit,
+        item.purity,
+        item.metal_type,
+    )
     after = (
         item.metal_type,
         item.weight_value,
@@ -71,8 +126,207 @@ def _norm_specs(item: CollectionItem) -> bool:
         item.purity,
         item.gross_weight_grams,
         item.category,
+        item.fine_troy_oz,
     )
     return before != after
+
+
+def _apply_photo_inspection(item: CollectionItem) -> dict[str, Any] | None:
+    """Inspect photos via multimodal AI and apply non-USER verified weight/metal/specs."""
+    res = inspect_item_weight_and_specs_from_photos(item, item.workspace)
+    if not res:
+        return None
+
+    prov = dict(item.specs_provenance) if isinstance(item.specs_provenance, dict) else {}
+    attrs = dict(item.attributes) if isinstance(item.attributes, dict) else {}
+
+    def _set_unlocked(field: str, val: Any, tag: str = "VISION_PHOTO") -> None:
+        if prov.get(field) == "USER":
+            return
+        if val in (None, "", []):
+            return
+        setattr(item, field, val)
+        prov[field] = tag
+
+    # Fix misclassified CARD on bullion/coin items
+    res_cat = res.get("category") or ""
+    if (
+        res_cat
+        and item.category == CollectionItem.Category.CARD
+        and not str(attrs.get("card_game") or "").strip()
+        and res_cat != CollectionItem.Category.CARD
+    ):
+        _set_unlocked("category", res_cat)
+
+    conf = res.get("weight_confidence") or "LOW"
+    res_metal = res.get("metal_type") or ""
+    res_wt = res.get("weight_value")
+    res_unit = res.get("weight_unit") or "OZ_T"
+    res_purity = res.get("purity")
+    res_gross = res.get("gross_weight_grams")
+
+    if conf in {"HIGH", "MEDIUM"}:
+        if res_metal and prov.get("metal_type") != "USER":
+            if item.metal_type in {"", CollectionItem.MetalType.NONE} or conf == "HIGH":
+                _set_unlocked("metal_type", res_metal)
+
+        eff_metal = str(item.metal_type or CollectionItem.MetalType.NONE).upper()
+        if eff_metal == CollectionItem.MetalType.NONE:
+            if prov.get("weight_value") != "USER":
+                item.weight_value = Decimal("0.000000")
+                prov["weight_value"] = "VISION_PHOTO"
+            if res_gross is not None and prov.get("gross_weight_grams") != "USER":
+                if not item.gross_weight_grams or conf == "HIGH":
+                    item.gross_weight_grams = res_gross
+                    prov["gross_weight_grams"] = "VISION_PHOTO"
+        elif res_wt is not None and res_wt > Decimal("0"):
+            cur_g = weight_to_grams(item.weight_value, item.weight_unit)
+            new_g = weight_to_grams(res_wt, res_unit)
+            contradictory = (
+                cur_g is None
+                or cur_g <= Decimal("0")
+                or (conf == "HIGH" and new_g is not None and weights_contradict(cur_g, new_g, tolerance=Decimal("0.15")))
+            )
+            if contradictory:
+                _set_unlocked("weight_value", res_wt)
+                _set_unlocked("weight_unit", res_unit)
+            if res_purity is not None and (not item.purity or item.purity <= Decimal("0") or conf == "HIGH"):
+                _set_unlocked("purity", res_purity)
+            if res_gross is not None and (
+                not item.gross_weight_grams
+                or item.gross_weight_grams <= Decimal("0")
+                or (conf == "HIGH" and weights_contradict(item.gross_weight_grams, res_gross, tolerance=Decimal("0.20")))
+            ):
+                _set_unlocked("gross_weight_grams", res_gross)
+
+    # Backfill empty descriptive/catalog specs (never overwriting populated values)
+    for field in _EMPTY_SPEC_TEXT_FIELDS:
+        cur = str(getattr(item, field, "") or "").strip()
+        cand = str(res.get(field) or "").strip()
+        if not cur and cand:
+            _set_unlocked(field, cand)
+    for field in _EMPTY_SPEC_NUM_FIELDS:
+        cur = getattr(item, field, None)
+        cand = res.get(field)
+        if not cur and cand is not None:
+            _set_unlocked(field, cand)
+
+    if (
+        item.grading_service == CollectionItem.GradingService.NONE
+        and item.category in {"COIN", "PAPER", "FLIPPER", "ROUND", "CARD"}
+    ):
+        if not str(item.estimated_grade or "").strip() and res.get("estimated_grade"):
+            _set_unlocked("estimated_grade", res["estimated_grade"])
+        if not str(item.estimated_grade_range or "").strip() and res.get("estimated_grade_range"):
+            item.estimated_grade_range = res["estimated_grade_range"]
+        if not str(item.estimated_grade_rationale or "").strip() and res.get("estimated_grade_rationale"):
+            item.estimated_grade_rationale = res["estimated_grade_rationale"]
+
+    item.specs_provenance = prov
+    return res
+
+
+def _apply_hydration(
+    item: CollectionItem,
+    *,
+    pcgs_token: str,
+    numista_key: str,
+) -> None:
+    """Hydrate missing factual specs from static reference, serial analysis, PCGS, and Numista."""
+    query = build_query_for_item(item)
+    match = match_static_reference(
+        query,
+        {
+            "year": item.year,
+            "catalog_number": item.friedberg_number or item.pick_number,
+            "serial_number": item.serial_number,
+            "set_code": (item.attributes or {}).get("set_code") if isinstance(item.attributes, dict) else "",
+            "card_number": (item.attributes or {}).get("card_number") if isinstance(item.attributes, dict) else "",
+        },
+    )
+    hydrate_from_static_match(item, match, save=False)
+
+    if item.category == CollectionItem.Category.PAPER and item.serial_number:
+        analysis = analyze_us_serial(item.serial_number)
+        if analysis:
+            paper_specs: dict[str, Any] = {
+                "fancy_serial_tags": analysis.get("patterns") or [],
+                "serial_analysis": analysis,
+            }
+            if item.friedberg_number:
+                paper_specs["friedberg_number"] = item.friedberg_number
+            hydrate_item_from_sources(item, [("STATIC", paper_specs)], save=False)
+
+    candidates: list[tuple[str, dict[str, Any]]] = []
+    if item.grading_service == CollectionItem.GradingService.PCGS and item.cert_number and pcgs_token:
+        cert_res = lookup_cert_metadata(
+            item.grading_service,
+            item.cert_number,
+            pcgs_token=pcgs_token,
+            workspace=item.workspace,
+        )
+        if cert_res and cert_res.get("specs"):
+            candidates.append((cert_res.get("source", "PCGS"), cert_res["specs"]))
+
+    missing_coin_spec = any(
+        getattr(item, f, None) in (None, "", [], {}) for f in _COIN_COMPLETENESS_FIELDS
+    )
+    if (
+        missing_coin_spec
+        and numista_key
+        and item.category in {"COIN", "SLAB", "FLIPPER"}
+    ):
+        nm_res = lookup_numista_specs(
+            item.title,
+            year=item.year,
+            country=item.country,
+            denomination=item.denomination,
+            api_key=numista_key,
+            workspace=item.workspace,
+        )
+        if nm_res and nm_res.get("specs"):
+            candidates.append(("NUMISTA", nm_res["specs"]))
+
+    if candidates:
+        hydrate_item_from_sources(item, candidates, save=False)
+
+
+def _snapshot_item_state(item: CollectionItem) -> tuple[Any, ...]:
+    return (
+        item.category,
+        item.title,
+        item.country,
+        item.year,
+        item.mint_mark,
+        item.mint_or_refiner,
+        item.denomination,
+        item.series,
+        item.variety,
+        item.cert_number,
+        item.metal_type,
+        item.weight_value,
+        item.weight_unit,
+        item.purity,
+        item.fine_troy_oz,
+        item.gross_weight_grams,
+        item.composition,
+        item.mintage,
+        item.diameter_mm,
+        item.thickness_mm,
+        item.edge_type,
+        item.designer,
+        item.estimated_grade,
+        item.estimated_grade_range,
+        item.estimated_grade_rationale,
+        item.collectibility_tier,
+        item.hold_outlook,
+        tuple(item.valuation_drivers or []),
+        item.melt_value_unit,
+        item.market_value_unit,
+        item.market_value_low,
+        item.market_value_high,
+        item.valuation_source,
+    )
 
 
 def _recalibrate_item(
@@ -80,35 +334,31 @@ def _recalibrate_item(
     spots: dict[str, Decimal],
     *,
     apply_changes: bool,
+    inspect_photos: bool = False,
+    hydrate: bool = False,
+    pcgs_token: str = "",
+    numista_key: str = "",
 ) -> tuple[str, dict[str, Any] | None]:
     prov = dict(item.specs_provenance) if isinstance(item.specs_provenance, dict) else {}
+    old_state = _snapshot_item_state(item)
     old_market = item.market_value_unit
     old_low = item.market_value_low
     old_high = item.market_value_high
     old_source = item.valuation_source
     old_melt = item.melt_value_unit
 
-    spec_changed = _norm_specs(item)
+    photo_res = _apply_photo_inspection(item) if inspect_photos else None
+    if hydrate:
+        _apply_hydration(item, pcgs_token=pcgs_token, numista_key=numista_key)
+
+    _norm_specs(item)
     new_melt = _compute_melt_unit(item, spots)
-    if new_melt != old_melt:
-        item.melt_value_unit = new_melt
-        spec_changed = True
+    item.melt_value_unit = new_melt
 
     if prov.get("market_value_unit") == "USER":
+        spec_changed = _snapshot_item_state(item) != old_state
         if apply_changes and spec_changed:
-            item.save(
-                update_fields=[
-                    "metal_type",
-                    "weight_value",
-                    "weight_unit",
-                    "purity",
-                    "gross_weight_grams",
-                    "category",
-                    "melt_value_unit",
-                    "specs_provenance",
-                    "updated_at",
-                ]
-            )
+            item.save()
         return (
             "SKIPPED_USER_LOCKED",
             {
@@ -119,6 +369,7 @@ def _recalibrate_item(
                 "old_source": old_source,
                 "new_source": old_source,
                 "spec_changed": spec_changed,
+                "photo_inspected": photo_res is not None,
             },
         )
 
@@ -202,35 +453,61 @@ def _recalibrate_item(
             or new_source != old_source
         )
     )
-    if not spec_changed and not market_changed:
-        return "UNCHANGED", None
 
-    if market_changed and new_market is not None and new_source is not None:
+    if new_market is not None and new_source is not None:
         item.market_value_unit = new_market
         item.market_value_low = new_low
         item.market_value_high = new_high
         item.valuation_source = new_source
         item.valuation_confidence = new_conf
         item.is_estimate = new_est
-        item.valued_at = timezone.now()
+        if market_changed:
+            item.valued_at = timezone.now()
+
+    tier, drivers, hold_outlook = finalize_narrative(
+        item,
+        melt=item.melt_value_unit,
+        market=item.market_value_unit if item.market_value_unit > 0 else None,
+        market_quotes=_narrative_quotes(
+            None, None, None, None, None, None, None, None,
+            bullion_bench, goldback_bench, fractional_bench, local_price_res,
+        ),
+        ai_raw=photo_res,
+        base_drivers=reconciled["valuation_drivers"],
+    )
+    if prov.get("collectibility_tier") != "USER" and (not item.collectibility_tier or market_changed):
+        item.collectibility_tier = tier
+    if not str(item.hold_outlook or "").strip() or market_changed:
+        item.hold_outlook = hold_outlook
+    if not (item.valuation_drivers or []) or market_changed:
+        item.valuation_drivers = drivers
+
+    new_state = _snapshot_item_state(item)
+    any_changed = new_state != old_state
+    spec_changed = new_state[:29] != old_state[:29]
+    if not any_changed:
+        return "UNCHANGED", None
 
     if apply_changes:
-        item.save()
-        if market_changed and new_source is not None:
-            ValuationHistory.objects.create(
-                item=item,
-                melt_value_unit=item.melt_value_unit,
-                market_value_unit=item.market_value_unit,
-                source=new_source,
-                is_estimate=item.is_estimate,
-                raw_payload={
-                    "recalibrated": True,
-                    "old_market": str(old_market),
-                    "old_source": old_source,
-                    "spec_changed": spec_changed,
-                    "local_price": json.loads(json.dumps(local_price_res, default=str)) if local_price_res else None,
-                },
-            )
+        with transaction.atomic():
+            item.save()
+            if market_changed and new_source is not None:
+                ValuationHistory.objects.create(
+                    item=item,
+                    melt_value_unit=item.melt_value_unit,
+                    market_value_unit=item.market_value_unit,
+                    source=new_source,
+                    is_estimate=item.is_estimate,
+                    raw_payload={
+                        "recalibrated": True,
+                        "old_market": str(old_market),
+                        "old_source": old_source,
+                        "spec_changed": spec_changed,
+                        "photo_inspected": photo_res is not None,
+                        "weight_evidence": (photo_res or {}).get("weight_evidence") or "",
+                        "local_price": json.loads(json.dumps(local_price_res, default=str)) if local_price_res else None,
+                    },
+                )
 
     return (
         "UPDATED",
@@ -244,81 +521,154 @@ def _recalibrate_item(
             "old_melt": str(old_melt),
             "new_melt": str(item.melt_value_unit),
             "spec_changed": spec_changed,
+            "photo_inspected": photo_res is not None,
         },
     )
 
 
 class Command(BaseCommand):
-    help = "Recalibrate vault item physical specs and deterministic valuations without touching USER overrides."
+    help = "Recalibrate vault item physical specs, photo weights, completeness specs, and deterministic valuations."
 
     def add_arguments(self, parser) -> None:
         parser.add_argument(
             "--workspace",
             default=None,
-            help="Optional workspace slug or numeric ID to scope recalibration.",
+            help="Optional workspace slug or UUID to scope recalibration.",
         )
         parser.add_argument(
             "--dry-run",
             action="store_true",
-            help="Preview spec and valuation adjustments without modifying the database (default).",
+            help="Preview adjustments without modifying the database (default unless --apply is set).",
         )
         parser.add_argument(
             "--apply",
             action="store_true",
-            help="Persist normalized specs, recalculated melt, and recalibrated valuations to the database.",
+            help="Persist normalized specs, photo weights, completeness fields, and recalibrated valuations.",
+        )
+        parser.add_argument(
+            "--inspect-photos",
+            action="store_true",
+            help="Inspect item photos via multimodal AI to verify stamped weights, metal, purity, and specs.",
+        )
+        parser.add_argument(
+            "--hydrate",
+            action="store_true",
+            help="Run static reference, PCGS/Numista BYOK, serial analysis, and narrative hydration.",
+        )
+        parser.add_argument(
+            "--sleep",
+            type=float,
+            default=None,
+            help="Seconds to pause between items (default 0.3 when --inspect-photos is enabled, else 0.0).",
+        )
+        parser.add_argument(
+            "--offset",
+            type=int,
+            default=0,
+            help="Optional item offset to start from.",
+        )
+        parser.add_argument(
+            "--limit",
+            type=int,
+            default=0,
+            help="Optional max number of items to process (0 = all).",
         )
 
     def handle(self, *args, **options) -> None:
         workspace = _resolve_workspace(options.get("workspace"))
         dry_run = bool(options.get("dry_run")) or not bool(options.get("apply"))
         apply_changes = bool(options.get("apply")) and not bool(options.get("dry_run"))
+        inspect_photos = bool(options.get("inspect_photos"))
+        hydrate = bool(options.get("hydrate"))
+        sleep_opt = options.get("sleep")
+        sleep_secs = float(sleep_opt) if sleep_opt is not None else (0.3 if inspect_photos else 0.0)
+        offset = max(0, int(options.get("offset") or 0))
+        limit = max(0, int(options.get("limit") or 0))
 
-        qs = CollectionItem.objects.exclude(status=CollectionItem.Status.SOLD).order_by("id")
+        qs = (
+            CollectionItem.objects.select_related("workspace")
+            .prefetch_related("photos")
+            .exclude(status=CollectionItem.Status.SOLD)
+            .order_by("created_at", "id")
+        )
         if workspace is not None:
             qs = qs.filter(workspace=workspace)
+        if offset:
+            qs = qs[offset:]
+        if limit:
+            qs = qs[:limit]
+        items = list(qs)
 
         spots = get_latest_spot_map()
+        creds_cache: dict[str, tuple[str, str]] = {}
+
+        def _ws_creds(ws: Workspace) -> tuple[str, str]:
+            key = str(ws.id)
+            if key not in creds_cache:
+                pcgs_tok = ""
+                numista_tok = ""
+                for cred in ProviderCredential.objects.filter(
+                    workspace=ws,
+                    provider__in=[ProviderCredential.Provider.PCGS, ProviderCredential.Provider.NUMISTA_KEY],
+                ):
+                    secret = resolve_workspace_secret(cred)
+                    if cred.provider == ProviderCredential.Provider.PCGS:
+                        pcgs_tok = secret
+                    elif cred.provider == ProviderCredential.Provider.NUMISTA_KEY:
+                        numista_tok = secret
+                creds_cache[key] = (pcgs_tok, numista_tok)
+            return creds_cache[key]
+
         scanned = 0
         updated = 0
         skipped_user_locked = 0
         unchanged = 0
+        photo_inspected_count = 0
         changes: list[dict[str, Any]] = []
+        total = len(items)
 
-        if apply_changes:
-            with transaction.atomic():
-                for item in qs.iterator(chunk_size=100):
-                    scanned += 1
-                    status_flag, detail = _recalibrate_item(item, spots, apply_changes=True)
-                    if status_flag == "UPDATED":
-                        updated += 1
-                        if detail:
-                            changes.append(detail)
-                    elif status_flag == "SKIPPED_USER_LOCKED":
-                        skipped_user_locked += 1
-                        if detail and detail.get("spec_changed"):
-                            changes.append(detail)
-                    else:
-                        unchanged += 1
-        else:
-            for item in qs.iterator(chunk_size=100):
-                scanned += 1
-                status_flag, detail = _recalibrate_item(item, spots, apply_changes=False)
-                if status_flag == "UPDATED":
-                    updated += 1
-                    if detail:
-                        changes.append(detail)
-                elif status_flag == "SKIPPED_USER_LOCKED":
-                    skipped_user_locked += 1
-                    if detail and detail.get("spec_changed"):
-                        changes.append(detail)
-                else:
-                    unchanged += 1
+        for idx, item in enumerate(items, start=1):
+            scanned += 1
+            pcgs_tok, numista_tok = _ws_creds(item.workspace) if hydrate else ("", "")
+            status_flag, detail = _recalibrate_item(
+                item,
+                spots,
+                apply_changes=apply_changes,
+                inspect_photos=inspect_photos,
+                hydrate=hydrate,
+                pcgs_token=pcgs_tok,
+                numista_key=numista_tok,
+            )
+            if detail and detail.get("photo_inspected"):
+                photo_inspected_count += 1
+            if status_flag == "UPDATED":
+                updated += 1
+                if detail:
+                    changes.append(detail)
+            elif status_flag == "SKIPPED_USER_LOCKED":
+                skipped_user_locked += 1
+                if detail and detail.get("spec_changed"):
+                    changes.append(detail)
+            else:
+                unchanged += 1
+
+            if idx % 10 == 0 or idx == total:
+                sys.stderr.write(
+                    f"[recalibrate] {idx}/{total} scanned (updated={updated}, photo_inspected={photo_inspected_count}, unchanged={unchanged})\n"
+                )
+                sys.stderr.flush()
+
+            if sleep_secs > 0 and idx < total:
+                time.sleep(sleep_secs)
 
         summary = {
             "workspace": workspace.slug if workspace is not None else "ALL",
             "mode": "dry-run" if dry_run else "apply",
+            "inspect_photos": inspect_photos,
+            "hydrate": hydrate,
             "scanned": scanned,
             "updated": updated,
+            "photo_inspected": photo_inspected_count,
             "skipped_user_locked": skipped_user_locked,
             "unchanged": unchanged,
             "changes": changes[:50],

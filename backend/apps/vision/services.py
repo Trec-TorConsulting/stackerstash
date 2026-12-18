@@ -3118,3 +3118,259 @@ def estimate_item_value_with_ai(
 
     return None, {"gemini_quota_hit": gemini_quota_hit} if gemini_quota_hit else {}
 
+
+_PHOTO_SPEC_VALID_CATEGORIES = frozenset({"COIN", "PAPER", "BAR", "ROUND", "CARD", "SLAB", "FLIPPER", "OTHER"})
+_PHOTO_SPEC_VALID_METALS = frozenset({"NONE", "GOLD", "SILVER", "PLATINUM", "PALLADIUM", "COPPER"})
+_PHOTO_SPEC_VALID_UNITS = frozenset({"OZ_T", "OZ_AVDP", "G", "KG"})
+_PHOTO_SPEC_VALID_TIERS = frozenset({"BULLION", "SEMI_NUMISMATIC", "KEY_DATE_COLLECTIBLE", "NUMISMATIC"})
+
+
+def _parse_opt_decimal(val: Any, places: str, *, allow_zero: bool = False) -> Decimal | None:
+    if val in (None, ""):
+        return None
+    try:
+        dec = Decimal(str(val)).quantize(Decimal(places), rounding=ROUND_HALF_UP)
+        if not dec.is_finite():
+            return None
+        if allow_zero:
+            return dec if dec >= Decimal("0") else None
+        return dec if dec > Decimal("0") else None
+    except Exception:
+        return None
+
+
+def _normalize_photo_spec_inspection(
+    parsed: dict[str, Any],
+    *,
+    provider: str,
+) -> dict[str, Any] | None:
+    if not isinstance(parsed, dict) or not parsed:
+        return None
+
+    cat = str(parsed.get("category") or "").strip().upper()
+    cat = cat if cat in _PHOTO_SPEC_VALID_CATEGORIES else ""
+    metal = str(parsed.get("metal_type") or "").strip().upper()
+    metal = metal if metal in _PHOTO_SPEC_VALID_METALS else ""
+    unit = str(parsed.get("weight_unit") or "").strip().upper()
+    unit = unit if unit in _PHOTO_SPEC_VALID_UNITS else ""
+    conf = str(parsed.get("weight_confidence") or "MEDIUM").strip().upper()
+    if conf not in {"HIGH", "MEDIUM", "LOW"}:
+        conf = "MEDIUM"
+    tier = str(parsed.get("collectibility_tier") or "").strip().upper()
+    if tier not in _PHOTO_SPEC_VALID_TIERS:
+        tier = ""
+
+    wt_val = _parse_opt_decimal(parsed.get("weight_value"), "0.000001", allow_zero=True)
+    purity = _parse_opt_decimal(parsed.get("purity"), "0.000001")
+    if purity is not None and purity > Decimal("1.000000"):
+        purity = (purity / Decimal("1000")).quantize(Decimal("0.000001"), rounding=ROUND_HALF_UP)
+        if purity > Decimal("1.000000"):
+            purity = None
+    gross_g = _parse_opt_decimal(parsed.get("gross_weight_grams"), "0.0001")
+    diameter_mm = _parse_opt_decimal(parsed.get("diameter_mm"), "0.01")
+    thickness_mm = _parse_opt_decimal(parsed.get("thickness_mm"), "0.01")
+
+    mintage_val: int | None = None
+    raw_mintage = parsed.get("mintage")
+    if raw_mintage not in (None, ""):
+        try:
+            m_int = int(str(raw_mintage).replace(",", "").strip())
+            if m_int > 0:
+                mintage_val = m_int
+        except Exception:
+            mintage_val = None
+
+    drivers = [
+        str(d).strip()
+        for d in (parsed.get("valuation_drivers") or [])
+        if str(d).strip()
+    ][:6]
+
+    return {
+        "ai_provider": provider,
+        "category": cat,
+        "metal_type": metal,
+        "weight_value": wt_val,
+        "weight_unit": unit,
+        "purity": purity,
+        "gross_weight_grams": gross_g,
+        "weight_confidence": conf,
+        "weight_evidence": str(parsed.get("weight_evidence") or "").strip()[:240],
+        "country": str(parsed.get("country") or "").strip()[:100],
+        "year": str(parsed.get("year") or "").strip()[:24],
+        "mint_mark": str(parsed.get("mint_mark") or "").strip()[:16],
+        "mint_or_refiner": str(parsed.get("mint_or_refiner") or "").strip()[:120],
+        "denomination": str(parsed.get("denomination") or "").strip()[:60],
+        "series": str(parsed.get("series") or "").strip()[:120],
+        "variety": str(parsed.get("variety") or "").strip()[:120],
+        "cert_number": str(parsed.get("cert_number") or "").strip()[:64],
+        "composition": str(parsed.get("composition") or "").strip()[:160],
+        "mintage": mintage_val,
+        "diameter_mm": diameter_mm,
+        "thickness_mm": thickness_mm,
+        "edge_type": str(parsed.get("edge_type") or "").strip()[:60],
+        "designer": str(parsed.get("designer") or "").strip()[:120],
+        "estimated_grade": str(parsed.get("estimated_grade") or "").strip()[:32],
+        "estimated_grade_range": str(parsed.get("estimated_grade_range") or "").strip()[:32],
+        "estimated_grade_rationale": str(parsed.get("estimated_grade_rationale") or "").strip()[:600],
+        "collectibility_tier": tier,
+        "hold_outlook": str(parsed.get("hold_outlook") or "").strip()[:600],
+        "valuation_drivers": drivers,
+    }
+
+
+def inspect_item_weight_and_specs_from_photos(
+    item: CollectionItem,
+    workspace: Workspace,
+) -> dict[str, Any] | None:
+    """Inspect item photos with multimodal AI to verify stamped weight, metal, purity, and missing specs."""
+    encoded_photos = _collect_item_photo_b64(item, limit=2, max_dimension=1024)
+    if not encoded_photos:
+        return None
+
+    from apps.accounts.platform_vision import platform_gemini_api_key, platform_gemini_model
+
+    gemini_key = _get_secret(workspace, ProviderCredential.Provider.GEMINI)
+    openrouter_key = _get_secret(workspace, ProviderCredential.Provider.OPENROUTER_API_KEY)
+    groq_key = _get_secret(workspace, ProviderCredential.Provider.GROQ_API_KEY)
+    has_byok = bool(gemini_key or openrouter_key or groq_key)
+    platform_key = platform_gemini_api_key() if not has_byok else ""
+    if not has_byok and not platform_key:
+        return None
+
+    prompt = (
+        "Inspect the provided image(s) of this collectible/bullion item and return ONLY valid JSON with these exact keys:\n"
+        "{\n"
+        '  "category": "COIN|PAPER|BAR|ROUND|CARD|SLAB|FLIPPER|OTHER",\n'
+        '  "metal_type": "NONE|GOLD|SILVER|PLATINUM|PALLADIUM|COPPER",\n'
+        '  "weight_value": 0.0,\n'
+        '  "weight_unit": "OZ_T|OZ_AVDP|G|KG",\n'
+        '  "purity": 0.0,\n'
+        '  "gross_weight_grams": 0.0,\n'
+        '  "weight_confidence": "HIGH|MEDIUM|LOW",\n'
+        '  "weight_evidence": "exact inscription or standard mint spec observed on photo",\n'
+        '  "country": "",\n'
+        '  "year": "",\n'
+        '  "mint_mark": "",\n'
+        '  "mint_or_refiner": "",\n'
+        '  "denomination": "",\n'
+        '  "series": "",\n'
+        '  "variety": "",\n'
+        '  "cert_number": "",\n'
+        '  "composition": "",\n'
+        '  "mintage": null,\n'
+        '  "diameter_mm": null,\n'
+        '  "thickness_mm": null,\n'
+        '  "edge_type": "",\n'
+        '  "designer": "",\n'
+        '  "estimated_grade": "",\n'
+        '  "estimated_grade_range": "",\n'
+        '  "estimated_grade_rationale": "",\n'
+        '  "collectibility_tier": "BULLION|SEMI_NUMISMATIC|KEY_DATE_COLLECTIBLE|NUMISMATIC",\n'
+        '  "hold_outlook": "",\n'
+        '  "valuation_drivers": []\n'
+        "}\n\n"
+        "Strict inspection rules:\n"
+        "- Read stamped inscriptions (1 OZ, 1/10 OZ, 1/500 OZ, 1/1000 OZ, 0.5g, 1g, 5g, 10g, 100g, 1 AVDP OZ, "
+        ".999 FINE SILVER, .9999 GOLD, .999 COPPER, etc.) directly from the images.\n"
+        "- Distinguish fineness stamps (999, 999.9, 999.5, .925, .900) from weights; NEVER report a fineness number as weight_value in grams.\n"
+        "- For standard circulating/numismatic coins, return authoritative mint specs (e.g. Morgan/Peace Dollar 26.73g 0.900 SILVER; "
+        "US clad Quarter 5.67g NONE; US S-mint Silver Proof Quarter 6.25g 0.900 SILVER or 2019+ 6.343g 0.999 SILVER; "
+        "Roosevelt clad Dime 2.268g NONE; Jefferson Nickel 5.00g NONE; Lincoln Zinc Cent 2.50g / Copper Cent 3.11g / 1943 Steel Cent 2.70g NONE; "
+        "1957-1967 Mexico 1 Peso 16.0g 0.100 SILVER; St. Helena 10p clad NONE 3.25g; paper banknotes gross_weight_grams 1.0, metal_type NONE, weight_value 0).\n"
+        "- For gold-plated or ruthenium-plated novelty coins, return metal_type NONE, weight_value 0, and base coin gross_weight_grams.\n"
+        "- For copper bullion rounds/bars stamped 1 oz / AVDP oz, use metal_type COPPER, weight_value 1.0, weight_unit OZ_AVDP, gross_weight_grams 28.3495.\n"
+        "- Only classify as CARD for actual trading/sports cards (Pokemon, MTG, Topps, Panini); bullion/coins in capsules or assay cards are BAR, ROUND, COIN, or PAPER.\n\n"
+        f"Existing metadata:\n"
+        f"Title: {item.title}\nCategory: {item.category}\nYear: {item.year}\nSeries: {item.series}\n"
+        f"Country: {item.country}\nDenomination: {item.denomination}\n"
+        f"Grading: {item.grading_service} {item.grade}\n"
+        f"Current metal/weight: {item.metal_type} {item.weight_value} {item.weight_unit} purity={item.purity} gross_g={item.gross_weight_grams}\n"
+    )
+
+    def _call_gemini(api_key: str, models: tuple[str, ...], provider_label: str) -> dict[str, Any] | None:
+        parts: list[dict[str, Any]] = [{"text": prompt}]
+        for mime, b64 in encoded_photos:
+            parts.append({"inlineData": {"mimeType": mime, "data": b64}})
+        payload_body = {
+            "contents": [{"parts": parts}],
+            "generationConfig": {
+                "responseMimeType": "application/json",
+                "temperature": 0.1,
+                "maxOutputTokens": 1024,
+                "thinkingConfig": {"thinkingBudget": 0},
+            },
+        }
+        for model_name in models:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent"
+            for attempt in range(3):
+                try:
+                    with httpx.Client(timeout=30.0) as client:
+                        resp = client.post(url, json=payload_body, headers={"x-goog-api-key": api_key})
+                        resp.raise_for_status()
+                        data = resp.json()
+                    parsed = _extract_json_block(_extract_gemini_text(data))
+                    res = _normalize_photo_spec_inspection(parsed, provider=provider_label)
+                    if res is not None:
+                        return res
+                    break
+                except Exception as exc:
+                    logger.warning(
+                        "Photo weight inspection (%s/%s attempt=%s) failed: %s",
+                        provider_label,
+                        model_name,
+                        attempt + 1,
+                        _sanitize_error_message(str(exc)),
+                    )
+                    if _is_retryable_quota_error(exc) and attempt < 2:
+                        time.sleep(2.0 if attempt == 0 else 5.0)
+                        continue
+                    break
+        return None
+
+    if gemini_key:
+        res = _call_gemini(gemini_key, GEMINI_VISION_MODELS, "GEMINI")
+        if res is not None:
+            return res
+
+    raw_images_for_compat = [(base64.b64decode(b64), mime) for mime, b64 in encoded_photos]
+    if openrouter_key:
+        for o_model in (OPENROUTER_VISION_MODEL,) + tuple(m for m in OPENROUTER_VISION_MODELS if m != OPENROUTER_VISION_MODEL):
+            try:
+                out = _call_openai_compat_chat(
+                    OPENROUTER_CHAT_URL,
+                    openrouter_key,
+                    o_model,
+                    prompt,
+                    images=raw_images_for_compat,
+                    extra_headers={"HTTP-Referer": "https://stackerstash.com", "X-Title": "Stacker Stash"},
+                    timeout=30.0,
+                )
+                res = _normalize_photo_spec_inspection(out.get("parsed") or {}, provider="OPENROUTER")
+                if res is not None:
+                    return res
+            except Exception as exc:
+                logger.warning("Photo weight inspection (OpenRouter/%s) failed: %s", o_model, _sanitize_error_message(str(exc)))
+
+    if groq_key:
+        for g_model in (GROQ_VISION_MODEL,) + tuple(m for m in GROQ_VISION_MODELS if m != GROQ_VISION_MODEL):
+            try:
+                out = _call_openai_compat_chat(
+                    GROQ_CHAT_URL,
+                    groq_key,
+                    g_model,
+                    prompt,
+                    images=raw_images_for_compat,
+                    timeout=30.0,
+                )
+                res = _normalize_photo_spec_inspection(out.get("parsed") or {}, provider="GROQ")
+                if res is not None:
+                    return res
+            except Exception as exc:
+                logger.warning("Photo weight inspection (Groq/%s) failed: %s", g_model, _sanitize_error_message(str(exc)))
+
+    if platform_key:
+        return _call_gemini(platform_key, (platform_gemini_model(),), "PLATFORM_GEMINI")
+
+    return None
+
