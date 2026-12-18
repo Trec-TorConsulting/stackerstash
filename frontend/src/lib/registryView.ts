@@ -13,6 +13,7 @@ export const GRADING_SERVICES = [
   "SGC",
   "TAG",
   "ICG",
+  "SEGS",
   "OTHER",
 ] as const;
 

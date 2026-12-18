@@ -75,6 +75,7 @@ export const GRADING_SERVICE_OPTIONS = [
   { value: "CACG", label: "CACG" },
   { value: "ANACS", label: "ANACS" },
   { value: "ICG", label: "ICG" },
+  { value: "SEGS", label: "SEGS" },
   { value: "PSA", label: "PSA (Cards)" },
   { value: "BGS", label: "BGS / Beckett (Cards)" },
   { value: "CGC", label: "CGC (Cards)" },

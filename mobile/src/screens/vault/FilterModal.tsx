@@ -59,6 +59,7 @@ const GRADING_SERVICES = [
   { label: 'ANACS', value: 'ANACS' },
   { label: 'CACG', value: 'CACG' },
   { label: 'ICG', value: 'ICG' },
+  { label: 'SEGS', value: 'SEGS' },
   { label: 'PMG', value: 'PMG' },
   { label: 'PCGS Banknote', value: 'PCGS_BANKNOTE' },
   { label: 'PSA', value: 'PSA' },

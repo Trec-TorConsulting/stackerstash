@@ -184,6 +184,7 @@ class CollectionItem(models.Model):
         CACG = "CACG", "CACG"
         ANACS = "ANACS", "ANACS"
         ICG = "ICG", "ICG"
+        SEGS = "SEGS", "SEGS"
         PSA = "PSA", "PSA"
         BGS = "BGS", "BGS"
         CGC = "CGC", "CGC"

@@ -485,6 +485,7 @@ def _determine_sort_category(item: CollectionItem) -> str:
         CollectionItem.GradingService.CACG,
         CollectionItem.GradingService.ANACS,
         CollectionItem.GradingService.ICG,
+        CollectionItem.GradingService.SEGS,
     ):
         return CollectionItem.SortCategory.COIN
 

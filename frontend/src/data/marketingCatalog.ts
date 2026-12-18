@@ -201,7 +201,7 @@ export interface SecurityHighlight {
 }
 
 export const GRADING_SERVICES = {
-  numismatic: ["PCGS", "NGC", "PMG", "PCGS Banknote", "CACG", "CAC", "ANACS", "ICG"],
+  numismatic: ["PCGS", "NGC", "PMG", "PCGS Banknote", "CACG", "CAC", "ANACS", "ICG", "SEGS"],
   cards: ["PSA", "BGS", "CGC", "SGC", "TAG"],
 };
 

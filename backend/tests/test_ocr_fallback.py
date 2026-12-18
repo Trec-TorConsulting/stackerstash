@@ -146,6 +146,7 @@ def test_ocr_module_complete_branches():
         ("CACG MS64 7654321", "CACG", "SLAB"),
         ("ANACS AU58 7654321", "ANACS", "SLAB"),
         ("ICG MS62 7654321", "ICG", "SLAB"),
+        ("SEGS MS64 12345678", "SEGS", "SLAB"),
         # Graded TCG stays CARD (slabbed trading cards are not coin/note holders).
         ("PSA GEM MT 10 CHARIZARD POKEMON 4/102", "PSA", "CARD"),
         ("BECKETT BGS-9.5 MAGIC: THE GATHERING", "BGS", "CARD"),

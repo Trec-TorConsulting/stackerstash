@@ -21,7 +21,7 @@ export const ITEM_STATUSES = ['IN_COLLECTION', 'FOR_SALE', 'SOLD', 'WISHLIST'] a
 export const METAL_TYPES = ['NONE', 'GOLD', 'SILVER', 'PLATINUM', 'PALLADIUM', 'COPPER'] as const;
 export const WEIGHT_UNITS = ['OZ_T', 'G', 'KG', 'OZ_AVDP'] as const;
 export const GRADING_SERVICE_OPTIONS = [
-  'NONE', 'PCGS', 'NGC', 'ANACS', 'CACG', 'ICG', 'PMG', 'PCGS_BANKNOTE',
+  'NONE', 'PCGS', 'NGC', 'ANACS', 'CACG', 'ICG', 'SEGS', 'PMG', 'PCGS_BANKNOTE',
   'PSA', 'BGS', 'CGC', 'SGC', 'TAG', 'OTHER',
 ] as const;
 
