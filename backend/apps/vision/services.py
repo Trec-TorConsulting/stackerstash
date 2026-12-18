@@ -132,6 +132,10 @@ Strict rules:
 - For paper currency (including slabbed banknotes) or serialized bars, put the note/bar serial number in "serial_number" (separate from the slab "cert_number").
 - For Goldbacks (Aurum/Goldback Inc. 24K .9999 gold foil voluntary currency notes across Utah, Nevada, New Hampshire, Wyoming, South Dakota, Florida, Oklahoma, Arizona, Idaho, California, etc.), NEVER confuse fractional Goldbacks with troy-ounce bullion: 1/4 = 0.00025 ozt (1/4,000), 1/2 = 0.0005 ozt (1/2,000), 1 = 0.001 ozt (1/1,000), 2 = 0.002 ozt (1/500), 5 = 0.005 ozt (1/200), 10 = 0.01 ozt (1/100), 25 = 0.025 ozt (1/40), 50 = 0.05 ozt (1/20), 100 = 0.1 ozt (1/10). Set category="PAPER", metal_type="GOLD", purity=0.9999, weight_unit="OZ_T", and read the exact year and serial number printed on the note.
 - For micro / fractional precious-metal ROUNDS and tiny capsule pieces (Air-Tite / direct-fit capsules, "micro gold", novelty themes like 420/cannabis leaf, Liquid Bullion, Monarch Precious Metals, etc.): ALWAYS read stamped weight legends such as "1/500 OZT", "1/1000 oz", "1/2000 oz", "0.5g", "1g" before guessing. Set category="ROUND", weight_unit to match the stamp (OZ_T for troy fractions, G for gram stamps), purity from the stamp (.999 / .9999), and NEVER invent 1 oz bullion weight or leave weight_value=0 when a fractional legend is visible or strongly implied. Typical dens: 1/2000 ozt=0.0005, 1/1000 ozt=0.001, 1/500 ozt=0.002, 1/250 ozt=0.004, 1/10 g=0.1g, 0.5g, 1g. Put the stamped fraction into "denomination" (e.g. "1/500 ozt").
+- CRITICAL WEIGHT & METAL ACCURACY RULE: Weight and metal type drive melt and valuation directly—read the exact stamped denomination/weight/metal legend before outputting fields:
+  * Troy fractions (NEVER invert or drop the denominator, and NEVER report `1000` for `1/1000` or `0.001` for `1/200`): `1/2000 oz`=0.0005, `1/1000 oz`=0.001, `1/500 oz`=0.002, `1/400 oz`=0.0025, `1/250 oz`=0.004, `1/200 oz`=0.005, `1/100 oz`=0.01, `1/20 oz`=0.05, `1/10 oz`=0.1, `1/4 oz`=0.25, `1/2 oz`=0.5, `1 oz`=1.0, `10 oz`=10.0 (`weight_unit="OZ_T"`).
+  * Metric bars & coins: `1 KG` / `1 Kilogram` / `1000g` Silver or Copper bars MUST use `weight_value=1.0`, `weight_unit="KG"` (with `metal_type="SILVER"` or `"COPPER"` from the stamp); gram stamps like `5g`, `10g`, `100g`, `250g`, `500g` MUST use `weight_unit="G"`.
+  * Avoirdupois Copper bullion (`1 AVDP OZ`, `1 Pound` / `1 LB` Copper bars/rounds): set `metal_type="COPPER"`, and `weight_value=1.0, weight_unit="OZ_AVDP"` for `1 AVDP OZ` or `weight_value=16.0, weight_unit="OZ_AVDP"` for `1 LB`. NEVER misclassify a `.999 FINE COPPER` bar or round as `GOLD` or `SILVER` or leave `weight_value=0`.
 - For pieces housed in a cardboard 2x2 coin flip: the subject is the piece, not the holder. If a circulating denomination is visible (cent, nickel, dime, quarter, half dollar, or dollar), set category="COIN" and do NOT copy handwritten fineness or troy weight off the cardboard. Record the holder in notes (for example "Housed in a 2x2.") and keep the title as the coin. If the flip or the piece shows fineness and weight and there is no circulating denomination, populate metal_type, weight_value, weight_unit, and purity from those notations and set category="COIN" for a round or "BAR" for a bar.
 - For 2026 United States Semiquincentennial circulating coins:
   * Emerging Liberty dime ("1776 ~ 2026", "ONE DIME", "LIBERTY OVER TYRANNY"): set category="COIN", title="2026 Emerging Liberty Dime", year="2026", denomination="10 Cents", series="Emerging Liberty", metal_type="NONE", weight_value=2.268, weight_unit="G", country="United States". Never invent .9999 fineness or fractional troy-oz weights for ONE DIME legends.
@@ -1569,6 +1573,31 @@ def _record_vision_success(
     verification_status, verification_warnings = _run_image_verification(
         images, res["parsed"], intake_mode
     )
+    cand_metal = str(candidate.get("metal_type") or "").upper()
+    cand_cat = str(candidate.get("category") or "").upper()
+    try:
+        cand_weight = float(candidate.get("weight_value") or 0)
+    except (TypeError, ValueError):
+        cand_weight = 0.0
+    try:
+        cand_gross = float(candidate.get("gross_weight_grams") or 0)
+    except (TypeError, ValueError):
+        cand_gross = 0.0
+    if (
+        cand_metal in {"GOLD", "SILVER", "PLATINUM", "PALLADIUM", "COPPER"}
+        and cand_cat in {"BAR", "ROUND", "COIN", "SLAB"}
+        and cand_weight <= 0.0
+        and cand_gross <= 0.0
+    ):
+        weight_warning = (
+            f"Stamped weight could not be verified automatically for this {cand_metal.title()} "
+            f"{cand_cat.lower()}; confirm the exact weight (e.g. 1/1000 oz, 1/10 oz, 1 oz, or 1 kg) before saving."
+        )
+        verification_warnings = list(verification_warnings or [])
+        if weight_warning not in verification_warnings:
+            verification_warnings.append(weight_warning)
+        if verification_status != "FLAGGED":
+            verification_status = "FLAGGED"
     return {
         "job_id": str(job.id),
         "provider_used": provider_used,

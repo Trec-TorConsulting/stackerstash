@@ -415,5 +415,177 @@
     "thickness_mm": "2.00",
     "edge_type": "Plain",
     "composition": "Manganese-Brass Clad Copper"
+  },
+  {
+    "ref_key": "bullion_1kg_silver_bar",
+    "item_kind": "BAR",
+    "title": "1 kg .999 Fine Silver Bar",
+    "country": "",
+    "series": "1 Kilogram Silver Bullion",
+    "denomination": "1 kg",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [""],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": true,
+    "catalog_numbers": {},
+    "keywords": [
+      "1 KG SILVER BAR",
+      "1 KILO SILVER BAR",
+      "1 KILOGRAM SILVER",
+      "1000G FINE SILVER"
+    ],
+    "secondary_keywords": [
+      "999 FINE SILVER",
+      "999.9 SILVER",
+      "FEINSILBER",
+      "32.15 OZ"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "weight_class": "1_KG"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "KG",
+    "fine_troy_oz": "32.118600",
+    "gross_weight_grams": "1000.0000",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "99.9% Fine Silver"
+  },
+  {
+    "ref_key": "bullion_1kg_copper_bar",
+    "item_kind": "BAR",
+    "title": "1 kg .999 Fine Copper Bar",
+    "country": "",
+    "series": "1 Kilogram Copper Bullion",
+    "denomination": "1 kg",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [""],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1 KG COPPER BAR",
+      "1 KILO COPPER BAR",
+      "1 KILOGRAM COPPER",
+      "1000G FINE COPPER"
+    ],
+    "secondary_keywords": [
+      "999 FINE COPPER",
+      "FEINKUPFER",
+      "CU 999",
+      "ELEMENT CU"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "weight_class": "1_KG"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "COPPER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "KG",
+    "fine_troy_oz": "32.118600",
+    "gross_weight_grams": "1000.0000",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "99.9% Fine Copper"
+  },
+  {
+    "ref_key": "bullion_1lb_copper_bar",
+    "item_kind": "BAR",
+    "title": "1 lb .999 Fine Copper Bar",
+    "country": "",
+    "series": "1 Pound Copper Bullion",
+    "denomination": "1 lb",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [""],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1 LB COPPER BAR",
+      "1 POUND COPPER BAR",
+      "ONE POUND FINE COPPER"
+    ],
+    "secondary_keywords": [
+      "999 FINE COPPER",
+      "16 OZ AVDP",
+      "454G"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "weight_class": "1_LB"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "COPPER",
+    "purity": "0.999000",
+    "weight_value": "16.000000",
+    "weight_unit": "OZ_AVDP",
+    "fine_troy_oz": "14.568757",
+    "gross_weight_grams": "453.5924",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "99.9% Fine Copper"
+  },
+  {
+    "ref_key": "bullion_1oz_avdp_copper_round",
+    "item_kind": "ROUND",
+    "title": "1 oz AVDP .999 Fine Copper Round",
+    "country": "",
+    "series": "1 oz Copper Bullion",
+    "denomination": "1 avdp oz",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "",
+    "valid_mint_marks": [""],
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {},
+    "keywords": [
+      "1 AVDP OZ COPPER ROUND",
+      "1 OZ AVDP COPPER",
+      "1 AVDPO COPPER"
+    ],
+    "secondary_keywords": [
+      "999 FINE COPPER",
+      "AVOIRDUPOIS",
+      "COPPER ROUND"
+    ],
+    "extra_specs": {
+      "bullion": true,
+      "weight_class": "1_OZ_AVDP"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED",
+    "metal_type": "COPPER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_AVDP",
+    "fine_troy_oz": "0.910547",
+    "gross_weight_grams": "28.3495",
+    "diameter_mm": "39.00",
+    "thickness_mm": "3.00",
+    "edge_type": "Reeded",
+    "composition": "99.9% Fine Copper"
   }
 ]

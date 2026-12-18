@@ -30,12 +30,26 @@ FRACTIONAL_METAL_CATALOG: dict[str, dict[str, Any]] = {
         "purity": Decimal("0.999900"),
         "label": "1/500 ozt",
     },
+    "1/400_OZ_T": {
+        "weight_value": Decimal("0.002500"),
+        "weight_unit": "OZ_T",
+        "diameter_mm": Decimal("9.0"),
+        "purity": Decimal("0.999900"),
+        "label": "1/400 ozt",
+    },
     "1/250_OZ_T": {
         "weight_value": Decimal("0.004000"),
         "weight_unit": "OZ_T",
         "diameter_mm": Decimal("10.0"),
         "purity": Decimal("0.999900"),
         "label": "1/250 ozt",
+    },
+    "1/200_OZ_T": {
+        "weight_value": Decimal("0.005000"),
+        "weight_unit": "OZ_T",
+        "diameter_mm": Decimal("11.0"),
+        "purity": Decimal("0.999900"),
+        "label": "1/200 ozt",
     },
     "1/100_OZ_T": {
         "weight_value": Decimal("0.010000"),
@@ -51,6 +65,13 @@ FRACTIONAL_METAL_CATALOG: dict[str, dict[str, Any]] = {
         "purity": Decimal("0.999000"),
         "label": "1/50 ozt",
     },
+    "1/25_OZ_T": {
+        "weight_value": Decimal("0.040000"),
+        "weight_unit": "OZ_T",
+        "diameter_mm": Decimal("15.0"),
+        "purity": Decimal("0.999000"),
+        "label": "1/25 ozt",
+    },
     "1/20_OZ_T": {
         "weight_value": Decimal("0.050000"),
         "weight_unit": "OZ_T",
@@ -65,12 +86,33 @@ FRACTIONAL_METAL_CATALOG: dict[str, dict[str, Any]] = {
         "purity": Decimal("0.999000"),
         "label": "1/10 ozt",
     },
+    "1/4_OZ_T": {
+        "weight_value": Decimal("0.250000"),
+        "weight_unit": "OZ_T",
+        "diameter_mm": Decimal("22.0"),
+        "purity": Decimal("0.999000"),
+        "label": "1/4 ozt",
+    },
+    "1/2_OZ_T": {
+        "weight_value": Decimal("0.500000"),
+        "weight_unit": "OZ_T",
+        "diameter_mm": Decimal("27.0"),
+        "purity": Decimal("0.999000"),
+        "label": "1/2 ozt",
+    },
     "1/10_G": {
         "weight_value": Decimal("0.100000"),
         "weight_unit": "G",
         "diameter_mm": Decimal("8.0"),
         "purity": Decimal("0.999000"),
         "label": "1/10 g",
+    },
+    "0.25_G": {
+        "weight_value": Decimal("0.250000"),
+        "weight_unit": "G",
+        "diameter_mm": Decimal("9.5"),
+        "purity": Decimal("0.999000"),
+        "label": "0.25 g",
     },
     "0.5_G": {
         "weight_value": Decimal("0.500000"),
@@ -86,24 +128,56 @@ FRACTIONAL_METAL_CATALOG: dict[str, dict[str, Any]] = {
         "purity": Decimal("0.999000"),
         "label": "1 g",
     },
+    "2.5_G": {
+        "weight_value": Decimal("2.500000"),
+        "weight_unit": "G",
+        "diameter_mm": Decimal("16.0"),
+        "purity": Decimal("0.999900"),
+        "label": "2.5 g",
+    },
+    "5_G": {
+        "weight_value": Decimal("5.000000"),
+        "weight_unit": "G",
+        "diameter_mm": Decimal("19.0"),
+        "purity": Decimal("0.999900"),
+        "label": "5 g",
+    },
+    "10_G": {
+        "weight_value": Decimal("10.000000"),
+        "weight_unit": "G",
+        "diameter_mm": Decimal("22.0"),
+        "purity": Decimal("0.999900"),
+        "label": "10 g",
+    },
 }
 
 # Order matters: more specific / larger-denominator fractions first so 1/2000 beats 1/200, etc.
 _FRACTION_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
-    (re.compile(r"\b1\s*/\s*2[,.]?000\s*(?:ozt|oz\.?t|troy\s*oz|oz\.?|ounce)?\b", re.I), "1/2000_OZ_T"),
-    (re.compile(r"\b1\s*/\s*1[,.]?000\s*(?:ozt|oz\.?t|troy\s*oz|oz\.?|ounce)?\b", re.I), "1/1000_OZ_T"),
-    (re.compile(r"\b1\s*/\s*500\s*(?:ozt|oz\.?t|troy\s*oz|oz\.?|ounce)?\b", re.I), "1/500_OZ_T"),
-    (re.compile(r"\b1\s*/\s*250\s*(?:ozt|oz\.?t|troy\s*oz|oz\.?|ounce)?\b", re.I), "1/250_OZ_T"),
-    (re.compile(r"\b1\s*/\s*100\s*(?:ozt|oz\.?t|troy\s*oz|oz\.?|ounce)\b", re.I), "1/100_OZ_T"),
-    (re.compile(r"\b1\s*/\s*50\s*(?:ozt|oz\.?t|troy\s*oz|oz\.?|ounce)\b", re.I), "1/50_OZ_T"),
-    (re.compile(r"\b1\s*/\s*20\s*(?:ozt|oz\.?t|troy\s*oz|oz\.?|ounce)\b", re.I), "1/20_OZ_T"),
-    (re.compile(r"\b1\s*/\s*10\s*(?:ozt|oz\.?t|troy\s*oz|oz\.?|ounce)\b", re.I), "1/10_OZ_T"),
-    (re.compile(r"\b1\s*/\s*10\s*(?:g|gram|grams)\b", re.I), "1/10_G"),
-    (re.compile(r"\b0\.5\s*(?:g|gram|grams)\b", re.I), "0.5_G"),
-    (re.compile(r"\b(?:^|\s)1\s*(?:g|gram|grams)\b", re.I), "1_G"),
-    (re.compile(r"\b0\.002\s*(?:ozt|oz\.?t|troy\s*oz|oz)\b", re.I), "1/500_OZ_T"),
-    (re.compile(r"\b0\.001\s*(?:ozt|oz\.?t|troy\s*oz|oz)\b", re.I), "1/1000_OZ_T"),
-    (re.compile(r"\b0\.0005\s*(?:ozt|oz\.?t|troy\s*oz|oz)\b", re.I), "1/2000_OZ_T"),
+    (re.compile(r"(?<![/\d.])1\s*/\s*2[,.]?000\s*(?:th)?\s*(?:ozt|oz\.?t|troy\s*oz|oz\.?|ounce)?\b", re.I), "1/2000_OZ_T"),
+    (re.compile(r"(?<![/\d.])1\s*/\s*1[,.]?000\s*(?:th)?\s*(?:ozt|oz\.?t|troy\s*oz|oz\.?|ounce)?\b", re.I), "1/1000_OZ_T"),
+    (re.compile(r"(?<![/\d.])1\s*/\s*500\s*(?:th)?\s*(?:ozt|oz\.?t|troy\s*oz|oz\.?|ounce)?\b", re.I), "1/500_OZ_T"),
+    (re.compile(r"(?<![/\d.])1\s*/\s*400\s*(?:th)?\s*(?:ozt|oz\.?t|troy\s*oz|oz\.?|ounce)?\b", re.I), "1/400_OZ_T"),
+    (re.compile(r"(?<![/\d.])1\s*/\s*250\s*(?:th)?\s*(?:ozt|oz\.?t|troy\s*oz|oz\.?|ounce)?\b", re.I), "1/250_OZ_T"),
+    (re.compile(r"(?<![/\d.])1\s*/\s*200\s*(?:th)?\s*(?:ozt|oz\.?t|troy\s*oz|oz\.?|ounce)?\b", re.I), "1/200_OZ_T"),
+    (re.compile(r"(?<![/\d.])1\s*/\s*100\s*(?:th)?\s*(?:ozt|oz\.?t|troy\s*oz|oz\.?|ounce)\b", re.I), "1/100_OZ_T"),
+    (re.compile(r"(?<![/\d.])1\s*/\s*50\s*(?:th)?\s*(?:ozt|oz\.?t|troy\s*oz|oz\.?|ounce)\b", re.I), "1/50_OZ_T"),
+    (re.compile(r"(?<![/\d.])1\s*/\s*25\s*(?:th)?\s*(?:ozt|oz\.?t|troy\s*oz|oz\.?|ounce)\b", re.I), "1/25_OZ_T"),
+    (re.compile(r"(?<![/\d.])1\s*/\s*20\s*(?:th)?\s*(?:ozt|oz\.?t|troy\s*oz|oz\.?|ounce)\b", re.I), "1/20_OZ_T"),
+    (re.compile(r"(?<![/\d.])1\s*/\s*10\s*(?:th)?\s*(?:ozt|oz\.?t|troy\s*oz|oz\.?|ounce)\b", re.I), "1/10_OZ_T"),
+    (re.compile(r"(?<![/\d.])1\s*/\s*4\s*(?:th)?\s*(?:ozt|oz\.?t|troy\s*oz|oz\.?|ounce)\b", re.I), "1/4_OZ_T"),
+    (re.compile(r"(?<![/\d.])1\s*/\s*2\s*(?:ozt|oz\.?t|troy\s*oz|oz\.?|ounce)\b", re.I), "1/2_OZ_T"),
+    (re.compile(r"(?<![/\d.])1\s*/\s*10\s*(?:g|gram|grams)\b", re.I), "1/10_G"),
+    (re.compile(r"(?<![/\d.])0\.25\s*(?:g|gram|grams)\b", re.I), "0.25_G"),
+    (re.compile(r"(?<![/\d.])0\.5\s*(?:g|gram|grams)\b", re.I), "0.5_G"),
+    (re.compile(r"(?<![/\d.])2\.5\s*(?:g|gram|grams)\b", re.I), "2.5_G"),
+    (re.compile(r"(?<![/\d.])10\s*(?:g|gram|grams)\b", re.I), "10_G"),
+    (re.compile(r"(?<![/\d.])5\s*(?:g|gram|grams)\b", re.I), "5_G"),
+    (re.compile(r"(?<![/\d.])1\s*(?:g|gram|grams)\b", re.I), "1_G"),
+    (re.compile(r"(?<![/\d.])0\.005\s*(?:ozt|oz\.?t|troy\s*oz|oz)\b", re.I), "1/200_OZ_T"),
+    (re.compile(r"(?<![/\d.])0\.0025\s*(?:ozt|oz\.?t|troy\s*oz|oz)\b", re.I), "1/400_OZ_T"),
+    (re.compile(r"(?<![/\d.])0\.002\s*(?:ozt|oz\.?t|troy\s*oz|oz)\b", re.I), "1/500_OZ_T"),
+    (re.compile(r"(?<![/\d.])0\.001\s*(?:ozt|oz\.?t|troy\s*oz|oz)\b", re.I), "1/1000_OZ_T"),
+    (re.compile(r"(?<![/\d.])0\.0005\s*(?:ozt|oz\.?t|troy\s*oz|oz)\b", re.I), "1/2000_OZ_T"),
 )
 
 _MICRO_CONTEXT_RE = re.compile(
@@ -234,25 +308,28 @@ def normalize_fractional_metal_candidate(candidate: dict[str, Any]) -> dict[str,
     if not spec:
         return candidate
 
-    # Only overwrite weight when missing/zero or clearly wrong for this stamped fraction.
+    # Only overwrite weight when missing/zero or differs from this stamped fraction (> 2%).
     stamped_weight = Decimal(str(spec["weight_value"]))
     stamped_unit = str(spec["weight_unit"])
     should_set_weight = existing_weight <= Decimal("0")
-    if not should_set_weight and stamped_unit == str(candidate.get("weight_unit") or "OZ_T"):
-        # Replace wildly wrong gram guesses (e.g. 0.0001 g) for stamped troy fractions.
+    cur_unit = str(candidate.get("weight_unit") or "OZ_T").upper()
+    if not should_set_weight and stamped_unit == cur_unit:
         ratio = (existing_weight / stamped_weight) if stamped_weight > 0 else Decimal("0")
-        if ratio < Decimal("0.25") or ratio > Decimal("4"):
+        if abs(ratio - Decimal("1")) > Decimal("0.02"):
             should_set_weight = True
     elif not should_set_weight:
-        # Unit mismatch with near-zero stored weight in grams vs troy fraction.
-        should_set_weight = existing_weight < Decimal("0.01") and stamped_unit == "OZ_T"
+        # Unit mismatch with stored weight vs stamped fraction
+        should_set_weight = True
 
     if should_set_weight:
         candidate["weight_value"] = float(stamped_weight)
         candidate["weight_unit"] = stamped_unit
 
+    from apps.catalog.weight_and_metal import parse_stamped_metal
+
+    inferred_metal = parse_stamped_metal(_combined_text(title, notes, series, denomination))
     if metal in {"", "NONE"}:
-        candidate["metal_type"] = "GOLD" if "gold" in _combined_text(title, notes).lower() else "GOLD"
+        candidate["metal_type"] = inferred_metal or "GOLD"
 
     try:
         purity = Decimal(str(candidate.get("purity") or 0))
@@ -296,9 +373,21 @@ def apply_fractional_specs_to_item(item: Any, text_parts: list[str] | None = Non
     if is_goldback_context(*parts) or _is_circulating_us_coin_text(*parts):
         return False
 
+    from apps.catalog.weight_and_metal import parse_stamped_metal, parse_stamped_weight
+
     key = parse_fractional_metal_key(*parts)
-    if key is None and is_micro_fractional_context(*parts):
-        if re.search(r"\b(420|cannabis)\b", _combined_text(*parts), re.I):
+    combined_parts = _combined_text(*parts)
+    parsed_explicit = parse_stamped_weight(combined_parts)
+    metal_cur = str(getattr(item, "metal_type", "") or "").upper()
+    inferred_part_metal = parse_stamped_metal(combined_parts)
+    if (
+        key is None
+        and parsed_explicit is None
+        and is_micro_fractional_context(*parts)
+        and metal_cur in {"", "NONE", "GOLD"}
+        and (inferred_part_metal in {None, "GOLD"})
+    ):
+        if re.search(r"\b(420|cannabis)\b", combined_parts, re.I):
             key = "1/500_OZ_T"
     spec = get_fractional_spec(key)
     if not spec:
@@ -309,14 +398,13 @@ def apply_fractional_specs_to_item(item: Any, text_parts: list[str] | None = Non
     weight = getattr(item, "weight_value", None) or Decimal("0")
     stamped_weight = Decimal(str(spec["weight_value"]))
     stamped_unit = str(spec["weight_unit"])
-    current_unit = str(getattr(item, "weight_unit", "") or "OZ_T")
+    current_unit = str(getattr(item, "weight_unit", "") or "OZ_T").upper()
     should_set_weight = weight <= Decimal("0")
     if not should_set_weight and prov.get("weight_value") != "USER":
         if current_unit == stamped_unit:
             ratio = (weight / stamped_weight) if stamped_weight > 0 else Decimal("0")
-            should_set_weight = ratio < Decimal("0.25") or ratio > Decimal("4")
-        elif stamped_unit == "OZ_T" and current_unit == "G" and weight < Decimal("0.01"):
-            # Common mis-ID: store 0.0001 g instead of 0.002 ozt
+            should_set_weight = abs(ratio - Decimal("1")) > Decimal("0.02")
+        else:
             should_set_weight = True
     if should_set_weight and prov.get("weight_value") != "USER":
         item.weight_value = stamped_weight
@@ -353,7 +441,7 @@ def apply_fractional_specs_to_item(item: Any, text_parts: list[str] | None = Non
 
     metal = str(getattr(item, "metal_type", "") or "")
     if metal in {"", "NONE"} and prov.get("metal_type") != "USER":
-        item.metal_type = "GOLD"
+        item.metal_type = inferred_part_metal or "GOLD"
         prov["metal_type"] = "FRACTIONAL_CATALOG"
         changed = True
 

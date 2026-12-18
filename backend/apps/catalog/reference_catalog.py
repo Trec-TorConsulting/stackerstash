@@ -5,6 +5,7 @@ import json
 import logging
 import re
 from dataclasses import dataclass
+from decimal import Decimal
 from typing import Any
 
 from django.core.cache import cache
@@ -18,7 +19,7 @@ from apps.catalog.reference_data.storage_fit import recommend_storage_fit
 
 logger = logging.getLogger(__name__)
 
-CATALOG_MATCHER_VERSION = 3
+CATALOG_MATCHER_VERSION = 4
 
 # Goldback fractional denominations -> fine troy ounces of 24K (.9999) gold
 GOLDBACK_DENOM_OZT: dict[str, str] = {
@@ -722,6 +723,7 @@ def _candidate_contradicts_ocr(
     year_end: int | None = None,
     valid_mint_marks: list[str] | None = None,
     weight_value: Any = None,
+    weight_unit: str = "OZ_T",
     extra_specs: dict[str, Any] | None = None,
     allow_unspecified_metal: bool = False,
 ) -> bool:
@@ -758,6 +760,13 @@ def _candidate_contradicts_ocr(
     )
     has_plat_ocr = bool(re.search(r"\bPLATINUM\b", upper))
     has_pall_ocr = bool(re.search(r"\bPALLADIUM\b", upper))
+    has_copper_ocr = bool(
+        re.search(
+            r"\b(?:FINE\s+COPPER|PURE\s+COPPER|\.9999?\s*(?:FINE\s+)?COPPER|999\s*(?:FINE\s+)?COPPER|"
+            r"COPPER\s+(?:BAR|INGOT|ROUND|BULLION)|CU\s*\.?999|999\s*CU|FEINKUPFER|KUPFER)\b",
+            upper,
+        )
+    )
     if not metal_unspecified:
         if has_silver_ocr and cand_metal != "SILVER":
             return True
@@ -766,6 +775,8 @@ def _candidate_contradicts_ocr(
         if has_plat_ocr and cand_metal != "PLATINUM":
             return True
         if has_pall_ocr and cand_metal != "PALLADIUM":
+            return True
+        if has_copper_ocr and cand_metal != "COPPER":
             return True
 
     # 3. Denomination family contradiction
@@ -789,15 +800,29 @@ def _candidate_contradicts_ocr(
             return True
 
     # 6. Fractional / bullion weight contradiction
+    from apps.catalog.weight_and_metal import parse_stamped_weight, weight_to_grams, weights_contradict
+
     title_u = str(title or "").upper()
     series_u = str(series or "").upper()
     extra_u = json.dumps(extra_specs or {}, default=str).upper()
     cand_blob = f"{title_u} {series_u} {extra_u}"
+    ocr_pw = parse_stamped_weight(upper, metal_hint=cand_metal if cand_metal != "NONE" else "")
+    cand_grams = weight_to_grams(weight_value, weight_unit)
+    if ocr_pw is not None and cand_grams is not None:
+        # Allow circulating 90%/alloy coin mismatch only if non-bullion coin context
+        if weights_contradict(ocr_pw.grams, cand_grams, tolerance=Decimal("0.12")):
+            return True
+
     frac_map = {
         "1/10": ("1/10", "0.10", "1_10", "$5", "5 DOLLARS"),
         "1/4": ("1/4", "0.25", "1_4", "$10", "10 DOLLARS"),
         "1/2": ("1/2", "0.50", "1_2", "$25", "25 DOLLARS"),
         "1/20": ("1/20", "0.05", "1_20"),
+        "1/200": ("1/200", "0.005", "1_200"),
+        "1/250": ("1/250", "0.004", "1_250"),
+        "1/500": ("1/500", "0.002", "1_500"),
+        "1/1000": ("1/1000", "0.001", "1_1000"),
+        "1/2000": ("1/2000", "0.0005", "1_2000"),
     }
     for frac_tok, acceptable in frac_map.items():
         if frac_tok in title_u or f'"{frac_tok.replace("/", "_")}' in extra_u:
@@ -809,8 +834,9 @@ def _candidate_contradicts_ocr(
             wt = float(weight_value or 0)
         except (TypeError, ValueError):
             wt = 0.0
-        if ("1 OZ" in title_u or abs(wt - 1.0) < 1e-4) and re.search(
-            r"\b(?:1/10|1/4|1/2|1/20|1/100|1/500|1/1000|1/2000|2\s*OZ|5\s*OZ|10\s*OZ|100\s*OZ)\b",
+        if ("1 OZ" in title_u or (abs(wt - 1.0) < 1e-4 and str(weight_unit or "").upper() in {"OZ_T", "OZT"})) and re.search(
+            r"\b(?:1/10|1/4|1/2|1/8|1/5|1/20|1/25|1/50|1/100|1/200|1/250|1/400|1/500|1/1000|1/2000|"
+            r"2\s*OZ|5\s*OZ|10\s*OZ|100\s*OZ|\d+\s*KG|\d+\s*KILO(?:GRAM)?|1000\s*G|500\s*G|250\s*G|100\s*G|1\s*LB)\b",
             upper,
         ):
             return True
@@ -1045,6 +1071,7 @@ def _match_from_database(
                     year_end=num.year_end,
                     valid_mint_marks=list(num.valid_mint_marks or []),
                     weight_value=num.weight_value,
+                    weight_unit=num.weight_unit or "OZ_T",
                     extra_specs=num.extra_specs or {},
                 ):
                     continue
@@ -1236,6 +1263,7 @@ def match_static_reference(
             denomination=item.denomination,
             metal_type=item.metal_type,
             weight_value=item.weight_value,
+            weight_unit=item.weight_unit,
         ):
             continue
         score = primary_hits * 3 + secondary_hits
