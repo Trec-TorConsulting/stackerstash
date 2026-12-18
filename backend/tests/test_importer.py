@@ -314,6 +314,7 @@ def test_importer_helpers_photo_limits_redirects_and_appraisals(user_a, monkeypa
         ("CAC Approved", "CACG"),
         ("ANACS Soapbox", "ANACS"),
         ("ICG Holder", "ICG"),
+        ("SEGS Holder", "SEGS"),
         ("PSA 10", "PSA"),
         ("Beckett", "BGS"),
         ("CGC 9.8", "CGC"),

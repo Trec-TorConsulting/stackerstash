@@ -22,7 +22,7 @@ GRADING_SERVICE_TIERS: dict[str, frozenset[str]] = {
         }
     ),
     "TIER_2": frozenset({"ANACS", "ICG"}),
-    "TIER_3": frozenset({"OTHER"}),
+    "TIER_3": frozenset({"SEGS", "OTHER"}),
 }
 
 THIRD_TIER_SLAB_BRANDS: dict[str, dict[str, Any]] = {
@@ -85,7 +85,7 @@ def classify_grading_tier(grading_service: str | None, text: str = "") -> str:
         return "TIER_1"
     if srv in GRADING_SERVICE_TIERS["TIER_2"]:
         return "TIER_2"
-    if srv == "OTHER":
+    if srv in GRADING_SERVICE_TIERS["TIER_3"]:
         return "TIER_3"
     return "RAW"
 

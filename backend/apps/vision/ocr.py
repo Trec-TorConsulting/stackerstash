@@ -180,6 +180,8 @@ def parse_ocr_numismatic_hints(
         grading_service = "ANACS"
     elif "ICG" in upper:
         grading_service = "ICG"
+    elif re.search(r"\bSEGS\b", upper) or "SOVEREIGN ENTITIES" in upper:
+        grading_service = "SEGS"
     elif re.search(r"\bPSA\b", upper):
         grading_service = "PSA"
     elif re.search(r"\b(?:BGS|BECKETT)\b", upper):
@@ -547,6 +549,7 @@ def parse_ocr_numismatic_hints(
         or grade
         or re.search(r"\b\d{7,10}-\d{3}\b|\b\d{14,22}\b", upper)
         or any(tok in upper for tok in ("NUMISMATIC GUARANTY", "CAC", "NGC", "PCGS", "ANACS", "ICG", "PMG"))
+        or bool(re.search(r"\bSEGS\b", upper))
     )
     has_usable_hints = bool(
         title or cert_number or serial_number or year or denomination or grading_service != "NONE" or metal_type != "NONE" or is_card

@@ -117,6 +117,15 @@ export const GRADING_SERVICES_CATALOG: GradingServiceSpec[] = [
     description: "Independent numismatic grading with anti-counterfeit holographic slab technology.",
   },
   {
+    id: "SEGS",
+    name: "Sovereign Entities Grading Service",
+    category: "Numismatic",
+    urlTemplate: "https://www.segsgrading.com/",
+    exampleCert: "12345678",
+    barcodeFormat: "Barcode with 8-digit certification lookup",
+    description: "Numismatic grading known for ultrasonically welded holders and die-variety, error, and token attributions.",
+  },
+  {
     id: "PSA",
     name: "Professional Sports Authenticator",
     category: "Cards",

@@ -22,8 +22,8 @@ from apps.accounts.models import (
 )
 from apps.valuation.services import refresh_item_melt_from_latest_spot
 
-from .image_variants import apply_variants
 from .image_processing import generate_image_thumbnail, process_item_image
+from .image_variants import apply_variants
 from .models import CollectionItem, Container, ItemPhoto
 
 logger = logging.getLogger(__name__)
@@ -347,6 +347,8 @@ def normalize_grading_service(raw: str | None) -> str:
         return CollectionItem.GradingService.ANACS
     if "icg" in low:
         return CollectionItem.GradingService.ICG
+    if "segs" in low or "sovereign entities" in low:
+        return CollectionItem.GradingService.SEGS
     if "psa" in low:
         return CollectionItem.GradingService.PSA
     if "bgs" in low or "beckett" in low:

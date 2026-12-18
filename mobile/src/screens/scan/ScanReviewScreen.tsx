@@ -46,6 +46,7 @@ const GRADING_SERVICES = [
   'ANACS',
   'CACG',
   'ICG',
+  'SEGS',
   'PMG',
   'PCGS_BANKNOTE',
   'PSA',

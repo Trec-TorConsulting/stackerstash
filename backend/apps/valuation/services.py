@@ -298,7 +298,7 @@ def _merge_enriched_specs(
 
 _HYPE_TOKENS = {"rare", "look", "l@@k", "wow", "nr", "estate", "unsearched", "must", "see"}
 _PRESERVE_ACRONYMS = {
-    "PCGS", "NGC", "PMG", "CACG", "ANACS", "ICG", "ASE", "AGE", "VAM",
+    "PCGS", "NGC", "PMG", "CACG", "ANACS", "ICG", "SEGS", "ASE", "AGE", "VAM",
     "EPQ", "PPQ", "DCAM", "UCAM", "DMPL", "PL", "BU", "UNC", "USD", "US", "USA",
 }
 
