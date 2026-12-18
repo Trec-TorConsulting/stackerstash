@@ -78,6 +78,9 @@ def test_photo_weight_inspector_and_recalibrate_completeness(respx_mock):
     cred = ProviderCredential(workspace=ws, provider=ProviderCredential.Provider.GEMINI)
     cred.set_secret("fake-gemini-key")
     cred.save()
+    pcgs_cred = ProviderCredential(workspace=ws, provider=ProviderCredential.Provider.PCGS)
+    pcgs_cred.set_secret("fake-pcgs-token")
+    pcgs_cred.save()
 
     SpotPriceSnapshot.objects.create(metal_type=CollectionItem.MetalType.SILVER, price_usd_per_troy_oz=Decimal("42.0000"))
     SpotPriceSnapshot.objects.create(metal_type=CollectionItem.MetalType.GOLD, price_usd_per_troy_oz=Decimal("3650.0000"))
