@@ -3188,6 +3188,7 @@ def _normalize_photo_spec_inspection(
 
     return {
         "ai_provider": provider,
+        "corrected_title": str(parsed.get("corrected_title") or "").strip()[:200],
         "category": cat,
         "metal_type": metal,
         "weight_value": wt_val,
@@ -3241,6 +3242,7 @@ def inspect_item_weight_and_specs_from_photos(
     prompt = (
         "Inspect the provided image(s) of this collectible/bullion item and return ONLY valid JSON with these exact keys:\n"
         "{\n"
+        '  "corrected_title": "",\n'
         '  "category": "COIN|PAPER|BAR|ROUND|CARD|SLAB|FLIPPER|OTHER",\n'
         '  "metal_type": "NONE|GOLD|SILVER|PLATINUM|PALLADIUM|COPPER",\n'
         '  "weight_value": 0.0,\n'
@@ -3271,6 +3273,11 @@ def inspect_item_weight_and_specs_from_photos(
         '  "valuation_drivers": []\n'
         "}\n\n"
         "Strict inspection rules:\n"
+        "- Populate corrected_title ONLY when the existing title clearly misidentifies the item visible in the photo "
+        "(e.g. a 25C Washington Quarter mislabeled as an American Silver Eagle, or wrong denomination/series/year contradicted by the slab/coin); "
+        'otherwise leave corrected_title as "".\n'
+        "- For alloyed coins (purity < 0.98, e.g. 90% silver US coins, 40% silver halves, 10% silver Mexico Pesos), ALWAYS report weight_value "
+        'as the coin\'s gross weight in grams with weight_unit "G" (e.g. 26.73 G for Morgan/Peace Dollar, 6.25 G for 1992-2018 Silver Proof Quarter, 16.0 G for 1957-67 Mexico Peso).\n'
         "- Read stamped inscriptions (1 OZ, 1/10 OZ, 1/500 OZ, 1/1000 OZ, 0.5g, 1g, 5g, 10g, 100g, 1 AVDP OZ, "
         ".999 FINE SILVER, .9999 GOLD, .999 COPPER, etc.) directly from the images.\n"
         "- Distinguish fineness stamps (999, 999.9, 999.5, .925, .900) from weights; NEVER report a fineness number as weight_value in grams.\n"
