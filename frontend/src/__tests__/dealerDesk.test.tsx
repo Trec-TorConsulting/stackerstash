@@ -43,7 +43,6 @@ const DEALER_PLAN: PlanSummary = {
   owned_vault_count: 1,
   active_item_count: 3,
   enforce_tiers: true,
-  dedicated_server: false,
   dealer_suite: true,
 };
 
@@ -177,11 +176,11 @@ describe("Dealer Desk plan gate and alerts", () => {
   it("falls back to an upgrade notice when the API replies 402 with a required tier", async () => {
     stubReads();
     vi.spyOn(dealerApi, "getSettings").mockRejectedValue(
-      new ApiError("Upgrade required", { status: 402, code: "PLAN_LIMIT_REACHED", required_tier: "DEDICATED" }),
+      new ApiError("Upgrade required", { status: 402, code: "PLAN_LIMIT_REACHED", required_tier: "DEALER_PRO" }),
     );
     renderPage(null);
     expect(await screen.findByText("Dealer Pro required")).toBeInTheDocument();
-    expect(screen.getByText(/part of the\s+DEDICATED plan/)).toBeInTheDocument();
+    expect(screen.getByText(/part of the\s+Dealer Pro plan/)).toBeInTheDocument();
   });
 
   it("defaults the required tier to Dealer Pro and ignores non-plan errors", async () => {

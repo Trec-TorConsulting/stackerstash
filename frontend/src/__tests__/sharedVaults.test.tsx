@@ -299,6 +299,7 @@ describe("Shared Vaults & RBAC UI", () => {
     const removeMemberSpy = vi.spyOn(api, "removeWorkspaceMember").mockResolvedValue(undefined);
 
     const ownerView = renderWithProviders(<SettingsPage currentUser={ALICE} />);
+    fireEvent.click(screen.getByRole("tab", { name: /Vaults & Sharing/i }));
     expect(await screen.findByText(/Vault Sharing & Members/i)).toBeInTheDocument();
 
     fireEvent.change(screen.getByLabelText("Invite member email"), {
@@ -349,6 +350,7 @@ describe("Shared Vaults & RBAC UI", () => {
       <SettingsPage currentUser={BOB_VIEWER} onWorkspacesChanged={onChanged} />
     );
 
+    fireEvent.click(screen.getByRole("tab", { name: /Vaults & Sharing/i }));
     expect(await screen.findByText("Shared Vault Access")).toBeInTheDocument();
     expect(screen.queryByText(/AI Vision & Search Grounding/i)).not.toBeInTheDocument();
     expect(screen.queryByLabelText(`Delete vault ${SHARED_VIEWER_WS.name}`)).not.toBeInTheDocument();

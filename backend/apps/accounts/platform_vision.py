@@ -17,13 +17,12 @@ from django.utils import timezone
 
 from apps.accounts.models import PlanTier, User, Workspace, get_user_entitlement_status
 
-# Launch contract: Free, Plus, Unlimited, Dealer Pro, Dedicated.
+# Launch contract: Free, Plus, Unlimited, Dealer Pro.
 PLATFORM_VISION_LIMITS: dict[str, int] = {
     PlanTier.FREE: 10,
     PlanTier.PLUS: 100,
     PlanTier.UNLIMITED: 500,
     PlanTier.DEALER_PRO: 2000,
-    PlanTier.DEDICATED: 5000,
 }
 
 _VISION_BYOK_PROVIDERS = (

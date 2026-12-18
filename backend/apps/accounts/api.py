@@ -85,7 +85,6 @@ ALLOWED_PENDING_CHECKOUT_TIERS = {
     "unlimited": "UNLIMITED",
     "dealer_pro": "DEALER_PRO",
     "dealer-pro": "DEALER_PRO",
-    "dedicated": "DEDICATED",
 }
 
 
@@ -165,7 +164,6 @@ class PlanSummaryOut(Schema):
     owned_vault_count: int = 0
     active_item_count: int = 0
     enforce_tiers: bool = True
-    dedicated_server: bool = False
     dealer_suite: bool = False
     billing_interval: str = "monthly"
 
@@ -472,7 +470,6 @@ def _serialize_user(user: User, workspace=None) -> UserOut:
             owned_vault_count=ent["owned_vault_count"],
             active_item_count=ent["active_item_count"],
             enforce_tiers=ent["enforce_tiers"],
-            dedicated_server=bool(ent["plan"]["dedicated_server"]),
             dealer_suite=bool(ent["plan"].get("dealer_suite")) or not ent["enforce_tiers"],
             billing_interval=ent["billing_interval"],
         ),
@@ -1051,7 +1048,6 @@ def _schedule_media_cleanup(media_cleanup: list[tuple[Any, str]]) -> None:
 @transaction.atomic
 def delete_me(request, payload: DeleteAccountIn):
     from apps.accounts.billing_api import cancel_stripe_subscription_for_user
-    from apps.accounts.models import DedicatedServerInstance
     from apps.catalog.models import ItemPhoto
 
     user = User.objects.select_for_update().get(pk=request.user.pk)
@@ -1068,9 +1064,6 @@ def delete_me(request, payload: DeleteAccountIn):
         raise HttpError(400, "Password or step-up reauthentication token is required.")
 
     cancel_stripe_subscription_for_user(user)
-    DedicatedServerInstance.objects.filter(user=user).update(
-        status=DedicatedServerInstance.Status.SUSPENDED
-    )
 
     owned_workspaces = list(Workspace.objects.filter(owner=user))
     media_cleanup: list[tuple[Any, str]] = []

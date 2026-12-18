@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { AlertTriangle, CreditCard, ExternalLink, Info, RefreshCw, Server } from "lucide-react";
+import { AlertTriangle, CreditCard, Info, RefreshCw } from "lucide-react";
 import { useState } from "react";
 import { useToast } from "../ToastProvider";
 import { api, type BillingIntervalCode, type BillingStatus, type PlanInfo } from "../../lib/api";
@@ -33,14 +33,12 @@ export function BillingPlansSection({
 }: BillingPlansSectionProps) {
   const toast = useToast();
   const qc = useQueryClient();
-  const [requestedSubdomain, setRequestedSubdomain] = useState("");
   const [billingInterval, setBillingInterval] = useState<BillingIntervalCode>("monthly");
 
   const checkoutMut = useMutation({
     mutationFn: (payload: {
-      tier: "PLUS" | "UNLIMITED" | "DEALER_PRO" | "DEDICATED";
+      tier: "PLUS" | "UNLIMITED" | "DEALER_PRO";
       billing_interval?: BillingIntervalCode;
-      requested_subdomain?: string;
     }) => api.createCheckoutSession(payload),
     onSuccess: (session) => {
       const safeUrl = sanitizeExternalUrl(session?.url, [
@@ -280,46 +278,6 @@ export function BillingPlansSection({
         </div>
       </div>
 
-      {billingStatus.dedicated_instance && (
-        <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 space-y-2 text-xs">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2 font-semibold text-emerald-300">
-              <Server className="h-4 w-4" />
-              Dedicated Server Provisioning:{" "}
-              <span>{billingStatus.dedicated_instance.status}</span>
-            </div>
-            {billingStatus.dedicated_instance.status === "ACTIVE" &&
-              (() => {
-                const safeDedicatedUrl = sanitizeExternalUrl(
-                  billingStatus.dedicated_instance.dedicated_url,
-                );
-                return safeDedicatedUrl ? (
-                  <a
-                    href={safeDedicatedUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-emerald-500 text-slate-950 font-semibold hover:bg-emerald-400"
-                  >
-                    Open Dedicated Server
-                    <ExternalLink className="h-3 w-3" />
-                  </a>
-                ) : null;
-              })()}
-          </div>
-          {billingStatus.dedicated_instance.requested_subdomain && (
-            <div className="text-slate-300">
-              Requested Subdomain:{" "}
-              <span className="font-mono text-slate-100">
-                {billingStatus.dedicated_instance.requested_subdomain}
-              </span>
-            </div>
-          )}
-          {billingStatus.dedicated_instance.admin_notes && (
-            <div className="text-slate-400">{billingStatus.dedicated_instance.admin_notes}</div>
-          )}
-        </div>
-      )}
-
       {plans.some((p) => p.tier !== "FREE" && p.tier !== billingStatus.tier) && (
         <div className="space-y-2.5 pt-2 border-t border-slate-800/80">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -351,21 +309,13 @@ export function BillingPlansSection({
                 </button>
               ))}
             </div>
-            <input
-              type="text"
-              aria-label="Dedicated server subdomain preference"
-              value={requestedSubdomain}
-              onChange={(e) => setRequestedSubdomain(e.target.value)}
-              placeholder="Optional subdomain for Dedicated ($99.99)"
-              className="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 text-xs text-slate-200 w-64"
-            />
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
             {plans
               .filter((p) => p.tier !== "FREE")
               .map((p) => {
                 const isCurrent = p.tier === billingStatus.tier;
-                const paidTier = p.tier as "PLUS" | "UNLIMITED" | "DEALER_PRO" | "DEDICATED";
+                const paidTier = p.tier as "PLUS" | "UNLIMITED" | "DEALER_PRO";
                 const annual = billingInterval === "annual" && Boolean(p.annual_price_display);
                 const checkoutEnabled = annual
                   ? Boolean(p.annual_checkout_enabled)
@@ -409,8 +359,6 @@ export function BillingPlansSection({
                           checkoutMut.mutate({
                             tier: paidTier,
                             billing_interval: annual ? "annual" : "monthly",
-                            requested_subdomain:
-                              paidTier === "DEDICATED" ? requestedSubdomain : "",
                           })
                         }
                         className="py-1.5 px-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold disabled:opacity-40"

@@ -330,7 +330,7 @@ describe("Valuation & Specs UI Components", () => {
     const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     render(
       <QueryClientProvider client={qc}>
-        <MemoryRouter>
+        <MemoryRouter initialEntries={["/settings?tab=credentials"]}>
           <SettingsPage
             currentUser={{
               id: "u1",

@@ -14,17 +14,13 @@ from .models import (
     PLAN_CATALOG,
     AccountSubscription,
     BillingInterval,
-    DedicatedServerInstance,
     PlanTier,
     StoreWebhookEvent,
     StripeWebhookEvent,
     User,
-    _resolve_effective_tier,
-    ensure_dedicated_instance,
     get_or_create_subscription,
     get_user_entitlement_status,
     record_audit_event,
-    validate_dedicated_subdomain,
 )
 
 logger = logging.getLogger(__name__)
@@ -111,21 +107,10 @@ class PlanOut(Schema):
     annual_price_display: str = ""
     max_vaults: int | None = None
     max_items: int | None = None
-    dedicated_server: bool = False
     dealer_suite: bool = False
     summary: str
     checkout_enabled: bool = False
     annual_checkout_enabled: bool = False
-
-
-class DedicatedInstanceOut(Schema):
-    id: UUID
-    status: str
-    requested_subdomain: str
-    dedicated_url: str
-    provisioned_at: datetime | None = None
-    created_at: datetime
-    updated_at: datetime
 
 
 class BillingStatusOut(Schema):
@@ -148,7 +133,6 @@ class BillingStatusOut(Schema):
     can_start_stripe_checkout: bool = True
     can_start_native_iap: bool = True
     manage_hint: str = ""
-    dedicated_instance: DedicatedInstanceOut | None = None
     platform_vision_configured: bool = False
     platform_vision_enforced: bool = False
     platform_vision_limit: int | None = None
@@ -160,7 +144,6 @@ class BillingStatusOut(Schema):
 class CheckoutIn(Schema):
     tier: str
     billing_interval: str = BillingInterval.MONTHLY
-    requested_subdomain: str = ""
 
 
 class CheckoutSessionOut(Schema):
@@ -176,13 +159,11 @@ _PRICE_SETTING_NAMES: dict[tuple[str, str], str] = {
     (PlanTier.PLUS, BillingInterval.MONTHLY): "STRIPE_PRICE_PLUS",
     (PlanTier.UNLIMITED, BillingInterval.MONTHLY): "STRIPE_PRICE_UNLIMITED",
     (PlanTier.DEALER_PRO, BillingInterval.MONTHLY): "STRIPE_PRICE_DEALER_PRO",
-    (PlanTier.DEDICATED, BillingInterval.MONTHLY): "STRIPE_PRICE_DEDICATED",
     (PlanTier.PLUS, BillingInterval.ANNUAL): "STRIPE_PRICE_PLUS_ANNUAL",
     (PlanTier.UNLIMITED, BillingInterval.ANNUAL): "STRIPE_PRICE_UNLIMITED_ANNUAL",
     (PlanTier.DEALER_PRO, BillingInterval.ANNUAL): "STRIPE_PRICE_DEALER_PRO_ANNUAL",
-    (PlanTier.DEDICATED, BillingInterval.ANNUAL): "STRIPE_PRICE_DEDICATED_ANNUAL",
 }
-PAID_TIERS = (PlanTier.PLUS, PlanTier.UNLIMITED, PlanTier.DEALER_PRO, PlanTier.DEDICATED)
+PAID_TIERS = (PlanTier.PLUS, PlanTier.UNLIMITED, PlanTier.DEALER_PRO)
 
 
 def _price_id_for_tier(tier: str, interval: str = BillingInterval.MONTHLY) -> str:
@@ -210,22 +191,6 @@ def _tier_for_price_id(price_id: str) -> str | None:
 def _interval_for_price_id(price_id: str) -> str | None:
     match = _tier_interval_for_price_id(price_id)
     return match[1] if match else None
-
-
-def _serialize_dedicated_instance(
-    inst: DedicatedServerInstance | None,
-) -> DedicatedInstanceOut | None:
-    if inst is None:
-        return None
-    return DedicatedInstanceOut(
-        id=inst.id,
-        status=inst.status,
-        requested_subdomain=inst.requested_subdomain,
-        dedicated_url=inst.dedicated_url,
-        provisioned_at=inst.provisioned_at,
-        created_at=inst.created_at,
-        updated_at=inst.updated_at,
-    )
 
 
 def _is_paid_active(sub: AccountSubscription) -> bool:
@@ -343,10 +308,6 @@ def sync_subscription_from_stripe(sub: AccountSubscription) -> None:
                 else AccountSubscription.Source.DEFAULT
             )
             sub.cancel_at_period_end = bool(stripe_sub.get("cancel_at_period_end", False))
-            if mapped_tier != PlanTier.DEDICATED:
-                DedicatedServerInstance.objects.filter(user=sub.user).exclude(
-                    status=DedicatedServerInstance.Status.SUSPENDED
-                ).update(status=DedicatedServerInstance.Status.SUSPENDED)
             return
         except stripe.StripeError as exc:
             logger.warning("Live Stripe sync failed during override clear for %s: %s", sub.user_id, exc)
@@ -357,9 +318,6 @@ def sync_subscription_from_stripe(sub: AccountSubscription) -> None:
     sub.status = AccountSubscription.Status.ACTIVE
     sub.stripe_status = AccountSubscription.Status.ACTIVE
     sub.cancel_at_period_end = False
-    DedicatedServerInstance.objects.filter(user=sub.user).exclude(
-        status=DedicatedServerInstance.Status.SUSPENDED
-    ).update(status=DedicatedServerInstance.Status.SUSPENDED)
 
 
 @billing_router.get("/plans", response=list[PlanOut])
@@ -370,7 +328,6 @@ def list_plans(request):
         PlanTier.PLUS,
         PlanTier.UNLIMITED,
         PlanTier.DEALER_PRO,
-        PlanTier.DEDICATED,
     )
     out: list[PlanOut] = []
     for tier in ordered:
@@ -415,7 +372,6 @@ def billing_status(request):
         can_start_stripe_checkout=rail["can_start_stripe_checkout"],
         can_start_native_iap=rail["can_start_native_iap"],
         manage_hint=rail["manage_hint"],
-        dedicated_instance=_serialize_dedicated_instance(ent["dedicated_instance"]),
         platform_vision_configured=vision["platform_vision_configured"],
         platform_vision_enforced=vision["platform_vision_enforced"],
         platform_vision_limit=vision["platform_vision_limit"],
@@ -433,7 +389,7 @@ def create_checkout_session(request, payload: CheckoutIn):
     enforce_rate_limit(request, "billing_checkout", identifier=str(request.user.id))
     tier = (payload.tier or "").strip().upper()
     if tier not in PAID_TIERS:
-        raise HttpError(400, "Choose a paid plan tier: PLUS, UNLIMITED, DEALER_PRO, or DEDICATED.")
+        raise HttpError(400, "Choose a paid plan tier: PLUS, UNLIMITED, or DEALER_PRO.")
     interval = (payload.billing_interval or BillingInterval.MONTHLY).strip().lower()
     if interval not in BillingInterval.values:
         raise HttpError(400, "billing_interval must be 'monthly' or 'annual'.")
@@ -442,15 +398,6 @@ def create_checkout_session(request, payload: CheckoutIn):
     price_id = _price_id_for_tier(tier, interval)
     if not secret_key or not price_id:
         raise HttpError(503, "Stripe Checkout is not configured on this server.")
-
-    cleaned_subdomain = ""
-    if tier == PlanTier.DEDICATED and (payload.requested_subdomain or "").strip():
-        try:
-            cleaned_subdomain = validate_dedicated_subdomain(
-                payload.requested_subdomain, exclude_user_id=request.user.id
-            )
-        except ValueError as exc:
-            raise HttpError(400, str(exc)) from exc
 
     get_or_create_subscription(request.user)
     sub = AccountSubscription.objects.select_for_update().get(user=request.user)
@@ -501,7 +448,6 @@ def create_checkout_session(request, payload: CheckoutIn):
                     "user_id": str(request.user.id),
                     "tier": tier,
                     "billing_interval": interval,
-                    "requested_subdomain": cleaned_subdomain,
                 },
                 "subscription_data": {
                     "metadata": {
@@ -669,8 +615,6 @@ def stripe_webhook(request):
             sub.status = AccountSubscription.Status.ACTIVE
         sub.cancel_at_period_end = False
         sub.save()
-        if _resolve_effective_tier(sub) == PlanTier.DEDICATED:
-            ensure_dedicated_instance(user, str(meta.get("requested_subdomain") or ""))
 
     elif event_type == "checkout.session.async_payment_failed":
         sub.stripe_status = AccountSubscription.Status.PAST_DUE
@@ -717,13 +661,6 @@ def stripe_webhook(request):
         if isinstance(period_end_ts, (int, float)) and period_end_ts > 0:
             sub.current_period_end = datetime.fromtimestamp(float(period_end_ts), tz=UTC)
         sub.save()
-        eff = _resolve_effective_tier(sub)
-        if eff == PlanTier.DEDICATED:
-            ensure_dedicated_instance(user)
-        else:
-            DedicatedServerInstance.objects.filter(user=user).exclude(
-                status=DedicatedServerInstance.Status.SUSPENDED
-            ).update(status=DedicatedServerInstance.Status.SUSPENDED)
 
     elif event_type == "customer.subscription.deleted":
         deleted_id = str(obj.get("id") or "")
@@ -740,10 +677,6 @@ def stripe_webhook(request):
             sub.source = AccountSubscription.Source.STRIPE
             sub.status = AccountSubscription.Status.CANCELED
         sub.save()
-        if _resolve_effective_tier(sub) != PlanTier.DEDICATED:
-            DedicatedServerInstance.objects.filter(user=user).exclude(
-                status=DedicatedServerInstance.Status.SUSPENDED
-            ).update(status=DedicatedServerInstance.Status.SUSPENDED)
 
     elif event_type in {"invoice.payment_failed", "charge.dispute.created"}:
         sub.stripe_status = AccountSubscription.Status.PAST_DUE
@@ -769,7 +702,6 @@ _IAP_PRODUCT_TO_TIER: dict[str, str] = {
     "com.stackerstash.plus.monthly": PlanTier.PLUS,
     "com.stackerstash.unlimited.monthly": PlanTier.UNLIMITED,
     "com.stackerstash.dealer_pro.monthly": PlanTier.DEALER_PRO,
-    "com.stackerstash.dedicated.monthly": PlanTier.DEDICATED,
 }
 
 
@@ -1015,9 +947,6 @@ def _apply_iap_lifecycle(
         sub.status = AccountSubscription.Status.CANCELED
         sub.source = AccountSubscription.Source.DEFAULT
         sub.save()
-        DedicatedServerInstance.objects.filter(user=sub.user).exclude(
-            status=DedicatedServerInstance.Status.SUSPENDED
-        ).update(status=DedicatedServerInstance.Status.SUSPENDED)
 
 
 def _find_sub_by_iap_tx(*candidates: str) -> AccountSubscription | None:

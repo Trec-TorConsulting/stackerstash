@@ -448,7 +448,7 @@ def test_dealer_pro_dedicated_and_enforcement_off_pass_gate_and_viewer_blocked(
     api_client, user_a, viewer_user, settings
 ):
     user, ws, token = user_a
-    _tier(user, PlanTier.DEDICATED)
+    _tier(user, PlanTier.DEALER_PRO)
     assert _json(api_client, "get", "/api/v1/pos/settings/", token, ws.id).status_code == 200
     _tier(user, PlanTier.UNLIMITED)
     settings.BILLING_ENFORCE_TIERS = False

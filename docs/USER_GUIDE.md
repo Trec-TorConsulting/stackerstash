@@ -15,7 +15,7 @@ Welcome to **Stacker Stash** — your self-hosted or SaaS vault for tracking coi
 6. [Appraisals, Cert Verification & Insurance Reports](#6-appraisals-cert-verification--insurance-reports)
 7. [Multi-Vault Management, Shared Vaults & BYOK API Keys (Settings)](#7-multi-vault-management-shared-vaults--byok-api-keys-settings)
 8. [Operator Admin (`/super-admin/`) & Global Admin Portal (`/admin`)](#8-operator-admin-super-admin--global-admin-portal-admin)
-9. [Subscription Tiers, Billing & Dedicated Hosting](#9-subscription-tiers-billing--dedicated-hosting)
+9. [Subscription Tiers & Billing](#9-subscription-tiers--billing)
 10. [Stacker Stash Mobile App](#10-stacker-stash-mobile-app)
 
 ---
@@ -112,7 +112,7 @@ Stacker Stash includes an **Import / Migrate** wizard on the **Collection** page
 - **BYOK Inheritance & Per-Vault Overrides**: Configure Bring-Your-Own-Key API credentials encrypted at rest in **Settings**:
   - Keys saved on your **Default** vault are automatically inherited across secondary vaults (Vision AI, appraisals, deferred AI enrichment, and Ollama auto-sort).
   - Saving a key while a secondary vault is active creates a **Vault Override**; removing that override cleanly restores inheritance from your Default vault.
-- **Platform vision allowance (no BYOK required)**: When the vault has no vision BYOK key, identification and AI appraisal may use a server-held platform Gemini key. That path is metered per account owner per UTC month: **Free 10**, Plus 100, Unlimited 500, Dealer Pro 2000, Dedicated 5000. Local OCR, cert lookup, image/appraisal cache hits, and gate-skipped appraisals do not consume a unit. BYOK vision keys are unlimited and unmetered. Operators set `PLATFORM_GEMINI_API_KEY` on the server only — never paste the platform key into Settings.
+- **Platform vision allowance (no BYOK required)**: When the vault has no vision BYOK key, identification and AI appraisal may use a server-held platform Gemini key. That path is metered per account owner per UTC month: **Free 10**, Plus 100, Unlimited 500, Dealer Pro 2000. Local OCR, cert lookup, image/appraisal cache hits, and gate-skipped appraisals do not consume a unit. BYOK vision keys are unlimited and unmetered. Operators set `PLATFORM_GEMINI_API_KEY` on the server only — never paste the platform key into Settings.
 - **Supported BYOK providers (all 20)**, each encrypted at rest and shown only as a masked hint:
   - **Vision AI**: `GEMINI` (Gemini Vision, primary), `OPENAI_API_KEY` (OpenAI `gpt-4o-mini` vision & text, used after Gemini), `ANTHROPIC_API_KEY` (Anthropic Claude, used after OpenAI), `GROQ_API_KEY` (Groq free tier), `OPENROUTER_API_KEY` (OpenRouter free models), `OLLAMA_URL` + `OLLAMA_MODEL` (self-hosted Ollama vision fallback, e.g., `http://localhost:11434` — URLs are SSRF-validated).
   - **OpenAI & Claude setup**: create a key at [platform.openai.com/api-keys](https://platform.openai.com/api-keys) or [console.anthropic.com/settings/keys](https://console.anthropic.com/settings/keys), then paste it into the matching card under **Settings → API Keys (BYOK)**. If a provider is rate-limited (HTTP 429), Stacker Stash pauses that provider for two minutes and moves to the next one. Model names can be overridden with the `OPENAI_VISION_MODEL`, `OPENAI_TEXT_MODEL`, `ANTHROPIC_VISION_MODEL`, and `ANTHROPIC_TEXT_MODEL` environment variables (see `.env.example`).
@@ -128,7 +128,7 @@ Stacker Stash has two distinct admin surfaces:
 | Surface | URL | Who | Purpose |
 | :--- | :--- | :--- | :--- |
 | **Django Admin (operator)** | `/super-admin/` on the backend (`http://localhost:8000/super-admin/`) | Operator superusers | Raw database administration |
-| **Global Admin Portal (in-app)** | `/admin` in the web app (`http://localhost:8080/admin`) | Staff / superuser accounts (Global Admins) | Platform overview, users, and **Dedicated Servers** |
+| **Global Admin Portal (in-app)** | `/admin` in the web app (`http://localhost:8080/admin`) | Staff / superuser accounts (Global Admins) | Platform overview, users, and workspaces |
 
 There is no default admin password. To create an operator superuser for `/super-admin/`:
 ```bash
@@ -138,9 +138,9 @@ cd backend
 
 ---
 
-## 9. Subscription Tiers, Billing & Dedicated Hosting
+## 9. Subscription Tiers & Billing
 
-Stacker Stash offers five transparent access plans while keeping **CSV import/export, BYOK AI, and Shared Vaults** enabled on every tier:
+Stacker Stash offers four transparent access plans while keeping **CSV import/export, BYOK AI, and Shared Vaults** enabled on every tier:
 
 | Plan | Monthly Price | Owned Vaults | Active Items | Hosting |
 | :--- | :--- | :--- | :--- | :--- |
@@ -148,14 +148,12 @@ Stacker Stash offers five transparent access plans while keeping **CSV import/ex
 | **Plus** | `$9.99/mo` | `10` vaults | Unlimited | Shared cloud |
 | **Unlimited** | `$19.99/mo` | Unlimited | Unlimited | Shared cloud |
 | **Dealer Pro** | `$59.99/mo` or `$599/yr` | Unlimited | Unlimited | Dealer Desk: Buy Desk, consignments, memos, CRM, want lists |
-| **Dedicated Server** | `$99.99/mo` | Unlimited | Unlimited | Isolated dedicated server |
 
 - **How Vaults & Items Are Counted**:
   - **Owned Vaults**: Only vaults you own count against your vault cap; shared vaults you join as an `Editor` or `Viewer` do not consume your quota.
   - **Active Items**: Each non-`SOLD` catalog entry counts as `1` item regardless of quantity (for example, a tube of `20` Silver Eagles counts as `1` active entry). Marking items `SOLD` frees active quota, and downgrading never deletes existing vaults or items.
   - **Shared Vault Quotas**: Shared vaults evaluate active-item capacity against the **vault owner's** plan tier.
 - **Stripe Checkout & Billing Portal**: Open **Settings → Plan & Billing** to view live usage meters, upgrade via **Stripe Checkout**, or click **Manage Subscription** for invoices and cancellations.
-- **Dedicated Server Provisioning (`$99.99/mo`)**: Subscribing to **Dedicated Server** automatically creates a tracking request (`REQUESTED` → `PROVISIONING` → `ACTIVE`). Once provisioned by a Global Admin in **Admin → Dedicated Servers**, an **Open Dedicated Server** link appears in your **Plan & Billing** panel.
 - **Self-Hosted Instances (`BILLING_ENFORCE_TIERS`)**: Self-hosted operators can set `BILLING_ENFORCE_TIERS=false` in `.env` to bypass plan paywalls (displayed in Settings as **Self-Hosted Mode (Unmetered)**).
 
 ---

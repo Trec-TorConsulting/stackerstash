@@ -152,17 +152,31 @@ describe("SettingsPage tabs and retries", () => {
     expect(tabs.at(-1)).toHaveAttribute("aria-selected", "true");
   });
 
+  it("opens Billing & Plans when navigated with #billing hash", async () => {
+    mount("#billing");
+    expect(await screen.findByRole("tab", { name: /Billing & Plans/i })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    expect(await screen.findByText("Plan & Billing")).toBeInTheDocument();
+  });
+
   it("retries failed billing, vault and profile loads", async () => {
     const billingSpy = vi.spyOn(apiModule.api, "getBillingStatus").mockRejectedValue(new Error("billing down"));
     const vaultsSpy = vi.spyOn(apiModule.api, "getWorkspaces").mockRejectedValue(new Error("vaults down"));
     const meSpy = vi.spyOn(apiModule.api, "me").mockRejectedValue(new Error("profile down"));
     mount("", { currentUser: undefined });
-    expect(await screen.findByText("billing down")).toBeInTheDocument();
-    expect(await screen.findByText("vaults down")).toBeInTheDocument();
     expect(await screen.findByText("profile down")).toBeInTheDocument();
-    for (const btn of screen.getAllByRole("button", { name: "Retry" })) {
-      fireEvent.click(btn);
-    }
+    fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+
+    fireEvent.click(screen.getByRole("tab", { name: /Vaults & Sharing/i }));
+    expect(await screen.findByText("vaults down")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+
+    fireEvent.click(screen.getByRole("tab", { name: /Billing & Plans/i }));
+    expect(await screen.findByText("billing down")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+
     await waitFor(() => {
       expect(billingSpy.mock.calls.length).toBeGreaterThan(1);
       expect(vaultsSpy.mock.calls.length).toBeGreaterThan(1);

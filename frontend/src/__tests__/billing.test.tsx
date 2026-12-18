@@ -10,7 +10,6 @@ import {
   api,
   setActiveWorkspaceId,
   setAuthToken,
-  type AdminDedicatedInstanceRecord,
   type AdminOverview,
   type AdminUserRecord,
   type AuthUser,
@@ -61,7 +60,6 @@ const PLANS: PlanInfo[] = [
     price_display: "Free",
     max_vaults: 1,
     max_items: 100,
-    dedicated_server: false,
     summary: "1 Vault / 100 Items",
     checkout_enabled: false,
   },
@@ -75,7 +73,6 @@ const PLANS: PlanInfo[] = [
     price_display: "$9.99/mo",
     max_vaults: 10,
     max_items: null,
-    dedicated_server: false,
     summary: "10 Vaults / Unlimited Items",
     checkout_enabled: true,
   },
@@ -89,7 +86,6 @@ const PLANS: PlanInfo[] = [
     price_display: "$19.99/mo",
     max_vaults: null,
     max_items: null,
-    dedicated_server: false,
     summary: "Unlimited Vaults / Unlimited Items",
     checkout_enabled: true,
   },
@@ -103,20 +99,8 @@ const PLANS: PlanInfo[] = [
     price_display: "$59.99/mo",
     max_vaults: null,
     max_items: null,
-    dedicated_server: false,
     dealer_suite: true,
     summary: "Buy desk, consignments, memos, CRM",
-    checkout_enabled: true,
-  },
-  {
-    tier: "DEDICATED",
-    name: "Dedicated Server",
-    monthly_price_cents: 9999,
-    price_display: "$99.99/mo",
-    max_vaults: null,
-    max_items: null,
-    dedicated_server: true,
-    summary: "Dedicated Servers with Unlimited Vaults / Unlimited Items",
     checkout_enabled: true,
   },
 ];
@@ -137,15 +121,14 @@ function wrap(ui: React.ReactNode) {
 }
 
 describe("Tiered Access, Stripe Billing & Quota Prompts", () => {
-  it("renders all five SaaS tiers on MarketingPage while preserving Free heading", () => {
+  it("renders all four SaaS tiers on MarketingPage while preserving Free heading", () => {
     wrap(<MarketingPage />);
     expect(screen.getByText("Collector Vault (Free)")).toBeInTheDocument();
     expect(screen.getByText("$9.99")).toBeInTheDocument();
     expect(screen.getByText("$19.99")).toBeInTheDocument();
     expect(screen.getByText("$59.99")).toBeInTheDocument();
-    expect(screen.getByText("$99.99")).toBeInTheDocument();
     expect(screen.getByText("Dealer Pro")).toBeInTheDocument();
-    expect(screen.getByText("Dedicated Server")).toBeInTheDocument();
+    expect(screen.queryByText("Dedicated Server")).not.toBeInTheDocument();
   });
 
   it("switches MarketingPage pricing to annual prices with a Save 2 months toggle", () => {
@@ -153,17 +136,17 @@ describe("Tiered Access, Stripe Billing & Quota Prompts", () => {
     const group = screen.getByRole("group", { name: "Billing interval" });
     expect(group).toHaveTextContent("Save 2 months");
     fireEvent.click(screen.getByRole("button", { name: /^Annual/ }));
-    for (const price of ["$99", "$199", "$599", "$999"]) {
+    for (const price of ["$99", "$199", "$599"]) {
       expect(screen.getByText(price)).toBeInTheDocument();
     }
-    expect(screen.getAllByText("/yr")).toHaveLength(4);
+    expect(screen.getAllByText("/yr")).toHaveLength(3);
     expect(screen.getByText("$0")).toBeInTheDocument();
     expect(screen.queryByText("$59.99")).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Monthly" }));
     expect(screen.getByText("$59.99")).toBeInTheDocument();
   });
 
-  it("renders Plan & Billing usage meters, Checkout/Portal triggers, Self-Hosted mode, and Active Dedicated link in SettingsPage", async () => {
+  it("renders Plan & Billing usage meters, Checkout/Portal triggers, and Self-Hosted mode in SettingsPage", async () => {
     const freeStatus: BillingStatus = {
       tier: "FREE",
       plan_name: "Collector Vault (Free)",
@@ -179,7 +162,6 @@ describe("Tiered Access, Stripe Billing & Quota Prompts", () => {
       current_period_end: null,
       has_stripe_customer: true,
       checkout_configured: true,
-      dedicated_instance: null,
     };
 
     vi.spyOn(api, "getWorkspaceSettings").mockResolvedValue({
@@ -212,19 +194,16 @@ describe("Tiered Access, Stripe Billing & Quota Prompts", () => {
     });
 
     const first = wrap(<SettingsPage currentUser={USER} />);
+    fireEvent.click(await screen.findByRole("tab", { name: /Billing & Plans/i }));
     expect(await screen.findByText("Plan & Billing")).toBeInTheDocument();
     expect(screen.getByText("1 / 1")).toBeInTheDocument();
     expect(screen.getByText("42 / 100")).toBeInTheDocument();
 
-    fireEvent.change(screen.getByLabelText("Dedicated server subdomain preference"), {
-      target: { value: "bullion-hq" },
-    });
-    fireEvent.click(screen.getByRole("button", { name: /Upgrade to Dedicated Server/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Upgrade to Dealer Pro/i }));
     await waitFor(() => {
       expect(checkoutSpy).toHaveBeenCalledWith({
-        tier: "DEDICATED",
+        tier: "DEALER_PRO",
         billing_interval: "monthly",
-        requested_subdomain: "bullion-hq",
       });
       expect(assignMock).toHaveBeenCalledWith("https://checkout.stripe.com/pay/cs_123");
     });
@@ -235,32 +214,21 @@ describe("Tiered Access, Stripe Billing & Quota Prompts", () => {
     });
     first.unmount();
 
-    // Self-hosted unmetered + Active Dedicated URL
+    // Self-hosted unmetered
     vi.spyOn(api, "getBillingStatus").mockResolvedValue({
       ...freeStatus,
-      tier: "DEDICATED",
-      plan_name: "Dedicated Server",
-      price_display: "$99.99/mo",
+      tier: "DEALER_PRO",
+      plan_name: "Dealer Pro",
+      price_display: "$59.99/mo",
       source: "ADMIN_OVERRIDE",
       enforce_tiers: false,
       max_vaults: null,
       max_items: null,
-      dedicated_instance: {
-        id: "ded-1",
-        status: "ACTIVE",
-        requested_subdomain: "bullion-hq",
-        dedicated_url: "https://bullion-hq.stackerstash.com",
-        admin_notes: "Live on node-03",
-        provisioned_at: new Date().toISOString(),
-        created_at: new Date().toISOString(),
-        updated_at: new Date().toISOString(),
-      },
     });
     wrap(<SettingsPage currentUser={USER} />);
+    fireEvent.click(await screen.findByRole("tab", { name: /Billing & Plans/i }));
     expect(await screen.findByText("Self-Hosted Mode (Unmetered)")).toBeInTheDocument();
     expect(screen.getByText("Admin Override")).toBeInTheDocument();
-    const openLink = screen.getByRole("link", { name: /Open Dedicated Server/i });
-    expect(openLink.getAttribute("href")).toBe("https://bullion-hq.stackerstash.com");
   });
 
   it("displays Upgrade Plan prompts on HTTP 402 across VaultSwitcher, ScanAddPage, and ImportWizardModal", async () => {
@@ -330,7 +298,7 @@ describe("Tiered Access, Stripe Billing & Quota Prompts", () => {
     expect(screen.getByRole("link", { name: "Upgrade Plan" })).toBeInTheDocument();
   });
 
-  it("supports admin tier overrides and Dedicated Servers tab management in AdminPortalPage", async () => {
+  it("supports admin tier overrides in AdminPortalPage", async () => {
     const overview: AdminOverview = {
       total_users: 2,
       active_users: 2,
@@ -362,63 +330,25 @@ describe("Tiered Access, Stripe Billing & Quota Prompts", () => {
       owned_vault_count: 1,
       active_item_count: 10,
     };
-    const dedInst: AdminDedicatedInstanceRecord = {
-      id: "inst-1",
-      user_id: "u-2",
-      user_email: "vip@example.com",
-      user_display_name: "VIP Collector",
-      status: "REQUESTED",
-      requested_subdomain: "vip-node",
-      dedicated_url: "",
-      admin_notes: "",
-      provisioned_at: null,
-      created_at: new Date().toISOString(),
-      updated_at: new Date().toISOString(),
-    };
 
     vi.spyOn(api, "adminOverview").mockResolvedValue(overview);
     vi.spyOn(api, "adminUsers").mockResolvedValue([memberUser]);
     const subSpy = vi.spyOn(api, "adminUpdateUserSubscription").mockResolvedValue({
       ...memberUser,
-      tier: "DEDICATED",
+      tier: "DEALER_PRO",
     });
-    vi.spyOn(api, "adminListDedicatedInstances").mockResolvedValue([dedInst]);
-    const dedPatchSpy = vi
-      .spyOn(api, "adminUpdateDedicatedInstance")
-      .mockResolvedValue({
-        ...dedInst,
-        status: "ACTIVE",
-        dedicated_url: "https://vip.stackerstash.com",
-      });
 
     wrap(<AdminPortalPage currentUser={USER} />);
     expect(await screen.findByText("VIP Collector")).toBeInTheDocument();
     expect(screen.getByText("Override")).toBeInTheDocument();
 
     fireEvent.change(screen.getByLabelText("Plan tier for vip@example.com"), {
-      target: { value: "DEDICATED" },
+      target: { value: "DEALER_PRO" },
     });
     await waitFor(() => {
-      expect(subSpy).toHaveBeenCalledWith("u-2", { tier: "DEDICATED" });
+      expect(subSpy).toHaveBeenCalledWith("u-2", { tier: "DEALER_PRO" });
     });
-
-    fireEvent.click(screen.getByRole("tab", { name: /Dedicated Servers/i }));
-    expect(await screen.findByText(/Requested subdomain: vip-node/i)).toBeInTheDocument();
-
-    fireEvent.change(screen.getByLabelText("Status for vip@example.com"), {
-      target: { value: "ACTIVE" },
-    });
-    fireEvent.change(screen.getByLabelText("Dedicated URL for vip@example.com"), {
-      target: { value: "https://vip.stackerstash.com" },
-    });
-    fireEvent.click(screen.getByRole("button", { name: "Save Instance" }));
-    await waitFor(() => {
-      expect(dedPatchSpy).toHaveBeenCalledWith("inst-1", {
-        status: "ACTIVE",
-        dedicated_url: "https://vip.stackerstash.com",
-        admin_notes: "",
-      });
-    });
+    expect(screen.queryByRole("tab", { name: /Dedicated Servers/i })).not.toBeInTheDocument();
   });
 
   it("disables Stripe Checkout and shows manage hint when Apple IAP rail is locked", async () => {
@@ -441,7 +371,6 @@ describe("Tiered Access, Stripe Billing & Quota Prompts", () => {
       can_start_stripe_checkout: false,
       can_start_native_iap: true,
       manage_hint: "Manage in App Store Settings → Subscriptions.",
-      dedicated_instance: null,
     };
     vi.spyOn(api, "getWorkspaceSettings").mockResolvedValue({
       id: OWNER_WS.id,
@@ -462,6 +391,7 @@ describe("Tiered Access, Stripe Billing & Quota Prompts", () => {
     const checkoutSpy = vi.spyOn(api, "createCheckoutSession");
 
     wrap(<SettingsPage currentUser={USER} />);
+    fireEvent.click(await screen.findByRole("tab", { name: /Billing & Plans/i }));
     expect(await screen.findByTestId("billing-rail-lock")).toHaveTextContent(/APPLE IAP/i);
     expect(screen.getByTestId("billing-rail-lock")).toHaveTextContent(/Manage in App Store/i);
     const upgradeBtn = screen.getByRole("button", { name: /Upgrade to Unlimited/i });
@@ -487,7 +417,6 @@ describe("Tiered Access, Stripe Billing & Quota Prompts", () => {
       current_period_end: null,
       has_stripe_customer: true,
       checkout_configured: false,
-      dedicated_instance: null,
     };
     vi.spyOn(api, "getWorkspaceSettings").mockResolvedValue({
       id: OWNER_WS.id,
@@ -515,6 +444,7 @@ describe("Tiered Access, Stripe Billing & Quota Prompts", () => {
     });
 
     wrap(<SettingsPage currentUser={USER} />);
+    fireEvent.click(await screen.findByRole("tab", { name: /Billing & Plans/i }));
     expect(await screen.findByText(/Unlimited \(\$19.99\/mo\) · Annual/)).toBeInTheDocument();
     expect(screen.getByText("$59.99/mo")).toBeInTheDocument();
 
@@ -530,7 +460,6 @@ describe("Tiered Access, Stripe Billing & Quota Prompts", () => {
       expect(checkoutSpy).toHaveBeenCalledWith({
         tier: "DEALER_PRO",
         billing_interval: "monthly",
-        requested_subdomain: "",
       });
     });
     fireEvent.click(screen.getByRole("button", { name: /^Annual/ }));
@@ -539,7 +468,6 @@ describe("Tiered Access, Stripe Billing & Quota Prompts", () => {
       expect(checkoutSpy).toHaveBeenLastCalledWith({
         tier: "PLUS",
         billing_interval: "annual",
-        requested_subdomain: "",
       });
     });
   });

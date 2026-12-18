@@ -171,7 +171,7 @@ export interface UserWorkspace {
 }
 
 export interface UserPlanSummary {
-  tier: 'FREE' | 'PLUS' | 'UNLIMITED' | 'DEALER_PRO' | 'DEDICATED' | string;
+  tier: 'FREE' | 'PLUS' | 'UNLIMITED' | 'DEALER_PRO' | string;
   name: string;
   max_vaults: number | null;
   max_items: number | null;

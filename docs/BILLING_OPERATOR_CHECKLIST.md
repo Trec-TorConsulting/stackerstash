@@ -8,7 +8,7 @@ Use before enabling `BILLING_ENFORCE_TIERS=true` in production (`stackerstash.co
 |---|---|
 | `STRIPE_SECRET_KEY` | Stripe Checkout / Portal / webhooks |
 | `STRIPE_WEBHOOK_SECRET` | Stripe signature verification |
-| `STRIPE_PRICE_PLUS` / `_UNLIMITED` / `_DEALER_PRO` / `_DEDICATED` | Monthly Price IDs |
+| `STRIPE_PRICE_PLUS` / `_UNLIMITED` / `_DEALER_PRO` | Monthly Price IDs |
 | `STRIPE_PRICE_*_ANNUAL` | Annual Price IDs |
 | `APPLE_SHARED_SECRET` | StoreKit receipt / ASN enforcement |
 | `APPLE_BUNDLE_ID` | App Store bundle id (default `com.stackerstash.mobile`) |

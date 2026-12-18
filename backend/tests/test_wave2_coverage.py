@@ -12,10 +12,7 @@ from ninja.errors import HttpError
 from PIL import Image
 
 from apps.accounts.models import (
-    DedicatedServerInstance,
     WorkspaceInvitation,
-    validate_dedicated_subdomain,
-    validate_dedicated_url,
     validate_ollama_url,
 )
 from apps.accounts.totp import verify_totp_code
@@ -103,12 +100,6 @@ def test_accounts_models_and_totp_branches(user_a):
         validate_ollama_url("http://.")
     with pytest.raises(ValueError, match="metadata"):
         validate_ollama_url("http://metadata.google.internal")
-
-    # validate_dedicated_subdomain taken & validate_dedicated_url blank (lines 729, 737)
-    DedicatedServerInstance.objects.create(user=user, requested_subdomain="myvault")
-    with pytest.raises(ValueError, match="already taken"):
-        validate_dedicated_subdomain("myvault")
-    assert validate_dedicated_url("   ") == ""
 
     # TOTP branches: non-multiple-of-8 padding, bad base32 exception, mismatch (lines 21, 40-41, 44)
     assert verify_totp_code("JBSWY3DPEB", "000000", now=0) is False

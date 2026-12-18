@@ -363,12 +363,10 @@ STRIPE_WEBHOOK_SECRET = os.getenv("STRIPE_WEBHOOK_SECRET", "").strip()
 STRIPE_PRICE_PLUS = os.getenv("STRIPE_PRICE_PLUS", "").strip()
 STRIPE_PRICE_UNLIMITED = os.getenv("STRIPE_PRICE_UNLIMITED", "").strip()
 STRIPE_PRICE_DEALER_PRO = os.getenv("STRIPE_PRICE_DEALER_PRO", "").strip()
-STRIPE_PRICE_DEDICATED = os.getenv("STRIPE_PRICE_DEDICATED", "").strip()
-# Annual (2 months free) Stripe Price IDs: $99/yr Plus, $199/yr Unlimited, $599/yr Dealer Pro, $999/yr Dedicated.
+# Annual (2 months free) Stripe Price IDs: $99/yr Plus, $199/yr Unlimited, $599/yr Dealer Pro.
 STRIPE_PRICE_PLUS_ANNUAL = os.getenv("STRIPE_PRICE_PLUS_ANNUAL", "").strip()
 STRIPE_PRICE_UNLIMITED_ANNUAL = os.getenv("STRIPE_PRICE_UNLIMITED_ANNUAL", "").strip()
 STRIPE_PRICE_DEALER_PRO_ANNUAL = os.getenv("STRIPE_PRICE_DEALER_PRO_ANNUAL", "").strip()
-STRIPE_PRICE_DEDICATED_ANNUAL = os.getenv("STRIPE_PRICE_DEDICATED_ANNUAL", "").strip()
 
 # Native IAP verification (StoreKit / Play Billing). Required when BILLING_ENFORCE_TIERS=true.
 APPLE_SHARED_SECRET = os.getenv("APPLE_SHARED_SECRET", "").strip()

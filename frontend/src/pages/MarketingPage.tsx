@@ -26,7 +26,6 @@ import {
   ASSET_CATEGORIES,
   ASSET_PILLS,
   BRAND_NAME,
-  DEDICATED_INQUIRY_MAILTO,
   FAQ_ITEMS,
   FEATURE_PILLARS,
   GITHUB_RELEASES_URL,
@@ -617,21 +616,12 @@ function PricingAndFaqSection() {
                       ))}
                     </ul>
                   </div>
-                  {tier.id === "dedicated" ? (
-                    <a
-                      href={DEDICATED_INQUIRY_MAILTO}
-                      className={`mt-6 block text-center py-2.5 rounded-xl text-sm font-semibold transition ${styles.cta}`}
-                    >
-                      {tier.ctaLabel}
-                    </a>
-                  ) : (
-                    <Link
-                      to={`/register?plan=${tier.id}`}
-                      className={`mt-6 block text-center py-2.5 rounded-xl text-sm font-semibold transition ${styles.cta}`}
-                    >
-                      {tier.ctaLabel}
-                    </Link>
-                  )}
+                  <Link
+                    to={`/register?plan=${tier.id}`}
+                    className={`mt-6 block text-center py-2.5 rounded-xl text-sm font-semibold transition ${styles.cta}`}
+                  >
+                    {tier.ctaLabel}
+                  </Link>
                 </div>
               );
             })}
@@ -996,15 +986,13 @@ function TermsOfServiceSection() {
       <LegalCard title="Hosted Plans, Recurring Billing, Cancellation &amp; Refunds">
         <p>
           Hosted tiers include Collector Vault (Free), Plus ($9.99/mo or $99/yr), Unlimited
-          ($19.99/mo or $199/yr), Dealer Pro ($59.99/mo or $599/yr), and Dedicated Server
-          ($99.99/mo or $999/yr). Annual plans are billed once per year and renew automatically via
+          ($19.99/mo or $199/yr), and Dealer Pro ($59.99/mo or $599/yr). Annual plans are billed once per year and renew automatically via
           Stripe until canceled. Cancel anytime through the billing portal or Settings; access continues through
           the end of the current paid period unless otherwise stated at checkout.
         </p>
         <p>
           Fees are generally non-refundable except where required by law or explicitly offered in
-          writing. Failed payments may suspend paid features until resolved. Dedicated Server
-          provisioning is subject to availability and acceptable-use review.
+          writing. Failed payments may suspend paid features until resolved.
         </p>
       </LegalCard>
 

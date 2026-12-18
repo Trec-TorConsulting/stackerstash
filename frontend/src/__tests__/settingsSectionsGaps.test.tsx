@@ -38,12 +38,11 @@ const status = (over: Partial<BillingStatus> = {}): BillingStatus => ({
   current_period_end: "not-a-date",
   has_stripe_customer: true,
   checkout_configured: true,
-  dedicated_instance: null,
   ...over,
 });
 const plans: PlanInfo[] = [
-  { tier: "FREE", name: "Free", monthly_price_cents: 0, price_display: "$0", max_vaults: 1, max_items: 50, dedicated_server: false, summary: "", checkout_enabled: false },
-  { tier: "PLUS", name: "Plus", monthly_price_cents: 500, price_display: "$5", max_vaults: 3, max_items: 500, dedicated_server: false, summary: "More", checkout_enabled: true },
+  { tier: "FREE", name: "Free", monthly_price_cents: 0, price_display: "$0", max_vaults: 1, max_items: 50, summary: "", checkout_enabled: false },
+  { tier: "PLUS", name: "Plus", monthly_price_cents: 500, price_display: "$5", max_vaults: 3, max_items: 500, summary: "More", checkout_enabled: true },
 ];
 
 describe("BillingPlansSection redirect hardening and states", () => {

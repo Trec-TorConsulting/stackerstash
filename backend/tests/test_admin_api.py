@@ -174,10 +174,10 @@ def test_admin_user_aggregates_metrics_across_multiple_vaults(client):
 
 
 @pytest.mark.django_db
-def test_admin_subscription_overrides_and_dedicated_instances(client):
+def test_admin_subscription_overrides(client):
     import json
 
-    from apps.accounts.models import DedicatedServerInstance, PlanTier
+    from apps.accounts.models import PlanTier
 
     admin = User.objects.create_superuser(email="sub_admin@stackerstash.com", password="password123")
     create_default_workspace_for_user(admin, name="Ops Vault")
@@ -186,12 +186,11 @@ def test_admin_subscription_overrides_and_dedicated_instances(client):
 
     headers = {"HTTP_AUTHORIZATION": f"Bearer {issue_access_token(admin)}"}
 
-    # Override user to DEDICATED with subdomain
+    # Override user to DEALER_PRO
     patch_sub = client.patch(
         f"/api/v1/admin/users/{collector.id}/subscription",
         data=json.dumps({
-            "tier": "DEDICATED",
-            "requested_subdomain": "vip-stash",
+            "tier": "DEALER_PRO",
             "admin_notes": "Enterprise onboarding",
         }),
         content_type="application/json",
@@ -199,45 +198,8 @@ def test_admin_subscription_overrides_and_dedicated_instances(client):
     )
     assert patch_sub.status_code == 200
     sub_data = patch_sub.json()
-    assert sub_data["tier"] == PlanTier.DEDICATED
+    assert sub_data["tier"] == PlanTier.DEALER_PRO
     assert sub_data["subscription_source"] == "ADMIN_OVERRIDE"
-
-    # Dedicated server instance automatically created & listed
-    inst_resp = client.get("/api/v1/admin/dedicated-instances", **headers)
-    assert inst_resp.status_code == 200
-    instances = inst_resp.json()
-    assert len(instances) == 1
-    inst_id = instances[0]["id"]
-    assert instances[0]["status"] == DedicatedServerInstance.Status.REQUESTED
-    assert instances[0]["requested_subdomain"] == "vip-stash"
-
-    # Reject bad URL
-    assert (
-        client.patch(
-            f"/api/v1/admin/dedicated-instances/{inst_id}",
-            data=json.dumps({"dedicated_url": "javascript:alert(1)"}),
-            content_type="application/json",
-            **headers,
-        ).status_code
-        == 400
-    )
-
-    # Mark ACTIVE with dedicated HTTPS URL
-    act_resp = client.patch(
-        f"/api/v1/admin/dedicated-instances/{inst_id}",
-        data=json.dumps({
-            "status": "ACTIVE",
-            "dedicated_url": "https://vip.stackerstash.com",
-            "admin_notes": "Deployed on dedicated node",
-        }),
-        content_type="application/json",
-        **headers,
-    )
-    assert act_resp.status_code == 200
-    act = act_resp.json()
-    assert act["status"] == "ACTIVE"
-    assert act["dedicated_url"] == "https://vip.stackerstash.com"
-    assert act["provisioned_at"] is not None
 
     # Clear override reverts back to FREE
     clr_resp = client.patch(
@@ -253,7 +215,7 @@ def test_admin_subscription_overrides_and_dedicated_instances(client):
 
 @pytest.mark.django_db
 def test_admin_filters_validation_and_edge_branches(client):
-    from apps.accounts.models import AccountSubscription, DedicatedServerInstance, PlanTier
+    from apps.accounts.models import AccountSubscription, PlanTier
 
     su = User.objects.create_superuser(
         email="su-edge@stackerstash.com", password="password123", display_name="SU"
@@ -360,27 +322,6 @@ def test_admin_filters_validation_and_edge_branches(client):
     )
     assert clr.status_code == 200 and clr.json()["subscription_source"] == "DEFAULT"
     assert clr.json()["tier"] == "FREE"
-
-    # Dedicated instance 404 and invalid status 400
-    assert (
-        client.patch(
-            f"/api/v1/admin/dedicated-instances/{missing_id}",
-            data=json.dumps({"status": "ACTIVE"}),
-            content_type="application/json",
-            **su_headers,
-        ).status_code
-        == 404
-    )
-    inst = DedicatedServerInstance.objects.create(user=staff)
-    assert (
-        client.patch(
-            f"/api/v1/admin/dedicated-instances/{inst.id}",
-            data=json.dumps({"status": "BOGUS"}),
-            content_type="application/json",
-            **su_headers,
-        ).status_code
-        == 400
-    )
 
 
 @pytest.mark.django_db

@@ -578,7 +578,6 @@ class PlanTier(models.TextChoices):
     PLUS = "PLUS", "Plus ($9.99/mo)"
     UNLIMITED = "UNLIMITED", "Unlimited ($19.99/mo)"
     DEALER_PRO = "DEALER_PRO", "Dealer / Shop Pro ($59.99/mo)"
-    DEDICATED = "DEDICATED", "Dedicated Server ($99.99/mo)"
 
 
 class BillingInterval(models.TextChoices):
@@ -594,7 +593,6 @@ TIER_RANK: dict[str, int] = {
     PlanTier.PLUS: 1,
     PlanTier.UNLIMITED: 2,
     PlanTier.DEALER_PRO: 3,
-    PlanTier.DEDICATED: 4,
 }
 
 PLAN_CATALOG: dict[str, dict[str, Any]] = {
@@ -607,7 +605,6 @@ PLAN_CATALOG: dict[str, dict[str, Any]] = {
         "annual_price_display": "Free",
         "max_vaults": 1,
         "max_items": 100,
-        "dedicated_server": False,
         "dealer_suite": False,
         "summary": "1 Vault / 100 Items",
     },
@@ -620,7 +617,6 @@ PLAN_CATALOG: dict[str, dict[str, Any]] = {
         "annual_price_display": "$99/yr",
         "max_vaults": 10,
         "max_items": None,
-        "dedicated_server": False,
         "dealer_suite": False,
         "summary": "10 Vaults / Unlimited Items",
     },
@@ -633,7 +629,6 @@ PLAN_CATALOG: dict[str, dict[str, Any]] = {
         "annual_price_display": "$199/yr",
         "max_vaults": None,
         "max_items": None,
-        "dedicated_server": False,
         "dealer_suite": False,
         "summary": "Unlimited Vaults / Unlimited Items",
     },
@@ -646,22 +641,8 @@ PLAN_CATALOG: dict[str, dict[str, Any]] = {
         "annual_price_display": "$599/yr",
         "max_vaults": None,
         "max_items": None,
-        "dedicated_server": False,
         "dealer_suite": True,
         "summary": "Unlimited Vaults / Items + Buy Desk, Consignment & Customer CRM",
-    },
-    PlanTier.DEDICATED: {
-        "tier": PlanTier.DEDICATED,
-        "name": "Dedicated Server",
-        "monthly_price_cents": 9999,
-        "annual_price_cents": 99900,
-        "price_display": "$99.99/mo",
-        "annual_price_display": "$999/yr",
-        "max_vaults": None,
-        "max_items": None,
-        "dedicated_server": True,
-        "dealer_suite": True,
-        "summary": "Dedicated Servers with Unlimited Vaults / Unlimited Items + Dealer Suite",
     },
 }
 
@@ -767,90 +748,6 @@ class StoreWebhookEvent(models.Model):
         ]
 
 
-_SUBDOMAIN_RE = re.compile(r"^[a-z0-9](?:[a-z0-9-]{1,61}[a-z0-9])?$")
-_RESERVED_SUBDOMAINS = {
-    "www",
-    "api",
-    "admin",
-    "super-admin",
-    "app",
-    "mail",
-    "smtp",
-    "ftp",
-    "status",
-    "docs",
-    "support",
-    "billing",
-    "auth",
-    "cdn",
-    "media",
-    "static",
-}
-
-
-def validate_dedicated_subdomain(raw: str, *, exclude_user_id=None) -> str:
-    """Validate RFC 1035 dedicated subdomain format, reserved list, and uniqueness."""
-    cleaned = (raw or "").strip().lower()
-    if not cleaned:
-        return ""
-    if not _SUBDOMAIN_RE.fullmatch(cleaned):
-        raise ValueError(
-            "Subdomain must be 3-63 lowercase alphanumeric characters or hyphens."
-        )
-    if cleaned in _RESERVED_SUBDOMAINS:
-        raise ValueError(f"Subdomain '{cleaned}' is reserved.")
-    qs = DedicatedServerInstance.objects.filter(requested_subdomain__iexact=cleaned)
-    if exclude_user_id is not None:
-        qs = qs.exclude(user_id=exclude_user_id)
-    if qs.exists():
-        raise ValueError(f"Subdomain '{cleaned}' is already taken.")
-    return cleaned
-
-
-def validate_dedicated_url(raw: str) -> str:
-    """Validate dedicated_url is HTTPS, <= 200 chars, and matches configured base domain."""
-    cleaned = (raw or "").strip()
-    if not cleaned:
-        return ""
-    if len(cleaned) > 200:
-        raise ValueError("Dedicated URL must be at most 200 characters.")
-    parsed = urlparse(cleaned)
-    if (parsed.scheme or "").lower() != "https" or not parsed.hostname:
-        raise ValueError("Dedicated URL must use https://.")
-    base_domain = (getattr(settings, "DEDICATED_HOST_BASE_DOMAIN", "") or "").strip().lower()
-    host = parsed.hostname.strip().lower()
-    if base_domain and not (host == base_domain or host.endswith(f".{base_domain}")):
-        raise ValueError(f"Dedicated URL host must end with .{base_domain}.")
-    return cleaned
-
-
-class DedicatedServerInstance(models.Model):
-    """Tracks provisioning state and host URL for $99.99 Dedicated Server accounts."""
-
-    class Status(models.TextChoices):
-        REQUESTED = "REQUESTED", "Requested"
-        PROVISIONING = "PROVISIONING", "Provisioning"
-        ACTIVE = "ACTIVE", "Active"
-        SUSPENDED = "SUSPENDED", "Suspended"
-
-    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    user = models.OneToOneField(
-        User, on_delete=models.CASCADE, related_name="dedicated_instance"
-    )
-    status = models.CharField(
-        max_length=24, choices=Status.choices, default=Status.REQUESTED
-    )
-    requested_subdomain = models.CharField(max_length=80, blank=True, default="")
-    dedicated_url = models.URLField(blank=True, default="")
-    admin_notes = models.TextField(blank=True, default="")
-    provisioned_at = models.DateTimeField(null=True, blank=True)
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
-
-    def __str__(self) -> str:
-        return f"{self.user.email}: {self.status} ({self.dedicated_url or 'pending'})"
-
-
 class PlanLimitExceeded(Exception):
     """Raised when an account exceeds its active tier vault or item quota."""
 
@@ -877,21 +774,6 @@ def get_or_create_subscription(user: User) -> AccountSubscription:
     """Lazy-create or return the user's AccountSubscription defaulting to FREE."""
     sub, _ = AccountSubscription.objects.get_or_create(user=user)
     return sub
-
-
-def ensure_dedicated_instance(
-    user: User, requested_subdomain: str = ""
-) -> DedicatedServerInstance:
-    """Create or update a DedicatedServerInstance tracking record when DEDICATED activates."""
-    cleaned_sub = validate_dedicated_subdomain(requested_subdomain, exclude_user_id=user.id)
-    inst, created = DedicatedServerInstance.objects.get_or_create(
-        user=user,
-        defaults={"requested_subdomain": cleaned_sub},
-    )
-    if not created and cleaned_sub and not inst.requested_subdomain:
-        inst.requested_subdomain = cleaned_sub
-        inst.save(update_fields=["requested_subdomain", "updated_at"])
-    return inst
 
 
 def _resolve_effective_tier(sub: AccountSubscription) -> str:
@@ -921,13 +803,12 @@ def get_user_usage_counts(user: User) -> tuple[int, int]:
 
 
 def get_user_entitlement_status(user: User) -> dict[str, Any]:
-    """Evaluate active tier limits, enforcement toggle, usage counts, and dedicated server info."""
+    """Evaluate active tier limits, enforcement toggle, and usage counts."""
     enforce = bool(getattr(settings, "BILLING_ENFORCE_TIERS", True))
     sub = get_or_create_subscription(user)
     effective_tier = _resolve_effective_tier(sub)
     plan = PLAN_CATALOG.get(effective_tier, PLAN_CATALOG[PlanTier.FREE])
     owned_vault_count, active_item_count = get_user_usage_counts(user)
-    dedicated = DedicatedServerInstance.objects.filter(user=user).first()
     return {
         "tier": effective_tier,
         "plan": plan,
@@ -942,7 +823,6 @@ def get_user_entitlement_status(user: User) -> dict[str, Any]:
         "current_period_end": sub.current_period_end,
         "has_stripe_customer": bool(sub.stripe_customer_id),
         "billing_interval": sub.billing_interval,
-        "dedicated_instance": dedicated,
     }
 
 
@@ -1001,7 +881,7 @@ def assert_can_add_active_items(user: User, adding: int = 1) -> None:
 
 
 def tier_includes(tier: str, minimum_tier: str) -> bool:
-    """True when `tier` ranks at or above `minimum_tier` (DEDICATED includes DEALER_PRO)."""
+    """True when `tier` ranks at or above `minimum_tier`."""
     return TIER_RANK.get(tier, 0) >= TIER_RANK.get(minimum_tier, 0)
 
 
@@ -1026,7 +906,7 @@ def require_tier(user: User, minimum_tier: str, *, feature: str = "This feature"
 
 
 def require_dealer_pro(user: User, *, feature: str = "The Dealer Suite") -> dict[str, Any]:
-    """Shortcut for `require_tier(user, "DEALER_PRO")` (DEALER_PRO or DEDICATED)."""
+    """Shortcut for `require_tier(user, "DEALER_PRO")`."""
     return require_tier(user, PlanTier.DEALER_PRO, feature=feature)
 
 

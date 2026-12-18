@@ -137,7 +137,6 @@ describe("Auth State, XSS/URL Safety, and Spot Throttling", () => {
       current_period_end: "2027-01-15T00:00:00Z",
       has_stripe_customer: true,
       checkout_configured: true,
-      dedicated_instance: null,
     };
 
     const getBillingSpy = vi.spyOn(api, "getBillingStatus").mockResolvedValue(billingMock);

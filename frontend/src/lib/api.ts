@@ -90,7 +90,7 @@ export function setActiveWorkspaceId(workspaceId: string | null): void {
 }
 
 export type WorkspaceRole = "OWNER" | "EDITOR" | "VIEWER";
-export type PlanTierCode = "FREE" | "PLUS" | "UNLIMITED" | "DEALER_PRO" | "DEDICATED";
+export type PlanTierCode = "FREE" | "PLUS" | "UNLIMITED" | "DEALER_PRO";
 export type BillingIntervalCode = "monthly" | "annual";
 
 export class ApiError extends Error {
@@ -150,7 +150,6 @@ export interface PlanSummary {
   owned_vault_count: number;
   active_item_count: number;
   enforce_tiers: boolean;
-  dedicated_server: boolean;
   /** True on DEALER_PRO (or when tiers are not enforced): unlocks the Dealer Desk. */
   dealer_suite?: boolean;
   billing_interval?: BillingIntervalCode | string;
@@ -165,22 +164,10 @@ export interface PlanInfo {
   annual_price_display?: string;
   max_vaults: number | null;
   max_items: number | null;
-  dedicated_server: boolean;
   dealer_suite?: boolean;
   summary: string;
   checkout_enabled: boolean;
   annual_checkout_enabled?: boolean;
-}
-
-export interface DedicatedInstanceInfo {
-  id: string;
-  status: "REQUESTED" | "PROVISIONING" | "ACTIVE" | "SUSPENDED" | string;
-  requested_subdomain: string;
-  dedicated_url: string;
-  admin_notes: string;
-  provisioned_at: string | null;
-  created_at: string;
-  updated_at: string;
 }
 
 export interface BillingStatus {
@@ -203,19 +190,12 @@ export interface BillingStatus {
   can_start_stripe_checkout?: boolean;
   can_start_native_iap?: boolean;
   manage_hint?: string;
-  dedicated_instance?: DedicatedInstanceInfo | null;
   platform_vision_configured?: boolean;
   platform_vision_enforced?: boolean;
   platform_vision_limit?: number | null;
   platform_vision_used?: number | null;
   platform_vision_remaining?: number | null;
   platform_vision_reset_at?: string | null;
-}
-
-export interface AdminDedicatedInstanceRecord extends DedicatedInstanceInfo {
-  user_id: string;
-  user_email: string;
-  user_display_name: string;
 }
 
 export interface UserWorkspace {
@@ -2114,9 +2094,8 @@ export const api = {
   getPlans: () => apiFetch<PlanInfo[]>("/billing/plans"),
   getBillingStatus: () => apiFetch<BillingStatus>("/billing/status"),
   createCheckoutSession: (payload: {
-    tier: "PLUS" | "UNLIMITED" | "DEALER_PRO" | "DEDICATED";
+    tier: "PLUS" | "UNLIMITED" | "DEALER_PRO";
     billing_interval?: BillingIntervalCode;
-    requested_subdomain?: string;
   }) =>
     apiFetch<{ url: string; session_id: string }>("/billing/checkout", {
       method: "POST",
@@ -2132,30 +2111,12 @@ export const api = {
       tier?: string;
       clear_override?: boolean;
       admin_notes?: string;
-      requested_subdomain?: string;
     }
   ) =>
     apiFetch<AdminUserRecord>(`/admin/users/${encodePathSegment(userId)}/subscription`, {
       method: "PATCH",
       body: JSON.stringify(payload),
     }),
-  adminListDedicatedInstances: () =>
-    apiFetch<AdminDedicatedInstanceRecord[]>("/admin/dedicated-instances"),
-  adminUpdateDedicatedInstance: (
-    instanceId: string,
-    payload: {
-      status?: string;
-      dedicated_url?: string;
-      admin_notes?: string;
-    }
-  ) =>
-    apiFetch<AdminDedicatedInstanceRecord>(
-      `/admin/dedicated-instances/${encodePathSegment(instanceId)}`,
-      {
-        method: "PATCH",
-        body: JSON.stringify(payload),
-      }
-    ),
   lookupReference: (q: string, opts?: { category?: string; year?: string }) => {
     const params = new URLSearchParams({ q });
     if (opts?.category) params.set("category", opts.category);

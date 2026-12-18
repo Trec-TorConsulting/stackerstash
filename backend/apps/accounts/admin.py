@@ -5,7 +5,6 @@ from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 
 from .models import (
     AccountSubscription,
-    DedicatedServerInstance,
     ExternalIdentity,
     NewsletterSubscriber,
     ProductFeedback,
@@ -83,20 +82,6 @@ class AccountSubscriptionAdmin(admin.ModelAdmin):
     )
     list_filter = ("tier", "source", "status")
     search_fields = ("user__email", "stripe_customer_id", "stripe_subscription_id")
-
-
-@admin.register(DedicatedServerInstance)
-class DedicatedServerInstanceAdmin(admin.ModelAdmin):
-    list_display = (
-        "user",
-        "status",
-        "requested_subdomain",
-        "dedicated_url",
-        "provisioned_at",
-        "updated_at",
-    )
-    list_filter = ("status",)
-    search_fields = ("user__email", "requested_subdomain", "dedicated_url")
 
 
 @admin.register(ProductFeedback)

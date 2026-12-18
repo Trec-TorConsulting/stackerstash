@@ -16,7 +16,6 @@ from apps.accounts import auth as auth_mod
 from apps.accounts.auth import issue_access_token
 from apps.accounts.models import (
     AccountSubscription,
-    DedicatedServerInstance,
     PlanTier,
     ProviderCredential,
     User,
@@ -44,7 +43,7 @@ def _j(client, method, url, body=None, **kw):
 
 
 @pytest.mark.django_db
-def test_admin_user_patch_and_dedicated_instance_noop_branches(api_client, global_admin, user_a):
+def test_admin_user_patch_noop_branches(api_client, global_admin, user_a):
     admin, _, admin_token = global_admin
     alice, _, _ = user_a
     hdr = _h(admin_token)
@@ -62,15 +61,6 @@ def test_admin_user_patch_and_dedicated_instance_noop_branches(api_client, globa
     # Subscription patch with only admin notes (neither clear_override nor tier).
     resp = _j(api_client, "patch", f"/api/v1/admin/users/{alice.id}/subscription", {"admin_notes": " note "}, **hdr)
     assert resp.status_code == 200
-
-    # Dedicated instance: non-ACTIVE status, ACTIVE with existing provisioned_at, and notes-only patches.
-    inst = DedicatedServerInstance.objects.create(user=alice, provisioned_at=datetime.now(UTC))
-    url = f"/api/v1/admin/dedicated-instances/{inst.id}"
-    assert _j(api_client, "patch", url, {"status": "PROVISIONING"}, **hdr).status_code == 200
-    assert _j(api_client, "patch", url, {"status": "ACTIVE"}, **hdr).status_code == 200
-    assert _j(api_client, "patch", url, {"admin_notes": "x"}, **hdr).status_code == 200
-    assert _j(api_client, "patch", url, {"dedicated_url": "https://dedicated.example.com"}, **hdr).status_code in {200, 400}
-    assert _j(api_client, "patch", url, {}, **hdr).status_code == 200
 
 
 # ---------------------------------------------------------------- accounts api
@@ -342,17 +332,17 @@ def test_sync_subscription_from_stripe_dedicated_keeps_instance(user_a, settings
     sub.stripe_subscription_id = "sub_live"
     sub.save()
     settings.STRIPE_SECRET_KEY = "sk_test_x"
-    settings.STRIPE_PRICE_IDS = {"DEDICATED": "price_ded"}
+    settings.STRIPE_PRICE_IDS = {"DEALER_PRO": "price_dealer"}
     client = MagicMock()
     client.v1.subscriptions.retrieve.return_value = {
         "status": "active",
-        "items": {"data": [{"price": {"id": "price_ded"}}]},
+        "items": {"data": [{"price": {"id": "price_dealer"}}]},
     }
     with patch("apps.accounts.billing_api._get_stripe_client", return_value=client), patch(
-        "apps.accounts.billing_api._tier_for_price_id", return_value=PlanTier.DEDICATED
+        "apps.accounts.billing_api._tier_for_price_id", return_value=PlanTier.DEALER_PRO
     ):
         sync_subscription_from_stripe(sub)
-    assert sub.tier == PlanTier.DEDICATED
+    assert sub.tier == PlanTier.DEALER_PRO
 
 
 @pytest.mark.django_db

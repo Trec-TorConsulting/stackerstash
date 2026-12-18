@@ -323,7 +323,7 @@ def test_unlimited_blocked_from_dealer_pro_channels(api_client, unlimited):
 
 def test_dedicated_includes_dealer_channels(api_client, user_a):
     user, ws, token = user_a
-    _tier(user, PlanTier.DEDICATED)
+    _tier(user, PlanTier.DEALER_PRO)
     item = _item(ws)
     assert _post(api_client, "/export", token, {"channel": "HIBID_ZIP", "item_ids": _ids(item)}, ws.id).status_code == 200
 

@@ -20,7 +20,6 @@ from .auth import JWTUserAuth, enforce_rate_limit, resolve_user_workspace
 from .email import send_password_reset_email
 from .models import (
     AccountSubscription,
-    DedicatedServerInstance,
     PasswordResetToken,
     PlanTier,
     ProviderCredential,
@@ -28,7 +27,6 @@ from .models import (
     UserMFADevice,
     Workspace,
     WorkspaceMembership,
-    ensure_dedicated_instance,
     get_or_create_subscription,
     get_owner_default_workspace,
     get_user_entitlement_status,
@@ -108,29 +106,6 @@ class AdminUserOut(Schema):
 class AdminSubscriptionPatchIn(Schema):
     tier: str | None = None
     clear_override: bool = False
-    admin_notes: str | None = None
-    requested_subdomain: str = ""
-
-
-class AdminDedicatedInstanceOut(Schema):
-    id: UUID
-    user_id: UUID
-    user_email: str
-    user_display_name: str
-    status: str
-    requested_subdomain: str
-    dedicated_url: str
-    admin_notes: str
-    subscription_tier: str = PlanTier.FREE
-    subscription_status: str = AccountSubscription.Status.ACTIVE
-    provisioned_at: datetime | None = None
-    created_at: datetime
-    updated_at: datetime
-
-
-class AdminDedicatedInstancePatchIn(Schema):
-    status: str | None = None
-    dedicated_url: str | None = None
     admin_notes: str | None = None
 
 
@@ -403,27 +378,6 @@ def list_admin_workspaces(request, q: str = ""):
     return results
 
 
-def _serialize_admin_dedicated_instance(
-    inst: DedicatedServerInstance,
-) -> AdminDedicatedInstanceOut:
-    sub = AccountSubscription.objects.filter(user=inst.user).first()
-    return AdminDedicatedInstanceOut(
-        id=inst.id,
-        user_id=inst.user_id,
-        user_email=inst.user.email,
-        user_display_name=inst.user.display_name,
-        status=inst.status,
-        requested_subdomain=inst.requested_subdomain,
-        dedicated_url=inst.dedicated_url,
-        admin_notes=inst.admin_notes,
-        subscription_tier=sub.tier if sub else PlanTier.FREE,
-        subscription_status=sub.status if sub else AccountSubscription.Status.ACTIVE,
-        provisioned_at=inst.provisioned_at,
-        created_at=inst.created_at,
-        updated_at=inst.updated_at,
-    )
-
-
 @admin_router.patch("/users/{user_id}/subscription", response=AdminUserOut)
 def update_user_subscription(
     request, user_id: UUID, payload: AdminSubscriptionPatchIn
@@ -448,12 +402,6 @@ def update_user_subscription(
         sub.tier = tier
         sub.source = AccountSubscription.Source.ADMIN_OVERRIDE
         sub.status = AccountSubscription.Status.ACTIVE
-        if tier == PlanTier.DEDICATED:
-            ensure_dedicated_instance(target, payload.requested_subdomain)
-        else:
-            DedicatedServerInstance.objects.filter(user=target).exclude(
-                status=DedicatedServerInstance.Status.SUSPENDED
-            ).update(status=DedicatedServerInstance.Status.SUSPENDED)
 
     if payload.admin_notes is not None:
         sub.admin_notes = payload.admin_notes.strip()
@@ -467,61 +415,3 @@ def update_user_subscription(
         request=request,
     )
     return _serialize_admin_user(target)
-
-
-@admin_router.get(
-    "/dedicated-instances", response=list[AdminDedicatedInstanceOut]
-)
-def list_dedicated_instances(request):
-    instances = DedicatedServerInstance.objects.select_related("user").order_by(
-        "-updated_at"
-    )
-    return [_serialize_admin_dedicated_instance(inst) for inst in instances]
-
-
-@admin_router.patch(
-    "/dedicated-instances/{instance_id}", response=AdminDedicatedInstanceOut
-)
-def update_dedicated_instance(
-    request, instance_id: UUID, payload: AdminDedicatedInstancePatchIn
-):
-    inst = (
-        DedicatedServerInstance.objects.select_related("user")
-        .filter(id=instance_id)
-        .first()
-    )
-    if inst is None:
-        raise HttpError(404, "Dedicated server instance not found.")
-
-    if payload.status is not None:
-        status_val = (payload.status or "").strip().upper()
-        if status_val not in DedicatedServerInstance.Status.values:
-            raise HttpError(400, f"Invalid status: {payload.status}")
-        inst.status = status_val
-        if (
-            status_val == DedicatedServerInstance.Status.ACTIVE
-            and inst.provisioned_at is None
-        ):
-            inst.provisioned_at = timezone.now()
-
-    if payload.dedicated_url is not None:
-        from .models import validate_dedicated_url
-
-        try:
-            inst.dedicated_url = validate_dedicated_url(payload.dedicated_url)
-        except ValueError as exc:
-            raise HttpError(400, str(exc)) from exc
-
-    if payload.admin_notes is not None:
-        inst.admin_notes = payload.admin_notes.strip()
-
-    inst.save()
-    record_audit_event(
-        action="admin.dedicated_instance.update",
-        actor=request.user,
-        target_model="DedicatedServerInstance",
-        target_id=str(inst.id),
-        diff={"status": inst.status, "dedicated_url": inst.dedicated_url},
-        request=request,
-    )
-    return _serialize_admin_dedicated_instance(inst)

@@ -171,13 +171,11 @@ describe("SettingsPage full coverage", () => {
       </QueryClientProvider>,
     );
 
-    expect(await screen.findByText("IRA Bullion")).toBeInTheDocument();
-
-    // 0. Exercise settings tabs
+    // 0. Exercise settings tabs (land on Billing & Plans for step 1)
     fireEvent.click(screen.getByRole("tab", { name: /Vaults & Sharing/i }));
+    expect((await screen.findAllByText("IRA Bullion")).length).toBeGreaterThan(0);
     fireEvent.click(screen.getByRole("tab", { name: /API Keys \(BYOK\)/i }));
     fireEvent.click(screen.getByRole("tab", { name: /Billing & Plans/i }));
-    fireEvent.click(screen.getByRole("tab", { name: /All Settings/i }));
 
     // 1. Billing checkout & portal errors
     vi.spyOn(apiModule.api, "createCheckoutSession").mockRejectedValueOnce(new Error("Stripe err"));
@@ -188,6 +186,7 @@ describe("SettingsPage full coverage", () => {
     expect(await screen.findByText("Stripe err")).toBeInTheDocument();
 
     // 2. Create Vault inputs + error + success
+    fireEvent.click(screen.getByRole("tab", { name: /Vaults & Sharing/i }));
     vi.spyOn(apiModule.api, "createWorkspace")
       .mockRejectedValueOnce(new Error("Create vault err"))
       .mockResolvedValueOnce({ ...SECOND_VAULT, id: "ws-3", name: "Gold Box" });
@@ -284,6 +283,7 @@ describe("SettingsPage full coverage", () => {
     expect(await screen.findByText("Resort err")).toBeInTheDocument();
 
     // 6. BYOK save & delete error+success (before deleteAccount clears qc cache)
+    fireEvent.click(screen.getByRole("tab", { name: /API Keys \(BYOK\)/i }));
     // OpenAI and Claude render in the AI Vision group with their portal links.
     expect(document.querySelector("#cred-OPENAI_API_KEY")).toBeInTheDocument();
     expect(document.querySelector("#cred-ANTHROPIC_API_KEY")).toBeInTheDocument();
@@ -324,6 +324,7 @@ describe("SettingsPage full coverage", () => {
     expect((await screen.findAllByText("Credential removed.")).length).toBeGreaterThan(0);
 
     // 7. Profile error, Password mismatch + error + success, Delete account cancel + error + fallback logout
+    fireEvent.click(screen.getByRole("tab", { name: /Profile & Account/i }));
     vi.spyOn(apiModule.api, "updateProfile").mockRejectedValueOnce(new Error("Prof err"));
     fireEvent.click(screen.getByRole("button", { name: /Save Profile/i }));
     expect(await screen.findByText("Prof err")).toBeInTheDocument();
@@ -409,6 +410,7 @@ describe("SettingsPage full coverage", () => {
       </QueryClientProvider>,
     );
 
+    fireEvent.click(screen.getByRole("tab", { name: /Vaults & Sharing/i }));
     const leaveBtn = await screen.findByRole("button", { name: /Leave Shared Vault/i });
     fireEvent.click(leaveBtn);
     fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
@@ -464,15 +466,11 @@ describe("SettingsPage full coverage", () => {
     fireEvent.click(switchBtn);
     expect(onSwitchWorkspace).toHaveBeenCalledWith("ws-2");
 
-    // 3. Switch to Profile tab
+    // 3. Switch to Profile tab & confirm All Settings tab is removed
     fireEvent.click(screen.getByRole("tab", { name: /Profile & Account/i }));
     expect(screen.getByRole("tab", { name: /Profile & Account/i })).toHaveAttribute("aria-selected", "true");
     expect(screen.getByLabelText("Display Name")).toBeInTheDocument();
     expect(screen.queryByText(/All-Vaults Overview/i)).not.toBeInTheDocument();
-
-    // 4. Switch to All Settings
-    fireEvent.click(screen.getByRole("tab", { name: /All Settings/i }));
-    expect(screen.getByRole("tab", { name: /All Settings/i })).toHaveAttribute("aria-selected", "true");
-    expect(screen.getByLabelText("Display Name")).toBeInTheDocument();
+    expect(screen.queryByRole("tab", { name: /All Settings/i })).not.toBeInTheDocument();
   });
 });
