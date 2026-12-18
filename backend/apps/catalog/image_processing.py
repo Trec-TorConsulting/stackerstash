@@ -1876,7 +1876,9 @@ def _detect_note_paper_bounds(img: Image.Image) -> tuple[float, float, float, fl
     return (left, top, right, bottom)
 
 
-def _orient_rect_content_upright(img: Image.Image) -> Image.Image:
+def _orient_rect_content_upright(
+    img: Image.Image, *, shape_hint: str | None = None
+) -> Image.Image:
     """Upright rectangular subjects (cards/slabs), including 180° when needed."""
     w, h = img.size
     oriented = img
@@ -1888,16 +1890,40 @@ def _orient_rect_content_upright(img: Image.Image) -> Image.Image:
     if oh < ow * 1.05 or min(ow, oh) < 64:
         return oriented
 
+    if shape_hint == "slab":
+        # Never flip a coin slab 180° on raw top/bottom luminance: dark/colored grader
+        # labels, slab backs, and uncropped frames are often darker at the top than the
+        # bottom. Only flip 180° when the coin is clearly in the upper half (upside-down
+        # slab) and lands in the lower half after a 180° rotation.
+        if detect_coin_in_slab(oriented) is None:
+            flipped = oriented.transpose(Image.Transpose.ROTATE_180)
+            if detect_coin_in_slab(flipped) is not None:
+                return flipped
+        return oriented
+
     work = oriented.convert("L")
+    alpha = oriented.getchannel("A") if oriented.mode == "RGBA" else None
     if max(work.size) > 420:
         work = work.copy()
         work.thumbnail((420, 420), Image.Resampling.BILINEAR)
+        if alpha is not None:
+            alpha = alpha.copy()
+            alpha.thumbnail((420, 420), Image.Resampling.BILINEAR)
     g = np.array(work, dtype=np.float32)
     hh = g.shape[0]
-    # Prefer a brighter top band (common card name/header bars). Edge density alone
-    # mis-fires when the body has dense glyph stems and the header is a flat white slab.
-    top_lum = float(g[int(hh * 0.05) : int(hh * 0.22), :].mean())
-    bottom_lum = float(g[int(hh * 0.78) : int(hh * 0.95), :].mean())
+    top_slice = g[int(hh * 0.05) : int(hh * 0.22), :]
+    bot_slice = g[int(hh * 0.78) : int(hh * 0.95), :]
+    if alpha is not None:
+        a = np.array(alpha, dtype=np.uint8)
+        top_mask = a[int(hh * 0.05) : int(hh * 0.22), :] > 128
+        bot_mask = a[int(hh * 0.78) : int(hh * 0.95), :] > 128
+        top_lum = float(top_slice[top_mask].mean()) if bool(top_mask.any()) else float(top_slice.mean())
+        bottom_lum = float(bot_slice[bot_mask].mean()) if bool(bot_mask.any()) else float(bot_slice.mean())
+    else:
+        # Prefer a brighter top band (common card name/header bars). Edge density alone
+        # mis-fires when the body has dense glyph stems and the header is a flat white slab.
+        top_lum = float(top_slice.mean())
+        bottom_lum = float(bot_slice.mean())
     if bottom_lum > top_lum * 1.22:
         # After a 180° flip the old bottom band becomes the top band, so it is by
         # construction brighter than the old top band; no re-measurement is needed.
@@ -1917,7 +1943,7 @@ def ensure_content_upright(img: Image.Image, *, shape_hint: str | None = None) -
     if hint == "note":
         return _orient_note_content_upright(img)
     if hint in ("rect", "slab", "bar", None):
-        return _orient_rect_content_upright(img)
+        return _orient_rect_content_upright(img, shape_hint=hint)
     return auto_orient_upright(img)
 
 
@@ -2871,7 +2897,7 @@ def detect_subject_crop_box(
     # A mylar hotspot must not throw away a coin whose rim was found.
     if is_coin and _prefer_centered_circle(circle, card_rect):
         return box
-    if _is_glare_dominated_box(img, box):
+    if not (shape_hint == "slab" and card_rect is not None) and _is_glare_dominated_box(img, box):
         return None
     return box
 
@@ -2951,6 +2977,9 @@ def process_item_image(
         if max(img.size) > max_dimension:
             img.thumbnail((max_dimension, max_dimension), Image.Resampling.LANCZOS)
 
+        orig_size = img.size
+        orig_img = img
+        fell_back_from_cutout = False
         if clean_cutout:
             card_rect = detect_card_rectangle(img, shape_hint=shape_hint)
             if shape_hint == "note":
@@ -3084,6 +3113,15 @@ def process_item_image(
                         shape_hint=shape_hint,
                         card_rect=card_rect,
                     )
+                    if (
+                        auto_crop
+                        and img.size == orig_size
+                        and not _cutout_has_clean_transparent_margin(img)
+                    ):
+                        # Cutout isolation returned the uncropped frame; fall back to
+                        # rectangular deskew + subject crop so slabs are still framed.
+                        img = orig_img
+                        fell_back_from_cutout = True
             else:
                 circle = detect_circular_coin(img)
                 if circle is not None and (
@@ -3109,7 +3147,7 @@ def process_item_image(
                         img = _crop_to_subject(rgba)
                     else:
                         img = rgba
-        elif auto_crop:
+        if (not clean_cutout or fell_back_from_cutout) and auto_crop:
             try:
                 img, _ = deskew_tilted_rectangle(img, shape_hint=shape_hint)
             except Exception:  # pragma: no cover - deskew failures must never block upload
@@ -3396,11 +3434,11 @@ def _detect_textured_dark_mat_holder_bounds(img: Image.Image) -> tuple[int, int,
         if ratio < 0.46 or ratio > 0.70:
             continue
         area_frac = float(area) / frame_area
-        # Small-in-frame holders on mats; reject near-full-frame mats.
-        if area_frac < 0.035 or area_frac > 0.55:
+        # Holders on mats; reject near-full-frame mats.
+        if area_frac < 0.035 or area_frac > 0.78:
             continue
         bbox_frac = float(bw * bh) / frame_area
-        if bbox_frac > 0.62:
+        if bbox_frac > 0.85 or (bw >= 0.92 * w and bh >= 0.92 * h):
             continue
         solidity = float(area) / max(1.0, float(bw * bh))
         if solidity < 0.45:
@@ -3677,6 +3715,8 @@ def _isolate_rectangular_holder(
     def _usable_subject_crop(rgba: Image.Image) -> Image.Image | None:
         cropped = _crop_to_subject(rgba)
         if shape_hint == "slab" and not _slab_holder_usable(cropped):
+            return None
+        if shape_hint == "slab" and _desk_texture_in_corners(cropped):
             return None
         if shape_hint == "rect" and not _card_holder_usable(cropped):
             return None

@@ -1182,8 +1182,8 @@ def _synthetic_small_pcgs_on_carbon_mat() -> Image.Image:
 
 def test_isolate_small_pcgs_slab_on_carbon_mat_is_tight():
     from apps.catalog.image_processing import (
-        _isolate_rectangular_holder,
         _is_tight_slab_cutout,
+        _isolate_rectangular_holder,
         extract_coin_and_slab_images,
     )
 
@@ -2029,6 +2029,64 @@ def test_detect_coin_ellipse_in_slab_downscales_high_res():
     assert circ is not None
     assert abs(circ[0] - w // 2) < 25
     assert abs(circ[1] - int(h * 0.65)) < 25
+
+
+def test_ensure_content_upright_slab_does_not_flip_dark_label_or_back():
+    """Upright slabs with dark top labels/backs must not be flipped 180° by bottom luminance."""
+    slab = Image.new("RGB", (300, 520), (225, 228, 232))
+    draw = ImageDraw.Draw(slab)
+    # Dark top label / barcode band (common on NGC/PCGS/self-slabs or slab backs)
+    draw.rectangle((20, 20, 280, 120), fill=(32, 38, 48))
+    # Bright lower plastic / coin reflection
+    draw.ellipse((75, 240, 225, 390), fill=(240, 242, 245), outline=(45, 45, 50), width=4)
+
+    out = ensure_content_upright(slab, shape_hint="slab")
+    top_mean = float(np.asarray(out.convert("L"))[25:110, 40:260].mean())
+    assert top_mean < 80.0
+
+
+def test_ensure_content_upright_flips_upside_down_coin_slab():
+    """An upside-down coin slab (coin in upper half) is rotated 180° so the coin is in the lower half."""
+    import cv2
+
+    w, h = 420, 740
+    arr = np.full((h, w, 4), (235, 235, 238, 255), dtype=np.uint8)
+    cv2.circle(arr, (w // 2, int(h * 0.65)), 88, (35, 35, 38, 255), -1)
+    cv2.circle(arr, (w // 2, int(h * 0.65)), 72, (205, 200, 192, 255), -1)
+    upright = Image.fromarray(arr, mode="RGBA")
+
+    upside_down = upright.transpose(Image.Transpose.ROTATE_180)
+    fixed = ensure_content_upright(upside_down, shape_hint="slab")
+    fixed_arr = np.asarray(fixed.convert("L"))
+    upper_dark = float((fixed_arr[int(h * 0.15) : int(h * 0.42)] < 70).mean())
+    lower_dark = float((fixed_arr[int(h * 0.48) : int(h * 0.85)] < 70).mean())
+    assert lower_dark > upper_dark
+
+
+def test_process_item_image_slab_falls_back_to_auto_crop_when_cutout_unisolated():
+    """When transparent cutout isolation fails on a desk slab, auto_crop still frames the slab."""
+    from unittest.mock import patch
+
+    desk = _synthetic_small_pcgs_on_carbon_mat()
+    buf = io.BytesIO()
+    desk.save(buf, format="JPEG", quality=95)
+
+    with patch(
+        "apps.catalog.image_processing._isolate_rectangular_holder",
+        side_effect=lambda im, **kw: im.convert("RGBA"),
+    ):
+        _proc, w, h, _ext = process_item_image(
+            buf.getvalue(),
+            clean_cutout=True,
+            enhance=False,
+            shape_hint="slab",
+            auto_crop=True,
+        )
+
+    assert w < desk.size[0] * 0.75
+    assert h < desk.size[1] * 0.75
+    assert h > w
+
 
 
 
