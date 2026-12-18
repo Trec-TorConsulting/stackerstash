@@ -83,6 +83,7 @@ describe("ScanAddPage platform vision allowance", () => {
     const file = new File([new Uint8Array([1, 2, 3])], "coin.jpg", { type: "image/jpeg" });
     const input = document.querySelector('input[type="file"]') as HTMLInputElement;
     fireEvent.change(input, { target: { files: [file] } });
+    fireEvent.click(await screen.findByRole("button", { name: "Skip Back" }));
     const identifyBtn = await screen.findByRole("button", { name: /Identify with AI/i });
     fireEvent.click(identifyBtn);
 
