@@ -870,6 +870,111 @@ def test_ensure_content_upright_real_lincoln_sideways_fixture():
     assert fixed.tobytes() != img.tobytes()
 
 
+def test_ensure_content_upright_coin_ocr_confirms_upright_overrides_heuristic(monkeypatch):
+    """OCR confirming upright motto preserves 0° even when pixel heuristic prefers 180°."""
+    import apps.catalog.image_processing as ip
+    import apps.vision.ocr as ocr_mod
+
+    # Synthetic image whose pixel heuristic strongly favors 180°.
+    upside_down_heuristic = _synthetic_lincoln_obverse(upright=False)
+
+    # First call (0°) returns upright motto; other rotations return nothing.
+    calls = {"n": 0}
+
+    def fake_engine(payload, use_cls=False):
+        assert use_cls is False
+        idx = calls["n"]
+        calls["n"] += 1
+        if idx == 0:
+            return (
+                [
+                    ([[10, 120], [180, 120], [180, 150], [10, 150]], "IN GOD", 0.95),
+                    ([[210, 120], [390, 120], [390, 150], [210, 150]], "WE TRUST", 0.95),
+                ],
+                None,
+            )
+        return ([], None)
+
+    monkeypatch.setattr(ocr_mod, "_get_ocr_engine", lambda: fake_engine)
+    monkeypatch.setattr(ip, "_score_coin_content_upright", lambda gray: 100.0 if gray[0, 0] == 1 else 5.0)
+    fixed = ensure_content_upright(upside_down_heuristic, shape_hint="coin")
+    assert fixed.tobytes() == upside_down_heuristic.tobytes()
+    assert calls["n"] == 4
+
+
+def test_ensure_content_upright_coin_ocr_rotates_upside_down_180(monkeypatch):
+    """OCR detecting readable legends at 180° rotates the coin exactly 180°."""
+    import apps.vision.ocr as ocr_mod
+
+    img = Image.new("RGB", (300, 300), (140, 120, 90))
+    draw = ImageDraw.Draw(img)
+    draw.rectangle((20, 20, 100, 80), fill=(220, 200, 160))
+
+    calls = {"n": 0}
+
+    def fake_engine(payload, use_cls=False):
+        assert use_cls is False
+        idx = calls["n"]
+        calls["n"] += 1
+        # Cardinal evaluation order is (0, 90, 180, 270) -> index 2 is 180°.
+        if idx == 2:
+            return (
+                [
+                    ([[40, 160], [160, 160], [160, 190], [40, 190]], "IN GOD", 0.93),
+                    ([[170, 160], [280, 160], [280, 190], [170, 190]], "WE TRUST", 0.91),
+                ],
+                None,
+            )
+        return ([], None)
+
+    monkeypatch.setattr(ocr_mod, "_get_ocr_engine", lambda: fake_engine)
+    fixed = ensure_content_upright(img, shape_hint="coin")
+    expected = img.transpose(Image.Transpose.ROTATE_180)
+    assert fixed.tobytes() == expected.tobytes()
+
+
+def test_ensure_content_upright_coin_single_rim_word_at_90_does_not_spin(monkeypatch):
+    """A single curved rim word detected at 90°/270° must not trigger a false 90° spin."""
+    import apps.vision.ocr as ocr_mod
+
+    img = Image.new("RGB", (300, 300), (140, 120, 90))
+    draw = ImageDraw.Draw(img)
+    draw.ellipse((20, 20, 280, 280), fill=(170, 150, 120))
+
+    calls = {"n": 0}
+
+    def fake_engine(payload, use_cls=False):
+        idx = calls["n"]
+        calls["n"] += 1
+        if idx == 1:  # 90°
+            return (
+                [([[60, 40], [200, 50], [200, 80], [60, 70]], "UNITED", 0.85)],
+                None,
+            )
+        return ([], None)
+
+    monkeypatch.setattr(ocr_mod, "_get_ocr_engine", lambda: fake_engine)
+    fixed = ensure_content_upright(img, shape_hint="coin")
+    assert fixed.tobytes() == img.tobytes()
+
+
+def test_ensure_content_upright_coin_ambiguous_no_ocr_stays_at_zero(monkeypatch):
+    """With no OCR text and modest pixel-score differences, leave orientation at 0°."""
+    import apps.catalog.image_processing as ip
+    import apps.vision.ocr as ocr_mod
+
+    img = Image.new("RGB", (300, 300), (120, 100, 80))
+    draw = ImageDraw.Draw(img)
+    draw.ellipse((25, 25, 275, 275), fill=(160, 130, 95))
+    draw.rectangle((40, 210, 260, 235), fill=(70, 55, 40))
+
+    monkeypatch.setattr(ocr_mod, "_get_ocr_engine", lambda: None)
+    score_seq = iter([6.0, 5.2, 7.1, 5.4])
+    monkeypatch.setattr(ip, "_score_coin_content_upright", lambda gray: next(score_seq))
+    fixed = ensure_content_upright(img, shape_hint="coin")
+    assert fixed.tobytes() == img.tobytes()
+
+
 def test_process_item_image_crops_sideways_sleeved_note_fixture():
     """Portrait sleeved $2 on carbon mat must crop + landscape-upright."""
     from pathlib import Path
@@ -2086,6 +2191,183 @@ def test_process_item_image_slab_falls_back_to_auto_crop_when_cutout_unisolated(
     assert w < desk.size[0] * 0.75
     assert h < desk.size[1] * 0.75
     assert h > w
+
+
+def _synthetic_coin_slab_on_glare_carbon_mat() -> Image.Image:
+    """PCGS/NGC/CACG coin slab (~0.75 aspect) on a glaring carbon mat with bright corner clutter."""
+    desk = _carbon_fiber_mat(1000, 1400)
+    draw = ImageDraw.Draw(desk)
+    # Bright laptop corner clutter at top
+    draw.polygon([(0, 0), (760, 0), (680, 160), (0, 210)], fill=(210, 212, 216))
+    # Bright diagonal glare stripe on bottom-right mat touching slab area
+    draw.polygon([(520, 760), (1000, 620), (1000, 1400), (420, 1400)], fill=(95, 98, 102))
+    # Coin slab: 450x600 -> w/h = 0.75
+    sx0, sy0, sx1, sy1 = 210, 380, 660, 980
+    draw.rounded_rectangle(
+        (sx0, sy0, sx1, sy1),
+        radius=20,
+        fill=(228, 232, 238),
+        outline=(90, 96, 104),
+        width=6,
+    )
+    draw.rectangle((sx0 + 30, sy0 + 30, sx1 - 30, sy0 + 180), fill=(250, 250, 252), outline=(45, 50, 58), width=3)
+    cx, cy = (sx0 + sx1) // 2, sy0 + 390
+    draw.ellipse((cx - 120, cy - 120, cx + 120, cy + 120), fill=(190, 178, 148), outline=(55, 50, 40), width=4)
+    return desk
+
+
+def test_coin_slab_on_glare_carbon_mat_crops_tightly():
+    from apps.catalog.image_processing import _detect_slab_rails_bounds
+
+    desk = _synthetic_coin_slab_on_glare_carbon_mat()
+    rails = _detect_slab_rails_bounds(desk)
+    assert rails is not None
+    rx0, ry0, rx1, ry1 = rails
+    rw, rh = rx1 - rx0, ry1 - ry0
+    assert 0.68 <= (rw / rh) <= 0.84
+    assert rx0 >= 190 and rx1 <= 680
+    assert ry0 >= 360 and ry1 <= 1000
+
+    # auto_crop path (detect_subject_crop_box)
+    box = detect_subject_crop_box(desk, shape_hint="slab")
+    assert box is not None
+    bw, bh = box[2] - box[0], box[3] - box[1]
+    assert 0.68 <= (bw / bh) <= 0.84
+    assert bw < desk.size[0] * 0.55
+    assert bh < desk.size[1] * 0.50
+
+    # clean_cutout + auto_crop full pipeline
+    buf = io.BytesIO()
+    desk.save(buf, format="JPEG", quality=95)
+    proc_bytes, pw, ph, ext = process_item_image(
+        buf.getvalue(),
+        clean_cutout=True,
+        auto_crop=True,
+        enhance=False,
+        shape_hint="slab",
+    )
+    assert ext == "png"
+    assert 0.68 <= (pw / ph) <= 0.84
+    assert pw < desk.size[0] * 0.55
+    assert ph < desk.size[1] * 0.55
+    with Image.open(io.BytesIO(proc_bytes)) as out:
+        assert out.convert("RGBA").getpixel((0, 0))[3] == 0
+
+
+def test_coin_slab_on_bright_white_table_crops_tightly():
+    from apps.catalog.image_processing import _detect_slab_rails_bounds
+
+    white_desk = Image.new("RGB", (1000, 1400), (235, 232, 226))
+    draw = ImageDraw.Draw(white_desk)
+    draw.rounded_rectangle(
+        (220, 260, 740, 1000),
+        radius=24,
+        fill=(215, 218, 224),
+        outline=(110, 115, 122),
+        width=6,
+    )
+    draw.rectangle((250, 290, 710, 440), fill=(248, 248, 250), outline=(75, 78, 84), width=3)
+    draw.ellipse((340, 520, 620, 800), fill=(180, 184, 190), outline=(85, 88, 94), width=4)
+
+    rails = _detect_slab_rails_bounds(white_desk)
+    assert rails is not None
+    rw, rh = rails[2] - rails[0], rails[3] - rails[1]
+    assert 0.65 <= (rw / rh) <= 0.80
+
+    buf = io.BytesIO()
+    white_desk.save(buf, format="PNG")
+    _proc, pw, ph, ext = process_item_image(
+        buf.getvalue(),
+        clean_cutout=True,
+        auto_crop=True,
+        enhance=False,
+        shape_hint="slab",
+    )
+    assert ext == "png"
+    assert 0.65 <= (pw / ph) <= 0.80
+    assert pw < white_desk.size[0] * 0.62
+    assert ph < white_desk.size[1] * 0.62
+
+
+def test_detect_slab_rails_bounds_edge_and_reject_branches():
+    from unittest.mock import patch
+
+    import numpy as np
+
+    from apps.catalog.image_processing import (
+        _detect_slab_rails_bounds,
+        _isolate_rectangular_holder,
+    )
+
+    # Tiny image
+    assert _detect_slab_rails_bounds(Image.new("RGB", (60, 80), (10, 10, 10))) is None
+    # Uniform image (< 2 peaks)
+    assert _detect_slab_rails_bounds(Image.new("RGB", (300, 400), (25, 25, 25))) is None
+
+    # Grid with vertical/horizontal bars covering every reject branch:
+    # narrow bw, non-portrait bh, bad ratio, weak side coverage (no valid outer box)
+    grid = Image.new("RGB", (400, 500), (20, 20, 20))
+    d = ImageDraw.Draw(grid)
+    for x in (40, 65, 110, 180, 250, 320, 355):
+        d.line([(x, 40), (x, 220)], fill=(230, 230, 230), width=4)
+    for y in (40, 120, 160, 210, 300, 420):
+        d.line([(20, y), (80, y)], fill=(230, 230, 230), width=4)
+    assert _detect_slab_rails_bounds(grid) is None
+
+    # Small box with area_frac < 0.06 yet valid bw >= sw*0.18, bh >= bw*1.14, 0.46 <= ratio <= 0.84
+    tiny_box = Image.new("RGB", (400, 500), (20, 20, 20))
+    td = ImageDraw.Draw(tiny_box)
+    td.rectangle((160, 180, 235, 295), outline=(240, 240, 240), width=3)
+    with patch(
+        "apps.catalog.image_processing.cv2.morphologyEx",
+        side_effect=lambda src, *_a, **_k: src,
+    ):
+        assert _detect_slab_rails_bounds(tiny_box) is None
+
+    # Pair with valid geometry & area_frac but failing min_cov / mean_cov
+    weak_cov = Image.new("RGB", (400, 500), (20, 20, 20))
+    wd = ImageDraw.Draw(weak_cov)
+    wd.line([(80, 60), (80, 360)], fill=(240, 240, 240), width=4)
+    wd.line([(320, 60), (320, 360)], fill=(240, 240, 240), width=4)
+    wd.line([(80, 60), (150, 60)], fill=(240, 240, 240), width=4)
+    wd.line([(80, 420), (320, 420)], fill=(240, 240, 240), width=4)
+    assert _detect_slab_rails_bounds(weak_cov) is None
+
+    # Cover score <= best_score branch when two valid boxes exist (second lower-score box)
+    two_boxes = Image.new("RGB", (400, 500), (20, 20, 20))
+    tb = ImageDraw.Draw(two_boxes)
+    tb.rectangle((60, 50, 340, 450), outline=(245, 245, 245), width=5)
+    tb.rectangle((100, 100, 280, 380), outline=(220, 220, 220), width=4)
+    res = _detect_slab_rails_bounds(two_boxes)
+    assert res is not None and res[0] <= 70 and res[2] >= 330
+
+    # Cover > 0.70 / None full-frame override branches in _isolate_rectangular_holder
+    src = _synthetic_coin_slab_on_glare_carbon_mat()
+    full_bounds = (0, 0, src.size[0], src.size[1])
+    with (
+        patch("apps.catalog.image_processing._detect_dark_backdrop_holder_bounds", return_value=full_bounds),
+        patch("apps.catalog.image_processing._detect_slab_rails_bounds", return_value=(210, 380, 660, 980)),
+    ):
+        cut = _isolate_rectangular_holder(src, shape_hint="slab")
+        assert cut.size[0] < src.size[0] * 0.55
+    with (
+        patch("apps.catalog.image_processing._detect_dark_backdrop_holder_bounds", return_value=full_bounds),
+        patch("apps.catalog.image_processing._detect_slab_rails_bounds", return_value=None),
+    ):
+        _isolate_rectangular_holder(src, shape_hint="slab")
+    with (
+        patch("apps.catalog.image_processing._detect_dark_backdrop_holder_bounds", return_value=full_bounds),
+        patch(
+            "apps.catalog.image_processing._detect_slab_rails_bounds",
+            return_value=(10, 10, src.size[0] - 10, src.size[1] - 10),
+        ),
+    ):
+        _isolate_rectangular_holder(src, shape_hint="slab")
+    # Dark-mat fallback when straight rails return None
+    with patch("apps.catalog.image_processing._detect_slab_rails_bounds", return_value=None):
+        fallback_cut = _isolate_rectangular_holder(_synthetic_small_pcgs_on_carbon_mat(), shape_hint="slab")
+        assert fallback_cut.size[1] > fallback_cut.size[0]
+    assert np.isfinite(float(cut.size[0]))
 
 
 

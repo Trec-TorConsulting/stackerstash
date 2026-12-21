@@ -239,6 +239,12 @@ class CollectionItem(models.Model):
         CSV = "CSV", "CSV / Bulk Import"
         MANUAL = "MANUAL", "Manual Entry"
 
+    class CertVerificationStatus(models.TextChoices):
+        VERIFIED = "VERIFIED", "Verified"
+        NOT_FOUND = "NOT_FOUND", "Not Found"
+        MISMATCH = "MISMATCH", "Mismatch"
+        UNVERIFIED = "UNVERIFIED", "Unverified"
+
     class PhotoVerificationStatus(models.TextChoices):
         NONE = "NONE", "Not Checked"
         VERIFIED = "VERIFIED", "Verified Physical Photo"
@@ -292,6 +298,12 @@ class CollectionItem(models.Model):
         max_length=20, choices=GradingService.choices, default=GradingService.NONE
     )
     cert_number = models.CharField(max_length=64, blank=True, default="", db_index=True)
+    cert_verification_status = models.CharField(
+        max_length=16, choices=CertVerificationStatus.choices, blank=True, default=""
+    )
+    cert_verified_at = models.DateTimeField(null=True, blank=True)
+    cert_verification_source = models.CharField(max_length=64, blank=True, default="")
+    cert_verification_url = models.CharField(max_length=512, blank=True, default="")
     grade = models.CharField(max_length=32, blank=True, default="")
     estimated_grade = models.CharField(max_length=32, blank=True, default="")
     estimated_grade_range = models.CharField(max_length=32, blank=True, default="")

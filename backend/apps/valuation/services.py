@@ -1216,6 +1216,7 @@ def appraise_item(
     attrs = dict(item.attributes or {})
 
     pcgs_token = _get_workspace_secret(workspace, ProviderCredential.Provider.PCGS)
+    ngc_token = _get_workspace_secret(workspace, ProviderCredential.Provider.NGC)
     gs_key = _get_workspace_secret(workspace, ProviderCredential.Provider.GREYSHEET_KEY)
     gs_tok = _get_workspace_secret(workspace, ProviderCredential.Provider.GREYSHEET_TOKEN)
     numismedia_key = _get_workspace_secret(workspace, ProviderCredential.Provider.NUMISMEDIA_KEY)
@@ -1241,7 +1242,14 @@ def appraise_item(
                 item.cert_number,
                 pcgs_token=pcgs_token,
                 psa_token=psa_token,
+                ngc_token=ngc_token,
                 workspace=workspace,
+                claimed={
+                    "grade": item.grade,
+                    "year": item.year,
+                    "denomination": item.denomination,
+                    "mint_mark": item.mint_mark,
+                },
             )
         return None
 
@@ -1404,10 +1412,17 @@ def appraise_item(
     collectr_res = results.get("collectr")
     comps_res = results.get("comps")
 
-    # 1. Enrich specs: STATIC local reference first, then PCGS > NUMISTA > AI
-    from apps.catalog.hydration import build_query_for_item, hydrate_from_static_match
+    # 1. Enrich specs: authority cert verification first, then STATIC, PCGS > NUMISTA > AI
+    from apps.catalog.hydration import (
+        apply_cert_verification_to_item,
+        build_query_for_item,
+        hydrate_from_static_match,
+    )
     from apps.catalog.reference_catalog import match_static_reference
     from apps.catalog.reference_data.banknote_guru import analyze_us_serial
+
+    if cert_res:
+        apply_cert_verification_to_item(item, cert_res, save=False)
 
     static_match = match_static_reference(
         build_query_for_item(item),

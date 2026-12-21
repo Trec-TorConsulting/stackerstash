@@ -27,15 +27,17 @@ find_derived_app() {
   for p in "${candidates[@]}"; do
     local prov="$p/embedded.mobileprovision"
     [[ -f "$prov" ]] || continue
+    codesign -d "$p" >/dev/null 2>&1 || continue
     if security cms -D -i "$prov" 2>/dev/null | grep -q "$UDID"; then
       echo "$p"
       return 0
     fi
   done
-  if ((${#candidates[@]} > 0)); then
-    echo "${candidates[0]}"
+  for p in "${candidates[@]}"; do
+    codesign -d "$p" >/dev/null 2>&1 || continue
+    echo "$p"
     return 0
-  fi
+  done
   return 1
 }
 
@@ -62,6 +64,7 @@ HBC="$(ls -1 dist/_expo/static/js/ios/*.hbc | head -1)"
 
 rm -rf "$STAGED"
 ditto "$SRC" "$STAGED"
+rm -f "$STAGED/ip.txt"
 cp "$HBC" "$STAGED/main.jsbundle"
 
 ENT="/tmp/StackersStash.entitlements"

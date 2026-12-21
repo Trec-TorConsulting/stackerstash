@@ -62,10 +62,11 @@ def resilient_get(
     for attempt in range(max_retries + 1):
         try:
             resp = client.get(url, **kwargs)
-            if resp.status_code in {429, 502, 503, 504} and attempt < max_retries:
+            status_code = getattr(resp, "status_code", 200)
+            if status_code in {429, 502, 503, 504} and attempt < max_retries:
                 time.sleep(min(2.0, (0.25 * (2**attempt)) + (secrets.randbelow(150) / 1000.0)))
                 continue
-            if resp.status_code >= 500:
+            if status_code >= 500:
                 _record_cb_failure(cache, open_key, fail_key, provider_name)
             else:
                 try:
@@ -165,81 +166,23 @@ def lookup_pcgs_cert(
     timeout: float = 10.0,
     workspace: Any = None,
 ) -> dict[str, Any] | None:
-    """Query PCGS Public API for cert details and price guide value when BYOK token is set."""
+    """Query PCGS Public API via CertAuthorityRegistry, retaining non-price facts."""
     if not cert_number or not pcgs_token:
         return None
-    from apps.vision.cache import lookup_cert_cache, store_cert_cache
-    from config.safe_http import encode_cert_number
+    from apps.valuation.cert_authorities import (
+        DEFAULT_CERT_AUTHORITY_REGISTRY,
+        CertVerificationStatus,
+    )
 
-    try:
-        encoded_cert = encode_cert_number(cert_number)
-    except ValueError:
-        return None
-
-    cached = lookup_cert_cache("PCGS", cert_number, workspace=workspace)
-    if cached and cached.get("market_value"):
-        return {
-            "market_value": Decimal(str(cached["market_value"])),
-            "source": cached.get("source") or "PCGS",
-            "specs": _hydrate_cached_specs(cached.get("specs") or {}),
-            "raw": cached.get("raw") or {},
-        }
-
-    url = f"https://api.pcgs.com/publicapi/coindetails/GetCoinFactsByCertNo/{encoded_cert}"
-    try:
-        with httpx.Client(timeout=timeout) as client:
-            resp = client.get(
-                url,
-                headers={"Authorization": f"bearer {pcgs_token}"},
-            )
-            if resp.status_code != 200:
-                return None
-            data = resp.json()
-            price = data.get("PriceGuideValue") or data.get("PCGSPriceGuide")
-            specs: dict[str, Any] = {}
-            if data.get("Mintage"):
-                try:
-                    specs["mintage"] = int(str(data["Mintage"]).replace(",", ""))
-                except ValueError:
-                    pass
-            if data.get("MintMark"):
-                specs["mint_mark"] = str(data["MintMark"])[:16]
-            if data.get("Designer"):
-                specs["designer"] = str(data["Designer"])[:120]
-            if data.get("Diameter"):
-                try:
-                    specs["diameter_mm"] = Decimal(str(data["Diameter"])).quantize(Decimal("0.01"))
-                except Exception as exc:
-                    logger.debug("Invalid PCGS diameter %r: %s", data.get("Diameter"), exc)
-            if data.get("Weight"):
-                try:
-                    specs["gross_weight_grams"] = Decimal(str(data["Weight"])).quantize(Decimal("0.0001"))
-                except Exception as exc:
-                    logger.debug("Invalid PCGS weight %r: %s", data.get("Weight"), exc)
-            if data.get("PCGSNo"):
-                specs["catalog_numbers"] = {"PCGS": str(data["PCGSNo"])}
-            if price is not None and Decimal(str(price)) > 0:
-                mv = Decimal(str(price)).quantize(Decimal("0.01"))
-                store_cert_cache(
-                    "PCGS",
-                    cert_number,
-                    {
-                        "market_value": str(mv),
-                        "source": "PCGS",
-                        "specs": _serialize_specs_for_cache(specs),
-                        "raw": data,
-                    },
-                    source="PCGS",
-                    workspace=workspace,
-                )
-                return {
-                    "market_value": mv,
-                    "source": "PCGS",
-                    "specs": specs,
-                    "raw": data,
-                }
-    except Exception as exc:
-        logger.warning("PCGS lookup failed for cert %s: %s", cert_number, exc)
+    res = DEFAULT_CERT_AUTHORITY_REGISTRY.verify(
+        "PCGS",
+        cert_number,
+        workspace=workspace,
+        explicit_token=pcgs_token,
+        timeout=timeout,
+    )
+    if res.status in {CertVerificationStatus.VERIFIED, CertVerificationStatus.MISMATCH}:
+        return res.to_legacy_dict()
     return None
 
 
@@ -282,28 +225,57 @@ def lookup_cert_metadata(
     cert_number: str,
     pcgs_token: str | None = None,
     psa_token: str | None = None,
+    ngc_token: str | None = None,
     timeout: float = 10.0,
     workspace: Any = None,
+    claimed: dict[str, Any] | None = None,
 ) -> dict[str, Any] | None:
-    """Resolve cert data (PCGS/PSA API when token exists) or official verification link."""
-    cert = cert_number.strip()
-    if not cert or grading_service == "NONE":
+    """Resolve cert metadata via CertAuthorityRegistry or static verification URL."""
+    svc = (grading_service or "").strip().upper()
+    cert = (cert_number or "").strip()
+    if not cert or not svc or svc == "NONE":
         return None
-    if grading_service == "PCGS" and pcgs_token:
-        pcgs_res = lookup_pcgs_cert(cert, pcgs_token, timeout=timeout, workspace=workspace)
+    from apps.valuation.cert_authorities import (
+        DEFAULT_CERT_AUTHORITY_REGISTRY,
+        CertVerificationStatus,
+    )
+
+    explicit_map = {"PCGS": pcgs_token, "PSA": psa_token, "NGC": ngc_token}
+    explicit_tok = explicit_map.get(svc)
+    if svc == "PCGS" and explicit_tok:
+        pcgs_res = lookup_pcgs_cert(cert, explicit_tok, timeout=timeout, workspace=workspace)
         if pcgs_res:
             return pcgs_res
-    if grading_service == "PSA" and psa_token:
-        psa_res = lookup_psa_cert(cert, psa_token, timeout=timeout)
+    elif svc == "PSA" and explicit_tok:
+        psa_res = lookup_psa_cert(cert, explicit_tok, timeout=timeout, workspace=workspace)
         if psa_res:
             return psa_res
-    url = build_cert_verification_url(grading_service, cert)
+    else:
+        res = DEFAULT_CERT_AUTHORITY_REGISTRY.verify(
+            svc,
+            cert,
+            workspace=workspace,
+            explicit_token=explicit_tok,
+            timeout=timeout,
+            claimed=claimed,
+        )
+        if res.status in {
+            CertVerificationStatus.VERIFIED,
+            CertVerificationStatus.MISMATCH,
+            CertVerificationStatus.NOT_FOUND,
+        } or res.verification_url:
+            return res.to_legacy_dict()
+    url = build_cert_verification_url(svc, cert)
     if not url:
         return None
     return {
-        "source": grading_service,
+        "source": svc,
+        "grading_service": svc,
         "cert_number": cert,
         "verification_url": url,
+        "cert_verification_status": CertVerificationStatus.UNVERIFIED.value,
+        "cert_verification_source": svc,
+        "cert_verification_url": url,
         "market_value": None,
         "raw": {"cert_number": cert, "verification_url": url},
     }
@@ -934,73 +906,30 @@ def _card_cache_key(prefix: str, *parts: str) -> str:
 
 
 def lookup_psa_cert(
-    cert_number: str, psa_token: str, timeout: float = 10.0
+    cert_number: str,
+    psa_token: str,
+    timeout: float = 10.0,
+    workspace: Any = None,
 ) -> dict[str, Any] | None:
-    """Query PSA Public Cert API when PSA_API_TOKEN is configured."""
+    """Query PSA Public Cert API via CertAuthorityRegistry and unified cert cache."""
     cert = cert_number.strip()
     if not cert or not psa_token:
         return None
-    from django.core.cache import cache
+    from apps.valuation.cert_authorities import (
+        DEFAULT_CERT_AUTHORITY_REGISTRY,
+        CertVerificationStatus,
+    )
 
-    from config.safe_http import encode_cert_number
-
-    try:
-        encoded_cert = encode_cert_number(cert)
-    except ValueError:
-        return None
-
-    cache_key = _card_cache_key("psa_cert", cert)
-    cached = cache.get(cache_key)
-    if cached is not None:
-        return cached or None
-
-    url = f"https://api.psacard.com/publicapi/cert/GetByCertNumber/{encoded_cert}"
-    headers = {"Authorization": f"bearer {psa_token}", "Accept": "application/json"}
-    try:
-        with httpx.Client(timeout=timeout) as client:
-            resp = client.get(url, headers=headers)
-            resp.raise_for_status()
-            data = resp.json()
-        psa_cert = data.get("PSACert") or data
-        if not isinstance(psa_cert, dict) or not psa_cert.get("CertNumber"):
-            cache.set(cache_key, False, timeout=3600)
-            return None
-        subject = str(psa_cert.get("Subject") or "").strip()
-        brand = str(psa_cert.get("Brand") or "").strip()
-        year = str(psa_cert.get("Year") or "").strip()
-        card_num = str(psa_cert.get("CardNumber") or "").strip()
-        grade_desc = str(psa_cert.get("GradeDescription") or psa_cert.get("CardGrade") or "").strip()
-        pop = psa_cert.get("TotalPopulation")
-        pop_higher = psa_cert.get("PopulationHigher")
-        spec_id = psa_cert.get("SpecID")
-        label_type = str(psa_cert.get("LabelType") or "").strip()
-        qualifier = str(psa_cert.get("Qualifier") or "").strip()
-        res = {
-            "source": "PSA",
-            "cert_number": cert,
-            "verification_url": build_cert_verification_url("PSA", cert),
-            "market_value": None,
-            "grade": grade_desc,
-            "specs": {
-                "set_name": brand,
-                "card_number": card_num,
-                "year": year,
-                "title": " ".join(p for p in [year, brand, subject, f"#{card_num}" if card_num else ""] if p),
-                "psa_spec_id": spec_id,
-                "total_population": pop,
-                "population_higher": pop_higher,
-                "psa_pop": pop,
-                "psa_pop_higher": pop_higher,
-                **({"psa_label_type": label_type} if label_type else {}),
-                **({"psa_qualifier": qualifier} if qualifier else {}),
-            },
-            "raw": psa_cert,
-        }
-        cache.set(cache_key, res, timeout=86400)
-        return res
-    except Exception as exc:
-        logger.warning("PSA cert lookup failed for %s: %s", cert, exc)
-        return None
+    res = DEFAULT_CERT_AUTHORITY_REGISTRY.verify(
+        "PSA",
+        cert,
+        workspace=workspace,
+        explicit_token=psa_token,
+        timeout=timeout,
+    )
+    if res.status in {CertVerificationStatus.VERIFIED, CertVerificationStatus.MISMATCH}:
+        return res.to_legacy_dict()
+    return None
 
 
 def _select_pokemon_tcg_price(prices: dict[str, Any], card_finish: str = "") -> tuple[Decimal | None, Decimal | None, Decimal | None]:

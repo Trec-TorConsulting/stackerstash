@@ -33,6 +33,10 @@ install_via_lockdown() {
     echo "ideviceinstaller not found (brew install libimobiledevice ideviceinstaller)" >&2
     return 1
   fi
+  if command -v idevice_id >/dev/null 2>&1 && ! idevice_id -l 2>/dev/null | grep -q "$UDID"; then
+    echo "No USB device found for $UDID — plug the iPhone in via USB, unlock it (or open Xcode → Window → Devices and Simulators to refresh Wi-Fi tunnel), then re-run: make ios-install (or mobile/scripts/install-staged-ios.sh)" >&2
+    return 1
+  fi
   if ! idevicepair validate -u "$UDID" >/dev/null 2>&1; then
     echo "lockdown not paired for $UDID — unlock phone, USB, Trust, then: idevicepair pair" >&2
     return 1
@@ -63,11 +67,37 @@ while (( SECONDS < deadline )); do
 done
 
 if grep -q "$UDID" /tmp/devicectl.out 2>/dev/null; then
+  INSTALL_LOG="/tmp/devicectl-install.log"
+  : >"$INSTALL_LOG"
   echo "installing $APP → $UDID (devicectl)"
-  run_devicectl device install app --device "$UDID" "$APP"
-  echo "launching $BUNDLE_ID"
-  run_devicectl device process launch --device "$UDID" "$BUNDLE_ID" || true
-  echo "INSTALL_OK"
+  if run_devicectl device install app --device "$UDID" "$APP" 2>&1 | tee "$INSTALL_LOG"; then
+    echo "launching $BUNDLE_ID"
+    run_devicectl device process launch --device "$UDID" "$BUNDLE_ID" || true
+    echo "INSTALL_OK"
+    exit 0
+  fi
+  if grep -qE "Failed to allocate RSD device|0xE8000003|CoreDeviceError" "$INSTALL_LOG" 2>/dev/null; then
+    echo "CoreDevice RSD tunnel looks stale — restarting CoreDeviceService and retrying once…"
+    pkill -f CoreDeviceService 2>/dev/null || true
+    sleep 5
+    retry_deadline=$((SECONDS + 30))
+    while (( SECONDS < retry_deadline )); do
+      if run_devicectl list devices 2>/dev/null | tee /tmp/devicectl.out | grep -q "$UDID"; then
+        break
+      fi
+      sleep 3
+    done
+    if grep -q "$UDID" /tmp/devicectl.out 2>/dev/null; then
+      if run_devicectl device install app --device "$UDID" "$APP" 2>&1 | tee "$INSTALL_LOG"; then
+        echo "launching $BUNDLE_ID"
+        run_devicectl device process launch --device "$UDID" "$BUNDLE_ID" || true
+        echo "INSTALL_OK"
+        exit 0
+      fi
+    fi
+  fi
+  echo "devicectl install failed — falling back to lockdown install (USB)"
+  install_via_lockdown
   exit 0
 fi
 

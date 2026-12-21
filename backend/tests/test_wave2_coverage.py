@@ -1014,11 +1014,11 @@ def test_vision_services_remaining_branches(user_a):
             assert out_ungr["taxonomy_path_grounded"] is False
 
     # _ocr_text_candidate_is_grounded & _cached_ocr_text_hit_is_safe (lines 696-777)
-    assert vis_svc._ocr_text_candidate_is_grounded("CHARIZARD", {"card_game": "Pokemon"}, {"category": "CARD", "card_game": "Pokemon"}) is True
+    assert vis_svc._ocr_text_candidate_is_grounded("CHARIZARD", {"card_game": "Pokemon"}, {"title": "Charizard", "category": "CARD", "card_game": "Pokemon"}) is True
     assert vis_svc._ocr_text_candidate_is_grounded("1921 LIBERTY", {}, {"purity": "bad", "weight_value": "bad", "title": "1921", "metal_type": "NONE"}) is False
     assert vis_svc._ocr_text_candidate_is_grounded("1921 ONE DOLLAR", {}, {"title": "Silver", "metal_type": "SILVER", "denomination": "$1"}) is False
-    assert vis_svc._ocr_text_candidate_is_grounded("100 DINAR", {}, {"title": "Coin", "denomination": "100 Dinar", "metal_type": "NONE"}) is True
-    assert vis_svc._ocr_text_candidate_is_grounded("TWENTY PESO", {}, {"title": "Coin", "denomination": "$1 Peso", "metal_type": "NONE"}) is True
+    assert vis_svc._ocr_text_candidate_is_grounded("100 DINAR", {}, {"title": "100 Dinar", "denomination": "100 Dinar", "metal_type": "NONE"}) is True
+    assert vis_svc._ocr_text_candidate_is_grounded("TWENTY PESO", {}, {"title": "20 Peso", "denomination": "$1 Peso", "metal_type": "NONE"}) is True
     assert vis_svc._ocr_text_candidate_is_grounded("RANDOM TEXT", {}, {"title": "Coin", "denomination": "500 Yen", "metal_type": "NONE"}) is False
     assert vis_svc._ocr_text_candidate_is_grounded("PLAIN", {}, {"title": "Mystery Coin", "metal_type": "NONE"}) is False
     assert vis_svc._ocr_text_candidate_is_grounded("PLAIN", {"series": "Morgan"}, {"title": "Morgan", "metal_type": "NONE"}) is True

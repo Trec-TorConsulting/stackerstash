@@ -290,8 +290,12 @@ def test_holder_quad_alpha_gasket_and_slab_extraction():
     ):
         assert ip._coinsnap_coin_from_holder(slab_rgb.convert("RGBA"), enhance=False) is None
 
+    opaque_slab = Image.new("RGBA", (220, 320), (0, 0, 0, 0))
+    from PIL import ImageDraw
+
+    ImageDraw.Draw(opaque_slab).rectangle((10, 10, 210, 310), fill=(220, 220, 220, 255))
     with (
-        patch("apps.catalog.image_processing._isolate_rectangular_holder", return_value=Image.new("RGBA", (200, 300), (0, 0, 0, 0))),
+        patch("apps.catalog.image_processing._isolate_rectangular_holder", return_value=opaque_slab),
         patch("apps.catalog.image_processing._cutout_has_clean_transparent_margin", return_value=True),
         patch("apps.catalog.image_processing._coinsnap_coin_from_holder", return_value=None),
         patch("apps.catalog.image_processing.detect_circular_coin", return_value=None),

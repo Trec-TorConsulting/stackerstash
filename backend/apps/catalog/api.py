@@ -26,8 +26,6 @@ from apps.valuation.valuation_math import liquidation_value_unit, quantize_money
 from config.csv_safety import csv_safe_cell
 from config.media_signing import build_signed_media_url
 
-from .image_variants import apply_variants, variant_storage_names
-
 from .holds import HOLD_BLOCKED_STATUSES, assert_not_on_hold
 from .image_processing import (
     _is_tight_slab_cutout,
@@ -36,6 +34,7 @@ from .image_processing import (
     process_item_image,
     rotate_item_image,
 )
+from .image_variants import apply_variants, variant_storage_names
 from .importer import (
     TARGET_FIELDS,
     import_mapped_csv,
@@ -138,6 +137,10 @@ class ItemIn(Schema):
     purity: Decimal = Decimal("0.999000")
     grading_service: str = CollectionItem.GradingService.NONE
     cert_number: str = ""
+    cert_verification_status: str = ""
+    cert_verified_at: datetime | None = None
+    cert_verification_source: str = ""
+    cert_verification_url: str = ""
     grade: str = ""
     estimated_grade: str = ""
     ai_confidence: float | None = None
@@ -287,6 +290,13 @@ class ItemOut(Schema):
     fine_troy_oz: Decimal
     grading_service: str
     cert_number: str
+    cert_verification_status: str = ""
+    cert_verified_at: datetime | None = None
+    cert_verification_source: str = ""
+    cert_verification_url: str = ""
+    cert_population: int | None = None
+    cert_population_higher: int | None = None
+    cert_warnings: list[str] = []
     grade: str
     estimated_grade: str
     estimated_grade_range: str
@@ -563,6 +573,22 @@ def _item_to_out(
         fine_troy_oz=item.fine_troy_oz,
         grading_service=item.grading_service,
         cert_number=item.cert_number,
+        cert_verification_status=item.cert_verification_status or "",
+        cert_verified_at=item.cert_verified_at,
+        cert_verification_source=item.cert_verification_source or "",
+        cert_verification_url=item.cert_verification_url or "",
+        cert_population=(
+            int(attrs["population"])
+            if attrs.get("population") not in (None, "") and str(attrs.get("population")).isdigit()
+            else None
+        ),
+        cert_population_higher=(
+            int(attrs["population_higher"])
+            if attrs.get("population_higher") not in (None, "")
+            and str(attrs.get("population_higher")).isdigit()
+            else None
+        ),
+        cert_warnings=list(attrs.get("cert_warnings") or []),
         grade=item.grade,
         estimated_grade=item.estimated_grade,
         estimated_grade_range=item.estimated_grade_range,
@@ -1153,6 +1179,23 @@ def create_item(request, payload: ItemIn):
         purity=payload.purity,
         grading_service=payload.grading_service,
         cert_number=payload.cert_number.strip(),
+        cert_verification_status=(
+            payload.cert_verification_status.strip().upper()
+            if payload.cert_verification_status.strip().upper()
+            in dict(CollectionItem.CertVerificationStatus.choices)
+            else ""
+        ),
+        cert_verified_at=(
+            payload.cert_verified_at
+            or (
+                timezone.now()
+                if payload.cert_verification_status.strip().upper()
+                in {"VERIFIED", "MISMATCH", "NOT_FOUND"}
+                else None
+            )
+        ),
+        cert_verification_source=payload.cert_verification_source.strip()[:64],
+        cert_verification_url=payload.cert_verification_url.strip()[:512],
         grade=payload.grade.strip(),
         estimated_grade=payload.estimated_grade.strip(),
         ai_confidence=None,
