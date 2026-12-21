@@ -512,15 +512,16 @@ def _normalize_candidate(
     from apps.catalog.silverback import normalize_silverback_candidate
     from apps.catalog.us_circulating import normalize_us_circulating_candidate
 
-    candidate = normalize_goldback_candidate(candidate)
-    candidate = normalize_silverback_candidate(candidate)
-    candidate = normalize_us_circulating_candidate(candidate)
-    candidate = normalize_fractional_metal_candidate(candidate)
-    candidate = canonicalize_identity_candidate(
-        candidate,
-        ocr_text=ocr_text,
-        barcode_hint=barcode_hint,
-    )
+    if not raw.get("cert_verified"):
+        candidate = normalize_goldback_candidate(candidate)
+        candidate = normalize_silverback_candidate(candidate)
+        candidate = normalize_us_circulating_candidate(candidate)
+        candidate = normalize_fractional_metal_candidate(candidate)
+        candidate = canonicalize_identity_candidate(
+            candidate,
+            ocr_text=ocr_text,
+            barcode_hint=barcode_hint,
+        )
     # Paper/cardstock TCG & sports cards default to no metal. Keep bullion only when
     # the payload looks like a real precious-metal card (not "Gold Parallel" finishes).
     if is_card and not _looks_like_precious_metal_card(candidate):
@@ -528,7 +529,7 @@ def _normalize_candidate(
         candidate["weight_value"] = 0
         candidate["purity"] = 0.0
         candidate.pop("fractional_metal_key", None)
-    if not is_card:
+    if not is_card and not raw.get("cert_verified"):
         _apply_lincoln_memorial_copper_specs(candidate)
     base_conf = float(candidate.get("ai_confidence") or 0.0)
     raw_fc = raw.get("field_confidences") if isinstance(raw.get("field_confidences"), dict) else {}
@@ -552,6 +553,22 @@ def _normalize_candidate(
         candidate["catalog_matcher_version"] = raw["catalog_matcher_version"]
     if raw.get("collection_set_key"):
         candidate["collection_set_key"] = raw["collection_set_key"]
+    for meta_key in (
+        "cert_verified",
+        "cert_verification_status",
+        "cert_verification_source",
+        "cert_verification_url",
+        "cert_warnings",
+        "cert_discrepancies",
+        "verification_url",
+        "designation",
+        "is_details_grade",
+        "population",
+        "population_higher",
+        "official_images",
+    ):
+        if raw.get(meta_key) not in (None, "", [], {}):
+            candidate[meta_key] = raw[meta_key]
     return candidate
 
 
@@ -1097,7 +1114,12 @@ def _enrich_candidate_from_catalog(
     from apps.valuation.providers import lookup_numista_specs, lookup_pcgs_cert
 
     pcgs_token = _get_secret(workspace, ProviderCredential.Provider.PCGS)
-    if candidate.get("grading_service") == "PCGS" and candidate.get("cert_number") and pcgs_token:
+    if (
+        not candidate.get("cert_verified")
+        and candidate.get("grading_service") == "PCGS"
+        and candidate.get("cert_number")
+        and pcgs_token
+    ):
         pcgs_res = lookup_pcgs_cert(candidate["cert_number"], pcgs_token, workspace=workspace)
         if pcgs_res and pcgs_res.get("market_value") and not candidate.get("estimated_value_usd"):
             candidate["estimated_value_usd"] = float(pcgs_res["market_value"])
@@ -1117,6 +1139,8 @@ def _enrich_candidate_from_catalog(
             if specs.get("gross_weight_grams") and not candidate.get("weight_value"):
                 candidate["weight_value"] = float(specs["gross_weight_grams"])
                 candidate["weight_unit"] = "G"
+    if candidate.get("cert_verified"):
+        return candidate
     from apps.catalog.fractional_metal import normalize_fractional_metal_candidate
     from apps.catalog.goldback import normalize_goldback_candidate
     from apps.catalog.silverback import normalize_silverback_candidate
@@ -1271,6 +1295,15 @@ def _cached_ocr_text_hit_is_safe(provider_used: str | None, candidate: dict[str,
         try:
             return int(cand.get("catalog_matcher_version") or 0) >= CATALOG_MATCHER_VERSION
         except (TypeError, ValueError):
+            return False
+    if str(cand.get("title") or "").strip().lower() == "2026 emerging liberty dime":
+        from apps.catalog.us_circulating import is_emerging_liberty_dime
+
+        svc = str(cand.get("grading_service") or "NONE").strip().upper()
+        notes_s = str(cand.get("notes") or "")
+        if (svc not in ("", "NONE") and str(cand.get("category") or "").upper() != "SLAB") or (
+            notes_s and not is_emerging_liberty_dime(notes_s)
+        ):
             return False
     if prov != "OCR_TEXT":
         return True
@@ -1553,9 +1586,21 @@ def _record_vision_success(
     cache_result: bool = True,
     *,
     ocr_text: str = "",
+    deadline: float | None = None,
+    stage_a_checked: set[tuple[str, str]] | None = None,
 ) -> dict[str, Any]:
     effective_ocr = ocr_text or str((res.get("raw") or {}).get("ocr_text") or "")
     candidate = _normalize_candidate(res["parsed"], barcode_hint, ocr_text=effective_ocr)
+    if (
+        deadline is not None
+        and provider_used not in ("CERT_LOOKUP", "CACHE", "MANUAL")
+    ):
+        candidate = _confirm_slab_candidate_with_authority(
+            candidate,
+            workspace=workspace,
+            deadline=deadline,
+            stage_a_checked=stage_a_checked,
+        )
     if provider_used in ("LOCAL_CATALOG", "COLLECTION_LEARNING") and "catalog_matcher_version" not in candidate:
         from apps.catalog.reference_catalog import CATALOG_MATCHER_VERSION
 
@@ -1622,6 +1667,12 @@ def _record_vision_success(
         "warning": warning,
         "verification_status": verification_status,
         "verification_warnings": verification_warnings,
+        "cert_verification_status": str(candidate.get("cert_verification_status") or ""),
+        "cert_verification_source": str(candidate.get("cert_verification_source") or ""),
+        "cert_verification_url": str(
+            candidate.get("cert_verification_url") or candidate.get("verification_url") or ""
+        ),
+        "cert_warnings": list(candidate.get("cert_warnings") or []),
         "quota_deferred": quota_deferred,
     }
 
@@ -1644,24 +1695,203 @@ def _cert_lookup_is_sufficient(parsed: dict[str, Any]) -> bool:
 def _parsed_from_cert_lookup(hints: dict[str, Any], lookup: dict[str, Any]) -> dict[str, Any]:
     raw = lookup.get("raw") if isinstance(lookup.get("raw"), dict) else {}
     specs = lookup.get("specs") if isinstance(lookup.get("specs"), dict) else {}
-    catalog = specs.get("catalog_numbers") if isinstance(specs.get("catalog_numbers"), dict) else {}
-    parsed = {
+    catalog = (
+        lookup.get("catalog_numbers")
+        if isinstance(lookup.get("catalog_numbers"), dict) and lookup.get("catalog_numbers")
+        else specs.get("catalog_numbers") if isinstance(specs.get("catalog_numbers"), dict) else {}
+    )
+    status = str(lookup.get("cert_verification_status") or lookup.get("verification_status") or "VERIFIED").upper()
+    parsed: dict[str, Any] = {
         "category": "SLAB",
-        "title": str(lookup.get("title") or raw.get("Name") or raw.get("Title") or raw.get("CoinName") or "").strip(),
+        "title": str(
+            lookup.get("title") or raw.get("Name") or raw.get("Title") or raw.get("CoinName") or ""
+        ).strip(),
         "year": str(lookup.get("year") or raw.get("Year") or "").strip(),
         "denomination": str(lookup.get("denomination") or raw.get("Denomination") or "").strip(),
+        "mint_mark": str(lookup.get("mint_mark") or specs.get("mint_mark") or raw.get("MintMark") or "").strip(),
+        "series": str(lookup.get("series") or specs.get("series") or "").strip(),
+        "variety": str(lookup.get("variety") or specs.get("variety") or "").strip(),
         "grade": str(lookup.get("grade") or raw.get("Grade") or raw.get("GradeName") or "").strip(),
-        "grading_service": hints.get("grading_service") or "",
-        "cert_number": hints.get("cert_number") or "",
+        "designation": str(lookup.get("designation") or specs.get("designation") or raw.get("Designation") or "").strip(),
+        "is_details_grade": bool(lookup.get("is_details_grade") or specs.get("is_details_grade")),
+        "country": str(lookup.get("country") or specs.get("country") or "").strip(),
+        "composition": str(lookup.get("composition") or specs.get("composition") or "").strip(),
+        "metal_type": str(lookup.get("metal_type") or specs.get("metal_type") or "").strip(),
+        "weight": str(lookup.get("weight") or specs.get("weight") or "").strip(),
+        "grading_service": hints.get("grading_service") or lookup.get("grading_service") or "",
+        "cert_number": hints.get("cert_number") or lookup.get("cert_number") or "",
         "catalog_numbers": catalog,
-        "ai_confidence": 0.9,
+        "ai_confidence": 0.95 if status == "VERIFIED" else 0.9,
+        "cert_verification_status": status,
+        "cert_verification_source": str(
+            lookup.get("cert_verification_source") or lookup.get("source") or hints.get("grading_service") or ""
+        ),
+        "cert_verification_url": str(
+            lookup.get("cert_verification_url") or lookup.get("verification_url") or ""
+        ),
+        "cert_verified": status in {"VERIFIED", "MISMATCH"},
+        "cert_warnings": list(lookup.get("warnings") or []),
+        "cert_discrepancies": list(lookup.get("discrepancies") or []),
     }
+    for key in (
+        "population",
+        "population_higher",
+        "official_images",
+        "gross_weight_grams",
+        "diameter_mm",
+        "mintage",
+        "designer",
+        "edge_type",
+        "set_name",
+        "card_number",
+    ):
+        val = lookup.get(key) if lookup.get(key) is not None else specs.get(key)
+        if val not in (None, "", [], {}):
+            parsed[key] = val
     for key, value in specs.items():
         if key not in parsed and value not in (None, "", [], {}):
             parsed[key] = value
     if lookup.get("verification_url"):
         parsed["verification_url"] = lookup["verification_url"]
     return parsed
+
+
+def _apply_authority_fields_to_candidate(
+    candidate: dict[str, Any], lookup: dict[str, Any]
+) -> dict[str, Any]:
+    """Authoritatively merge verified cert facts over AI/OCR guesses."""
+    status = str(lookup.get("cert_verification_status") or "VERIFIED").upper()
+    url = str(lookup.get("cert_verification_url") or lookup.get("verification_url") or "")
+    source = str(lookup.get("cert_verification_source") or lookup.get("source") or "")
+    specs = lookup.get("specs") if isinstance(lookup.get("specs"), dict) else {}
+
+    candidate["category"] = "SLAB"
+    candidate["cert_verified"] = True
+    candidate["cert_verification_status"] = status
+    candidate["cert_verification_source"] = source
+    candidate["cert_verification_url"] = url
+    if url:
+        candidate["verification_url"] = url
+    if lookup.get("warnings"):
+        candidate["cert_warnings"] = list(lookup["warnings"])
+    if lookup.get("discrepancies"):
+        candidate["cert_discrepancies"] = list(lookup["discrepancies"])
+
+    for field in (
+        "title",
+        "year",
+        "denomination",
+        "mint_mark",
+        "series",
+        "variety",
+        "grade",
+        "designation",
+        "country",
+        "composition",
+        "metal_type",
+        "weight",
+        "gross_weight_grams",
+        "diameter_mm",
+        "mintage",
+        "designer",
+        "edge_type",
+        "population",
+        "population_higher",
+        "official_images",
+        "set_name",
+        "card_number",
+    ):
+        val = lookup.get(field) if lookup.get(field) not in (None, "", [], {}) else specs.get(field)
+        if val not in (None, "", [], {}):
+            candidate[field] = val
+    if lookup.get("is_details_grade") or specs.get("is_details_grade"):
+        candidate["is_details_grade"] = True
+    cats = lookup.get("catalog_numbers") or specs.get("catalog_numbers")
+    if isinstance(cats, dict) and cats:
+        merged_cats = dict(candidate.get("catalog_numbers") or {})
+        merged_cats.update({str(k): str(v) for k, v in cats.items() if v not in (None, "")})
+        candidate["catalog_numbers"] = merged_cats
+    return candidate
+
+
+def _confirm_slab_candidate_with_authority(
+    candidate: dict[str, Any],
+    *,
+    workspace: Workspace,
+    deadline: float,
+    stage_a_checked: set[tuple[str, str]] | None = None,
+) -> dict[str, Any]:
+    """Stage B post-OCR_TEXT / post-Vision slab certification confirmation."""
+    from apps.catalog.reference_data.cert_patterns import build_cert_verification_url
+    from apps.valuation.providers import lookup_cert_metadata
+
+    service = str(candidate.get("grading_service") or "").strip().upper()
+    cert = str(candidate.get("cert_number") or "").strip()
+    if not service or service == "NONE" or not cert:
+        return candidate
+    if candidate.get("cert_verified"):
+        return candidate
+
+    static_url = build_cert_verification_url(service, cert) or ""
+    if stage_a_checked is not None and (service, cert) in stage_a_checked:
+        candidate.setdefault("cert_verification_status", "UNVERIFIED")
+        if static_url:
+            candidate.setdefault("cert_verification_url", static_url)
+            candidate.setdefault("verification_url", static_url)
+        return candidate
+
+    remaining = deadline - time.monotonic()
+    if remaining < 5.0:
+        logger.info("Skipping Stage B cert confirmation; under 5 seconds remain")
+        candidate.setdefault("cert_verification_status", "UNVERIFIED")
+        if static_url:
+            candidate.setdefault("cert_verification_url", static_url)
+            candidate.setdefault("verification_url", static_url)
+        return candidate
+
+    try:
+        lookup = lookup_cert_metadata(
+            service,
+            cert,
+            pcgs_token=_get_secret(workspace, ProviderCredential.Provider.PCGS) or None,
+            psa_token=_get_secret(workspace, ProviderCredential.Provider.PSA_API_TOKEN) or None,
+            ngc_token=_get_secret(workspace, ProviderCredential.Provider.NGC) or None,
+            timeout=min(4.0, max(1.0, remaining - 1.0)),
+            workspace=workspace,
+            claimed=candidate,
+        )
+    except Exception as exc:
+        logger.warning("Stage B cert confirmation failed: %s", _sanitize_error_message(str(exc)))
+        candidate["cert_verification_status"] = "UNVERIFIED"
+        if static_url:
+            candidate["cert_verification_url"] = static_url
+            candidate["verification_url"] = static_url
+        return candidate
+
+    if not isinstance(lookup, dict):
+        candidate["cert_verification_status"] = "UNVERIFIED"
+        if static_url:
+            candidate["cert_verification_url"] = static_url
+            candidate["verification_url"] = static_url
+        return candidate
+
+    status = str(lookup.get("cert_verification_status") or "").upper()
+    if not status and _cert_lookup_is_sufficient(_parsed_from_cert_lookup({"grading_service": service, "cert_number": cert}, lookup)):
+        status = "VERIFIED"
+        lookup = dict(lookup, cert_verification_status="VERIFIED")
+
+    if status in {"VERIFIED", "MISMATCH"}:
+        return _apply_authority_fields_to_candidate(candidate, lookup)
+
+    url = str(lookup.get("cert_verification_url") or lookup.get("verification_url") or static_url)
+    candidate["cert_verification_status"] = status if status == "NOT_FOUND" else "UNVERIFIED"
+    candidate["cert_verification_source"] = str(lookup.get("cert_verification_source") or lookup.get("source") or service)
+    if url:
+        candidate["cert_verification_url"] = url
+        candidate["verification_url"] = url
+    if lookup.get("warnings"):
+        candidate["cert_warnings"] = list(lookup["warnings"])
+    return candidate
 
 
 def _identify_with_platform_gemini(
@@ -1676,6 +1906,7 @@ def _identify_with_platform_gemini(
     provider_errors: list[str],
     cache_result: bool = True,
     ocr_text: str = "",
+    stage_a_checked: set[tuple[str, str]] | None = None,
 ) -> dict[str, Any] | None:
     """Metered server-key Gemini when the vault has no vision BYOK credential."""
     from apps.accounts.platform_vision import (
@@ -1723,6 +1954,8 @@ def _identify_with_platform_gemini(
             intake_mode,
             cache_result=cache_result,
             ocr_text=ocr_text,
+            deadline=deadline,
+            stage_a_checked=stage_a_checked,
         )
     except Exception as exc:
         if reserved:
@@ -1741,11 +1974,12 @@ def _try_live_cert_identification(
     barcode_hint: str | None,
     intake_mode: str,
     deadline: float,
+    stage_a_checked: set[tuple[str, str]] | None = None,
 ) -> dict[str, Any] | None:
     """Return a CERT_LOOKUP success, or None to continue the cascade.
 
-    Live HTTP is skipped when fewer than 10 seconds remain. A verification URL
-    alone does not finish identification.
+    Live HTTP is skipped when fewer than 8 seconds remain. A verification URL
+    alone or UNVERIFIED/NOT_FOUND result does not finish identification.
     """
     service = str(hints.get("grading_service") or "").strip().upper()
     cert = str(hints.get("cert_number") or "").strip()
@@ -1755,6 +1989,12 @@ def _try_live_cert_identification(
 
     cached = lookup_cert_cache(service, cert, workspace=workspace)
     if isinstance(cached, dict):
+        cached_status = str(cached.get("verification_status") or cached.get("cert_verification_status") or "VERIFIED").upper()
+        if cached_status == "NOT_FOUND":
+            if stage_a_checked is not None:
+                stage_a_checked.add((service, cert))
+            hints["cert_verification_status"] = "NOT_FOUND"
+            return None
         parsed = _parsed_from_cert_lookup(hints, cached)
         if _cert_lookup_is_sufficient(parsed) and "market_value" not in cached:
             return _record_vision_success(
@@ -1766,9 +2006,12 @@ def _try_live_cert_identification(
                 intake_mode,
                 warning="Identified from shared cert identity (0 AI tokens).",
             )
-    if deadline - time.monotonic() < 10.0:
-        logger.info("Skipping live cert lookup; under 10 seconds remain")
+    remaining = deadline - time.monotonic()
+    if remaining < 8.0:
+        logger.info("Skipping live cert lookup; under 8 seconds remain")
         return None
+    if stage_a_checked is not None:
+        stage_a_checked.add((service, cert))
     from apps.valuation.providers import lookup_cert_metadata
 
     try:
@@ -1777,6 +2020,8 @@ def _try_live_cert_identification(
             cert,
             pcgs_token=_get_secret(workspace, ProviderCredential.Provider.PCGS) or None,
             psa_token=_get_secret(workspace, ProviderCredential.Provider.PSA_API_TOKEN) or None,
+            ngc_token=_get_secret(workspace, ProviderCredential.Provider.NGC) or None,
+            timeout=min(6.0, max(1.0, remaining - 2.0)),
             workspace=workspace,
         )
     except Exception as exc:
@@ -1784,8 +2029,16 @@ def _try_live_cert_identification(
         return None
     if not isinstance(lookup, dict):
         return None
+    status = str(lookup.get("cert_verification_status") or "").upper()
+    if status in {"NOT_FOUND", "UNVERIFIED"}:
+        if lookup.get("verification_url"):
+            hints["verification_url"] = lookup["verification_url"]
+        hints["cert_verification_status"] = status
+        return None
     parsed = _parsed_from_cert_lookup(hints, lookup)
     if not _cert_lookup_is_sufficient(parsed):
+        if lookup.get("verification_url"):
+            hints["verification_url"] = lookup["verification_url"]
         return None
     return _record_vision_success(
         workspace,
@@ -1868,6 +2121,7 @@ def identify_images(
             if cert_cached.get("grade") and not hints.get("grade"):
                 hints["grade"] = cert_cached["grade"]
 
+    stage_a_checked: set[tuple[str, str]] = set()
     if identify_mode != "fast_local":
         cert_hit = _try_live_cert_identification(
             workspace=workspace,
@@ -1876,6 +2130,7 @@ def identify_images(
             barcode_hint=barcode_hint,
             intake_mode=intake_mode,
             deadline=deadline,
+            stage_a_checked=stage_a_checked,
         )
         if cert_hit is not None:
             return cert_hit
@@ -2131,6 +2386,19 @@ def identify_images(
             and (ocr_text_res.get("candidate", {}).get("title") or "").strip()
         ):
             if _ocr_text_candidate_is_grounded(ocr_text, hints, ocr_text_res.get("candidate")):
+                confirmed_cand = _confirm_slab_candidate_with_authority(
+                    ocr_text_res["candidate"],
+                    workspace=workspace,
+                    deadline=deadline,
+                    stage_a_checked=stage_a_checked,
+                )
+                ocr_text_res["candidate"] = confirmed_cand
+                ocr_text_res["cert_verification_status"] = str(confirmed_cand.get("cert_verification_status") or "")
+                ocr_text_res["cert_verification_source"] = str(confirmed_cand.get("cert_verification_source") or "")
+                ocr_text_res["cert_verification_url"] = str(
+                    confirmed_cand.get("cert_verification_url") or confirmed_cand.get("verification_url") or ""
+                )
+                ocr_text_res["cert_warnings"] = list(confirmed_cand.get("cert_warnings") or [])
                 if float((ocr_text_res.get("candidate") or {}).get("ai_confidence") or 0.0) >= 0.70:
                     try:
                         from apps.vision.cache import store_image_cache
@@ -2168,6 +2436,7 @@ def identify_images(
             provider_errors=provider_errors,
             cache_result=not any_severely_blurry,
             ocr_text=ocr_text,
+            stage_a_checked=stage_a_checked,
         )
         if platform_hit is not None:
             return platform_hit
@@ -2194,6 +2463,8 @@ def identify_images(
                     intake_mode,
                     cache_result=not any_severely_blurry,
                     ocr_text=ocr_text,
+                    deadline=deadline,
+                    stage_a_checked=stage_a_checked,
                 )
             except Exception as exc:
                 err_msg = _sanitize_error_message(str(exc))
@@ -2229,6 +2500,8 @@ def identify_images(
                         intake_mode,
                         cache_result=not any_severely_blurry,
                         ocr_text=ocr_text,
+                        deadline=deadline,
+                        stage_a_checked=stage_a_checked,
                     )
                 except Exception as exc:
                     err_msg = _sanitize_error_message(str(exc))
@@ -2263,6 +2536,8 @@ def identify_images(
                         intake_mode,
                         cache_result=not any_severely_blurry,
                         ocr_text=ocr_text,
+                        deadline=deadline,
+                        stage_a_checked=stage_a_checked,
                     )
                 except Exception as exc:
                     err_msg = _sanitize_error_message(str(exc))
@@ -2299,6 +2574,8 @@ def identify_images(
                         intake_mode,
                         cache_result=not any_severely_blurry,
                         ocr_text=ocr_text,
+                        deadline=deadline,
+                        stage_a_checked=stage_a_checked,
                     )
                 except Exception as exc:
                     err_msg = _sanitize_error_message(str(exc))
@@ -2334,6 +2611,8 @@ def identify_images(
                         intake_mode,
                         cache_result=not any_severely_blurry,
                         ocr_text=ocr_text,
+                        deadline=deadline,
+                        stage_a_checked=stage_a_checked,
                     )
                 except Exception as exc:
                     err_msg = _sanitize_error_message(str(exc))
@@ -2386,6 +2665,8 @@ def identify_images(
                     quota_deferred=gemini_quota_hit,
                     cache_result=not any_severely_blurry,
                     ocr_text=ocr_text,
+                    deadline=deadline,
+                    stage_a_checked=stage_a_checked,
                 )
             except Exception as exc:
                 ollama_failed = True

@@ -65,9 +65,10 @@ _CIRCULATING_US_LEGEND_RE = re.compile(
 )
 _ONE_DIME_RE = re.compile(r"\bONE\s+DIME\b|\b10\s*CENTS?\b", re.I)
 _EMERGING_LIBERTY_RE = re.compile(
-    r"\bEMERGING\s+LIBERTY\b|\bLIBERTY\s+OVER\s+TYRANNY\b|\b1776\s*[~\-–—]\s*2026\b",
+    r"\bEMERGING\s+LIBERTY\b|\bLIBERTY\s+OVER\s+TYRANNY\b",
     re.I,
 )
+_MULTI_COIN_SET_RE = re.compile(r"\b(?:PROOF|MINT)\s+SET\b", re.I)
 _BULLION_STAMP_RE = re.compile(
     r"\b(?:FINE\s+(?:GOLD|SILVER)|BULLION|\.9999?|9999?\s*(?:GOLD|SILVER)|TROY|OZT|1/\d+\s*(?:OZ|OZT))\b",
     re.I,
@@ -91,7 +92,7 @@ def is_circulating_us_coin_context(*parts: str | None) -> bool:
 def is_emerging_liberty_dime(*parts: str | None) -> bool:
     """Detect 2026 Emerging Liberty / Semiquincentennial dime from text + legends."""
     text = _combined(*parts)
-    if not text:
+    if not text or _MULTI_COIN_SET_RE.search(text):
         return False
     if _BULLION_STAMP_RE.search(text) and not _ONE_DIME_RE.search(text):
         return False
@@ -136,6 +137,8 @@ def normalize_us_circulating_candidate(candidate: dict[str, Any]) -> dict[str, A
     Force correct taxonomy for 2026 Emerging Liberty dimes, 2026 Semiquincentennial
     Half Dollars, and Native American $1 coins when Vision/OCR mislabels them as bullion.
     """
+    if candidate.get("cert_verified"):
+        return candidate
     title = str(candidate.get("title") or "")
     notes = str(candidate.get("notes") or "")
     series = str(candidate.get("series") or "")
@@ -191,7 +194,10 @@ def normalize_us_circulating_candidate(candidate: dict[str, Any]) -> dict[str, A
         return candidate
 
     spec = EMERGING_LIBERTY_DIME
-    candidate["category"] = spec["category"]
+    if str(candidate.get("grading_service") or "NONE").upper() in {"", "NONE"}:
+        candidate["category"] = spec["category"]
+    else:
+        candidate["category"] = "SLAB"
     candidate["title"] = spec["title"]
     candidate["country"] = spec["country"]
     candidate["year"] = spec["year"]
@@ -224,6 +230,9 @@ def normalize_us_circulating_candidate(candidate: dict[str, Any]) -> dict[str, A
 
 def apply_emerging_liberty_specs_to_item(item: Any) -> bool:
     """Apply Emerging Liberty dime specs onto a CollectionItem. Returns True if changed."""
+    if str(getattr(item, "cert_verification_status", "") or "").upper() == "VERIFIED":
+        return False
+
     def _field(name: str) -> str:
         value = getattr(item, name, "")
         return value if isinstance(value, str) else ""
@@ -241,9 +250,10 @@ def apply_emerging_liberty_specs_to_item(item: Any) -> bool:
     changed = False
     prov = dict(getattr(item, "specs_provenance", None) or {})
     spec = EMERGING_LIBERTY_DIME
+    has_slab = str(getattr(item, "grading_service", "") or "NONE").upper() not in {"", "NONE"}
 
     field_map = {
-        "category": spec["category"],
+        "category": "SLAB" if has_slab else spec["category"],
         "title": spec["title"],
         "country": spec["country"],
         "year": spec["year"],

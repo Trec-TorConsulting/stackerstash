@@ -54,11 +54,17 @@ def test_cert_lookup_cache_hit_and_miss(user_a, user_b):
 
     assert lookup_cert_cache("PCGS", "99999999", workspace=ws_a) is None
     assert lookup_cert_cache("PCGS", "99999999", workspace=None) is None
-    store_cert_cache("PCGS", "99999999", {"grade": "MS65", "title": "2025-P Quarter"}, workspace=ws_a)
+    store_cert_cache("PCGS", "99999999", {"grade": "MS65", "title": "2025-P Quarter", "market_value": "45.00"}, workspace=ws_a)
     hit = lookup_cert_cache("pcgs", "99999999", workspace=ws_a)
-    assert hit == {"grade": "MS65", "title": "2025-P Quarter"}
-    # Workspace isolation: Vault B cannot read Vault A's cert lookup cache
-    assert lookup_cert_cache("pcgs", "99999999", workspace=ws_b) is None
+    assert hit["grade"] == "MS65"
+    assert hit["title"] == "2025-P Quarter"
+    assert hit["market_value"] == "45.00"
+    # Workspace isolation: Vault B sees only shared non-price identity, never Vault A's price
+    hit_b = lookup_cert_cache("pcgs", "99999999", workspace=ws_b)
+    assert hit_b is not None
+    assert hit_b["grade"] == "MS65"
+    assert hit_b["title"] == "2025-P Quarter"
+    assert "market_value" not in hit_b
 
     # Workspace-scoped BYOK / free-text cache entries are isolated between Vault A and Vault B
     store_cert_cache(
@@ -181,7 +187,7 @@ def test_vision_cache_error_and_fallback_branches(monkeypatch):
         store_cert_cache("NONE", "123", {"x": 1}, workspace=ws)
         store_cert_cache("PCGS", "777888", {"title": "Updated"}, workspace=ws)
         cert_hit = lookup_cert_cache("PCGS", "777888", workspace=ws)
-        assert cert_hit == {"title": "1921 Morgan"}
+        assert cert_hit["title"] == "1921 Morgan"
 
 
 @pytest.mark.django_db

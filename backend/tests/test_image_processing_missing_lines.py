@@ -247,9 +247,9 @@ def test_detect_coin_in_slab_hough_and_coinsnap_paths():
 
 def test_extract_coin_and_slab_keep_slab_branch():
     raw = _jpeg(400, 520)
-    coin = Image.new("RGBA", (256, 256), (200, 180, 120, 255))
-    slab = Image.new("RGBA", (200, 480), (0, 0, 0, 0))
-    ImageDraw.Draw(slab).rectangle((40, 20, 160, 460), fill=(240, 240, 240, 255))
+    coin = Image.new("RGBA", (140, 140), (200, 180, 120, 255))
+    slab = Image.new("RGBA", (320, 480), (0, 0, 0, 0))
+    ImageDraw.Draw(slab).rectangle((20, 20, 300, 460), fill=(240, 240, 240, 255))
     with (
         patch.object(ip, "_isolate_rectangular_holder", return_value=slab),
         patch.object(ip, "_cutout_has_clean_transparent_margin", return_value=True),

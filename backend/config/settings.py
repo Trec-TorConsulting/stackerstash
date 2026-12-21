@@ -340,6 +340,9 @@ BILLING_ENFORCE_TIERS = os.getenv("BILLING_ENFORCE_TIERS", "true").lower() in {
 # Server-only platform Gemini for vaults with no vision BYOK. Never return or log this key.
 PLATFORM_GEMINI_API_KEY = os.getenv("PLATFORM_GEMINI_API_KEY", "").strip()
 PLATFORM_GEMINI_MODEL = os.getenv("PLATFORM_GEMINI_MODEL", "").strip()
+PLATFORM_PCGS_API_TOKEN = os.getenv("PLATFORM_PCGS_API_TOKEN", "").strip()
+PLATFORM_PSA_API_TOKEN = os.getenv("PLATFORM_PSA_API_TOKEN", "").strip()
+PLATFORM_NGC_API_TOKEN = os.getenv("PLATFORM_NGC_API_TOKEN", "").strip()
 # Omnichannel listing syndication: platform-level OAuth app credentials (eBay falls back to the vault's
 # EBAY_CLIENT_ID/EBAY_CLIENT_SECRET provider credentials when these are unset).
 EBAY_OAUTH_ENV = os.getenv("EBAY_OAUTH_ENV", "production").strip().lower()

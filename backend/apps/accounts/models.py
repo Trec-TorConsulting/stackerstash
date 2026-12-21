@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import ipaddress
-import re
 import secrets
 import uuid
 from datetime import timedelta
@@ -376,6 +375,7 @@ class ProviderCredential(models.Model):
         GROQ_API_KEY = "GROQ_API_KEY", "Groq API Key (Free Tier)"
         OPENROUTER_API_KEY = "OPENROUTER_API_KEY", "OpenRouter API Key (Free Models)"
         PCGS = "PCGS", "PCGS API Token"
+        NGC = "NGC", "NGC API Token"
         GREYSHEET_KEY = "GREYSHEET_KEY", "Greysheet API Key"
         GREYSHEET_TOKEN = "GREYSHEET_TOKEN", "Greysheet API Token"
         NUMISTA_KEY = "NUMISTA_KEY", "Numista API Key"

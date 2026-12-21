@@ -3,6 +3,7 @@ from __future__ import annotations
 import io
 import logging
 import math
+import re
 from collections import deque
 from typing import Any
 
@@ -1477,18 +1478,177 @@ def _rotate_image_keep_canvas(img: Image.Image, degrees: float) -> Image.Image:
     return img.rotate(d, resample=Image.Resampling.BICUBIC, expand=False, fillcolor=fill)
 
 
+_COIN_OCR_TOP_RIM_KEYS = ("UNITED", "STATES", "AMERICA", "LIBERTY", "LIBER", "UNIT", "STAT", "AMER")
+_COIN_OCR_BOT_RIM_KEYS = ("DOLLAR", "HALF", "QUARTER", "DIME", "CENT", "CENTS", "DOLL", "QUAR")
+_COIN_OCR_CENTER_KEYS = (
+    "INGOD",
+    "WETRUST",
+    "INCOD",
+    "WETRUS",
+    "TRUST",
+    "GOD",
+    "PLURIBUS",
+    "PLURIB",
+    "UNUM",
+    "INDEPENDENCE",
+    "DEPEN",
+    "HALL",
+    "FREEDOM",
+    "FREED",
+    "YEARS",
+    "YEAR",
+    "MONTICELLO",
+    "MEMORIAL",
+)
+
+
+def _ocr_coin_orientation_scores(
+    img: Image.Image,
+) -> dict[int, tuple[float, int, bool]] | None:
+    """
+    Score the 4 cardinal orientations (0, 90, 180, 270 deg CCW) of a coin cutout
+    using RapidOCR with ``use_cls=False`` and a horizontal-box filter.
+
+    Returns ``{deg: (score, token_count, has_center_motto)}`` or ``None`` if OCR
+    is unavailable.
+    """
+    try:
+        from apps.vision.ocr import _get_ocr_engine
+    except Exception:
+        return None
+    engine = _get_ocr_engine()
+    if engine is None:
+        return None
+
+    def _score_candidate(candidate: Image.Image) -> tuple[float, int, bool]:
+        work = candidate.convert("RGB")
+        if max(work.size) > 512:
+            work = work.copy()
+            work.thumbnail((512, 512), Image.Resampling.BILINEAR)
+        gray = ImageOps.autocontrast(ImageOps.grayscale(work), cutoff=1).convert("RGB")
+        buf = io.BytesIO()
+        gray.save(buf, format="JPEG", quality=88)
+        payload = buf.getvalue()
+        try:
+            result, _ = engine(payload, use_cls=False)
+        except TypeError:
+            try:
+                result, _ = engine(payload)
+            except Exception:
+                return (0.0, 0, False)
+        except Exception:
+            return (0.0, 0, False)
+        if not result:
+            return (0.0, 0, False)
+
+        _, h_img = work.size
+        total = 0.0
+        token_count = 0
+        has_center_motto = False
+        for entry in result:
+            if not isinstance(entry, (list, tuple)) or len(entry) < 3:
+                continue
+            box, text, raw_conf = entry[0], entry[1], entry[2]
+            try:
+                conf = float(raw_conf)
+            except (TypeError, ValueError):
+                continue
+            t = str(text).strip().upper()
+            if conf < 0.45 or len(t) < 2:
+                continue
+            compact = re.sub(r"[^A-Z0-9]", "", t)
+            non_space_len = len(t.replace(" ", ""))
+            if len(compact) < 2 or len(compact) < non_space_len * 0.6:
+                continue
+            try:
+                xs = [float(pt[0]) for pt in box]
+                ys = [float(pt[1]) for pt in box]
+                p0, p1 = box[0], box[1]
+            except (TypeError, ValueError, IndexError):
+                continue
+            span_x = max(xs) - min(xs)
+            span_y = max(ys) - min(ys)
+            # Reject vertical boxes so RapidOCR's internal 90° vertical rotation
+            # cannot reward sideways rim legends.
+            if span_y > span_x * 1.15:
+                continue
+            cy = (min(ys) + max(ys)) / (2.0 * max(1.0, float(h_img)))
+            slope = abs(float(p1[1]) - float(p0[1])) / max(1.0, abs(float(p1[0]) - float(p0[0])))
+
+            bonus = 1.0
+            if re.fullmatch(r"\d{4}", compact):
+                yr = int(compact)
+                if 1770 <= yr <= 2035:
+                    bonus = 3.0
+                    if cy < 0.35:
+                        bonus *= 0.25
+                else:
+                    # Reject inverted years such as "6102" (upside-down 2019).
+                    continue
+            elif any(k in compact for k in _COIN_OCR_CENTER_KEYS):
+                bonus = 3.5
+                has_center_motto = True
+            elif any(k in compact for k in _COIN_OCR_TOP_RIM_KEYS):
+                bonus = 2.8 if cy <= 0.60 else 0.35
+            elif any(k in compact for k in _COIN_OCR_BOT_RIM_KEYS):
+                bonus = 2.8 if cy >= 0.40 else 0.35
+            elif re.search(r"(1776|19\d\d|20\d\d)", compact):
+                bonus = 2.5 if cy >= 0.35 else 0.4
+            elif len(compact) < 3:
+                bonus = 0.25
+
+            if slope > 0.7:
+                bonus *= 0.4
+            total += conf * bonus * min(10.0, float(len(compact)))
+            token_count += 1
+        return (total, token_count, has_center_motto)
+
+    scores: dict[int, tuple[float, int, bool]] = {}
+    for deg in (0, 90, 180, 270):
+        cand = img if deg == 0 else _rotate_image_keep_canvas(img, float(deg))
+        scores[deg] = _score_candidate(cand)
+    return scores
+
+
 def _orient_coin_content_upright(img: Image.Image) -> Image.Image:
     """
-    Rotate a coin cutout to reading-upright orientation.
+    Rotate a coin cutout to reading-upright cardinal orientation (0/90/180/270).
 
-    1) Pick the best 90° bucket (legend/portrait heuristics).
-    2) Refine ±45° in 15° steps so ~30–60° scans still straighten.
-    Softened confidence gate — the old 8%-of-score margin refused most real cents.
+    1) OCR-first across the 4 cardinal rotations (``use_cls=False``) using
+       horizontal-text filtering and coin legend/year position priors.
+    2) Strict cardinal-only pixel-heuristic fallback when OCR is unavailable or
+       inconclusive. Never spins ambiguous coins to 15° diagonals.
     """
     w, h = img.size
     if w < 64 or h < 64:
         return img
 
+    # Stage 1: OCR across 4 cardinal rotations.
+    ocr_scores = _ocr_coin_orientation_scores(img)
+    if ocr_scores is not None:
+        ranked = sorted(ocr_scores.items(), key=lambda kv: kv[1][0], reverse=True)
+        best_d, (best_s, best_n, best_center) = ranked[0]
+        sec_s = ranked[1][1][0]
+        s0 = ocr_scores[0][0]
+        if best_d == 0 and s0 >= 6.0:
+            return img
+        if best_d == 180:
+            if (
+                best_s >= 8.0
+                and best_s >= max(s0 * 1.6, s0 + 5.0)
+                and best_s >= sec_s * 1.35
+            ):
+                return _rotate_image_keep_canvas(img, 180.0)
+        elif best_d in (90, 270):
+            if (
+                best_s >= 15.0
+                and (best_n >= 2 or best_center)
+                and best_s >= max(s0 * 1.8, s0 + 8.0)
+                and best_s >= sec_s * 1.35
+            ):
+                return _rotate_image_keep_canvas(img, float(best_d))
+
+    # Stage 2: Strict cardinal-only pixel heuristic fallback.
     work = img.convert("L")
     if max(work.size) > 360:
         work = work.copy()
@@ -1496,82 +1656,24 @@ def _orient_coin_content_upright(img: Image.Image) -> Image.Image:
 
     base = np.array(work, dtype=np.float32)
 
-    def _score_deg(deg: float) -> float:
-        d = int(round(deg)) % 360
-        if d == 0:
-            rotated = base
-        elif d % 90 == 0:
-            rotated = np.rot90(base, k=d // 90)
-        else:
-            rot_mat = cv2.getRotationMatrix2D(
-                (base.shape[1] / 2.0, base.shape[0] / 2.0), float(d), 1.0
-            )
-            rotated = cv2.warpAffine(
-                base,
-                rot_mat,
-                (base.shape[1], base.shape[0]),
-                flags=cv2.INTER_LINEAR,
-                borderMode=cv2.BORDER_REPLICATE,
-            )
+    def _score_quad(deg: int) -> float:
+        rotated = base if deg == 0 else np.rot90(base, k=deg // 90)
         return _score_coin_content_upright(rotated)
 
-    quadrant_scores = [(float(d), _score_deg(d)) for d in (0, 90, 180, 270)]
+    quadrant_scores = [(float(d), _score_quad(d)) for d in (0, 90, 180, 270)]
     quadrant_scores.sort(key=lambda t: t[1], reverse=True)
     q_best_deg, q_best_score = quadrant_scores[0]
     q_second = quadrant_scores[1][1]
     upright_score = next(s for d, s in quadrant_scores if d == 0.0)
 
-    # Soft gate on the 90° decision. Real copper cents often win by only ~0.03–0.08.
-    q_margin = q_best_score - q_second
-    beat_upright = q_best_score - upright_score
-    if q_best_deg == 0.0:
-        coarse_deg = 0.0
-    elif q_best_score < 1.20:
-        return img
-    elif q_best_deg in (90.0, 270.0) and beat_upright >= 0.018 and q_margin >= 0.015:
-        coarse_deg = q_best_deg
-    elif q_best_deg == 180.0 and beat_upright >= 0.025 and q_margin >= 0.02:
-        # Softened 180° gate — inverted Shield Cents were losing to glare-biased upright.
-        coarse_deg = q_best_deg
-    elif q_margin >= 0.08 and beat_upright >= 0.03:  # pragma: no cover — precedents always catch first
-        coarse_deg = q_best_deg  # pragma: no cover
-    else:
-        coarse_deg = 0.0
-
-    # Weak / nearly-tied quadrants (common on ~30–60° diagonal scans): the
-    # true upright often sits between buckets, so search the full circle at 15°.
-    weak_quadrants = q_best_score < 6.0 or q_margin < 0.12
-    if weak_quadrants:
-        candidates = {float(d) for d in range(0, 360, 15)}
-    else:
-        # Decisive cardinal flips: skip fine tilt. Downscaled scoring can prefer
-        # ±15° drift (e.g. 165° instead of 180°) which leaves coins crooked.
-        if coarse_deg in (90.0, 180.0, 270.0) and beat_upright >= 0.08 and q_margin >= 0.12:
-            return _rotate_image_keep_canvas(img, coarse_deg)
-        candidates = {0.0, coarse_deg}
-        for delta in range(-45, 46, 15):
-            candidates.add(float((coarse_deg + delta) % 360))
-    fine = [(d, _score_deg(d)) for d in sorted(candidates)]
-    fine.sort(key=lambda t: t[1], reverse=True)
-    best_deg, best_score = fine[0]
-    # Prefer exact cardinal when fine only drifted a little with tiny gain.
-    if coarse_deg in (90.0, 180.0, 270.0):
-        drift = min(abs(best_deg - coarse_deg) % 360.0, 360.0 - abs(best_deg - coarse_deg) % 360.0)
-        coarse_score = _score_deg(coarse_deg)
-        if drift <= 20.0 and (best_score - coarse_score) < max(0.35, 0.08 * abs(coarse_score)):
-            best_deg, best_score = coarse_deg, coarse_score
-    elif weak_quadrants:
-        # Snap near-cardinal fine winners so a 75°/105° drift does not stick.
-        for cardinal in (90.0, 180.0, 270.0):
-            drift = min(abs(best_deg - cardinal) % 360.0, 360.0 - abs(best_deg - cardinal) % 360.0)
-            if drift <= 20.0 and (_score_deg(cardinal) - upright_score) >= 0.015:  # pragma: no cover — rare fine-search snap
-                best_deg, best_score = cardinal, _score_deg(cardinal)  # pragma: no cover
-                break  # pragma: no cover
-    # Require a clearer win than noise on near-blank / ambiguous faces.
-    min_gain = 0.018 if best_deg in (90.0, 180.0, 270.0) else 0.05
-    if best_deg == 0.0 or (best_score - upright_score) < min_gain:
-        return img
-    return _rotate_image_keep_canvas(img, best_deg)
+    if (
+        q_best_deg != 0.0
+        and q_best_score >= 10.0
+        and (q_best_score - upright_score) >= 2.5
+        and (q_best_score - q_second) >= 1.5
+    ):
+        return _rotate_image_keep_canvas(img, q_best_deg)
+    return img
 
 
 def _looks_like_sideways_text_landscape(img: Image.Image) -> bool:
@@ -2825,7 +2927,8 @@ def detect_subject_crop_box(
     if w < 64 or h < 64:
         return None
 
-    card_rect = detect_card_rectangle(img, shape_hint=shape_hint)
+    slab_rails = _detect_slab_rails_bounds(img) if shape_hint == "slab" else None
+    card_rect = None if slab_rails is not None else detect_card_rectangle(img, shape_hint=shape_hint)
     circle = detect_circular_coin(img) if shape_hint in ("coin", None) else None
     if (
         circle is not None
@@ -2841,7 +2944,14 @@ def detect_subject_crop_box(
     small_circle = circle is None or circle_area < 0.25 * card_area
     # Wide notes, slabs, and assay cards keep the holder. A centered cent in a
     # square 2x2 does not, even when the coin is well under a quarter of the cardboard.
-    if card_rect is not None and small_circle and not _prefer_centered_circle(circle, card_rect):
+    if slab_rails is not None:
+        bounds = (
+            float(slab_rails[0]),
+            float(slab_rails[1]),
+            float(slab_rails[2]),
+            float(slab_rails[3]),
+        )
+    elif card_rect is not None and small_circle and not _prefer_centered_circle(circle, card_rect):
         # A card/slab/note that contains (or dwarfs) any coin: keep the whole holder.
         card_bounds = _rotated_rect_bounds(card_rect)
         # Guard against inner printed artwork boxes (e.g. Goldback/banknote frames)
@@ -2885,7 +2995,7 @@ def detect_subject_crop_box(
         return None
 
     eff_padding = (
-        CROP_PADDING_RATIO
+        0.005
         if shape_hint == "slab" and padding_ratio == AUTO_CROP_PADDING_RATIO
         else padding_ratio
     )
@@ -2930,7 +3040,7 @@ def detect_subject_crop_box(
     # A mylar hotspot must not throw away a coin whose rim was found.
     if is_coin and _prefer_centered_circle(circle, card_rect):
         return box
-    if not (shape_hint == "slab" and card_rect is not None) and _is_glare_dominated_box(img, box):
+    if not (shape_hint == "slab" and (card_rect is not None or slab_rails is not None)) and _is_glare_dominated_box(img, box):
         return None
     return box
 
@@ -3245,8 +3355,8 @@ def _quad_looks_like_slab_holder(
     q_ratio = min(quad_w, quad_h) / max(1.0, max(quad_w, quad_h))
     # Portrait holders and mild perspective trapezoids; reject near-square coin windows
     # and inner TCG art windows (~0.71) when the outer PSA/PCGS holder is taller (~0.55).
-    # Reject a skinny edge/barcode column. PCGS and NGC holders sit near 0.55.
-    if q_ratio < 0.46 or q_ratio > 0.68:
+    # Reject a skinny edge/barcode column. PSA sits near 0.59; PCGS/NGC/CACG coin slabs sit near 0.71–0.82.
+    if q_ratio < 0.46 or q_ratio > 0.84:
         return False
     # Graded slabs are portrait — reject landscape bands (hologram / label strips).
     if quad_h < quad_w * 1.12:
@@ -3365,8 +3475,8 @@ def _slab_holder_usable(cut: Image.Image) -> bool:
     if height < width * 1.12 or width < 40 or height < 40:
         return False
     ratio = width / float(height)
-    # Cap below TCG ~0.71 so an inner-card GrabCut does not pass as a "slab".
-    return 0.46 <= ratio <= 0.68
+    # Cap at 0.84 to include wider PCGS/NGC/CACG coin slabs while rejecting near-square inner windows.
+    return 0.46 <= ratio <= 0.84
 
 
 def _source_has_grader_label(img: Image.Image) -> bool:
@@ -3416,7 +3526,7 @@ def _detect_dark_backdrop_holder_bounds(img: Image.Image) -> tuple[int, int, int
     if bw < 40 or bh < 40 or bh < bw * 1.15:
         return None
     ratio = bw / float(bh)
-    if ratio < 0.46 or ratio > 0.72:
+    if ratio < 0.46 or ratio > 0.84:
         return None
     if bw * bh < 0.28 * w * h:  # pragma: no cover — rare mask / bbox interaction in unit tests
         return None  # pragma: no cover
@@ -3464,7 +3574,7 @@ def _detect_textured_dark_mat_holder_bounds(img: Image.Image) -> tuple[int, int,
         if bh < int(bw * 1.12):
             continue
         ratio = bw / float(bh)
-        if ratio < 0.46 or ratio > 0.70:
+        if ratio < 0.46 or ratio > 0.84:
             continue
         area_frac = float(area) / frame_area
         # Holders on mats; reject near-full-frame mats.
@@ -3486,6 +3596,102 @@ def _detect_textured_dark_mat_holder_bounds(img: Image.Image) -> tuple[int, int,
                 min(h, int(y + bh) + pad),
             )
     return best
+
+
+def _detect_slab_rails_bounds(img: Image.Image) -> tuple[int, int, int, int] | None:
+    """
+    Detect a portrait graded slab by its straight vertical and horizontal plastic rails.
+
+    Directional Sobel filtering suppresses 45-degree woven desk mats (e.g. carbon fiber)
+    and corner clutter while working across both dark desks and bright tables.
+    """
+    orig_w, orig_h = img.size
+    if orig_w < 72 or orig_h < 96:
+        return None
+    work_max = 600.0
+    scale = min(1.0, work_max / max(orig_w, orig_h))
+    sw = max(48, int(round(orig_w * scale)))
+    sh = max(48, int(round(orig_h * scale)))
+    rgb = np.array(img.convert("RGB").resize((sw, sh), Image.Resampling.BILINEAR))
+    gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
+    smooth = cv2.bilateralFilter(gray, 7, 45, 45)
+    gx = np.abs(cv2.Sobel(smooth, cv2.CV_32F, 1, 0, ksize=3))
+    gy = np.abs(cv2.Sobel(smooth, cv2.CV_32F, 0, 1, ksize=3))
+
+    v_thr = max(25.0, float(np.percentile(gx, 85)))
+    h_thr = max(25.0, float(np.percentile(gy, 85)))
+    v_raw = ((gx > v_thr) & (gx > 1.6 * gy)).astype(np.uint8) * 255
+    h_raw = ((gy > h_thr) & (gy > 1.6 * gx)).astype(np.uint8) * 255
+
+    min_v_len = max(18, int(sh * 0.08))
+    min_h_len = max(14, int(sw * 0.08))
+    v_clean = cv2.morphologyEx(v_raw, cv2.MORPH_CLOSE, np.ones((9, 1), np.uint8))
+    v_clean = cv2.morphologyEx(v_clean, cv2.MORPH_OPEN, np.ones((min_v_len, 1), np.uint8))
+    h_clean = cv2.morphologyEx(h_raw, cv2.MORPH_CLOSE, np.ones((1, 9), np.uint8))
+    h_clean = cv2.morphologyEx(h_clean, cv2.MORPH_OPEN, np.ones((1, min_h_len), np.uint8))
+
+    v_sup = cv2.dilate(v_clean, np.ones((1, 5), np.uint8))
+    h_sup = cv2.dilate(h_clean, np.ones((5, 1), np.uint8))
+    v_proj = (v_clean > 0).sum(axis=0).astype(np.float32)
+    h_proj = (h_clean > 0).sum(axis=1).astype(np.float32)
+
+    def _find_peaks(proj: np.ndarray, min_val: float, min_dist: int) -> list[int]:
+        sm = cv2.GaussianBlur(proj.reshape(1, -1), (1, 5), 0).ravel()
+        idxs = np.flatnonzero(sm >= min_val)
+        order = idxs[np.argsort(sm[idxs])[::-1]]
+        chosen: list[int] = []
+        for idx in order:
+            if all(abs(int(idx) - c) >= min_dist for c in chosen):
+                chosen.append(int(idx))
+        return sorted(chosen[:18])
+
+    xs = _find_peaks(v_proj, max(12.0, sh * 0.12), max(6, sw // 60))
+    ys = _find_peaks(h_proj, max(12.0, sw * 0.12), max(6, sh // 60))
+    if len(xs) < 2 or len(ys) < 2:
+        return None
+
+    best: tuple[int, int, int, int] | None = None
+    best_score = -1.0
+    frame_area = float(sw * sh)
+    for i, x0 in enumerate(xs):
+        for x1 in xs[i + 1 :]:
+            bw = x1 - x0
+            if bw < sw * 0.18:
+                continue
+            for j, y0 in enumerate(ys):
+                for y1 in ys[j + 1 :]:
+                    bh = y1 - y0
+                    if bh < bw * 1.14:
+                        continue
+                    ratio = bw / float(bh)
+                    if ratio < 0.46 or ratio > 0.84:
+                        continue
+                    area_frac = (bw * bh) / frame_area
+                    if area_frac < 0.06:
+                        continue
+                    ym0, ym1 = y0 + max(2, int(bh * 0.08)), y1 - max(2, int(bh * 0.08))
+                    xm0, xm1 = x0 + max(2, int(bw * 0.08)), x1 - max(2, int(bw * 0.08))
+                    c_left = float((v_sup[ym0:ym1, x0] > 0).mean())
+                    c_right = float((v_sup[ym0:ym1, x1] > 0).mean())
+                    c_top = float((h_sup[y0, xm0:xm1] > 0).mean())
+                    c_bot = float((h_sup[y1, xm0:xm1] > 0).mean())
+                    min_cov = min(c_left, c_right, c_top, c_bot)
+                    mean_cov = 0.25 * (c_left + c_right + c_top + c_bot)
+                    if min_cov < 0.45 or mean_cov < 0.65:
+                        continue
+                    score = (mean_cov**2) * (min_cov**0.5) * (area_frac**0.65)
+                    if score > best_score:
+                        best_score = score
+                        best = (x0, y0, x1, y1)
+    if best is None:
+        return None
+    x0, y0, x1, y1 = best
+    return (
+        max(0, int(round(x0 / scale))),
+        max(0, int(round(y0 / scale))),
+        min(orig_w, int(round(x1 / scale))),
+        min(orig_h, int(round(y1 / scale))),
+    )
 
 
 def _is_tight_slab_cutout(rgba: Image.Image) -> bool:
@@ -3523,7 +3729,7 @@ def _is_tight_slab_cutout(rgba: Image.Image) -> bool:
     if long_side < int(short_side * 1.10):
         return False
     ratio = short_side / float(long_side)
-    if ratio < 0.42 or ratio > 0.78:
+    if ratio < 0.42 or ratio > 0.85:
         return False
     return True
 
@@ -3767,8 +3973,21 @@ def _isolate_rectangular_holder(
         if shape_hint == "rect" and not _source_has_grader_label(src):
             return None
         bounds = _detect_dark_backdrop_holder_bounds(src)
+        if bounds is not None and shape_hint == "slab":
+            bx0, by0, bx1, by1 = bounds
+            if (bx1 - bx0) >= int(src.size[0] * 0.96) and (by1 - by0) >= int(src.size[1] * 0.96):
+                rail_bounds = _detect_slab_rails_bounds(src)
+                if rail_bounds is not None:
+                    rw = rail_bounds[2] - rail_bounds[0]
+                    rh = rail_bounds[3] - rail_bounds[1]
+                    if (rw * rh) < int(src.size[0] * src.size[1] * 0.70):
+                        bounds = rail_bounds
         if bounds is None and shape_hint == "slab":
-            # Carbon-fiber / dark textured mats (Guam re-scan): small bright holder.
+            # Directional vertical/horizontal rail detector: immune to carbon-fiber weave,
+            # glare, corner clutter, and works on both dark desks and light tables.
+            bounds = _detect_slab_rails_bounds(src)
+        if bounds is None and shape_hint == "slab":
+            # Fallback for textured dark mats when straight rails are interrupted/tilted.
             bounds = _detect_textured_dark_mat_holder_bounds(src)
         if bounds is None:
             return None
@@ -3777,7 +3996,7 @@ def _isolate_rectangular_holder(
         if bh < bw * 1.12:
             return None
         ratio = bw / float(bh)
-        if ratio < 0.46 or ratio > 0.72:
+        if ratio < 0.46 or ratio > 0.84:
             return None
         rect = _axis_aligned_rect_from_bounds(bounds)
         cut = extract_rectangular_cutout(

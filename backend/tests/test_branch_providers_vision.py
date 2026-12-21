@@ -39,11 +39,15 @@ def test_gold_api_skips_null_price():
 
 
 @respx.mock
-def test_pcgs_without_positive_price_skips_cache_write():
+def test_pcgs_without_positive_price_retains_verified_identity():
     respx.get(url__regex=r"https://api\.pcgs\.com/.*").mock(
         return_value=httpx.Response(200, json={"PriceGuideValue": 0, "PCGSNo": "123"})
     )
-    assert providers.lookup_pcgs_cert("12345678", "tok") is None
+    res = providers.lookup_pcgs_cert("12345678", "tok")
+    assert res is not None
+    assert res["cert_verification_status"] == "VERIFIED"
+    assert res["market_value"] is None
+    assert res["specs"]["catalog_numbers"] == {"PCGS": "123"}
 
 
 @respx.mock

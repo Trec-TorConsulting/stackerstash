@@ -249,3 +249,284 @@ def build_query_for_item(item: CollectionItem) -> str:
         str(item.pick_number or ""),
     ]
     return " ".join(p for p in parts if p).strip()
+
+
+def rollup_cert_population_to_static_reference(
+    grading_service: str,
+    cert_number: str,
+    *,
+    grade: str = "",
+    catalog_ref_key: str = "",
+    population: Any = None,
+    population_higher: Any = None,
+    asset_class: str = "COIN",
+    source_name: str = "CERT_AUTHORITY",
+) -> bool:
+    """Non-destructively roll verified population figures into StaticGradingReference."""
+    if population is None or population == "":
+        return False
+    try:
+        pop_val = int(population)
+    except (ValueError, TypeError):
+        return False
+    if pop_val < 0:
+        return False
+    pop_hi_val: int | None = None
+    if population_higher not in (None, ""):
+        try:
+            parsed_hi = int(population_higher)
+            if parsed_hi >= 0:
+                pop_hi_val = parsed_hi
+        except (ValueError, TypeError):
+            pop_hi_val = None
+
+    from apps.catalog.reference_models import StaticGradingReference
+
+    svc = (grading_service or "").strip().upper()
+    ref_key = f"pop_{svc.lower()}_{cert_number}"[:120]
+    existing = StaticGradingReference.objects.filter(ref_key=ref_key).first()
+    if existing is not None:
+        changed = False
+        if existing.total_population != pop_val:
+            existing.total_population = pop_val
+            changed = True
+        if pop_hi_val is not None and existing.population_higher != pop_hi_val:
+            existing.population_higher = pop_hi_val
+            changed = True
+        if grade and not existing.grade:
+            existing.grade = grade[:32]
+            changed = True
+        if catalog_ref_key and not existing.catalog_ref_key:
+            existing.catalog_ref_key = catalog_ref_key[:120]
+            changed = True
+        if changed:
+            existing.source_name = source_name[:64]
+            existing.save()
+        return changed
+
+    StaticGradingReference.objects.create(
+        ref_key=ref_key,
+        record_kind=StaticGradingReference.RecordKind.POPULATION,
+        grading_service=svc[:20],
+        asset_class=asset_class,
+        catalog_ref_key=(catalog_ref_key or cert_number)[:120],
+        grade=grade[:32],
+        total_population=pop_val,
+        population_higher=pop_hi_val,
+        source_name=source_name[:64],
+    )
+    return True
+
+
+_CERT_AUTHORITY_FIELDS = (
+    "title",
+    "year",
+    "denomination",
+    "series",
+    "grade",
+    "country",
+    "mint_mark",
+    "variety",
+    "composition",
+    "mintage",
+    "gross_weight_grams",
+    "diameter_mm",
+    "edge_type",
+    "designer",
+)
+
+
+def apply_cert_verification_to_item(
+    item: CollectionItem,
+    result_dict: dict[str, Any] | None,
+    *,
+    save: bool = False,
+) -> dict[str, Any]:
+    """Persist authority cert verification metadata and non-USER facts onto item."""
+    if not isinstance(result_dict, dict):
+        return {"updated_fields": [], "status": item.cert_verification_status or ""}
+
+    from django.utils import timezone
+
+    from apps.valuation.cert_authorities import (
+        _norm_denomination,
+        _norm_grade,
+        _norm_mint_mark,
+        _norm_year,
+    )
+
+    status = str(result_dict.get("cert_verification_status") or "").upper()
+    if not status:
+        if result_dict.get("grade") and (
+            result_dict.get("title") or result_dict.get("year") or result_dict.get("denomination")
+        ):
+            status = "VERIFIED"
+        else:
+            status = "UNVERIFIED"
+
+    source = str(result_dict.get("cert_verification_source") or result_dict.get("source") or item.grading_service or "")[:64]
+    url = str(result_dict.get("cert_verification_url") or result_dict.get("verification_url") or "")[:512]
+    specs = result_dict.get("specs") if isinstance(result_dict.get("specs"), dict) else {}
+    provenance = dict(item.specs_provenance or {})
+    attrs = dict(item.attributes or {})
+    updated_fields: list[str] = []
+
+    warnings = [str(w) for w in (result_dict.get("warnings") or []) if str(w).strip()]
+    discrepancies = list(result_dict.get("discrepancies") or [])
+
+    if status in {"VERIFIED", "MISMATCH"}:
+        norm_map = {
+            "grade": _norm_grade,
+            "year": _norm_year,
+            "denomination": _norm_denomination,
+            "mint_mark": _norm_mint_mark,
+        }
+        source_tag = source or item.grading_service or "CERT_AUTHORITY"
+        for field_name in _CERT_AUTHORITY_FIELDS:
+            val = result_dict.get(field_name) if result_dict.get(field_name) not in (None, "") else specs.get(field_name)
+            if _empty(val):
+                continue
+            current = getattr(item, field_name, None)
+            if provenance.get(field_name) == "USER":
+                if not _empty(current):
+                    norm_fn = norm_map.get(field_name)
+                    cur_cmp = norm_fn(str(current)) if norm_fn else str(current).strip().lower()
+                    new_cmp = norm_fn(str(val)) if norm_fn else str(val).strip().lower()
+                    if cur_cmp != new_cmp:
+                        status = "MISMATCH"
+                        disc = {
+                            "field": field_name,
+                            "claimed": str(current),
+                            "authoritative": str(val),
+                        }
+                        if disc not in discrepancies:
+                            discrepancies.append(disc)
+                        warn = (
+                            f"Cert mismatch on USER-locked {field_name}: kept '{current}', "
+                            f"{item.grading_service} reports '{val}'."
+                        )
+                        if warn not in warnings:
+                            warnings.append(warn)
+                continue
+            model_field = CollectionItem._meta.get_field(field_name)
+            max_len = getattr(model_field, "max_length", None)
+            coerced: Any = val
+            if max_len and isinstance(val, str):
+                coerced = val.strip()[:max_len]
+            elif model_field.get_internal_type() == "DecimalField" and not isinstance(val, Decimal):
+                coerced = Decimal(str(val))
+            elif model_field.get_internal_type() in {"PositiveBigIntegerField", "PositiveIntegerField", "IntegerField"}:
+                coerced = int(val)
+            if current != coerced:
+                setattr(item, field_name, coerced)
+                provenance[field_name] = source_tag
+                updated_fields.append(field_name)
+
+        cats = result_dict.get("catalog_numbers") or specs.get("catalog_numbers")
+        if isinstance(cats, dict) and cats and provenance.get("catalog_numbers") != "USER":
+            merged_cats = dict(item.catalog_numbers or {})
+            merged_cats.update({str(k): str(v) for k, v in cats.items() if v not in (None, "")})
+            if merged_cats != (item.catalog_numbers or {}):
+                item.catalog_numbers = merged_cats
+                provenance["catalog_numbers"] = source_tag
+                updated_fields.append("catalog_numbers")
+
+        for attr_key, src_val in (
+            ("designation", result_dict.get("designation") or specs.get("designation")),
+            ("population", result_dict.get("population") if result_dict.get("population") is not None else specs.get("total_population")),
+            ("population_higher", result_dict.get("population_higher") if result_dict.get("population_higher") is not None else specs.get("population_higher")),
+            ("official_images", result_dict.get("official_images") or specs.get("official_images")),
+        ):
+            if src_val not in (None, "", [], {}) and attrs.get(attr_key) != src_val:
+                attrs[attr_key] = src_val
+                updated_fields.append(attr_key)
+
+        pop_val = attrs.get("population")
+        if pop_val is not None:
+            cats_dict = item.catalog_numbers if isinstance(item.catalog_numbers, dict) else {}
+            cat_ref = str(cats_dict.get("PCGS") or cats_dict.get("PSA_SPEC") or cats_dict.get("static_ref_key") or "")
+            asset_cls = (
+                "CARD"
+                if item.is_card_item
+                else ("PAPER" if item.category == CollectionItem.Category.PAPER else "COIN")
+            )
+            rollup_cert_population_to_static_reference(
+                item.grading_service,
+                item.cert_number,
+                grade=item.grade,
+                catalog_ref_key=cat_ref,
+                population=pop_val,
+                population_higher=attrs.get("population_higher"),
+                asset_class=asset_cls,
+                source_name=f"{source_tag}_ROLLUP",
+            )
+
+    if warnings:
+        attrs["cert_warnings"] = warnings
+    if discrepancies:
+        attrs["cert_discrepancies"] = discrepancies
+
+    if status in {"VERIFIED", "MISMATCH", "NOT_FOUND"}:
+        if item.cert_verification_status != status:
+            item.cert_verification_status = status
+            updated_fields.append("cert_verification_status")
+        item.cert_verified_at = timezone.now()
+        if item.cert_verification_source != source:
+            item.cert_verification_source = source
+            updated_fields.append("cert_verification_source")
+    elif not item.cert_verification_status:
+        item.cert_verification_status = "UNVERIFIED"
+        updated_fields.append("cert_verification_status")
+
+    if url and item.cert_verification_url != url:
+        item.cert_verification_url = url
+        updated_fields.append("cert_verification_url")
+
+    item.specs_provenance = provenance
+    item.attributes = attrs
+    if save:
+        item.save()
+    return {"updated_fields": sorted(set(updated_fields)), "status": item.cert_verification_status}
+
+
+def confirm_slab_item_certification(
+    item: CollectionItem,
+    workspace: Any,
+    *,
+    force: bool = False,
+    save: bool = False,
+) -> dict[str, Any]:
+    """Confirm an unverified or stale slab item against its grading authority (Stage C)."""
+    from datetime import timedelta
+
+    from django.utils import timezone
+
+    if not item.cert_number or item.grading_service in ("", CollectionItem.GradingService.NONE):
+        return {"updated_fields": [], "status": item.cert_verification_status or ""}
+
+    if (
+        not force
+        and item.cert_verification_status in {"VERIFIED", "MISMATCH"}
+        and item.cert_verified_at is not None
+        and item.cert_verified_at > timezone.now() - timedelta(days=30)
+    ):
+        return {"updated_fields": [], "status": item.cert_verification_status}
+
+    from apps.accounts.models import ProviderCredential, resolve_workspace_secret
+    from apps.valuation.providers import lookup_cert_metadata
+
+    cert_res = lookup_cert_metadata(
+        item.grading_service,
+        item.cert_number,
+        pcgs_token=resolve_workspace_secret(workspace, ProviderCredential.Provider.PCGS) or None,
+        psa_token=resolve_workspace_secret(workspace, ProviderCredential.Provider.PSA_API_TOKEN) or None,
+        ngc_token=resolve_workspace_secret(workspace, ProviderCredential.Provider.NGC) or None,
+        workspace=workspace,
+        claimed={
+            "grade": item.grade,
+            "year": item.year,
+            "denomination": item.denomination,
+            "mint_mark": item.mint_mark,
+        },
+    )
+    return apply_cert_verification_to_item(item, cert_res, save=save)

@@ -17,7 +17,10 @@ from apps.vision.models import CertLookupCache, ImageIdentificationCache, Public
 logger = logging.getLogger(__name__)
 
 _CACHE_TTL_SECONDS = 60 * 60 * 24 * 7  # 7 days in Redis hot cache
+_NOT_FOUND_REDIS_TTL_SECONDS = 60 * 60 * 6  # 6 hours in Redis for NOT_FOUND
 _DB_CACHE_TTL_DAYS = 30
+_NOT_FOUND_DB_TTL_HOURS = 24
+_PRICE_FRESHNESS_DAYS = 7
 _DHASH_MAX_HAMMING = 3
 
 
@@ -217,79 +220,174 @@ def store_cert_cache(
     payload: dict[str, Any],
     source: str = "CERT_LOOKUP",
     workspace: Workspace | None = None,
+    public_identity: dict[str, Any] | None = None,
 ) -> None:
     svc = (grading_service or "").strip().upper()
     num = (cert_number or "").strip()
-    if workspace is None or not svc or svc == "NONE" or not num or not payload:
+    if not svc or svc == "NONE" or not num or not payload:
         return
-    ws_id = workspace.id
-    try:
-        CertLookupCache.objects.update_or_create(
-            workspace=workspace,
-            grading_service=svc,
-            cert_number=num,
-            defaults={
-                "payload": payload,
-                "source": source,
-                "expires_at": timezone.now() + timedelta(days=_DB_CACHE_TTL_DAYS),
-            },
-        )
-    except Exception as exc:
-        logger.debug("DB cert cache write skipped: %s", exc)
-    redis_key = _cert_redis_key(svc, num, ws_id)
-    try:
-        cache.set(redis_key, payload, _CACHE_TTL_SECONDS)
-    except Exception as exc:
-        logger.debug("Redis cert cache store skipped: %s", exc)
+    status = str(payload.get("cert_verification_status") or payload.get("verification_status") or "VERIFIED").upper()
+    if status == "UNVERIFIED":
+        return
+    if workspace is not None:
+        ws_id = workspace.id
+        try:
+            CertLookupCache.objects.update_or_create(
+                workspace=workspace,
+                grading_service=svc,
+                cert_number=num,
+                defaults={
+                    "payload": payload,
+                    "source": source,
+                    "expires_at": timezone.now() + timedelta(days=_DB_CACHE_TTL_DAYS),
+                },
+            )
+        except Exception as exc:
+            logger.debug("DB cert cache write skipped: %s", exc)
+        redis_key = _cert_redis_key(svc, num, ws_id)
+        try:
+            cache.set(redis_key, payload, _CACHE_TTL_SECONDS)
+        except Exception as exc:
+            logger.debug("Redis cert cache store skipped: %s", exc)
     if svc != "NUMISTA":
-        store_public_cert_identity(svc, num, payload)
+        store_public_cert_identity(svc, num, public_identity or payload)
 
 
 def extract_public_cert_identity(payload: dict[str, Any]) -> dict[str, Any] | None:
     """Copy only public identity fields. Prices and raw provider bodies stay out."""
     if not isinstance(payload, dict):
         return None
+    status = str(payload.get("verification_status") or payload.get("cert_verification_status") or "VERIFIED").upper()
+    if status == "UNVERIFIED":
+        return None
     specs = payload.get("specs") if isinstance(payload.get("specs"), dict) else {}
     raw = payload.get("raw") if isinstance(payload.get("raw"), dict) else {}
-    catalog = specs.get("catalog_numbers") if isinstance(specs.get("catalog_numbers"), dict) else {}
+    catalog = (
+        payload.get("catalog_numbers")
+        if isinstance(payload.get("catalog_numbers"), dict)
+        else specs.get("catalog_numbers") if isinstance(specs.get("catalog_numbers"), dict) else {}
+    )
+    pop_raw = payload.get("population") if payload.get("population") is not None else specs.get("total_population")
+    pop_hi_raw = (
+        payload.get("population_higher")
+        if payload.get("population_higher") is not None
+        else specs.get("population_higher")
+    )
+    images_raw = payload.get("official_images") or specs.get("official_images") or []
     identity = {
         "grade": str(payload.get("grade") or raw.get("Grade") or raw.get("GradeName") or "")[:32],
-        "designation": str(payload.get("designation") or raw.get("Designation") or "")[:64],
-        "year": str(payload.get("year") or raw.get("Year") or "")[:16],
+        "designation": str(payload.get("designation") or specs.get("designation") or raw.get("Designation") or "")[:64],
+        "year": str(payload.get("year") or specs.get("year") or raw.get("Year") or "")[:16],
         "denomination": str(payload.get("denomination") or raw.get("Denomination") or "")[:64],
-        "title": str(payload.get("title") or raw.get("Name") or raw.get("Title") or raw.get("CoinName") or "")[:200],
-        "mint_mark": str(specs.get("mint_mark") or raw.get("MintMark") or "")[:16],
+        "title": str(payload.get("title") or specs.get("title") or raw.get("Name") or raw.get("Title") or raw.get("CoinName") or "")[:200],
+        "mint_mark": str(payload.get("mint_mark") or specs.get("mint_mark") or raw.get("MintMark") or "")[:16],
+        "series": str(payload.get("series") or specs.get("series") or "")[:120],
+        "variety": str(payload.get("variety") or specs.get("variety") or "")[:120],
+        "country": str(payload.get("country") or specs.get("country") or "")[:100],
+        "composition": str(payload.get("composition") or specs.get("composition") or "")[:120],
+        "metal_type": str(payload.get("metal_type") or specs.get("metal_type") or "")[:16],
+        "weight": str(payload.get("weight") or specs.get("weight") or "")[:64],
+        "population": int(pop_raw) if isinstance(pop_raw, int) or (isinstance(pop_raw, str) and pop_raw.isdigit()) else None,
+        "population_higher": (
+            int(pop_hi_raw)
+            if isinstance(pop_hi_raw, int) or (isinstance(pop_hi_raw, str) and pop_hi_raw.isdigit())
+            else None
+        ),
+        "official_images": [str(u) for u in images_raw if isinstance(u, str) and u.startswith("https://")],
+        "verification_status": status if status == "NOT_FOUND" else "VERIFIED",
+        "verification_source": str(payload.get("verification_source") or payload.get("source") or "")[:64],
+        "verification_url": str(payload.get("verification_url") or "")[:512],
         "catalog_numbers": {str(k): str(v) for k, v in catalog.items() if v not in (None, "")},
     }
-    identity = {key: value for key, value in identity.items() if value not in ("", {}, None)}
-    if not identity.get("grade") and not identity.get("title"):
+    identity = {key: value for key, value in identity.items() if value not in ("", {}, [], None)}
+    if status != "NOT_FOUND" and not identity.get("grade") and not identity.get("title"):
         return None
     return identity
+
+
+def store_cert_not_found(
+    grading_service: str,
+    cert_number: str,
+    *,
+    source: str = "",
+    verification_url: str = "",
+) -> None:
+    """Persist a short-TTL NOT_FOUND record in PublicCertIdentity and Redis."""
+    svc = (grading_service or "").strip().upper()
+    num = (cert_number or "").strip()
+    if not svc or svc == "NONE" or not num:
+        return
+    identity = {
+        "verification_status": "NOT_FOUND",
+        "verification_source": (source or svc)[:64],
+        "verification_url": (verification_url or "")[:512],
+    }
+    try:
+        PublicCertIdentity.objects.update_or_create(
+            grading_service=svc,
+            cert_number=num,
+            defaults={
+                "grade": "",
+                "title": "",
+                "verification_status": "NOT_FOUND",
+                "verification_source": identity["verification_source"],
+                "verification_url": identity["verification_url"],
+                "expires_at": timezone.now() + timedelta(hours=_NOT_FOUND_DB_TTL_HOURS),
+            },
+        )
+    except Exception as exc:
+        logger.debug("DB public cert NOT_FOUND write skipped: %s", exc)
+    try:
+        cache.set(
+            f"vision:certidentity:{svc}:{num}",
+            identity,
+            _NOT_FOUND_REDIS_TTL_SECONDS,
+        )
+    except Exception as exc:
+        logger.debug("Redis public cert NOT_FOUND store skipped: %s", exc)
 
 
 def store_public_cert_identity(grading_service: str, cert_number: str, payload: dict[str, Any]) -> None:
     identity = extract_public_cert_identity(payload)
     if not identity:
         return
-    PublicCertIdentity.objects.update_or_create(
-        grading_service=grading_service,
-        cert_number=cert_number,
-        defaults={
-            "grade": identity.get("grade", ""),
-            "designation": identity.get("designation", ""),
-            "year": identity.get("year", ""),
-            "denomination": identity.get("denomination", ""),
-            "title": identity.get("title", ""),
-            "mint_mark": identity.get("mint_mark", ""),
-            "catalog_numbers": identity.get("catalog_numbers") or {},
-            "expires_at": timezone.now() + timedelta(days=30),
-        },
-    )
+    is_not_found = identity.get("verification_status") == "NOT_FOUND"
+    ttl = timedelta(hours=_NOT_FOUND_DB_TTL_HOURS) if is_not_found else timedelta(days=_DB_CACHE_TTL_DAYS)
+    redis_ttl = _NOT_FOUND_REDIS_TTL_SECONDS if is_not_found else _CACHE_TTL_SECONDS
+    try:
+        PublicCertIdentity.objects.update_or_create(
+            grading_service=grading_service,
+            cert_number=cert_number,
+            defaults={
+                "grade": identity.get("grade", ""),
+                "designation": identity.get("designation", ""),
+                "year": identity.get("year", ""),
+                "denomination": identity.get("denomination", ""),
+                "title": identity.get("title", ""),
+                "mint_mark": identity.get("mint_mark", ""),
+                "series": identity.get("series", ""),
+                "variety": identity.get("variety", ""),
+                "country": identity.get("country", ""),
+                "composition": identity.get("composition", ""),
+                "metal_type": identity.get("metal_type", ""),
+                "weight": identity.get("weight", ""),
+                "population": identity.get("population"),
+                "population_higher": identity.get("population_higher"),
+                "official_images": identity.get("official_images") or [],
+                "verification_status": identity.get("verification_status", "VERIFIED"),
+                "verification_source": identity.get("verification_source", ""),
+                "verification_url": identity.get("verification_url", ""),
+                "catalog_numbers": identity.get("catalog_numbers") or {},
+                "expires_at": timezone.now() + ttl,
+            },
+        )
+    except Exception as exc:
+        logger.debug("DB public cert identity write skipped: %s", exc)
     try:
         cache.set(
             f"vision:certidentity:{grading_service}:{cert_number}",
             identity,
-            _CACHE_TTL_SECONDS,
+            redis_ttl,
         )
     except Exception as exc:
         logger.debug("Redis public cert identity store skipped: %s", exc)
@@ -303,14 +401,18 @@ def lookup_public_cert_identity(grading_service: str, cert_number: str) -> dict[
             return cached
     except Exception as exc:
         logger.debug("Redis public cert identity read skipped: %s", exc)
-    row = (
-        PublicCertIdentity.objects.filter(
-            grading_service=grading_service,
-            cert_number=cert_number,
-            expires_at__gt=timezone.now(),
+    try:
+        row = (
+            PublicCertIdentity.objects.filter(
+                grading_service=grading_service,
+                cert_number=cert_number,
+                expires_at__gt=timezone.now(),
+            )
+            .first()
         )
-        .first()
-    )
+    except Exception as exc:
+        logger.debug("DB public cert identity read skipped: %s", exc)
+        return None
     if row is None:
         return None
     identity = {
@@ -320,11 +422,28 @@ def lookup_public_cert_identity(grading_service: str, cert_number: str) -> dict[
         "denomination": row.denomination,
         "title": row.title,
         "mint_mark": row.mint_mark,
+        "series": row.series,
+        "variety": row.variety,
+        "country": row.country,
+        "composition": row.composition,
+        "metal_type": row.metal_type,
+        "weight": row.weight,
+        "population": row.population,
+        "population_higher": row.population_higher,
+        "official_images": row.official_images or [],
+        "verification_status": row.verification_status or "VERIFIED",
+        "verification_source": row.verification_source,
+        "verification_url": row.verification_url,
         "catalog_numbers": row.catalog_numbers or {},
     }
-    identity = {key: value for key, value in identity.items() if value not in ("", {}, None)}
+    identity = {key: value for key, value in identity.items() if value not in ("", {}, [], None)}
+    redis_ttl = (
+        _NOT_FOUND_REDIS_TTL_SECONDS
+        if identity.get("verification_status") == "NOT_FOUND"
+        else _CACHE_TTL_SECONDS
+    )
     try:
-        cache.set(redis_key, identity, _CACHE_TTL_SECONDS)
+        cache.set(redis_key, identity, redis_ttl)
     except Exception as exc:
         logger.debug("Redis public cert identity fill skipped: %s", exc)
     return identity or None

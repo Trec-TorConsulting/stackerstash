@@ -5,7 +5,11 @@ from __future__ import annotations
 from django.core.management.base import BaseCommand
 
 from apps.accounts.models import Workspace
-from apps.catalog.hydration import build_query_for_item, hydrate_from_static_match
+from apps.catalog.hydration import (
+    build_query_for_item,
+    confirm_slab_item_certification,
+    hydrate_from_static_match,
+)
 from apps.catalog.models import CollectionItem
 from apps.catalog.reference_catalog import match_static_reference
 from apps.catalog.reference_data.banknote_guru import analyze_us_serial
@@ -44,6 +48,16 @@ class Command(BaseCommand):
                 },
             )
             result = hydrate_from_static_match(item, match, save=False)
+            if item.cert_number and item.grading_service != CollectionItem.GradingService.NONE:
+                try:
+                    cert_res = confirm_slab_item_certification(item, item.workspace, save=False)
+                    if cert_res.get("updated_fields"):
+                        result["updated_fields"] = sorted(
+                            set(result.get("updated_fields") or [])
+                            | set(cert_res.get("updated_fields") or [])
+                        )
+                except Exception as exc:
+                    self.stdout.write(f"[warn] cert confirmation skipped for {item.id}: {exc}")
             if item.category == CollectionItem.Category.PAPER and item.serial_number:
                 analysis = analyze_us_serial(item.serial_number)
                 if analysis and analysis.get("patterns"):
