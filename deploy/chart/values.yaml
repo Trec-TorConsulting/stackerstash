@@ -54,6 +54,8 @@ frontend:
   image: registry.homelab.local/stackerstash-frontend:0.1.0
   replicas: 2
   port: 8080
+  appleTeamId: ""
+  androidCertSha256: ""
   resources:
     requests:
       cpu: 50m

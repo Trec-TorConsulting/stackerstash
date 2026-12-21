@@ -71,4 +71,34 @@ describe('Native Google, Apple, and Passkey sign-in', () => {
       expect.stringContaining('provider'),
     );
   });
+
+  it('prompts for MFA code instead of storing a token when passkey login requires MFA', async () => {
+    jest.spyOn(api, 'getAuthProviders').mockResolvedValue({
+      google_client_id: '',
+      apple_client_id: '',
+      passkeys_enabled: true,
+    });
+    jest.spyOn(api, 'passkeyLoginOptions').mockResolvedValue({
+      challenge_id: 'ch-mob-mfa',
+      options: { challenge: 'abc' },
+    });
+    jest.spyOn(api, 'passkeyLoginVerify').mockResolvedValue({
+      mfa_required: true,
+      mfa_token: 'pk-mfa',
+      detail: 'MFA verification required.',
+    });
+    const setTokenSpy = jest.spyOn(storage, 'setAuthToken').mockResolvedValue();
+
+    await render(
+      <AuthProvider>
+        <LoginScreen navigation={{ navigate: jest.fn() }} />
+      </AuthProvider>,
+    );
+
+    await waitFor(() => expect(screen.getByTestId('passkey-login-btn')).toBeTruthy());
+    await fireEvent.press(screen.getByTestId('passkey-login-btn'));
+
+    expect(await screen.findByTestId('mfa-code-input')).toBeTruthy();
+    expect(setTokenSpy).not.toHaveBeenCalled();
+  });
 });

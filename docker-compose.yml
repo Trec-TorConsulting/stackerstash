@@ -91,6 +91,8 @@ services:
     environment:
       # Shared compose media volume; enable X-Accel only when backend also mounts this path.
       MEDIA_IMG_ORIGINS: ${MEDIA_IMG_ORIGINS:-}
+      APPLE_TEAM_ID: ${APPLE_TEAM_ID:-}
+      ANDROID_CERT_SHA256: ${ANDROID_CERT_SHA256:-}
     volumes:
       - mediadata:/app/media:ro
     depends_on:

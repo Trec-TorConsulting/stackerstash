@@ -1,7 +1,7 @@
 import React from 'react';
 import { Text } from 'react-native';
 import { render, screen, waitFor, act } from '@testing-library/react-native';
-import { AuthProvider, useAuth } from '../context/AuthContext';
+import { AuthProvider, formatPasskeyError, useAuth } from '../context/AuthContext';
 import { ApiError, api, setOnUnauthorizedHandler } from '../services/api';
 import { queryClient } from '../services/queryClient';
 import * as storage from '../services/storage';
@@ -9,8 +9,19 @@ import * as cache from '../services/cachePersistence';
 
 jest.mock('../services/api', () => ({
   ...jest.requireActual('../services/api'),
-  api: { me: jest.fn(), login: jest.fn(), register: jest.fn() },
+  api: {
+    me: jest.fn(),
+    login: jest.fn(),
+    register: jest.fn(),
+    mfaVerify: jest.fn(),
+    passkeyLoginOptions: jest.fn(),
+    passkeyLoginVerify: jest.fn(),
+  },
   setOnUnauthorizedHandler: jest.fn(),
+}));
+jest.mock('react-native-passkeys', () => ({
+  isSupported: jest.fn().mockReturnValue(true),
+  get: jest.fn().mockResolvedValue({ id: 'cred-1', rawId: 'cred-1', response: {} }),
 }));
 jest.mock('expo-secure-store', () => ({
   getItemAsync: jest.fn(),
@@ -142,6 +153,143 @@ describe('AuthProvider lifecycle', () => {
     (api.login as jest.Mock).mockResolvedValue({ access_token: 'T', user: profile({ workspace: null }) });
     await act(async () => ctx.login('a@b.c', 'pw'));
     expect(storage.setActiveWorkspaceId).not.toHaveBeenCalled();
+  });
+
+  it('handles MFA challenges on login without touching session state until verifyMfa succeeds', async () => {
+    await mount();
+    await waitFor(() => expect(screen.getByTestId('state')).toHaveTextContent(/^false/));
+    (api.login as jest.Mock).mockResolvedValueOnce({
+      mfa_required: true,
+      mfa_token: 'mfa-1',
+      detail: 'MFA verification required.',
+    });
+    let result: unknown;
+    await act(async () => {
+      result = await ctx.login('a@b.c', 'pw');
+    });
+    expect(result).toEqual({
+      mfaRequired: true,
+      mfaToken: 'mfa-1',
+      detail: 'MFA verification required.',
+    });
+    expect(storage.setAuthToken).not.toHaveBeenCalled();
+    expect(screen.getByTestId('state')).toHaveTextContent('false|none|none|0');
+
+    (api.mfaVerify as jest.Mock).mockResolvedValueOnce({
+      access_token: 'T-mfa',
+      user: profile(),
+    });
+    await act(async () => {
+      await ctx.verifyMfa('mfa-1', '123456');
+    });
+    expect(api.mfaVerify).toHaveBeenCalledWith({ mfa_token: 'mfa-1', code: '123456' });
+    expect(storage.setAuthToken).toHaveBeenCalledWith('T-mfa');
+    expect(screen.getByTestId('state')).toHaveTextContent('false|a@b.c|w1|1');
+  });
+
+  it('rejects cleanly when login response omits user without mfa_required', async () => {
+    await mount();
+    await waitFor(() => expect(screen.getByTestId('state')).toHaveTextContent(/^false/));
+    (api.login as jest.Mock).mockResolvedValueOnce({ access_token: 'T' });
+    await expect(ctx.login('a@b.c', 'pw')).rejects.toThrow('Authentication failed. Please try again.');
+    expect(storage.setAuthToken).not.toHaveBeenCalled();
+  });
+
+  it('rejects cleanly when register returns verification_required without user', async () => {
+    await mount();
+    await waitFor(() => expect(screen.getByTestId('state')).toHaveTextContent(/^false/));
+    (api.register as jest.Mock).mockResolvedValueOnce({
+      verification_required: true,
+      detail: 'Check email',
+    });
+    await expect(ctx.register('a@b.c', 'pw')).rejects.toThrow('Check email');
+    expect(storage.setAuthToken).not.toHaveBeenCalled();
+  });
+
+  it('returns MFA challenge metadata from loginWithPasskey without setting auth state', async () => {
+    await mount();
+    await waitFor(() => expect(screen.getByTestId('state')).toHaveTextContent(/^false/));
+    (api.passkeyLoginOptions as jest.Mock).mockResolvedValueOnce({
+      challenge_id: 'ch-1',
+      options: { challenge: 'abc' },
+    });
+    (api.passkeyLoginVerify as jest.Mock).mockResolvedValueOnce({
+      mfa_required: true,
+      mfa_token: 'mfa-pk',
+      detail: 'MFA verification required.',
+    });
+    let result: unknown;
+    await act(async () => {
+      result = await ctx.loginWithPasskey('a@b.c');
+    });
+    expect(result).toEqual({
+      mfaRequired: true,
+      mfaToken: 'mfa-pk',
+      detail: 'MFA verification required.',
+    });
+    expect(storage.setAuthToken).not.toHaveBeenCalled();
+    expect(screen.getByTestId('state')).toHaveTextContent('false|none|none|0');
+  });
+
+  it('normalizes native passkey errors and checks device support', async () => {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const passkeysMod = require('react-native-passkeys');
+
+    expect(formatPasskeyError(new Error('The passkey request request failed')).message).toBe(
+      'Passkey sign-in failed. Make sure you have a passkey saved for stackerstash.com on this device, or sign in with email and password.'
+    );
+    expect(
+      formatPasskeyError({ name: 'UserCancelledException', message: 'User cancelled' }).message
+    ).toBe('Passkey sign-in was cancelled.');
+    expect(
+      formatPasskeyError({
+        name: 'NotConfiguredException',
+        message: 'Your Apple app site association is not properly configured.',
+      }).message
+    ).toBe(
+      'Passkey sign-in is not configured for this app domain yet. Please sign in with email and password.'
+    );
+    expect(formatPasskeyError({ name: 'BiometricException', message: 'Biometrics must be enabled' }).message).toBe(
+      'Face ID or Touch ID must be enabled on this device to use passkeys.'
+    );
+    expect(
+      formatPasskeyError({
+        name: 'PendingPasskeyRequestException',
+        message: 'There is already a pending passkey request',
+      }).message
+    ).toBe('A passkey request is already in progress. Please try again.');
+
+    const apiErr = new ApiError('Unknown passkey credential.', 400, 'BAD_CRED');
+    expect(formatPasskeyError(apiErr)).toBe(apiErr);
+
+    await mount();
+    await waitFor(() => expect(screen.getByTestId('state')).toHaveTextContent(/^false/));
+
+    (api.passkeyLoginOptions as jest.Mock).mockResolvedValueOnce({
+      challenge_id: 'ch-unsupported',
+      options: { challenge: 'abc' },
+    });
+    passkeysMod.isSupported.mockReturnValueOnce(false);
+    await expect(ctx.loginWithPasskey('a@b.c')).rejects.toThrow(
+      'Passkeys are not supported on this device.'
+    );
+
+    (api.passkeyLoginOptions as jest.Mock).mockResolvedValueOnce({
+      challenge_id: 'ch-fail',
+      options: { challenge: 'abc' },
+    });
+    passkeysMod.get.mockRejectedValueOnce(new Error('The passkey request request failed'));
+    await expect(ctx.loginWithPasskey('a@b.c')).rejects.toThrow(
+      'Passkey sign-in failed. Make sure you have a passkey saved for stackerstash.com on this device, or sign in with email and password.'
+    );
+
+    (api.passkeyLoginOptions as jest.Mock).mockResolvedValueOnce({
+      challenge_id: 'ch-api-err',
+      options: { challenge: 'abc' },
+    });
+    passkeysMod.get.mockResolvedValueOnce({ id: 'cred-1', rawId: 'cred-1', response: {} });
+    (api.passkeyLoginVerify as jest.Mock).mockRejectedValueOnce(apiErr);
+    await expect(ctx.loginWithPasskey('a@b.c')).rejects.toBe(apiErr);
   });
 
   it('logout clears caches, files, token and workspace; switching to an unknown workspace is a no-op', async () => {

@@ -45,6 +45,7 @@ afterAll(() => {
 const cases: Case[] = [
   ['register', () => api.register({ email: 'a@b.c', password: 'p' }), 'POST', '/auth/register', { email: 'a@b.c', password: 'p' }],
   ['login', () => api.login({ email: 'a@b.c', password: 'p' }), 'POST', '/auth/login', { email: 'a@b.c', password: 'p' }],
+  ['mfaVerify', () => api.mfaVerify({ mfa_token: 'mfa-tok', code: '123456' }), 'POST', '/auth/mfa/verify', { mfa_token: 'mfa-tok', code: '123456' }],
   ['me', () => api.me(), 'GET', '/auth/me'],
   ['getWorkspaces', () => api.getWorkspaces(), 'GET', '/auth/workspaces'],
   ['createWorkspace', () => api.createWorkspace({ name: 'V' }), 'POST', '/auth/workspaces', { name: 'V' }],
@@ -199,6 +200,17 @@ describe('apiFetch', () => {
     expect(handler).toHaveBeenCalledTimes(1);
     setOnUnauthorizedHandler(null);
     await expect(apiFetch('/x')).rejects.toBeInstanceOf(ApiError);
+
+    fetchMock.mockResolvedValueOnce({
+      ok: false,
+      status: 401,
+      json: async () => ({ detail: 'Invalid MFA code.' }),
+    });
+    await expect(apiFetch('/auth/mfa/verify')).rejects.toMatchObject({
+      message: 'Invalid MFA code.',
+      status: 401,
+      code: 'UNAUTHORIZED',
+    });
   });
 
   it('maps error payloads (detail, message, error, non-object, non-JSON, 204)', async () => {
