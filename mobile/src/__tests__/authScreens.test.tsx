@@ -4,10 +4,17 @@ import { LoginScreen } from '../screens/auth/LoginScreen';
 import { RegisterScreen } from '../screens/auth/RegisterScreen';
 
 const mockLogin = jest.fn();
+const mockLoginWithPasskey = jest.fn();
+const mockVerifyMfa = jest.fn();
 const mockRegister = jest.fn();
 
 jest.mock('../context/AuthContext', () => ({
-  useAuth: () => ({ login: mockLogin, register: mockRegister }),
+  useAuth: () => ({
+    login: mockLogin,
+    loginWithPasskey: mockLoginWithPasskey,
+    verifyMfa: mockVerifyMfa,
+    register: mockRegister,
+  }),
 }));
 
 describe('LoginScreen', () => {
@@ -50,6 +57,47 @@ describe('LoginScreen', () => {
     await render(<LoginScreen navigation={{ navigate }} />);
     await fireEvent.press(screen.getByLabelText('Create account'));
     expect(navigate).toHaveBeenCalledWith('Register');
+  });
+
+  it('prompts for MFA code, validates input, verifies trimmed code, and shows errors', async () => {
+    mockLogin.mockResolvedValueOnce({ mfaRequired: true, mfaToken: 'tok-mfa' });
+    await render(<LoginScreen navigation={{ navigate: jest.fn() }} />);
+    await fireEvent.changeText(screen.getByLabelText('Email address'), 'a@b.com');
+    await fireEvent.changeText(screen.getByLabelText('Password'), 'pw');
+    await fireEvent.press(screen.getByLabelText('Sign in to vault'));
+
+    expect(await screen.findByTestId('mfa-code-input')).toBeTruthy();
+
+    await fireEvent.press(screen.getByTestId('mfa-verify-btn'));
+    expect(screen.getByTestId('auth-error')).toHaveTextContent('Please enter your authentication code.');
+    expect(mockVerifyMfa).not.toHaveBeenCalled();
+
+    mockVerifyMfa.mockRejectedValueOnce(new Error('Invalid MFA code.'));
+    await fireEvent.changeText(screen.getByTestId('mfa-code-input'), ' 654321 ');
+    await fireEvent.press(screen.getByTestId('mfa-verify-btn'));
+    await waitFor(() => expect(mockVerifyMfa).toHaveBeenCalledWith('tok-mfa', '654321'));
+    expect(await screen.findByText('Invalid MFA code.')).toBeTruthy();
+
+    mockVerifyMfa.mockResolvedValueOnce(undefined);
+    await fireEvent.press(screen.getByTestId('mfa-verify-btn'));
+    await waitFor(() => expect(mockVerifyMfa).toHaveBeenCalledTimes(2));
+  });
+
+  it('returns to the sign-in form and clears error when pressing Back from MFA step', async () => {
+    mockLogin.mockResolvedValueOnce({ mfaRequired: true, mfaToken: 'tok-mfa' });
+    await render(<LoginScreen navigation={{ navigate: jest.fn() }} />);
+    await fireEvent.changeText(screen.getByLabelText('Email address'), 'a@b.com');
+    await fireEvent.changeText(screen.getByLabelText('Password'), 'pw');
+    await fireEvent.press(screen.getByLabelText('Sign in to vault'));
+    expect(await screen.findByTestId('mfa-code-input')).toBeTruthy();
+
+    await fireEvent.press(screen.getByTestId('mfa-verify-btn'));
+    expect(screen.getByTestId('auth-error')).toBeTruthy();
+
+    await fireEvent.press(screen.getByTestId('mfa-back-btn'));
+    expect(screen.queryByTestId('mfa-code-input')).toBeNull();
+    expect(screen.queryByTestId('auth-error')).toBeNull();
+    expect(screen.getByLabelText('Email address')).toBeTruthy();
   });
 });
 

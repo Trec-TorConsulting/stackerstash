@@ -151,7 +151,7 @@ export function buildSpecCards(item: CollectionItem): SpecCard[] {
   ]);
   if (purchase.length) cards.push({ key: 'provenance', title: 'PURCHASE & STORAGE', rows: purchase });
 
-  const attrs = ((item as Record<string, unknown>).attributes || {}) as Record<string, unknown>;
+  const attrs = ((item as unknown as Record<string, unknown>).attributes || {}) as Record<string, unknown>;
   const nestedSpecs = (attrs.specs || {}) as Record<string, unknown>;
   const fit = (attrs.storage_fit || nestedSpecs.storage_fit) as Record<string, any> | undefined;
   const pvcRisk = Boolean(fit?.pvc_risk || attrs.pvc_risk);

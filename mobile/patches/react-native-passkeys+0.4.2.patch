@@ -1,0 +1,30 @@
+diff --git a/node_modules/react-native-passkeys/ios/PasskeyDelegate.swift b/node_modules/react-native-passkeys/ios/PasskeyDelegate.swift
+index c90ec61..712127a 100644
+--- a/node_modules/react-native-passkeys/ios/PasskeyDelegate.swift
++++ b/node_modules/react-native-passkeys/ios/PasskeyDelegate.swift
+@@ -26,7 +26,11 @@ class PasskeyDelegate: NSObject, ASAuthorizationControllerDelegate,
+ 
+     @available(iOS 13.0, *)
+     func presentationAnchor(for controller: ASAuthorizationController) -> ASPresentationAnchor {
+-        return UIApplication.shared.keyWindow ?? ASPresentationAnchor()
++        let sceneWindow = UIApplication.shared.connectedScenes
++            .compactMap { $0 as? UIWindowScene }
++            .flatMap { $0.windows }
++            .first(where: { $0.isKeyWindow })
++        return sceneWindow ?? UIApplication.shared.keyWindow ?? ASPresentationAnchor()
+     }
+ 
+     @available(iOS 13.0, *)
+diff --git a/node_modules/react-native-passkeys/ios/PasskeyExceptions.swift b/node_modules/react-native-passkeys/ios/PasskeyExceptions.swift
+index 0138931..757633d 100644
+--- a/node_modules/react-native-passkeys/ios/PasskeyExceptions.swift
++++ b/node_modules/react-native-passkeys/ios/PasskeyExceptions.swift
+@@ -50,7 +50,7 @@ internal class InvalidUserIdException: Exception {
+ 
+ internal class PasskeyRequestFailedException: Exception {
+   override var reason: String {
+-    "The passkey request request failed"
++    "The passkey request failed"
+   }
+ }
+ 

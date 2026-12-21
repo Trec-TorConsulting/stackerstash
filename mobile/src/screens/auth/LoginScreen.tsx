@@ -14,9 +14,11 @@ import { useAuth } from '../../context/AuthContext';
 import { api } from '../../services/api';
 
 export const LoginScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
-  const { login, loginWithPasskey } = useAuth();
+  const { login, loginWithPasskey, verifyMfa } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [mfaToken, setMfaToken] = useState<string | null>(null);
+  const [mfaCode, setMfaCode] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [providers, setProviders] = useState({
@@ -44,7 +46,11 @@ export const LoginScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
     setError(null);
     setLoading(true);
     try {
-      await loginWithPasskey(email.trim() || undefined);
+      const res = await loginWithPasskey(email.trim() || undefined);
+      if (res?.mfaRequired && res.mfaToken) {
+        setMfaToken(res.mfaToken);
+        setMfaCode('');
+      }
     } catch (err: any) {
       setError(err?.message || 'Passkey sign-in failed.');
     } finally {
@@ -57,6 +63,23 @@ export const LoginScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
   const showApple = Boolean(providers.apple_client_id) || showGoogle;
 
   const handleLogin = async () => {
+    if (mfaToken) {
+      const trimmedCode = mfaCode.trim();
+      if (!trimmedCode) {
+        setError('Please enter your authentication code.');
+        return;
+      }
+      setError(null);
+      setLoading(true);
+      try {
+        await verifyMfa(mfaToken, trimmedCode);
+      } catch (err: any) {
+        setError(err?.message || 'Invalid verification code.');
+      } finally {
+        setLoading(false);
+      }
+      return;
+    }
     if (!email || !password) {
       setError('Please enter both email and password.');
       return;
@@ -64,7 +87,11 @@ export const LoginScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
     setError(null);
     setLoading(true);
     try {
-      await login(email.trim(), password);
+      const res = await login(email.trim(), password);
+      if (res?.mfaRequired && res.mfaToken) {
+        setMfaToken(res.mfaToken);
+        setMfaCode('');
+      }
     } catch (err: any) {
       setError(err?.message || 'Login failed. Please check your credentials.');
     } finally {
@@ -91,91 +118,147 @@ export const LoginScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
         )}
 
         <View style={styles.form}>
-          <Text style={styles.label}>Email Address</Text>
-          <TextInput
-            style={styles.input}
-            value={email}
-            onChangeText={setEmail}
-            accessibilityLabel="Email address"
-            autoComplete="email"
-            placeholder="collector@example.com"
-            placeholderTextColor="#94A3B8"
-            autoCapitalize="none"
-            keyboardType="email-address"
-          />
+          {mfaToken ? (
+            <>
+              <View style={styles.mfaNotice}>
+                <Text style={styles.mfaNoticeText}>
+                  Enter the 6-digit code from your authenticator app (or a recovery code) to finish signing in.
+                </Text>
+              </View>
 
-          <Text style={styles.label}>Password</Text>
-          <TextInput
-            style={styles.input}
-            value={password}
-            onChangeText={setPassword}
-            accessibilityLabel="Password"
-            placeholder="••••••••"
-            placeholderTextColor="#94A3B8"
-            secureTextEntry
-          />
+              <Text style={styles.label}>Two-Factor Authentication Code</Text>
+              <TextInput
+                style={styles.input}
+                testID="mfa-code-input"
+                value={mfaCode}
+                onChangeText={setMfaCode}
+                accessibilityLabel="Two-Factor Authentication Code"
+                placeholder="123456"
+                placeholderTextColor="#94A3B8"
+                autoCapitalize="none"
+                autoCorrect={false}
+                textContentType="oneTimeCode"
+              />
 
-          <TouchableOpacity
-            style={[styles.button, loading && styles.buttonDisabled]}
-            onPress={handleLogin}
-            disabled={loading}
-            accessibilityRole="button"
-            accessibilityLabel="Sign in to vault"
-            accessibilityState={{ disabled: loading, busy: loading }}
-          >
-            {loading ? (
-              <ActivityIndicator color="#0F172A" />
-            ) : (
-              <Text style={styles.buttonText}>Sign In to Vault</Text>
-            )}
-          </TouchableOpacity>
+              <TouchableOpacity
+                style={[styles.button, loading && styles.buttonDisabled]}
+                onPress={handleLogin}
+                disabled={loading}
+                testID="mfa-verify-btn"
+                accessibilityRole="button"
+                accessibilityLabel="Verify authentication code"
+                accessibilityState={{ disabled: loading, busy: loading }}
+              >
+                {loading ? (
+                  <ActivityIndicator color="#0F172A" />
+                ) : (
+                  <Text style={styles.buttonText}>Verify Code</Text>
+                )}
+              </TouchableOpacity>
 
-          <TouchableOpacity
-            style={[styles.secondaryBtn, loading && styles.buttonDisabled]}
-            onPress={handlePasskey}
-            disabled={loading}
-            testID="passkey-login-btn"
-            accessibilityRole="button"
-            accessibilityLabel="Sign in with Passkey"
-          >
-            <Text style={styles.secondaryBtnText}>Sign in with Passkey</Text>
-          </TouchableOpacity>
+              <TouchableOpacity
+                style={styles.mfaBackBtn}
+                onPress={() => {
+                  setMfaToken(null);
+                  setMfaCode('');
+                  setError(null);
+                }}
+                testID="mfa-back-btn"
+                accessibilityRole="button"
+                accessibilityLabel="Back to sign in"
+              >
+                <Text style={styles.mfaBackText}>← Back to sign in</Text>
+              </TouchableOpacity>
+            </>
+          ) : (
+            <>
+              <Text style={styles.label}>Email Address</Text>
+              <TextInput
+                style={styles.input}
+                value={email}
+                onChangeText={setEmail}
+                accessibilityLabel="Email address"
+                autoComplete="email"
+                placeholder="collector@example.com"
+                placeholderTextColor="#94A3B8"
+                autoCapitalize="none"
+                keyboardType="email-address"
+              />
 
-          {showGoogle && (
-            <TouchableOpacity
-              style={styles.secondaryBtn}
-              disabled={loading}
-              testID="google-login-btn"
-              accessibilityRole="button"
-              accessibilityLabel="Continue with Google"
-            >
-              <Text style={styles.secondaryBtnText}>Continue with Google</Text>
-            </TouchableOpacity>
+              <Text style={styles.label}>Password</Text>
+              <TextInput
+                style={styles.input}
+                value={password}
+                onChangeText={setPassword}
+                accessibilityLabel="Password"
+                placeholder="••••••••"
+                placeholderTextColor="#94A3B8"
+                secureTextEntry
+              />
+
+              <TouchableOpacity
+                style={[styles.button, loading && styles.buttonDisabled]}
+                onPress={handleLogin}
+                disabled={loading}
+                accessibilityRole="button"
+                accessibilityLabel="Sign in to vault"
+                accessibilityState={{ disabled: loading, busy: loading }}
+              >
+                {loading ? (
+                  <ActivityIndicator color="#0F172A" />
+                ) : (
+                  <Text style={styles.buttonText}>Sign In to Vault</Text>
+                )}
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={[styles.secondaryBtn, loading && styles.buttonDisabled]}
+                onPress={handlePasskey}
+                disabled={loading}
+                testID="passkey-login-btn"
+                accessibilityRole="button"
+                accessibilityLabel="Sign in with Passkey"
+              >
+                <Text style={styles.secondaryBtnText}>Sign in with Passkey</Text>
+              </TouchableOpacity>
+
+              {showGoogle && (
+                <TouchableOpacity
+                  style={styles.secondaryBtn}
+                  disabled={loading}
+                  testID="google-login-btn"
+                  accessibilityRole="button"
+                  accessibilityLabel="Continue with Google"
+                >
+                  <Text style={styles.secondaryBtnText}>Continue with Google</Text>
+                </TouchableOpacity>
+              )}
+
+              {showApple && (
+                <TouchableOpacity
+                  style={styles.secondaryBtn}
+                  disabled={loading}
+                  testID="apple-login-btn"
+                  accessibilityRole="button"
+                  accessibilityLabel="Sign in with Apple"
+                >
+                  <Text style={styles.secondaryBtnText}>Sign in with Apple</Text>
+                </TouchableOpacity>
+              )}
+
+              <View style={styles.footer}>
+                <Text style={styles.footerText}>Don't have an account? </Text>
+                <TouchableOpacity
+                  onPress={() => navigation.navigate('Register')}
+                  style={styles.linkBtn}
+                  accessibilityRole="link"
+                  accessibilityLabel="Create account"
+                >
+                  <Text style={styles.linkText}>Create Account</Text>
+                </TouchableOpacity>
+              </View>
+            </>
           )}
-
-          {showApple && (
-            <TouchableOpacity
-              style={styles.secondaryBtn}
-              disabled={loading}
-              testID="apple-login-btn"
-              accessibilityRole="button"
-              accessibilityLabel="Sign in with Apple"
-            >
-              <Text style={styles.secondaryBtnText}>Sign in with Apple</Text>
-            </TouchableOpacity>
-          )}
-
-          <View style={styles.footer}>
-            <Text style={styles.footerText}>Don't have an account? </Text>
-            <TouchableOpacity
-              onPress={() => navigation.navigate('Register')}
-              style={styles.linkBtn}
-              accessibilityRole="link"
-              accessibilityLabel="Create account"
-            >
-              <Text style={styles.linkText}>Create Account</Text>
-            </TouchableOpacity>
-          </View>
         </View>
       </ScrollView>
     </KeyboardAvoidingView>
@@ -238,6 +321,30 @@ const styles = StyleSheet.create({
   errorText: {
     color: '#FCA5A5',
     fontSize: 13,
+  },
+  mfaNotice: {
+    backgroundColor: '#F59E0B1A',
+    borderColor: '#F59E0B4D',
+    borderWidth: 1,
+    borderRadius: 10,
+    padding: 12,
+    marginBottom: 16,
+  },
+  mfaNoticeText: {
+    color: '#FDE68A',
+    fontSize: 13,
+    lineHeight: 18,
+  },
+  mfaBackBtn: {
+    marginTop: 14,
+    minHeight: 40,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  mfaBackText: {
+    color: '#94A3B8',
+    fontSize: 13,
+    fontWeight: '600',
   },
   form: {
     backgroundColor: '#131B2E',

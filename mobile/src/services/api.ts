@@ -207,11 +207,23 @@ export interface AuthUser {
   id: string;
   email: string;
   display_name: string;
+  email_verified?: boolean;
+  mfa_enabled?: boolean;
   is_staff: boolean;
   is_superuser: boolean;
   plan?: UserPlanSummary;
   workspace: UserWorkspace;
   workspaces?: UserWorkspace[];
+}
+
+export interface AuthResponse {
+  access_token?: string;
+  refresh_token?: string;
+  user?: AuthUser;
+  mfa_required?: boolean;
+  mfa_token?: string;
+  verification_required?: boolean;
+  detail?: string;
 }
 
 export interface ItemPhoto {
@@ -563,11 +575,22 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise
   const resp = await fetch(url, { ...init, headers });
 
   if (resp.status === 401) {
+    let errMessage = 'Unauthorized. Please log in again.';
+    let errData: unknown;
+    try {
+      errData = await resp.json();
+      if (typeof errData === 'object' && errData !== null) {
+        const d = errData as Record<string, unknown>;
+        errMessage = (d.detail || d.message || errMessage) as string;
+      }
+    } catch {
+      // Non-JSON response
+    }
     await setAuthToken(null);
     if (onUnauthorizedHandler) {
       onUnauthorizedHandler();
     }
-    throw new ApiError('Unauthorized. Please log in again.', 401, 'UNAUTHORIZED');
+    throw new ApiError(errMessage, 401, 'UNAUTHORIZED', errData);
   }
 
   if (!resp.ok) {
@@ -603,13 +626,18 @@ export const api = {
     terms_accepted?: boolean;
     privacy_accepted?: boolean;
   }) =>
-    apiFetch<{ access_token: string; refresh_token?: string; user: AuthUser }>('/auth/register', {
+    apiFetch<AuthResponse>('/auth/register', {
       method: 'POST',
       body: JSON.stringify(payload),
     }),
 
   login: (payload: { email: string; password: string }) =>
-    apiFetch<{ access_token: string; user: AuthUser }>('/auth/login', {
+    apiFetch<AuthResponse>('/auth/login', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+  mfaVerify: (payload: { mfa_token: string; code: string }) =>
+    apiFetch<AuthResponse>('/auth/mfa/verify', {
       method: 'POST',
       body: JSON.stringify(payload),
     }),
@@ -623,7 +651,7 @@ export const api = {
     terms_accepted?: boolean;
     privacy_accepted?: boolean;
   }) =>
-    apiFetch<{ access_token: string; user: AuthUser }>('/auth/oauth/google', {
+    apiFetch<AuthResponse>('/auth/oauth/google', {
       method: 'POST',
       body: JSON.stringify(payload),
     }),
@@ -633,7 +661,7 @@ export const api = {
     terms_accepted?: boolean;
     privacy_accepted?: boolean;
   }) =>
-    apiFetch<{ access_token: string; user: AuthUser }>('/auth/oauth/apple', {
+    apiFetch<AuthResponse>('/auth/oauth/apple', {
       method: 'POST',
       body: JSON.stringify(payload),
     }),
@@ -643,7 +671,7 @@ export const api = {
       { method: 'POST', body: JSON.stringify({ email: email || '' }) }
     ),
   passkeyLoginVerify: (payload: { challenge_id: string; credential: unknown }) =>
-    apiFetch<{ access_token: string; user: AuthUser }>('/auth/passkeys/login/verify', {
+    apiFetch<AuthResponse>('/auth/passkeys/login/verify', {
       method: 'POST',
       body: JSON.stringify(payload),
     }),

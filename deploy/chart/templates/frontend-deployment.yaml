@@ -35,6 +35,17 @@ spec:
           image: {{ .Values.frontend.image }}
           ports:
             - containerPort: {{ .Values.frontend.port }}
+          {{- if or .Values.frontend.appleTeamId .Values.frontend.androidCertSha256 }}
+          env:
+            {{- if .Values.frontend.appleTeamId }}
+            - name: APPLE_TEAM_ID
+              value: {{ .Values.frontend.appleTeamId | quote }}
+            {{- end }}
+            {{- if .Values.frontend.androidCertSha256 }}
+            - name: ANDROID_CERT_SHA256
+              value: {{ .Values.frontend.androidCertSha256 | quote }}
+            {{- end }}
+          {{- end }}
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
