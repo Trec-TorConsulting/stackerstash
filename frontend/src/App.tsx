@@ -138,9 +138,9 @@ export function AppRoutes() {
       api
         .me()
         .then((u) => {
-          if (!active) return;
+          if (!active || !u?.id) return;
           setActiveOfflineUserId(u.id);
-          setActiveWorkspaceId(u.workspace.id);
+          setActiveWorkspaceId(u.workspace?.id ?? null);
           setUser(u);
         })
         .catch(async () => {
@@ -192,18 +192,30 @@ export function AppRoutes() {
     queryClient.clear();
     await purgeClientVaultCaches();
     const updatedUser = await api.me();
+    if (!updatedUser?.id) {
+      throw new Error("Unable to load user profile.");
+    }
     setActiveOfflineUserId(updatedUser.id);
-    setActiveWorkspaceId(updatedUser.workspace.id);
+    setActiveWorkspaceId(updatedUser.workspace?.id ?? null);
     setUser(updatedUser);
     if (nextWorkspaceId && location.pathname.startsWith("/items/")) {
       navigate("/", { replace: true });
     }
   }
 
-  function handleAuthenticated(u: AuthUser) {
-    setActiveOfflineUserId(u.id);
-    setActiveWorkspaceId(u.workspace.id);
-    setUser(u);
+  async function handleAuthenticated(u?: AuthUser | null) {
+    let resolvedUser = u;
+    if (!resolvedUser?.id && getAuthToken()) {
+      try {
+        resolvedUser = await api.me();
+      } catch {
+        return;
+      }
+    }
+    if (!resolvedUser?.id) return;
+    setActiveOfflineUserId(resolvedUser.id);
+    setActiveWorkspaceId(resolvedUser.workspace?.id ?? null);
+    setUser(resolvedUser);
   }
 
   async function handleLogout() {
