@@ -598,7 +598,11 @@ def canonicalize_collection_item(item: Any) -> bool:
     """
     if getattr(type(item), "__name__", "") in {"MagicMock", "Mock", "NonCallableMagicMock"}:
         return False
+    from apps.catalog.locks import is_item_locked
     from apps.catalog.weight_and_metal import apply_stamped_weight_and_metal_to_item
+
+    if is_item_locked(item):
+        return False
 
     weight_metal_changed = apply_stamped_weight_and_metal_to_item(item)
     prov_raw = getattr(item, "specs_provenance", None)

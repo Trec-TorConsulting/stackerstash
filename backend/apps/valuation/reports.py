@@ -129,4 +129,88 @@ def build_vault_reports(workspace) -> dict[str, Any]:
             workspace,
             allow_byok_learning=workspace_has_vision_byok(workspace),
         )
+    from apps.catalog.models import ItemPhoto, VaultReviewRun
+
+    latest_run = VaultReviewRun.objects.filter(workspace=workspace).first()
+    flag_details = {
+        "missing_obverse_photo": "Missing front/obverse photo",
+        "missing_reverse_photo": "Missing back/reverse photo",
+        "glare_or_blur": "Glare, blur, or exposure warning on photo",
+        "missing_purchase_price": "Missing purchase price / cost basis",
+    }
+    actionable_flags: list[dict[str, Any]] = []
+    if latest_run and latest_run.flags:
+        for f in latest_run.flags[:50]:
+            if isinstance(f, dict) and f.get("item_id"):
+                ftype = str(f.get("flag") or "")
+                actionable_flags.append(
+                    {
+                        "item_id": str(f["item_id"]),
+                        "title": str(f.get("title") or ""),
+                        "flag_type": ftype,
+                        "detail": flag_details.get(ftype, ftype),
+                    }
+                )
+    else:
+        for item in items[:100]:
+            labels = {
+                str(lbl).upper()
+                for lbl in ItemPhoto.objects.filter(item=item).values_list("label", flat=True)
+            }
+            if item.category in {
+                CollectionItem.Category.COIN,
+                CollectionItem.Category.SLAB,
+                CollectionItem.Category.PAPER,
+                CollectionItem.Category.CARD,
+            }:
+                if "OBVERSE" not in labels and "SLAB_FRONT" not in labels:
+                    actionable_flags.append(
+                        {
+                            "item_id": str(item.id),
+                            "title": item.title,
+                            "flag_type": "missing_obverse_photo",
+                            "detail": flag_details["missing_obverse_photo"],
+                        }
+                    )
+                if "REVERSE" not in labels and "SLAB_BACK" not in labels:
+                    actionable_flags.append(
+                        {
+                            "item_id": str(item.id),
+                            "title": item.title,
+                            "flag_type": "missing_reverse_photo",
+                            "detail": flag_details["missing_reverse_photo"],
+                        }
+                    )
+            if item.purchase_price is None:
+                actionable_flags.append(
+                    {
+                        "item_id": str(item.id),
+                        "title": item.title,
+                        "flag_type": "missing_purchase_price",
+                        "detail": flag_details["missing_purchase_price"],
+                    }
+                )
+            if len(actionable_flags) >= 50:
+                break
+
+    payload["vault_review"] = {
+        "last_reviewed_at": workspace.last_reviewed_at.isoformat() if getattr(workspace, "last_reviewed_at", None) else None,
+        "last_kb_synced_at": workspace.last_kb_synced_at.isoformat() if getattr(workspace, "last_kb_synced_at", None) else None,
+        "latest_run": (
+            {
+                "trigger": latest_run.trigger,
+                "completed_at": latest_run.completed_at.isoformat() if latest_run.completed_at else None,
+                "items_scanned": latest_run.items_scanned,
+                "items_updated": latest_run.items_updated,
+                "items_skipped_locked": latest_run.items_skipped_locked,
+                "photos_scanned": latest_run.photos_scanned,
+                "photos_cleaned": latest_run.photos_cleaned,
+                "photos_flagged": latest_run.photos_flagged,
+            }
+            if latest_run
+            else None
+        ),
+        "actionable_flags": actionable_flags[:50],
+    }
+
     return payload

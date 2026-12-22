@@ -313,8 +313,14 @@ def build_canonical_pricing_keys(item: Any) -> dict[str, Any]:
     notes = str(getattr(item, "notes", "") or "").strip()
     country = str(getattr(item, "country", "") or "").strip()
     metal = str(getattr(item, "metal_type", "") or "NONE").upper()
-    fine_ozt = Decimal(str(getattr(item, "fine_troy_oz", None) or 0))
-    wt_val = Decimal(str(getattr(item, "weight_value", None) or 0))
+    try:
+        fine_ozt = Decimal(str(getattr(item, "fine_troy_oz", None) or 0))
+    except Exception:
+        fine_ozt = Decimal("0")
+    try:
+        wt_val = Decimal(str(getattr(item, "weight_value", None) or 0))
+    except Exception:
+        wt_val = Decimal("0")
     wt_unit = str(getattr(item, "weight_unit", "") or "OZ_T").upper()
     attrs = getattr(item, "attributes", None)
     attrs = attrs if isinstance(attrs, dict) else {}

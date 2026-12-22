@@ -766,6 +766,12 @@ def run_weekly_static_sync(
     log.error_message = "; ".join(errors)
     log.completed_at = timezone.now()
     log.save()
+    try:
+        from apps.catalog.vault_uplift import bump_kb_revision
+
+        bump_kb_revision()
+    except Exception as exc:
+        logger.debug("KB revision bump skipped: %s", exc)
 
     return {"status": status, "records_upserted": total_upserted, "errors": errors}
 
@@ -893,6 +899,12 @@ def run_daily_reference_sync(
     log.error_message = "; ".join(errors)
     log.completed_at = timezone.now()
     log.save()
+    try:
+        from apps.catalog.vault_uplift import bump_kb_revision
+
+        bump_kb_revision()
+    except Exception as exc:
+        logger.debug("KB revision bump skipped: %s", exc)
 
     return {"status": status, "records_upserted": total_upserted, "errors": errors}
 

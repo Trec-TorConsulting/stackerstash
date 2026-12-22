@@ -246,6 +246,11 @@ export interface ItemPhoto {
   sort_order?: number;
   width?: number | null;
   height?: number | null;
+  is_locked?: boolean;
+  has_reversible_original?: boolean;
+  original_expires_at?: string | null;
+  cleanup_status?: string;
+  cleaned_at?: string | null;
   created_at?: string;
 }
 
@@ -286,6 +291,7 @@ export interface CollectionItem {
   container_name?: string | null;
   specs_provenance?: Record<string, string> | null;
   lock_market_value?: boolean;
+  is_locked?: boolean;
   status?: string | null;
   quantity?: number | null;
   serial_number?: string | null;
@@ -820,6 +826,17 @@ export const api = {
       body: JSON.stringify({ degrees }),
     }),
 
+  togglePhotoLock: (itemId: string, photoId: string, isLocked: boolean) =>
+    apiFetch<ItemPhoto>(`/catalog/items/${itemId}/photos/${photoId}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ is_locked: isLocked }),
+    }),
+
+  revertPhoto: (itemId: string, photoId: string) =>
+    apiFetch<ItemPhoto>(`/catalog/items/${itemId}/photos/${photoId}/revert`, {
+      method: 'POST',
+    }),
+
   setPrimaryPhoto: (itemId: string, photoId: string) =>
     apiFetch<ItemPhoto>(`/catalog/items/${itemId}/photos/${photoId}/primary`, {
       method: 'PATCH',
@@ -880,6 +897,26 @@ export const api = {
     apiFetch<{
       comparison_label: string;
       sell_comparison: Array<{ id: string; title: string }>;
+      vault_review?: {
+        last_reviewed_at: string | null;
+        last_kb_synced_at: string | null;
+        latest_run: {
+          trigger: string;
+          completed_at: string | null;
+          items_scanned: number;
+          items_updated: number;
+          items_skipped_locked: number;
+          photos_scanned: number;
+          photos_cleaned: number;
+          photos_flagged: number;
+        } | null;
+        actionable_flags: Array<{
+          item_id: string;
+          title: string;
+          flag_type: string;
+          detail: string;
+        }>;
+      };
     }>('/valuation/reports'),
 
   refreshSpots: () =>

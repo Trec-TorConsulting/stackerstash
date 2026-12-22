@@ -763,6 +763,10 @@ def apply_stamped_weight_and_metal_to_item(item: Any) -> bool:
     """Apply authoritative stamped metal/weight/purity onto a CollectionItem if mismatched."""
     if getattr(type(item), "__name__", "") in {"MagicMock", "Mock", "NonCallableMagicMock"}:
         return False
+    from apps.catalog.locks import is_item_locked
+
+    if is_item_locked(item):
+        return False
     cat = str(getattr(item, "category", "") or "").upper()
     if cat == "CARD":
         return False
@@ -877,6 +881,10 @@ _EXPLICIT_PRECIOUS_COIN_RE = re.compile(
 def normalize_item_physical_specs(item: Any) -> bool:
     """Enforce deterministic physical-spec guardrails before melt & local pricing lookup."""
     if getattr(type(item), "__name__", "") in {"MagicMock", "Mock", "NonCallableMagicMock"}:
+        return False
+    from apps.catalog.locks import is_item_locked
+
+    if is_item_locked(item):
         return False
     cat = str(getattr(item, "category", "") or "").upper()
     attrs_raw = getattr(item, "attributes", None)

@@ -72,6 +72,46 @@ def nightly_vault_uplift_task() -> dict[str, Any]:
     return res
 
 
+@shared_task(name="apps.catalog.tasks.check_kb_updates_and_propagate_task", **_CELERY_TASK_KW)
+def check_kb_updates_and_propagate_task() -> dict[str, Any]:
+    """Hourly non-AI KB/static/pricing delta detection and deterministic vault propagation."""
+    from django.core.cache import cache
+
+    from apps.catalog.vault_uplift import run_hourly_kb_delta_check
+
+    if not cache.add("lock:catalog:hourly_kb_propagate", True, timeout=600):
+        return {"skipped": "locked"}
+    try:
+        return run_hourly_kb_delta_check()
+    finally:
+        cache.delete("lock:catalog:hourly_kb_propagate")
+
+
+@shared_task(
+    name="apps.catalog.tasks.daily_vault_review_and_cleanup_task",
+    acks_late=True,
+    reject_on_worker_lost=True,
+    soft_time_limit=600,
+    time_limit=720,
+    autoretry_for=(httpx.TransportError, OperationalError),
+    retry_backoff=True,
+    retry_jitter=True,
+    max_retries=2,
+)
+def daily_vault_review_and_cleanup_task() -> dict[str, Any]:
+    """Daily post-04:15 UTC deterministic vault review, CV image cleanup, and backup pruning."""
+    from django.core.cache import cache
+
+    from apps.catalog.vault_uplift import run_daily_vault_review_and_cleanup
+
+    if not cache.add("lock:catalog:daily_vault_review", True, timeout=1800):
+        return {"skipped": "locked"}
+    try:
+        return run_daily_vault_review_and_cleanup()
+    finally:
+        cache.delete("lock:catalog:daily_vault_review")
+
+
 @shared_task(name="apps.catalog.tasks.hourly_spot_melt_if_open_task", **_CELERY_TASK_KW)
 def hourly_spot_melt_if_open_task() -> dict[str, Any]:
     """Hourly spot + melt refresh while metals market is open."""

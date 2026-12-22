@@ -163,9 +163,10 @@ def reappraise_stale_items(
     skipped_locked = 0
     failed = 0
 
+    from apps.catalog.locks import is_field_locked, is_item_locked
+
     for item in items:
-        prov = dict(item.specs_provenance or {})
-        if prov.get("market_value_unit") == "USER":
+        if is_item_locked(item) or is_field_locked(item, "market_value_unit"):
             try:
                 refresh_item_melt_from_latest_spot(item)
                 skipped_locked += 1

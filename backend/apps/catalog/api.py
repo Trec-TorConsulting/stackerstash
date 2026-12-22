@@ -117,7 +117,16 @@ class PhotoOut(Schema):
     height: int | None
     verification_status: str
     verification_notes: list[str]
+    is_locked: bool = False
+    has_reversible_original: bool = False
+    original_expires_at: datetime | None = None
+    cleanup_status: str = "PENDING"
+    cleaned_at: datetime | None = None
     created_at: datetime
+
+
+class PhotoLockIn(Schema):
+    is_locked: bool
 
 
 class ItemIn(Schema):
@@ -268,6 +277,7 @@ class ItemPatch(Schema):
     tags: list[str] | None = None
     attributes: dict[str, Any] | None = None
     notes: str | None = None
+    is_locked: bool | None = None
 
 
 class ItemOut(Schema):
@@ -382,6 +392,7 @@ class ItemOut(Schema):
     tags: list[str]
     attributes: dict[str, Any]
     notes: str
+    is_locked: bool = False
     primary_photo_url: str | None
     primary_thumbnail_url: str | None = None
     primary_variants: dict[str, PhotoVariantOut] = {}
@@ -467,6 +478,11 @@ def _photo_to_out(photo: ItemPhoto) -> PhotoOut:
                 height=int(meta.get("height") or 0),
                 bytes=int(meta.get("bytes") or 0),
             )
+    has_rev = bool(
+        photo.original_image
+        and getattr(photo.original_image, "name", "")
+        and (photo.original_expires_at is None or photo.original_expires_at > timezone.now())
+    )
     return PhotoOut(
         id=photo.id,
         url=url,
@@ -480,6 +496,11 @@ def _photo_to_out(photo: ItemPhoto) -> PhotoOut:
         height=photo.height,
         verification_status=photo.verification_status,
         verification_notes=photo.verification_notes or [],
+        is_locked=bool(photo.is_locked),
+        has_reversible_original=has_rev,
+        original_expires_at=photo.original_expires_at if has_rev else None,
+        cleanup_status=photo.cleanup_status or ItemPhoto.CleanupStatus.PENDING,
+        cleaned_at=photo.cleaned_at,
         created_at=photo.created_at,
     )
 
@@ -673,6 +694,7 @@ def _item_to_out(
         tags=item.tags or [],
         attributes=item.attributes or {},
         notes=item.notes,
+        is_locked=bool(item.is_locked),
         primary_photo_url=(primary_out.url or None) if primary_out else None,
         primary_thumbnail_url=primary_out.thumbnail_url if primary_out else None,
         primary_variants=primary_out.variants if primary_out else {},
@@ -1122,6 +1144,7 @@ _EDITABLE_ITEM_FIELDS = {
     "tags",
     "attributes",
     "notes",
+    "is_locked",
 }
 
 
@@ -2193,6 +2216,7 @@ def _upload_item_photo_core(
         sort_order=next_order,
         width=width,
         height=height,
+        is_locked=not bool(auto_crop),
     )
     apply_variants(photo, processed_bytes)
 
@@ -2231,13 +2255,74 @@ def rotate_item_photo(request, item_id: UUID, photo_id: UUID, payload: RotatePho
         logger.debug("Rotated thumbnail generation failed for photo %s: %s", photo.id, exc)
     photo.width = width
     photo.height = height
-    photo.save(update_fields=["image", "thumbnail", "width", "height"])
+    photo.is_locked = True
+    photo.save(update_fields=["image", "thumbnail", "width", "height", "is_locked"])
     apply_variants(photo, processed_bytes)
     if old_name and old_name != photo.image.name:
         photo.image.storage.delete(old_name)
     if old_thumb_name and old_thumb_name != (photo.thumbnail.name if photo.thumbnail else ""):
         photo.thumbnail.storage.delete(old_thumb_name)
 
+    return _photo_to_out(photo)
+
+
+@catalog_router.patch("/items/{item_id}/photos/{photo_id}", response=PhotoOut)
+@transaction.atomic
+def update_item_photo_lock(request, item_id: UUID, photo_id: UUID, payload: PhotoLockIn):
+    require_editor(request)
+    item = get_object_or_404(CollectionItem, id=item_id, workspace=request.workspace)
+    photo = get_object_or_404(ItemPhoto, id=photo_id, item=item, workspace=request.workspace)
+    photo.is_locked = bool(payload.is_locked)
+    if photo.is_locked:
+        photo.cleanup_status = ItemPhoto.CleanupStatus.SKIPPED_LOCKED
+        photo.save(update_fields=["is_locked", "cleanup_status"])
+    else:
+        photo.save(update_fields=["is_locked"])
+    return _photo_to_out(photo)
+
+
+@catalog_router.post("/items/{item_id}/photos/{photo_id}/revert", response=PhotoOut)
+@transaction.atomic
+def revert_item_photo(request, item_id: UUID, photo_id: UUID):
+    require_editor(request)
+    item = get_object_or_404(CollectionItem, id=item_id, workspace=request.workspace)
+    photo = get_object_or_404(ItemPhoto, id=photo_id, item=item, workspace=request.workspace)
+    if (
+        not photo.original_image
+        or not getattr(photo.original_image, "name", "")
+        or (photo.original_expires_at is not None and photo.original_expires_at <= timezone.now())
+    ):
+        raise HttpError(400, "No reversible original photo backup is available.")
+
+    with photo.original_image.open("rb") as fh:
+        orig_bytes = fh.read()
+    with Image.open(io.BytesIO(orig_bytes)) as img:
+        orig_w, orig_h = img.size
+
+    old_image_name = photo.image.name if photo.image else ""
+    old_thumb_name = photo.thumbnail.name if photo.thumbnail else ""
+    backup_name = photo.original_image.name
+    storage = photo.image.storage if photo.image else photo.original_image.storage
+    ext = backup_name.rsplit(".", 1)[-1].lower() if "." in backup_name else "jpg"
+
+    photo.image.save(f"reverted-{photo.label.lower()}.{ext}", ContentFile(orig_bytes), save=False)
+    try:
+        thumb_bytes, _, _, thumb_ext = generate_image_thumbnail(orig_bytes, max_dimension=480)
+        photo.thumbnail.save(f"thumb-reverted-{photo.label.lower()}.{thumb_ext}", ContentFile(thumb_bytes), save=False)
+    except Exception as exc:
+        logger.debug("Reverted thumbnail generation skipped for %s: %s", photo.id, exc)
+    photo.original_image = None
+    photo.original_expires_at = None
+    photo.width = orig_w
+    photo.height = orig_h
+    photo.is_locked = True
+    photo.cleanup_status = ItemPhoto.CleanupStatus.REVERTED
+    photo.save()
+    apply_variants(photo, orig_bytes)
+
+    to_delete = [n for n in (old_image_name, old_thumb_name, backup_name) if n and n != photo.image.name]
+    if storage and to_delete:
+        transaction.on_commit(lambda: [storage.delete(n) for n in to_delete])
     return _photo_to_out(photo)
 
 

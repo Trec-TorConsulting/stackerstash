@@ -416,6 +416,7 @@ class CollectionItem(models.Model):
     tags = models.JSONField(default=list, blank=True)
     attributes = models.JSONField(default=dict, blank=True)
     notes = models.TextField(blank=True, default="")
+    is_locked = models.BooleanField(default=False, db_index=True)
     is_sample = models.BooleanField(default=False, db_index=True)
 
     created_at = models.DateTimeField(auto_now_add=True)
@@ -545,8 +546,21 @@ def item_photo_upload_path(instance: ItemPhoto, filename: str) -> str:
     return f"workspaces/{instance.workspace_id}/items/{instance.item_id}/{uuid.uuid4()}.{ext}"
 
 
+def item_photo_backup_path(instance: ItemPhoto, filename: str) -> str:
+    ext = filename.rsplit(".", 1)[-1].lower() if "." in filename else "jpg"
+    return f"workspaces/{instance.workspace_id}/items/{instance.item_id}/originals/{uuid.uuid4()}.{ext}"
+
+
 class ItemPhoto(models.Model):
     """Multi-photo attachment for an item (obverse, reverse, slab label, assay, receipt)."""
+
+    class CleanupStatus(models.TextChoices):
+        PENDING = "PENDING", "Pending"
+        CLEANED = "CLEANED", "Cleaned"
+        SKIPPED_ALREADY_CLEAN = "SKIPPED_ALREADY_CLEAN", "Already Clean"
+        SKIPPED_LOCKED = "SKIPPED_LOCKED", "Locked"
+        FLAGGED = "FLAGGED", "Flagged"
+        REVERTED = "REVERTED", "Reverted"
 
     class Label(models.TextChoices):
         OBVERSE = "OBVERSE", "Obverse / Front"
@@ -582,6 +596,16 @@ class ItemPhoto(models.Model):
         default=CollectionItem.PhotoVerificationStatus.NONE,
     )
     verification_notes = models.JSONField(default=list, blank=True)
+    is_locked = models.BooleanField(default=False)
+    original_image = models.ImageField(
+        upload_to=item_photo_backup_path, max_length=255, null=True, blank=True
+    )
+    original_expires_at = models.DateTimeField(null=True, blank=True, db_index=True)
+    cleanup_pipeline_version = models.PositiveSmallIntegerField(default=0)
+    cleaned_at = models.DateTimeField(null=True, blank=True)
+    cleanup_status = models.CharField(
+        max_length=24, choices=CleanupStatus.choices, default=CleanupStatus.PENDING
+    )
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -624,11 +648,53 @@ class PhotoUploadKey(models.Model):
 
 @receiver(post_delete, sender=ItemPhoto)
 def _cleanup_item_photo_files_on_delete(sender, instance: ItemPhoto, **kwargs) -> None:
-    storage = instance.image.storage if instance.image else None
-    names = [n for n in (instance.image.name if instance.image else "", instance.thumbnail.name if instance.thumbnail else "") if n]
+    storage = instance.image.storage if instance.image else (instance.original_image.storage if instance.original_image else None)
+    names = [
+        n
+        for n in (
+            instance.image.name if instance.image else "",
+            instance.thumbnail.name if instance.thumbnail else "",
+            instance.original_image.name if instance.original_image else "",
+        )
+        if n
+    ]
     names += [m["path"] for m in (instance.variants or {}).values() if isinstance(m, dict) and m.get("path")]
     if storage and names:
         transaction.on_commit(lambda: [storage.delete(n) for n in names])
+
+
+class VaultReviewRun(models.Model):
+    """Persisted summary of automated or manual non-AI vault review & image cleanup runs."""
+
+    class Trigger(models.TextChoices):
+        HOURLY_DELTA = "HOURLY_DELTA", "Hourly KB Delta"
+        DAILY_REVIEW = "DAILY_REVIEW", "Daily Post-Sync Review"
+        MANUAL = "MANUAL", "Manual Review"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    workspace = models.ForeignKey(
+        Workspace, on_delete=models.CASCADE, related_name="vault_review_runs"
+    )
+    trigger = models.CharField(max_length=16, choices=Trigger.choices, default=Trigger.DAILY_REVIEW)
+    kb_version = models.CharField(max_length=128, blank=True, default="")
+    started_at = models.DateTimeField(auto_now_add=True)
+    completed_at = models.DateTimeField(null=True, blank=True)
+    items_scanned = models.PositiveIntegerField(default=0)
+    items_updated = models.PositiveIntegerField(default=0)
+    items_skipped_locked = models.PositiveIntegerField(default=0)
+    photos_scanned = models.PositiveIntegerField(default=0)
+    photos_cleaned = models.PositiveIntegerField(default=0)
+    photos_flagged = models.PositiveIntegerField(default=0)
+    flags = models.JSONField(default=list, blank=True)
+
+    class Meta:
+        ordering = ["-started_at"]
+        indexes = [
+            models.Index(fields=["workspace", "-started_at"], name="cat_vreview_ws_started_idx"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.workspace_id} [{self.trigger}] ({self.items_updated} updated)"
 
 
 class PublicShowcase(models.Model):
@@ -723,6 +789,7 @@ __all__ = [
     "Container",
     "CollectionItem",
     "ItemPhoto",
+    "VaultReviewRun",
     "PublicShowcase",
     "ShowcaseInquiry",
     "StaticNumismaticSpec",

@@ -782,6 +782,25 @@ function ItemDetailContent({
                 setIsRotating(false);
               }
             }}
+            onTogglePhotoLock={async (photoId, nextLocked) => {
+              try {
+                await api.togglePhotoLock(item.id, photoId, nextLocked);
+                toast.success(nextLocked ? "Photo locked." : "Photo unlocked.");
+                qc.invalidateQueries({ queryKey: ["item", activeWorkspaceId, id] });
+              } catch (err) {
+                toast.error(err instanceof Error ? err.message : "Failed to update photo lock.");
+              }
+            }}
+            onRevertPhoto={async (photoId) => {
+              try {
+                await api.revertPhoto(item.id, photoId);
+                toast.success("Photo reverted to original and locked.");
+                qc.invalidateQueries({ queryKey: ["item", activeWorkspaceId, id] });
+                qc.invalidateQueries({ queryKey: ["items"] });
+              } catch (err) {
+                toast.error(err instanceof Error ? err.message : "Failed to revert photo.");
+              }
+            }}
             onSetPrimaryPhoto={async (photoId) => {
               try {
                 await api.setPrimaryPhoto(item.id, photoId);
@@ -830,6 +849,25 @@ function ItemDetailContent({
               setIsRotating(false);
             }
           }}
+          onTogglePhotoLock={async (photoId, nextLocked) => {
+            try {
+              await api.togglePhotoLock(item.id, photoId, nextLocked);
+              toast.success(nextLocked ? "Photo locked." : "Photo unlocked.");
+              qc.invalidateQueries({ queryKey: ["item", activeWorkspaceId, id] });
+            } catch (err) {
+              toast.error(err instanceof Error ? err.message : "Failed to update photo lock.");
+            }
+          }}
+          onRevertPhoto={async (photoId) => {
+            try {
+              await api.revertPhoto(item.id, photoId);
+              toast.success("Photo reverted to original and locked.");
+              qc.invalidateQueries({ queryKey: ["item", activeWorkspaceId, id] });
+              qc.invalidateQueries({ queryKey: ["items"] });
+            } catch (err) {
+              toast.error(err instanceof Error ? err.message : "Failed to revert photo.");
+            }
+          }}
           onSetPrimaryPhoto={async (photoId) => {
             try {
               await api.setPrimaryPhoto(item.id, photoId);
@@ -847,6 +885,28 @@ function ItemDetailContent({
 
         {/* Valuation & Specs */}
         <div className="space-y-4">
+          {canEdit && (
+            <div className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/70 px-3.5 py-2">
+              <span className="text-xs text-slate-300">
+                {item.is_locked
+                  ? "Item locked — automated KB/spec/photo updates paused (live melt still updates)."
+                  : "Automated KB & vault review updates enabled"}
+              </span>
+              <button
+                type="button"
+                onClick={() => updateMut.mutate({ is_locked: !item.is_locked })}
+                disabled={!isOnline || updateMut.isPending}
+                className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition ${
+                  item.is_locked
+                    ? "bg-amber-500/20 text-amber-200 border-amber-500/40 hover:bg-amber-500/30"
+                    : "bg-slate-800 text-slate-300 border-slate-700 hover:text-white"
+                } disabled:opacity-50`}
+              >
+                {item.is_locked ? <Lock className="h-3.5 w-3.5" /> : <Unlock className="h-3.5 w-3.5" />}
+                {item.is_locked ? "Item Locked" : "Lock Item"}
+              </button>
+            </div>
+          )}
           <div className="grid grid-cols-2 gap-3">
             <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col justify-between">
               <div>

@@ -1,4 +1,4 @@
-import { Camera, Maximize2, RotateCw, Star, Trash2, Upload } from "lucide-react";
+import { Camera, Lock, Maximize2, RotateCcw, RotateCw, Star, Trash2, Unlock, Upload } from "lucide-react";
 import type { ChangeEvent } from "react";
 import { SignedImage } from "../SignedImage";
 import type { CollectionItem, ItemPhoto } from "../../lib/api";
@@ -27,6 +27,8 @@ interface ItemPhotosPanelProps {
   onSelectPhoto: (photoId: string) => void;
   onOpenLightbox: (index: number) => void;
   onRotatePhoto: (photoId: string) => void;
+  onTogglePhotoLock?: (photoId: string, nextLocked: boolean) => void;
+  onRevertPhoto?: (photoId: string) => void;
   onSetPrimaryPhoto: (photoId: string) => void;
   onRequestDeletePhoto: (photo: ItemPhoto) => void;
   onAddPhoto: (e: ChangeEvent<HTMLInputElement>) => void;
@@ -49,6 +51,8 @@ export function ItemPhotosPanel({
   onSelectPhoto,
   onOpenLightbox,
   onRotatePhoto,
+  onTogglePhotoLock,
+  onRevertPhoto,
   onSetPrimaryPhoto,
   onRequestDeletePhoto,
   onAddPhoto,
@@ -92,7 +96,39 @@ export function ItemPhotosPanel({
           <span className="text-sm text-slate-500">No photos attached</span>
         )}
         {canEdit && displayUrl && isOnline && activePhoto && (
-          <div className="absolute top-3 right-3 flex items-center gap-1.5 z-10">
+          <div className="absolute top-3 right-3 flex flex-wrap items-center justify-end gap-1.5 z-10">
+            {onTogglePhotoLock && (
+              <button
+                type="button"
+                title={activePhoto.is_locked ? "Unlock photo for automated cleanup" : "Lock photo against automated cleanup"}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onTogglePhotoLock(activePhoto.id, !activePhoto.is_locked);
+                }}
+                className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs transition ${
+                  activePhoto.is_locked
+                    ? "bg-amber-500/20 text-amber-200 border-amber-500/50 hover:bg-amber-500/30"
+                    : "bg-slate-950/85 hover:bg-slate-900 border-slate-700 text-slate-200"
+                }`}
+              >
+                {activePhoto.is_locked ? <Lock className="h-3.5 w-3.5" /> : <Unlock className="h-3.5 w-3.5" />}
+                {activePhoto.is_locked ? "Photo Locked" : "Lock Photo"}
+              </button>
+            )}
+            {onRevertPhoto && activePhoto.has_reversible_original && (
+              <button
+                type="button"
+                title="Revert to original uncleaned photo"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onRevertPhoto(activePhoto.id);
+                }}
+                className="inline-flex items-center gap-1 rounded-lg bg-slate-950/85 hover:bg-slate-900 border border-sky-500/50 px-2.5 py-1.5 text-xs text-sky-200 transition"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+                Revert to Original
+              </button>
+            )}
             <button
               type="button"
               disabled={isRotating}
