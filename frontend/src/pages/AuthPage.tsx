@@ -5,7 +5,7 @@ import { Link, useLocation, useNavigate, useSearchParams } from "react-router-do
 import { BrandLogo } from "../components/BrandLogo";
 import { SiteFooter } from "../components/SiteFooter";
 import { PRICING_TIERS } from "../data/marketingCatalog";
-import { api, setAuthToken, type AuthUser } from "../lib/api";
+import { api, getAuthToken, setAuthToken, type AuthUser } from "../lib/api";
 import { getSafeNextPath } from "../lib/urlSafety";
 
 interface AuthPageProps {
@@ -60,6 +60,20 @@ export function AuthPage({ onAuth, initialMode = "login" }: AuthPageProps) {
     };
   }, []);
 
+  async function completeAuth(res: { access_token?: string; user?: AuthUser } | undefined) {
+    if (res?.access_token) {
+      setAuthToken(res.access_token);
+    }
+    let nextUser = res?.user;
+    if (!nextUser?.id && (res?.access_token || getAuthToken())) {
+      nextUser = await api.me();
+    }
+    if (!nextUser?.id) {
+      throw new Error("Sign-in succeeded, but user profile could not be loaded.");
+    }
+    onAuth(nextUser);
+  }
+
   async function handlePasskeySignIn() {
     setError(null);
     setLoading(true);
@@ -69,13 +83,12 @@ export function AuthPage({ onAuth, initialMode = "login" }: AuthPageProps) {
         optionsJSON: options as unknown as Parameters<typeof startAuthentication>[0]["optionsJSON"],
       });
       const res = await api.passkeyLoginVerify({ challenge_id, credential: assertion });
-      if (res.mfa_required && res.mfa_token) {
+      if (res?.mfa_required && res.mfa_token) {
         setMfaToken(res.mfa_token);
         setMfaCode("");
         return;
       }
-      if (res.access_token) setAuthToken(res.access_token);
-      if (res.user) onAuth(res.user);
+      await completeAuth(res);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Passkey sign-in failed.");
     } finally {
@@ -107,8 +120,7 @@ export function AuthPage({ onAuth, initialMode = "login" }: AuthPageProps) {
       }
       if (mfaToken) {
         const res = await api.mfaVerify({ mfa_token: mfaToken, code: mfaCode.trim() });
-        setAuthToken(res.access_token);
-        onAuth(res.user);
+        await completeAuth(res);
         if (safeNext) {
           navigate(safeNext, { replace: true });
         }
@@ -125,13 +137,12 @@ export function AuthPage({ onAuth, initialMode = "login" }: AuthPageProps) {
               plan: searchParams.get("plan") || undefined,
             })
           : await api.login({ email, password });
-      if ("mfa_required" in res && res.mfa_required && res.mfa_token) {
+      if (res && "mfa_required" in res && res.mfa_required && res.mfa_token) {
         setMfaToken(res.mfa_token);
         setMfaCode("");
         return;
       }
-      if (res.access_token) setAuthToken(res.access_token);
-      if (res.user) onAuth(res.user);
+      await completeAuth(res);
       if (safeNext) {
         navigate(safeNext, { replace: true });
       }
