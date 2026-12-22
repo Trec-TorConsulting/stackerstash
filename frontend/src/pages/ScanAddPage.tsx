@@ -399,6 +399,62 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
   // Pre-fill from the Junk Silver calculator ("X × Face" intake preset) passed via router state.
   const junkSilverPreset = (location.state as { junkSilverPreset?: JunkSilverIntakePreset } | null)
     ?.junkSilverPreset;
+  const [duplicateMatch, setDuplicateMatch] = useState<{
+    id: string;
+    title: string;
+    field: "cert_number" | "serial_number";
+    value: string;
+  } | null>(null);
+
+  useEffect(() => {
+    const cert = form.cert_number.trim();
+    const serial = form.serial_number.trim();
+    const lookupTerm = cert || serial;
+    if (!lookupTerm || lookupTerm.length < 3) {
+      setDuplicateMatch(null);
+      return;
+    }
+    let active = true;
+    const timer = window.setTimeout(async () => {
+      try {
+        const res = await api.getItems({ q: lookupTerm, limit: "10" });
+        if (!active || !Array.isArray(res)) return;
+        const lowerCert = cert.toLowerCase();
+        const lowerSerial = serial.toLowerCase();
+        const lowerTitle = form.title.trim().toLowerCase();
+        const match = res.find((item) => {
+          if (lowerCert && item.cert_number?.trim().toLowerCase() === lowerCert) {
+            return true;
+          }
+          if (lowerSerial && item.serial_number?.trim().toLowerCase() === lowerSerial) {
+            if (form.category === "CARD" && item.category === "CARD") {
+              return !lowerTitle || item.title.trim().toLowerCase() === lowerTitle;
+            }
+            return item.category !== "CARD";
+          }
+          return false;
+        });
+        if (match) {
+          const matchedCert = Boolean(lowerCert && match.cert_number?.trim().toLowerCase() === lowerCert);
+          setDuplicateMatch({
+            id: match.id,
+            title: match.title,
+            field: matchedCert ? "cert_number" : "serial_number",
+            value: matchedCert ? cert : serial,
+          });
+        } else {
+          setDuplicateMatch(null);
+        }
+      } catch {
+        // Non-blocking pre-check; backend enforces duplicate checks on save.
+      }
+    }, 350);
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
+  }, [form.cert_number, form.serial_number, form.category, form.title, activeWorkspaceId]);
+
   useEffect(() => {
     if (!junkSilverPreset) return;
     setForm((f) => ({
@@ -1481,6 +1537,25 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
           </>
         )}
       </Modal>
+
+      {duplicateMatch && (
+        <div
+          role="status"
+          className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/40 text-amber-200 text-sm flex flex-wrap items-center justify-between gap-2"
+        >
+          <span>
+            Possible duplicate: <strong>{duplicateMatch.title}</strong> already exists in this vault
+            with {duplicateMatch.field === "cert_number" ? "cert" : "serial"} number{" "}
+            <span className="font-mono">{duplicateMatch.value}</span>.
+          </span>
+          <Link
+            to={`/items/${duplicateMatch.id}`}
+            className="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs"
+          >
+            View Existing Item
+          </Link>
+        </div>
+      )}
 
       {error && (
         <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm flex flex-wrap items-center justify-between gap-2">

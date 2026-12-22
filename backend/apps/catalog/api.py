@@ -1089,6 +1089,31 @@ def _check_duplicate_cert_number(
         )
 
 
+def _check_duplicate_serial_number(
+    workspace,
+    serial_number: str,
+    category: str | None = None,
+    title: str | None = None,
+    exclude_item_id: UUID | None = None,
+) -> None:
+    cleaned = (serial_number or "").strip()
+    if not cleaned:
+        return
+    qs = CollectionItem.objects.filter(workspace=workspace, serial_number__iexact=cleaned)
+    if exclude_item_id is not None:
+        qs = qs.exclude(id=exclude_item_id)
+    if (category or "").upper() == CollectionItem.Category.CARD:
+        qs = qs.filter(category=CollectionItem.Category.CARD, title__iexact=(title or "").strip())
+    else:
+        qs = qs.exclude(category=CollectionItem.Category.CARD)
+    existing = qs.first()
+    if existing is not None:
+        raise HttpError(
+            409,
+            f"An item with serial number '{cleaned}' already exists in this workspace ({existing.title}).",
+        )
+
+
 _EDITABLE_ITEM_FIELDS = {
     "category",
     "status",
@@ -1184,6 +1209,12 @@ def create_item(request, payload: ItemIn):
         assert_can_add_active_items(request.workspace.owner, adding=1)
     container = _validate_container(request.workspace, payload.container_id)
     _check_duplicate_cert_number(request.workspace, payload.cert_number)
+    _check_duplicate_serial_number(
+        request.workspace,
+        payload.serial_number,
+        category=payload.category,
+        title=payload.title,
+    )
     item = CollectionItem(
         workspace=request.workspace,
         container=container,
@@ -1602,6 +1633,15 @@ def update_item(request, item_id: UUID, payload: ItemPatch):
         data["cert_number"] = (data["cert_number"] or "").strip()
         _check_duplicate_cert_number(
             request.workspace, data["cert_number"], exclude_item_id=item.id
+        )
+    if "serial_number" in data:
+        data["serial_number"] = (data["serial_number"] or "").strip()
+        _check_duplicate_serial_number(
+            request.workspace,
+            data["serial_number"],
+            category=data.get("category") or item.category,
+            title=data.get("title") or item.title,
+            exclude_item_id=item.id,
         )
     if "container_id" in data:
         item.container = _validate_container(request.workspace, data.pop("container_id"))

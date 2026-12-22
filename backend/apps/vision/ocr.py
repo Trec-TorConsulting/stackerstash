@@ -264,6 +264,14 @@ def parse_ocr_numismatic_hints(
         alt_serial = re.search(r"\b([A-Z]{1,2}\d{7,9}[A-Z\*]?)\b", upper)
         if alt_serial and not alt_serial.group(1).startswith(("MS", "PR", "PF", "AU", "VF", "XF")):
             serial_number = alt_serial.group(1)
+    has_banknote_serial = bool(serial_number)
+    if not serial_number:
+        labeled_serial = re.search(
+            r"\b(?:SERIAL\s*(?:NO\.?|NUM(?:BER)?|#)?|S/N|SN)\s*[:#]?\s*([A-Z0-9][A-Z0-9\-/]{3,23})\b",
+            upper,
+        )
+        if labeled_serial:
+            serial_number = labeled_serial.group(1)
 
     is_paper = any(
         kw in upper
@@ -280,7 +288,7 @@ def parse_ocr_numismatic_hints(
             "GOLDBACK",
             "NEGOTIABLE INSTRUMENT",
         )
-    ) or bool(serial_number)
+    ) or has_banknote_serial
 
     # 5. Year / Series
     year = ""

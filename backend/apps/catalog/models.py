@@ -444,6 +444,11 @@ class CollectionItem(models.Model):
         ]
 
     def save(self, *args, **kwargs) -> None:
+        for field in self._meta.concrete_fields:
+            if isinstance(field, models.CharField) and field.max_length and not field.choices:
+                val = getattr(self, field.attname, None)
+                if isinstance(val, str) and len(val) > field.max_length:
+                    setattr(self, field.attname, val[: field.max_length].strip())
         eff_weight = self.weight_value
         eff_unit = self.weight_unit
         if (
