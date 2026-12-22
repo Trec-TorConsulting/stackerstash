@@ -2116,3 +2116,83 @@ def test_upload_photo_heic_and_multi_format_support(api_client, user_a):
     assert resp_bmp.json()["url"].endswith(".webp")
 
 
+@pytest.mark.django_db
+def test_create_paper_bill_clamps_long_char_fields_and_blocks_duplicate_serial(api_client, user_a):
+    _, _, token_a = user_a
+    headers = {"HTTP_AUTHORIZATION": f"Bearer {token_a}"}
+
+    long_friedberg = "Fr. 1938-E (Series 2017A Federal Reserve Note, Richmond)"
+    long_grade = "Choice Very Fine (VF-35) with light center fold"
+    res = api_client.post(
+        "/api/v1/catalog/items",
+        data=json.dumps({
+            "title": "2017A $1 Federal Reserve Note",
+            "category": "PAPER",
+            "year": "Series 2017A (Federal Reserve Note)",
+            "denomination": "$1",
+            "serial_number": "E12345678A",
+            "friedberg_number": long_friedberg,
+            "estimated_grade": long_grade,
+        }),
+        content_type="application/json",
+        **headers,
+    )
+    assert res.status_code == 201
+    created = res.json()
+    assert len(created["friedberg_number"]) <= 32
+    assert len(created["estimated_grade"]) <= 32
+    assert len(created["year"]) <= 32
+    assert created["serial_number"] == "E12345678A"
+
+    # Duplicate serial number in same workspace should return 409 Conflict
+    dup = api_client.post(
+        "/api/v1/catalog/items",
+        data=json.dumps({
+            "title": "2017A $1 Federal Reserve Note",
+            "category": "PAPER",
+            "serial_number": "e12345678a",
+        }),
+        content_type="application/json",
+        **headers,
+    )
+    assert dup.status_code == 409
+    assert "serial number" in dup.json()["detail"].lower()
+
+    # Different trading cards with same numbered parallel (e.g. 15/99) should still be allowed
+    c1 = api_client.post(
+        "/api/v1/catalog/items",
+        data=json.dumps({
+            "title": "2024 Topps Chrome Player A",
+            "category": "CARD",
+            "serial_number": "15/99",
+        }),
+        content_type="application/json",
+        **headers,
+    )
+    assert c1.status_code == 201
+    c2 = api_client.post(
+        "/api/v1/catalog/items",
+        data=json.dumps({
+            "title": "2024 Topps Chrome Player B",
+            "category": "CARD",
+            "serial_number": "15/99",
+        }),
+        content_type="application/json",
+        **headers,
+    )
+    assert c2.status_code == 201
+    # Same card title + same serial_number is blocked
+    c1_dup = api_client.post(
+        "/api/v1/catalog/items",
+        data=json.dumps({
+            "title": "2024 Topps Chrome Player A",
+            "category": "CARD",
+            "serial_number": "15/99",
+        }),
+        content_type="application/json",
+        **headers,
+    )
+    assert c1_dup.status_code == 409
+
+
+

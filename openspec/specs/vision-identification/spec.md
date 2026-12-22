@@ -641,3 +641,11 @@ When `OCR_TEXT` or Vision AI returns a candidate with a valid `grading_service` 
 #### Scenario: Stage B timeout or insufficient budget degrades to UNVERIFIED
 - **WHEN** fewer than `5.0` seconds remain in the identify deadline or the Stage B HTTP call times out or is blocked
 - **THEN** the response returns the AI/OCR candidate immediately with `cert_verification_status` set to `UNVERIFIED` and the static official verification URL intact
+
+### Requirement: Universal serial number extraction across item categories
+Vision identification and local OCR SHALL transcribe any clearly legible serial number, control number, or numbered edition on paper currency, bullion bars, coins, rounds, medals, CoA/assay cards, trading cards, and slabs into `serial_number` (separate from `cert_number`).
+
+#### Scenario: Labeled serial number on a bar or CoA is extracted by local OCR
+- **WHEN** local OCR reads a labeled serial number (`SERIAL`, `SERIAL NO`, `S/N`, `SN`) on a non-banknote item
+- **THEN** `serial_number` is populated without misclassifying the item as `PAPER`
+
