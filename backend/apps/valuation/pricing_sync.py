@@ -1102,6 +1102,12 @@ def run_daily_local_pricing_sync(
 
     if total_upserted > 0 and not dry_run:
         bump_local_pricing_cache_version()
+        try:
+            from apps.catalog.vault_uplift import bump_kb_revision
+
+            bump_kb_revision()
+        except Exception as exc:
+            logger.debug("KB revision bump skipped: %s", exc)
 
     overall_status = (
         ReferenceSyncLog.Status.SUCCESS

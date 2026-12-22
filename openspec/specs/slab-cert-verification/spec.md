@@ -1,0 +1,82 @@
+# slab-cert-verification Specification
+
+## Purpose
+
+Confirms graded slab certifications against authoritative grading-service sources of truth, normalizes returned identity, grade, population, and catalog facts, and surfaces verification status and discrepancies safely within workspace boundaries.
+
+## Requirements
+
+### Requirement: Unified grading authority registry and normalized result
+The system SHALL dispatch slab verification through a unified registry covering `PCGS`, `NGC`, `CACG`, `PMG`, `PCGS_BANKNOTE`, `ANACS`, `ICG`, `PSA`, `CGC`, `BGS`, `SGC`, and `TAG`, returning a normalized result with explicit status (`VERIFIED`, `NOT_FOUND`, `MISMATCH`, or `UNVERIFIED`), source identifier, verification URL, and any returned identity, grade, designation, variety, composition, catalog, population, or image fields.
+
+#### Scenario: Adapter returns rich non-price facts for verified slab
+- **WHEN** a configured grader adapter successfully verifies a cert number and returns grade, series, variety, designation, population, population higher, catalog identifiers, and official image URLs
+- **THEN** the normalized result carries status `VERIFIED`, sets the verification source and URL, and preserves all returned factual fields without dropping non-price metadata
+
+#### Scenario: PCGS verification retained without price guide value
+- **WHEN** the PCGS authority returns valid coin identity and grade facts with `PriceGuideValue` equal to `0` or omitted
+- **THEN** the adapter still returns status `VERIFIED` with all identity, grade, population, and catalog fields and leaves market value unset
+
+#### Scenario: Unregistered or unsupported grader returns unverified
+- **WHEN** verification is requested for a grading service without an active live adapter or endpoint
+- **THEN** the registry returns status `UNVERIFIED` with the static official verification URL (when known) and raises no error
+
+### Requirement: Tiered credential resolution without anti-bot bypass
+The system SHALL resolve grader credentials in precedence order: workspace BYOK credential, platform-level environment credential, then sanctioned public endpoint. Adapters SHALL NOT bypass CAPTCHAs, anti-bot challenges, or undocumented authentication gates, and SHALL degrade gracefully to `UNVERIFIED` with the verification URL preserved when blocked, rate-limited, or unauthorized.
+
+#### Scenario: Workspace BYOK token takes precedence over platform token
+- **WHEN** both a workspace BYOK token and a platform environment token are configured for the same grading service
+- **THEN** the adapter uses the workspace BYOK token first
+
+#### Scenario: Platform token serves workspace without BYOK key
+- **WHEN** a workspace has no BYOK token for a grader but a matching platform environment token is configured
+- **THEN** the adapter verifies the cert using the platform token without exposing the token or workspace-private caches
+
+#### Scenario: Anti-bot challenge or HTTP 403/429 degrades gracefully
+- **WHEN** a sanctioned grading endpoint responds with HTTP `403`, HTTP `429`, a CAPTCHA, or a bot-challenge page
+- **THEN** the adapter stops without attempting circumvention, records no fabricated result, and returns status `UNVERIFIED` with the static verification URL preserved
+
+### Requirement: Validated outbound requests and circuit-broken transport
+The system SHALL validate and percent-encode every `cert_number` against `^[A-Za-z0-9-]{4,24}$`, restrict outbound requests to per-adapter HTTPS host allowlists, enforce bounded HTTP timeouts within the caller's remaining deadline, and route requests through circuit-broken transport so grader outages never stall intake.
+
+#### Scenario: Malformed cert number never triggers outbound request
+- **WHEN** verification is invoked with a `cert_number` containing whitespace, slashes, query delimiters, or length outside 4 to 24 characters
+- **THEN** the registry rejects it before making any HTTP call and returns `UNVERIFIED`
+
+#### Scenario: Redirect or host outside allowlist is rejected
+- **WHEN** an adapter response attempts to redirect to a hostname outside that grader's allowlist
+- **THEN** the request is blocked and the registry returns `UNVERIFIED` without fetching the disallowed host
+
+#### Scenario: Open circuit breaker short-circuits retries
+- **WHEN** a grading service circuit breaker is open after repeated upstream failures
+- **THEN** verification skips outbound HTTP for that grader and returns `UNVERIFIED` immediately with the static verification URL
+
+### Requirement: Workspace-isolated caching with status-aware TTLs
+The system SHALL store workspace-private prices and raw payloads only in the workspace-scoped cert cache, store safe non-price authority facts in the deployment-wide public cert identity cache, apply distinct TTLs for `VERIFIED` versus `NOT_FOUND` results, and avoid persisting transient `UNVERIFIED` results to the database cache.
+
+#### Scenario: Shared verified identity excludes another workspace's price
+- **WHEN** workspace A receives a `VERIFIED` response containing a price guide value and workspace B later verifies the same grader and cert number
+- **THEN** workspace B receives shared non-price identity, grade, designation, catalog, and population facts and does not receive workspace A's price or raw payload
+
+#### Scenario: NOT_FOUND caches for a shorter TTL than VERIFIED
+- **WHEN** an authority definitively reports a cert number does not exist
+- **THEN** the `NOT_FOUND` outcome is cached with a shorter TTL than `VERIFIED` entries (24 hours vs 30 days) so newly certified slabs can be re-checked promptly
+
+#### Scenario: Transient UNVERIFIED outcome is not persisted in database cache
+- **WHEN** a grader lookup returns `UNVERIFIED` due to a timeout, HTTP `429`, HTTP `5xx`, or missing credential
+- **THEN** the system does not write an `UNVERIFIED` row to the database cert caches
+
+### Requirement: Discrepancy detection for NOT_FOUND and MISMATCH outcomes
+The system SHALL compare authoritative `VERIFIED` facts against candidate or saved core fields (grade, year, denomination/issue, mint mark, and key identity tokens) after canonical normalization and emit `MISMATCH` status and non-blocking warnings when material conflicts exist, or `NOT_FOUND` warnings when the grader definitively rejects the cert number.
+
+#### Scenario: Material grade or denomination conflict produces MISMATCH warning
+- **WHEN** OCR or user input claims `MS 67` or `Dime` and the authority confirms `MS 65` or `Dollar` for that exact cert number
+- **THEN** the verification result marks `MISMATCH` with human-readable discrepancy warnings listing the conflicting fields while keeping the authoritative facts available
+
+#### Scenario: Equivalent formatting does not trigger false mismatch
+- **WHEN** candidate text reads `MS65` and authority returns `MS 65`, or `2026-P` matches year `2026` with mint mark `P`
+- **THEN** canonical normalization treats them as equivalent and keeps status `VERIFIED`
+
+#### Scenario: Definitive NOT_FOUND surfaces non-blocking warning
+- **WHEN** the authority definitively reports that a cert number is invalid or not found
+- **THEN** the result sets status `NOT_FOUND`, attaches a non-blocking warning, and does not discard user photos or block saving the item

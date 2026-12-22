@@ -538,6 +538,10 @@ def apply_fractional_specs_to_item(item: Any, text_parts: list[str] | None = Non
     Apply fractional catalog specs onto a CollectionItem when weight/diameter are missing.
     Returns True if any field was updated.
     """
+    from apps.catalog.locks import is_item_locked
+
+    if is_item_locked(item):
+        return False
     parts = text_parts or [
         getattr(item, "title", "") or "",
         getattr(item, "notes", "") or "",

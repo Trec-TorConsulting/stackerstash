@@ -1187,11 +1187,21 @@ def appraise_item(
     """Run concurrent multi-source appraisal: Melt + Specs + Guides + Comps + Multimodal AI."""
     from apps.catalog.canonical_identity import canonicalize_collection_item
     from apps.catalog.fractional_metal import apply_fractional_specs_to_item
+    from apps.catalog.locks import is_item_locked
     from apps.catalog.us_circulating import apply_emerging_liberty_specs_to_item
     from apps.catalog.weight_and_metal import (
         apply_stamped_weight_and_metal_to_item,
         normalize_item_physical_specs,
     )
+
+    if is_item_locked(item):
+        spots = get_latest_spot_map()
+        refresh_item_melt_from_latest_spot(item, spots)
+        _update_job_step(job, "melt", "DONE")
+        _update_job_step(job, "specs", "DONE")
+        _update_job_step(job, "price_guides", "DONE")
+        _update_job_step(job, "comps", "DONE")
+        return item
 
     # Correct circulating US mis-IDs (e.g. Emerging Liberty dime as micro gold) & spec guardrails first.
     if apply_emerging_liberty_specs_to_item(item):

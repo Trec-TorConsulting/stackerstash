@@ -18,5 +18,5 @@
 
 ## 5. Verification, GitHub PR & Deploy
 - [x] 5.1 Run backend pytest suite for valuation and catalog tests.
-- [ ] 5.2 Create feature branch, commit, push, open PR, and merge to `main`.
-- [ ] 5.3 Build, bump chart tag, and deploy to K3s `stackerstash` namespace.
+- [x] 5.2 Create feature branch, commit, push, open PR, and merge to `main`.
+- [x] 5.3 Build, bump chart tag, and deploy to K3s `stackerstash` namespace.

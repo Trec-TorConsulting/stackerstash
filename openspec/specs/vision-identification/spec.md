@@ -53,7 +53,7 @@ The system SHALL allow users on mobile and desktop browsers to capture or upload
 - **THEN** URL validation accepts the allowlisted cluster service URL without triggering SSRF suffix rejections
 
 ### Requirement: Multimodal Vision AI identification with fallback
-The system SHALL identify items using a local-first cascade—checking image hash caches, decoding barcodes/QR codes, running local OCR, matching the static reference catalog, and, when that pass yields a valid grading service and cert number, performing a live grading-service lookup—before invoking a text-only LLM tier on rich OCR text or escalating to Vision AI when local, cert, and text tiers cannot **confidently and grounded** resolve the item. A text-only LLM result SHALL NOT finalize identification when its title, denomination, metal, purity, or weight claims are not supported by the OCR text or a static/catalog match.
+The system SHALL identify items using a local-first cascade—checking image hash caches, decoding barcodes/QR codes, running local OCR, matching the static reference catalog, and, when that pass yields a valid grading service and cert number, performing a live grading-service lookup—before invoking a text-only LLM tier on rich OCR text or escalating to Vision AI when local, cert, and text tiers cannot **confidently and grounded** resolve the item. When `OCR_TEXT` or Vision AI extracts a valid grading service and cert number not yet verified, the pipeline SHALL run post-extraction authority confirmation within the remaining request budget. A text-only LLM result SHALL NOT finalize identification when its title, denomination, metal, purity, or weight claims are not supported by the OCR text or a static/catalog match.
 
 #### Scenario: Identify a Geiger silver bar or paper bill via Vision AI
 - **WHEN** a user submits a photo of a Geiger silver slab or US/foreign paper banknote that requires Vision AI escalation
@@ -96,7 +96,7 @@ The system SHALL identify items using a local-first cascade—checking image has
 - **THEN** the system preserves the uploaded photos and lets the user complete and save the item manually without data loss
 
 ### Requirement: Slab barcode, QR, and cert number extraction
-The system SHALL extract certification numbers from slab barcodes/QR codes and validate `barcode_hint` form inputs against `^[A-Za-z0-9._/-]{1,32}$`, returning only matched certification numbers from `extract_barcode_hint()` rather than arbitrary QR text, and validating and URL-encoding `cert_number` (`^[A-Za-z0-9-]{4,24}$`) before querying cert identity and the workspace price cache or external grading APIs.
+The system SHALL extract certification numbers from slab barcodes/QR codes and validate `barcode_hint` form inputs against `^[A-Za-z0-9._/-]{1,32}$`, returning only matched certification numbers from `extract_barcode_hint()` rather than arbitrary QR text, and validating and URL-encoding `cert_number` (`^[A-Za-z0-9-]{4,24}$`) before querying cert identity and the workspace price cache or external grading APIs, returning normalized `cert_verification_status`, `cert_verification_source`, and `cert_verification_url` metadata on slab candidates.
 
 #### Scenario: Arbitrary QR payload does not inject into prompts or PCGS URLs
 - **WHEN** an uploaded image contains a QR code with non-cert text or path traversal characters (`../../other`)
@@ -108,7 +108,7 @@ The system SHALL extract certification numbers from slab barcodes/QR codes and v
 
 #### Scenario: Scan or extract PCGS/NGC cert number
 - **WHEN** an image contains a readable slab barcode, QR code, or cert label
-- **THEN** the system extracts the exact grading service and certification number and surfaces a verification link
+- **THEN** the system extracts the exact grading service and certification number and surfaces a verification link and verification status
 
 #### Scenario: Bounded identification deadline and OCR fallback guard
 - **WHEN** upstream vision providers fail or cascade near the request budget
@@ -460,22 +460,22 @@ The system SHALL support workspace BYOK `OPENAI_API_KEY` and `ANTHROPIC_API_KEY`
 - **THEN** the system activates a short workspace-scoped cooldown for that provider, sanitizes any secret or header details from error messages, and continues cascading to the next configured provider within the request deadline
 
 ### Requirement: Live cert lookup before any LLM
-When barcode or OCR yields a valid grading service and cert number, the system SHALL look up that cert before any text or vision model. A grade plus a title, year, denomination, or catalog number SHALL finish as `CERT_LOOKUP`. A verification URL alone SHALL continue the cascade. Services without an API SHALL NOT be scraped or fail the request.
+When barcode or OCR yields a valid grading service and cert number, the system SHALL look up that cert through the unified grading authority registry before any text or vision model (Stage A). A verified grade plus a title, year, denomination, or catalog number SHALL finish as `CERT_LOOKUP` with full normalized authority fields. A verification URL alone or `UNVERIFIED` result SHALL continue the cascade. Services without an active API or sanctioned public endpoint SHALL NOT be scraped with anti-bot circumvention and SHALL NOT fail the request.
 
 #### Scenario: PCGS facts identify the slab without Vision AI
-- **WHEN** OCR reads a PCGS cert number and the PCGS lookup returns a grade and a year or denomination
-- **THEN** the identify response uses `CERT_LOOKUP`, includes that grade and cert number, and makes no vision or text-model request
+- **WHEN** OCR reads a PCGS cert number and the PCGS lookup returns a grade and a year or denomination (even without a price guide value)
+- **THEN** the identify response uses `CERT_LOOKUP`, sets `cert_verification_status` to `VERIFIED`, includes all normalized grade, identity, designation, population, and cert fields, and makes no vision or text-model request
 
 #### Scenario: Verification URL alone continues the cascade
-- **WHEN** the lookup returns only an official verification URL
+- **WHEN** the lookup returns only an official verification URL with status `UNVERIFIED`
 - **THEN** the candidate keeps the cert number and URL, and identification continues to the text-only or Vision AI tier
 
 #### Scenario: NGC without an API does not error
-- **WHEN** OCR reads an NGC cert and no NGC API credential is configured
-- **THEN** identification does not scrape NGC and continues the cascade with the cert fields attached
+- **WHEN** OCR reads an NGC cert and no NGC API credential is configured (or the sanctioned endpoint blocks the request)
+- **THEN** identification does not bypass anti-bot controls or scrape NGC, keeps the cert fields and static verification URL attached with status `UNVERIFIED`, and continues the cascade
 
 #### Scenario: Live lookup is skipped near the deadline
-- **WHEN** fewer than 10 seconds remain in the 35-second identify budget
+- **WHEN** fewer than `8.0` seconds remain in the `35.0`-second identify budget before Stage A lookup
 - **THEN** the system skips the live cert HTTP call and continues the cascade
 
 #### Scenario: Authenticity still runs
@@ -622,3 +622,22 @@ The system SHALL recognize sealed assay cards (CertiPAMP, Valcambi, Perth CertiC
 #### Scenario: Reading a PCGS or NGC Details slab label
 - **WHEN** Vision/OCR reads a slab label containing `"UNC DETAILS"`, `"CLEANED"`, `"AU DETAILS"`, or `"GENUINE"`
 - **THEN** `grade` preserves the `Details`/`Genuine` designation and sets `is_details_grade=True` rather than stripping it to a straight numeric grade
+
+### Requirement: Post-extraction slab cert confirmation and authoritative merge
+When `OCR_TEXT` or Vision AI returns a candidate with a valid `grading_service` and `cert_number` that was not already confirmed in Stage A, the system SHALL invoke the grading authority registry (Stage B) if at least `5.0` seconds remain in the identify deadline, merge authoritative facts over AI/OCR guesses, and protect verified slabs from heuristic normalizer overrides.
+
+#### Scenario: Post-Vision confirmation overrides misidentified slab title and denomination
+- **WHEN** Vision AI extracts an NGC cert number with a misidentified title or denomination and Stage B returns `VERIFIED` facts for that cert
+- **THEN** authoritative fields (title, year, denomination, mint mark, series, variety, grade, designation, composition, catalog numbers, population, and verification URL) override the AI guess, `cert_verification_status` is set to `VERIFIED`, and heuristic normalizers do not overwrite verified fields
+
+#### Scenario: Post-extraction NOT_FOUND preserves candidate with warning
+- **WHEN** Stage B returns `NOT_FOUND` for an extracted cert number
+- **THEN** the response keeps the AI/OCR candidate and photos, sets `cert_verification_status` to `NOT_FOUND`, and attaches a non-blocking verification warning
+
+#### Scenario: Post-extraction MISMATCH exposes authoritative facts and discrepancy warning
+- **WHEN** Stage B returns `VERIFIED` facts that materially conflict with the AI/OCR grade or identity
+- **THEN** the candidate applies authoritative facts, marks `cert_verification_status` as `MISMATCH`, and includes discrepancy warnings describing the conflict
+
+#### Scenario: Stage B timeout or insufficient budget degrades to UNVERIFIED
+- **WHEN** fewer than `5.0` seconds remain in the identify deadline or the Stage B HTTP call times out or is blocked
+- **THEN** the response returns the AI/OCR candidate immediately with `cert_verification_status` set to `UNVERIFIED` and the static official verification URL intact

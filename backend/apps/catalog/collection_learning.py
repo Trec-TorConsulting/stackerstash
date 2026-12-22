@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import logging
 import re
 from typing import Any
 
@@ -10,6 +11,8 @@ from django.db import transaction
 from django.utils import timezone
 
 from apps.catalog.collection_models import CollectionLearning, CollectionPack, CollectionPackSlot
+
+logger = logging.getLogger(__name__)
 
 DIRTY_KEYS = frozenset(
     {
@@ -151,6 +154,12 @@ def write_set_learning(
             "source_name": source_name[:80],
         },
     )
+    try:
+        from apps.catalog.vault_uplift import bump_kb_revision
+
+        bump_kb_revision()
+    except Exception as exc:
+        logger.debug("KB revision bump skipped: %s", exc)
     return row
 
 
@@ -174,6 +183,12 @@ def write_item_to_set_learning(
             "source_name": source_name[:80],
         },
     )
+    try:
+        from apps.catalog.vault_uplift import bump_kb_revision
+
+        bump_kb_revision()
+    except Exception as exc:
+        logger.debug("KB revision bump skipped: %s", exc)
     return row
 
 

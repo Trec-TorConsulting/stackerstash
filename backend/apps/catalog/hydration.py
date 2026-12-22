@@ -51,12 +51,14 @@ def _empty(val: Any, *, field: str | None = None, provenance: dict[str, str] | N
 
 
 def _set_if_allowed(item: CollectionItem, field: str, value: Any, source: str, provenance: dict[str, str]) -> bool:
+    from apps.catalog.locks import is_field_locked
+
     if field == "is_key_date":
         if value is None:
             return False
     elif _empty(value):
         return False
-    if provenance.get(field) == "USER":
+    if provenance.get(field) == "USER" or is_field_locked(item, field):
         return False
     current = getattr(item, field, None)
     # Only fill empties, or replace AI / same-source values — never clobber PCGS/STATIC/etc.
@@ -92,7 +94,11 @@ def hydrate_item_from_sources(
     Source priority is caller-defined (typically STATIC → PCGS → NUMISTA → AI).
     Ambiguous variety candidates are stored on attributes without inventing a single attribution.
     """
+    from apps.catalog.locks import is_item_locked
+
     provenance = dict(item.specs_provenance or {})
+    if is_item_locked(item):
+        return {"updated_fields": [], "provenance": provenance}
     attrs = dict(item.attributes or {})
     updated_fields: list[str] = []
 
@@ -343,7 +349,9 @@ def apply_cert_verification_to_item(
     save: bool = False,
 ) -> dict[str, Any]:
     """Persist authority cert verification metadata and non-USER facts onto item."""
-    if not isinstance(result_dict, dict):
+    from apps.catalog.locks import is_item_locked
+
+    if not isinstance(result_dict, dict) or is_item_locked(item):
         return {"updated_fields": [], "status": item.cert_verification_status or ""}
 
     from django.utils import timezone

@@ -86,6 +86,51 @@ export function ReportsPage() {
         </ul>
       </section>
 
+      {data.vault_review && (
+        <section className="space-y-2 rounded-xl border border-slate-800 bg-slate-900/60 p-4" data-testid="vault-review-health">
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-400">
+            Vault Review &amp; Health
+          </h2>
+          <div className="flex flex-wrap gap-4 text-xs text-slate-300">
+            <span>
+              Last reviewed:{" "}
+              {data.vault_review.last_reviewed_at
+                ? new Date(data.vault_review.last_reviewed_at).toLocaleString()
+                : "Not yet run"}
+            </span>
+            <span>
+              Last KB sync:{" "}
+              {data.vault_review.last_kb_synced_at
+                ? new Date(data.vault_review.last_kb_synced_at).toLocaleString()
+                : "Not yet synced"}
+            </span>
+          </div>
+          {data.vault_review.latest_run && (
+            <p className="text-xs text-slate-400">
+              Latest run ({data.vault_review.latest_run.trigger}):{" "}
+              {data.vault_review.latest_run.items_updated} items updated ·{" "}
+              {data.vault_review.latest_run.photos_cleaned} photos cleaned ·{" "}
+              {data.vault_review.latest_run.items_skipped_locked} locked skipped ·{" "}
+              {data.vault_review.latest_run.photos_flagged} photos flagged
+            </p>
+          )}
+          {data.vault_review.actionable_flags.length === 0 ? (
+            <p className="text-xs text-emerald-300">No actionable item or photo gaps detected.</p>
+          ) : (
+            <ul className="space-y-1 text-xs">
+              {data.vault_review.actionable_flags.map((flag, idx) => (
+                <li key={`${flag.item_id}-${flag.flag_type}-${idx}`}>
+                  <Link to={`/items/${flag.item_id}`} className="text-amber-300 hover:underline">
+                    {flag.title || flag.item_id}
+                  </Link>{" "}
+                  <span className="text-slate-400">— {flag.detail}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
+
       {data.collection_completeness && (
         <section className="space-y-2" data-testid="collection-completeness">
           <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-400">

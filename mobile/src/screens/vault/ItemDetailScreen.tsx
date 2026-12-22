@@ -43,9 +43,11 @@ import {
   ShieldCheck,
   Star,
   RotateCw,
+  RotateCcw,
   Crop,
   ImagePlus,
   Lock,
+  Unlock,
   WifiOff,
 } from 'lucide-react-native';
 
@@ -187,6 +189,13 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
       api.updateItem(id, { lock_market_value: locked } as Partial<CollectionItem>),
     onSuccess: refreshItem,
     onError: (err: any) => setActionError(err?.message || 'Failed to update value lock.'),
+  });
+
+  const itemLockMutation = useMutation({
+    mutationFn: (locked: boolean) =>
+      api.updateItem(id, { is_locked: locked } as Partial<CollectionItem>),
+    onSuccess: refreshItem,
+    onError: (err: any) => setActionError(err?.message || 'Failed to update item lock.'),
   });
 
   const handleDelete = () => {
@@ -598,6 +607,39 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
               <TouchableOpacity
                 style={[styles.toolBtn, photoBusy && styles.disabled]}
                 disabled={photoBusy}
+                onPress={() =>
+                  void runPhotoOp(
+                    () => api.togglePhotoLock(id, activePhoto.id, !activePhoto.is_locked),
+                    'Failed to update photo lock.'
+                  )
+                }
+                accessibilityRole="button"
+                accessibilityLabel={activePhoto.is_locked ? 'Unlock photo' : 'Lock photo'}
+                accessibilityState={{ disabled: photoBusy }}
+                testID="photo-lock-btn"
+              >
+                {activePhoto.is_locked ? <Lock color="#F59E0B" size={18} /> : <Unlock color="#94A3B8" size={18} />}
+                <Text style={styles.toolBtnText}>{activePhoto.is_locked ? 'Locked' : 'Lock'}</Text>
+              </TouchableOpacity>
+              {activePhoto.has_reversible_original ? (
+                <TouchableOpacity
+                  style={[styles.toolBtn, photoBusy && styles.disabled]}
+                  disabled={photoBusy}
+                  onPress={() =>
+                    void runPhotoOp(() => api.revertPhoto(id, activePhoto.id), 'Failed to revert photo.')
+                  }
+                  accessibilityRole="button"
+                  accessibilityLabel="Revert to Original"
+                  accessibilityState={{ disabled: photoBusy }}
+                  testID="photo-revert-btn"
+                >
+                  <RotateCcw color="#38BDF8" size={18} />
+                  <Text style={styles.toolBtnText}>Revert</Text>
+                </TouchableOpacity>
+              ) : null}
+              <TouchableOpacity
+                style={[styles.toolBtn, photoBusy && styles.disabled]}
+                disabled={photoBusy}
                 onPress={() => {
                   const uri = resolveMediaUrl(activePhoto.url || activePhoto.image_url || activePhoto.thumbnail_url);
                   if (uri) {
@@ -778,6 +820,22 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
           onToggleLock={(locked) => lockMutation.mutate(locked)}
           lockBusy={lockMutation.isPending}
         />
+
+        {canEdit ? (
+          <TouchableOpacity
+            style={styles.toolBtn}
+            disabled={itemLockMutation.isPending}
+            onPress={() => itemLockMutation.mutate(!item.is_locked)}
+            accessibilityRole="button"
+            accessibilityLabel={item.is_locked ? 'Unlock item' : 'Lock item'}
+            testID="item-lock-btn"
+          >
+            {item.is_locked ? <Lock color="#F59E0B" size={16} /> : <Unlock color="#94A3B8" size={16} />}
+            <Text style={styles.toolBtnText}>
+              {item.is_locked ? 'Item Locked (melt updates only)' : 'Lock Item'}
+            </Text>
+          </TouchableOpacity>
+        ) : null}
 
         {/* Cert Verification */}
         {hasCert ? (
