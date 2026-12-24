@@ -467,6 +467,7 @@ export interface CollectionItem {
   breen_number?: string;
   overton_number?: string;
   snow_number?: string;
+  static_ref_key?: string;
   error_type?: string;
   pick_number?: string;
   friedberg_number?: string;

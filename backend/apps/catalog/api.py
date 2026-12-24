@@ -173,6 +173,7 @@ class ItemIn(Schema):
     breen_number: str = ""
     overton_number: str = ""
     snow_number: str = ""
+    static_ref_key: str = ""
     error_type: str = ""
     pick_number: str = ""
     friedberg_number: str = ""
@@ -249,6 +250,7 @@ class ItemPatch(Schema):
     breen_number: str | None = None
     overton_number: str | None = None
     snow_number: str | None = None
+    static_ref_key: str | None = None
     error_type: str | None = None
     pick_number: str | None = None
     friedberg_number: str | None = None
@@ -350,6 +352,7 @@ class ItemOut(Schema):
     breen_number: str = ""
     overton_number: str = ""
     snow_number: str = ""
+    static_ref_key: str = ""
     error_type: str = ""
     pick_number: str = ""
     friedberg_number: str = ""
@@ -652,6 +655,7 @@ def _item_to_out(
         breen_number=item.breen_number,
         overton_number=item.overton_number,
         snow_number=item.snow_number,
+        static_ref_key=item.static_ref_key,
         error_type=item.error_type,
         pick_number=item.pick_number,
         friedberg_number=item.friedberg_number,
@@ -958,6 +962,7 @@ def list_items(
     grading_service: str | None = None,
     status: str | None = None,
     ownership_type: str | None = None,
+    static_ref_key: str | None = None,
     tag: str | None = None,
     is_estimate: bool | None = None,
     q: str | None = None,
@@ -1000,6 +1005,8 @@ def list_items(
         qs = qs.filter(status=status)
     if ownership_type:
         qs = qs.filter(ownership_type=ownership_type)
+    if static_ref_key:
+        qs = qs.filter(static_ref_key=static_ref_key.strip())
     if is_estimate is not None:
         qs = qs.filter(is_estimate=is_estimate)
     if q:
@@ -1152,6 +1159,7 @@ _EDITABLE_ITEM_FIELDS = {
     "breen_number",
     "overton_number",
     "snow_number",
+    "static_ref_key",
     "error_type",
     "pick_number",
     "friedberg_number",
@@ -1299,6 +1307,7 @@ def create_item(request, payload: ItemIn):
     item.breen_number = payload.breen_number
     item.overton_number = payload.overton_number
     item.snow_number = payload.snow_number
+    item.static_ref_key = payload.static_ref_key
     item.error_type = payload.error_type
     item.pick_number = payload.pick_number
     item.friedberg_number = payload.friedberg_number
@@ -1587,6 +1596,7 @@ SPEC_FIELDS = {
     "breen_number",
     "overton_number",
     "snow_number",
+    "static_ref_key",
     "error_type",
     "pick_number",
     "friedberg_number",

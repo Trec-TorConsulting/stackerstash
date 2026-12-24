@@ -358,6 +358,7 @@ class CollectionItem(models.Model):
     valued_at = models.DateTimeField(null=True, blank=True)
 
     # Numismatic & Physical Specifications
+    static_ref_key = models.CharField(max_length=120, blank=True, default="")
     mint_mark = models.CharField(max_length=16, blank=True, default="")
     mintage = models.PositiveBigIntegerField(null=True, blank=True)
     is_key_date = models.BooleanField(default=False)
@@ -433,6 +434,7 @@ class CollectionItem(models.Model):
             models.Index(fields=["workspace", "ownership_type"]),
             models.Index(fields=["workspace", "-market_value_unit"]),
             models.Index(fields=["workspace", "-created_at"], name="cat_item_ws_created_idx"),
+            models.Index(fields=["workspace", "static_ref_key"], name="cat_item_ws_static_ref_idx"),
         ]
         constraints = [
             models.UniqueConstraint(

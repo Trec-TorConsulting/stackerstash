@@ -1,0 +1,68 @@
+schema_version: "2.0.0"
+bundle_version: "2026.12.24"
+policy: "facts-only-no-static-usd-prices"
+tables:
+  - name: metallurgy_specs
+    file: metallurgy_specs.csv
+    rows: 22
+    license: Public-Domain
+  - name: coin_master_catalog
+    file: coin_master_catalog.csv
+    rows: 67
+    license: Clean-Room-Facts
+  - name: varieties_and_errors
+    file: varieties_and_errors.csv
+    rows: 155
+    license: Clean-Room-Facts
+  - name: slab_and_barcode_rules
+    file: slab_and_barcode_rules.csv
+    rows: 13
+    license: Clean-Room-Facts
+  - name: pmd_rules
+    file: pmd_rules.csv
+    rows: 4
+    license: Clean-Room-Facts
+  - name: us_series
+    file: us_series_master.csv
+    rows: 81
+    license: Public-Domain
+  - name: modern_bullion
+    file: modern_bullion.csv
+    rows: 23
+    license: Public-Domain
+  - name: counterfeit_diagnostics
+    file: counterfeit_diagnostics.csv
+    rows: 24
+    license: Clean-Room-Facts
+  - name: world_ancient
+    file: world_ancient_taxonomy.csv
+    rows: 28
+    license: CC-BY-SA-4.0
+  - name: banknotes
+    file: banknote_rules.csv
+    rows: 28
+    license: Public-Domain
+  - name: cards_ocr
+    file: cards_ocr.csv
+    rows: 28
+    license: Clean-Room-Facts
+  - name: bullion_refiners
+    file: bullion_refiners.csv
+    rows: 86
+    license: Clean-Room-Facts
+  - name: storage_fit
+    file: storage_fit.csv
+    rows: 33
+    license: Clean-Room-Facts
+  - name: fractional_cards
+    file: fractional_cards.csv
+    rows: 31
+    license: Clean-Room-Facts
+  - name: collector_sets
+    file: collector_sets.csv
+    rows: 44
+    license: Clean-Room-Facts
+  - name: dealer_rules
+    file: dealer_rules.csv
+    rows: 45
+    license: Clean-Room-Facts

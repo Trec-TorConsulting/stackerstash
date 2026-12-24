@@ -9,7 +9,9 @@
     "capacity_count": "1.0",
     "compatible_items": "1/10 oz Gold Eagle; 1/10 oz Krugerrand; 1/10 oz Britannia; 1/10 oz Philharmonic; 1/10 oz Kangaroo",
     "reticle_crop_rule": "CIRCLE_INNER_RIM",
-    "notes": "Direct fit with no foam ring; crop to coin rim inside clear acrylic"
+    "notes": "Direct fit with no foam ring; crop to coin rim inside clear acrylic",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "record_id": "STOR-002",
@@ -21,7 +23,9 @@
     "capacity_count": "1.0",
     "compatible_items": "US Dime (Mercury; Roosevelt); 1/10 oz Platinum Eagle",
     "reticle_crop_rule": "CIRCLE_INNER_RIM",
-    "notes": "Direct fit 17.91mm; fits classic and modern dimes"
+    "notes": "Direct fit 17.91mm; fits classic and modern dimes",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "record_id": "STOR-003",
@@ -33,7 +37,9 @@
     "capacity_count": "1.0",
     "compatible_items": "US Cent (Indian; Lincoln); 1/10 oz Gold Panda",
     "reticle_crop_rule": "CIRCLE_INNER_RIM",
-    "notes": "Direct fit 19.05mm; standard US penny capsule"
+    "notes": "Direct fit 19.05mm; standard US penny capsule",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "record_id": "STOR-004",
@@ -45,7 +51,9 @@
     "capacity_count": "1.0",
     "compatible_items": "US Nickel (Liberty; Buffalo; Jefferson); 1/4 oz Gold Eagle; 1/4 oz Krugerrand; 1/4 oz Philharmonic",
     "reticle_crop_rule": "CIRCLE_INNER_RIM",
-    "notes": "Direct fit 21.21mm; fits US nickels and standard 22mm-under 1/4 oz gold"
+    "notes": "Direct fit 21.21mm; fits US nickels and standard 22mm-under 1/4 oz gold",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "record_id": "STOR-005",
@@ -57,7 +65,9 @@
     "capacity_count": "1.0",
     "compatible_items": "US Quarter (Barber; Standing Liberty; Washington); 1/4 oz Gold Britannia; 1/4 oz Gold Panda",
     "reticle_crop_rule": "CIRCLE_INNER_RIM",
-    "notes": "Direct fit 24.26mm; fits US quarters"
+    "notes": "Direct fit 24.26mm; fits US quarters",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "record_id": "STOR-006",
@@ -69,7 +79,9 @@
     "capacity_count": "1.0",
     "compatible_items": "US Half Dollar (Walking Liberty; Franklin; Kennedy); 1/2 oz Silver Eagle; 1/2 oz Gold Maple Leaf",
     "reticle_crop_rule": "CIRCLE_INNER_RIM",
-    "notes": "Direct fit 30.61mm; standard US half dollar capsule"
+    "notes": "Direct fit 30.61mm; standard US half dollar capsule",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "record_id": "STOR-007",
@@ -81,7 +93,9 @@
     "capacity_count": "1.0",
     "compatible_items": "1 oz Gold Eagle; 1 oz Gold Buffalo; 1 oz Gold Krugerrand; 1 oz Gold Britannia; 1 oz Gold Kangaroo; 1/2 oz Silver Libertad",
     "reticle_crop_rule": "CIRCLE_INNER_RIM",
-    "notes": "Direct fit 32.70mm; universal 1 oz gold bullion capsule"
+    "notes": "Direct fit 32.70mm; universal 1 oz gold bullion capsule",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "record_id": "STOR-008",
@@ -93,7 +107,9 @@
     "capacity_count": "1.0",
     "compatible_items": "Morgan Dollar; Peace Dollar; Eisenhower Dollar; 1 oz Silver Maple Leaf (snug); 1 oz Silver Britannia (snug)",
     "reticle_crop_rule": "CIRCLE_INNER_RIM",
-    "notes": "Direct fit 38.10mm; classic US silver dollar standard"
+    "notes": "Direct fit 38.10mm; classic US silver dollar standard",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "record_id": "STOR-009",
@@ -105,7 +121,9 @@
     "capacity_count": "1.0",
     "compatible_items": "1 oz Generic Silver Round; 1 oz Copper Round; 1 oz Silver Krugerrand; 1 oz Silver Britannia; 1 oz Silver Philharmonic",
     "reticle_crop_rule": "CIRCLE_INNER_RIM",
-    "notes": "Direct fit 39.00mm; most common 1 oz generic round capsule"
+    "notes": "Direct fit 39.00mm; most common 1 oz generic round capsule",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "record_id": "STOR-010",
@@ -117,7 +135,9 @@
     "capacity_count": "1.0",
     "compatible_items": "1 oz American Silver Eagle; 1 oz Silver Libertad; 1 oz Silver Kangaroo; 1 oz Silver Panda",
     "reticle_crop_rule": "CIRCLE_INNER_RIM",
-    "notes": "Direct fit 40.60mm; essential for 40.6mm ASE and modern 40mm silver"
+    "notes": "Direct fit 40.60mm; essential for 40.6mm ASE and modern 40mm silver",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "record_id": "STOR-011",
@@ -129,7 +149,9 @@
     "capacity_count": "1.0",
     "compatible_items": "1 oz Silver Lunar Series; 1 oz Silver Kookaburra (modern); 1 oz Silver Koala",
     "reticle_crop_rule": "CIRCLE_INNER_RIM",
-    "notes": "Oversized 41.6mm direct fit for Perth Mint 1 oz silver"
+    "notes": "Oversized 41.6mm direct fit for Perth Mint 1 oz silver",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "record_id": "STOR-012",
@@ -141,7 +163,9 @@
     "capacity_count": "1.0",
     "compatible_items": "5 oz America the Beautiful (ATB) Quarter; 5 oz Silver Libertad",
     "reticle_crop_rule": "CIRCLE_INNER_RIM",
-    "notes": "Oversized 3-inch ATB 5 oz puck capsule"
+    "notes": "Oversized 3-inch ATB 5 oz puck capsule",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "record_id": "STOR-013",
@@ -153,7 +177,9 @@
     "capacity_count": "1.0",
     "compatible_items": "US Half Dime; 3 Cent Silver/Nickel; 1/20 oz Gold/Silver; 1/25 oz Philharmonic",
     "reticle_crop_rule": "CIRCLE_INNER_RIM",
-    "notes": "Uses black or white inert polyethylene ring; outer diameter stays 30.94mm for A-tubes"
+    "notes": "Uses black or white inert polyethylene ring; outer diameter stays 30.94mm for A-tubes",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "record_id": "STOR-014",
@@ -165,7 +191,9 @@
     "capacity_count": "1.0",
     "compatible_items": "US Two Cent; 20 Cent; 1/4 oz Gold Maple; Sovereign; 20 Francs Rooster/Helvetia",
     "reticle_crop_rule": "CIRCLE_INNER_RIM",
-    "notes": "Uses black or white inert ring; outer diameter stays 36.50mm for T-tubes"
+    "notes": "Uses black or white inert ring; outer diameter stays 36.50mm for T-tubes",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "record_id": "STOR-015",
@@ -177,7 +205,9 @@
     "capacity_count": "1.0",
     "compatible_items": "US Large Cent; Half Cent; SBA/Sacagawea Dollar; $10 Liberty/Indian Gold; $20 Saint-Gaudens/Liberty Double Eagle",
     "reticle_crop_rule": "CIRCLE_INNER_RIM",
-    "notes": "34mm ring fits $20 Double Eagles; outer diameter stays 44.45mm for H-tubes"
+    "notes": "34mm ring fits $20 Double Eagles; outer diameter stays 44.45mm for H-tubes",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "record_id": "STOR-016",
@@ -189,7 +219,9 @@
     "capacity_count": "1.0",
     "compatible_items": "US Trade Dollar; Seated Liberty Dollar; Capped Bust Half Dollar; 2 oz Queen's Beast (deep I-cap)",
     "reticle_crop_rule": "CIRCLE_INNER_RIM",
-    "notes": "Deep I-capsules fit thick 2 oz high-relief rounds up to 6.5mm thick"
+    "notes": "Deep I-capsules fit thick 2 oz high-relief rounds up to 6.5mm thick",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "record_id": "STOR-017",
@@ -201,7 +233,9 @@
     "capacity_count": "1.0",
     "compatible_items": "Standard 1 oz Minted Silver Bars (PAMP; Sunshine; Silvertowne; Engelhard; JM; Asahi)",
     "reticle_crop_rule": "RECT_INNER_RIM",
-    "notes": "Internal depth 2.49mm; does not fit extra-thick poured bars"
+    "notes": "Internal depth 2.49mm; does not fit extra-thick poured bars",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "record_id": "STOR-018",
@@ -213,7 +247,9 @@
     "capacity_count": "1.0",
     "compatible_items": "Standard 5 oz Minted Silver Bars (Sunshine; Silvertowne; Highland Mint)",
     "reticle_crop_rule": "RECT_INNER_RIM",
-    "notes": "Internal depth 7.92mm for standard 5 oz stamped bars"
+    "notes": "Internal depth 7.92mm for standard 5 oz stamped bars",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "record_id": "STOR-019",
@@ -225,7 +261,9 @@
     "capacity_count": "1.0",
     "compatible_items": "Standard 10 oz Minted Silver Bars (RCM; Engelhard; JM; Sunshine; Brittania 10 oz)",
     "reticle_crop_rule": "RECT_INNER_RIM",
-    "notes": "Internal depth 7.92mm; verify thickness on chunky cast 10 oz bars"
+    "notes": "Internal depth 7.92mm; verify thickness on chunky cast 10 oz bars",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "record_id": "STOR-020",
@@ -237,7 +275,9 @@
     "capacity_count": "1.0",
     "compatible_items": "Geiger Edelmetalle Original Square Bars (1g; 5g; 10g; 20g; 1 oz)",
     "reticle_crop_rule": "RECT_SQUARE_RIM",
-    "notes": "Proprietary square capsules; crop to square inner rim"
+    "notes": "Proprietary square capsules; crop to square inner rim",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "record_id": "STOR-021",
@@ -249,7 +289,9 @@
     "capacity_count": "1.0",
     "compatible_items": "All Circulating US and World Coins (Cent; Nickel; Dime; Quarter; Half; Dollar)",
     "reticle_crop_rule": "CIRCLE_INSIDE_2X2",
-    "notes": "Frame inner circle to coin rim; ignore handwritten cardboard margin text during visual crop"
+    "notes": "Frame inner circle to coin rim; ignore handwritten cardboard margin text during visual crop",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "record_id": "STOR-022",
@@ -261,7 +303,9 @@
     "capacity_count": "1.0",
     "compatible_items": "Raw Coins for Grading Submission (PCGS; NGC; CACG; ANACS)",
     "reticle_crop_rule": "SQUARE_INNER_POCKET",
-    "notes": "2.5x2.5 non-PVC Mylar flips required for third-party grading submissions"
+    "notes": "2.5x2.5 non-PVC Mylar flips required for third-party grading submissions",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "record_id": "STOR-023",
@@ -273,7 +317,9 @@
     "capacity_count": "20.0",
     "compatible_items": "1 oz American Silver Eagles (20 coins = 20 ozt)",
     "reticle_crop_rule": "CONTAINER_BULK",
-    "notes": "Official US Mint green-lid tube; holds 20 ASEs; 25 tubes = 1 Monster Box (500 ozt)"
+    "notes": "Official US Mint green-lid tube; holds 20 ASEs; 25 tubes = 1 Monster Box (500 ozt)",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "record_id": "STOR-024",
@@ -285,7 +331,9 @@
     "capacity_count": "20.0",
     "compatible_items": "1 oz American Gold Eagles (20 coins); 1 oz Gold Buffaloes (20 coins)",
     "reticle_crop_rule": "CONTAINER_BULK",
-    "notes": "Official US Mint tube; holds 20 x 1 oz gold coins (20 ozt)"
+    "notes": "Official US Mint tube; holds 20 x 1 oz gold coins (20 ozt)",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "record_id": "STOR-025",
@@ -297,7 +345,9 @@
     "capacity_count": "25.0",
     "compatible_items": "1 oz Silver Maple Leafs (25 coins = 25 ozt)",
     "reticle_crop_rule": "CONTAINER_BULK",
-    "notes": "Royal Canadian Mint tube holds 25 coins; 20 tubes = 1 RCM Monster Box (500 ozt)"
+    "notes": "Royal Canadian Mint tube holds 25 coins; 20 tubes = 1 RCM Monster Box (500 ozt)",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "record_id": "STOR-026",
@@ -309,7 +359,9 @@
     "capacity_count": "20.0",
     "compatible_items": "1 oz Generic Silver Rounds; 1 oz Copper Rounds; 1 oz Silver Buffaloes",
     "reticle_crop_rule": "CONTAINER_BULK",
-    "notes": "Standard square/round tube holds 20 x 39mm rounds"
+    "notes": "Standard square/round tube holds 20 x 39mm rounds",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "record_id": "STOR-027",
@@ -321,7 +373,9 @@
     "capacity_count": "20.0",
     "compatible_items": "Standard 1 oz Silver Bars (raw without capsules)",
     "reticle_crop_rule": "CONTAINER_BULK",
-    "notes": "Holds 20 unencapsulated 1 oz stamped bars; 25 tubes = 500 oz box"
+    "notes": "Holds 20 unencapsulated 1 oz stamped bars; 25 tubes = 500 oz box",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "record_id": "STOR-028",
@@ -333,7 +387,9 @@
     "capacity_count": "20.0",
     "compatible_items": "Encapsulated Coins in Air-Tite A (20); T (20); H (20); I (14-20) Capsules",
     "reticle_crop_rule": "CONTAINER_BULK",
-    "notes": "Holds 20 Air-Tite capsules vertically; red or black cap"
+    "notes": "Holds 20 Air-Tite capsules vertically; red or black cap",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "record_id": "STOR-029",
@@ -345,7 +401,9 @@
     "capacity_count": "20-50",
     "compatible_items": "Cents (50); Nickels (40); Dimes (50); Quarters (40); Halves (20); Dollars (20)",
     "reticle_crop_rule": "CONTAINER_BULK",
-    "notes": "Standard bank roll counts: 50c/40n/50d/40q/20h/20d"
+    "notes": "Standard bank roll counts: 50c/40n/50d/40q/20h/20d",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "record_id": "STOR-030",
@@ -357,7 +415,9 @@
     "capacity_count": "25-100",
     "compatible_items": "1g Silver Bars (Patriot; Valcambi CombiBar singles); Geiger 1g-1 oz Square Capsules",
     "reticle_crop_rule": "CONTAINER_BULK",
-    "notes": "Compartmentalized boxes for 1g loose/capsuled silver bars and Geiger squares"
+    "notes": "Compartmentalized boxes for 1g loose/capsuled silver bars and Geiger squares",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "record_id": "STOR-031",
@@ -369,7 +429,9 @@
     "capacity_count": "20.0",
     "compatible_items": "PCGS Slabs; NGC Slabs; CACG Slabs; ANACS Slabs; ICG Slabs",
     "reticle_crop_rule": "CONTAINER_BULK",
-    "notes": "Standard 20-slot single-row slab box; PSA/BGS card slabs are taller (135mm) and require TCG slab boxes"
+    "notes": "Standard 20-slot single-row slab box; PSA/BGS card slabs are taller (135mm) and require TCG slab boxes",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "record_id": "STOR-032",
@@ -381,7 +443,9 @@
     "capacity_count": "3.0",
     "compatible_items": "US Federal Reserve Notes; Silver Certificates; Goldbacks (1 through 50)",
     "reticle_crop_rule": "RECT_POCKET",
-    "notes": "Archival polypropylene 3-pocket binder sheets; 100 Goldback requires 2-pocket large currency page"
+    "notes": "Archival polypropylene 3-pocket binder sheets; 100 Goldback requires 2-pocket large currency page",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "record_id": "STOR-033",
@@ -393,6 +457,8 @@
     "capacity_count": "9.0",
     "compatible_items": "Pokémon; MTG; Sports Cards; Top-loaded cards (4-pocket binder)",
     "reticle_crop_rule": "CARD_3X4_POCKET",
-    "notes": "Standard 9-pocket page fits 2.5x3.5 in cards; 4-pocket pages fit 3x4 in rigid toploaders"
+    "notes": "Standard 9-pocket page fits 2.5x3.5 in cards; 4-pocket pages fit 3x4 in rigid toploaders",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   }
 ]

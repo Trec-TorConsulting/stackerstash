@@ -60,51 +60,63 @@ describe("certPatterns", () => {
     expect(buildCertVerificationUrl("", "")).toBe("");
   });
 
-  it("parses 1D, 2D, and DataMatrix slab barcodes", () => {
-    // PCGS
+  it("parses 1D, 2D, and DataMatrix slab barcodes with ambiguity-honest disambiguation", () => {
+    // PCGS composite
     expect(parseSlabBarcode("12345678.65/87654321")).toEqual({
       grading_service: "PCGS",
       cert_number: "87654321",
+      barcode_format: "PCGS_COMPOSITE",
+      candidate_services: ["PCGS"],
+      verification_url: "https://www.pcgs.com/cert/87654321",
       grade: "65",
     });
 
-    // NGC
+    // Literal hyphenated NGC / PMG (requires context hint to resolve)
     expect(parseSlabBarcode("1234567-001")).toEqual({
-      grading_service: "NGC",
+      grading_service: null,
       cert_number: "1234567-001",
+      barcode_format: "HYPHENATED_NGC_PMG",
+      candidate_services: ["NGC", "PMG"],
+      verification_url: "",
     });
+    expect(parseSlabBarcode("1234567-001", "PMG banknote")?.grading_service).toBe("PMG");
+    expect(parseSlabBarcode("1234567-001", "NGC coin")?.grading_service).toBe("NGC");
+    expect(parseSlabBarcode("1234567-001", "unknown")?.grading_service).toBeNull();
+
+    // Unhyphenated 10-digit numeric MUST NOT masquerade as hyphenated NGC
     expect(parseSlabBarcode("1234567001")).toEqual({
-      grading_service: "NGC",
-      cert_number: "1234567-001",
+      grading_service: null,
+      cert_number: "1234567001",
+      barcode_format: "NUMERIC_AMBIGUOUS",
+      candidate_services: ["PCGS", "PSA", "CACG", "ANACS", "ICG", "BGS", "CGC", "SGC"],
+      verification_url: "",
     });
 
-    // PSA
-    expect(parseSlabBarcode("12345678")).toEqual({
-      grading_service: "PSA",
-      cert_number: "12345678",
+    // Plain 8-digit numeric returns candidates instead of defaulting to PSA
+    expect(parseSlabBarcode("12345678")?.grading_service).toBeNull();
+    expect(parseSlabBarcode("12345678", "PSA 10")?.grading_service).toBe("PSA");
+    expect(parseSlabBarcode("12345678", "unknown")?.grading_service).toBeNull();
+
+    // 6-digit ANACS / ICG numeric
+    expect(parseSlabBarcode("123456")).toEqual({
+      grading_service: null,
+      cert_number: "123456",
+      barcode_format: "NUMERIC_6",
+      candidate_services: ["ANACS", "ICG"],
+      verification_url: "",
     });
+    expect(parseSlabBarcode("123456", "ANACS soapbox")?.grading_service).toBe("ANACS");
+
+    // TAG alphanumeric
+    expect(parseSlabBarcode("N1234567")?.grading_service).toBe("TAG");
 
     // URL QR codes
-    expect(parseSlabBarcode("https://my.taggrading.com/card/T9988")).toEqual({
-      grading_service: "TAG",
-      cert_number: "T9988",
-    });
-    expect(parseSlabBarcode("https://www.pcgs.com/banknote/cert/BN-4455")).toEqual({
-      grading_service: "PCGS_BANKNOTE",
-      cert_number: "BN-4455",
-    });
-    expect(parseSlabBarcode("https://www.pcgs.com/cert/87654321")).toEqual({
-      grading_service: "PCGS",
-      cert_number: "87654321",
-    });
-    expect(parseSlabBarcode("https://www.psacard.com/cert/11223344")).toEqual({
-      grading_service: "PSA",
-      cert_number: "11223344",
-    });
-    expect(parseSlabBarcode("https://www.ngccoin.com/certlookup/1234567-001/")).toEqual({
-      grading_service: "NGC",
-      cert_number: "1234567-001",
-    });
+    expect(parseSlabBarcode("https://my.taggrading.com/card/T9988")?.grading_service).toBe("TAG");
+    expect(parseSlabBarcode("https://www.pcgs.com/banknote/cert/BN-4455")?.grading_service).toBe("PCGS_BANKNOTE");
+    expect(parseSlabBarcode("https://www.pcgs.com/cert/87654321")?.grading_service).toBe("PCGS");
+    expect(parseSlabBarcode("https://www.psacard.com/cert/11223344")?.grading_service).toBe("PSA");
+    expect(parseSlabBarcode("https://www.ngccoin.com/certlookup/1234567-001/")?.grading_service).toBe("NGC");
+    expect(parseSlabBarcode("https://www.icgcoin.com/verify-coin/?cert=1234567")?.grading_service).toBe("ICG");
 
     // Invalid / empty
     expect(parseSlabBarcode("")).toBeNull();

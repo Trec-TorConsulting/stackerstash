@@ -26,13 +26,19 @@
     "catalog_numbers": {
       "corpus_id": "WLD-GB-001"
     },
-    "keywords": [],
+    "keywords": [
+      "ELIZABETH II",
+      "VICTORIA",
+      "GEORGIVS",
+      "ONE PENNY",
+      "NEW PENNY"
+    ],
     "secondary_keywords": [
       "WORLD COIN"
     ],
     "extra_specs": {
       "date_range": "1860-present",
-      "diagnostics": "",
+      "diagnostics": "Magnet test 1992+ UK 1p/2p (magnetic steel vs non-magnetic bronze); check 1933 Penny rarity",
       "raw_record": {
         "corpus_id": "WLD-GB-001",
         "asset_class": "World Coin",
@@ -80,13 +86,19 @@
     "catalog_numbers": {
       "corpus_id": "WLD-GB-002"
     },
-    "keywords": [],
+    "keywords": [
+      "FID DEF",
+      "IND IMP",
+      "ONE SHILLING",
+      "TWO SHILLINGS",
+      "HALF CROWN"
+    ],
     "secondary_keywords": [
       "WORLD COIN"
     ],
     "extra_specs": {
       "date_range": "1816-1946",
-      "diagnostics": "",
+      "diagnostics": "1919 and earlier = 92.5% Sterling silver; 1920-1946 = 50% silver; 1947+ = Cupronickel (0% silver)",
       "raw_record": {
         "corpus_id": "WLD-GB-002",
         "asset_class": "World Coin",
@@ -134,13 +146,18 @@
     "catalog_numbers": {
       "corpus_id": "WLD-GB-003"
     },
-    "keywords": [],
+    "keywords": [
+      "GEORGIVS",
+      "VICTORIA",
+      "ELIZABETH II",
+      "ST. GEORGE & DRAGON"
+    ],
     "secondary_keywords": [
       "WORLD COIN"
     ],
     "extra_specs": {
       "date_range": "1817-present",
-      "diagnostics": "",
+      "diagnostics": "Mintmark located on ground line above date on St. George reverse; fixed 0.2354 ozt AGW",
       "raw_record": {
         "corpus_id": "WLD-GB-003",
         "asset_class": "World Coin",
@@ -188,13 +205,18 @@
     "catalog_numbers": {
       "corpus_id": "WLD-CA-001"
     },
-    "keywords": [],
+    "keywords": [
+      "CANADA",
+      "ELIZABETH II",
+      "GEORGIVS",
+      "1 CENT"
+    ],
     "secondary_keywords": [
       "WORLD COIN"
     ],
     "extra_specs": {
       "date_range": "1858-2012",
-      "diagnostics": "",
+      "diagnostics": "Check 1936 Dot Cent and 1922-1925 key dates; 2000+ magnetic steel core",
       "raw_record": {
         "corpus_id": "WLD-CA-001",
         "asset_class": "World Coin",
@@ -242,13 +264,19 @@
     "catalog_numbers": {
       "corpus_id": "WLD-CA-002"
     },
-    "keywords": [],
+    "keywords": [
+      "CANADA",
+      "D G REGINA",
+      "VOYAGEUR",
+      "CARIBOU",
+      "BLUENOSE"
+    ],
     "secondary_keywords": [
       "WORLD COIN"
     ],
     "extra_specs": {
       "date_range": "1858-1968",
-      "diagnostics": "",
+      "diagnostics": "1967 and 1968 require magnet/density check: 1967 is split 80%/50% silver; 1968 is split 50% silver vs 100% magnetic Nickel",
       "raw_record": {
         "corpus_id": "WLD-CA-002",
         "asset_class": "World Coin",
@@ -296,13 +324,18 @@
     "catalog_numbers": {
       "corpus_id": "WLD-MX-001"
     },
-    "keywords": [],
+    "keywords": [
+      "ESTADOS UNIDOS MEXICANOS",
+      "UN PESO",
+      "0.720",
+      "MO"
+    ],
     "secondary_keywords": [
       "WORLD COIN"
     ],
     "extra_specs": {
       "date_range": "1910-1979",
-      "diagnostics": "",
+      "diagnostics": "Look for '0.720' stamped on obverse/reverse for 72% silver Caballito/Resplandor/Olympics issues; 1957-67 Morelos Peso is only 10% silver",
       "raw_record": {
         "corpus_id": "WLD-MX-001",
         "asset_class": "World Coin",
@@ -350,13 +383,17 @@
     "catalog_numbers": {
       "corpus_id": "WLD-MX-002"
     },
-    "keywords": [],
+    "keywords": [
+      "50 PESOS",
+      "37.5 GR. ORO PURO",
+      "1821-1947"
+    ],
     "secondary_keywords": [
       "WORLD COIN"
     ],
     "extra_specs": {
       "date_range": "1921-1947",
-      "diagnostics": "",
+      "diagnostics": "Contains 1.2057 ozt pure gold; 1947 date widely restruck by Banco de Mexico",
       "raw_record": {
         "corpus_id": "WLD-MX-002",
         "asset_class": "World Coin",
@@ -404,13 +441,18 @@
     "catalog_numbers": {
       "corpus_id": "WLD-CH-001"
     },
-    "keywords": [],
+    "keywords": [
+      "HELVETIA",
+      "CONFOEDERATIO HELVETICA",
+      "1 FR.",
+      "2 FR."
+    ],
     "secondary_keywords": [
       "WORLD COIN"
     ],
     "extra_specs": {
       "date_range": "1850-1967",
-      "diagnostics": "",
+      "diagnostics": "Standing Helvetia design unchanged since 1874; 1967 and earlier = 83.5% silver (except 1968+ cupronickel)",
       "raw_record": {
         "corpus_id": "WLD-CH-001",
         "asset_class": "World Coin",
@@ -458,13 +500,17 @@
     "catalog_numbers": {
       "corpus_id": "WLD-DE-001"
     },
-    "keywords": [],
+    "keywords": [
+      "DEUTSCHES REICH",
+      "BUNDESREPUBLIK DEUTSCHLAND",
+      "DEUTSCHE MARK"
+    ],
     "secondary_keywords": [
       "WORLD COIN"
     ],
     "extra_specs": {
       "date_range": "1873-1974",
-      "diagnostics": "",
+      "diagnostics": "1951-1974 5 Deutsche Mark 'Silberadler' is 62.5% silver (0.2250 ozt ASW); 1975+ switched to Magnimat clad",
       "raw_record": {
         "corpus_id": "WLD-DE-001",
         "asset_class": "World Coin",
@@ -512,13 +558,17 @@
     "catalog_numbers": {
       "corpus_id": "WLD-FR-001"
     },
-    "keywords": [],
+    "keywords": [
+      "REPUBLIQUE FRANCAISE",
+      "LIBERTE EGALITE FRATERNITE",
+      "20 FCS"
+    ],
     "secondary_keywords": [
       "WORLD COIN"
     ],
     "extra_specs": {
       "date_range": "1899-1914",
-      "diagnostics": "",
+      "diagnostics": "Latin Monetary Union standard (0.1867 ozt AGW); 1907-1914 widely restruck with Pinay restrikes",
       "raw_record": {
         "corpus_id": "WLD-FR-001",
         "asset_class": "World Coin",
@@ -566,13 +616,18 @@
     "catalog_numbers": {
       "corpus_id": "WLD-AU-001"
     },
-    "keywords": [],
+    "keywords": [
+      "AUSTRALIA",
+      "FLORIN",
+      "SHILLING",
+      "SIXPENCE"
+    ],
     "secondary_keywords": [
       "WORLD COIN"
     ],
     "extra_specs": {
       "date_range": "1910-1963",
-      "diagnostics": "",
+      "diagnostics": "1945 and earlier = 92.5% Sterling silver; 1946-1963 = 50% silver; 1966 decimal 50 Cent round is 80% silver",
       "raw_record": {
         "corpus_id": "WLD-AU-001",
         "asset_class": "World Coin",
@@ -620,13 +675,20 @@
     "catalog_numbers": {
       "corpus_id": "WLD-JP-001"
     },
-    "keywords": [],
+    "keywords": [
+      "日本国",
+      "昭和",
+      "平成",
+      "令和",
+      "百円",
+      "五百円"
+    ],
     "secondary_keywords": [
       "WORLD COIN"
     ],
     "extra_specs": {
       "date_range": "1870-present",
-      "diagnostics": "",
+      "diagnostics": "Parse Japanese era kanji (Meiji 明治,Taisho 大正,Showa 昭和,Heisei 平成,Reiwa 令和) + era year to calculate Gregorian date locally",
       "raw_record": {
         "corpus_id": "WLD-JP-001",
         "asset_class": "World Coin",
@@ -674,13 +736,19 @@
     "catalog_numbers": {
       "corpus_id": "WLD-EUR-001"
     },
-    "keywords": [],
+    "keywords": [
+      "EURO",
+      "EURO CENT",
+      "RF",
+      "REPUBBLICA ITALIANA",
+      "ESPANA"
+    ],
     "secondary_keywords": [
       "WORLD COIN"
     ],
     "extra_specs": {
       "date_range": "1999-present",
-      "diagnostics": "",
+      "diagnostics": "Flag high-value 2 Euro microstate commemoratives (Monaco Grace Kelly 2007,Vatican,San Marino,Andorra)",
       "raw_record": {
         "corpus_id": "WLD-EUR-001",
         "asset_class": "World Coin",
@@ -728,13 +796,17 @@
     "catalog_numbers": {
       "corpus_id": "ANC-GRK-001"
     },
-    "keywords": [],
+    "keywords": [
+      "ΑΘΕ (ATHE)",
+      "ΑΛΕΞΑΝΔΡΟΥ (ALEXANDROU)",
+      "ΒΑΣΙΛΕΩΣ"
+    ],
     "secondary_keywords": [
       "ANCIENT COIN"
     ],
     "extra_specs": {
       "date_range": "510 BC - 31 BC",
-      "diagnostics": "",
+      "diagnostics": "Attic weight standard (~17.2g Tetradrachm,~4.3g Drachm); check for casting seams, modern soapy surfaces, or test cuts",
       "raw_record": {
         "corpus_id": "ANC-GRK-001",
         "asset_class": "Ancient Coin",
@@ -782,13 +854,18 @@
     "catalog_numbers": {
       "corpus_id": "ANC-ROM-001"
     },
-    "keywords": [],
+    "keywords": [
+      "ROMA",
+      "SC",
+      "MONEYER FAMILY LEGENDS (E.G. L TITVRI",
+      "C PISO)"
+    ],
     "secondary_keywords": [
       "ANCIENT COIN"
     ],
     "extra_specs": {
       "date_range": "211 BC - 27 BC",
-      "diagnostics": "",
+      "diagnostics": "Identify by Crawford RRC number; serrate edges (serrati) and bankers' marks are authentic historical features",
       "raw_record": {
         "corpus_id": "ANC-ROM-001",
         "asset_class": "Ancient Coin",
@@ -836,13 +913,19 @@
     "catalog_numbers": {
       "corpus_id": "ANC-ROM-002"
     },
-    "keywords": [],
+    "keywords": [
+      "IMP CAESAR",
+      "AVG",
+      "P M TR P",
+      "COS",
+      "S C (SENATUS CONSULTO)"
+    ],
     "secondary_keywords": [
       "ANCIENT COIN"
     ],
     "extra_specs": {
       "date_range": "27 BC - AD 235",
-      "diagnostics": "",
+      "diagnostics": "Identify by RIC (Roman Imperial Coinage) volume; Dupondius wears radiate crown, As wears laureate/bare head",
       "raw_record": {
         "corpus_id": "ANC-ROM-002",
         "asset_class": "Ancient Coin",
@@ -890,13 +973,19 @@
     "catalog_numbers": {
       "corpus_id": "ANC-ROM-003"
     },
-    "keywords": [],
+    "keywords": [
+      "IMP C",
+      "D N (DOMINUS NOSTER)",
+      "P F AVG",
+      "FEL TEMP REPARATIO",
+      "GLORIA EXERCITVS"
+    ],
     "secondary_keywords": [
       "ANCIENT COIN"
     ],
     "extra_specs": {
       "date_range": "AD 238 - AD 476",
-      "diagnostics": "",
+      "diagnostics": "Radiate bust = Antoninianus; parse exergue mintmark at bottom of reverse (e.g. PTR = Trier,CONS = Constantinople)",
       "raw_record": {
         "corpus_id": "ANC-ROM-003",
         "asset_class": "Ancient Coin",
@@ -944,13 +1033,18 @@
     "catalog_numbers": {
       "corpus_id": "ANC-BYZ-001"
     },
-    "keywords": [],
+    "keywords": [
+      "D N IVSTINIANVS P P AVG",
+      "VICTORIA AVGGG",
+      "CONOB",
+      "LARGE M / K / I"
+    ],
     "secondary_keywords": [
       "ANCIENT COIN"
     ],
     "extra_specs": {
       "date_range": "AD 498 - AD 1453",
-      "diagnostics": "",
+      "diagnostics": "Gold Solidus (~4.45g,CONOB' in exergue) maintained purity for 600+ years; Bronze Follis displays large 'M' (40 nummi) or 'K' (20 nummi)",
       "raw_record": {
         "corpus_id": "ANC-BYZ-001",
         "asset_class": "Ancient Coin",
@@ -998,13 +1092,16 @@
     "catalog_numbers": {
       "corpus_id": "ANC-PAR-001"
     },
-    "keywords": [],
+    "keywords": [
+      "ΒΑΣΙΛΕΩΣ ΒΑΣΙΛΕΩΝ ΑΡΣΑΚΟΥ",
+      "PAHLAVI FIRE ALTAR LEGENDS"
+    ],
     "secondary_keywords": [
       "ANCIENT COIN"
     ],
     "extra_specs": {
       "date_range": "247 BC - AD 651",
-      "diagnostics": "",
+      "diagnostics": "Sasanian Drachms are very thin, broad silver flans (~28-32mm,~4.1g) featuring Zoroastrian fire altar with two attendants on reverse",
       "raw_record": {
         "corpus_id": "ANC-PAR-001",
         "asset_class": "Ancient Coin",
@@ -1052,13 +1149,15 @@
     "catalog_numbers": {
       "corpus_id": "ANC-ISL-001"
     },
-    "keywords": [],
+    "keywords": [
+      "EPIGRAPHIC KUFIC/NASKH ARABIC CALLIGRAPHY (NO PORTRAITS)"
+    ],
     "secondary_keywords": [
       "ANCIENT COIN"
     ],
     "extra_specs": {
       "date_range": "AD 696 - AD 1922",
-      "diagnostics": "",
+      "diagnostics": "Identify by Hijri AH date and mint city formula ('bismillah duriba hadha al-dirham bi-...')",
       "raw_record": {
         "corpus_id": "ANC-ISL-001",
         "asset_class": "Ancient Coin",
@@ -1106,13 +1205,17 @@
     "catalog_numbers": {
       "corpus_id": "ANC-MED-001"
     },
-    "keywords": [],
+    "keywords": [
+      "EDW R ANGL DNS HYB",
+      "CIVITAS LONDON",
+      "SIT TIBE XPE DAT Q TV REGIS"
+    ],
     "secondary_keywords": [
       "ANCIENT COIN"
     ],
     "extra_specs": {
       "date_range": "AD 750 - AD 1550",
-      "diagnostics": "",
+      "diagnostics": "Venetian Gold Ducat (~3.5g,98.6% gold) and English Long Cross Pennies are benchmark medieval trade coins; never clean hammered silver",
       "raw_record": {
         "corpus_id": "ANC-MED-001",
         "asset_class": "Ancient Coin",
@@ -1168,7 +1271,8 @@
       "WORLD_COIN"
     ],
     "extra_specs": {
-      "diagnostic_or_rule_text": "World's most widely traded classic gold coin; Half Sovereign = 3.994g gross / 0.1177 ozt AGW."
+      "diagnostic_or_rule_text": "World's most widely traded classic gold coin; Half Sovereign = 3.994g gross / 0.1177 ozt AGW.",
+      "diagnostics": "World's most widely traded classic gold coin; Half Sovereign = 3.994g gross / 0.1177 ozt AGW."
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -1208,7 +1312,8 @@
       "WORLD_COIN"
     ],
     "extra_specs": {
-      "diagnostic_or_rule_text": "Standardized 19th-century European gold coin weight (6.45g / 0.1867 ozt AGW) across France, Switzerland, Belgium, and Italy (20 Lire)."
+      "diagnostic_or_rule_text": "Standardized 19th-century European gold coin weight (6.45g / 0.1867 ozt AGW) across France, Switzerland, Belgium, and Italy (20 Lire).",
+      "diagnostics": "Standardized 19th-century European gold coin weight (6.45g / 0.1867 ozt AGW) across France, Switzerland, Belgium, and Italy (20 Lire)."
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -1248,7 +1353,8 @@
       "WORLD_COIN"
     ],
     "extra_specs": {
-      "diagnostic_or_rule_text": "Contains 37.5 grams (1.2057 troy oz) of pure gold; most 1947-dated pieces are official Casa de Moneda restrikes."
+      "diagnostic_or_rule_text": "Contains 37.5 grams (1.2057 troy oz) of pure gold; most 1947-dated pieces are official Casa de Moneda restrikes.",
+      "diagnostics": "Contains 37.5 grams (1.2057 troy oz) of pure gold; most 1947-dated pieces are official Casa de Moneda restrikes."
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -1288,7 +1394,8 @@
       "WORLD_COIN"
     ],
     "extra_specs": {
-      "diagnostic_or_rule_text": "1920-1966 circulating silver is .800 fine; 1967 Centennial coins are split between .800 and .500 silver; mid-1968 switched to nickel."
+      "diagnostic_or_rule_text": "1920-1966 circulating silver is .800 fine; 1967 Centennial coins are split between .800 and .500 silver; mid-1968 switched to nickel.",
+      "diagnostics": "1920-1966 circulating silver is .800 fine; 1967 Centennial coins are split between .800 and .500 silver; mid-1968 switched to nickel."
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -1328,7 +1435,8 @@
       "ANCIENT_COIN"
     ],
     "extra_specs": {
-      "diagnostic_or_rule_text": "Core ancient silver denomination; fineness debased steadily from ~95% under Augustus to <50% under Severan emperors."
+      "diagnostic_or_rule_text": "Core ancient silver denomination; fineness debased steadily from ~95% under Augustus to <50% under Severan emperors.",
+      "diagnostics": "Core ancient silver denomination; fineness debased steadily from ~95% under Augustus to <50% under Severan emperors."
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -1368,7 +1476,8 @@
       "ANCIENT_COIN"
     ],
     "extra_specs": {
-      "diagnostic_or_rule_text": "Struck on the Attic weight standard (~17.2g); look for incuse punch square on reverse and high-relief flan cracks."
+      "diagnostic_or_rule_text": "Struck on the Attic weight standard (~17.2g); look for incuse punch square on reverse and high-relief flan cracks.",
+      "diagnostics": "Struck on the Attic weight standard (~17.2g); look for incuse punch square on reverse and high-relief flan cracks."
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -1408,7 +1517,8 @@
       "ANCIENT_COIN"
     ],
     "extra_specs": {
-      "diagnostic_or_rule_text": "Easily identified by the emperor wearing a spiked radiate crown (or empress resting on a crescent moon)."
+      "diagnostic_or_rule_text": "Easily identified by the emperor wearing a spiked radiate crown (or empress resting on a crescent moon).",
+      "diagnostics": "Easily identified by the emperor wearing a spiked radiate crown (or empress resting on a crescent moon)."
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"

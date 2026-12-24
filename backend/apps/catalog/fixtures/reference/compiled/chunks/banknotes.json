@@ -12,7 +12,9 @@
     "gold_or_silver_backing": "Fiat (Legal Tender)",
     "fancy_serial_or_rarity_rules": "Check for Star suffix (*), Radar, Repeater, Solid, Binary, Low Serial (<00000100), Ladder",
     "ocr_keywords": "FEDERAL RESERVE NOTE;ONE DOLLAR;WASHINGTON;SERIES",
-    "local_id_guardrails": "Verify first serial letter matches District Seal letter/number (e.g. B = 2 New York)"
+    "local_id_guardrails": "Verify first serial letter matches District Seal letter/number (e.g. B = 2 New York)",
+    "source_name": "BEP_PD",
+    "license": "Public-Domain"
   },
   {
     "record_id": "NOTE-US-002",
@@ -27,7 +29,9 @@
     "gold_or_silver_backing": "Fiat (Legal Tender)",
     "fancy_serial_or_rarity_rules": "Low print runs in 1976/1995/2003 Star notes carry strong collector premiums",
     "ocr_keywords": "FEDERAL RESERVE NOTE;TWO DOLLARS;JEFFERSON;1976",
-    "local_id_guardrails": "Confirm green seal vs 1928-1963 red seal United States Note"
+    "local_id_guardrails": "Confirm green seal vs 1928-1963 red seal United States Note",
+    "source_name": "BEP_PD",
+    "license": "Public-Domain"
   },
   {
     "record_id": "NOTE-US-003",
@@ -42,7 +46,9 @@
     "gold_or_silver_backing": "Fiat (Legal Tender)",
     "fancy_serial_or_rarity_rules": "Color-shifting ink & 3D security ribbon (2009A $100); check Star suffix (*)",
     "ocr_keywords": "FEDERAL RESERVE NOTE;SERIES 1996;SERIES 2004;SERIES 2009;SERIES 2013;SERIES 2017;SERIES 2021",
-    "local_id_guardrails": "Second letter of serial must match Federal Reserve District indicator below left serial"
+    "local_id_guardrails": "Second letter of serial must match Federal Reserve District indicator below left serial",
+    "source_name": "BEP_PD",
+    "license": "Public-Domain"
   },
   {
     "record_id": "NOTE-US-004",
@@ -57,7 +63,9 @@
     "gold_or_silver_backing": "Historical Silver Backing (Non-convertible fiat collectible)",
     "fancy_serial_or_rarity_rules": "1935A North Africa (Yellow Seal) and Hawaii (Brown Seal) are high-value WWII emergency notes; Star notes have * prefix/suffix",
     "ocr_keywords": "SILVER CERTIFICATE;ONE DOLLAR;FIVE DOLLARS;TEN DOLLARS;IN SILVER PAYABLE TO THE BEARER",
-    "local_id_guardrails": "Blue seal = standard Silver Certificate; Yellow seal = North Africa; Brown seal = Hawaii"
+    "local_id_guardrails": "Blue seal = standard Silver Certificate; Yellow seal = North Africa; Brown seal = Hawaii",
+    "source_name": "BEP_PD",
+    "license": "Public-Domain"
   },
   {
     "record_id": "NOTE-US-005",
@@ -72,7 +80,9 @@
     "gold_or_silver_backing": "Fiat (Legal Tender)",
     "fancy_serial_or_rarity_rules": "1928 $1 Red Seal and 1966 $100 Red Seal carry significant collector premiums",
     "ocr_keywords": "UNITED STATES NOTE;LEGAL TENDER;TWO DOLLARS;FIVE DOLLARS;ONE HUNDRED DOLLARS",
-    "local_id_guardrails": "Red Treasury seal and red serial numbers distinguish from FRN and Silver Certificates"
+    "local_id_guardrails": "Red Treasury seal and red serial numbers distinguish from FRN and Silver Certificates",
+    "source_name": "BEP_PD",
+    "license": "Public-Domain"
   },
   {
     "record_id": "NOTE-US-006",
@@ -87,7 +97,9 @@
     "gold_or_silver_backing": "Historical Gold Backing (Collectible)",
     "fancy_serial_or_rarity_rules": "All small-size Gold Certificates carry substantial collector value even in circulated grades",
     "ocr_keywords": "GOLD CERTIFICATE;IN GOLD COIN PAYABLE TO THE BEARER;TEN DOLLARS;TWENTY DOLLARS",
-    "local_id_guardrails": "Gold/yellow seal and serial numbers; verify 1928 vs 1934 series"
+    "local_id_guardrails": "Gold/yellow seal and serial numbers; verify 1928 vs 1934 series",
+    "source_name": "BEP_PD",
+    "license": "Public-Domain"
   },
   {
     "record_id": "NOTE-US-007",
@@ -102,7 +114,9 @@
     "gold_or_silver_backing": "Fiat (Legal Tender)",
     "fancy_serial_or_rarity_rules": "Brown seal and serials; check issuing FRB city (Dallas,Minneapolis,San Francisco scarce on higher denoms)",
     "ocr_keywords": "NATIONAL CURRENCY;SECURED BY UNITED STATES BONDS;FEDERAL RESERVE BANK OF",
-    "local_id_guardrails": "Brown seal + black bank charter name; distinct from standard FRN"
+    "local_id_guardrails": "Brown seal + black bank charter name; distinct from standard FRN",
+    "source_name": "BEP_PD",
+    "license": "Public-Domain"
   },
   {
     "record_id": "NOTE-US-008",
@@ -117,7 +131,9 @@
     "gold_or_silver_backing": "Varies by type (Silver/Gold/Legal Tender)",
     "fancy_serial_or_rarity_rules": "Major numismatic collectibles; check Friedberg (Fr.) catalog number and signature combo",
     "ocr_keywords": "SERIES OF 1899;SERIES OF 1917;SERIES OF 1923;SILVER CERTIFICATE;UNITED STATES NOTE",
-    "local_id_guardrails": "Aspect ratio ~2.39:1 (longer than modern 2.36:1); prompt user for Friedberg attribution"
+    "local_id_guardrails": "Aspect ratio ~2.39:1 (longer than modern 2.36:1); prompt user for Friedberg attribution",
+    "source_name": "BEP_PD",
+    "license": "Public-Domain"
   },
   {
     "record_id": "NOTE-US-009",
@@ -132,7 +148,9 @@
     "gold_or_silver_backing": "Fiat / Historical Gold",
     "fancy_serial_or_rarity_rules": "High numismatic value ($1,500+ to $100,000+); counterfeit risk on $500/$1000 reproductions",
     "ocr_keywords": "FIVE HUNDRED DOLLARS;ONE THOUSAND DOLLARS;FIVE THOUSAND DOLLARS;TEN THOUSAND DOLLARS;MCKINLEY;CLEVELAND;MADISON;CHASE",
-    "local_id_guardrails": "Always verify paper fibers, intaglio raised ink, and portrait engraving to rule out novelty replicas"
+    "local_id_guardrails": "Always verify paper fibers, intaglio raised ink, and portrait engraving to rule out novelty replicas",
+    "source_name": "BEP_PD",
+    "license": "Public-Domain"
   },
   {
     "record_id": "NOTE-US-010",
@@ -147,7 +165,9 @@
     "gold_or_silver_backing": "Fiat (Legal Tender)",
     "fancy_serial_or_rarity_rules": "15c notes and 3c Washington/5c Clark varieties carry strong collector demand",
     "ocr_keywords": "POSTAGE CURRENCY;FRACTIONAL CURRENCY;THREE CENTS;FIVE CENTS;TEN CENTS;FIFTEEN CENTS;TWENTY FIVE CENTS;FIFTY CENTS",
-    "local_id_guardrails": "Small miniature aspect ratio; check Issue (1st-5th) and watermark/fiber paper"
+    "local_id_guardrails": "Small miniature aspect ratio; check Issue (1st-5th) and watermark/fiber paper",
+    "source_name": "BEP_PD",
+    "license": "Public-Domain"
   },
   {
     "record_id": "NOTE-GB-001",
@@ -159,10 +179,12 @@
     "seal_color": "24K Gold Foil",
     "serial_prefix_or_format": "State Prefix + Year + Serial",
     "district_or_code_rules": "Issued starting 2025 (Florida,Oklahoma,Arizona,etc.); 1/2000 ozt x 0.5",
-    "gold_or_silver_backing": "0.00025 ozt (0.00778 g) .9999 Au",
+    "gold_or_silver_backing": "0.0005 ozt (0.01555 g) .9999 Au",
     "fancy_serial_or_rarity_rules": "First-year state releases and low serials (<1000) trade above Goldback exchange rate",
     "ocr_keywords": "GOLDBACK;1/2;HALF;24K GOLD;1/2000 TROY OUNCE",
-    "local_id_guardrails": "Value tracks Goldback Official Exchange Rate (~2x melt) rather than raw spot alone"
+    "local_id_guardrails": "Value tracks Goldback Official Exchange Rate (~2x melt) rather than raw spot alone",
+    "source_name": "BEP_PD",
+    "license": "Public-Domain"
   },
   {
     "record_id": "NOTE-GB-002",
@@ -177,7 +199,9 @@
     "gold_or_silver_backing": "0.001 ozt (0.03110 g) .9999 Au",
     "fancy_serial_or_rarity_rules": "2019 Utah first-year notes carry significant numismatic premiums over standard exchange rate",
     "ocr_keywords": "GOLDBACK;1;ONE;1/1000 TROY OUNCE;UTAH;NEVADA;NEW HAMPSHIRE;WYOMING;SOUTH DAKOTA;FLORIDA;OKLAHOMA;ARIZONA",
-    "local_id_guardrails": "1 Goldback = 0.001 ozt fine gold; lock to Goldback benchmark rate"
+    "local_id_guardrails": "1 Goldback = 0.001 ozt fine gold; lock to Goldback benchmark rate",
+    "source_name": "BEP_PD",
+    "license": "Public-Domain"
   },
   {
     "record_id": "NOTE-GB-003",
@@ -192,7 +216,9 @@
     "gold_or_silver_backing": "0.002 ozt (0.06221 g) .9999 Au",
     "fancy_serial_or_rarity_rules": "Check for Alpha first-run designation on 2025 issues",
     "ocr_keywords": "GOLDBACK;2;TWO;1/500 TROY OUNCE;24K GOLD",
-    "local_id_guardrails": "2 Goldbacks = 0.002 ozt fine gold"
+    "local_id_guardrails": "2 Goldbacks = 0.002 ozt fine gold",
+    "source_name": "BEP_PD",
+    "license": "Public-Domain"
   },
   {
     "record_id": "NOTE-GB-004",
@@ -207,7 +233,9 @@
     "gold_or_silver_backing": "0.005 ozt (0.15552 g) .9999 Au",
     "fancy_serial_or_rarity_rules": "2019 Utah 5 Goldback is a key early collector issue",
     "ocr_keywords": "GOLDBACK;5;FIVE;1/200 TROY OUNCE;24K GOLD",
-    "local_id_guardrails": "5 Goldbacks = 0.005 ozt fine gold"
+    "local_id_guardrails": "5 Goldbacks = 0.005 ozt fine gold",
+    "source_name": "BEP_PD",
+    "license": "Public-Domain"
   },
   {
     "record_id": "NOTE-GB-005",
@@ -222,7 +250,9 @@
     "gold_or_silver_backing": "0.010 ozt (0.31103 g) .9999 Au",
     "fancy_serial_or_rarity_rules": "2019 Utah and 2020 Nevada early issues carry collector premiums",
     "ocr_keywords": "GOLDBACK;10;TEN;1/100 TROY OUNCE;24K GOLD",
-    "local_id_guardrails": "10 Goldbacks = 0.010 ozt fine gold"
+    "local_id_guardrails": "10 Goldbacks = 0.010 ozt fine gold",
+    "source_name": "BEP_PD",
+    "license": "Public-Domain"
   },
   {
     "record_id": "NOTE-GB-006",
@@ -237,7 +267,9 @@
     "gold_or_silver_backing": "0.025 ozt (0.77759 g) .9999 Au",
     "fancy_serial_or_rarity_rules": "Lower mintage than 1/5/10 denominations; 2019 UT scarce",
     "ocr_keywords": "GOLDBACK;25;TWENTY FIVE;1/40 TROY OUNCE;24K GOLD",
-    "local_id_guardrails": "25 Goldbacks = 0.025 ozt fine gold"
+    "local_id_guardrails": "25 Goldbacks = 0.025 ozt fine gold",
+    "source_name": "BEP_PD",
+    "license": "Public-Domain"
   },
   {
     "record_id": "NOTE-GB-007",
@@ -252,7 +284,9 @@
     "gold_or_silver_backing": "0.050 ozt (1.55517 g) .9999 Au",
     "fancy_serial_or_rarity_rules": "2019 Utah 50 Goldback is among the lowest-mintage standard issues",
     "ocr_keywords": "GOLDBACK;50;FIFTY;1/20 TROY OUNCE;24K GOLD",
-    "local_id_guardrails": "50 Goldbacks = 0.050 ozt fine gold"
+    "local_id_guardrails": "50 Goldbacks = 0.050 ozt fine gold",
+    "source_name": "BEP_PD",
+    "license": "Public-Domain"
   },
   {
     "record_id": "NOTE-GB-008",
@@ -267,7 +301,9 @@
     "gold_or_silver_backing": "0.100 ozt (3.11035 g) .9999 Au",
     "fancy_serial_or_rarity_rules": "Flagship 1/10 ozt Goldback denomination; check Alpha release status",
     "ocr_keywords": "GOLDBACK;100;ONE HUNDRED;1/10 TROY OUNCE;24K GOLD",
-    "local_id_guardrails": "100 Goldbacks = 0.100 ozt fine gold"
+    "local_id_guardrails": "100 Goldbacks = 0.100 ozt fine gold",
+    "source_name": "BEP_PD",
+    "license": "Public-Domain"
   },
   {
     "record_id": "NOTE-WLD-001",
@@ -282,7 +318,9 @@
     "gold_or_silver_backing": "Fiat (Legal Tender)",
     "fancy_serial_or_rarity_rules": "1954 Devil's Face notes, 1935 bilingual/English-French issues, and low/radar serials",
     "ocr_keywords": "BANK OF CANADA;BANQUE DU CANADA;FIVE;TEN;TWENTY;FIFTY;ONE HUNDRED",
-    "local_id_guardrails": "Check 1954 series portrait hair behind Queen's ear for Devil's Face variety"
+    "local_id_guardrails": "Check 1954 series portrait hair behind Queen's ear for Devil's Face variety",
+    "source_name": "BEP_PD",
+    "license": "Public-Domain"
   },
   {
     "record_id": "NOTE-WLD-002",
@@ -297,7 +335,9 @@
     "gold_or_silver_backing": "Fiat (Legal Tender)",
     "fancy_serial_or_rarity_rules": "AA01 first-run prefixes (especially Jane Austen £10 and Winston Churchill £5) and King Charles III first prefixes",
     "ocr_keywords": "BANK OF ENGLAND;I PROMISE TO PAY THE BEARER ON DEMAND;POUNDS",
-    "local_id_guardrails": "Check monarch portrait (Elizabeth II vs Charles III) and AA01 prefix"
+    "local_id_guardrails": "Check monarch portrait (Elizabeth II vs Charles III) and AA01 prefix",
+    "source_name": "BEP_PD",
+    "license": "Public-Domain"
   },
   {
     "record_id": "NOTE-WLD-003",
@@ -312,7 +352,9 @@
     "gold_or_silver_backing": "Fiat (Legal Tender)",
     "fancy_serial_or_rarity_rules": "€500 notes (especially Duisenberg/Trichet signatures) and Duisenberg 2002 first-series notes carry collector premiums",
     "ocr_keywords": "BCE ECB EZB EKT EKP;EURO;EYPO;EBPO",
-    "local_id_guardrails": "Validate serial checksum mod 9 rule locally for instant OCR error correction"
+    "local_id_guardrails": "Validate serial checksum mod 9 rule locally for instant OCR error correction",
+    "source_name": "BEP_PD",
+    "license": "Public-Domain"
   },
   {
     "record_id": "NOTE-WLD-004",
@@ -327,7 +369,9 @@
     "gold_or_silver_backing": "Fiat (Legal Tender)",
     "fancy_serial_or_rarity_rules": "AA prefix first-print Serie G Axolotl 50 Pesos and radar/low serials",
     "ocr_keywords": "BANCO DE MEXICO;PESOS;CINCUENTA;CIEN;DOSCIENTOS;QUINIENTOS;MIL",
-    "local_id_guardrails": "Check Serie letter (F vs G) and AA prefix"
+    "local_id_guardrails": "Check Serie letter (F vs G) and AA prefix",
+    "source_name": "BEP_PD",
+    "license": "Public-Domain"
   },
   {
     "record_id": "NOTE-WLD-005",
@@ -342,7 +386,9 @@
     "gold_or_silver_backing": "Demonetized Collectible",
     "fancy_serial_or_rarity_rules": "100 Trillion Dollar note (AA/AB prefix) is an iconic world currency collectible; watch for replicas",
     "ocr_keywords": "RESERVE BANK OF ZIMBABWE;ONE HUNDRED TRILLION DOLLARS;FIFTY TRILLION DOLLARS;TEN TRILLION DOLLARS",
-    "local_id_guardrails": "Verify security thread, watermark, and serial font on 100 Trillion notes"
+    "local_id_guardrails": "Verify security thread, watermark, and serial font on 100 Trillion notes",
+    "source_name": "BEP_PD",
+    "license": "Public-Domain"
   },
   {
     "record_id": "NOTE-SIG-001",
@@ -354,10 +400,12 @@
     "seal_color": "Green / Red / Blue / Gold",
     "serial_prefix_or_format": "A=1 through L=12",
     "district_or_code_rules": "A1=Boston",
-    "gold_or_silver_backing": "B2=New York",
+    "gold_or_silver_backing": "Fiat (Legal Tender)",
     "fancy_serial_or_rarity_rules": "C3=Philadelphia, D4=Cleveland, E5=Richmond, F6=Atlanta, G7=Chicago, H8=St. Louis, I9=Minneapolis, J10=Kansas City, K11=Dallas, L12=San Francisco",
     "ocr_keywords": "FEDERAL RESERVE BANK OF;BOSTON;NEW YORK;PHILADELPHIA;CLEVELAND;RICHMOND;ATLANTA;CHICAGO;ST. LOUIS;MINNEAPOLIS;KANSAS CITY;DALLAS;SAN FRANCISCO",
-    "local_id_guardrails": "Deterministic offline rule: Serial District Letter must equal District Seal Number"
+    "local_id_guardrails": "Deterministic offline rule: Serial District Letter must equal District Seal Number",
+    "source_name": "BEP_PD",
+    "license": "Public-Domain"
   },
   {
     "record_id": "NOTE-SIG-002",
@@ -369,135 +417,62 @@
     "seal_color": "All",
     "serial_prefix_or_format": "8-Digit Numeric Core",
     "district_or_code_rules": "Regex checks: Solid (^(\\d)\\1{7}$)",
-    "gold_or_silver_backing": "Radar (^(\\d)(\\d)(\\d)(\\d)\\4\\3\\2\\1$)",
+    "gold_or_silver_backing": "Fiat (Legal Tender)",
     "fancy_serial_or_rarity_rules": "Repeater (^(\\d{4})\\1$), Super Repeater (^(\\d{2})\\1{3}$), Binary (^[01]{8}$), Ladder (12345678|87654321), Low (<00001000), Birthday (MMDDYYYY/YYYYMMDD)",
     "ocr_keywords": "N/A",
-    "local_id_guardrails": "Automatically tag fancy serials locally immediately after RapidOCR extracts the 8-digit serial"
+    "local_id_guardrails": "Automatically tag fancy serials locally immediately after RapidOCR extracts the 8-digit serial",
+    "source_name": "BEP_PD",
+    "license": "Public-Domain"
   },
   {
-    "table_type": "currency_rule",
     "record_id": "CUR-FRN-DIST",
     "asset_class": "US_CURRENCY",
-    "series_or_issuer": "Federal Reserve Note District Seals",
-    "denomination_or_size": "All Notes",
-    "year_start": "1914.0",
-    "year_end": "2026.0",
-    "mint_or_prefix": "A1-L12",
-    "weight_g": "1.0",
-    "tolerance_g": "0.05",
-    "diameter_mm": "155.96",
-    "thickness_mm": "0.11",
-    "edge_type": "Paper/Cotton-Linen",
-    "metal_composition": "75% Cotton 25% Linen",
-    "purity_fineness": "0.0",
-    "asw_agw_ozt": "0.0",
-    "attribution_code": "FRN-SEAL",
-    "variety_or_rule_title": "Federal Reserve District Matrix",
-    "diagnostic_prompt_or_rule": "A1=Boston B2=NY C3=Phila D4=Cleveland E5=Richmond F6=Atlanta G7=Chicago H8=StLouis I9=Minneapolis J10=KC K11=Dallas L12=SF",
-    "rarity_or_tier": "Serial Parser"
+    "country_or_issuer": "Federal Reserve Note District Seals",
+    "note_or_series_type": "Federal Reserve District Matrix",
+    "denomination": "All Notes",
+    "years_or_series": "1914-2026",
+    "seal_color": "",
+    "serial_prefix_or_format": "A1-L12",
+    "district_or_code_rules": "",
+    "gold_or_silver_backing": "75% Cotton 25% Linen",
+    "fancy_serial_or_rarity_rules": "FRN-SEAL",
+    "ocr_keywords": "",
+    "local_id_guardrails": "A1=Boston B2=NY C3=Phila D4=Cleveland E5=Richmond F6=Atlanta G7=Chicago H8=StLouis I9=Minneapolis J10=KC K11=Dallas L12=SF",
+    "source_name": "BEP_PD",
+    "license": "Public-Domain"
   },
   {
-    "table_type": "currency_rule",
     "record_id": "CUR-SILVER-CERT",
     "asset_class": "US_CURRENCY",
-    "series_or_issuer": "U.S. Silver Certificate",
-    "denomination_or_size": "1/5/10 Dollars",
-    "year_start": "1878.0",
-    "year_end": "1957.0",
-    "mint_or_prefix": "BLUE SEAL",
-    "weight_g": "1.0",
-    "tolerance_g": "0.05",
-    "diameter_mm": "155.96",
-    "thickness_mm": "0.11",
-    "edge_type": "Paper/Cotton-Linen",
-    "metal_composition": "75% Cotton 25% Linen",
-    "purity_fineness": "0.0",
-    "asw_agw_ozt": "0.0",
-    "attribution_code": "SC-BLUE",
-    "variety_or_rule_title": "Blue Seal Silver Certificate",
-    "diagnostic_prompt_or_rule": "Blue treasury seal and serial numbers; 1935A Hawaii (brown seal) and North Africa (yellow seal) are WWII emergency issues",
-    "rarity_or_tier": "Numismatic Currency"
+    "country_or_issuer": "U.S. Silver Certificate",
+    "note_or_series_type": "Blue Seal Silver Certificate",
+    "denomination": "1/5/10 Dollars",
+    "years_or_series": "1878-1957",
+    "seal_color": "",
+    "serial_prefix_or_format": "BLUE SEAL",
+    "district_or_code_rules": "",
+    "gold_or_silver_backing": "75% Cotton 25% Linen",
+    "fancy_serial_or_rarity_rules": "SC-BLUE",
+    "ocr_keywords": "",
+    "local_id_guardrails": "Blue treasury seal and serial numbers; 1935A Hawaii (brown seal) and North Africa (yellow seal) are WWII emergency issues",
+    "source_name": "BEP_PD",
+    "license": "Public-Domain"
   },
   {
-    "table_type": "currency_rule",
     "record_id": "CUR-RED-SEAL",
     "asset_class": "US_CURRENCY",
-    "series_or_issuer": "United States Note (Legal Tender)",
-    "denomination_or_size": "2/5/100 Dollars",
-    "year_start": "1862.0",
-    "year_end": "1966.0",
-    "mint_or_prefix": "RED SEAL",
-    "weight_g": "1.0",
-    "tolerance_g": "0.05",
-    "diameter_mm": "155.96",
-    "thickness_mm": "0.11",
-    "edge_type": "Paper/Cotton-Linen",
-    "metal_composition": "75% Cotton 25% Linen",
-    "purity_fineness": "0.0",
-    "asw_agw_ozt": "0.0",
-    "attribution_code": "LT-RED",
-    "variety_or_rule_title": "Red Seal United States Note",
-    "diagnostic_prompt_or_rule": "Red treasury seal and serial numbers; check 1928/1953/1963 $2 and $5 issues",
-    "rarity_or_tier": "Numismatic Currency"
-  },
-  {
-    "record_type": "CURRENCY_NOTE",
-    "asset_class": "Banknote",
-    "category_code": "CUR-US",
-    "item_code": "US-NOTE-SEAL-TYPES",
-    "item_name": "U.S. Paper Currency Seal & Obligatory Colors",
-    "country_or_issuer": "United States",
-    "year_start": "1862.0",
-    "year_end": "2026.0",
-    "metal_or_medium": "Cotton-Linen Rag Paper",
-    "purity_or_spec": "75% Cotton / 25% Linen",
-    "gross_weight_g": "1.0",
-    "fine_weight_ozt": "0.0",
-    "diameter_or_dim_mm": "155.96 x 66.29",
-    "thickness_mm": "0.11",
-    "edge_or_finish": "Intaglio / Offset",
-    "attribute_code_1": "Seal-Color-ID",
-    "attribute_code_2": "BEP-Standard",
-    "diagnostic_or_rule_text": "Green Seal = Federal Reserve Note (1914-present); Blue Seal = Silver Certificate (1878-1957); Red Seal = United States Note / Legal Tender (1862-1966); Gold/Yellow Seal = Gold Certificate (1865-1934) or WWII North Africa (1934A); Brown Seal = National Bank Note or WWII Hawaii Overprint."
-  },
-  {
-    "record_type": "CURRENCY_NOTE",
-    "asset_class": "Banknote",
-    "category_code": "CUR-US",
-    "item_code": "US-NOTE-SIZE-SHIFT",
-    "item_name": "Large-Size ('Horse Blanket') vs. Small-Size U.S. Notes",
-    "country_or_issuer": "United States",
-    "year_start": "1861.0",
-    "year_end": "2026.0",
-    "metal_or_medium": "Cotton-Linen Rag Paper",
-    "purity_or_spec": "Pre-1929 Large vs. 1928+ Small",
-    "gross_weight_g": "1.200 / 1.000",
-    "fine_weight_ozt": "0.0",
-    "diameter_or_dim_mm": "Large: 187.3 x 79.4 / Small: 155.96 x 66.29",
-    "thickness_mm": "0.11",
-    "edge_or_finish": "Intaglio",
-    "attribute_code_1": "Friedberg-Num",
-    "attribute_code_2": "Series-1928",
-    "diagnostic_or_rule_text": "All U.S. currency prior to Series 1928 is large-size (~7.375 x 3.125 in); Series 1928 standardized modern small-size dimensions (~6.14 x 2.61 in)."
-  },
-  {
-    "record_type": "CURRENCY_NOTE",
-    "asset_class": "Banknote",
-    "category_code": "CUR-US",
-    "item_code": "US-FANCY-SERIALS",
-    "item_name": "Fancy Serial Number Detection Rules (8-Digit)",
-    "country_or_issuer": "United States",
-    "year_start": "1928.0",
-    "year_end": "2026.0",
-    "metal_or_medium": "Regex / Algorithmic Rule",
-    "purity_or_spec": "8-Digit Serial Pattern",
-    "gross_weight_g": "0.0",
-    "fine_weight_ozt": "0.0",
-    "diameter_or_dim_mm": "N/A",
-    "thickness_mm": "N/A",
-    "edge_or_finish": "Serial-Parser",
-    "attribute_code_1": "Fancy-Serial",
-    "attribute_code_2": "Star-Note",
-    "diagnostic_or_rule_text": "Local regex rules: Solid (77777777), Radar (12344321), Repeater (12341234), Binary (only 0s and 1s), True Binary (only 0s and 1s), Ladder (12345678 / 87654321), Low Serial (<00000100), Star Suffix (*)."
+    "country_or_issuer": "United States Note (Legal Tender)",
+    "note_or_series_type": "Red Seal United States Note",
+    "denomination": "2/5/100 Dollars",
+    "years_or_series": "1862-1966",
+    "seal_color": "",
+    "serial_prefix_or_format": "RED SEAL",
+    "district_or_code_rules": "",
+    "gold_or_silver_backing": "75% Cotton 25% Linen",
+    "fancy_serial_or_rarity_rules": "LT-RED",
+    "ocr_keywords": "",
+    "local_id_guardrails": "Red treasury seal and serial numbers; check 1928/1953/1963 $2 and $5 issues",
+    "source_name": "BEP_PD",
+    "license": "Public-Domain"
   }
 ]

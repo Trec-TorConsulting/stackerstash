@@ -8,12 +8,14 @@
     "purity": "0.9999",
     "labeled_weight": "1/8",
     "unit_type": "grain",
-    "exact_troy_oz": "2.60417E-4",
+    "exact_troy_oz": "0.000260417",
     "exact_grams": "0.00809986",
     "card_format": "CR80_Assay_Card",
     "card_dimensions_mm": "85.6x54.0",
     "ocr_keywords": "1/8 GRAIN;0.125 GRAIN;999.9 FINE GOLD;BENCHMARK",
-    "security_and_verification_notes": "1 troy oz = 480 grains; do not confuse grain (gr) with gram (g)"
+    "security_and_verification_notes": "1 troy oz = 480 grains; do not confuse grain (gr) with gram (g)",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "category": "Fractional_Grain_Cards",
@@ -24,12 +26,14 @@
     "purity": "0.9999",
     "labeled_weight": "1/4",
     "unit_type": "grain",
-    "exact_troy_oz": "5.20833E-4",
+    "exact_troy_oz": "0.000520833",
     "exact_grams": "0.01619973",
     "card_format": "CR80_Assay_Card",
     "card_dimensions_mm": "85.6x54.0",
     "ocr_keywords": "1/4 GRAIN;0.25 GRAIN;999.9 FINE GOLD",
-    "security_and_verification_notes": "1/4 grain = 1/1920 ozt"
+    "security_and_verification_notes": "1/4 grain = 1/1920 ozt",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "category": "Fractional_Grain_Cards",
@@ -45,7 +49,9 @@
     "card_format": "CR80_Assay_Card",
     "card_dimensions_mm": "85.6x54.0",
     "ocr_keywords": "1/2 GRAIN;0.5 GRAIN;999.9 FINE GOLD",
-    "security_and_verification_notes": "1/2 grain = 1/960 ozt"
+    "security_and_verification_notes": "1/2 grain = 1/960 ozt",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "category": "Fractional_Grain_Cards",
@@ -61,7 +67,9 @@
     "card_format": "CR80_Assay_Card",
     "card_dimensions_mm": "85.6x54.0",
     "ocr_keywords": "1 GRAIN;ONE GRAIN;999.9 FINE GOLD",
-    "security_and_verification_notes": "1 grain = 1/480 ozt (~0.0648g)"
+    "security_and_verification_notes": "1 grain = 1/480 ozt (~0.0648g)",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "category": "Fractional_Grain_Cards",
@@ -77,7 +85,9 @@
     "card_format": "CR80_Assay_Card",
     "card_dimensions_mm": "85.6x54.0",
     "ocr_keywords": "1 GRAIN;ONE GRAIN;999 FINE SILVER",
-    "security_and_verification_notes": "1 grain silver ingot sealed in laminated card"
+    "security_and_verification_notes": "1 grain silver ingot sealed in laminated card",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "category": "Fractional_Grain_Cards",
@@ -93,7 +103,9 @@
     "card_format": "CR80_Assay_Card",
     "card_dimensions_mm": "85.6x54.0",
     "ocr_keywords": "1 GRAIN;GRAINMINT;999.5 PLATINUM",
-    "security_and_verification_notes": "Available in 1/4 1/2 and 1 grain raw bullion cards"
+    "security_and_verification_notes": "Available in 1/4 1/2 and 1 grain raw bullion cards",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "category": "Fractional_Grain_Cards",
@@ -109,7 +121,9 @@
     "card_format": "CR80_Assay_Card",
     "card_dimensions_mm": "85.6x54.0",
     "ocr_keywords": "1 GRAIN;999 FINE COPPER",
-    "security_and_verification_notes": "Novelty fractional copper grain card"
+    "security_and_verification_notes": "Novelty fractional copper grain card",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "category": "Fractional_Grain_Cards",
@@ -118,14 +132,16 @@
     "product_line": "Fractional_Bar_Trio_Card",
     "metal": "Multi_Au_Ag_Pt",
     "purity": "0.999",
-    "labeled_weight": "1+1+1",
+    "labeled_weight": "3",
     "unit_type": "grain",
     "exact_troy_oz": "0.00625",
     "exact_grams": "0.19439673",
     "card_format": "Three_Slot_Assay_Card",
     "card_dimensions_mm": "85.6x54.0",
     "ocr_keywords": "1 GRAIN;GOLD;SILVER;PLATINUM;TRIO",
-    "security_and_verification_notes": "Contains 3 distinct 1-grain ingots (Au + Ag + Pt); split melt math by metal"
+    "security_and_verification_notes": "1+1+1 grains: contains 3 distinct 1-grain ingots (Au + Ag + Pt); split melt math by metal",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "category": "Micro_Troy_Oz_Cards",
@@ -141,7 +157,9 @@
     "card_format": "CR80_Assay_Card",
     "card_dimensions_mm": "85.6x54.0",
     "ocr_keywords": "1/1000 OZ;0.001 OZ;999.9 GOLD",
-    "security_and_verification_notes": "1/1000 ozt = 0.48 grains = 0.0311g"
+    "security_and_verification_notes": "1/1000 ozt = 0.48 grains = 0.0311g",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "category": "Micro_Troy_Oz_Cards",
@@ -157,7 +175,9 @@
     "card_format": "COA_Assay_Card",
     "card_dimensions_mm": "85.6x54.0",
     "ocr_keywords": "1/1000 OZ;999.5 PLATINUM;COA",
-    "security_and_verification_notes": "Collectible theme series (Kookaburra Medusa Dragon etc.)"
+    "security_and_verification_notes": "Collectible theme series (Kookaburra Medusa Dragon etc.)",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "category": "Micro_Troy_Oz_Cards",
@@ -173,7 +193,9 @@
     "card_format": "COA_Assay_Card",
     "card_dimensions_mm": "85.6x54.0",
     "ocr_keywords": "1/500 OZ;0.002 OZ;999.9 GOLD",
-    "security_and_verification_notes": "1/500 ozt = 0.96 grains = 0.0622g"
+    "security_and_verification_notes": "1/500 ozt = 0.96 grains = 0.0622g",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "category": "Micro_Troy_Oz_Cards",
@@ -189,7 +211,9 @@
     "card_format": "COA_Assay_Card",
     "card_dimensions_mm": "85.6x54.0",
     "ocr_keywords": "1/500 OZ;999.5 PLATINUM",
-    "security_and_verification_notes": "1/500 ozt fractional platinum card"
+    "security_and_verification_notes": "1/500 ozt fractional platinum card",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "category": "Micro_Troy_Oz_Cards",
@@ -205,7 +229,9 @@
     "card_format": "CR80_Assay_Card",
     "card_dimensions_mm": "85.6x54.0",
     "ocr_keywords": "1/200 OZ;0.005 OZ;999.9 GOLD",
-    "security_and_verification_notes": "1/200 ozt = 2.4 grains = 0.1555g"
+    "security_and_verification_notes": "1/200 ozt = 2.4 grains = 0.1555g",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "category": "Micro_Troy_Oz_Cards",
@@ -221,7 +247,9 @@
     "card_format": "CR80_Wallet_Card",
     "card_dimensions_mm": "85.6x54.0",
     "ocr_keywords": "GOLDARI;1/100 OZ;999 FINE GOLD",
-    "security_and_verification_notes": "Physical gold ring embedded in serialized wallet card with optical verification"
+    "security_and_verification_notes": "Physical gold ring embedded in serialized wallet card with optical verification",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "category": "Micro_Troy_Oz_Cards",
@@ -237,7 +265,9 @@
     "card_format": "CR80_Assay_Card",
     "card_dimensions_mm": "85.6x54.0",
     "ocr_keywords": "SCOTTSDALE MINT;1/100 OZ;9999 GOLD",
-    "security_and_verification_notes": "1/100 ozt = 0.311g"
+    "security_and_verification_notes": "1/100 ozt = 0.311g",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "category": "Micro_Troy_Oz_Cards",
@@ -253,7 +283,9 @@
     "card_format": "CR80_Assay_Card",
     "card_dimensions_mm": "85.6x54.0",
     "ocr_keywords": "1/10 OZ;0.10 OZ;FINE GOLD 999.9",
-    "security_and_verification_notes": "Standard 1/10 ozt bar in tamper-evident assay card"
+    "security_and_verification_notes": "Standard 1/10 ozt bar in tamper-evident assay card",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "category": "Micro_Troy_Oz_Cards",
@@ -269,7 +301,9 @@
     "card_format": "Blister_/_Assay_Card",
     "card_dimensions_mm": "85.6x54.0",
     "ocr_keywords": "1/10 OZ;0.10 OZ;999 FINE SILVER",
-    "security_and_verification_notes": "1/10 ozt fractional silver bar or round in card"
+    "security_and_verification_notes": "1/10 ozt fractional silver bar or round in card",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "category": "Sub_Gram_Cards",
@@ -285,7 +319,9 @@
     "card_format": "Mini_Holder_Card",
     "card_dimensions_mm": "50.0x50.0",
     "ocr_keywords": "1/15 GRAM;24K;999.9 GOLD;BENCHMARK",
-    "security_and_verification_notes": "6mm x 12mm mini gold ingot in black label holder"
+    "security_and_verification_notes": "6mm x 12mm mini gold ingot in black label holder",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "category": "Sub_Gram_Cards",
@@ -301,7 +337,9 @@
     "card_format": "Mini_Holder_Card",
     "card_dimensions_mm": "50.0x50.0",
     "ocr_keywords": "1/10 GRAM;0.1G;24K;999.9 GOLD",
-    "security_and_verification_notes": "0.10g = 0.003215 ozt"
+    "security_and_verification_notes": "0.10g = 0.003215 ozt",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "category": "Sub_Gram_Cards",
@@ -317,7 +355,9 @@
     "card_format": "Mini_Holder_Card",
     "card_dimensions_mm": "50.0x50.0",
     "ocr_keywords": "1/8 GRAM;0.125G;24K;999.9 GOLD",
-    "security_and_verification_notes": "0.125g = 0.004019 ozt"
+    "security_and_verification_notes": "0.125g = 0.004019 ozt",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "category": "Sub_Gram_Cards",
@@ -333,7 +373,9 @@
     "card_format": "Mini_Holder_Card",
     "card_dimensions_mm": "50.0x50.0",
     "ocr_keywords": "1/5 GRAM;0.2G;24K;999.9 GOLD",
-    "security_and_verification_notes": "0.20g = 0.006430 ozt"
+    "security_and_verification_notes": "0.20g = 0.006430 ozt",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "category": "Sub_Gram_Cards",
@@ -349,7 +391,9 @@
     "card_format": "CR80_Assay_Card",
     "card_dimensions_mm": "85.6x54.0",
     "ocr_keywords": "0.25 G;1/4 GRAM;999.9 FINE GOLD",
-    "security_and_verification_notes": "0.25g = 0.008038 ozt"
+    "security_and_verification_notes": "0.25g = 0.008038 ozt",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "category": "Sub_Gram_Cards",
@@ -365,7 +409,9 @@
     "card_format": "CR80_Assay_Card",
     "card_dimensions_mm": "85.6x54.0",
     "ocr_keywords": "0.5 G;0.50 GRAM;999.9 FINE GOLD",
-    "security_and_verification_notes": "0.50g = 0.016075 ozt"
+    "security_and_verification_notes": "0.50g = 0.016075 ozt",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "category": "Sub_Gram_Cards",
@@ -381,7 +427,9 @@
     "card_format": "CR80_Assay_Card",
     "card_dimensions_mm": "85.6x54.0",
     "ocr_keywords": "1 G;1 GRAM;999.9 FINE GOLD",
-    "security_and_verification_notes": "1g = 0.032151 ozt"
+    "security_and_verification_notes": "1g = 0.032151 ozt",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "category": "Wallet_Bullion_Cards",
@@ -397,7 +445,9 @@
     "card_format": "Credit_Card_Bullion_Bar",
     "card_dimensions_mm": "85.4x54.0x0.75",
     "ocr_keywords": "PYROMET;THE SILVER CARD;ONE TROY OUNCE;.999 FINE SILVER",
-    "security_and_verification_notes": "Credit-card-sized solid 1 ozt .999 silver sheet shipped with COA sleeve"
+    "security_and_verification_notes": "Credit-card-sized solid 1 ozt .999 silver sheet shipped with COA sleeve",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "category": "Wallet_Bullion_Cards",
@@ -413,7 +463,9 @@
     "card_format": "Credit_Card_Bullion_Card",
     "card_dimensions_mm": "85.4x54.0",
     "ocr_keywords": "ACRE;PYROMET;1 GRAM;999.9 FINE GOLD",
-    "security_and_verification_notes": "Wallet-sized card housing 1g or 2.5g gold bar"
+    "security_and_verification_notes": "Wallet-sized card housing 1g or 2.5g gold bar",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "category": "Wallet_Bullion_Cards",
@@ -429,13 +481,15 @@
     "card_format": "Silicone_Grid_Wallet_Card",
     "card_dimensions_mm": "85.6x54.0",
     "ocr_keywords": "ELEMENT CARD;12 SLOT;1 GRAM",
-    "security_and_verification_notes": "Holds twelve 15mm x 10mm x 1mm 1g bars across Au Ag Pt Pd"
+    "security_and_verification_notes": "Holds twelve 15mm x 10mm x 1mm 1g bars across Au Ag Pt Pd",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "category": "Wallet_Bullion_Cards",
-    "item_id": "WALLET_SNAP_24X1G",
+    "item_id": "WALLET_SNAP_25X1G",
     "brand_or_issuer": "Valcambi_/_Geiger",
-    "product_line": "24_to_25_Slot_Multicard",
+    "product_line": "25_Slot_Multicard",
     "metal": "Gold_or_Silver",
     "purity": "0.999",
     "labeled_weight": "25x1",
@@ -445,7 +499,9 @@
     "card_format": "CR80_Snap_Grid_Card",
     "card_dimensions_mm": "85.6x54.0",
     "ocr_keywords": "MULTICARD;25 X 1G;VALCAMBI;GEIGER",
-    "security_and_verification_notes": "25 individual 1g bars in detachable credit-card grid"
+    "security_and_verification_notes": "25 individual 1g bars in detachable credit-card grid",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "category": "Trading_Card_Bullion",
@@ -461,7 +517,9 @@
     "card_format": "Standard_TCG_Card_2.5x3.5",
     "card_dimensions_mm": "63.5x88.9",
     "ocr_keywords": "1 GRAIN;999 FINE SILVER;TRASHMON",
-    "security_and_verification_notes": "Standard 2.5x3.5 in trading card format with embedded 1 grain ingot; frame with 3:4 Card reticle"
+    "security_and_verification_notes": "Standard 2.5x3.5 in trading card format with embedded 1 grain ingot; frame with 3:4 Card reticle",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "category": "Trading_Card_Bullion",
@@ -477,7 +535,9 @@
     "card_format": "Standard_TCG_Card_2.5x3.5",
     "card_dimensions_mm": "63.5x88.9",
     "ocr_keywords": "1 GRAIN;999 SILVER;LIMITED EDITION",
-    "security_and_verification_notes": "2.5x3.5 in collectible card encasing 1 grain bar; verify ingot window vs foil print"
+    "security_and_verification_notes": "2.5x3.5 in collectible card encasing 1 grain bar; verify ingot window vs foil print",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "category": "OCR_Conversion_Guardrails",
@@ -493,6 +553,8 @@
     "card_format": "Parser_Rule",
     "card_dimensions_mm": "0x0",
     "ocr_keywords": "GR;GRAIN;G;GRAM;OZT;OZ",
-    "security_and_verification_notes": "CRITICAL: 1 grain (gr) = 1/480 ozt (0.0648g) while 1 gram (g) = 1/31.1035 ozt (15.4324 grains) — never conflate gr with g"
+    "security_and_verification_notes": "CRITICAL: 1 grain (gr) = 1/480 ozt (0.0648g) while 1 gram (g) = 1/31.1035 ozt (15.4324 grains) — never conflate gr with g",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   }
 ]

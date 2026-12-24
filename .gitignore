@@ -47,3 +47,7 @@ mobile/ios/main.jsbundle
 
 # Inputs
 Inputs*
+
+# Compiled static corpus build artifacts (generated via `make compile-corpus`)
+build/corpus/
+backend/apps/catalog/fixtures/reference/compiled/*.sqlite*

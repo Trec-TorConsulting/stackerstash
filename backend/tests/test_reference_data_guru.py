@@ -36,12 +36,14 @@ def test_cert_patterns_and_providers_parity():
     # Invalid / empty
     assert build_cert_verification_url("UNKNOWN", "123") is None
     assert build_cert_verification_url("PCGS", "") is None
+    assert build_cert_verification_url("PCGS", "bad/cert?!") is None
 
 
 def test_parse_slab_barcode():
-    # Direct URLs
+    # Direct URLs across coin, banknote, and card graders
     p1 = parse_slab_barcode("https://www.pcgs.com/cert/12345678")
     assert p1 is not None and p1["grading_service"] == "PCGS" and p1["cert_number"] == "12345678"
+    assert p1["barcode_format"] == "URL"
 
     p2 = parse_slab_barcode("https://www.ngccoin.com/certlookup/1234567-001/")
     assert p2 is not None and p2["grading_service"] == "NGC" and p2["cert_number"] == "1234567-001"
@@ -49,21 +51,41 @@ def test_parse_slab_barcode():
     p3 = parse_slab_barcode("https://my.taggrading.com/card/A1B2C3D4")
     assert p3 is not None and p3["grading_service"] == "TAG" and p3["cert_number"] == "A1B2C3D4"
 
-    # Hyphenated NGC / PMG barcode
+    p_anacs = parse_slab_barcode("https://www.anacs.com/Verify/CertVerification.aspx?cert=123456")
+    assert p_anacs is not None and p_anacs["grading_service"] == "ANACS"
+
+    # Hyphenated NGC / PMG barcode requires context to disambiguate
     p4 = parse_slab_barcode("9876543-002")
-    assert p4 is not None and p4["grading_service"] == "NGC" and p4["cert_number"] == "9876543-002"
+    assert p4 is not None and p4["grading_service"] is None
+    assert p4["candidate_services"] == ["NGC", "PMG"]
+    assert p4["barcode_format"] == "HYPHENATED_NGC_PMG"
+    assert parse_slab_barcode("9876543-002", context_hint="PMG banknote")["grading_service"] == "PMG"
+    assert parse_slab_barcode("9876543-002", context_hint="NGC coin")["grading_service"] == "NGC"
+    assert parse_slab_barcode("9876543-002", context_hint="unknown")["grading_service"] is None
 
     # PCGS composite slash
     p5 = parse_slab_barcode("7226.64/12345678")
     assert p5 is not None and p5["grading_service"] == "PCGS" and p5["cert_number"] == "12345678"
+    assert p5["barcode_format"] == "PCGS_COMPOSITE"
 
     # TAG alphanumeric
     p6 = parse_slab_barcode("N1234567")
     assert p6 is not None and p6["grading_service"] == "TAG" and p6["cert_number"] == "N1234567"
 
-    # Standard numeric barcode (PSA default)
+    # 6-digit ANACS / ICG numeric
+    p6d = parse_slab_barcode("123456")
+    assert p6d is not None and p6d["grading_service"] is None
+    assert p6d["barcode_format"] == "NUMERIC_6"
+    assert p6d["candidate_services"] == ["ANACS", "ICG"]
+    assert parse_slab_barcode("123456", context_hint="ANACS soapbox")["grading_service"] == "ANACS"
+
+    # Plain 7-10 digit numeric barcode returns candidates instead of blindly defaulting to PSA
     p7 = parse_slab_barcode("87654321")
-    assert p7 is not None and p7["grading_service"] == "PSA" and p7["cert_number"] == "87654321"
+    assert p7 is not None and p7["grading_service"] is None
+    assert p7["barcode_format"] == "NUMERIC_AMBIGUOUS"
+    assert "PCGS" in p7["candidate_services"] and "PSA" in p7["candidate_services"]
+    assert parse_slab_barcode("87654321", context_hint="PSA 10")["grading_service"] == "PSA"
+    assert parse_slab_barcode("87654321", context_hint="unrecognized label")["grading_service"] is None
 
     assert parse_slab_barcode("") is None
     assert parse_slab_barcode("AB") is None

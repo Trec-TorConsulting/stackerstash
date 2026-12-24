@@ -355,24 +355,30 @@ def build_spot_checks(
                 )
             )
 
-    # 2. Compiled varieties_errors.json (Part 4 VAMs / FS / Master varieties)
+    # 2. Compiled varieties_errors.json (normalized varieties_and_errors from data/corpus/)
     for row in chunks.get("varieties_errors", []):
-        row_series = str(row.get("Series_Name") or row.get("series_or_issuer") or "")
-        row_year = row.get("Year") or row.get("year_start")
-        row_mint = row.get("Mint_Mark") or row.get("mint_or_prefix") or "Any"
+        row_series = str(row.get("series_name") or row.get("Series_Name") or "")
+        row_year = row.get("year") if "year" in row else row.get("Year")
+        row_mint = row.get("mint_mark") or row.get("Mint_Mark") or "Any"
         if not _series_matches(row_series, series, title):
             continue
         if not _row_year_matches(row_year, year):
             continue
         if not _mint_matches(row_mint, mint):
             continue
-        vtitle = str(row.get("Variety_or_Error_Title") or row.get("variety_or_rule_title") or "")
-        cp = str(row.get("Diagnostic_Checkpoint") or row.get("diagnostic_prompt_or_rule") or "")
-        markers = str(row.get("Distinguishing_Markers") or "")
-        pmd = str(row.get("False_Alarm_PMD_Check") or "")
-        code = str(row.get("Catalog_Code") or row.get("attribution_code") or "")
-        rarity = str(row.get("Rarity_Tier") or row.get("rarity_or_tier") or "")
-        val_rng = str(row.get("Estimated_Raw_Value_Range_USD") or "")
+        vtitle = str(row.get("variety_title") or row.get("Variety_or_Error_Title") or "")
+        cp = str(row.get("diagnostic_checkpoint") or row.get("diagnostic_text") or "")
+        markers = str(row.get("distinguishing_markers") or "")
+        pmd = str(row.get("pmd_check") or "")
+        code = str(
+            row.get("catalog_code")
+            or row.get("fs_number")
+            or row.get("vam_number")
+            or row.get("overton_number")
+            or row.get("sheldon_number")
+            or ""
+        )
+        rarity = str(row.get("rarity_tier") or "")
         is_top = any(t in rarity.upper() for t in ("TIER 1", "TOP 100", "KEY", "EXTREME"))
         raw_checks.append(
             _make_check(
@@ -381,9 +387,8 @@ def build_spot_checks(
                 how_to_check=[x for x in (cp, markers) if x],
                 pmd_check=pmd,
                 priority=1 if is_top else 3,
-                error_type=str(row.get("Record_Type") or "variety").lower(),
+                error_type=str(row.get("error_classification") or "variety").lower(),
                 catalog_code=code,
-                estimated_value_range_usd=val_rng,
             )
         )
 
@@ -399,7 +404,7 @@ def build_spot_checks(
         note = str(row.get("key_diagnostic_or_note") or "")
         surv_total = str(row.get("survival_estimate_total") or "").replace(".0", "")
         surv_ms = str(row.get("survival_estimate_ms") or "").replace(".0", "")
-        rarity = str(row.get("rarity_tier") or "")
+        rarity = str(row.get("key_date_tier") or row.get("rarity_tier") or "")
         bullets: list[str] = []
         if note:
             bullets.append(note)
