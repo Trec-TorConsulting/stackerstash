@@ -1,0 +1,6260 @@
+[
+  {
+    "ref_key": "corpus_bul_ref_gei_001",
+    "item_kind": "BULLION",
+    "title": "Geiger Edelmetalle Geiger Original Square 1.0g",
+    "country": "Germany",
+    "series": "Geiger Original Square",
+    "denomination": "1.0 g",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Geiger Edelmetalle",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.032151",
+    "gross_weight_grams": "1.0000",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Silver 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-GEI-001"
+    },
+    "keywords": [
+      "GEIGER",
+      "EDELMETALLE",
+      "FEINSILBER",
+      "999",
+      "1 G",
+      "SCHLOSS"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "GEIGER EDELMETALLE"
+    ],
+    "extra_specs": {
+      "accreditation": "LBMA Associate / German Central Bank",
+      "shape_type": "Square Bar",
+      "dimensions_mm": "11.0 x 11.0 x 0.9",
+      "security_features": "UV coating Schloss Güldengossa, ribbed edge, serial number",
+      "assay_packaging": "Plastic capsule / Multi-assay box",
+      "notes": "High collector premium; verify UV Schloss mark under 365nm light"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_gei_002",
+    "item_kind": "BULLION",
+    "title": "Geiger Edelmetalle Geiger Original Square 5.0g",
+    "country": "Germany",
+    "series": "Geiger Original Square",
+    "denomination": "5.0 g",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Geiger Edelmetalle",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "5.000000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.160754",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Silver 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-GEI-002"
+    },
+    "keywords": [
+      "GEIGER",
+      "EDELMETALLE",
+      "FEINSILBER",
+      "999",
+      "5 G"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "GEIGER EDELMETALLE"
+    ],
+    "extra_specs": {
+      "accreditation": "LBMA Associate / German Central Bank",
+      "shape_type": "Square Bar",
+      "dimensions_mm": "19.0 x 19.0 x 1.5",
+      "security_features": "UV coating Schloss Güldengossa, ribbed edge, serial number",
+      "assay_packaging": "Assay card / Acrylic capsule",
+      "notes": "Popular fractional square bar; check serial matching on assay"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_gei_003",
+    "item_kind": "BULLION",
+    "title": "Geiger Edelmetalle Geiger Original Square 10.0g",
+    "country": "Germany",
+    "series": "Geiger Original Square",
+    "denomination": "10.0 g",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Geiger Edelmetalle",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "10.000000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.321507",
+    "gross_weight_grams": "10.0000",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Silver 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-GEI-003"
+    },
+    "keywords": [
+      "GEIGER",
+      "EDELMETALLE",
+      "FEINSILBER",
+      "999",
+      "10 G"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "GEIGER EDELMETALLE"
+    ],
+    "extra_specs": {
+      "accreditation": "LBMA Associate / German Central Bank",
+      "shape_type": "Square Bar",
+      "dimensions_mm": "24.0 x 24.0 x 1.8",
+      "security_features": "UV coating Schloss Güldengossa, ribbed edge, serial number",
+      "assay_packaging": "Assay card / Acrylic capsule",
+      "notes": "High demand fractional; raw bars trade slightly below assay-sealed"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_gei_004",
+    "item_kind": "BULLION",
+    "title": "Geiger Edelmetalle Geiger Original Square 20.0g",
+    "country": "Germany",
+    "series": "Geiger Original Square",
+    "denomination": "20.0 g",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Geiger Edelmetalle",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "20.000000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.643015",
+    "gross_weight_grams": "20.0000",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Silver 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-GEI-004"
+    },
+    "keywords": [
+      "GEIGER",
+      "EDELMETALLE",
+      "FEINSILBER",
+      "999",
+      "20 G"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "GEIGER EDELMETALLE"
+    ],
+    "extra_specs": {
+      "accreditation": "LBMA Associate / German Central Bank",
+      "shape_type": "Square Bar",
+      "dimensions_mm": "30.0 x 30.0 x 2.3",
+      "security_features": "UV coating Schloss Güldengossa, ribbed edge, serial number",
+      "assay_packaging": "Assay card / Acrylic capsule",
+      "notes": "Mid-fractional square bar; verify high-relief Schloss detail"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_gei_005",
+    "item_kind": "BULLION",
+    "title": "Geiger Edelmetalle Geiger Original Square 1.0ozt",
+    "country": "Germany",
+    "series": "Geiger Original Square",
+    "denomination": "1.0 ozt",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Geiger Edelmetalle",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1035",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Silver 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-GEI-005"
+    },
+    "keywords": [
+      "GEIGER",
+      "EDELMETALLE",
+      "FEINSILBER",
+      "999",
+      "1 OZ",
+      "31.1 G"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "GEIGER EDELMETALLE"
+    ],
+    "extra_specs": {
+      "accreditation": "LBMA Associate / German Central Bank",
+      "shape_type": "Square Bar",
+      "dimensions_mm": "34.0 x 34.0 x 2.8",
+      "security_features": "UV coating Schloss Güldengossa, ribbed edge, serial number",
+      "assay_packaging": "Assay card / Tube of 30",
+      "notes": "Flagship 1 oz square; tube holds 30 bars"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_gei_006",
+    "item_kind": "BULLION",
+    "title": "Geiger Edelmetalle Geiger Original Square 50.0g",
+    "country": "Germany",
+    "series": "Geiger Original Square",
+    "denomination": "50.0 g",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Geiger Edelmetalle",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "50.000000",
+    "weight_unit": "G",
+    "fine_troy_oz": "1.607537",
+    "gross_weight_grams": "50.0000",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Silver 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-GEI-006"
+    },
+    "keywords": [
+      "GEIGER",
+      "EDELMETALLE",
+      "FEINSILBER",
+      "999",
+      "50 G"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "GEIGER EDELMETALLE"
+    ],
+    "extra_specs": {
+      "accreditation": "LBMA Associate / German Central Bank",
+      "shape_type": "Square Bar",
+      "dimensions_mm": "39.0 x 39.0 x 3.3",
+      "security_features": "UV coating Schloss Güldengossa, ribbed edge, serial number",
+      "assay_packaging": "Assay card / Plastic wrap",
+      "notes": "Square bar; check ribbed edge uniformity"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_gei_007",
+    "item_kind": "BULLION",
+    "title": "Geiger Edelmetalle Geiger Original Square 100.0g",
+    "country": "Germany",
+    "series": "Geiger Original Square",
+    "denomination": "100.0 g",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Geiger Edelmetalle",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "100.000000",
+    "weight_unit": "G",
+    "fine_troy_oz": "3.215075",
+    "gross_weight_grams": "100.0000",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Silver 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-GEI-007"
+    },
+    "keywords": [
+      "GEIGER",
+      "EDELMETALLE",
+      "FEINSILBER",
+      "999",
+      "100 G"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "GEIGER EDELMETALLE"
+    ],
+    "extra_specs": {
+      "accreditation": "LBMA Associate / German Central Bank",
+      "shape_type": "Square Bar",
+      "dimensions_mm": "46.0 x 46.0 x 4.7",
+      "security_features": "UV coating Schloss Güldengossa, ribbed edge, serial number",
+      "assay_packaging": "Assay card / Tube of 15",
+      "notes": "Heavy square bar; tube holds 15 bars"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_gei_008",
+    "item_kind": "BULLION",
+    "title": "Geiger Edelmetalle Geiger Original Square 250.0g",
+    "country": "Germany",
+    "series": "Geiger Original Square",
+    "denomination": "250.0 g",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Geiger Edelmetalle",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "250.000000",
+    "weight_unit": "G",
+    "fine_troy_oz": "8.037687",
+    "gross_weight_grams": "250.0000",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Silver 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-GEI-008"
+    },
+    "keywords": [
+      "GEIGER",
+      "EDELMETALLE",
+      "FEINSILBER",
+      "999",
+      "250 G"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "GEIGER EDELMETALLE"
+    ],
+    "extra_specs": {
+      "accreditation": "LBMA Associate / German Central Bank",
+      "shape_type": "Square Bar",
+      "dimensions_mm": "58.0 x 58.0 x 7.3",
+      "security_features": "UV coating Schloss Güldengossa, ribbed edge, serial number",
+      "assay_packaging": "Shrink-wrapped with COA",
+      "notes": "Thick square loaf-style bar"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_gei_009",
+    "item_kind": "BULLION",
+    "title": "Geiger Edelmetalle Geiger Original Square 500.0g",
+    "country": "Germany",
+    "series": "Geiger Original Square",
+    "denomination": "500.0 g",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Geiger Edelmetalle",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "500.000000",
+    "weight_unit": "G",
+    "fine_troy_oz": "16.075373",
+    "gross_weight_grams": "500.0000",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Silver 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-GEI-009"
+    },
+    "keywords": [
+      "GEIGER",
+      "EDELMETALLE",
+      "FEINSILBER",
+      "999",
+      "500 G"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "GEIGER EDELMETALLE"
+    ],
+    "extra_specs": {
+      "accreditation": "LBMA Associate / German Central Bank",
+      "shape_type": "Square Bar",
+      "dimensions_mm": "72.0 x 72.0 x 9.5",
+      "security_features": "UV coating Schloss Güldengossa, ribbed edge, serial number",
+      "assay_packaging": "Shrink-wrapped with COA",
+      "notes": "Half-kilo square bar"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_gei_010",
+    "item_kind": "BULLION",
+    "title": "Geiger Edelmetalle Geiger Original Square 1000.0g",
+    "country": "Germany",
+    "series": "Geiger Original Square",
+    "denomination": "1000.0 g",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Geiger Edelmetalle",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1000.000000",
+    "weight_unit": "G",
+    "fine_troy_oz": "32.150747",
+    "gross_weight_grams": "1000.0000",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Silver 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-GEI-010"
+    },
+    "keywords": [
+      "GEIGER",
+      "EDELMETALLE",
+      "FEINSILBER",
+      "999",
+      "1000 G",
+      "1 KILO"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "GEIGER EDELMETALLE"
+    ],
+    "extra_specs": {
+      "accreditation": "LBMA Associate / German Central Bank",
+      "shape_type": "Square Bar",
+      "dimensions_mm": "88.0 x 88.0 x 12.6",
+      "security_features": "UV coating Schloss Güldengossa, ribbed edge, serial number",
+      "assay_packaging": "Shrink-wrapped with COA",
+      "notes": "Kilo square bar; check specific gravity 10.49"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_gei_011",
+    "item_kind": "BULLION",
+    "title": "Geiger Edelmetalle Geiger Security Line (Legacy) 1.0ozt",
+    "country": "Germany",
+    "series": "Geiger Security Line (Legacy)",
+    "denomination": "1.0 ozt",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Geiger Edelmetalle",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1035",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Silver 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-GEI-011"
+    },
+    "keywords": [
+      "GEIGER",
+      "SECURITY LINE",
+      "FEINSILBER",
+      "999",
+      "1 OZ"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "GEIGER EDELMETALLE"
+    ],
+    "extra_specs": {
+      "accreditation": "LBMA Associate / German Central Bank",
+      "shape_type": "Rectangular Bar",
+      "dimensions_mm": "42.0 x 24.0 x 3.1",
+      "security_features": "Ribbed edge, UV Schloss reverse, serial number",
+      "assay_packaging": "Capsule / Plastic wrap",
+      "notes": "Discontinued rectangular series; commands collector premium over spot"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_gei_012",
+    "item_kind": "BULLION",
+    "title": "Geiger Edelmetalle Geiger Original Square 1.0g",
+    "country": "Germany",
+    "series": "Geiger Original Square",
+    "denomination": "1.0 g",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Geiger Edelmetalle",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "1.000000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.032151",
+    "gross_weight_grams": "1.0000",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Gold 0.9999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-GEI-012"
+    },
+    "keywords": [
+      "GEIGER",
+      "FEINGOLD",
+      "999.9",
+      "1 G"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "GEIGER EDELMETALLE"
+    ],
+    "extra_specs": {
+      "accreditation": "LBMA Associate / German Central Bank",
+      "shape_type": "Square Bar",
+      "dimensions_mm": "11.0 x 11.0 x 0.45",
+      "security_features": "UV Schloss, ribbed edge, serial number",
+      "assay_packaging": "Tamper-evident blue assay card",
+      "notes": "High-demand fractional gold square"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_gei_013",
+    "item_kind": "BULLION",
+    "title": "Geiger Edelmetalle Geiger Original Square 2.5g",
+    "country": "Germany",
+    "series": "Geiger Original Square",
+    "denomination": "2.5 g",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Geiger Edelmetalle",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "2.500000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.080377",
+    "gross_weight_grams": "2.5000",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Gold 0.9999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-GEI-013"
+    },
+    "keywords": [
+      "GEIGER",
+      "FEINGOLD",
+      "999.9",
+      "2.5 G"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "GEIGER EDELMETALLE"
+    ],
+    "extra_specs": {
+      "accreditation": "LBMA Associate / German Central Bank",
+      "shape_type": "Square Bar",
+      "dimensions_mm": "15.0 x 15.0 x 0.6",
+      "security_features": "UV Schloss, ribbed edge, serial number",
+      "assay_packaging": "Tamper-evident blue assay card",
+      "notes": "Fractional gold square; matches assay serial"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_gei_014",
+    "item_kind": "BULLION",
+    "title": "Geiger Edelmetalle Geiger Original Square 5.0g",
+    "country": "Germany",
+    "series": "Geiger Original Square",
+    "denomination": "5.0 g",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Geiger Edelmetalle",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "5.000000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.160754",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Gold 0.9999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-GEI-014"
+    },
+    "keywords": [
+      "GEIGER",
+      "FEINGOLD",
+      "999.9",
+      "5 G"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "GEIGER EDELMETALLE"
+    ],
+    "extra_specs": {
+      "accreditation": "LBMA Associate / German Central Bank",
+      "shape_type": "Square Bar",
+      "dimensions_mm": "19.0 x 19.0 x 0.8",
+      "security_features": "UV Schloss, ribbed edge, serial number",
+      "assay_packaging": "Tamper-evident blue assay card",
+      "notes": "Fractional gold square; verify blue assay tamper seal"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_gei_015",
+    "item_kind": "BULLION",
+    "title": "Geiger Edelmetalle Geiger Original Square 1.0ozt",
+    "country": "Germany",
+    "series": "Geiger Original Square",
+    "denomination": "1.0 ozt",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Geiger Edelmetalle",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1035",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Gold 0.9999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-GEI-015"
+    },
+    "keywords": [
+      "GEIGER",
+      "FEINGOLD",
+      "999.9",
+      "1 OZ",
+      "31.1 G"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "GEIGER EDELMETALLE"
+    ],
+    "extra_specs": {
+      "accreditation": "LBMA Associate / German Central Bank",
+      "shape_type": "Square Bar",
+      "dimensions_mm": "34.0 x 34.0 x 1.45",
+      "security_features": "UV Schloss, ribbed edge, serial number",
+      "assay_packaging": "Tamper-evident blue assay card",
+      "notes": "Flagship 1 oz gold square"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_gei_016",
+    "item_kind": "BULLION",
+    "title": "Geiger Edelmetalle Geiger Original Square 1.0ozt",
+    "country": "Germany",
+    "series": "Geiger Original Square",
+    "denomination": "1.0 ozt",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Geiger Edelmetalle",
+    "valid_mint_marks": [],
+    "metal_type": "COPPER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1035",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Copper 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-GEI-016"
+    },
+    "keywords": [
+      "GEIGER",
+      "FEINKUPFER",
+      "999",
+      "1 OZ"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "GEIGER EDELMETALLE"
+    ],
+    "extra_specs": {
+      "accreditation": "LBMA Associate / German Central Bank",
+      "shape_type": "Square Bar",
+      "dimensions_mm": "34.0 x 34.0 x 3.3",
+      "security_features": "High relief Schloss, ribbed edge",
+      "assay_packaging": "Tube / Loose",
+      "notes": "Note: Copper bullion uses 1 troy oz (31.1g) or 1 AVDP oz (28.35g) depending on mint—Geiger uses 31.1g troy"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_val_001",
+    "item_kind": "BULLION",
+    "title": "Valcambi Suisse CombiBar 50x1g 50.0g",
+    "country": "Switzerland",
+    "series": "CombiBar 50x1g",
+    "denomination": "50.0 g",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Valcambi Suisse",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "50.000000",
+    "weight_unit": "G",
+    "fine_troy_oz": "1.607537",
+    "gross_weight_grams": "50.0000",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Silver 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-VAL-001"
+    },
+    "keywords": [
+      "VALCAMBI",
+      "SUISSE",
+      "50 X 1G",
+      "FINE SILVER",
+      "999",
+      "CHI",
+      "ESSAYEUR FONDEUR"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "VALCAMBI SUISSE"
+    ],
+    "extra_specs": {
+      "accreditation": "LBMA Good Delivery / Essayeur Fondeur",
+      "shape_type": "Breakable Sheet (50x1g)",
+      "dimensions_mm": "105.0 x 74.0 x 0.7",
+      "security_features": "Individual 1g score lines, CHI Essayeur Fondeur stamp, serial",
+      "assay_packaging": "Assay card / Plastic sleeve",
+      "notes": "50 individual 1g breakable bars; single 1g piece = 0.03215 ozt"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_val_002",
+    "item_kind": "BULLION",
+    "title": "Valcambi Suisse CombiBar 100x1g 100.0g",
+    "country": "Switzerland",
+    "series": "CombiBar 100x1g",
+    "denomination": "100.0 g",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Valcambi Suisse",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "100.000000",
+    "weight_unit": "G",
+    "fine_troy_oz": "3.215075",
+    "gross_weight_grams": "100.0000",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Silver 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-VAL-002"
+    },
+    "keywords": [
+      "VALCAMBI",
+      "SUISSE",
+      "100 X 1G",
+      "FINE SILVER",
+      "999",
+      "CHI"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "VALCAMBI SUISSE"
+    ],
+    "extra_specs": {
+      "accreditation": "LBMA Good Delivery / Essayeur Fondeur",
+      "shape_type": "Breakable Sheet (100x1g)",
+      "dimensions_mm": "148.0 x 105.0 x 0.7",
+      "security_features": "Individual 1g score lines, CHI Essayeur Fondeur stamp, serial",
+      "assay_packaging": "Assay card / Plastic sleeve",
+      "notes": "100 individual 1g breakable bars; popular for custom 3D-printed 1g bar holders"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_val_003",
+    "item_kind": "BULLION",
+    "title": "Valcambi Suisse CombiBar 10x10g 100.0g",
+    "country": "Switzerland",
+    "series": "CombiBar 10x10g",
+    "denomination": "100.0 g",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Valcambi Suisse",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "100.000000",
+    "weight_unit": "G",
+    "fine_troy_oz": "3.215075",
+    "gross_weight_grams": "100.0000",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Silver 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-VAL-003"
+    },
+    "keywords": [
+      "VALCAMBI",
+      "SUISSE",
+      "10 X 10G",
+      "FINE SILVER",
+      "999"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "VALCAMBI SUISSE"
+    ],
+    "extra_specs": {
+      "accreditation": "LBMA Good Delivery / Essayeur Fondeur",
+      "shape_type": "Breakable Sheet (10x10g)",
+      "dimensions_mm": "148.0 x 105.0 x 0.7",
+      "security_features": "Individual 10g score lines, CHI Essayeur Fondeur stamp",
+      "assay_packaging": "Assay card",
+      "notes": "10 individual 10g breakable bars"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_val_004",
+    "item_kind": "BULLION",
+    "title": "Valcambi Suisse CombiBar 50x1g 50.0g",
+    "country": "Switzerland",
+    "series": "CombiBar 50x1g",
+    "denomination": "50.0 g",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Valcambi Suisse",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "50.000000",
+    "weight_unit": "G",
+    "fine_troy_oz": "1.607537",
+    "gross_weight_grams": "50.0000",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Gold 0.9999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-VAL-004"
+    },
+    "keywords": [
+      "VALCAMBI",
+      "SUISSE",
+      "50 X 1G",
+      "FINE GOLD",
+      "999.9",
+      "CHI"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "VALCAMBI SUISSE"
+    ],
+    "extra_specs": {
+      "accreditation": "LBMA Good Delivery / Essayeur Fondeur",
+      "shape_type": "Breakable Sheet (50x1g)",
+      "dimensions_mm": "74.0 x 52.0 x 0.75",
+      "security_features": "Individual 1g score lines, CHI stamp, serial number",
+      "assay_packaging": "Orange assay card",
+      "notes": "50x1g gold CombiBar; high fractional liquidity"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_val_005",
+    "item_kind": "BULLION",
+    "title": "Valcambi Suisse CombiBar 20x1g 20.0g",
+    "country": "Switzerland",
+    "series": "CombiBar 20x1g",
+    "denomination": "20.0 g",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Valcambi Suisse",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "20.000000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.643015",
+    "gross_weight_grams": "20.0000",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Gold 0.9999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-VAL-005"
+    },
+    "keywords": [
+      "VALCAMBI",
+      "SUISSE",
+      "20 X 1G",
+      "FINE GOLD",
+      "999.9",
+      "CHI"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "VALCAMBI SUISSE"
+    ],
+    "extra_specs": {
+      "accreditation": "LBMA Good Delivery / Essayeur Fondeur",
+      "shape_type": "Breakable Sheet (20x1g)",
+      "dimensions_mm": "52.0 x 30.0 x 0.75",
+      "security_features": "Individual 1g score lines, CHI stamp, serial number",
+      "assay_packaging": "Orange assay card",
+      "notes": "20x1g gold CombiBar"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_val_006",
+    "item_kind": "BULLION",
+    "title": "Valcambi Suisse Minted Ingot (1g / 2.5g / 5g / 10g / 1oz) 1.0ozt",
+    "country": "Switzerland",
+    "series": "Minted Ingot (1g / 2.5g / 5g / 10g / 1oz)",
+    "denomination": "1.0 ozt",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Valcambi Suisse",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1035",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Gold 0.9999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-VAL-006"
+    },
+    "keywords": [
+      "VALCAMBI",
+      "SUISSE",
+      "1 OZ",
+      "FINE GOLD",
+      "999.9",
+      "CHI"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "VALCAMBI SUISSE"
+    ],
+    "extra_specs": {
+      "accreditation": "LBMA Good Delivery / Essayeur Fondeur",
+      "shape_type": "Rectangular Bar",
+      "dimensions_mm": "41.0 x 24.0 x 1.65",
+      "security_features": "Revolving square logo, CHI Essayeur Fondeur, serial",
+      "assay_packaging": "Orange tamper-evident assay card",
+      "notes": "Standard LBMA minted gold bar; check serial match between bar and orange card"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_val_007",
+    "item_kind": "BULLION",
+    "title": "Valcambi Suisse Minted / Cast Kilo Bar 1000.0g",
+    "country": "Switzerland",
+    "series": "Minted / Cast Kilo Bar",
+    "denomination": "1000.0 g",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Valcambi Suisse",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1000.000000",
+    "weight_unit": "G",
+    "fine_troy_oz": "32.150747",
+    "gross_weight_grams": "1000.0000",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Silver 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-VAL-007"
+    },
+    "keywords": [
+      "VALCAMBI",
+      "SUISSE",
+      "1000 G",
+      "FINE SILVER",
+      "999",
+      "CHI"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "VALCAMBI SUISSE"
+    ],
+    "extra_specs": {
+      "accreditation": "LBMA Good Delivery / Essayeur Fondeur",
+      "shape_type": "Rectangular / Cast Bar",
+      "dimensions_mm": "116.0 x 51.0 x 17.5",
+      "security_features": "CHI Essayeur Fondeur stamp, serial number",
+      "assay_packaging": "Plastic wrap with paper COA",
+      "notes": "Low-premium stacker kilo bar"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_pat_001",
+    "item_kind": "BULLION",
+    "title": "Patriot Coins (Patriot Mint) Patriot Flag / Constitution / Eagle Rounds 1.0ozt",
+    "country": "United States",
+    "series": "Patriot Flag / Constitution / Eagle Rounds",
+    "denomination": "1.0 ozt",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Patriot Coins (Patriot Mint)",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1035",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Silver 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-PAT-001"
+    },
+    "keywords": [
+      "PATRIOT",
+      "ONE TROY OUNCE",
+      ".999 FINE SILVER"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "PATRIOT COINS (PATRIOT MINT)"
+    ],
+    "extra_specs": {
+      "accreditation": "Private U.S. Mint",
+      "shape_type": "Round",
+      "dimensions_mm": "39.0 x 3.0",
+      "security_features": "Reeded edge, mint hallmark",
+      "assay_packaging": "Tube of 20 / Flip",
+      "notes": "Generic U.S. private mint round; trades close to spot + standard generic premium"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_pat_002",
+    "item_kind": "BULLION",
+    "title": "Patriot Coins (Patriot Mint) Patriot Flag / Eagle Bars 1.0ozt",
+    "country": "United States",
+    "series": "Patriot Flag / Eagle Bars",
+    "denomination": "1.0 ozt",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Patriot Coins (Patriot Mint)",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1035",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Silver 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-PAT-002"
+    },
+    "keywords": [
+      "PATRIOT",
+      "1 OZ TROY",
+      ".999 FINE SILVER"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "PATRIOT COINS (PATRIOT MINT)"
+    ],
+    "extra_specs": {
+      "accreditation": "Private U.S. Mint",
+      "shape_type": "Rectangular Bar",
+      "dimensions_mm": "50.0 x 29.0 x 2.5",
+      "security_features": "Reeded edge, patriotic motif",
+      "assay_packaging": "Plastic sleeve / Sheet",
+      "notes": "Generic 1 oz silver bar; verify weight 31.103g and non-magnetic slide"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_pat_003",
+    "item_kind": "BULLION",
+    "title": "Patriot Coins (Patriot Mint) Patriot 5 oz / 10 oz Bars 10.0ozt",
+    "country": "United States",
+    "series": "Patriot 5 oz / 10 oz Bars",
+    "denomination": "10.0 ozt",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Patriot Coins (Patriot Mint)",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "10.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "10.000000",
+    "gross_weight_grams": "311.0348",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Silver 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-PAT-003"
+    },
+    "keywords": [
+      "PATRIOT",
+      "10 TROY OUNCES",
+      ".999 FINE SILVER"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "PATRIOT COINS (PATRIOT MINT)"
+    ],
+    "extra_specs": {
+      "accreditation": "Private U.S. Mint",
+      "shape_type": "Rectangular Bar",
+      "dimensions_mm": "90.0 x 52.0 x 7.0",
+      "security_features": "Reeded edge, weight & purity stamp",
+      "assay_packaging": "Vinyl sleeve",
+      "notes": "Generic 10 oz stacker bar; low premium over spot"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_sun_001",
+    "item_kind": "BULLION",
+    "title": "Sunshine Minting (SMI) MintMark SI Security Round 1.0ozt",
+    "country": "United States",
+    "series": "MintMark SI Security Round",
+    "denomination": "1.0 ozt",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Sunshine Minting (SMI)",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1035",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Silver 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-SUN-001"
+    },
+    "keywords": [
+      "SUNSHINE MINTING",
+      "SMI",
+      "MINTMARK SI",
+      "1 TROY OUNCE",
+      ".999 FINE SILVER"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "SUNSHINE MINTING (SMI)"
+    ],
+    "extra_specs": {
+      "accreditation": "US Mint Blank Supplier / ISO 9001",
+      "shape_type": "Round",
+      "dimensions_mm": "39.0 x 3.0",
+      "security_features": "MintMark SI micro-engraved 'VALID' lens feature, rising eagle",
+      "assay_packaging": "Tube of 20 / Flip",
+      "notes": "Major US Mint planchet supplier; verify 'VALID' with SMI decoder lens"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_sun_002",
+    "item_kind": "BULLION",
+    "title": "Sunshine Minting (SMI) MintMark SI Fractional Rounds (1/2 & 1/4 oz) 0.5ozt",
+    "country": "United States",
+    "series": "MintMark SI Fractional Rounds (1/2 & 1/4 oz)",
+    "denomination": "0.5 ozt",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Sunshine Minting (SMI)",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "15.5517",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Silver 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-SUN-002"
+    },
+    "keywords": [
+      "SUNSHINE MINTING",
+      "SMI",
+      "MINTMARK SI",
+      "1/2 TROY OUNCE",
+      ".999 FINE SILVER"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "SUNSHINE MINTING (SMI)"
+    ],
+    "extra_specs": {
+      "accreditation": "US Mint Blank Supplier / ISO 9001",
+      "shape_type": "Round",
+      "dimensions_mm": "32.0 x 2.2",
+      "security_features": "MintMark SI micro-engraved 'VALID' lens feature",
+      "assay_packaging": "Tube of 20 / Flip",
+      "notes": "Half-ounce & quarter-ounce SMI rounds also carry MintMark SI security disc"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_sun_003",
+    "item_kind": "BULLION",
+    "title": "Sunshine Minting (SMI) MintMark SI 1 oz Bar 1.0ozt",
+    "country": "United States",
+    "series": "MintMark SI 1 oz Bar",
+    "denomination": "1.0 ozt",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Sunshine Minting (SMI)",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1035",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Silver 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-SUN-003"
+    },
+    "keywords": [
+      "SUNSHINE MINTING",
+      "SMI",
+      "MINTMARK SI",
+      "ONE TROY OUNCE",
+      ".999 FINE SILVER"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "SUNSHINE MINTING (SMI)"
+    ],
+    "extra_specs": {
+      "accreditation": "US Mint Blank Supplier / ISO 9001",
+      "shape_type": "Rectangular Bar",
+      "dimensions_mm": "49.9 x 28.9 x 2.4",
+      "security_features": "MintMark SI security disc on reverse, reeded edge",
+      "assay_packaging": "Vinyl sleeve / Sheet of 20",
+      "notes": "Gold-standard generic 1 oz bar for counterfeit resistance"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_sun_004",
+    "item_kind": "BULLION",
+    "title": "Sunshine Minting (SMI) MintMark SI 5 oz Bar 5.0ozt",
+    "country": "United States",
+    "series": "MintMark SI 5 oz Bar",
+    "denomination": "5.0 ozt",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Sunshine Minting (SMI)",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "5.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "5.000000",
+    "gross_weight_grams": "155.5174",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Silver 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-SUN-004"
+    },
+    "keywords": [
+      "SUNSHINE MINTING",
+      "SMI",
+      "MINTMARK SI",
+      "FIVE TROY OUNCES",
+      ".999 FINE SILVER"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "SUNSHINE MINTING (SMI)"
+    ],
+    "extra_specs": {
+      "accreditation": "US Mint Blank Supplier / ISO 9001",
+      "shape_type": "Rectangular Bar",
+      "dimensions_mm": "61.0 x 36.0 x 7.5",
+      "security_features": "MintMark SI security disc on reverse",
+      "assay_packaging": "Vinyl sleeve",
+      "notes": "5 oz minted bar with MintMark SI lens check"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_sun_005",
+    "item_kind": "BULLION",
+    "title": "Sunshine Minting (SMI) MintMark SI 10 oz Bar 10.0ozt",
+    "country": "United States",
+    "series": "MintMark SI 10 oz Bar",
+    "denomination": "10.0 ozt",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Sunshine Minting (SMI)",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "10.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "10.000000",
+    "gross_weight_grams": "311.0348",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Silver 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-SUN-005"
+    },
+    "keywords": [
+      "SUNSHINE MINTING",
+      "SMI",
+      "MINTMARK SI",
+      "TEN TROY OUNCES",
+      ".999 FINE SILVER"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "SUNSHINE MINTING (SMI)"
+    ],
+    "extra_specs": {
+      "accreditation": "US Mint Blank Supplier / ISO 9001",
+      "shape_type": "Rectangular Bar",
+      "dimensions_mm": "90.0 x 51.9 x 7.0",
+      "security_features": "MintMark SI security disc on reverse",
+      "assay_packaging": "Vinyl sleeve",
+      "notes": "Flagship 10 oz silver bar with MintMark SI verification"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_sun_006",
+    "item_kind": "BULLION",
+    "title": "Sunshine Minting (SMI) MintMark SI 1 oz Gold Bar 1.0ozt",
+    "country": "United States",
+    "series": "MintMark SI 1 oz Gold Bar",
+    "denomination": "1.0 ozt",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Sunshine Minting (SMI)",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1035",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Gold 0.9999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-SUN-006"
+    },
+    "keywords": [
+      "SUNSHINE MINTING",
+      "SMI",
+      "MINTMARK SI",
+      "1 OZ FINE GOLD",
+      "999.9"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "SUNSHINE MINTING (SMI)"
+    ],
+    "extra_specs": {
+      "accreditation": "US Mint Blank Supplier / ISO 9001",
+      "shape_type": "Rectangular Bar",
+      "dimensions_mm": "41.0 x 24.0 x 1.7",
+      "security_features": "MintMark SI security disc, serial number",
+      "assay_packaging": "Tamper-evident black/gold assay card",
+      "notes": "1 oz .9999 gold bar in serialized assay card"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_pam_001",
+    "item_kind": "BULLION",
+    "title": "PAMP Suisse Fortuna Veriscan (1g - 100g / 1oz) 1.0ozt",
+    "country": "Switzerland",
+    "series": "Fortuna Veriscan (1g - 100g / 1oz)",
+    "denomination": "1.0 ozt",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "PAMP Suisse",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1035",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Gold 0.9999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-PAM-001"
+    },
+    "keywords": [
+      "PAMP",
+      "SUISSE",
+      "FORTUNA",
+      "VERISCAN",
+      "1 OZ",
+      "FINE GOLD",
+      "999.9",
+      "ESSAYEUR FONDEUR"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "PAMP SUISSE"
+    ],
+    "extra_specs": {
+      "accreditation": "LBMA Good Delivery / Essayeur Fondeur",
+      "shape_type": "Rectangular Bar",
+      "dimensions_mm": "41.0 x 24.0 x 1.66",
+      "security_features": "Veriscan microscopic surface topography, Lady Fortuna, serial",
+      "assay_packaging": "Blue CertiPAMP tamper-evident card",
+      "notes": "Most widely counterfeited 1 oz gold bar; verify serial + Veriscan app + blue CertiPAMP seal"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_pam_002",
+    "item_kind": "BULLION",
+    "title": "PAMP Suisse Fortuna Veriscan Silver (1 oz / 100g / 10oz / 1kg) 1.0ozt",
+    "country": "Switzerland",
+    "series": "Fortuna Veriscan Silver (1 oz / 100g / 10oz / 1kg)",
+    "denomination": "1.0 ozt",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "PAMP Suisse",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1035",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Silver 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-PAM-002"
+    },
+    "keywords": [
+      "PAMP",
+      "SUISSE",
+      "FORTUNA",
+      "VERISCAN",
+      "1 OZ",
+      "FINE SILVER",
+      "999"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "PAMP SUISSE"
+    ],
+    "extra_specs": {
+      "accreditation": "LBMA Good Delivery / Essayeur Fondeur",
+      "shape_type": "Rectangular Bar",
+      "dimensions_mm": "47.0 x 27.0 x 2.66",
+      "security_features": "Veriscan surface scan, Lady Fortuna, serial number",
+      "assay_packaging": "Blue CertiPAMP assay card",
+      "notes": "High-premium silver minted bar in CertiPAMP card"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_pam_003",
+    "item_kind": "BULLION",
+    "title": "PAMP Suisse Rosa / Lunar / PEZ / Multigram+25 25.0g",
+    "country": "Switzerland",
+    "series": "Rosa / Lunar / PEZ / Multigram+25",
+    "denomination": "25.0 g",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "PAMP Suisse",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "25.000000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.803769",
+    "gross_weight_grams": "25.0000",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Gold 0.9999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-PAM-003"
+    },
+    "keywords": [
+      "PAMP",
+      "SUISSE",
+      "MULTIGRAM",
+      "25 X 1G",
+      "FINE GOLD",
+      "999.9"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "PAMP SUISSE"
+    ],
+    "extra_specs": {
+      "accreditation": "LBMA Good Delivery / Essayeur Fondeur",
+      "shape_type": "25x1g Detachable Blister",
+      "dimensions_mm": "110.0 x 75.0 x 3.0",
+      "security_features": "Individual 1g CertiPAMP pods, Veriscan",
+      "assay_packaging": "25-pod detachable assay pack",
+      "notes": "25 individually sealed 1g gold bars that snap apart cleanly"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_per_001",
+    "item_kind": "BULLION",
+    "title": "Perth Mint Black/Green Swan Assay Minted Gold (1g - 1oz) 1.0ozt",
+    "country": "Australia",
+    "series": "Black/Green Swan Assay Minted Gold (1g - 1oz)",
+    "denomination": "1.0 ozt",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Perth Mint",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1035",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Gold 0.9999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-PER-001"
+    },
+    "keywords": [
+      "PERTH MINT",
+      "AUSTRALIA",
+      "999.9",
+      "FINE GOLD",
+      "1 OUNCE"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "PERTH MINT"
+    ],
+    "extra_specs": {
+      "accreditation": "LBMA Good Delivery / Sovereign Mint",
+      "shape_type": "Rectangular Bar",
+      "dimensions_mm": "41.6 x 24.6 x 1.6",
+      "security_features": "Kangaroo repeat reverse, tamper-evident reveal pattern, serial",
+      "assay_packaging": "Black or Green tamper-evident assay card",
+      "notes": "Check for 'VOID' pattern if assay card seal is peeled; heavily counterfeited in fake cards"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_per_002",
+    "item_kind": "BULLION",
+    "title": "Perth Mint Kangaroo / Dragon Rectangular Silver Bar 1.0ozt",
+    "country": "Australia",
+    "series": "Kangaroo / Dragon Rectangular Silver Bar",
+    "denomination": "1.0 ozt",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Perth Mint",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999900",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1035",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Silver 0.9999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-PER-002"
+    },
+    "keywords": [
+      "PERTH MINT",
+      "AUSTRALIA",
+      "1 OZ",
+      "999.9",
+      "SILVER",
+      "DOLLAR"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "PERTH MINT"
+    ],
+    "extra_specs": {
+      "accreditation": "LBMA Good Delivery / Sovereign Mint",
+      "shape_type": "Rectangular Bar",
+      "dimensions_mm": "47.6 x 27.6 x 2.8",
+      "security_features": "Radial lines / micro-engraved letter security, Queen/King effigy",
+      "assay_packaging": "Tube of 20 / Capsule",
+      "notes": "Legal tender rectangular bullion coin-bar (.9999 fine)"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_sco_001",
+    "item_kind": "BULLION",
+    "title": "Scottsdale Mint Stacker Silver Bar (10 oz / 100 oz / Kilo) 10.0ozt",
+    "country": "United States",
+    "series": "Stacker Silver Bar (10 oz / 100 oz / Kilo)",
+    "denomination": "10.0 ozt",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Scottsdale Mint",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "10.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "10.000000",
+    "gross_weight_grams": "311.0348",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Silver 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-SCO-001"
+    },
+    "keywords": [
+      "SCOTTSDALE MINT",
+      "10 TROY OUNCES",
+      ".999 FINE SILVER",
+      "STACKER"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "SCOTTSDALE MINT"
+    ],
+    "extra_specs": {
+      "accreditation": "Private U.S. Mint / Sovereign Partner",
+      "shape_type": "Interlocking Stacker Bar",
+      "dimensions_mm": "62.0 x 36.0 x 14.0",
+      "security_features": "Machined interlocking rims, swirling lion hallmark, serial",
+      "assay_packaging": "Loose / Stackable",
+      "notes": "Interlocking rim design stacks securely; high collector/stacker liquidity"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_sco_002",
+    "item_kind": "BULLION",
+    "title": "Scottsdale Mint Vortex / Archangel / Omnia 1 oz Rounds & Bars 1.0ozt",
+    "country": "United States",
+    "series": "Vortex / Archangel / Omnia 1 oz Rounds & Bars",
+    "denomination": "1.0 ozt",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Scottsdale Mint",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1035",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Silver 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-SCO-002"
+    },
+    "keywords": [
+      "SCOTTSDALE MINT",
+      "1 TROY OUNCE",
+      ".999 FINE SILVER"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "SCOTTSDALE MINT"
+    ],
+    "extra_specs": {
+      "accreditation": "Private U.S. Mint / Sovereign Partner",
+      "shape_type": "Round / Bar",
+      "dimensions_mm": "39.0 x 3.0",
+      "security_features": "Radial swirl lines, lion crest",
+      "assay_packaging": "Tube of 20 / Skin-pack",
+      "notes": "Distinctive radial security finish on Vortex series"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_sil_001",
+    "item_kind": "BULLION",
+    "title": "Silvertowne Mint Prospector & Donkey / American Flag (1 oz / 5 oz / 10 oz) 1.0ozt",
+    "country": "United States",
+    "series": "Prospector & Donkey / American Flag (1 oz / 5 oz / 10 oz)",
+    "denomination": "1.0 ozt",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Silvertowne Mint",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1035",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Silver 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-SIL-001"
+    },
+    "keywords": [
+      "SILVERTOWNE",
+      "1 TROY OUNCE",
+      ".999 FINE SILVER",
+      "PROSPECTOR"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "SILVERTOWNE MINT"
+    ],
+    "extra_specs": {
+      "accreditation": "Private U.S. Mint",
+      "shape_type": "Round / Bar",
+      "dimensions_mm": "50.0 x 29.0 x 2.5",
+      "security_features": "Waffle back (vintage) or smooth/reeded back (modern)",
+      "assay_packaging": "Vinyl sleeve / Tube",
+      "notes": "Classic U.S. generic bullion; vintage waffle-back bars carry modest collector premium"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_gsm_001",
+    "item_kind": "BULLION",
+    "title": "Golden State Mint (GSM) Incuse Indian / Buffalo / Aztec Calendar (1/10 oz - 5 oz) 1.0ozt",
+    "country": "United States",
+    "series": "Incuse Indian / Buffalo / Aztec Calendar (1/10 oz - 5 oz)",
+    "denomination": "1.0 ozt",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Golden State Mint (GSM)",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1035",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Silver & Copper 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-GSM-001"
+    },
+    "keywords": [
+      "GOLDEN STATE MINT",
+      "GSM",
+      "1 TROY OUNCE",
+      ".999 FINE SILVER",
+      "AZTEC"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "GOLDEN STATE MINT (GSM)"
+    ],
+    "extra_specs": {
+      "accreditation": "Private U.S. Mint",
+      "shape_type": "Round / Bar",
+      "dimensions_mm": "39.3 x 3.1",
+      "security_features": "Intricate Aztec calendar relief, reeded edge",
+      "assay_packaging": "Tube of 20 / Flip",
+      "notes": "Known for Aztec Calendar series and Copper rounds (note: GSM copper is 1 AVDP oz = 28.35g)"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_eng_001",
+    "item_kind": "BULLION",
+    "title": "Engelhard Vintage Poured & Minted Bars (1 oz - 100 oz) 10.0ozt",
+    "country": "United States / Canada",
+    "series": "Vintage Poured & Minted Bars (1 oz - 100 oz)",
+    "denomination": "10.0 ozt",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Engelhard",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "10.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "10.000000",
+    "gross_weight_grams": "311.0348",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Silver 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-ENG-001"
+    },
+    "keywords": [
+      "ENGELHARD",
+      "999+ FINE SILVER",
+      "10 TROY OZ"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "ENGELHARD"
+    ],
+    "extra_specs": {
+      "accreditation": "Legacy LBMA Refiner (Ceased 1988)",
+      "shape_type": "Bar (Poured Loaf / Minted)",
+      "dimensions_mm": "74.0 x 41.0 x 11.0",
+      "security_features": "Globe hallmark, 'E' in octagon, serial prefix (C/P/W)",
+      "assay_packaging": "Loose / Vintage",
+      "notes": "High vintage collector premium; AllEngelhard serial tiers determine rarity"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_jm_001",
+    "item_kind": "BULLION",
+    "title": "Johnson Matthey (JM) Vintage Minted & Poured Bars (1g - 100 oz) 1.0ozt",
+    "country": "United Kingdom / Canada / US",
+    "series": "Vintage Minted & Poured Bars (1g - 100 oz)",
+    "denomination": "1.0 ozt",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Johnson Matthey (JM)",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1035",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Silver & Gold 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-JM-001"
+    },
+    "keywords": [
+      "JOHNSON MATTHEY",
+      "JM",
+      "ASSAYERS",
+      "REFINERS",
+      "999",
+      "1 OUNCE TROY"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "JOHNSON MATTHEY (JM)"
+    ],
+    "extra_specs": {
+      "accreditation": "Legacy LBMA Refiner (Sold to Asahi 2015)",
+      "shape_type": "Bar",
+      "dimensions_mm": "50.0 x 29.0 x 2.5",
+      "security_features": "Crossed hammers JM logo, serial number",
+      "assay_packaging": "Sealed plastic / Loose",
+      "notes": "High vintage collector premium; precedes Asahi acquisition"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_asa_001",
+    "item_kind": "BULLION",
+    "title": "Asahi Refining Asahi Reverse Proof Round & Minted Bars (1 oz - 100 oz) 1.0ozt",
+    "country": "Japan / United States / Canada",
+    "series": "Asahi Reverse Proof Round & Minted Bars (1 oz - 100 oz)",
+    "denomination": "1.0 ozt",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Asahi Refining",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1035",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Silver & Gold 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-ASA-001"
+    },
+    "keywords": [
+      "ASAHI",
+      "REFINING",
+      "1 TROY OUNCE",
+      "999 FINE SILVER"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "ASAHI REFINING"
+    ],
+    "extra_specs": {
+      "accreditation": "LBMA Good Delivery (Acquired JM 2015)",
+      "shape_type": "Round / Bar",
+      "dimensions_mm": "39.0 x 3.0",
+      "security_features": "Frosted fields, mirror logo, serial (on bars)",
+      "assay_packaging": "Tube of 20 / Assay card (gold)",
+      "notes": "Direct successor to Johnson Matthey North American refineries"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_arg_001",
+    "item_kind": "BULLION",
+    "title": "Argor-Heraeus Kinebar Hologram & Minted Bars (1g - 1kg) 1.0ozt",
+    "country": "Switzerland",
+    "series": "Kinebar Hologram & Minted Bars (1g - 1kg)",
+    "denomination": "1.0 ozt",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Argor-Heraeus",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1035",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Gold & Silver 0.9999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-ARG-001"
+    },
+    "keywords": [
+      "ARGOR HERAEUS",
+      "SWITZERLAND",
+      "KINEBAR",
+      "999.9",
+      "1 OZ"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "ARGOR-HERAEUS"
+    ],
+    "extra_specs": {
+      "accreditation": "LBMA Good Delivery",
+      "shape_type": "Rectangular Bar",
+      "dimensions_mm": "40.4 x 23.3 x 1.75",
+      "security_features": "Kinegram optical security hologram on reverse, serial",
+      "assay_packaging": "Tamper-evident assay card",
+      "notes": "Kinebar reverse diffractive hologram shifts color when tilted"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_roy_001",
+    "item_kind": "BULLION",
+    "title": "Royal Canadian Mint (RCM) RCM 10 oz & 100 oz Silver Bars / 1 oz Gold Wafer 10.0ozt",
+    "country": "Canada",
+    "series": "RCM 10 oz & 100 oz Silver Bars / 1 oz Gold Wafer",
+    "denomination": "10.0 ozt",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Royal Canadian Mint (RCM)",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "10.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "10.000000",
+    "gross_weight_grams": "311.0348",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Silver & Gold 0.9999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-ROY-001"
+    },
+    "keywords": [
+      "ROYAL CANADIAN MINT",
+      "MONNAIE ROYALE CANADIENNE",
+      "10 OZ",
+      "9999",
+      "FINE SILVER"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "ROYAL CANADIAN MINT (RCM)"
+    ],
+    "extra_specs": {
+      "accreditation": "LBMA Good Delivery / Sovereign Mint",
+      "shape_type": "Rectangular Bar",
+      "dimensions_mm": "90.0 x 51.9 x 7.0",
+      "security_features": "Micro-engraved maple leaf, radial lines, serial number, matte finish",
+      "assay_packaging": "Sealed heavy vinyl sleeve",
+      "notes": "Industry benchmark for .9999 fine 10 oz silver bars; always serialized"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_mon_001",
+    "item_kind": "BULLION",
+    "title": "Monarch Precious Metals Hand-Poured Viking / Tombstone / Building Block Bars 1.0ozt",
+    "country": "United States",
+    "series": "Hand-Poured Viking / Tombstone / Building Block Bars",
+    "denomination": "1.0 ozt",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Monarch Precious Metals",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1035",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Silver 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-MON-001"
+    },
+    "keywords": [
+      "MONARCH PRECIOUS METALS",
+      "MPM",
+      ".999 FINE SILVER"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "MONARCH PRECIOUS METALS"
+    ],
+    "extra_specs": {
+      "accreditation": "Private U.S. Mint",
+      "shape_type": "Hand-Poured Bar / Lego Block",
+      "dimensions_mm": "32.0 x 16.0 x 6.0",
+      "security_features": "Crown 'MPM' counterstamp, hand-stamped weight/purity",
+      "assay_packaging": "Loose / Cloth bag",
+      "notes": "Hand-poured artisan bars; dimensions vary naturally due to hand pouring"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_int_001",
+    "item_kind": "BULLION",
+    "title": "Intaglio Mint High-Relief Tribute & Cryptid Rounds (1 oz & 2 oz) 2.0ozt",
+    "country": "United States",
+    "series": "High-Relief Tribute & Cryptid Rounds (1 oz & 2 oz)",
+    "denomination": "2.0 ozt",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Intaglio Mint",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "2.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "2.000000",
+    "gross_weight_grams": "62.2070",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Silver 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-INT-001"
+    },
+    "keywords": [
+      "INTAGLIO MINT",
+      "TWO TROY OUNCES",
+      ".999 FINE SILVER"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "INTAGLIO MINT"
+    ],
+    "extra_specs": {
+      "accreditation": "Private U.S. Mint",
+      "shape_type": "High-Relief Round",
+      "dimensions_mm": "39.0 x 5.8",
+      "security_features": "Ultra-high relief strike, radial starburst reverse",
+      "assay_packaging": "Capsule / Flip",
+      "notes": "39mm thick-planchet 2 oz rounds fit standard 39mm deep capsules"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_hyd_001",
+    "item_kind": "BULLION",
+    "title": "Highland Mint Morgan / Walking Liberty Replica Rounds & Bars 1.0ozt",
+    "country": "United States",
+    "series": "Morgan / Walking Liberty Replica Rounds & Bars",
+    "denomination": "1.0 ozt",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Highland Mint",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1035",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Silver 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-HYD-001"
+    },
+    "keywords": [
+      "HIGHLAND MINT",
+      "HM",
+      "ONE TROY OUNCE",
+      ".999 FINE SILVER"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "HIGHLAND MINT"
+    ],
+    "extra_specs": {
+      "accreditation": "Private U.S. Mint",
+      "shape_type": "Round / Bar",
+      "dimensions_mm": "39.0 x 3.0",
+      "security_features": "HM hallmark, reeded edge",
+      "assay_packaging": "Tube of 20 / Flip",
+      "notes": "High-volume U.S. private mint generic rounds and bars"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_nat_001",
+    "item_kind": "BULLION",
+    "title": "Nadir Metal Rafineri Nadir Minted Silver & Gold Bars (1g - 1kg) 1.0ozt",
+    "country": "Turkey",
+    "series": "Nadir Minted Silver & Gold Bars (1g - 1kg)",
+    "denomination": "1.0 ozt",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Nadir Metal Rafineri",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1035",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Silver & Gold 0.9999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-NAT-001"
+    },
+    "keywords": [
+      "NADIR",
+      "METAL RAFINERI",
+      "NMR",
+      "1 OZ",
+      "999.9",
+      "FINE SILVER"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "NADIR METAL RAFINERI"
+    ],
+    "extra_specs": {
+      "accreditation": "LBMA Good Delivery",
+      "shape_type": "Rectangular Bar",
+      "dimensions_mm": "47.0 x 27.0 x 2.6",
+      "security_features": "NMR logo, serial number",
+      "assay_packaging": "Blue tamper-evident assay card",
+      "notes": "LBMA Good Delivery refiner; serialized assay cards even on 1 oz silver"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_bul_ref_ger_001",
+    "item_kind": "BULLION",
+    "title": "Germania Mint Germania Cast Bars (1 oz - 100 oz) & Allegories Rounds 10.0ozt",
+    "country": "Poland",
+    "series": "Germania Cast Bars (1 oz - 100 oz) & Allegories Rounds",
+    "denomination": "10.0 ozt",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Germania Mint",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999900",
+    "weight_value": "10.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "10.000000",
+    "gross_weight_grams": "311.0348",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Silver 0.9999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "refiner_id": "REF-GER-001"
+    },
+    "keywords": [
+      "GERMANIA MINT",
+      "999.9",
+      "FINE SILVER",
+      "10 OZ"
+    ],
+    "secondary_keywords": [
+      "BULLION",
+      "GERMANIA MINT"
+    ],
+    "extra_specs": {
+      "accreditation": "Private European Mint",
+      "shape_type": "Cast Bar",
+      "dimensions_mm": "73.0 x 41.0 x 11.0",
+      "security_features": "Double-headed eagle, holographic security sticker on back, serial",
+      "assay_packaging": "Individual black collector box",
+      "notes": "Hologram seal with matching serial number on reverse of cast bars"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_boutique_bm_yps_001",
+    "item_kind": "VINTAGE_BAR",
+    "title": "Yeager's Poured Silver (YPS) — Hand-Poured Bars & 3D Art Pours",
+    "country": "USA",
+    "series": "Hand-Poured Bars & 3D Art Pours",
+    "denomination": "",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Yeager's Poured Silver (YPS)",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": null,
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "AG 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "entity_id": "BM_YPS_001"
+    },
+    "keywords": [
+      "YEAGERS POURED SILVER",
+      "YPS",
+      ".999 FS",
+      "HAND POURED"
+    ],
+    "secondary_keywords": [
+      "BOUTIQUE_POURED"
+    ],
+    "extra_specs": {
+      "standard_weights": "1oz;2oz;3oz;5oz;10oz;100g;250g;1kg",
+      "bar_dimensions_mm": "Varies by cast mold (hand-poured ripple/pirate/cube shapes)",
+      "assay_card_dimensions_mm": "None (Raw hand-poured; COA card on limited runs)",
+      "security_features": "Stamped YPS triangle/crossbones hallmark + weight + .999 FS",
+      "notes": "Boutique hand-poured collector premium; flag irregular cast dimensions as expected"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_boutique_bm_reckless_001",
+    "item_kind": "VINTAGE_BAR",
+    "title": "Reckless Metals — Hand-Poured Silver Bars & Loaf Pours",
+    "country": "USA",
+    "series": "Hand-Poured Silver Bars & Loaf Pours",
+    "denomination": "",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Reckless Metals",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": null,
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "AG 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "entity_id": "BM_RECKLESS_001"
+    },
+    "keywords": [
+      "RECKLESS METALS",
+      ".999 FINE SILVER"
+    ],
+    "secondary_keywords": [
+      "BOUTIQUE_POURED"
+    ],
+    "extra_specs": {
+      "standard_weights": "1oz;2oz;5oz;10oz;100g",
+      "bar_dimensions_mm": "Varies by cast mold",
+      "assay_card_dimensions_mm": "None (Raw poured)",
+      "security_features": "Stamped R-skull/anvil hallmark + weight + purity",
+      "notes": "Boutique poured silver; expect natural cooling lines and slight dimension variance"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_boutique_bm_mutiny_001",
+    "item_kind": "VINTAGE_BAR",
+    "title": "Mutiny Metals — Pirate & Hand-Poured Silver Series",
+    "country": "USA",
+    "series": "Pirate & Hand-Poured Silver Series",
+    "denomination": "",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Mutiny Metals",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": null,
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "AG 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "entity_id": "BM_MUTINY_001"
+    },
+    "keywords": [
+      "MUTINY METALS",
+      ".999 FINE SILVER"
+    ],
+    "secondary_keywords": [
+      "BOUTIQUE_POURED"
+    ],
+    "extra_specs": {
+      "standard_weights": "1oz;2oz;3oz;5oz;10oz",
+      "bar_dimensions_mm": "Varies by cast mold",
+      "assay_card_dimensions_mm": "None (Raw poured; numbered COA on limited editions)",
+      "security_features": "Stamped ship/anchor hallmark + serial number on limited pours",
+      "notes": "Boutique collector pour; prompt user to enter serial/edition number if stamped"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_boutique_bm_mkbarz_001",
+    "item_kind": "VINTAGE_BAR",
+    "title": "MK BarZ and Bullion — Hand-Poured Theme & Skull Bars",
+    "country": "USA",
+    "series": "Hand-Poured Theme & Skull Bars",
+    "denomination": "",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "MK BarZ and Bullion",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": null,
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "AG 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "entity_id": "BM_MKBARZ_001"
+    },
+    "keywords": [
+      "MK BARZ",
+      ".999 FS",
+      "MKB"
+    ],
+    "secondary_keywords": [
+      "BOUTIQUE_POURED"
+    ],
+    "extra_specs": {
+      "standard_weights": "0.5oz;1oz;2oz;3oz;5oz;10oz",
+      "bar_dimensions_mm": "Varies by cast mold",
+      "assay_card_dimensions_mm": "None (Raw poured)",
+      "security_features": "Stamped MKB hallmark + weight + .999 FS",
+      "notes": "Boutique poured silver; wide variety of custom shapes"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_boutique_bm_bison_001",
+    "item_kind": "VINTAGE_BAR",
+    "title": "Bison Bullion — Hand-Poured Bars & Comex Slice Pours",
+    "country": "USA",
+    "series": "Hand-Poured Bars & Comex Slice Pours",
+    "denomination": "",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Bison Bullion",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": null,
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "AG 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "entity_id": "BM_BISON_001"
+    },
+    "keywords": [
+      "BISON BULLION",
+      ".999 FINE SILVER"
+    ],
+    "secondary_keywords": [
+      "BOUTIQUE_POURED"
+    ],
+    "extra_specs": {
+      "standard_weights": "1oz;2oz;3oz;5oz;10oz;25oz;50oz;100oz",
+      "bar_dimensions_mm": "Varies by cast mold (loaf/bar)",
+      "assay_card_dimensions_mm": "None (Raw poured)",
+      "security_features": "Stamped bison silhouette + weight + .999 Fine Silver",
+      "notes": "Known for hand-poured loaves and stamped Comex bar slices"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_boutique_bm_atlantis_001",
+    "item_kind": "VINTAGE_BAR",
+    "title": "Atlantis Mint — Vintage Hand-Poured Loaf & Skull Bars",
+    "country": "USA",
+    "series": "Vintage Hand-Poured Loaf & Skull Bars",
+    "denomination": "",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Atlantis Mint",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": null,
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "AG 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "entity_id": "BM_ATLANTIS_001"
+    },
+    "keywords": [
+      "ATLANTIS MINT",
+      ".999 FINE SILVER"
+    ],
+    "secondary_keywords": [
+      "BOUTIQUE_POURED"
+    ],
+    "extra_specs": {
+      "standard_weights": "0.5oz;1oz;2oz;5oz;10oz",
+      "bar_dimensions_mm": "Varies by cast mold",
+      "assay_card_dimensions_mm": "None (Raw poured)",
+      "security_features": "Stamped AM shield/anchor or dragon/skull stamp",
+      "notes": "Discontinued/vintage poured mint; carries secondary collector premium"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_boutique_bm_prospectors_001",
+    "item_kind": "VINTAGE_BAR",
+    "title": "Prospectors Gold & Gems — Hand-Poured Silver Loaf Bars",
+    "country": "USA",
+    "series": "Hand-Poured Silver Loaf Bars",
+    "denomination": "",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Prospectors Gold & Gems",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": null,
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "AG 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "entity_id": "BM_PROSPECTORS_001"
+    },
+    "keywords": [
+      "PROSPECTORS GOLD & GEMS",
+      ".999 FINE SILVER"
+    ],
+    "secondary_keywords": [
+      "BOUTIQUE_POURED"
+    ],
+    "extra_specs": {
+      "standard_weights": "1oz;2oz;3oz;5oz;10oz;25oz;100oz",
+      "bar_dimensions_mm": "Varies by cast mold",
+      "assay_card_dimensions_mm": "None (Raw poured)",
+      "security_features": "Stamped pickaxe/pan hallmark + weight + .999 Fine Silver",
+      "notes": "Classic chunky hand-poured loaf bars; verify weight on scale"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_boutique_bm_pioneer_001",
+    "item_kind": "VINTAGE_BAR",
+    "title": "Pioneer Metals — Cast Silver Loaf Bars",
+    "country": "USA",
+    "series": "Cast Silver Loaf Bars",
+    "denomination": "",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Pioneer Metals",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": null,
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "AG 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "entity_id": "BM_PIONEER_001"
+    },
+    "keywords": [
+      "PIONEER METALS",
+      ".999 FINE SILVER"
+    ],
+    "secondary_keywords": [
+      "BOUTIQUE_POURED"
+    ],
+    "extra_specs": {
+      "standard_weights": "5oz;10oz;100oz",
+      "bar_dimensions_mm": "10oz: 55.5 x 31.8 x 18.0 | 100oz: 152.0 x 65.0 x 32.0",
+      "assay_card_dimensions_mm": "None (Shrink-wrapped or raw)",
+      "security_features": "Stamped Pioneer prospector emblem + weight + .999 Fine Silver",
+      "notes": "Popular low-premium cast loaf bars; compact thick footprint"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_boutique_bm_2islands_001",
+    "item_kind": "VINTAGE_BAR",
+    "title": "Two Islands Bullion / Vintage Pours — Hand-Poured Collector Bars",
+    "country": "USA",
+    "series": "Hand-Poured Collector Bars",
+    "denomination": "",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Two Islands Bullion / Vintage Pours",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": null,
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "AG 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "entity_id": "BM_2ISLANDS_001"
+    },
+    "keywords": [
+      "TWO ISLANDS",
+      ".999 FS"
+    ],
+    "secondary_keywords": [
+      "BOUTIQUE_POURED"
+    ],
+    "extra_specs": {
+      "standard_weights": "1oz;2oz;5oz;10oz",
+      "bar_dimensions_mm": "Varies by cast mold",
+      "assay_card_dimensions_mm": "None (Raw poured)",
+      "security_features": "Stamped palm/island hallmark + .999 FS",
+      "notes": "Boutique hand-poured silver; expect cast surface texture"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_boutique_wm_royalmint_au_001",
+    "item_kind": "BULLION",
+    "title": "The Royal Mint — Britannia & Una and the Lion Minted Gold Bars",
+    "country": "United Kingdom",
+    "series": "Britannia & Una and the Lion Minted Gold Bars",
+    "denomination": "",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "The Royal Mint",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": null,
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "AU 0.9999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "entity_id": "WM_ROYALMINT_AU_001"
+    },
+    "keywords": [
+      "THE ROYAL MINT",
+      "BRITANNIA",
+      "999.9",
+      "FINE GOLD"
+    ],
+    "secondary_keywords": [
+      "WORLD_SOVEREIGN_BAR"
+    ],
+    "extra_specs": {
+      "standard_weights": "1g;5g;10g;20g;1oz;50g;100g",
+      "bar_dimensions_mm": "1g: 15.0 x 8.7 x 0.45 | 10g: 27.0 x 16.0 x 1.3 | 1oz: 42.0 x 24.5 x 1.8",
+      "assay_card_dimensions_mm": "85.6 x 54.0 (ISO CR80 standard blister card)",
+      "security_features": "Latent image feature + micro-textured wave background + serialized assay card",
+      "notes": "High-security sovereign minted bar; tilt to verify trident/padlock latent security feature"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_boutique_wm_royalmint_ag_001",
+    "item_kind": "BULLION",
+    "title": "The Royal Mint — Britannia & Three Graces Minted Silver Bars",
+    "country": "United Kingdom",
+    "series": "Britannia & Three Graces Minted Silver Bars",
+    "denomination": "",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "The Royal Mint",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": null,
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "AG 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "entity_id": "WM_ROYALMINT_AG_001"
+    },
+    "keywords": [
+      "THE ROYAL MINT",
+      "BRITANNIA",
+      "999",
+      "FINE SILVER"
+    ],
+    "secondary_keywords": [
+      "WORLD_SOVEREIGN_BAR"
+    ],
+    "extra_specs": {
+      "standard_weights": "1oz;10oz;100oz",
+      "bar_dimensions_mm": "1oz: 49.96 x 28.98 x 2.2 | 10oz: 89.0 x 51.9 x 6.6 | 100oz: 146.9 x 84.4 x 25.0",
+      "assay_card_dimensions_mm": "1oz/10oz: Sealed polymer sleeve or blister card",
+      "security_features": "Micro-dot wave security pattern + latent trident/padlock + unique serial on 10oz/100oz",
+      "notes": "Sovereign silver bar; inspect micro-dot wave security field on reverse"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_boutique_wm_rcm_au_001",
+    "item_kind": "BULLION",
+    "title": "Royal Canadian Mint (RCM) — Maple Leaf Minted Gold Bars (Assay Card)",
+    "country": "Canada",
+    "series": "Maple Leaf Minted Gold Bars (Assay Card)",
+    "denomination": "",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Royal Canadian Mint (RCM)",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": null,
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "AU 0.9999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "entity_id": "WM_RCM_AU_001"
+    },
+    "keywords": [
+      "ROYAL CANADIAN MINT",
+      "MONNAIE ROYALE CANADIENNE",
+      "9999",
+      "FINE GOLD OR PUR"
+    ],
+    "secondary_keywords": [
+      "WORLD_SOVEREIGN_BAR"
+    ],
+    "extra_specs": {
+      "standard_weights": "1g;5g;10g;1oz",
+      "bar_dimensions_mm": "1g: 14.7 x 8.9 x 0.45 | 1oz: 41.0 x 24.0 x 1.8",
+      "assay_card_dimensions_mm": "85.0 x 54.0 (Tamper-evident red/black/blue RCM assay card)",
+      "security_features": "Micro-engraved maple leaf privy + serrated edges + unique serial number",
+      "notes": "Sovereign gold bar; verify tamper-evident edge seal on assay card"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_boutique_wm_rcm_ag_001",
+    "item_kind": "BULLION",
+    "title": "Royal Canadian Mint (RCM) — 10 oz & 100 oz Minted/Cast Silver Bars",
+    "country": "Canada",
+    "series": "10 oz & 100 oz Minted/Cast Silver Bars",
+    "denomination": "",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Royal Canadian Mint (RCM)",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999900",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": null,
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "AG 0.9999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "entity_id": "WM_RCM_AG_001"
+    },
+    "keywords": [
+      "ROYAL CANADIAN MINT",
+      "9999",
+      "FINE SILVER ARGENT PUR"
+    ],
+    "secondary_keywords": [
+      "WORLD_SOVEREIGN_BAR"
+    ],
+    "extra_specs": {
+      "standard_weights": "10oz;100oz",
+      "bar_dimensions_mm": "10oz: 90.0 x 51.9 x 7.0 | 100oz: 185.0 x 80.5 x 22.0",
+      "assay_card_dimensions_mm": "10oz: Heavy-duty sealed vinyl sleeve | 100oz: Raw cast",
+      "security_features": "10oz: Micro-engraved maple leaf + radial lines + reeded edges + unique serial",
+      "notes": "Flagship .9999 fine sovereign silver bar; 10oz fits standard 10oz acrylic capsules"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_boutique_wm_perth_au_001",
+    "item_kind": "BULLION",
+    "title": "The Perth Mint — Kangaroo Minted Gold Bars (Green/Black Assay)",
+    "country": "Australia",
+    "series": "Kangaroo Minted Gold Bars (Green/Black Assay)",
+    "denomination": "",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "The Perth Mint",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": null,
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "AU 0.9999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "entity_id": "WM_PERTH_AU_001"
+    },
+    "keywords": [
+      "THE PERTH MINT AUSTRALIA",
+      "9999",
+      "FINE GOLD"
+    ],
+    "secondary_keywords": [
+      "WORLD_SOVEREIGN_BAR"
+    ],
+    "extra_specs": {
+      "standard_weights": "1g;2.5g;5g;10g;20g;1oz;50g;100g",
+      "bar_dimensions_mm": "1g: 14.6 x 8.6 x 0.5 | 5g: 23.1 x 14.1 x 1.0 | 10g: 30.6 x 18.1 x 1.1 | 1oz: 41.6 x 24.6 x 2.0",
+      "assay_card_dimensions_mm": "85.0 x 54.0 (Tamper-evident black/green assay card)",
+      "security_features": "Tamper-evident void film on card edges + repeating kangaroo reverse + serial number",
+      "notes": "Sovereign gold bar; check card edges for TAMPERED/VOID pattern"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_boutique_wm_perth_ag_001",
+    "item_kind": "BULLION",
+    "title": "The Perth Mint — Kangaroo Minted & Cast Silver Bars",
+    "country": "Australia",
+    "series": "Kangaroo Minted & Cast Silver Bars",
+    "denomination": "",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "The Perth Mint",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999900",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": null,
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "AG 0.9999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "entity_id": "WM_PERTH_AG_001"
+    },
+    "keywords": [
+      "THE PERTH MINT",
+      "9999",
+      "FINE SILVER"
+    ],
+    "secondary_keywords": [
+      "WORLD_SOVEREIGN_BAR"
+    ],
+    "extra_specs": {
+      "standard_weights": "1oz;10oz;20oz;1kg;100oz",
+      "bar_dimensions_mm": "1oz Minted: 47.6 x 27.6 x 2.7 | 1kg Cast: 102.0 x 52.0 x 19.5 | 100oz Cast: 155.0 x 72.0 x 28.0",
+      "assay_card_dimensions_mm": "1oz Minted: 85.0 x 54.0 assay card | Cast: Raw",
+      "security_features": "Swan hallmark + serialized assay card on minted 1oz; stamped swan on cast",
+      "notes": "Sovereign .9999 silver bar; note vintage 1oz bars lack serial numbers"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_boutique_wm_austrian_001",
+    "item_kind": "BULLION",
+    "title": "Austrian Mint (Münze Österreich) — Kinebar Hologram Gold Bars",
+    "country": "Austria",
+    "series": "Kinebar Hologram Gold Bars",
+    "denomination": "",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Austrian Mint (Münze Österreich)",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": null,
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "AU 0.9999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "entity_id": "WM_AUSTRIAN_001"
+    },
+    "keywords": [
+      "MUNZE OSTERREICH",
+      "KINEBAR",
+      "999.9",
+      "FINE GOLD"
+    ],
+    "secondary_keywords": [
+      "WORLD_SOVEREIGN_BAR"
+    ],
+    "extra_specs": {
+      "standard_weights": "1g;2g;5g;10g;20g;1oz",
+      "bar_dimensions_mm": "1g: 15.0 x 8.5 x 0.45 | 5g: 23.0 x 14.0 x 0.9 | 10g: 31.0 x 18.0 x 1.1 | 1oz: 40.4 x 23.3 x 1.8",
+      "assay_card_dimensions_mm": "85.0 x 54.0 (ISO CR80 serialized assay card)",
+      "security_features": "Kinegram diffractive hologram embossed directly onto gold reverse",
+      "notes": "Manufactured with Argor-Heraeus Kinegram security foil; check color-shifting Lipizzaner horse"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_boutique_wm_rand_001",
+    "item_kind": "BULLION",
+    "title": "Rand Refinery — Loxodonta Elephant Minted Gold & Silver Bars",
+    "country": "South Africa",
+    "series": "Loxodonta Elephant Minted Gold & Silver Bars",
+    "denomination": "",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Rand Refinery",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": null,
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "AU;AG 0.9999 (AU);0.999 (AG)",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "entity_id": "WM_RAND_001"
+    },
+    "keywords": [
+      "RAND REFINERY",
+      "LOXODONTA",
+      "999.9",
+      "999"
+    ],
+    "secondary_keywords": [
+      "WORLD_SOVEREIGN_BAR"
+    ],
+    "extra_specs": {
+      "standard_weights": "1g;2.5g;5g;10g;1oz (AU) | 1oz;10oz;100oz (AG)",
+      "bar_dimensions_mm": "1oz AU: 41.5 x 24.5 x 1.8 | 1oz AG: 50.0 x 29.0 x 2.3",
+      "assay_card_dimensions_mm": "85.0 x 54.0 (ISO CR80 serialized assay card)",
+      "security_features": "Unique serial number + stamped elephant motif + sealed assay card",
+      "notes": "Official refiner of Krugerrand blanks; verify assay serial match"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_boutique_wm_casa_001",
+    "item_kind": "BULLION",
+    "title": "Casa de Moneda de México — Libertad & Banco de México Gold/Silver Bars",
+    "country": "Mexico",
+    "series": "Libertad & Banco de México Gold/Silver Bars",
+    "denomination": "",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Casa de Moneda de México",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": null,
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "AU;AG 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "entity_id": "WM_CASA_001"
+    },
+    "keywords": [
+      "CASA DE MONEDA DE MEXICO",
+      "BANCO DE MEXICO",
+      "LEY .999"
+    ],
+    "secondary_keywords": [
+      "WORLD_SOVEREIGN_BAR"
+    ],
+    "extra_specs": {
+      "standard_weights": "1oz;5oz;10oz;1kg",
+      "bar_dimensions_mm": "Varies by issue (rectangular minted/cast)",
+      "assay_card_dimensions_mm": "85.0 x 54.0 (Modern minted issues)",
+      "security_features": "Mo mintmark + unique serial number + official Banco de México seal",
+      "notes": "Sovereign Mexican bullion bars carry strong collector premiums"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_boutique_wm_istanbul_001",
+    "item_kind": "BULLION",
+    "title": "Istanbul Gold Refinery (IGR) — Minted Gold & Silver Bars in Assay",
+    "country": "Turkey",
+    "series": "Minted Gold & Silver Bars in Assay",
+    "denomination": "",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Istanbul Gold Refinery (IGR)",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": null,
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "AU;AG 0.9999 (AU);0.999 (AG)",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "entity_id": "WM_ISTANBUL_001"
+    },
+    "keywords": [
+      "ISTANBUL GOLD REFINERY",
+      "IGR",
+      "999.9",
+      "999"
+    ],
+    "secondary_keywords": [
+      "WORLD_SOVEREIGN_BAR"
+    ],
+    "extra_specs": {
+      "standard_weights": "0.5g;1g;2.5g;5g;10g;20g;1oz;50g;100g (AU) | 1oz;10oz;1kg (AG)",
+      "bar_dimensions_mm": "1g AU: 15.0 x 8.5 x 0.5 | 1oz AU: 41.0 x 24.0 x 1.8 | 1oz AG: 47.0 x 27.0 x 2.6",
+      "assay_card_dimensions_mm": "85.0 x 54.0 (ISO CR80 blue/white assay card)",
+      "security_features": "UV-reactive invisible IGR logo + hidden serial seal + oval security hologram",
+      "notes": "LBMA accredited; check UV fluorescence on assay card reverse"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_boutique_assay_spec_001",
+    "item_kind": "BULLION",
+    "title": "Standard ISO CR80 Assay Card (PAMP / Perth / RCM / Royal Mint / IGR) — Standard Credit-Card Size Assay Blister",
+    "country": "Global",
+    "series": "Standard Credit-Card Size Assay Blister",
+    "denomination": "",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Standard ISO CR80 Assay Card (PAMP / Perth / RCM / Royal Mint / IGR)",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": null,
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "AU;AG;PT;PD N/A",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "entity_id": "ASSAY_SPEC_001"
+    },
+    "keywords": [
+      "ASSAY",
+      "CERTIFIED ASSAYER",
+      "FINE GOLD",
+      "FINE SILVER"
+    ],
+    "secondary_keywords": [
+      "ASSAY_DIMENSIONS"
+    ],
+    "extra_specs": {
+      "standard_weights": "Fits 0.5g to 100g minted bars",
+      "bar_dimensions_mm": "Bar cavity varies by weight",
+      "assay_card_dimensions_mm": "85.60 x 53.98 x 2.50 to 4.50 mm (thickness varies with bar)",
+      "security_features": "Standardized wallet/binder sleeve size; compatible with standard 20-pocket currency pages",
+      "notes": "UI Reticle Hint: Use 3:4 or Vertical Card Reticle for full assay card capture"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_boutique_assay_spec_002",
+    "item_kind": "BULLION",
+    "title": "Valcambi Suisse / Credit Suisse Small Assay Card — Compact Assay Blister (1g–10g)",
+    "country": "Switzerland",
+    "series": "Compact Assay Blister (1g–10g)",
+    "denomination": "",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Valcambi Suisse / Credit Suisse Small Assay Card",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": null,
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "AU;AG;PT;PD N/A",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "entity_id": "ASSAY_SPEC_002"
+    },
+    "keywords": [
+      "VALCAMBI SUISSE",
+      "CHI ESSAYEUR FONDEUR"
+    ],
+    "secondary_keywords": [
+      "ASSAY_DIMENSIONS"
+    ],
+    "extra_specs": {
+      "standard_weights": "Fits 1g;2.5g;5g;10g bars",
+      "bar_dimensions_mm": "Bar cavity varies by weight",
+      "assay_card_dimensions_mm": "54.0 x 85.0 mm (Standard) or 38.0 x 55.0 mm (Vintage mini-card)",
+      "security_features": "Orange/green/blue Valcambi assay backing with assayer signature + serial",
+      "notes": "Note: Vintage Credit Suisse/Valcambi 1g–5g cards often use smaller 38x55mm blisters"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_boutique_assay_spec_003",
+    "item_kind": "BULLION",
+    "title": "Valcambi CombiBar Standard Blister Card — Breakable Grid Assay Card (20x1g; 50x1g; 100x1g; 10x1/10oz)",
+    "country": "Switzerland",
+    "series": "Breakable Grid Assay Card (20x1g; 50x1g; 100x1g; 10x1/10oz)",
+    "denomination": "",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Valcambi CombiBar Standard Blister Card",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": null,
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "AU;AG;PT;PD N/A",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "entity_id": "ASSAY_SPEC_003"
+    },
+    "keywords": [
+      "COMBIBAR",
+      "VALCAMBI SUISSE",
+      "50 X 1G",
+      "100 X 1G"
+    ],
+    "secondary_keywords": [
+      "ASSAY_DIMENSIONS"
+    ],
+    "extra_specs": {
+      "standard_weights": "20g;50g;100g;1oz total",
+      "bar_dimensions_mm": "50x1g Grid: 74.0 x 52.0 x 0.8 (AU) | 100x1g AG: 105.0 x 74.0 x 1.3",
+      "assay_card_dimensions_mm": "85.0 x 54.0 mm (20g/50g) | 125.0 x 88.0 mm (100g Silver CombiBar)",
+      "security_features": "Precision break-lines + individual 1g stamps + matching serial on card and bar",
+      "notes": "Auto-prompt user if storing intact sheet vs. broken loose 1g pieces"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_boutique_assay_spec_004",
+    "item_kind": "BULLION",
+    "title": "Geiger Edelmetalle Security Line & Original Assay Capsule — Square Bar Sealed Blister / Hard Capsule",
+    "country": "Germany",
+    "series": "Square Bar Sealed Blister / Hard Capsule",
+    "denomination": "",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Geiger Edelmetalle Security Line & Original Assay Capsule",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": null,
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "AU;AG;CU N/A",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "entity_id": "ASSAY_SPEC_004"
+    },
+    "keywords": [
+      "GEIGER EDELMETALLE",
+      "ORIGINAL",
+      "SECURITY LINE"
+    ],
+    "secondary_keywords": [
+      "ASSAY_DIMENSIONS"
+    ],
+    "extra_specs": {
+      "standard_weights": "1g;5g;10g;20g;1oz;50g;100g",
+      "bar_dimensions_mm": "1g: 9.8 x 9.8 | 5g: 18.0 x 18.0 | 10g: 23.0 x 23.0 | 1oz: 33.0 x 33.0 | 100g: 46.5 x 46.5",
+      "assay_card_dimensions_mm": "Small Assay Card (1g–10g): 54.0 x 85.0 mm | 1oz/50g/100g: Tight square acrylic capsule",
+      "security_features": "Blue UV-reactive Schloss Güldengossa + serial number + pearl-finish reverse",
+      "notes": "Note: 1g bars sold both in 30-bar Multicard sheets and individual 85x54mm assay cards"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_boutique_assay_spec_005",
+    "item_kind": "BULLION",
+    "title": "Argor-Heraeus & Heraeus Standard Assay Card — Minted Bar Assay Blister (1g–100g)",
+    "country": "Switzerland/Germany",
+    "series": "Minted Bar Assay Blister (1g–100g)",
+    "denomination": "",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Argor-Heraeus & Heraeus Standard Assay Card",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": null,
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "AU;AG;PT;PD N/A",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "entity_id": "ASSAY_SPEC_005"
+    },
+    "keywords": [
+      "ARGOR HERAEUS",
+      "HERAEUS",
+      "MELTER ASSAYER"
+    ],
+    "secondary_keywords": [
+      "ASSAY_DIMENSIONS"
+    ],
+    "extra_specs": {
+      "standard_weights": "1g;2g;5g;10g;20g;1oz;50g;100g",
+      "bar_dimensions_mm": "1g: 15.0 x 8.5 | 10g: 31.0 x 18.0 | 1oz: 40.4 x 23.3 | 100g: 55.0 x 31.0",
+      "assay_card_dimensions_mm": "85.0 x 54.0 mm (ISO CR80 blue/black tamper-evident card)",
+      "security_features": "Tamper-evident border seal + unique serial number + optional Kinegram hologram",
+      "notes": "LBMA Good Delivery; bar dimensions match Austrian Mint Kinebars"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_boutique_assay_spec_006",
+    "item_kind": "BULLION",
+    "title": "Sunshine Minting (SMI) MintMark SI Assay Card — Minted Bar Blister with Security Lens Feature",
+    "country": "USA",
+    "series": "Minted Bar Blister with Security Lens Feature",
+    "denomination": "",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Sunshine Minting (SMI) MintMark SI Assay Card",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999000",
+    "weight_value": "0.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": null,
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "AU;AG N/A",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "entity_id": "ASSAY_SPEC_006"
+    },
+    "keywords": [
+      "SUNSHINE MINTING",
+      "SMI",
+      "MINTMARK SI"
+    ],
+    "secondary_keywords": [
+      "ASSAY_DIMENSIONS"
+    ],
+    "extra_specs": {
+      "standard_weights": "1g;5g;10g;1oz;5oz;10oz",
+      "bar_dimensions_mm": "1oz AG: 50.0 x 29.0 x 2.3 | 1oz AU: 41.0 x 24.0 x 1.8",
+      "assay_card_dimensions_mm": "85.0 x 54.0 mm (1g–1oz) | Sealed vinyl pouch (5oz–10oz)",
+      "security_features": "Micro-engraved MintMark SI circle (reveals VALID under decoder lens)",
+      "notes": "Remind user to verify MintMark SI circle with decoder lens"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_frac_grain_1_8_au",
+    "item_kind": "BULLION",
+    "title": "Benchmark Strategic Metals 1/8 grain Gold Grain Assay Card",
+    "country": "United States",
+    "series": "Grain Assay Card",
+    "denomination": "1/8 grain",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Benchmark Strategic Metals",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "0.000260",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000260",
+    "gross_weight_grams": "0.0081",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Gold 0.9999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_id": "GRAIN_1_8_AU"
+    },
+    "keywords": [
+      "1/8 GRAIN",
+      "0.125 GRAIN",
+      "999.9 FINE GOLD",
+      "BENCHMARK"
+    ],
+    "secondary_keywords": [
+      "FRACTIONAL",
+      "FRACTIONAL_GRAIN_CARDS"
+    ],
+    "extra_specs": {
+      "labeled_weight": "1/8",
+      "unit_type": "grain",
+      "exact_troy_oz": "0.000260417",
+      "exact_grams": "0.00809986",
+      "card_format": "CR80_Assay_Card",
+      "card_dimensions_mm": "85.6x54.0",
+      "security_and_verification_notes": "1 troy oz = 480 grains; do not confuse grain (gr) with gram (g)"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_frac_grain_1_4_au",
+    "item_kind": "BULLION",
+    "title": "Benchmark Strategic Metals 1/4 grain Gold Grain Assay Card",
+    "country": "United States",
+    "series": "Grain Assay Card",
+    "denomination": "1/4 grain",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Benchmark Strategic Metals",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "0.000521",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.000521",
+    "gross_weight_grams": "0.0162",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Gold 0.9999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_id": "GRAIN_1_4_AU"
+    },
+    "keywords": [
+      "1/4 GRAIN",
+      "0.25 GRAIN",
+      "999.9 FINE GOLD"
+    ],
+    "secondary_keywords": [
+      "FRACTIONAL",
+      "FRACTIONAL_GRAIN_CARDS"
+    ],
+    "extra_specs": {
+      "labeled_weight": "1/4",
+      "unit_type": "grain",
+      "exact_troy_oz": "0.000520833",
+      "exact_grams": "0.01619973",
+      "card_format": "CR80_Assay_Card",
+      "card_dimensions_mm": "85.6x54.0",
+      "security_and_verification_notes": "1/4 grain = 1/1920 ozt"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_frac_grain_1_2_au",
+    "item_kind": "BULLION",
+    "title": "Benchmark Strategic Metals 1/2 grain Gold Grain Assay Card",
+    "country": "United States",
+    "series": "Grain Assay Card",
+    "denomination": "1/2 grain",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Benchmark Strategic Metals",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "0.001042",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.001042",
+    "gross_weight_grams": "0.0324",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Gold 0.9999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_id": "GRAIN_1_2_AU"
+    },
+    "keywords": [
+      "1/2 GRAIN",
+      "0.5 GRAIN",
+      "999.9 FINE GOLD"
+    ],
+    "secondary_keywords": [
+      "FRACTIONAL",
+      "FRACTIONAL_GRAIN_CARDS"
+    ],
+    "extra_specs": {
+      "labeled_weight": "1/2",
+      "unit_type": "grain",
+      "exact_troy_oz": "0.001041667",
+      "exact_grams": "0.03239946",
+      "card_format": "CR80_Assay_Card",
+      "card_dimensions_mm": "85.6x54.0",
+      "security_and_verification_notes": "1/2 grain = 1/960 ozt"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_frac_grain_1_au",
+    "item_kind": "BULLION",
+    "title": "Benchmark Strategic Metals 1.0 grain Gold Grain Assay Card",
+    "country": "United States",
+    "series": "Grain Assay Card",
+    "denomination": "1.0 grain",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Benchmark Strategic Metals",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "0.002083",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.002083",
+    "gross_weight_grams": "0.0648",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Gold 0.9999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_id": "GRAIN_1_AU"
+    },
+    "keywords": [
+      "1 GRAIN",
+      "ONE GRAIN",
+      "999.9 FINE GOLD"
+    ],
+    "secondary_keywords": [
+      "FRACTIONAL",
+      "FRACTIONAL_GRAIN_CARDS"
+    ],
+    "extra_specs": {
+      "labeled_weight": "1.0",
+      "unit_type": "grain",
+      "exact_troy_oz": "0.002083333",
+      "exact_grams": "0.06479891",
+      "card_format": "CR80_Assay_Card",
+      "card_dimensions_mm": "85.6x54.0",
+      "security_and_verification_notes": "1 grain = 1/480 ozt (~0.0648g)"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_frac_grain_1_ag",
+    "item_kind": "BULLION",
+    "title": "Benchmark Strategic Metals 1.0 grain Silver Grain Assay Card",
+    "country": "United States",
+    "series": "Grain Assay Card",
+    "denomination": "1.0 grain",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Benchmark Strategic Metals",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "0.002083",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.002083",
+    "gross_weight_grams": "0.0648",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Silver 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_id": "GRAIN_1_AG"
+    },
+    "keywords": [
+      "1 GRAIN",
+      "ONE GRAIN",
+      "999 FINE SILVER"
+    ],
+    "secondary_keywords": [
+      "FRACTIONAL",
+      "FRACTIONAL_GRAIN_CARDS"
+    ],
+    "extra_specs": {
+      "labeled_weight": "1.0",
+      "unit_type": "grain",
+      "exact_troy_oz": "0.002083333",
+      "exact_grams": "0.06479891",
+      "card_format": "CR80_Assay_Card",
+      "card_dimensions_mm": "85.6x54.0",
+      "security_and_verification_notes": "1 grain silver ingot sealed in laminated card"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_frac_grain_1_pt",
+    "item_kind": "BULLION",
+    "title": "Grainmint 1.0 grain Platinum RAW Bullion Card",
+    "country": "United States",
+    "series": "RAW Bullion Card",
+    "denomination": "1.0 grain",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Grainmint",
+    "valid_mint_marks": [],
+    "metal_type": "PLATINUM",
+    "purity": "0.999500",
+    "weight_value": "0.002083",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.002083",
+    "gross_weight_grams": "0.0648",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Platinum 0.9995",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_id": "GRAIN_1_PT"
+    },
+    "keywords": [
+      "1 GRAIN",
+      "GRAINMINT",
+      "999.5 PLATINUM"
+    ],
+    "secondary_keywords": [
+      "FRACTIONAL",
+      "FRACTIONAL_GRAIN_CARDS"
+    ],
+    "extra_specs": {
+      "labeled_weight": "1.0",
+      "unit_type": "grain",
+      "exact_troy_oz": "0.002083333",
+      "exact_grams": "0.06479891",
+      "card_format": "CR80_Assay_Card",
+      "card_dimensions_mm": "85.6x54.0",
+      "security_and_verification_notes": "Available in 1/4 1/2 and 1 grain raw bullion cards"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_frac_grain_1_cu",
+    "item_kind": "BULLION",
+    "title": "Generic Private Mint 1.0 grain Copper Grain Assay Card",
+    "country": "United States",
+    "series": "Grain Assay Card",
+    "denomination": "1.0 grain",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Generic Private Mint",
+    "valid_mint_marks": [],
+    "metal_type": "COPPER",
+    "purity": "0.999000",
+    "weight_value": "0.002083",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.002083",
+    "gross_weight_grams": "0.0648",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Copper 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_id": "GRAIN_1_CU"
+    },
+    "keywords": [
+      "1 GRAIN",
+      "999 FINE COPPER"
+    ],
+    "secondary_keywords": [
+      "FRACTIONAL",
+      "FRACTIONAL_GRAIN_CARDS"
+    ],
+    "extra_specs": {
+      "labeled_weight": "1.0",
+      "unit_type": "grain",
+      "exact_troy_oz": "0.002083333",
+      "exact_grams": "0.06479891",
+      "card_format": "CR80_Assay_Card",
+      "card_dimensions_mm": "85.6x54.0",
+      "security_and_verification_notes": "Novelty fractional copper grain card"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_frac_grain_trio_1gr",
+    "item_kind": "BULLION",
+    "title": "Patriot Coins 1+1+1 grain Multi_Au_Ag_Pt Fractional Bar Trio Card",
+    "country": "United States",
+    "series": "Fractional Bar Trio Card",
+    "denomination": "1+1+1 grain",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Patriot Coins",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999000",
+    "weight_value": "0.006250",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.006250",
+    "gross_weight_grams": "0.1944",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Multi_Au_Ag_Pt 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_id": "GRAIN_TRIO_1GR"
+    },
+    "keywords": [
+      "1 GRAIN",
+      "GOLD",
+      "SILVER",
+      "PLATINUM",
+      "TRIO"
+    ],
+    "secondary_keywords": [
+      "FRACTIONAL",
+      "FRACTIONAL_GRAIN_CARDS"
+    ],
+    "extra_specs": {
+      "labeled_weight": "1+1+1",
+      "unit_type": "grain",
+      "exact_troy_oz": "0.00625",
+      "exact_grams": "0.19439673",
+      "card_format": "Three_Slot_Assay_Card",
+      "card_dimensions_mm": "85.6x54.0",
+      "security_and_verification_notes": "Contains 3 distinct 1-grain ingots (Au + Ag + Pt); split melt math by metal"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_frac_micro_1_1000_au",
+    "item_kind": "BULLION",
+    "title": "Acre Bullion / Private Mints 1/1000 ozt Gold 1/1000 oz Assay Card",
+    "country": "United States",
+    "series": "1/1000 oz Assay Card",
+    "denomination": "1/1000 ozt",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Acre Bullion / Private Mints",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "0.001000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.001000",
+    "gross_weight_grams": "0.0311",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Gold 0.9999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_id": "MICRO_1_1000_AU"
+    },
+    "keywords": [
+      "1/1000 OZ",
+      "0.001 OZ",
+      "999.9 GOLD"
+    ],
+    "secondary_keywords": [
+      "FRACTIONAL",
+      "MICRO_TROY_OZ_CARDS"
+    ],
+    "extra_specs": {
+      "labeled_weight": "1/1000",
+      "unit_type": "ozt",
+      "exact_troy_oz": "0.001",
+      "exact_grams": "0.03110348",
+      "card_format": "CR80_Assay_Card",
+      "card_dimensions_mm": "85.6x54.0",
+      "security_and_verification_notes": "1/1000 ozt = 0.48 grains = 0.0311g"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_frac_micro_1_1000_pt",
+    "item_kind": "BULLION",
+    "title": "Private Mint COA 1/1000 ozt Platinum 1/1000 oz Platinum Card",
+    "country": "United States",
+    "series": "1/1000 oz Platinum Card",
+    "denomination": "1/1000 ozt",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Private Mint COA",
+    "valid_mint_marks": [],
+    "metal_type": "PLATINUM",
+    "purity": "0.999500",
+    "weight_value": "0.001000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.001000",
+    "gross_weight_grams": "0.0311",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Platinum 0.9995",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_id": "MICRO_1_1000_PT"
+    },
+    "keywords": [
+      "1/1000 OZ",
+      "999.5 PLATINUM",
+      "COA"
+    ],
+    "secondary_keywords": [
+      "FRACTIONAL",
+      "MICRO_TROY_OZ_CARDS"
+    ],
+    "extra_specs": {
+      "labeled_weight": "1/1000",
+      "unit_type": "ozt",
+      "exact_troy_oz": "0.001",
+      "exact_grams": "0.03110348",
+      "card_format": "COA_Assay_Card",
+      "card_dimensions_mm": "85.6x54.0",
+      "security_and_verification_notes": "Collectible theme series (Kookaburra Medusa Dragon etc.)"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_frac_micro_1_500_au",
+    "item_kind": "BULLION",
+    "title": "Private Mint COA 1/500 ozt Gold 1/500 oz Gold Card",
+    "country": "United States",
+    "series": "1/500 oz Gold Card",
+    "denomination": "1/500 ozt",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Private Mint COA",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "0.002000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.002000",
+    "gross_weight_grams": "0.0622",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Gold 0.9999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_id": "MICRO_1_500_AU"
+    },
+    "keywords": [
+      "1/500 OZ",
+      "0.002 OZ",
+      "999.9 GOLD"
+    ],
+    "secondary_keywords": [
+      "FRACTIONAL",
+      "MICRO_TROY_OZ_CARDS"
+    ],
+    "extra_specs": {
+      "labeled_weight": "1/500",
+      "unit_type": "ozt",
+      "exact_troy_oz": "0.002",
+      "exact_grams": "0.06220695",
+      "card_format": "COA_Assay_Card",
+      "card_dimensions_mm": "85.6x54.0",
+      "security_and_verification_notes": "1/500 ozt = 0.96 grains = 0.0622g"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_frac_micro_1_500_pt",
+    "item_kind": "BULLION",
+    "title": "Private Mint COA 1/500 ozt Platinum 1/500 oz Platinum Card",
+    "country": "United States",
+    "series": "1/500 oz Platinum Card",
+    "denomination": "1/500 ozt",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Private Mint COA",
+    "valid_mint_marks": [],
+    "metal_type": "PLATINUM",
+    "purity": "0.999500",
+    "weight_value": "0.002000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.002000",
+    "gross_weight_grams": "0.0622",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Platinum 0.9995",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_id": "MICRO_1_500_PT"
+    },
+    "keywords": [
+      "1/500 OZ",
+      "999.5 PLATINUM"
+    ],
+    "secondary_keywords": [
+      "FRACTIONAL",
+      "MICRO_TROY_OZ_CARDS"
+    ],
+    "extra_specs": {
+      "labeled_weight": "1/500",
+      "unit_type": "ozt",
+      "exact_troy_oz": "0.002",
+      "exact_grams": "0.06220695",
+      "card_format": "COA_Assay_Card",
+      "card_dimensions_mm": "85.6x54.0",
+      "security_and_verification_notes": "1/500 ozt fractional platinum card"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_frac_micro_1_200_au",
+    "item_kind": "BULLION",
+    "title": "Monarch / Private Mints 1/200 ozt Gold 1/200 oz Gold Card",
+    "country": "United States",
+    "series": "1/200 oz Gold Card",
+    "denomination": "1/200 ozt",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Monarch / Private Mints",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "0.005000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.005000",
+    "gross_weight_grams": "0.1555",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Gold 0.9999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_id": "MICRO_1_200_AU"
+    },
+    "keywords": [
+      "1/200 OZ",
+      "0.005 OZ",
+      "999.9 GOLD"
+    ],
+    "secondary_keywords": [
+      "FRACTIONAL",
+      "MICRO_TROY_OZ_CARDS"
+    ],
+    "extra_specs": {
+      "labeled_weight": "1/200",
+      "unit_type": "ozt",
+      "exact_troy_oz": "0.005",
+      "exact_grams": "0.15551738",
+      "card_format": "CR80_Assay_Card",
+      "card_dimensions_mm": "85.6x54.0",
+      "security_and_verification_notes": "1/200 ozt = 2.4 grains = 0.1555g"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_frac_micro_1_100_au",
+    "item_kind": "BULLION",
+    "title": "Goldari 1/100 ozt Gold Goldari 1/100 oz Gold Card",
+    "country": "United States",
+    "series": "Goldari 1/100 oz Gold Card",
+    "denomination": "1/100 ozt",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Goldari",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999000",
+    "weight_value": "0.010000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.010000",
+    "gross_weight_grams": "0.3110",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Gold 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_id": "MICRO_1_100_AU"
+    },
+    "keywords": [
+      "GOLDARI",
+      "1/100 OZ",
+      "999 FINE GOLD"
+    ],
+    "secondary_keywords": [
+      "FRACTIONAL",
+      "MICRO_TROY_OZ_CARDS"
+    ],
+    "extra_specs": {
+      "labeled_weight": "1/100",
+      "unit_type": "ozt",
+      "exact_troy_oz": "0.01",
+      "exact_grams": "0.31103477",
+      "card_format": "CR80_Wallet_Card",
+      "card_dimensions_mm": "85.6x54.0",
+      "security_and_verification_notes": "Physical gold ring embedded in serialized wallet card with optical verification"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_frac_micro_1_100_au_scottsdale",
+    "item_kind": "BULLION",
+    "title": "Scottsdale Mint 1/100 ozt Gold 1/100 oz Gold Bar in Card",
+    "country": "United States",
+    "series": "1/100 oz Gold Bar in Card",
+    "denomination": "1/100 ozt",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Scottsdale Mint",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "0.010000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.010000",
+    "gross_weight_grams": "0.3110",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Gold 0.9999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_id": "MICRO_1_100_AU_SCOTTSDALE"
+    },
+    "keywords": [
+      "SCOTTSDALE MINT",
+      "1/100 OZ",
+      "9999 GOLD"
+    ],
+    "secondary_keywords": [
+      "FRACTIONAL",
+      "MICRO_TROY_OZ_CARDS"
+    ],
+    "extra_specs": {
+      "labeled_weight": "1/100",
+      "unit_type": "ozt",
+      "exact_troy_oz": "0.01",
+      "exact_grams": "0.31103477",
+      "card_format": "CR80_Assay_Card",
+      "card_dimensions_mm": "85.6x54.0",
+      "security_and_verification_notes": "1/100 ozt = 0.311g"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_frac_micro_1_10_au_card",
+    "item_kind": "BULLION",
+    "title": "PAMP / Valcambi / Perth 1/10 ozt Gold 1/10 oz Gold Assay Card",
+    "country": "United States",
+    "series": "1/10 oz Gold Assay Card",
+    "denomination": "1/10 ozt",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "PAMP / Valcambi / Perth",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.1103",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Gold 0.9999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_id": "MICRO_1_10_AU_CARD"
+    },
+    "keywords": [
+      "1/10 OZ",
+      "0.10 OZ",
+      "FINE GOLD 999.9"
+    ],
+    "secondary_keywords": [
+      "FRACTIONAL",
+      "MICRO_TROY_OZ_CARDS"
+    ],
+    "extra_specs": {
+      "labeled_weight": "1/10",
+      "unit_type": "ozt",
+      "exact_troy_oz": "0.1",
+      "exact_grams": "3.11034768",
+      "card_format": "CR80_Assay_Card",
+      "card_dimensions_mm": "85.6x54.0",
+      "security_and_verification_notes": "Standard 1/10 ozt bar in tamper-evident assay card"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_frac_micro_1_10_ag_card",
+    "item_kind": "BULLION",
+    "title": "Patriot / GSM / Monarch 1/10 ozt Silver 1/10 oz Silver Card",
+    "country": "United States",
+    "series": "1/10 oz Silver Card",
+    "denomination": "1/10 ozt",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Patriot / GSM / Monarch",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.1103",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Silver 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_id": "MICRO_1_10_AG_CARD"
+    },
+    "keywords": [
+      "1/10 OZ",
+      "0.10 OZ",
+      "999 FINE SILVER"
+    ],
+    "secondary_keywords": [
+      "FRACTIONAL",
+      "MICRO_TROY_OZ_CARDS"
+    ],
+    "extra_specs": {
+      "labeled_weight": "1/10",
+      "unit_type": "ozt",
+      "exact_troy_oz": "0.1",
+      "exact_grams": "3.11034768",
+      "card_format": "Blister_/_Assay_Card",
+      "card_dimensions_mm": "85.6x54.0",
+      "security_and_verification_notes": "1/10 ozt fractional silver bar or round in card"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_frac_subgram_1_15_g_au",
+    "item_kind": "BULLION",
+    "title": "Benchmark Strategic Metals 1/15 gram Gold 1/15 Gram Stacker Card",
+    "country": "United States",
+    "series": "1/15 Gram Stacker Card",
+    "denomination": "1/15 gram",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Benchmark Strategic Metals",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "0.002143",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.002143",
+    "gross_weight_grams": "0.0667",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Gold 0.9999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_id": "SUBGRAM_1_15_G_AU"
+    },
+    "keywords": [
+      "1/15 GRAM",
+      "24K",
+      "999.9 GOLD",
+      "BENCHMARK"
+    ],
+    "secondary_keywords": [
+      "FRACTIONAL",
+      "SUB_GRAM_CARDS"
+    ],
+    "extra_specs": {
+      "labeled_weight": "1/15",
+      "unit_type": "gram",
+      "exact_troy_oz": "0.00214338",
+      "exact_grams": "0.06666667",
+      "card_format": "Mini_Holder_Card",
+      "card_dimensions_mm": "50.0x50.0",
+      "security_and_verification_notes": "6mm x 12mm mini gold ingot in black label holder"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_frac_subgram_1_10_g_au",
+    "item_kind": "BULLION",
+    "title": "Benchmark Strategic Metals 1/10 gram Gold 1/10 Gram Stacker Card",
+    "country": "United States",
+    "series": "1/10 Gram Stacker Card",
+    "denomination": "1/10 gram",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Benchmark Strategic Metals",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "0.003215",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.003215",
+    "gross_weight_grams": "0.1000",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Gold 0.9999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_id": "SUBGRAM_1_10_G_AU"
+    },
+    "keywords": [
+      "1/10 GRAM",
+      "0.1G",
+      "24K",
+      "999.9 GOLD"
+    ],
+    "secondary_keywords": [
+      "FRACTIONAL",
+      "SUB_GRAM_CARDS"
+    ],
+    "extra_specs": {
+      "labeled_weight": "1/10",
+      "unit_type": "gram",
+      "exact_troy_oz": "0.00321507",
+      "exact_grams": "0.1",
+      "card_format": "Mini_Holder_Card",
+      "card_dimensions_mm": "50.0x50.0",
+      "security_and_verification_notes": "0.10g = 0.003215 ozt"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_frac_subgram_1_8_g_au",
+    "item_kind": "BULLION",
+    "title": "Benchmark Strategic Metals 1/8 gram Gold 1/8 Gram Stacker Card",
+    "country": "United States",
+    "series": "1/8 Gram Stacker Card",
+    "denomination": "1/8 gram",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Benchmark Strategic Metals",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "0.004019",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.004019",
+    "gross_weight_grams": "0.1250",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Gold 0.9999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_id": "SUBGRAM_1_8_G_AU"
+    },
+    "keywords": [
+      "1/8 GRAM",
+      "0.125G",
+      "24K",
+      "999.9 GOLD"
+    ],
+    "secondary_keywords": [
+      "FRACTIONAL",
+      "SUB_GRAM_CARDS"
+    ],
+    "extra_specs": {
+      "labeled_weight": "1/8",
+      "unit_type": "gram",
+      "exact_troy_oz": "0.00401884",
+      "exact_grams": "0.125",
+      "card_format": "Mini_Holder_Card",
+      "card_dimensions_mm": "50.0x50.0",
+      "security_and_verification_notes": "0.125g = 0.004019 ozt"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_frac_subgram_1_5_g_au",
+    "item_kind": "BULLION",
+    "title": "Benchmark Strategic Metals 1/5 gram Gold 1/5 Gram Stacker Card",
+    "country": "United States",
+    "series": "1/5 Gram Stacker Card",
+    "denomination": "1/5 gram",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Benchmark Strategic Metals",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "0.006430",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.006430",
+    "gross_weight_grams": "0.2000",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Gold 0.9999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_id": "SUBGRAM_1_5_G_AU"
+    },
+    "keywords": [
+      "1/5 GRAM",
+      "0.2G",
+      "24K",
+      "999.9 GOLD"
+    ],
+    "secondary_keywords": [
+      "FRACTIONAL",
+      "SUB_GRAM_CARDS"
+    ],
+    "extra_specs": {
+      "labeled_weight": "1/5",
+      "unit_type": "gram",
+      "exact_troy_oz": "0.00643015",
+      "exact_grams": "0.2",
+      "card_format": "Mini_Holder_Card",
+      "card_dimensions_mm": "50.0x50.0",
+      "security_and_verification_notes": "0.20g = 0.006430 ozt"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_frac_subgram_1_4_g_au",
+    "item_kind": "BULLION",
+    "title": "Valcambi / IGR / Nadir 0.25 gram Gold 0.25 Gram Assay Card",
+    "country": "United States",
+    "series": "0.25 Gram Assay Card",
+    "denomination": "0.25 gram",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Valcambi / IGR / Nadir",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "0.008038",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.008038",
+    "gross_weight_grams": "0.2500",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Gold 0.9999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_id": "SUBGRAM_1_4_G_AU"
+    },
+    "keywords": [
+      "0.25 G",
+      "1/4 GRAM",
+      "999.9 FINE GOLD"
+    ],
+    "secondary_keywords": [
+      "FRACTIONAL",
+      "SUB_GRAM_CARDS"
+    ],
+    "extra_specs": {
+      "labeled_weight": "0.25",
+      "unit_type": "gram",
+      "exact_troy_oz": "0.00803769",
+      "exact_grams": "0.25",
+      "card_format": "CR80_Assay_Card",
+      "card_dimensions_mm": "85.6x54.0",
+      "security_and_verification_notes": "0.25g = 0.008038 ozt"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_frac_subgram_0_5_g_au",
+    "item_kind": "BULLION",
+    "title": "IGR / PAMP / Argor 0.5 gram Gold 0.5 Gram Assay Card",
+    "country": "United States",
+    "series": "0.5 Gram Assay Card",
+    "denomination": "0.5 gram",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "IGR / PAMP / Argor",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "0.016075",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.016075",
+    "gross_weight_grams": "0.5000",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Gold 0.9999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_id": "SUBGRAM_0_5_G_AU"
+    },
+    "keywords": [
+      "0.5 G",
+      "0.50 GRAM",
+      "999.9 FINE GOLD"
+    ],
+    "secondary_keywords": [
+      "FRACTIONAL",
+      "SUB_GRAM_CARDS"
+    ],
+    "extra_specs": {
+      "labeled_weight": "0.5",
+      "unit_type": "gram",
+      "exact_troy_oz": "0.01607537",
+      "exact_grams": "0.5",
+      "card_format": "CR80_Assay_Card",
+      "card_dimensions_mm": "85.6x54.0",
+      "security_and_verification_notes": "0.50g = 0.016075 ozt"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_frac_subgram_1_g_au",
+    "item_kind": "BULLION",
+    "title": "Geiger / PAMP / Valcambi / Perth 1.0 gram Gold 1 Gram Assay Card",
+    "country": "United States",
+    "series": "1 Gram Assay Card",
+    "denomination": "1.0 gram",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Geiger / PAMP / Valcambi / Perth",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "0.032151",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.032151",
+    "gross_weight_grams": "1.0000",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Gold 0.9999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_id": "SUBGRAM_1_G_AU"
+    },
+    "keywords": [
+      "1 G",
+      "1 GRAM",
+      "999.9 FINE GOLD"
+    ],
+    "secondary_keywords": [
+      "FRACTIONAL",
+      "SUB_GRAM_CARDS"
+    ],
+    "extra_specs": {
+      "labeled_weight": "1.0",
+      "unit_type": "gram",
+      "exact_troy_oz": "0.03215075",
+      "exact_grams": "1.0",
+      "card_format": "CR80_Assay_Card",
+      "card_dimensions_mm": "85.6x54.0",
+      "security_and_verification_notes": "1g = 0.032151 ozt"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_frac_wallet_silver_card_1oz",
+    "item_kind": "BULLION",
+    "title": "Pyromet 1.0 ozt Silver The Silver Card",
+    "country": "United States",
+    "series": "The Silver Card",
+    "denomination": "1.0 ozt",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Pyromet",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1035",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Silver 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_id": "WALLET_SILVER_CARD_1OZ"
+    },
+    "keywords": [
+      "PYROMET",
+      "THE SILVER CARD",
+      "ONE TROY OUNCE",
+      ".999 FINE SILVER"
+    ],
+    "secondary_keywords": [
+      "FRACTIONAL",
+      "WALLET_BULLION_CARDS"
+    ],
+    "extra_specs": {
+      "labeled_weight": "1.0",
+      "unit_type": "ozt",
+      "exact_troy_oz": "1.0",
+      "exact_grams": "31.1034768",
+      "card_format": "Credit_Card_Bullion_Bar",
+      "card_dimensions_mm": "85.4x54.0x0.75",
+      "security_and_verification_notes": "Credit-card-sized solid 1 ozt .999 silver sheet shipped with COA sleeve"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_frac_wallet_gold_card_1g",
+    "item_kind": "BULLION",
+    "title": "Pyromet / Acre 1.0 gram Gold The Gold Card / Acre Card",
+    "country": "United States",
+    "series": "The Gold Card / Acre Card",
+    "denomination": "1.0 gram",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Pyromet / Acre",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "0.032151",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.032151",
+    "gross_weight_grams": "1.0000",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Gold 0.9999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_id": "WALLET_GOLD_CARD_1G"
+    },
+    "keywords": [
+      "ACRE",
+      "PYROMET",
+      "1 GRAM",
+      "999.9 FINE GOLD"
+    ],
+    "secondary_keywords": [
+      "FRACTIONAL",
+      "WALLET_BULLION_CARDS"
+    ],
+    "extra_specs": {
+      "labeled_weight": "1.0",
+      "unit_type": "gram",
+      "exact_troy_oz": "0.03215075",
+      "exact_grams": "1.0",
+      "card_format": "Credit_Card_Bullion_Card",
+      "card_dimensions_mm": "85.4x54.0",
+      "security_and_verification_notes": "Wallet-sized card housing 1g or 2.5g gold bar"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_frac_wallet_element_card_12x1g",
+    "item_kind": "BULLION",
+    "title": "Element Card 12x1 gram Multi_Au_Ag_Pt_Pd 12 Slot Wallet Bullion Case",
+    "country": "United States",
+    "series": "12 Slot Wallet Bullion Case",
+    "denomination": "12x1 gram",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Element Card",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999000",
+    "weight_value": "0.385809",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.385809",
+    "gross_weight_grams": "12.0000",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Multi_Au_Ag_Pt_Pd 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_id": "WALLET_ELEMENT_CARD_12X1G"
+    },
+    "keywords": [
+      "ELEMENT CARD",
+      "12 SLOT",
+      "1 GRAM"
+    ],
+    "secondary_keywords": [
+      "FRACTIONAL",
+      "WALLET_BULLION_CARDS"
+    ],
+    "extra_specs": {
+      "labeled_weight": "12x1",
+      "unit_type": "gram",
+      "exact_troy_oz": "0.38580896",
+      "exact_grams": "12.0",
+      "card_format": "Silicone_Grid_Wallet_Card",
+      "card_dimensions_mm": "85.6x54.0",
+      "security_and_verification_notes": "Holds twelve 15mm x 10mm x 1mm 1g bars across Au Ag Pt Pd"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_frac_wallet_snap_24x1g",
+    "item_kind": "BULLION",
+    "title": "Valcambi / Geiger 25x1 gram Gold_or_Silver 24 to 25 Slot Multicard",
+    "country": "United States",
+    "series": "24 to 25 Slot Multicard",
+    "denomination": "25x1 gram",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Valcambi / Geiger",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999000",
+    "weight_value": "0.803769",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.803769",
+    "gross_weight_grams": "25.0000",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Gold_or_Silver 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_id": "WALLET_SNAP_24X1G"
+    },
+    "keywords": [
+      "MULTICARD",
+      "25 X 1G",
+      "VALCAMBI",
+      "GEIGER"
+    ],
+    "secondary_keywords": [
+      "FRACTIONAL",
+      "WALLET_BULLION_CARDS"
+    ],
+    "extra_specs": {
+      "labeled_weight": "25x1",
+      "unit_type": "gram",
+      "exact_troy_oz": "0.80376866",
+      "exact_grams": "25.0",
+      "card_format": "CR80_Snap_Grid_Card",
+      "card_dimensions_mm": "85.6x54.0",
+      "security_and_verification_notes": "25 individual 1g bars in detachable credit-card grid"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_frac_tcg_bullion_trashmon",
+    "item_kind": "BULLION",
+    "title": "Trashmon Cards / Novelty Mints 1.0 grain Silver_or_Gold Bullion Trading Card",
+    "country": "United States",
+    "series": "Bullion Trading Card",
+    "denomination": "1.0 grain",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Trashmon Cards / Novelty Mints",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999000",
+    "weight_value": "0.002083",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.002083",
+    "gross_weight_grams": "0.0648",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Silver_or_Gold 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_id": "TCG_BULLION_TRASHMON"
+    },
+    "keywords": [
+      "1 GRAIN",
+      "999 FINE SILVER",
+      "TRASHMON"
+    ],
+    "secondary_keywords": [
+      "FRACTIONAL",
+      "TRADING_CARD_BULLION"
+    ],
+    "extra_specs": {
+      "labeled_weight": "1.0",
+      "unit_type": "grain",
+      "exact_troy_oz": "0.002083333",
+      "exact_grams": "0.06479891",
+      "card_format": "Standard_TCG_Card_2.5x3.5",
+      "card_dimensions_mm": "63.5x88.9",
+      "security_and_verification_notes": "Standard 2.5x3.5 in trading card format with embedded 1 grain ingot; frame with 3:4 Card reticle"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_frac_tcg_bullion_sports_novelty",
+    "item_kind": "BULLION",
+    "title": "Custom / Novelty Presses 1.0 grain Silver_or_Gold Sports / Novelty 1 Grain Card",
+    "country": "United States",
+    "series": "Sports / Novelty 1 Grain Card",
+    "denomination": "1.0 grain",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Custom / Novelty Presses",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999000",
+    "weight_value": "0.002083",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.002083",
+    "gross_weight_grams": "0.0648",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Silver_or_Gold 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_id": "TCG_BULLION_SPORTS_NOVELTY"
+    },
+    "keywords": [
+      "1 GRAIN",
+      "999 SILVER",
+      "LIMITED EDITION"
+    ],
+    "secondary_keywords": [
+      "FRACTIONAL",
+      "TRADING_CARD_BULLION"
+    ],
+    "extra_specs": {
+      "labeled_weight": "1.0",
+      "unit_type": "grain",
+      "exact_troy_oz": "0.002083333",
+      "exact_grams": "0.06479891",
+      "card_format": "Standard_TCG_Card_2.5x3.5",
+      "card_dimensions_mm": "63.5x88.9",
+      "security_and_verification_notes": "2.5x3.5 in collectible card encasing 1 grain bar; verify ingot window vs foil print"
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_ext_age_1oz",
+    "item_kind": "BULLION",
+    "title": "American Gold Eagle 1 oz",
+    "country": "United States",
+    "series": "WB-GOLD",
+    "denomination": "",
+    "year_start": 1986,
+    "year_end": 2026,
+    "mint_or_refiner": "US-Mint",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "33.9310",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "Reeded",
+    "composition": "Gold (22k Alloy) 0.9167 (91.67% Au / 3% Ag / 5.33% Cu)",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_code": "AGE-1OZ",
+      "ref": "31-USC-5112"
+    },
+    "keywords": [
+      "AMERICAN GOLD EAGLE 1 OZ",
+      "AGE-1OZ"
+    ],
+    "secondary_keywords": [
+      "WORLD_BULLION"
+    ],
+    "extra_specs": {
+      "diagnostic_or_rule_text": "Contains 1.0000 troy oz fine gold plus copper/silver alloy; slightly heavier gross weight (33.931g) than 24k bullion."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_ext_age_12oz",
+    "item_kind": "BULLION",
+    "title": "American Gold Eagle 1/2 oz",
+    "country": "United States",
+    "series": "WB-GOLD",
+    "denomination": "",
+    "year_start": 1986,
+    "year_end": 2026,
+    "mint_or_refiner": "US-Mint",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.500000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.500000",
+    "gross_weight_grams": "16.9660",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "Reeded",
+    "composition": "Gold (22k Alloy) 0.9167",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_code": "AGE-12OZ",
+      "ref": "31-USC-5112"
+    },
+    "keywords": [
+      "AMERICAN GOLD EAGLE 1/2 OZ",
+      "AGE-12OZ"
+    ],
+    "secondary_keywords": [
+      "WORLD_BULLION"
+    ],
+    "extra_specs": {
+      "diagnostic_or_rule_text": "Fractional 1/2 oz fine gold weight; 22k crown gold durability."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_ext_age_14oz",
+    "item_kind": "BULLION",
+    "title": "American Gold Eagle 1/4 oz",
+    "country": "United States",
+    "series": "WB-GOLD",
+    "denomination": "",
+    "year_start": 1986,
+    "year_end": 2026,
+    "mint_or_refiner": "US-Mint",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.250000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.250000",
+    "gross_weight_grams": "8.4830",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "Reeded",
+    "composition": "Gold (22k Alloy) 0.9167",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_code": "AGE-14OZ",
+      "ref": "31-USC-5112"
+    },
+    "keywords": [
+      "AMERICAN GOLD EAGLE 1/4 OZ",
+      "AGE-14OZ"
+    ],
+    "secondary_keywords": [
+      "WORLD_BULLION"
+    ],
+    "extra_specs": {
+      "diagnostic_or_rule_text": "Fractional 1/4 oz fine gold weight."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_ext_age_110oz",
+    "item_kind": "BULLION",
+    "title": "American Gold Eagle 1/10 oz",
+    "country": "United States",
+    "series": "WB-GOLD",
+    "denomination": "",
+    "year_start": 1986,
+    "year_end": 2026,
+    "mint_or_refiner": "US-Mint",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "0.100000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.100000",
+    "gross_weight_grams": "3.3930",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "Reeded",
+    "composition": "Gold (22k Alloy) 0.9167",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_code": "AGE-110OZ",
+      "ref": "31-USC-5112"
+    },
+    "keywords": [
+      "AMERICAN GOLD EAGLE 1/10 OZ",
+      "AGE-110OZ"
+    ],
+    "secondary_keywords": [
+      "WORLD_BULLION"
+    ],
+    "extra_specs": {
+      "diagnostic_or_rule_text": "Most widely traded 1/10 oz fractional gold bullion coin."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_ext_agb_1oz",
+    "item_kind": "BULLION",
+    "title": "American Gold Buffalo 1 oz",
+    "country": "United States",
+    "series": "WB-GOLD",
+    "denomination": "",
+    "year_start": 2006,
+    "year_end": 2026,
+    "mint_or_refiner": "US-Mint",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1080",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "Reeded",
+    "composition": "Gold (24k) 0.9999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_code": "AGB-1OZ",
+      "ref": "31-USC-5112"
+    },
+    "keywords": [
+      "AMERICAN GOLD BUFFALO 1 OZ",
+      "AGB-1OZ"
+    ],
+    "secondary_keywords": [
+      "WORLD_BULLION"
+    ],
+    "extra_specs": {
+      "diagnostic_or_rule_text": "First 24-karat .9999 fine gold bullion coin struck by the U.S. Mint; Fraser Indian Head/Bison design."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_ext_cml_1oz",
+    "item_kind": "BULLION",
+    "title": "Canadian Gold Maple Leaf 1 oz",
+    "country": "Canada",
+    "series": "WB-GOLD",
+    "denomination": "",
+    "year_start": 1979,
+    "year_end": 2026,
+    "mint_or_refiner": "Bullion-DNA",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "Reeded",
+    "composition": "Gold (24k) 0.9999 (1979-1982: 0.999)",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_code": "CML-1OZ",
+      "ref": "RCM"
+    },
+    "keywords": [
+      "CANADIAN GOLD MAPLE LEAF 1 OZ",
+      "CML-1OZ"
+    ],
+    "secondary_keywords": [
+      "WORLD_BULLION"
+    ],
+    "extra_specs": {
+      "diagnostic_or_rule_text": "2014+ issues feature radial lines and micro-engraved maple leaf privy mark with last two digits of year."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_ext_krug_1oz",
+    "item_kind": "BULLION",
+    "title": "South African Krugerrand 1 oz",
+    "country": "South Africa",
+    "series": "WB-GOLD",
+    "denomination": "",
+    "year_start": 1967,
+    "year_end": 2026,
+    "mint_or_refiner": "SA-Mint",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "33.9300",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "Reeded",
+    "composition": "Gold (22k Alloy) 0.9167 (91.67% Au / 8.33% Cu)",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_code": "KRUG-1OZ",
+      "ref": "Rand-Refinery"
+    },
+    "keywords": [
+      "SOUTH AFRICAN KRUGERRAND 1 OZ",
+      "KRUG-1OZ"
+    ],
+    "secondary_keywords": [
+      "WORLD_BULLION"
+    ],
+    "extra_specs": {
+      "diagnostic_or_rule_text": "Distinctive reddish-orange copper alloy hue; 180 serrations on edge; no face value denominated."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_ext_brit_au_1oz",
+    "item_kind": "BULLION",
+    "title": "British Gold Britannia 1 oz",
+    "country": "United Kingdom",
+    "series": "WB-GOLD",
+    "denomination": "",
+    "year_start": 1987,
+    "year_end": 2026,
+    "mint_or_refiner": "4-Security-Features",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "Reeded",
+    "composition": "Gold (24k; pre-2013 22k) 0.9999 (1987-2012: 0.9167)",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_code": "BRIT-AU-1OZ",
+      "ref": "Royal-Mint"
+    },
+    "keywords": [
+      "BRITISH GOLD BRITANNIA 1 OZ",
+      "BRIT-AU-1OZ"
+    ],
+    "secondary_keywords": [
+      "WORLD_BULLION"
+    ],
+    "extra_specs": {
+      "diagnostic_or_rule_text": "2021+ coins include latent image, micro-text, surface animation waves, and tincture lines."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_ext_phil_au_1oz",
+    "item_kind": "BULLION",
+    "title": "Austrian Gold Philharmonic 1 oz",
+    "country": "Austria",
+    "series": "WB-GOLD",
+    "denomination": "",
+    "year_start": 1989,
+    "year_end": 2026,
+    "mint_or_refiner": "Euro-Denominated",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "Reeded",
+    "composition": "Gold (24k) 0.9999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_code": "PHIL-AU-1OZ",
+      "ref": "Austrian-Mint"
+    },
+    "keywords": [
+      "AUSTRIAN GOLD PHILHARMONIC 1 OZ",
+      "PHIL-AU-1OZ"
+    ],
+    "secondary_keywords": [
+      "WORLD_BULLION"
+    ],
+    "extra_specs": {
+      "diagnostic_or_rule_text": "Wider diameter (37mm) and thinner profile (2.00mm) than Eagle/Maple; denominated in Schillings (1989-2001) and Euros (2002+)."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_ext_kang_au_1oz",
+    "item_kind": "BULLION",
+    "title": "Australian Gold Kangaroo / Nugget 1 oz",
+    "country": "Australia",
+    "series": "WB-GOLD",
+    "denomination": "",
+    "year_start": 1986,
+    "year_end": 2026,
+    "mint_or_refiner": "P-Mintmark",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1070",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "Reeded",
+    "composition": "Gold (24k) 0.9999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_code": "KANG-AU-1OZ",
+      "ref": "Perth-Mint"
+    },
+    "keywords": [
+      "AUSTRALIAN GOLD KANGAROO / NUGGET 1 OZ",
+      "KANG-AU-1OZ"
+    ],
+    "secondary_keywords": [
+      "WORLD_BULLION"
+    ],
+    "extra_specs": {
+      "diagnostic_or_rule_text": "Reverse kangaroo design changes annually; micro-engraved authentication letter added on recent issues."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_ext_lib_au_1oz",
+    "item_kind": "BULLION",
+    "title": "Mexican Gold Libertad 1 oz",
+    "country": "Mexico",
+    "series": "WB-GOLD",
+    "denomination": "",
+    "year_start": 1981,
+    "year_end": 2026,
+    "mint_or_refiner": "Mo-Mintmark",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "Reeded (1981-90 Lettered)",
+    "composition": "Gold (24k; pre-1991 22k) 0.999 (1981: 0.900)",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_code": "LIB-AU-1OZ",
+      "ref": "Casa-de-Moneda"
+    },
+    "keywords": [
+      "MEXICAN GOLD LIBERTAD 1 OZ",
+      "LIB-AU-1OZ"
+    ],
+    "secondary_keywords": [
+      "WORLD_BULLION"
+    ],
+    "extra_specs": {
+      "diagnostic_or_rule_text": "No face value; low annual mintages carry significant numismatic premiums over spot."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_ext_panda_au_30g",
+    "item_kind": "BULLION",
+    "title": "Chinese Gold Panda 30g (1 oz pre-2016)",
+    "country": "China",
+    "series": "WB-GOLD",
+    "denomination": "",
+    "year_start": 1982,
+    "year_end": 2026,
+    "mint_or_refiner": "Metric-30g",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999000",
+    "weight_value": "0.964500",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.964500",
+    "gross_weight_grams": "30.0000",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "Oblique Reeded",
+    "composition": "Gold (24k) 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_code": "PANDA-AU-30G",
+      "ref": "China-Gold-Coin"
+    },
+    "keywords": [
+      "CHINESE GOLD PANDA 30G (1 OZ PRE-2016)",
+      "PANDA-AU-30G"
+    ],
+    "secondary_keywords": [
+      "WORLD_BULLION"
+    ],
+    "extra_specs": {
+      "diagnostic_or_rule_text": "CRITICAL WEIGHT SHIFT: 1982-2015 are 1 troy oz (31.103g); 2016+ switched to metric 30.000g (0.9645 ozt)."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_ext_ase_1oz",
+    "item_kind": "BULLION",
+    "title": "American Silver Eagle 1 oz",
+    "country": "United States",
+    "series": "WB-SILVER",
+    "denomination": "",
+    "year_start": 1986,
+    "year_end": 2026,
+    "mint_or_refiner": "Type-1-vs-Type-2",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "Reeded (2021+ Interrupted)",
+    "composition": "Silver 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_code": "ASE-1OZ",
+      "ref": "31-USC-5112"
+    },
+    "keywords": [
+      "AMERICAN SILVER EAGLE 1 OZ",
+      "ASE-1OZ"
+    ],
+    "secondary_keywords": [
+      "WORLD_BULLION"
+    ],
+    "extra_specs": {
+      "diagnostic_or_rule_text": "Mid-2021 transitioned from Mercanti Heraldic Eagle (Type 1) to Damstra Landing Eagle (Type 2) with anti-counterfeit reeded edge notch."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_ext_cml_ag_1oz",
+    "item_kind": "BULLION",
+    "title": "Canadian Silver Maple Leaf 1 oz",
+    "country": "Canada",
+    "series": "WB-SILVER",
+    "denomination": "",
+    "year_start": 1988,
+    "year_end": 2026,
+    "mint_or_refiner": "MINTSHIELD",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999900",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "Reeded",
+    "composition": "Silver 0.9999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_code": "CML-AG-1OZ",
+      "ref": "RCM"
+    },
+    "keywords": [
+      "CANADIAN SILVER MAPLE LEAF 1 OZ",
+      "CML-AG-1OZ"
+    ],
+    "secondary_keywords": [
+      "WORLD_BULLION"
+    ],
+    "extra_specs": {
+      "diagnostic_or_rule_text": "2014+ radial lines + privy mark; 2018+ MINTSHIELD surface protection reduces white milk spotting."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_ext_brit_ag_1oz",
+    "item_kind": "BULLION",
+    "title": "British Silver Britannia 1 oz",
+    "country": "United Kingdom",
+    "series": "WB-SILVER",
+    "denomination": "",
+    "year_start": 1997,
+    "year_end": 2026,
+    "mint_or_refiner": "4-Security-Features",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "Reeded",
+    "composition": "Silver 0.999 (1997-2012: 0.958 Britannia)",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_code": "BRIT-AG-1OZ",
+      "ref": "Royal-Mint"
+    },
+    "keywords": [
+      "BRITISH SILVER BRITANNIA 1 OZ",
+      "BRIT-AG-1OZ"
+    ],
+    "secondary_keywords": [
+      "WORLD_BULLION"
+    ],
+    "extra_specs": {
+      "diagnostic_or_rule_text": "1997-2012 struck in .958 Britannia silver (32.45g); 2013+ struck in .999 fine silver (31.103g)."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_ext_phil_ag_1oz",
+    "item_kind": "BULLION",
+    "title": "Austrian Silver Philharmonic 1 oz",
+    "country": "Austria",
+    "series": "WB-SILVER",
+    "denomination": "",
+    "year_start": 2008,
+    "year_end": 2026,
+    "mint_or_refiner": "Plain-Edge",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "Smooth / Plain",
+    "composition": "Silver 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_code": "PHIL-AG-1OZ",
+      "ref": "Austrian-Mint"
+    },
+    "keywords": [
+      "AUSTRIAN SILVER PHILHARMONIC 1 OZ",
+      "PHIL-AG-1OZ"
+    ],
+    "secondary_keywords": [
+      "WORLD_BULLION"
+    ],
+    "extra_specs": {
+      "diagnostic_or_rule_text": "DISTINCTIVE DIAGNOSTIC: Smooth/plain edge (unlike almost all other 1 oz silver bullion coins)."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_ext_kang_ag_1oz",
+    "item_kind": "BULLION",
+    "title": "Australian Silver Kangaroo 1 oz",
+    "country": "Australia",
+    "series": "WB-SILVER",
+    "denomination": "",
+    "year_start": 2015,
+    "year_end": 2026,
+    "mint_or_refiner": "Micro-A",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999900",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "Reeded",
+    "composition": "Silver 0.9999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_code": "KANG-AG-1OZ",
+      "ref": "Perth-Mint"
+    },
+    "keywords": [
+      "AUSTRALIAN SILVER KANGAROO 1 OZ",
+      "KANG-AG-1OZ"
+    ],
+    "secondary_keywords": [
+      "WORLD_BULLION"
+    ],
+    "extra_specs": {
+      "diagnostic_or_rule_text": "Classic red kangaroo design with radial sunburst lines and micro-engraved letter A inside the reverse."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_ext_lib_ag_1oz",
+    "item_kind": "BULLION",
+    "title": "Mexican Silver Libertad 1 oz",
+    "country": "Mexico",
+    "series": "WB-SILVER",
+    "denomination": "",
+    "year_start": 1982,
+    "year_end": 2026,
+    "mint_or_refiner": "Mo-Mintmark",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "Reeded (1982-90 Lettered)",
+    "composition": "Silver 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_code": "LIB-AG-1OZ",
+      "ref": "Casa-de-Moneda"
+    },
+    "keywords": [
+      "MEXICAN SILVER LIBERTAD 1 OZ",
+      "LIB-AG-1OZ"
+    ],
+    "secondary_keywords": [
+      "WORLD_BULLION"
+    ],
+    "extra_specs": {
+      "diagnostic_or_rule_text": "1982-1995 coins are thicker and 36mm diameter; 1996+ widened to 40mm diameter."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_ext_panda_ag_30g",
+    "item_kind": "BULLION",
+    "title": "Chinese Silver Panda 30g (1 oz pre-2016)",
+    "country": "China",
+    "series": "WB-SILVER",
+    "denomination": "",
+    "year_start": 1983,
+    "year_end": 2026,
+    "mint_or_refiner": "Metric-30g",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "0.964500",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.964500",
+    "gross_weight_grams": "30.0000",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "Oblique Reeded",
+    "composition": "Silver 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_code": "PANDA-AG-30G",
+      "ref": "China-Gold-Coin"
+    },
+    "keywords": [
+      "CHINESE SILVER PANDA 30G (1 OZ PRE-2016)",
+      "PANDA-AG-30G"
+    ],
+    "secondary_keywords": [
+      "WORLD_BULLION"
+    ],
+    "extra_specs": {
+      "diagnostic_or_rule_text": "2016+ switched from 1 troy oz (31.103g) to metric 30.000g (0.9645 ozt)."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_ext_ape_1oz",
+    "item_kind": "BULLION",
+    "title": "American Platinum Eagle 1 oz",
+    "country": "United States",
+    "series": "WB-PLAT-PALL",
+    "denomination": "",
+    "year_start": 1997,
+    "year_end": 2026,
+    "mint_or_refiner": "US-Mint",
+    "valid_mint_marks": [],
+    "metal_type": "PLATINUM",
+    "purity": "0.999500",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1200",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "Reeded",
+    "composition": "Platinum 0.9995",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_code": "APE-1OZ",
+      "ref": "31-USC-5112"
+    },
+    "keywords": [
+      "AMERICAN PLATINUM EAGLE 1 OZ",
+      "APE-1OZ"
+    ],
+    "secondary_keywords": [
+      "WORLD_BULLION"
+    ],
+    "extra_specs": {
+      "diagnostic_or_rule_text": "Higher density than gold makes the coin noticeably thinner (2.39mm) at the same 32.70mm diameter."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_ext_apde_1oz",
+    "item_kind": "BULLION",
+    "title": "American Palladium Eagle 1 oz",
+    "country": "United States",
+    "series": "WB-PLAT-PALL",
+    "denomination": "",
+    "year_start": 2017,
+    "year_end": 2026,
+    "mint_or_refiner": "US-Mint",
+    "valid_mint_marks": [],
+    "metal_type": "PALLADIUM",
+    "purity": "0.999500",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1200",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "Reeded",
+    "composition": "Palladium 0.9995",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_code": "APDE-1OZ",
+      "ref": "31-USC-5112"
+    },
+    "keywords": [
+      "AMERICAN PALLADIUM EAGLE 1 OZ",
+      "APDE-1OZ"
+    ],
+    "secondary_keywords": [
+      "WORLD_BULLION"
+    ],
+    "extra_specs": {
+      "diagnostic_or_rule_text": "Features Weinman Mercury Dime obverse and Walking Liberty eagle reverse; $25 face value."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_ext_cml_pt_1oz",
+    "item_kind": "BULLION",
+    "title": "Canadian Platinum Maple Leaf 1 oz",
+    "country": "Canada",
+    "series": "WB-PLAT-PALL",
+    "denomination": "",
+    "year_start": 1988,
+    "year_end": 2026,
+    "mint_or_refiner": "Bullion-DNA",
+    "valid_mint_marks": [],
+    "metal_type": "PLATINUM",
+    "purity": "0.999500",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "Reeded",
+    "composition": "Platinum 0.9995",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_code": "CML-PT-1OZ",
+      "ref": "RCM"
+    },
+    "keywords": [
+      "CANADIAN PLATINUM MAPLE LEAF 1 OZ",
+      "CML-PT-1OZ"
+    ],
+    "secondary_keywords": [
+      "WORLD_BULLION"
+    ],
+    "extra_specs": {
+      "diagnostic_or_rule_text": "$50 CAD face value; .9995 fine platinum."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_ext_pamp_fortuna_1oz",
+    "item_kind": "BULLION",
+    "title": "PAMP Suisse Lady Fortuna Bar 1 oz",
+    "country": "Switzerland",
+    "series": "REF-LBMA",
+    "denomination": "",
+    "year_start": 1979,
+    "year_end": 2026,
+    "mint_or_refiner": "Veriscan",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "Minted / Assay Card",
+    "composition": "Gold / Silver / Platinum 0.9999 (Ag: 0.999)",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_code": "PAMP-FORTUNA-1OZ",
+      "ref": "LBMA-Good-Delivery"
+    },
+    "keywords": [
+      "PAMP SUISSE LADY FORTUNA BAR 1 OZ",
+      "PAMP-FORTUNA-1OZ"
+    ],
+    "secondary_keywords": [
+      "REFINER_BAR"
+    ],
+    "extra_specs": {
+      "diagnostic_or_rule_text": "CertiPAMP blue/silver assay card; 2015+ bars feature Veriscan surface topography verification."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_ext_valcambi_combi_50g",
+    "item_kind": "BULLION",
+    "title": "Valcambi Suisse CombiBar 50 x 1g",
+    "country": "Switzerland",
+    "series": "REF-LBMA",
+    "denomination": "",
+    "year_start": 2011,
+    "year_end": 2026,
+    "mint_or_refiner": "CHI-Essayeur",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "1.607500",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.607500",
+    "gross_weight_grams": "50.0000",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "Breakable Grid",
+    "composition": "Gold / Silver / Platinum 0.9999 (Ag: 0.999)",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_code": "VALCAMBI-COMBI-50G",
+      "ref": "LBMA-Good-Delivery"
+    },
+    "keywords": [
+      "VALCAMBI SUISSE COMBIBAR 50 X 1G",
+      "VALCAMBI-COMBI-50G"
+    ],
+    "secondary_keywords": [
+      "REFINER_BAR"
+    ],
+    "extra_specs": {
+      "diagnostic_or_rule_text": "Pre-scored breakable grid of fifty 1-gram bars; serial number on bar must match orange/grey assay card."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_ext_perth_swan_1oz",
+    "item_kind": "BULLION",
+    "title": "Perth Mint Kangaroo/Swan Bar 1 oz",
+    "country": "Australia",
+    "series": "REF-LBMA",
+    "denomination": "",
+    "year_start": 1970,
+    "year_end": 2026,
+    "mint_or_refiner": "Tamper-Evident",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999900",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "Minted / Assay Card",
+    "composition": "Gold / Silver / Platinum 0.9999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_code": "PERTH-SWAN-1OZ",
+      "ref": "LBMA-Good-Delivery"
+    },
+    "keywords": [
+      "PERTH MINT KANGAROO/SWAN BAR 1 OZ",
+      "PERTH-SWAN-1OZ"
+    ],
+    "secondary_keywords": [
+      "REFINER_BAR"
+    ],
+    "extra_specs": {
+      "diagnostic_or_rule_text": "Green or black tamper-evident assay card displays repeating 'VOID' pattern if opened."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_ext_engelhard_10oz",
+    "item_kind": "VINTAGE_BAR",
+    "title": "Engelhard Pressed/Cast Silver Bar 10 oz",
+    "country": "USA / Canada",
+    "series": "REF-VINTAGE",
+    "denomination": "",
+    "year_start": 1965,
+    "year_end": 1988,
+    "mint_or_refiner": "Vintage-Premium",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "10.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "10.000000",
+    "gross_weight_grams": "311.0350",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "Pressed or Cast",
+    "composition": "Silver 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_code": "ENGELHARD-10OZ",
+      "ref": "AllEngelhard"
+    },
+    "keywords": [
+      "ENGELHARD PRESSED/CAST SILVER BAR 10 OZ",
+      "ENGELHARD-10OZ"
+    ],
+    "secondary_keywords": [
+      "REFINER_BAR"
+    ],
+    "extra_specs": {
+      "diagnostic_or_rule_text": "Discontinued legacy refiner; globe logo, bull logo, waffle-back, and low-mintage poured loaves command collector premiums."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_ext_jm_10oz",
+    "item_kind": "VINTAGE_BAR",
+    "title": "Johnson Matthey Silver Bar 10 oz",
+    "country": "UK / USA / Canada",
+    "series": "REF-VINTAGE",
+    "denomination": "",
+    "year_start": 1970,
+    "year_end": 2015,
+    "mint_or_refiner": "Vintage-Premium",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.999000",
+    "weight_value": "10.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "10.000000",
+    "gross_weight_grams": "311.0350",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "Pressed or Cast",
+    "composition": "Silver 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_code": "JM-10OZ",
+      "ref": "JM-Refinery"
+    },
+    "keywords": [
+      "JOHNSON MATTHEY SILVER BAR 10 OZ",
+      "JM-10OZ"
+    ],
+    "secondary_keywords": [
+      "REFINER_BAR"
+    ],
+    "extra_specs": {
+      "diagnostic_or_rule_text": "Crossed hammers JM logo; serial-numbered pressed bars and vintage poured bars carry secondary market premiums."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_ext_sunshine_1oz",
+    "item_kind": "BULLION",
+    "title": "Sunshine Minting Round / Bar 1 oz",
+    "country": "United States",
+    "series": "REF-MODERN",
+    "denomination": "",
+    "year_start": 1979,
+    "year_end": 2026,
+    "mint_or_refiner": "MintMark-SI",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.999000",
+    "weight_value": "1.000000",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "1.000000",
+    "gross_weight_grams": "31.1030",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "Reeded",
+    "composition": "Gold / Silver 0.999 (Au: 0.9999)",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_code": "SUNSHINE-1OZ",
+      "ref": "SMI-US-Mint-Blank"
+    },
+    "keywords": [
+      "SUNSHINE MINTING ROUND / BAR 1 OZ",
+      "SUNSHINE-1OZ"
+    ],
+    "secondary_keywords": [
+      "REFINER_BAR"
+    ],
+    "extra_specs": {
+      "diagnostic_or_rule_text": "2013+ products feature MintMark SI micro-engraved security circle visible via decoder lens."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_ext_generic_cu_1oz",
+    "item_kind": "BULLION",
+    "title": "Generic Copper Round / Bar 1 AVDP oz",
+    "country": "United States",
+    "series": "REF-MODERN",
+    "denomination": "",
+    "year_start": 2009,
+    "year_end": 2026,
+    "mint_or_refiner": "Copper-Bullion",
+    "valid_mint_marks": [],
+    "metal_type": "COPPER",
+    "purity": "0.999000",
+    "weight_value": "0.911500",
+    "weight_unit": "OZ_T",
+    "fine_troy_oz": "0.911500",
+    "gross_weight_grams": "28.3500",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "Reeded",
+    "composition": "Copper 0.999",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_code": "GENERIC-CU-1OZ",
+      "ref": "AVDP-vs-Troy"
+    },
+    "keywords": [
+      "GENERIC COPPER ROUND / BAR 1 AVDP OZ",
+      "GENERIC-CU-1OZ"
+    ],
+    "secondary_keywords": [
+      "REFINER_BAR"
+    ],
+    "extra_specs": {
+      "diagnostic_or_rule_text": "CRITICAL UNIT GUARDRAIL: Copper bullion is almost always 1 Avoirdupois oz (28.35g), NOT 1 troy oz (31.103g)."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  }
+]

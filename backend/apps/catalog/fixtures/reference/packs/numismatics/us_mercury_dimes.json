@@ -426,7 +426,7 @@
       "D"
     ],
     "mintage": 9939000,
-    "is_key_date": false,
+    "is_key_date": true,
     "is_high_counterfeit_risk": false,
     "catalog_numbers": {},
     "keywords": [
@@ -439,7 +439,9 @@
       "WINGED LIBERTY",
       "DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "key_tier": "SEMI_KEY"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -467,7 +469,7 @@
       "S"
     ],
     "mintage": 8850000,
-    "is_key_date": false,
+    "is_key_date": true,
     "is_high_counterfeit_risk": false,
     "catalog_numbers": {},
     "keywords": [
@@ -480,7 +482,9 @@
       "WINGED LIBERTY",
       "DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "key_tier": "SEMI_KEY"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",

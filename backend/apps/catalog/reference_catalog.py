@@ -16,10 +16,11 @@ from apps.catalog.reference_data.banknote_guru import GOLDBACK_STATE_MATRIX, ana
 from apps.catalog.reference_data.constants import detect_transition_year_metal
 from apps.catalog.reference_data.grading import CARD_CENTERING_RUBRICS
 from apps.catalog.reference_data.storage_fit import recommend_storage_fit
+from apps.catalog.spot_checks import build_spot_checks
 
 logger = logging.getLogger(__name__)
 
-CATALOG_MATCHER_VERSION = 4
+CATALOG_MATCHER_VERSION = 5
 
 # Goldback fractional denominations -> fine troy ounces of 24K (.9999) gold
 GOLDBACK_DENOM_OZT: dict[str, str] = {
@@ -460,6 +461,11 @@ def _enrich_specs(
     if cat == "CARD":
         specs["centering_rubrics"] = CARD_CENTERING_RUBRICS
 
+    # 7. Deterministic spot checks from compiled corpus + variety diagnostics
+    spot_checks = build_spot_checks(candidate, specs)
+    specs["spot_checks"] = spot_checks
+    candidate["spot_checks"] = spot_checks
+
     return specs
 
 
@@ -481,6 +487,9 @@ def _variety_candidates_for(num: Any) -> list[dict[str, Any]]:
                 "catalog_numbers": num.catalog_numbers or {},
                 "error_type": extra.get("error_type") or "",
                 "diagnostics": extra.get("diagnostics") or [],
+                "pmd_check": extra.get("pmd_check") or "",
+                "key_tier": extra.get("key_tier") or "",
+                "estimated_value_range_usd": extra.get("estimated_raw_value_range_usd") or "",
                 "is_key_date": bool(num.is_key_date),
             }
         )
@@ -503,6 +512,9 @@ def _variety_candidates_for(num: Any) -> list[dict[str, Any]]:
                 "catalog_numbers": var.catalog_numbers or {},
                 "error_type": vextra.get("error_type") or "",
                 "diagnostics": vextra.get("diagnostics") or [],
+                "pmd_check": vextra.get("pmd_check") or "",
+                "key_tier": vextra.get("key_tier") or "",
+                "estimated_value_range_usd": vextra.get("estimated_raw_value_range_usd") or "",
                 "is_key_date": bool(var.is_key_date),
             }
         )

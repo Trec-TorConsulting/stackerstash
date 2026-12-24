@@ -26,6 +26,7 @@ import {
   isPlatformVisionQuotaError,
   isPlanLimitError,
   type ContainerNode,
+  type SpotCheckItem,
   type UserWorkspace,
   type VisionCandidate,
 } from "../lib/api";
@@ -405,6 +406,7 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
     field: "cert_number" | "serial_number";
     value: string;
   } | null>(null);
+  const [spotChecks, setSpotChecks] = useState<SpotCheckItem[]>([]);
 
   useEffect(() => {
     const cert = form.cert_number.trim();
@@ -917,6 +919,9 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
             : f.catalog_numbers,
       };
       });
+      if (Array.isArray(c.spot_checks)) {
+        setSpotChecks(c.spot_checks);
+      }
       if (hasIdentifiedCandidateInfo(c)) {
         setDetailsOpen(true);
       }
@@ -1180,6 +1185,7 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
     setVerificationStatus("NONE");
     setVerificationWarnings([]);
     setOverrideConfirmed(false);
+    setSpotChecks([]);
     setError(null);
   }
 
@@ -1617,6 +1623,19 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
               flatContainers={flatContainers}
               saving={saving}
               onSubmit={handleSave}
+              spotChecks={spotChecks}
+              onConfirmVariety={(chk) => {
+                setForm((prev) => {
+                  const code = (chk.catalog_code || "").toUpperCase();
+                  return {
+                    ...prev,
+                    variety: chk.title,
+                    error_type: chk.error_type || prev.error_type,
+                    fs_number: code.startsWith("FS-") ? chk.catalog_code || prev.fs_number : prev.fs_number,
+                    vam_number: code.startsWith("VAM-") ? chk.catalog_code || prev.vam_number : prev.vam_number,
+                  };
+                });
+              }}
             />
           </div>
         )}

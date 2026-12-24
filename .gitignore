@@ -44,3 +44,6 @@ mobile/ios/main.jsbundle
 # Local scratch / cutout comparison dumps
 .tmp-coinsnap-cmp/
 
+
+# Inputs
+Inputs*

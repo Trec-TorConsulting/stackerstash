@@ -1,0 +1,1416 @@
+[
+  {
+    "ref_key": "corpus_wld_wld_gb_001",
+    "item_kind": "COIN",
+    "title": "United Kingdom (Royal Mint) 1 Penny / 2 Pence (Pre-Decimal & Decimal)",
+    "country": "Modern Europe (UK)",
+    "series": "United Kingdom (Royal Mint)",
+    "denomination": "1 Penny / 2 Pence (Pre-Decimal & Decimal)",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "None (London), H (Heaton), KN (Kings Norton)",
+    "valid_mint_marks": [],
+    "metal_type": "COPPER",
+    "purity": "0.000000",
+    "weight_value": "9.400000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "9.4000",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Bronze (1860-1991) / Copper-Plated Steel (1992+)",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "corpus_id": "WLD-GB-001"
+    },
+    "keywords": [],
+    "secondary_keywords": [
+      "WORLD COIN"
+    ],
+    "extra_specs": {
+      "date_range": "1860-present",
+      "diagnostics": "",
+      "raw_record": {
+        "corpus_id": "WLD-GB-001",
+        "asset_class": "World Coin",
+        "region_era": "Modern Europe (UK)",
+        "issuing_authority": "United Kingdom (Royal Mint)",
+        "denomination_or_type": "1 Penny / 2 Pence (Pre-Decimal & Decimal)",
+        "date_range": "1860-present",
+        "mintmarks_or_mints": "None (London), H (Heaton), KN (Kings Norton)",
+        "metal_alloy": "Bronze (1860-1991) / Copper-Plated Steel (1992+)",
+        "fineness": "0.0",
+        "weight_g": "9.4",
+        "diameter_mm": "30.8",
+        "asw_agw_ozt": "0.0",
+        "ocr_keywords_legends": "ELIZABETH II, VICTORIA, GEORGIVS, ONE PENNY, NEW PENNY",
+        "local_id_and_attribution_rules": "Magnet test 1992+ UK 1p/2p (magnetic steel vs non-magnetic bronze); check 1933 Penny rarity"
+      }
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_wld_wld_gb_002",
+    "item_kind": "COIN",
+    "title": "United Kingdom (Royal Mint) Sixpence / Shilling / Florin / Half Crown",
+    "country": "Pre-Decimal Europe (UK)",
+    "series": "United Kingdom (Royal Mint)",
+    "denomination": "Sixpence / Shilling / Florin / Half Crown",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "None (London)",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.925000",
+    "weight_value": "5.660000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.168325",
+    "gross_weight_grams": "5.6600",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Sterling Silver (1816-1919) / 50% Silver (1920-1946)",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "corpus_id": "WLD-GB-002"
+    },
+    "keywords": [],
+    "secondary_keywords": [
+      "WORLD COIN"
+    ],
+    "extra_specs": {
+      "date_range": "1816-1946",
+      "diagnostics": "",
+      "raw_record": {
+        "corpus_id": "WLD-GB-002",
+        "asset_class": "World Coin",
+        "region_era": "Pre-Decimal Europe (UK)",
+        "issuing_authority": "United Kingdom (Royal Mint)",
+        "denomination_or_type": "Sixpence / Shilling / Florin / Half Crown",
+        "date_range": "1816-1946",
+        "mintmarks_or_mints": "None (London)",
+        "metal_alloy": "Sterling Silver (1816-1919) / 50% Silver (1920-1946)",
+        "fineness": "0.9250 / 0.5000",
+        "weight_g": "5.66",
+        "diameter_mm": "23.6",
+        "asw_agw_ozt": "0.1682 / 0.0909",
+        "ocr_keywords_legends": "FID DEF, IND IMP, ONE SHILLING, TWO SHILLINGS, HALF CROWN",
+        "local_id_and_attribution_rules": "1919 and earlier = 92.5% Sterling silver; 1920-1946 = 50% silver; 1947+ = Cupronickel (0% silver)"
+      }
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_wld_wld_gb_003",
+    "item_kind": "COIN",
+    "title": "United Kingdom & Branch Mints Gold Sovereign (1 Pound)",
+    "country": "Gold Sovereign (UK & Empire)",
+    "series": "United Kingdom & Branch Mints",
+    "denomination": "Gold Sovereign (1 Pound)",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "None (London), M (Melbourne), S (Sydney), P (Perth), C (Ottawa), I (Bombay), SA (Pretoria)",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "7.988000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.235427",
+    "gross_weight_grams": "7.9880",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Crown Gold (22K)",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "corpus_id": "WLD-GB-003"
+    },
+    "keywords": [],
+    "secondary_keywords": [
+      "WORLD COIN"
+    ],
+    "extra_specs": {
+      "date_range": "1817-present",
+      "diagnostics": "",
+      "raw_record": {
+        "corpus_id": "WLD-GB-003",
+        "asset_class": "World Coin",
+        "region_era": "Gold Sovereign (UK & Empire)",
+        "issuing_authority": "United Kingdom & Branch Mints",
+        "denomination_or_type": "Gold Sovereign (1 Pound)",
+        "date_range": "1817-present",
+        "mintmarks_or_mints": "None (London), M (Melbourne), S (Sydney), P (Perth), C (Ottawa), I (Bombay), SA (Pretoria)",
+        "metal_alloy": "Crown Gold (22K)",
+        "fineness": "0.9167",
+        "weight_g": "7.988",
+        "diameter_mm": "22.05",
+        "asw_agw_ozt": "0.2354",
+        "ocr_keywords_legends": "GEORGIVS, VICTORIA, ELIZABETH II, St. George & Dragon",
+        "local_id_and_attribution_rules": "Mintmark located on ground line above date on St. George reverse; fixed 0.2354 ozt AGW"
+      }
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_wld_wld_ca_001",
+    "item_kind": "COIN",
+    "title": "Royal Canadian Mint 1 Cent (Large & Small Cent)",
+    "country": "North America (Canada)",
+    "series": "Royal Canadian Mint",
+    "denomination": "1 Cent (Large & Small Cent)",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "None (Ottawa), H (Heaton), W (Winnipeg)",
+    "valid_mint_marks": [],
+    "metal_type": "COPPER",
+    "purity": "0.000000",
+    "weight_value": "2.350000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "2.3500",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Bronze (1858-1996), Zinc (1997-1999), Plated Steel (2000-2012)",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "corpus_id": "WLD-CA-001"
+    },
+    "keywords": [],
+    "secondary_keywords": [
+      "WORLD COIN"
+    ],
+    "extra_specs": {
+      "date_range": "1858-2012",
+      "diagnostics": "",
+      "raw_record": {
+        "corpus_id": "WLD-CA-001",
+        "asset_class": "World Coin",
+        "region_era": "North America (Canada)",
+        "issuing_authority": "Royal Canadian Mint",
+        "denomination_or_type": "1 Cent (Large & Small Cent)",
+        "date_range": "1858-2012",
+        "mintmarks_or_mints": "None (Ottawa), H (Heaton), W (Winnipeg)",
+        "metal_alloy": "Bronze (1858-1996), Zinc (1997-1999), Plated Steel (2000-2012)",
+        "fineness": "0.0",
+        "weight_g": "2.35",
+        "diameter_mm": "19.05",
+        "asw_agw_ozt": "0.0",
+        "ocr_keywords_legends": "CANADA, ELIZABETH II, GEORGIVS, 1 CENT",
+        "local_id_and_attribution_rules": "Check 1936 Dot Cent and 1922-1925 key dates; 2000+ magnetic steel core"
+      }
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_wld_wld_ca_002",
+    "item_kind": "COIN",
+    "title": "Royal Canadian Mint 10 Cents / 25 Cents / 50 Cents / Dollar",
+    "country": "North America (Canada)",
+    "series": "Royal Canadian Mint",
+    "denomination": "10 Cents / 25 Cents / 50 Cents / Dollar",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "None (Ottawa), H (Heaton)",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.925000",
+    "weight_value": "5.830000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.173381",
+    "gross_weight_grams": "5.8300",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Sterling (1858-1919), 80% Silver (1920-1966), 80%/50% (1967-1968)",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "corpus_id": "WLD-CA-002"
+    },
+    "keywords": [],
+    "secondary_keywords": [
+      "WORLD COIN"
+    ],
+    "extra_specs": {
+      "date_range": "1858-1968",
+      "diagnostics": "",
+      "raw_record": {
+        "corpus_id": "WLD-CA-002",
+        "asset_class": "World Coin",
+        "region_era": "North America (Canada)",
+        "issuing_authority": "Royal Canadian Mint",
+        "denomination_or_type": "10 Cents / 25 Cents / 50 Cents / Dollar",
+        "date_range": "1858-1968",
+        "mintmarks_or_mints": "None (Ottawa), H (Heaton)",
+        "metal_alloy": "Sterling (1858-1919), 80% Silver (1920-1966), 80%/50% (1967-1968)",
+        "fineness": "0.9250 / 0.8000 / 0.5000",
+        "weight_g": "5.83",
+        "diameter_mm": "23.88",
+        "asw_agw_ozt": "0.15",
+        "ocr_keywords_legends": "CANADA, D G REGINA, Voyageur, Caribou, Bluenose",
+        "local_id_and_attribution_rules": "1967 and 1968 require magnet/density check: 1967 is split 80%/50% silver; 1968 is split 50% silver vs 100% magnetic Nickel"
+      }
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_wld_wld_mx_001",
+    "item_kind": "COIN",
+    "title": "Casa de Moneda de Mexico 1 Peso / 25 Pesos / 100 Pesos (Silver)",
+    "country": "Latin America (Mexico)",
+    "series": "Casa de Moneda de Mexico",
+    "denomination": "1 Peso / 25 Pesos / 100 Pesos (Silver)",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Mo (Mexico City)",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.720000",
+    "weight_value": "16.660000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.385655",
+    "gross_weight_grams": "16.6600",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "72% Silver (1920-1945), 10% Silver (1957-1967), 72% (1968 Olympics & 1977-79 100 Pesos)",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "corpus_id": "WLD-MX-001"
+    },
+    "keywords": [],
+    "secondary_keywords": [
+      "WORLD COIN"
+    ],
+    "extra_specs": {
+      "date_range": "1910-1979",
+      "diagnostics": "",
+      "raw_record": {
+        "corpus_id": "WLD-MX-001",
+        "asset_class": "World Coin",
+        "region_era": "Latin America (Mexico)",
+        "issuing_authority": "Casa de Moneda de Mexico",
+        "denomination_or_type": "1 Peso / 25 Pesos / 100 Pesos (Silver)",
+        "date_range": "1910-1979",
+        "mintmarks_or_mints": "Mo (Mexico City)",
+        "metal_alloy": "72% Silver (1920-1945), 10% Silver (1957-1967), 72% (1968 Olympics & 1977-79 100 Pesos)",
+        "fineness": "0.7200 / 0.1000",
+        "weight_g": "16.66",
+        "diameter_mm": "34.0",
+        "asw_agw_ozt": "0.3857",
+        "ocr_keywords_legends": "ESTADOS UNIDOS MEXICANOS, UN PESO, 0.720, Mo",
+        "local_id_and_attribution_rules": "Look for '0.720' stamped on obverse/reverse for 72% silver Caballito/Resplandor/Olympics issues; 1957-67 Morelos Peso is only 10% silver"
+      }
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_wld_wld_mx_002",
+    "item_kind": "COIN",
+    "title": "Casa de Moneda de Mexico Centenario 50 Pesos Gold",
+    "country": "Latin America (Mexico)",
+    "series": "Casa de Moneda de Mexico",
+    "denomination": "Centenario 50 Pesos Gold",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Mo (Mexico City)",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.900000",
+    "weight_value": "41.670000",
+    "weight_unit": "G",
+    "fine_troy_oz": "1.205749",
+    "gross_weight_grams": "41.6700",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Gold-Copper Alloy (90% Gold)",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "corpus_id": "WLD-MX-002"
+    },
+    "keywords": [],
+    "secondary_keywords": [
+      "WORLD COIN"
+    ],
+    "extra_specs": {
+      "date_range": "1921-1947",
+      "diagnostics": "",
+      "raw_record": {
+        "corpus_id": "WLD-MX-002",
+        "asset_class": "World Coin",
+        "region_era": "Latin America (Mexico)",
+        "issuing_authority": "Casa de Moneda de Mexico",
+        "denomination_or_type": "Centenario 50 Pesos Gold",
+        "date_range": "1921-1947",
+        "mintmarks_or_mints": "Mo (Mexico City)",
+        "metal_alloy": "Gold-Copper Alloy (90% Gold)",
+        "fineness": "0.9",
+        "weight_g": "41.67",
+        "diameter_mm": "37.0",
+        "asw_agw_ozt": "1.2057",
+        "ocr_keywords_legends": "50 PESOS, 37.5 Gr. ORO PURO, 1821-1947",
+        "local_id_and_attribution_rules": "Contains 1.2057 ozt pure gold; 1947 date widely restruck by Banco de Mexico"
+      }
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_wld_wld_ch_001",
+    "item_kind": "COIN",
+    "title": "Swissmint (Bern) 1/2 Franc / 1 Franc / 2 Francs / 5 Francs",
+    "country": "Modern Europe (Switzerland)",
+    "series": "Swissmint (Bern)",
+    "denomination": "1/2 Franc / 1 Franc / 2 Francs / 5 Francs",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "B (Bern)",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.835000",
+    "weight_value": "5.000000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.134229",
+    "gross_weight_grams": "5.0000",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Silver (83.5% Silver)",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "corpus_id": "WLD-CH-001"
+    },
+    "keywords": [],
+    "secondary_keywords": [
+      "WORLD COIN"
+    ],
+    "extra_specs": {
+      "date_range": "1850-1967",
+      "diagnostics": "",
+      "raw_record": {
+        "corpus_id": "WLD-CH-001",
+        "asset_class": "World Coin",
+        "region_era": "Modern Europe (Switzerland)",
+        "issuing_authority": "Swissmint (Bern)",
+        "denomination_or_type": "1/2 Franc / 1 Franc / 2 Francs / 5 Francs",
+        "date_range": "1850-1967",
+        "mintmarks_or_mints": "B (Bern)",
+        "metal_alloy": "Silver (83.5% Silver)",
+        "fineness": "0.835",
+        "weight_g": "5.0",
+        "diameter_mm": "23.2",
+        "asw_agw_ozt": "0.1342",
+        "ocr_keywords_legends": "HELVETIA, CONFOEDERATIO HELVETICA, 1 FR., 2 FR.",
+        "local_id_and_attribution_rules": "Standing Helvetia design unchanged since 1874; 1967 and earlier = 83.5% silver (except 1968+ cupronickel)"
+      }
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_wld_wld_de_001",
+    "item_kind": "COIN",
+    "title": "German Empire / Weimar / Federal Republic 1 Mark / 2 Mark / 5 Mark",
+    "country": "Modern Europe (Germany)",
+    "series": "German Empire / Weimar / Federal Republic",
+    "denomination": "1 Mark / 2 Mark / 5 Mark",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "A (Berlin), D (Munich), E (Muldenhutten), F (Stuttgart), G (Karlsruhe), J (Hamburg)",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "11.200000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.324080",
+    "gross_weight_grams": "11.2000",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "90% Silver (1873-1916), 50% Silver (1924-1939), 62.5% Silver (1951-1974 5 DM)",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "corpus_id": "WLD-DE-001"
+    },
+    "keywords": [],
+    "secondary_keywords": [
+      "WORLD COIN"
+    ],
+    "extra_specs": {
+      "date_range": "1873-1974",
+      "diagnostics": "",
+      "raw_record": {
+        "corpus_id": "WLD-DE-001",
+        "asset_class": "World Coin",
+        "region_era": "Modern Europe (Germany)",
+        "issuing_authority": "German Empire / Weimar / Federal Republic",
+        "denomination_or_type": "1 Mark / 2 Mark / 5 Mark",
+        "date_range": "1873-1974",
+        "mintmarks_or_mints": "A (Berlin), D (Munich), E (Muldenhutten), F (Stuttgart), G (Karlsruhe), J (Hamburg)",
+        "metal_alloy": "90% Silver (1873-1916), 50% Silver (1924-1939), 62.5% Silver (1951-1974 5 DM)",
+        "fineness": "0.9000 / 0.5000 / 0.6250",
+        "weight_g": "11.2",
+        "diameter_mm": "29.0",
+        "asw_agw_ozt": "0.225",
+        "ocr_keywords_legends": "DEUTSCHES REICH, BUNDESREPUBLIK DEUTSCHLAND, DEUTSCHE MARK",
+        "local_id_and_attribution_rules": "1951-1974 5 Deutsche Mark 'Silberadler' is 62.5% silver (0.2250 ozt ASW); 1975+ switched to Magnimat clad"
+      }
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_wld_wld_fr_001",
+    "item_kind": "COIN",
+    "title": "Monnaie de Paris 20 Francs Rooster / Marianne Gold",
+    "country": "Modern Europe (France)",
+    "series": "Monnaie de Paris",
+    "denomination": "20 Francs Rooster / Marianne Gold",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "None (Paris)",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.900000",
+    "weight_value": "6.450000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.186635",
+    "gross_weight_grams": "6.4500",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Gold-Copper Alloy (90% Gold)",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "corpus_id": "WLD-FR-001"
+    },
+    "keywords": [],
+    "secondary_keywords": [
+      "WORLD COIN"
+    ],
+    "extra_specs": {
+      "date_range": "1899-1914",
+      "diagnostics": "",
+      "raw_record": {
+        "corpus_id": "WLD-FR-001",
+        "asset_class": "World Coin",
+        "region_era": "Modern Europe (France)",
+        "issuing_authority": "Monnaie de Paris",
+        "denomination_or_type": "20 Francs Rooster / Marianne Gold",
+        "date_range": "1899-1914",
+        "mintmarks_or_mints": "None (Paris)",
+        "metal_alloy": "Gold-Copper Alloy (90% Gold)",
+        "fineness": "0.9",
+        "weight_g": "6.45",
+        "diameter_mm": "21.0",
+        "asw_agw_ozt": "0.1867",
+        "ocr_keywords_legends": "REPUBLIQUE FRANCAISE, LIBERTE EGALITE FRATERNITE, 20 FCS",
+        "local_id_and_attribution_rules": "Latin Monetary Union standard (0.1867 ozt AGW); 1907-1914 widely restruck with Pinay restrikes"
+      }
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_wld_wld_au_001",
+    "item_kind": "COIN",
+    "title": "Royal Australian Mint / Perth / Melbourne Threepence / Sixpence / Shilling / Florin",
+    "country": "Oceania (Australia)",
+    "series": "Royal Australian Mint / Perth / Melbourne",
+    "denomination": "Threepence / Sixpence / Shilling / Florin",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "None (London/Melbourne), M (Melbourne), S (Sydney), P (Perth)",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.925000",
+    "weight_value": "11.310000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.336353",
+    "gross_weight_grams": "11.3100",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Sterling (1910-1945) / 50% Silver (1946-1963)",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "corpus_id": "WLD-AU-001"
+    },
+    "keywords": [],
+    "secondary_keywords": [
+      "WORLD COIN"
+    ],
+    "extra_specs": {
+      "date_range": "1910-1963",
+      "diagnostics": "",
+      "raw_record": {
+        "corpus_id": "WLD-AU-001",
+        "asset_class": "World Coin",
+        "region_era": "Oceania (Australia)",
+        "issuing_authority": "Royal Australian Mint / Perth / Melbourne",
+        "denomination_or_type": "Threepence / Sixpence / Shilling / Florin",
+        "date_range": "1910-1963",
+        "mintmarks_or_mints": "None (London/Melbourne), M (Melbourne), S (Sydney), P (Perth)",
+        "metal_alloy": "Sterling (1910-1945) / 50% Silver (1946-1963)",
+        "fineness": "0.9250 / 0.5000",
+        "weight_g": "11.31",
+        "diameter_mm": "28.5",
+        "asw_agw_ozt": "0.3364 / 0.1818",
+        "ocr_keywords_legends": "AUSTRALIA, FLORIN, SHILLING, SIXPENCE",
+        "local_id_and_attribution_rules": "1945 and earlier = 92.5% Sterling silver; 1946-1963 = 50% silver; 1966 decimal 50 Cent round is 80% silver"
+      }
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_wld_wld_jp_001",
+    "item_kind": "COIN",
+    "title": "Japan Mint (Osaka) 1 Yen / 5 Yen / 10 Yen / 50 Yen / 100 Yen / 500 Yen",
+    "country": "East Asia (Japan)",
+    "series": "Japan Mint (Osaka)",
+    "denomination": "1 Yen / 5 Yen / 10 Yen / 50 Yen / 100 Yen / 500 Yen",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "None (Osaka)",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "4.800000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.138891",
+    "gross_weight_grams": "4.8000",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "90% Silver (Meiji Yen), 60% Silver (1957-1966 100 Yen), Aluminum/Brass/Bronze/Cupronickel",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "corpus_id": "WLD-JP-001"
+    },
+    "keywords": [],
+    "secondary_keywords": [
+      "WORLD COIN"
+    ],
+    "extra_specs": {
+      "date_range": "1870-present",
+      "diagnostics": "",
+      "raw_record": {
+        "corpus_id": "WLD-JP-001",
+        "asset_class": "World Coin",
+        "region_era": "East Asia (Japan)",
+        "issuing_authority": "Japan Mint (Osaka)",
+        "denomination_or_type": "1 Yen / 5 Yen / 10 Yen / 50 Yen / 100 Yen / 500 Yen",
+        "date_range": "1870-present",
+        "mintmarks_or_mints": "None (Osaka)",
+        "metal_alloy": "90% Silver (Meiji Yen), 60% Silver (1957-1966 100 Yen), Aluminum/Brass/Bronze/Cupronickel",
+        "fineness": "0.9000 / 0.6000",
+        "weight_g": "4.8",
+        "diameter_mm": "22.6",
+        "asw_agw_ozt": "0.0926",
+        "ocr_keywords_legends": "日本国, 昭和, 平成, 令和, 百円, 五百円",
+        "local_id_and_attribution_rules": "Parse Japanese era kanji (Meiji 明治,Taisho 大正,Showa 昭和,Heisei 平成,Reiwa 令和) + era year to calculate Gregorian date locally"
+      }
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_wld_wld_eur_001",
+    "item_kind": "COIN",
+    "title": "European Central Bank / National Mints 1 Cent to 2 Euro Commemoratives",
+    "country": "Modern Europe (Eurozone)",
+    "series": "European Central Bank / National Mints",
+    "denomination": "1 Cent to 2 Euro Commemoratives",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "A/D/F/G/J (Germany), R (Rome), M (Madrid), S (Athens), Mintmarks",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.000000",
+    "weight_value": "8.500000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "8.5000",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Nordic Gold / Bi-Metallic Cupronickel-Nickel Brass",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "corpus_id": "WLD-EUR-001"
+    },
+    "keywords": [],
+    "secondary_keywords": [
+      "WORLD COIN"
+    ],
+    "extra_specs": {
+      "date_range": "1999-present",
+      "diagnostics": "",
+      "raw_record": {
+        "corpus_id": "WLD-EUR-001",
+        "asset_class": "World Coin",
+        "region_era": "Modern Europe (Eurozone)",
+        "issuing_authority": "European Central Bank / National Mints",
+        "denomination_or_type": "1 Cent to 2 Euro Commemoratives",
+        "date_range": "1999-present",
+        "mintmarks_or_mints": "A/D/F/G/J (Germany), R (Rome), M (Madrid), S (Athens), Mintmarks",
+        "metal_alloy": "Nordic Gold / Bi-Metallic Cupronickel-Nickel Brass",
+        "fineness": "0.0",
+        "weight_g": "8.5",
+        "diameter_mm": "25.75",
+        "asw_agw_ozt": "0.0",
+        "ocr_keywords_legends": "EURO, EURO CENT, RF, REPUBBLICA ITALIANA, ESPANA",
+        "local_id_and_attribution_rules": "Flag high-value 2 Euro microstate commemoratives (Monaco Grace Kelly 2007,Vatican,San Marino,Andorra)"
+      }
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_anc_anc_grk_001",
+    "item_kind": "ANCIENT",
+    "title": "Athens / Corinth / Macedon / Alexander III Tetradrachm / Drachm / Stater",
+    "country": "Ancient Greece",
+    "series": "Athens / Corinth / Macedon / Alexander III",
+    "denomination": "Tetradrachm / Drachm / Stater",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Athens (Owl), Corinth (Pegasus), Amphipolis, Babylon, Sardes",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.960000",
+    "weight_value": "17.200000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.530873",
+    "gross_weight_grams": "17.2000",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "High-Purity Hand-Struck Silver or Gold",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "corpus_id": "ANC-GRK-001"
+    },
+    "keywords": [],
+    "secondary_keywords": [
+      "ANCIENT COIN"
+    ],
+    "extra_specs": {
+      "date_range": "510 BC - 31 BC",
+      "diagnostics": "",
+      "raw_record": {
+        "corpus_id": "ANC-GRK-001",
+        "asset_class": "Ancient Coin",
+        "region_era": "Ancient Greece",
+        "issuing_authority": "Athens / Corinth / Macedon / Alexander III",
+        "denomination_or_type": "Tetradrachm / Drachm / Stater",
+        "date_range": "510 BC - 31 BC",
+        "mintmarks_or_mints": "Athens (Owl), Corinth (Pegasus), Amphipolis, Babylon, Sardes",
+        "metal_alloy": "High-Purity Hand-Struck Silver or Gold",
+        "fineness": "0.9600+",
+        "weight_g": "17.2",
+        "diameter_mm": "24.0",
+        "asw_agw_ozt": "0.53",
+        "ocr_keywords_legends": "ΑΘΕ (ATHE), ΑΛΕΞΑΝΔΡΟΥ (ALEXANDROU), ΒΑΣΙΛΕΩΣ",
+        "local_id_and_attribution_rules": "Attic weight standard (~17.2g Tetradrachm,~4.3g Drachm); check for casting seams, modern soapy surfaces, or test cuts"
+      }
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_anc_anc_rom_001",
+    "item_kind": "ANCIENT",
+    "title": "Roman Republican Moneyers Silver Denarius / Victoriatus / Quinarius",
+    "country": "Roman Republic",
+    "series": "Roman Republican Moneyers",
+    "denomination": "Silver Denarius / Victoriatus / Quinarius",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Rome & Military Traveling Mints",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.950000",
+    "weight_value": "3.900000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.119119",
+    "gross_weight_grams": "3.9000",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Hand-Struck Silver",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "corpus_id": "ANC-ROM-001"
+    },
+    "keywords": [],
+    "secondary_keywords": [
+      "ANCIENT COIN"
+    ],
+    "extra_specs": {
+      "date_range": "211 BC - 27 BC",
+      "diagnostics": "",
+      "raw_record": {
+        "corpus_id": "ANC-ROM-001",
+        "asset_class": "Ancient Coin",
+        "region_era": "Roman Republic",
+        "issuing_authority": "Roman Republican Moneyers",
+        "denomination_or_type": "Silver Denarius / Victoriatus / Quinarius",
+        "date_range": "211 BC - 27 BC",
+        "mintmarks_or_mints": "Rome & Military Traveling Mints",
+        "metal_alloy": "Hand-Struck Silver",
+        "fineness": "0.9500+",
+        "weight_g": "3.9",
+        "diameter_mm": "18.5",
+        "asw_agw_ozt": "0.119",
+        "ocr_keywords_legends": "ROMA, SC, Moneyer Family Legends (e.g. L TITVRI, C PISO)",
+        "local_id_and_attribution_rules": "Identify by Crawford RRC number; serrate edges (serrati) and bankers' marks are authentic historical features"
+      }
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_anc_anc_rom_002",
+    "item_kind": "ANCIENT",
+    "title": "Augustus through Severus Alexander Denarius / Aureus / Sestertius / Dupondius / As",
+    "country": "Roman Imperial (Early-High Empire)",
+    "series": "Augustus through Severus Alexander",
+    "denomination": "Denarius / Aureus / Sestertius / Dupondius / As",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Rome, Lugdunum (Lyon), Antioch, Alexandria",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.850000",
+    "weight_value": "3.400000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.092916",
+    "gross_weight_grams": "3.4000",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Silver (Denarius), Gold (Aureus), Orichalcum Brass (Sestertius/Dupondius), Copper (As)",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "corpus_id": "ANC-ROM-002"
+    },
+    "keywords": [],
+    "secondary_keywords": [
+      "ANCIENT COIN"
+    ],
+    "extra_specs": {
+      "date_range": "27 BC - AD 235",
+      "diagnostics": "",
+      "raw_record": {
+        "corpus_id": "ANC-ROM-002",
+        "asset_class": "Ancient Coin",
+        "region_era": "Roman Imperial (Early-High Empire)",
+        "issuing_authority": "Augustus through Severus Alexander",
+        "denomination_or_type": "Denarius / Aureus / Sestertius / Dupondius / As",
+        "date_range": "27 BC - AD 235",
+        "mintmarks_or_mints": "Rome, Lugdunum (Lyon), Antioch, Alexandria",
+        "metal_alloy": "Silver (Denarius), Gold (Aureus), Orichalcum Brass (Sestertius/Dupondius), Copper (As)",
+        "fineness": "0.8500 - 0.9800",
+        "weight_g": "3.4",
+        "diameter_mm": "18.0",
+        "asw_agw_ozt": "0.095",
+        "ocr_keywords_legends": "IMP CAESAR, AVG, P M TR P, COS, S C (Senatus Consulto)",
+        "local_id_and_attribution_rules": "Identify by RIC (Roman Imperial Coinage) volume; Dupondius wears radiate crown, As wears laureate/bare head"
+      }
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_anc_anc_rom_003",
+    "item_kind": "ANCIENT",
+    "title": "Gordian III through Constantine & Fall of West Antoninianus (Double Denarius) / Follis / Nummus",
+    "country": "Roman Imperial (Crisis & Late Empire)",
+    "series": "Gordian III through Constantine & Fall of West",
+    "denomination": "Antoninianus (Double Denarius) / Follis / Nummus",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Rome, Trier (TR), Arles (ARL), Siscia (SIS), Constantinople (CON), Nicomedia (SMN)",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.020000",
+    "weight_value": "3.800000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.002443",
+    "gross_weight_grams": "3.8000",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Debased Silver -> Billon -> Silvered Bronze -> AE Bronze",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "corpus_id": "ANC-ROM-003"
+    },
+    "keywords": [],
+    "secondary_keywords": [
+      "ANCIENT COIN"
+    ],
+    "extra_specs": {
+      "date_range": "AD 238 - AD 476",
+      "diagnostics": "",
+      "raw_record": {
+        "corpus_id": "ANC-ROM-003",
+        "asset_class": "Ancient Coin",
+        "region_era": "Roman Imperial (Crisis & Late Empire)",
+        "issuing_authority": "Gordian III through Constantine & Fall of West",
+        "denomination_or_type": "Antoninianus (Double Denarius) / Follis / Nummus",
+        "date_range": "AD 238 - AD 476",
+        "mintmarks_or_mints": "Rome, Trier (TR), Arles (ARL), Siscia (SIS), Constantinople (CON), Nicomedia (SMN)",
+        "metal_alloy": "Debased Silver -> Billon -> Silvered Bronze -> AE Bronze",
+        "fineness": "0.0200 - 0.4000",
+        "weight_g": "3.8",
+        "diameter_mm": "21.0",
+        "asw_agw_ozt": "0.015",
+        "ocr_keywords_legends": "IMP C, D N (Dominus Noster), P F AVG, FEL TEMP REPARATIO, GLORIA EXERCITVS",
+        "local_id_and_attribution_rules": "Radiate bust = Antoninianus; parse exergue mintmark at bottom of reverse (e.g. PTR = Trier,CONS = Constantinople)"
+      }
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_anc_anc_byz_001",
+    "item_kind": "ANCIENT",
+    "title": "Anastasius I through Constantine XI Gold Solidus / Histamenon / Bronze Follis",
+    "country": "Byzantine Empire",
+    "series": "Anastasius I through Constantine XI",
+    "denomination": "Gold Solidus / Histamenon / Bronze Follis",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Constantinople (CONOB), Ravenna, Carthage, Thessalonica",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.980000",
+    "weight_value": "4.450000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.140209",
+    "gross_weight_grams": "4.4500",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "24K Pure Gold (Solidus) / Large Bronze (Follis)",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "corpus_id": "ANC-BYZ-001"
+    },
+    "keywords": [],
+    "secondary_keywords": [
+      "ANCIENT COIN"
+    ],
+    "extra_specs": {
+      "date_range": "AD 498 - AD 1453",
+      "diagnostics": "",
+      "raw_record": {
+        "corpus_id": "ANC-BYZ-001",
+        "asset_class": "Ancient Coin",
+        "region_era": "Byzantine Empire",
+        "issuing_authority": "Anastasius I through Constantine XI",
+        "denomination_or_type": "Gold Solidus / Histamenon / Bronze Follis",
+        "date_range": "AD 498 - AD 1453",
+        "mintmarks_or_mints": "Constantinople (CONOB), Ravenna, Carthage, Thessalonica",
+        "metal_alloy": "24K Pure Gold (Solidus) / Large Bronze (Follis)",
+        "fineness": "0.98",
+        "weight_g": "4.45",
+        "diameter_mm": "20.0",
+        "asw_agw_ozt": "0.14",
+        "ocr_keywords_legends": "D N IVSTINIANVS P P AVG, VICTORIA AVGGG, CONOB, Large M / K / I",
+        "local_id_and_attribution_rules": "Gold Solidus (~4.45g,CONOB' in exergue) maintained purity for 600+ years; Bronze Follis displays large 'M' (40 nummi) or 'K' (20 nummi)"
+      }
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_anc_anc_par_001",
+    "item_kind": "ANCIENT",
+    "title": "Arsacid & Sasanian Kings (Persia) Silver Drachm / Tetradrachm",
+    "country": "Parthian & Sasanian Empires",
+    "series": "Arsacid & Sasanian Kings (Persia)",
+    "denomination": "Silver Drachm / Tetradrachm",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Ecbatana, Seleucia, Ctesiphon",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.900000",
+    "weight_value": "4.000000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.115743",
+    "gross_weight_grams": "4.0000",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Hand-Struck Silver",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "corpus_id": "ANC-PAR-001"
+    },
+    "keywords": [],
+    "secondary_keywords": [
+      "ANCIENT COIN"
+    ],
+    "extra_specs": {
+      "date_range": "247 BC - AD 651",
+      "diagnostics": "",
+      "raw_record": {
+        "corpus_id": "ANC-PAR-001",
+        "asset_class": "Ancient Coin",
+        "region_era": "Parthian & Sasanian Empires",
+        "issuing_authority": "Arsacid & Sasanian Kings (Persia)",
+        "denomination_or_type": "Silver Drachm / Tetradrachm",
+        "date_range": "247 BC - AD 651",
+        "mintmarks_or_mints": "Ecbatana, Seleucia, Ctesiphon",
+        "metal_alloy": "Hand-Struck Silver",
+        "fineness": "0.9000+",
+        "weight_g": "4.0",
+        "diameter_mm": "28.0",
+        "asw_agw_ozt": "0.115",
+        "ocr_keywords_legends": "ΒΑΣΙΛΕΩΣ ΒΑΣΙΛΕΩΝ ΑΡΣΑΚΟΥ, Pahlavi Fire Altar Legends",
+        "local_id_and_attribution_rules": "Sasanian Drachms are very thin, broad silver flans (~28-32mm,~4.1g) featuring Zoroastrian fire altar with two attendants on reverse"
+      }
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_anc_anc_isl_001",
+    "item_kind": "ANCIENT",
+    "title": "Umayyad / Abbasid / Fatimid / Ottoman Gold Dinar / Silver Dirham / Akce",
+    "country": "Medieval Islamic Caliphates",
+    "series": "Umayyad / Abbasid / Fatimid / Ottoman",
+    "denomination": "Gold Dinar / Silver Dirham / Akce",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "Damascus (Dimashq), Baghdad (Madinat al-Salam), Cairo (Misr), Istanbul",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.950000",
+    "weight_value": "2.950000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.090102",
+    "gross_weight_grams": "2.9500",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "High-Purity Epigraphic Gold & Silver",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "corpus_id": "ANC-ISL-001"
+    },
+    "keywords": [],
+    "secondary_keywords": [
+      "ANCIENT COIN"
+    ],
+    "extra_specs": {
+      "date_range": "AD 696 - AD 1922",
+      "diagnostics": "",
+      "raw_record": {
+        "corpus_id": "ANC-ISL-001",
+        "asset_class": "Ancient Coin",
+        "region_era": "Medieval Islamic Caliphates",
+        "issuing_authority": "Umayyad / Abbasid / Fatimid / Ottoman",
+        "denomination_or_type": "Gold Dinar / Silver Dirham / Akce",
+        "date_range": "AD 696 - AD 1922",
+        "mintmarks_or_mints": "Damascus (Dimashq), Baghdad (Madinat al-Salam), Cairo (Misr), Istanbul",
+        "metal_alloy": "High-Purity Epigraphic Gold & Silver",
+        "fineness": "0.9500+",
+        "weight_g": "2.95",
+        "diameter_mm": "25.0",
+        "asw_agw_ozt": "0.09",
+        "ocr_keywords_legends": "Epigraphic Kufic/Naskh Arabic Calligraphy (No portraits)",
+        "local_id_and_attribution_rules": "Identify by Hijri AH date and mint city formula ('bismillah duriba hadha al-dirham bi-...')"
+      }
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_anc_anc_med_001",
+    "item_kind": "ANCIENT",
+    "title": "England / France / Venice / Crusader States Hammered Silver Penny / Gros Tournois / Gold Ducat",
+    "country": "Medieval Europe",
+    "series": "England / France / Venice / Crusader States",
+    "denomination": "Hammered Silver Penny / Gros Tournois / Gold Ducat",
+    "year_start": null,
+    "year_end": null,
+    "mint_or_refiner": "London, Canterbury, Paris, Tours, Venice",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.925000",
+    "weight_value": "1.400000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.041635",
+    "gross_weight_grams": "1.4000",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "",
+    "composition": "Hammered Sterling Silver / 24K Gold Ducat",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "corpus_id": "ANC-MED-001"
+    },
+    "keywords": [],
+    "secondary_keywords": [
+      "ANCIENT COIN"
+    ],
+    "extra_specs": {
+      "date_range": "AD 750 - AD 1550",
+      "diagnostics": "",
+      "raw_record": {
+        "corpus_id": "ANC-MED-001",
+        "asset_class": "Ancient Coin",
+        "region_era": "Medieval Europe",
+        "issuing_authority": "England / France / Venice / Crusader States",
+        "denomination_or_type": "Hammered Silver Penny / Gros Tournois / Gold Ducat",
+        "date_range": "AD 750 - AD 1550",
+        "mintmarks_or_mints": "London, Canterbury, Paris, Tours, Venice",
+        "metal_alloy": "Hammered Sterling Silver / 24K Gold Ducat",
+        "fineness": "0.9250 / 0.9860",
+        "weight_g": "1.4",
+        "diameter_mm": "18.0",
+        "asw_agw_ozt": "0.0416",
+        "ocr_keywords_legends": "EDW R ANGL DNS HYB, CIVITAS LONDON, SIT TIBE XPE DAT Q TV REGIS",
+        "local_id_and_attribution_rules": "Venetian Gold Ducat (~3.5g,98.6% gold) and English Long Cross Pennies are benchmark medieval trade coins; never clean hammered silver"
+      }
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_ext_wld_uk_sovereign",
+    "item_kind": "COIN",
+    "title": "British Gold Sovereign (Victoria / Edward / George / Elizabeth / Charles)",
+    "country": "United Kingdom",
+    "series": "WC-SOV",
+    "denomination": "",
+    "year_start": 1817,
+    "year_end": 2026,
+    "mint_or_refiner": "United Kingdom",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.916700",
+    "weight_value": "7.988000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.235400",
+    "gross_weight_grams": "7.9880",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "Reeded",
+    "composition": "Gold (22k Crown Gold)",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_code": "UK-SOVEREIGN"
+    },
+    "keywords": [
+      "BRITISH GOLD SOVEREIGN (VICTORIA / EDWARD / GEORGE / ELIZABETH / CHARLES)",
+      "UK-SOVEREIGN"
+    ],
+    "secondary_keywords": [
+      "WORLD_COIN"
+    ],
+    "extra_specs": {
+      "diagnostic_or_rule_text": "World's most widely traded classic gold coin; Half Sovereign = 3.994g gross / 0.1177 ozt AGW."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_ext_wld_lmu_20_francs",
+    "item_kind": "COIN",
+    "title": "Latin Monetary Union 20 Francs (Rooster / Napoleon / Helvetia / Leopold)",
+    "country": "France / Switzerland / Belgium / Italy",
+    "series": "WC-LATIN",
+    "denomination": "",
+    "year_start": 1803,
+    "year_end": 1935,
+    "mint_or_refiner": "France / Switzerland / Belgium / Italy",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.900000",
+    "weight_value": "6.452000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.186700",
+    "gross_weight_grams": "6.4520",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "Lettered / Reeded",
+    "composition": "Gold",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_code": "LMU-20-FRANCS"
+    },
+    "keywords": [
+      "LATIN MONETARY UNION 20 FRANCS (ROOSTER / NAPOLEON / HELVETIA / LEOPOLD)",
+      "LMU-20-FRANCS"
+    ],
+    "secondary_keywords": [
+      "WORLD_COIN"
+    ],
+    "extra_specs": {
+      "diagnostic_or_rule_text": "Standardized 19th-century European gold coin weight (6.45g / 0.1867 ozt AGW) across France, Switzerland, Belgium, and Italy (20 Lire)."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_ext_wld_mex_50_pesos",
+    "item_kind": "COIN",
+    "title": "Mexican 50 Pesos Centenario (1921-1947 Restrike)",
+    "country": "Mexico",
+    "series": "WC-MEX",
+    "denomination": "",
+    "year_start": 1921,
+    "year_end": 1947,
+    "mint_or_refiner": "Mexico",
+    "valid_mint_marks": [],
+    "metal_type": "GOLD",
+    "purity": "0.900000",
+    "weight_value": "41.667000",
+    "weight_unit": "G",
+    "fine_troy_oz": "1.205700",
+    "gross_weight_grams": "41.6670",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "Lettered (Independencia y Libertad)",
+    "composition": "Gold",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_code": "MEX-50-PESOS"
+    },
+    "keywords": [
+      "MEXICAN 50 PESOS CENTENARIO (1921-1947 RESTRIKE)",
+      "MEX-50-PESOS"
+    ],
+    "secondary_keywords": [
+      "WORLD_COIN"
+    ],
+    "extra_specs": {
+      "diagnostic_or_rule_text": "Contains 37.5 grams (1.2057 troy oz) of pure gold; most 1947-dated pieces are official Casa de Moneda restrikes."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_ext_wld_can_80_silver",
+    "item_kind": "COIN",
+    "title": "Canadian 80% Silver Dollar / Half / Quarter / Dime",
+    "country": "Canada",
+    "series": "WC-CAN",
+    "denomination": "",
+    "year_start": 1920,
+    "year_end": 1967,
+    "mint_or_refiner": "Canada",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.800000",
+    "weight_value": "23.330000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.600000",
+    "gross_weight_grams": "23.3300",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "Reeded",
+    "composition": "Silver",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_code": "CAN-80-SILVER"
+    },
+    "keywords": [
+      "CANADIAN 80% SILVER DOLLAR / HALF / QUARTER / DIME",
+      "CAN-80-SILVER"
+    ],
+    "secondary_keywords": [
+      "WORLD_COIN"
+    ],
+    "extra_specs": {
+      "diagnostic_or_rule_text": "1920-1966 circulating silver is .800 fine; 1967 Centennial coins are split between .800 and .500 silver; mid-1968 switched to nickel."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_ext_anc_anc_roman_denarius",
+    "item_kind": "ANCIENT",
+    "title": "Roman Republic & Imperial Silver Denarius",
+    "country": "Roman Empire",
+    "series": "ANC-TAX",
+    "denomination": "",
+    "year_start": 211,
+    "year_end": 244,
+    "mint_or_refiner": "Roman Empire",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.950000",
+    "weight_value": "3.900000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.080000",
+    "gross_weight_grams": "3.9000",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "Hammered / Irregular",
+    "composition": "Silver",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_code": "ANC-ROMAN-DENARIUS"
+    },
+    "keywords": [
+      "ROMAN REPUBLIC & IMPERIAL SILVER DENARIUS",
+      "ANC-ROMAN-DENARIUS"
+    ],
+    "secondary_keywords": [
+      "ANCIENT_COIN"
+    ],
+    "extra_specs": {
+      "diagnostic_or_rule_text": "Core ancient silver denomination; fineness debased steadily from ~95% under Augustus to <50% under Severan emperors."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_ext_anc_anc_greek_tetradrachm",
+    "item_kind": "ANCIENT",
+    "title": "Athenian Owl / Alexander Silver Tetradrachm",
+    "country": "Ancient Greece",
+    "series": "ANC-TAX",
+    "denomination": "",
+    "year_start": 510,
+    "year_end": 100,
+    "mint_or_refiner": "Ancient Greece",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.960000",
+    "weight_value": "17.200000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.540000",
+    "gross_weight_grams": "17.2000",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "Hammered / High Relief",
+    "composition": "Silver",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_code": "ANC-GREEK-TETRADRACHM"
+    },
+    "keywords": [
+      "ATHENIAN OWL / ALEXANDER SILVER TETRADRACHM",
+      "ANC-GREEK-TETRADRACHM"
+    ],
+    "secondary_keywords": [
+      "ANCIENT_COIN"
+    ],
+    "extra_specs": {
+      "diagnostic_or_rule_text": "Struck on the Attic weight standard (~17.2g); look for incuse punch square on reverse and high-relief flan cracks."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  },
+  {
+    "ref_key": "corpus_ext_anc_anc_roman_antoninianus",
+    "item_kind": "ANCIENT",
+    "title": "Roman Double Denarius (Antoninianus)",
+    "country": "Roman Empire",
+    "series": "ANC-TAX",
+    "denomination": "",
+    "year_start": 215,
+    "year_end": 294,
+    "mint_or_refiner": "Roman Empire",
+    "valid_mint_marks": [],
+    "metal_type": "SILVER",
+    "purity": "0.400000",
+    "weight_value": "5.100000",
+    "weight_unit": "G",
+    "fine_troy_oz": "0.010000",
+    "gross_weight_grams": "5.1000",
+    "diameter_mm": null,
+    "thickness_mm": null,
+    "edge_type": "Hammered",
+    "composition": "Billon / Debased Silver",
+    "mintage": null,
+    "is_key_date": false,
+    "is_high_counterfeit_risk": false,
+    "catalog_numbers": {
+      "item_code": "ANC-ROMAN-ANTONINIANUS"
+    },
+    "keywords": [
+      "ROMAN DOUBLE DENARIUS (ANTONINIANUS)",
+      "ANC-ROMAN-ANTONINIANUS"
+    ],
+    "secondary_keywords": [
+      "ANCIENT_COIN"
+    ],
+    "extra_specs": {
+      "diagnostic_or_rule_text": "Easily identified by the emperor wearing a spiked radiate crown (or empress resting on a crescent moon)."
+    },
+    "sync_tier": "STATIC",
+    "source_name": "STACKER_STASH_CURATED"
+  }
+]

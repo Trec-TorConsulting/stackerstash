@@ -462,6 +462,7 @@ def _normalize_candidate(
         "is_key_date": bool(raw.get("is_key_date") or False),
         "variety": raw.get("variety") or "",
         "variety_candidates": raw.get("variety_candidates") or [],
+        "spot_checks": raw.get("spot_checks") or [],
         "friedberg_number": raw.get("friedberg_number") or "",
         "pick_number": raw.get("pick_number") or "",
         "fancy_serial_tags": raw.get("fancy_serial_tags") or [],
@@ -1144,13 +1145,15 @@ def _enrich_candidate_from_catalog(
     from apps.catalog.fractional_metal import normalize_fractional_metal_candidate
     from apps.catalog.goldback import normalize_goldback_candidate
     from apps.catalog.silverback import normalize_silverback_candidate
+    from apps.catalog.spot_checks import attach_spot_checks_to_candidate
     from apps.catalog.us_circulating import normalize_us_circulating_candidate
 
-    return normalize_fractional_metal_candidate(
+    normalized = normalize_fractional_metal_candidate(
         normalize_us_circulating_candidate(
             normalize_silverback_candidate(normalize_goldback_candidate(candidate))
         )
     )
+    return attach_spot_checks_to_candidate(normalized)
 
 
 _BULLION_METALS = frozenset({"SILVER", "GOLD", "PLATINUM", "PALLADIUM"})
@@ -2159,6 +2162,7 @@ def identify_images(
             "is_key_date",
             "variety_candidates",
             "varieties",
+            "spot_checks",
             "catalog_numbers",
             "friedberg_number",
             "pick_number",

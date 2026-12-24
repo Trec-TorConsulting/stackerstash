@@ -302,3 +302,39 @@ def reference_pricing_status(request: Any) -> dict[str, Any]:
             for log in logs
         ],
     }
+
+
+def _load_compiled_manifest() -> dict[str, Any]:
+    import json
+    from pathlib import Path
+
+    manifest_path = Path(__file__).resolve().parent / "fixtures" / "reference" / "compiled" / "manifest.json"
+    if not manifest_path.exists():
+        raise HttpError(404, "Compiled offline reference bundle not found.")
+    return json.loads(manifest_path.read_text(encoding="utf-8"))
+
+
+@reference_router.get("/offline-manifest")
+def reference_offline_manifest(request: Any) -> dict[str, Any]:
+    """Return the versioned offline corpus manifest with per-chunk SHA-256 hashes."""
+    _rl(request, "reference_offline_manifest")
+    return _load_compiled_manifest()
+
+
+@reference_router.get("/offline-chunk/{chunk_name}")
+def reference_offline_chunk(request: Any, chunk_name: str) -> list[dict[str, Any]]:
+    """Return a single normalized offline corpus chunk validated strictly against manifest keys."""
+    import json
+    from pathlib import Path
+
+    _rl(request, "reference_offline_chunk")
+    manifest = _load_compiled_manifest()
+    chunks = manifest.get("chunks") or {}
+    meta = chunks.get(chunk_name)
+    if meta is None:
+        raise HttpError(404, f"Unknown offline reference chunk: {chunk_name}")
+    compiled_dir = Path(__file__).resolve().parent / "fixtures" / "reference" / "compiled"
+    chunk_path = (compiled_dir / meta["file"]).resolve()
+    if not str(chunk_path).startswith(str(compiled_dir.resolve())) or not chunk_path.exists():
+        raise HttpError(404, f"Offline reference chunk file missing: {chunk_name}")
+    return json.loads(chunk_path.read_text(encoding="utf-8"))
