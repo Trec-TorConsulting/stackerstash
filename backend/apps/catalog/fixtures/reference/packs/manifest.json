@@ -378,6 +378,38 @@
       "record_model": "StaticNumismaticSpec",
       "row_count": 4,
       "summary": "Pre-1965 World Constitutional Silver (Swiss, German, Australian, Mexican)"
+    },
+    {
+      "file": "numismatics/us_spotter_guide.json",
+      "domain": "varieties",
+      "tier": "EXTENDED",
+      "record_model": "StaticNumismaticSpec",
+      "row_count": 152,
+      "summary": "US coin spotter guide: missing key/semi-key dates, curated errors, and Part 4 VAM/FS/mint errors"
+    },
+    {
+      "file": "numismatics/corpus_bullion_and_fractional.json",
+      "domain": "bullion",
+      "tier": "EXTENDED",
+      "record_model": "StaticNumismaticSpec",
+      "row_count": 135,
+      "summary": "Bullion refiners, boutique poured bars, world sovereign bars, and fractional metal cards (Parts 11, 12, 14, Extended)"
+    },
+    {
+      "file": "numismatics/corpus_world_and_ancient.json",
+      "domain": "world_coins",
+      "tier": "EXTENDED",
+      "record_model": "StaticNumismaticSpec",
+      "row_count": 28,
+      "summary": "World circulating coins and ancient coinage taxonomy (Part 8 & Extended)"
+    },
+    {
+      "file": "banknotes/corpus_banknote_rules.json",
+      "domain": "banknotes",
+      "tier": "EXTENDED",
+      "record_model": "StaticBanknoteSpec",
+      "row_count": 28,
+      "summary": "Paper banknote series rules, Goldback specs, and world currency guardrails (Part 9 & Extended)"
     }
   ]
 }

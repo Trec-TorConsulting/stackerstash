@@ -60,7 +60,9 @@
     "secondary_keywords": [
       "JEFFERSON NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "key_tier": "SEMI_KEY"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -98,7 +100,9 @@
     "secondary_keywords": [
       "JEFFERSON NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "key_tier": "SEMI_KEY"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -173,7 +177,9 @@
     "secondary_keywords": [
       "JEFFERSON NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "key_tier": "SEMI_KEY"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -211,7 +217,9 @@
     "secondary_keywords": [
       "JEFFERSON NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "key_tier": "SEMI_KEY"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",
@@ -1440,7 +1448,9 @@
     "secondary_keywords": [
       "JEFFERSON NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "key_tier": "KEY_DATE"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "NICKEL",

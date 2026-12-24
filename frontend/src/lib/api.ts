@@ -1196,6 +1196,7 @@ export interface VisionCandidate {
   designer?: string;
   variety?: string;
   variety_candidates?: Array<Record<string, unknown>>;
+  spot_checks?: SpotCheckItem[];
   friedberg_number?: string;
   pick_number?: string;
   fancy_serial_tags?: string[];
@@ -1205,6 +1206,28 @@ export interface VisionCandidate {
   catalog_numbers?: Record<string, string>;
   specs?: Record<string, unknown>;
 }
+export interface SpotCheckItem {
+  kind: "VARIETY" | "COMPOSITION" | "AUTHENTICITY" | "KEY_DATE" | "PMD_GUARDRAIL" | "STORAGE" | "NOTE" | string;
+  title: string;
+  how_to_check: string[];
+  pmd_check?: string;
+  priority: number;
+  ref_key?: string;
+  key_tier?: string;
+  error_type?: string;
+  catalog_code?: string;
+  estimated_value_range_usd?: string;
+}
+
+export interface OfflineReferenceManifest {
+  version: string;
+  schema_version: string;
+  source_workbook_count: number;
+  total_source_rows: number;
+  sqlite: { file: string; sha256: string; bytes: number };
+  chunks: Record<string, { file: string; sha256: string; bytes: number; row_count: number }>;
+}
+
 export interface VisionIdentifyResponse {
   job_id: string;
   provider_used: string;
@@ -2204,6 +2227,12 @@ export const api = {
   },
   getReferenceSyncStatus: () =>
     apiFetch<any[]>("/catalog/reference/sync-status"),
+  getOfflineReferenceManifest: () =>
+    apiFetch<OfflineReferenceManifest>("/catalog/reference/offline-manifest"),
+  getOfflineReferenceChunk: (chunkName: string) =>
+    apiFetch<Array<Record<string, unknown>>>(
+      `/catalog/reference/offline-chunk/${encodePathSegment(chunkName)}`
+    ),
   listShowcases: () => apiFetch<Showcase[]>("/catalog/showcases/"),
   createShowcase: (payload: ShowcaseInput) =>
     apiFetch<Showcase>("/catalog/showcases/", { method: "POST", body: JSON.stringify(payload) }),

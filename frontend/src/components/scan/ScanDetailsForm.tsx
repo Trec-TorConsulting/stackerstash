@@ -1,5 +1,6 @@
-import { Award, ChevronDown, ChevronRight } from "lucide-react";
+import { Award, ChevronDown, ChevronRight, ShieldAlert } from "lucide-react";
 import { useEffect, useState } from "react";
+import type { SpotCheckItem } from "../../lib/api";
 import { CATEGORY_LABELS, GRADING_SERVICE_OPTIONS, METAL_LABELS } from "../../lib/format";
 
 export type ScanItemFormState = {
@@ -66,6 +67,8 @@ interface ScanDetailsFormProps {
   flatContainers: Array<{ id: string; label: string }>;
   saving: boolean;
   onSubmit: (e: React.FormEvent) => void;
+  spotChecks?: SpotCheckItem[];
+  onConfirmVariety?: (check: SpotCheckItem) => void;
 }
 
 /**
@@ -79,6 +82,8 @@ export function ScanDetailsForm({
   flatContainers,
   saving,
   onSubmit,
+  spotChecks = [],
+  onConfirmVariety,
 }: ScanDetailsFormProps) {
   const hasEnrichedSpecs = Boolean(
     form.mintage ||
@@ -794,6 +799,66 @@ export function ScanDetailsForm({
           </div>
         )}
       </div>
+
+      {/* Deterministic Spot Checks ("Check your coin") */}
+      {spotChecks.length > 0 && (
+        <section
+          aria-label="Check your coin"
+          className="rounded-xl border border-amber-500/30 bg-amber-500/5 p-4 space-y-3"
+        >
+          <div className="flex items-center gap-2">
+            <ShieldAlert className="h-4 w-4 text-amber-400 shrink-0" />
+            <h3 className="text-sm font-semibold text-amber-200">Check your coin</h3>
+            <span className="text-[11px] text-amber-300/80 ml-auto">
+              {spotChecks.length} check{spotChecks.length === 1 ? "" : "s"}
+            </span>
+          </div>
+          <div className="space-y-2.5">
+            {spotChecks.map((chk, idx) => (
+              <div
+                key={`${chk.kind}-${chk.ref_key || chk.title}-${idx}`}
+                className="rounded-lg border border-slate-800 bg-slate-950/70 p-3 space-y-1.5"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-xs font-semibold text-slate-100">{chk.title}</span>
+                    {chk.key_tier && (
+                      <span className="px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-500/30 text-[10px] font-semibold text-amber-300">
+                        {chk.key_tier.replace("_", " ")}
+                      </span>
+                    )}
+                    {chk.catalog_code && (
+                      <span className="px-1.5 py-0.5 rounded bg-slate-800 text-[10px] font-mono text-slate-300">
+                        {chk.catalog_code}
+                      </span>
+                    )}
+                  </div>
+                  {chk.kind === "VARIETY" && onConfirmVariety && (
+                    <button
+                      type="button"
+                      onClick={() => onConfirmVariety(chk)}
+                      className="px-2.5 py-1 rounded-md bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-[11px] font-semibold text-amber-200 transition"
+                    >
+                      Confirm variety
+                    </button>
+                  )}
+                </div>
+                <ul className="list-disc pl-4 space-y-0.5 text-xs text-slate-300">
+                  {chk.how_to_check.map((line, i) => (
+                    <li key={i}>{line}</li>
+                  ))}
+                </ul>
+                {chk.pmd_check && (
+                  <p className="text-[11px] text-slate-400">
+                    <span className="font-semibold text-slate-300">False-alarm / PMD check:</span>{" "}
+                    {chk.pmd_check}
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Primary Save CTA */}
       <button
