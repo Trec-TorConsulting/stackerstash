@@ -6,11 +6,13 @@
     "publisher_standard": "Dansco",
     "series_scope": "Half Cents through Modern Dollars (76-slot core)",
     "years_covered": "1793-present",
-    "total_slots": "76.0",
+    "total_slots": "76",
     "key_slots": "1796-1807 Draped Bust Half/Dollar; Seated Liberty w/ Motto & Arrows; Trade Dollar; Classic Head Half Cent",
     "completion_rule": "1 coin per distinct major U.S. design subtype",
     "ocr_auto_assign_rule": "Match any valid year/mintmark within subtype range to open slot",
-    "notes": "Core numismatic benchmark set; excludes Gold page (9-slot add-on)"
+    "notes": "Core numismatic benchmark set; excludes Gold page (9-slot add-on)",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "set_id": "SET-US-TYPE-7070G",
@@ -19,11 +21,13 @@
     "publisher_standard": "Dansco",
     "series_scope": "Pre-1933 Gold $1 through $20 (Liberty & Indian/Saint)",
     "years_covered": "1849-1933",
-    "total_slots": "9.0",
+    "total_slots": "9",
     "key_slots": "Type 2 Gold Dollar (1854-1856); $3 Indian Princess; $2.50 Liberty & Indian",
     "completion_rule": "1 coin per distinct U.S. gold design subtype",
     "ocr_auto_assign_rule": "Match gold series_id to corresponding subtype slot",
-    "notes": "High-value add-on page for Dansco 7070"
+    "notes": "High-value add-on page for Dansco 7070",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "set_id": "SET-US-1C-IHC",
@@ -32,11 +36,13 @@
     "publisher_standard": "Whitman / Dansco",
     "series_scope": "Flying Eagle & Indian Head Cents",
     "years_covered": "1856-1909",
-    "total_slots": "58.0",
+    "total_slots": "58",
     "key_slots": "1856 Flying Eagle; 1877; 1908-S; 1909-S",
     "completion_rule": "All business strike year+mintmark combinations (1856 optional)",
     "ocr_auto_assign_rule": "Match denomination=1C and year 1856-1909 + mint_mark",
-    "notes": "1864 includes Copper-Nickel and Bronze subtypes"
+    "notes": "1864 includes Copper-Nickel and Bronze subtypes",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "set_id": "SET-US-1C-LWC",
@@ -45,11 +51,13 @@
     "publisher_standard": "Whitman / Dansco",
     "series_scope": "Lincoln Wheat Reverse Cents",
     "years_covered": "1909-1958",
-    "total_slots": "140.0",
+    "total_slots": "140",
     "key_slots": "1909-S VDB; 1909-S; 1914-D; 1922 No D; 1931-S",
     "completion_rule": "All business strike year+mintmark combinations",
     "ocr_auto_assign_rule": "Match denomination=1C and year 1909-1958 + mint_mark",
-    "notes": "Includes 1909 VDB / Plain and 1909-S VDB / Plain slots"
+    "notes": "Includes 1909 VDB / Plain and 1909-S VDB / Plain slots",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "set_id": "SET-US-1C-LMC",
@@ -58,11 +66,13 @@
     "publisher_standard": "Whitman / Dansco",
     "series_scope": "Lincoln Memorial & Union Shield Cents",
     "years_covered": "1959-present",
-    "total_slots": "165.0",
+    "total_slots": "165",
     "key_slots": "1960 Small Date; 1970-S Small Date; 1982 7-variety set",
     "completion_rule": "All business strike P/D/S circulation issues",
     "ocr_auto_assign_rule": "Match denomination=1C and year >=1959 + mint_mark",
-    "notes": "1982 requires weight/date-size sub-slots for complete variety album"
+    "notes": "1982 requires weight/date-size sub-slots for complete variety album",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "set_id": "SET-US-5C-BUF",
@@ -71,11 +81,13 @@
     "publisher_standard": "Whitman / Dansco",
     "series_scope": "Indian Head / Buffalo Nickels",
     "years_covered": "1913-1938",
-    "total_slots": "64.0",
+    "total_slots": "64",
     "key_slots": "1913-S Type 2; 1914-D; 1921-S; 1924-S; 1926-S",
     "completion_rule": "All business strike year+mintmark combinations (incl. 1913 Type 1 & 2)",
     "ocr_auto_assign_rule": "Match denomination=5C and year 1913-1938 + mint_mark",
-    "notes": "1937-D 3-Legged is major variety slot in Dansco 7112"
+    "notes": "1937-D 3-Legged is major variety slot in Dansco 7112",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "set_id": "SET-US-5C-JEF",
@@ -84,11 +96,13 @@
     "publisher_standard": "Whitman / Dansco",
     "series_scope": "Jefferson Nickels (incl. War Nickels & Westward Journey)",
     "years_covered": "1938-present",
-    "total_slots": "215.0",
+    "total_slots": "215",
     "key_slots": "1938-D; 1938-S; 1939-D; 1939-S; 1950-D",
     "completion_rule": "All business strike P/D/S circulation issues",
     "ocr_auto_assign_rule": "Match denomination=5C and year >=1938 + mint_mark",
-    "notes": "1942-1945 require large P/D/S above dome (35% Ag)"
+    "notes": "1942-1945 require large P/D/S above dome (35% Ag)",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "set_id": "SET-US-10C-MER",
@@ -97,11 +111,13 @@
     "publisher_standard": "Whitman / Dansco",
     "series_scope": "Winged Liberty Head Dimes",
     "years_covered": "1916-1945",
-    "total_slots": "77.0",
+    "total_slots": "77",
     "key_slots": "1916-D; 1921; 1921-D; 1942/41; 1942/41-D",
     "completion_rule": "All business strike year+mintmark combinations",
     "ocr_auto_assign_rule": "Match denomination=10C and year 1916-1945 + mint_mark",
-    "notes": "Overdates 1942/41 and 1942/41-D included in Dansco 7123"
+    "notes": "Overdates 1942/41 and 1942/41-D included in Dansco 7123",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "set_id": "SET-US-10C-ROO-AG",
@@ -110,11 +126,13 @@
     "publisher_standard": "Whitman / Dansco",
     "series_scope": "90% Silver Roosevelt Dimes",
     "years_covered": "1946-1964",
-    "total_slots": "48.0",
+    "total_slots": "48",
     "key_slots": "1949-S; 1955; 1955-D; 1955-S",
     "completion_rule": "All 48 P/D/S business strikes in 90% silver",
     "ocr_auto_assign_rule": "Match denomination=10C and year 1946-1964 + mint_mark",
-    "notes": "Popular beginner silver album set"
+    "notes": "Popular beginner silver album set",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "set_id": "SET-US-10C-ROO-ALL",
@@ -123,11 +141,13 @@
     "publisher_standard": "Whitman / Dansco",
     "series_scope": "Silver + Clad Roosevelt Dimes (incl. 1996-W)",
     "years_covered": "1946-present",
-    "total_slots": "210.0",
+    "total_slots": "210",
     "key_slots": "1949-S; 1955; 1982 No P; 1996-W",
     "completion_rule": "All business strikes plus 1996-W mint set issue",
     "ocr_auto_assign_rule": "Match denomination=10C and year >=1946 + mint_mark",
-    "notes": "1996-W is uncirculated mint-set-only key"
+    "notes": "1996-W is uncirculated mint-set-only key",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "set_id": "SET-US-25C-SLQ",
@@ -136,11 +156,13 @@
     "publisher_standard": "Whitman / Dansco",
     "series_scope": "Standing Liberty Quarters (Type 1 & Type 2)",
     "years_covered": "1916-1930",
-    "total_slots": "37.0",
+    "total_slots": "37",
     "key_slots": "1916; 1918/7-S; 1921; 1923-S; 1927-S",
     "completion_rule": "All business strike year+mintmark combinations",
     "ocr_auto_assign_rule": "Match denomination=25C and year 1916-1930 + mint_mark",
-    "notes": "1917 includes Type 1 (bare breast) and Type 2 (chain mail)"
+    "notes": "1917 includes Type 1 (bare breast) and Type 2 (chain mail)",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "set_id": "SET-US-25C-WAS-AG",
@@ -149,11 +171,13 @@
     "publisher_standard": "Whitman / Dansco",
     "series_scope": "90% Silver Washington Quarters",
     "years_covered": "1932-1964",
-    "total_slots": "83.0",
+    "total_slots": "83",
     "key_slots": "1932-D; 1932-S; 1936-D; 1940-D",
     "completion_rule": "All 83 P/D/S business strikes in 90% silver",
     "ocr_auto_assign_rule": "Match denomination=25C and year 1932-1964 + mint_mark",
-    "notes": "No quarters struck in 1933"
+    "notes": "No quarters struck in 1933",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "set_id": "SET-US-25C-STQ",
@@ -162,11 +186,13 @@
     "publisher_standard": "Whitman / Dansco",
     "series_scope": "50 State + 6 DC/Territories Quarters",
     "years_covered": "1999-2009",
-    "total_slots": "112.0",
+    "total_slots": "112",
     "key_slots": "2004-D Wisconsin Extra Leaf; 2009 DC/Territories low mintage",
     "completion_rule": "All 56 designs in both P and D mintmarks",
     "ocr_auto_assign_rule": "Match series=STATE_QUARTER + state_code + mint_mark",
-    "notes": "S-mint clad/silver proofs are optional add-on pages"
+    "notes": "S-mint clad/silver proofs are optional add-on pages",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "set_id": "SET-US-25C-ATB",
@@ -175,11 +201,13 @@
     "publisher_standard": "Whitman / Dansco",
     "series_scope": "56 National Park/Site Designs (incl. 2019-2020 W)",
     "years_covered": "2010-2021",
-    "total_slots": "122.0",
+    "total_slots": "122",
     "key_slots": "2019-W (5 designs); 2020-W (5 designs); 2012-S business strikes",
     "completion_rule": "All 56 designs P and D plus 10 W-mint circulating rarities",
     "ocr_auto_assign_rule": "Match series=ATB_QUARTER + park_code + mint_mark",
-    "notes": "2019-W and 2020-W limited to 2M per design"
+    "notes": "2019-W and 2020-W limited to 2M per design",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "set_id": "SET-US-25C-AWQ",
@@ -188,11 +216,13 @@
     "publisher_standard": "Whitman / Dansco",
     "series_scope": "20 Honored American Women Designs",
     "years_covered": "2022-2025",
-    "total_slots": "40.0",
+    "total_slots": "40",
     "key_slots": "2022 Maya Angelou; 2023 Jovita Idar; 2025 Stacey Park Milbern",
     "completion_rule": "All 20 designs in P and D mintmarks",
     "ocr_auto_assign_rule": "Match series=AWQ_QUARTER + honoree_code + mint_mark",
-    "notes": "4-year program (5 designs per year)"
+    "notes": "4-year program (5 designs per year)",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "set_id": "SET-US-50C-WLH",
@@ -201,11 +231,13 @@
     "publisher_standard": "Whitman / Dansco",
     "series_scope": "Walking Liberty Half Dollars",
     "years_covered": "1916-1947",
-    "total_slots": "65.0",
+    "total_slots": "65",
     "key_slots": "1916-S; 1917-D Obv; 1917-S Obv; 1921; 1921-D; 1921-S; 1938-D",
     "completion_rule": "All 65 business strike year+mintmark combinations",
     "ocr_auto_assign_rule": "Match denomination=50C and year 1916-1947 + mint_mark",
-    "notes": "Short set (1941-1947 20 coins) is popular starter subset"
+    "notes": "Short set (1941-1947 20 coins) is popular starter subset",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "set_id": "SET-US-50C-FRK",
@@ -214,11 +246,13 @@
     "publisher_standard": "Whitman / Dansco",
     "series_scope": "Franklin Half Dollars (All 90% Silver)",
     "years_covered": "1948-1963",
-    "total_slots": "35.0",
+    "total_slots": "35",
     "key_slots": "1948; 1949-S; 1953; 1955",
     "completion_rule": "All 35 business strike year+mintmark combinations",
     "ocr_auto_assign_rule": "Match denomination=50C and year 1948-1963 + mint_mark",
-    "notes": "No mintmarks struck in 1962-1963 (Philadelphia only)"
+    "notes": "No mintmarks struck in 1962-1963 (Philadelphia only)",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "set_id": "SET-US-50C-KEN",
@@ -227,11 +261,13 @@
     "publisher_standard": "Whitman / Dansco",
     "series_scope": "90% Silver + 40% Silver + Clad + NIFC Kennedy Halves",
     "years_covered": "1964-present",
-    "total_slots": "145.0",
+    "total_slots": "145",
     "key_slots": "1970-D; 1987-P; 1987-D; 1998-S Matte Proof",
     "completion_rule": "All business/NIFC P and D issues (1964-present)",
     "ocr_auto_assign_rule": "Match denomination=50C and year >=1964 + mint_mark",
-    "notes": "2002-2020 were NIFC (mint set/roll only)"
+    "notes": "2002-2020 were NIFC (mint set/roll only)",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "set_id": "SET-US-1D-MOR",
@@ -240,11 +276,13 @@
     "publisher_standard": "Whitman / Dansco",
     "series_scope": "Morgan Silver Dollars (excl. 1895 Proof-only)",
     "years_covered": "1878-1921",
-    "total_slots": "96.0",
+    "total_slots": "96",
     "key_slots": "1889-CC; 1893-S; 1893-O; 1894; 1895-O; 1895-S; 1903-O",
     "completion_rule": "All 96 circulation business strikes (1895-P optional)",
     "ocr_auto_assign_rule": "Match denomination=1D and year 1878-1921 + mint_mark",
-    "notes": "1878 includes 8TF / 7TF Rev78 / 7TF Rev79 subtypes"
+    "notes": "1878 includes 8TF / 7TF Rev78 / 7TF Rev79 subtypes",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "set_id": "SET-US-1D-PEA",
@@ -253,11 +291,13 @@
     "publisher_standard": "Whitman / Dansco",
     "series_scope": "Peace Silver Dollars",
     "years_covered": "1921-1935",
-    "total_slots": "24.0",
+    "total_slots": "24",
     "key_slots": "1921 High Relief; 1928; 1934-S",
     "completion_rule": "All 24 business strike year+mintmark combinations",
     "ocr_auto_assign_rule": "Match denomination=1D and year 1921-1935 + mint_mark",
-    "notes": "Compact 24-coin classic silver dollar set"
+    "notes": "Compact 24-coin classic silver dollar set",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "set_id": "SET-US-1D-IKE",
@@ -266,11 +306,13 @@
     "publisher_standard": "Whitman / Dansco",
     "series_scope": "CuNi Clad + 40% Silver Blue/Brown Ikes",
     "years_covered": "1971-1978",
-    "total_slots": "32.0",
+    "total_slots": "32",
     "key_slots": "1972 Type 2; 1973-P/D NIFC; 1976 Type 1 & Type 2",
     "completion_rule": "All business strike + 40% silver S-mint uncirculated/proof issues",
     "ocr_auto_assign_rule": "Match denomination=1D and year 1971-1978 + mint_mark",
-    "notes": "1976 Bicentennial has Type 1 (thick) and Type 2 (thin) lettering"
+    "notes": "1976 Bicentennial has Type 1 (thick) and Type 2 (thin) lettering",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "set_id": "SET-US-1D-SBA-SAC",
@@ -279,11 +321,13 @@
     "publisher_standard": "Whitman / Dansco",
     "series_scope": "Small Golden & CuNi Dollars",
     "years_covered": "1979-present",
-    "total_slots": "85.0",
-    "key_slots": "1979-P Wide Rim (Near Date); 1981-P/D/S NIFC; 2000-W Cheerios",
+    "total_slots": "85",
+    "key_slots": "1979-P Wide Rim (Near Date); 1981-P/D/S NIFC; 2000-P Cheerios",
     "completion_rule": "All business/NIFC circulation issues",
-    "ocr_auto_assign_rule": "Match series in (SBA_DOLLAR,SAC_DOLLAR) + year + mint_mark",
-    "notes": "2012-present Native American dollars are NIFC"
+    "ocr_auto_assign_rule": "Match series in (SBA_DOLLAR, SAC_DOLLAR) + year + mint_mark",
+    "notes": "2012-present Native American dollars are NIFC",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "set_id": "SET-US-1D-PRES",
@@ -292,11 +336,13 @@
     "publisher_standard": "Whitman / Dansco",
     "series_scope": "Presidential (2007-2016/2020) & Innovation (2018-present)",
     "years_covered": "2007-present",
-    "total_slots": "140.0",
+    "total_slots": "140",
     "key_slots": "2012-2016 NIFC Presidentials; 2018-present NIFC Innovations",
     "completion_rule": "All P and D issues per design",
-    "ocr_auto_assign_rule": "Match series in (PRES_DOLLAR,INNOV_DOLLAR) + design + mint_mark",
-    "notes": "Edge-lettered dates and mintmarks"
+    "ocr_auto_assign_rule": "Match series in (PRES_DOLLAR, INNOV_DOLLAR) + design + mint_mark",
+    "notes": "Edge-lettered dates and mintmarks",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "set_id": "SET-US-COMM-CLASSIC",
@@ -305,11 +351,13 @@
     "publisher_standard": "Whitman / Dansco",
     "series_scope": "Early Silver Commemorative Half Dollars",
     "years_covered": "1892-1954",
-    "total_slots": "50.0",
+    "total_slots": "50",
     "key_slots": "1928 Hawaiian; 1935 Old Spanish Trail; 1936 Cincinnati; 1922 Grant w/ Star",
     "completion_rule": "1 coin of each of the 50 distinct design types",
     "ocr_auto_assign_rule": "Match series=CLASSIC_COMMEM_50C + design_code",
-    "notes": "Full date/mintmark/variety set is 144 coins"
+    "notes": "Full date/mintmark/variety set is 144 coins",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "set_id": "SET-BUL-ASE",
@@ -318,11 +366,13 @@
     "publisher_standard": "Dansco / Littleton",
     "series_scope": "1 oz .999 Fine Silver Eagles",
     "years_covered": "1986-present",
-    "total_slots": "80.0",
+    "total_slots": "80",
     "key_slots": "1996 Bullion; 1995-W Proof (if proof page); 2021 Type 1 & Type 2",
     "completion_rule": "All annual bullion strikes + W-mint burnished uncirculated issues",
     "ocr_auto_assign_rule": "Match bullion_series=ASE + year + finish",
-    "notes": "2021 transitioned mid-year from Type 1 (Mercanti) to Type 2 (Damstra)"
+    "notes": "2021 transitioned mid-year from Type 1 (Mercanti) to Type 2 (Damstra)",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "set_id": "SET-BUL-AGE",
@@ -331,11 +381,13 @@
     "publisher_standard": "Dansco / Air-Tite",
     "series_scope": "1 oz / 1/2 oz / 1/4 oz / 1/10 oz Gold Eagles",
     "years_covered": "1986-present",
-    "total_slots": "41.0",
+    "total_slots": "41",
     "key_slots": "1991 1/4 oz & 1/2 oz; 1999 1/10 oz W-error; 2021 Type 1 & Type 2",
     "completion_rule": "1 coin per year in chosen weight class",
     "ocr_auto_assign_rule": "Match bullion_series=AGE + weight_oz + year",
-    "notes": "1986-1991 use Roman numeral dates (MCMLXXXVI-MCMXCI)"
+    "notes": "1986-1991 use Roman numeral dates (MCMLXXXVI-MCMXCI)",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "set_id": "SET-BUL-MAPLE",
@@ -344,11 +396,13 @@
     "publisher_standard": "RCM / Lighthouse",
     "series_scope": "1 oz .9999 Fine Silver Maple Leafs",
     "years_covered": "1988-present",
-    "total_slots": "39.0",
+    "total_slots": "39",
     "key_slots": "1997; 1996; 1989; 2014+ Radial Lines & MintShield",
     "completion_rule": "1 bullion coin per year (excl. privy marks)",
     "ocr_auto_assign_rule": "Match bullion_series=CML_AG + year",
-    "notes": "2014 added radial lines; 2018 added MintShield anti-milk-spot"
+    "notes": "2014 added radial lines; 2018 added MintShield anti-milk-spot",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "set_id": "SET-BUL-LIBERTAD",
@@ -357,11 +411,13 @@
     "publisher_standard": "Casa de Moneda / Dansco",
     "series_scope": "1 oz .999 Fine Silver Libertads",
     "years_covered": "1982-present",
-    "total_slots": "45.0",
+    "total_slots": "45",
     "key_slots": "1998; 1999; 1997; 1996",
     "completion_rule": "1 bullion 1 oz coin per year (Type 1 1982-1995; Type 2 1996-present)",
     "ocr_auto_assign_rule": "Match bullion_series=LIBERTAD_AG + year",
-    "notes": "Ultra-low mintage years (1998 mintage 67,000) drive high premiums"
+    "notes": "Ultra-low mintage years (1998 mintage 67,000) drive high premiums",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "set_id": "SET-BUL-KANG-KOOK",
@@ -370,24 +426,28 @@
     "publisher_standard": "Perth Mint",
     "series_scope": "1 oz .999/.9999 Silver Annual Design Changes",
     "years_covered": "1990-present",
-    "total_slots": "37.0",
+    "total_slots": "37",
     "key_slots": "1990 Kookaburra; 2007 Koala; 2008 Kookaburra",
     "completion_rule": "1 bullion 1 oz coin per annual reverse design",
-    "ocr_auto_assign_rule": "Match bullion_series in (KOOKABURRA,KOALA) + year",
-    "notes": "Every year features a unique reverse design"
+    "ocr_auto_assign_rule": "Match bullion_series in (KOOKABURRA, KOALA) + year",
+    "notes": "Every year features a unique reverse design",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "set_id": "SET-BUL-LUNAR",
     "asset_class": "bullion",
-    "set_name": "Perth Mint Lunar Series I",
-    "publisher_standard": "II & III (12-Year Zodiac)",
-    "series_scope": "Perth Mint",
-    "years_covered": "12-Year Chinese Zodiac Bullion Cycles",
-    "total_slots": "1996-present",
-    "key_slots": "12.0",
-    "completion_rule": "Year of the Dragon (2000/2012/2024); Year of the Tiger; Year of the Snake",
-    "ocr_auto_assign_rule": "All 12 Zodiac animals within a single series cycle (I,II,or III)",
-    "notes": "Match bullion_series=PERTH_LUNAR + series_num + animal, Collectors complete 12-coin wooden presentation boxes per cycle"
+    "set_name": "Perth Mint Lunar Series I, II & III (12-Year Zodiac)",
+    "publisher_standard": "Perth Mint",
+    "series_scope": "12-Year Chinese Zodiac Bullion Cycles",
+    "years_covered": "1996-present",
+    "total_slots": "12",
+    "key_slots": "Year of the Dragon (2000/2012/2024); Year of the Tiger; Year of the Snake",
+    "completion_rule": "All 12 Zodiac animals within a single series cycle (I, II, or III)",
+    "ocr_auto_assign_rule": "Match bullion_series=PERTH_LUNAR + series_num + animal",
+    "notes": "Collectors complete 12-coin wooden presentation boxes per cycle",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "set_id": "SET-BUL-QB-TUDOR",
@@ -396,37 +456,43 @@
     "publisher_standard": "The Royal Mint",
     "series_scope": "2 oz Silver / 1/4 oz Gold / 1 oz Gold Heraldic Series",
     "years_covered": "2016-present",
-    "total_slots": "10.0",
+    "total_slots": "10",
     "key_slots": "Queen's Beasts Completer Coin; Lion of England; Griffin of Edward III",
     "completion_rule": "All 10 heraldic beasts in a matching metal/weight tier",
-    "ocr_auto_assign_rule": "Match bullion_series in (QUEENS_BEASTS,TUDOR_BEASTS) + beast_code",
-    "notes": "Completer coin sits in center of 10-coin display"
+    "ocr_auto_assign_rule": "Match bullion_series in (QUEENS_BEASTS, TUDOR_BEASTS) + beast_code",
+    "notes": "Completer coin sits in center of 10-coin display",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "set_id": "SET-BUL-GEIGER-SQ",
     "asset_class": "bullion",
     "set_name": "Geiger Original Square Series Weight Ladder",
     "publisher_standard": "Geiger Edelmetalle",
-    "series_scope": "1g",
-    "years_covered": "5g",
-    "total_slots": "10g",
-    "key_slots": "20g",
-    "completion_rule": "1 oz",
-    "ocr_auto_assign_rule": "50g",
-    "notes": "100g, 250g, 500g, 1kg, 2017-present, 10.0, 1g in Assay; 100g Square; 1kg Square, 1 square bar of each standard weight tier in matching metal, Match refiner=GEIGER + shape=SQUARE + weight_g, Popular weight-ladder stacking set"
+    "series_scope": "1g, 5g, 10g, 20g, 1 oz, 50g, 100g, 250g, 500g, 1kg",
+    "years_covered": "2017-present",
+    "total_slots": "10",
+    "key_slots": "1g in Assay; 100g Square; 1kg Square",
+    "completion_rule": "1 square bar of each standard weight tier in matching metal",
+    "ocr_auto_assign_rule": "Match refiner=GEIGER + shape=SQUARE + weight_g",
+    "notes": "Popular weight-ladder stacking set",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "set_id": "SET-BUL-VALCAMBI",
     "asset_class": "bullion",
     "set_name": "Valcambi CombiBar Breakable Sheet Set",
     "publisher_standard": "Valcambi Suisse",
-    "series_scope": "50x1g",
-    "years_covered": "100x1g",
-    "total_slots": "20x1g",
-    "key_slots": "10x1/10oz in Gold",
-    "completion_rule": "Silver",
-    "ocr_auto_assign_rule": "Platinum",
-    "notes": "Palladium, 2011-present, 4.0, 100x1g Silver CombiBar; 50x1g Gold CombiBar; 50x1g Palladium, 1 intact sealed assay CombiBar per metal type, Match refiner=VALCAMBI + product=COMBIBAR + metal, Tracked as intact sheet or individual 1g broken bars"
+    "series_scope": "50x1g, 100x1g, 20x1g, 10x1/10oz in Gold, Silver, Platinum, Palladium",
+    "years_covered": "2011-present",
+    "total_slots": "4",
+    "key_slots": "100x1g Silver CombiBar; 50x1g Gold CombiBar; 50x1g Palladium",
+    "completion_rule": "1 intact sealed assay CombiBar per metal type",
+    "ocr_auto_assign_rule": "Match refiner=VALCAMBI + product=COMBIBAR + metal",
+    "notes": "Tracked as intact sheet or individual 1g broken bars",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "set_id": "SET-CUR-FRN-DIST",
@@ -435,50 +501,58 @@
     "publisher_standard": "BEP / Lighthouse",
     "series_scope": "All 12 Federal Reserve Banks (A1 Boston through L12 San Francisco)",
     "years_covered": "1914-present",
-    "total_slots": "12.0",
+    "total_slots": "12",
     "key_slots": "I9 Minneapolis; J10 Kansas City; H8 St. Louis (often lowest print runs)",
     "completion_rule": "1 note from each of the 12 FRB districts in matching series/denomination",
     "ocr_auto_assign_rule": "Match currency_type=US_FRN + series + district_code (A-L)",
-    "notes": "Classic currency collector challenge on $1 and $2 notes"
+    "notes": "Classic currency collector challenge on $1 and $2 notes",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "set_id": "SET-CUR-SIL-CERT",
     "asset_class": "currency",
     "set_name": "U.S. Small-Size Silver Certificate Type & Seal Set",
     "publisher_standard": "BEP / Friedberg",
-    "series_scope": "1928-1957 $1",
-    "years_covered": "5.0",
-    "total_slots": "$10 Blue Seal + WWII Hawaii & North Africa Notes",
-    "key_slots": "1928-1957",
-    "completion_rule": "10.0",
-    "ocr_auto_assign_rule": "1928E $1 (Vinson/Julian); 1935A Hawaii $1; 1935A North Africa $1/$5/$10; 1934 $10 Yellow Seal",
-    "notes": "1 representative note per major seal color and denomination subtype, Match currency_type=US_SILVER_CERT + series + seal_color, Includes Blue, Brown (Hawaii), and Yellow (North Africa) seals"
+    "series_scope": "1928-1957 $1, $5, $10 Blue Seal + WWII Hawaii & North Africa Notes",
+    "years_covered": "1928-1957",
+    "total_slots": "10",
+    "key_slots": "1928E $1 (Vinson/Julian); 1935A Hawaii $1; 1935A North Africa $1/$5/$10; 1934 $10 Yellow Seal",
+    "completion_rule": "1 representative note per major seal color and denomination subtype",
+    "ocr_auto_assign_rule": "Match currency_type=US_SILVER_CERT + series + seal_color",
+    "notes": "Includes Blue, Brown (Hawaii), and Yellow (North Africa) seals",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "set_id": "SET-CUR-USN-RED",
     "asset_class": "currency",
     "set_name": "U.S. Small-Size Legal Tender Red Seal Type Set",
     "publisher_standard": "BEP / Friedberg",
-    "series_scope": "1928-1966 $2",
-    "years_covered": "5.0",
-    "total_slots": "and $100 Red Seal Notes",
-    "key_slots": "1928-1966",
-    "completion_rule": "6.0",
-    "ocr_auto_assign_rule": "1928B $2 Red Seal; 1966 $100 Red Seal",
-    "notes": "1 note of each major small-size Red Seal subtype, Match currency_type=US_LEGAL_TENDER + seal_color=RED, Red treasury seal and serial numbers"
+    "series_scope": "1928-1966 $2, $5, and $100 Red Seal Notes",
+    "years_covered": "1928-1966",
+    "total_slots": "6",
+    "key_slots": "1928B $2 Red Seal; 1966 $100 Red Seal",
+    "completion_rule": "1 note of each major small-size Red Seal subtype",
+    "ocr_auto_assign_rule": "Match currency_type=US_LEGAL_TENDER + seal_color=RED",
+    "notes": "Red treasury seal and serial numbers",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "set_id": "SET-CUR-GB-STATE",
     "asset_class": "currency",
     "set_name": "Goldback Complete State & Denomination Set",
     "publisher_standard": "Goldback Inc.",
-    "series_scope": "Utah",
-    "years_covered": "Nevada",
-    "total_slots": "New Hampshire",
-    "key_slots": "Wyoming",
-    "completion_rule": "South Dakota",
-    "ocr_auto_assign_rule": "Florida",
-    "notes": "Oklahoma (1/2 to 100), 2019-present, 45.0, 2019 Utah First Year Release; 50 & 100 Goldback notes; Limited Early Release editions, All denominations (1/2,1.0,2.0,5.0,10.0,25.0,50.0,100) per state series, Match asset_class=GOLDBACK + state + denom, Early states lack 1/2 and 2 denominations; Florida/Oklahoma introduced expanded tiers"
+    "series_scope": "Utah, Nevada, New Hampshire, Wyoming, South Dakota, Florida, Oklahoma (1/2 to 100)",
+    "years_covered": "2019-present",
+    "total_slots": "45",
+    "key_slots": "2019 Utah First Year Release; 50 & 100 Goldback notes; Limited Early Release editions",
+    "completion_rule": "All denominations (1/4, 1/2, 1, 2, 5, 10, 25, 50, 100) per state series",
+    "ocr_auto_assign_rule": "Match asset_class=GOLDBACK + state + denom",
+    "notes": "Early states lack 1/2 and 2 denominations; Florida/Oklahoma introduced expanded tiers",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "set_id": "SET-CUR-EURO-CC",
@@ -487,37 +561,43 @@
     "publisher_standard": "ECB / Leuchtturm",
     "series_scope": "All 20+ Eurozone Member States & Microstates",
     "years_covered": "2004-present",
-    "total_slots": "24.0",
+    "total_slots": "24",
     "key_slots": "Monaco Grace Kelly (2007); Vatican City; San Marino; Andorra",
-    "completion_rule": "1 €2 commemorative coin from each Euro-issuing country/microstate",
+    "completion_rule": "1 EUR 2 commemorative coin from each Euro-issuing country/microstate",
     "ocr_auto_assign_rule": "Match series=EURO_2E_CC + country_code",
-    "notes": "Microstates (MC,VA,SM,AD) are key collector targets"
+    "notes": "Microstates (MC, VA, SM, AD) are key collector targets",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "set_id": "SET-WLD-CAN-1967",
     "asset_class": "coin",
     "set_name": "Canadian 1967 Centennial Wildlife Coin Set",
     "publisher_standard": "RCM / Whitman",
-    "series_scope": "1c Dove",
-    "years_covered": "5c Rabbit",
-    "total_slots": "10c Mackerel",
-    "key_slots": "25c Lynx",
-    "completion_rule": "50c Wolf",
-    "ocr_auto_assign_rule": "$1 Goose",
-    "notes": "1967.0, 6.0, 1967 10c & 25c (50% vs 80% silver); 1967 $20 Gold Commemorative, All 6 circulating wildlife denominations from 1967, Match country=CA + year=1967 + denom, Designed by Alex Colville; 10c/25c split between .800 and .500 silver"
+    "series_scope": "1c Dove, 5c Rabbit, 10c Mackerel, 25c Lynx, 50c Wolf, $1 Goose",
+    "years_covered": "1967",
+    "total_slots": "6",
+    "key_slots": "1967 10c & 25c (50% vs 80% silver); 1967 $20 Gold Commemorative",
+    "completion_rule": "All 6 circulating wildlife denominations from 1967",
+    "ocr_auto_assign_rule": "Match country=CA + year=1967 + denom",
+    "notes": "Designed by Alex Colville; 10c/25c split between .800 and .500 silver",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "set_id": "SET-TCG-PKM-BASE",
     "asset_class": "card",
     "set_name": "Pokémon Base Set Unlimited / 1st Edition (102 Cards)",
     "publisher_standard": "WOTC / PSA",
-    "series_scope": "16 Holos",
-    "years_covered": "16 Rares",
-    "total_slots": "32 Uncommons",
-    "key_slots": "38 Commons/Trainers/Energy",
-    "completion_rule": "1999.0",
-    "ocr_auto_assign_rule": "102.0",
-    "notes": "4/102 Charizard; 2/102 Blastoise; 15/102 Venusaur; 1st Ed Shadowless variants, All 102 numbered cards in matching edition (1st Ed,Shadowless,or Unlimited), Match tcg=POKEMON + set_code=BASE1 + card_num (1..102), Shadowless lacks drop shadow right of artwork box"
+    "series_scope": "16 Holos, 16 Rares, 32 Uncommons, 38 Commons/Trainers/Energy",
+    "years_covered": "1999",
+    "total_slots": "102",
+    "key_slots": "4/102 Charizard; 2/102 Blastoise; 15/102 Venusaur; 1st Ed Shadowless variants",
+    "completion_rule": "All 102 numbered cards in matching edition (1st Ed, Shadowless, or Unlimited)",
+    "ocr_auto_assign_rule": "Match tcg=POKEMON + set_code=BASE1 + card_num (1..102)",
+    "notes": "Shadowless lacks drop shadow right of artwork box",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "set_id": "SET-TCG-MTG-P9",
@@ -525,12 +605,14 @@
     "set_name": "Magic: The Gathering Power Nine Set",
     "publisher_standard": "WOTC / Scryfall",
     "series_scope": "Alpha / Beta / Unlimited Iconic Restricted Cards",
-    "years_covered": "1993.0",
-    "total_slots": "9.0",
+    "years_covered": "1993",
+    "total_slots": "9",
     "key_slots": "Black Lotus; Ancestral Recall; Time Walk; Mox Sapphire/Jet/Pearl/Ruby/Emerald; Timetwister",
-    "completion_rule": "All 9 Power Nine cards from LEA",
-    "ocr_auto_assign_rule": "LEB",
-    "notes": "or 2ED, Match tcg=MTG + set_code in (LEA,LEB,2ED) + card_name, Ultimate vintage TCG benchmark set"
+    "completion_rule": "All 9 Power Nine cards from LEA, LEB, or 2ED",
+    "ocr_auto_assign_rule": "Match tcg=MTG + set_code in (LEA, LEB, 2ED) + card_name",
+    "notes": "Ultimate vintage TCG benchmark set",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "set_id": "SET-TCG-LOR-TFC",
@@ -538,12 +620,14 @@
     "set_name": "Disney Lorcana: The First Chapter Master Set (204 + 12 Enchanted)",
     "publisher_standard": "Ravensburger",
     "series_scope": "204 Base Cards + 12 Secret Rare Enchanted Cards",
-    "years_covered": "2023.0",
-    "total_slots": "216.0",
+    "years_covered": "2023",
+    "total_slots": "216",
     "key_slots": "207/204 Elsa - Spirit of Winter (Enchanted); 213/204 Tinker Bell (Enchanted)",
     "completion_rule": "All 204 base cards plus 12 Enchanted alternate arts",
     "ocr_auto_assign_rule": "Match tcg=LORCANA + set_num=1 + card_num (1..216)",
-    "notes": "Enchanted cards feature unique foil treatment and numbers 205-216/204"
+    "notes": "Enchanted cards feature unique foil treatment and numbers 205-216/204",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "set_id": "SET-SPT-HOF-RC",
@@ -552,11 +636,13 @@
     "publisher_standard": "PSA Registry",
     "series_scope": "Iconic Post-War HOF Rookie Cards",
     "years_covered": "1948-present",
-    "total_slots": "25.0",
+    "total_slots": "25",
     "key_slots": "1952 Topps #311 Mickey Mantle; 1951 Bowman #253 Mantle; 1954 Topps #128 Hank Aaron; 1989 UD #1 Ken Griffey Jr.",
     "completion_rule": "1 authenticated rookie card per selected HOF player",
     "ocr_auto_assign_rule": "Match sport=BASEBALL + player_id + is_rookie=true",
-    "notes": "Matches PSA Set Registry HOF Rookie format"
+    "notes": "Matches PSA Set Registry HOF Rookie format",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   },
   {
     "set_id": "SET-FRAC-GRAIN-SOLAR",
@@ -565,10 +651,12 @@
     "publisher_standard": "Various / COA",
     "series_scope": "1-Grain Silver/Gold/Platinum/Copper Collector Card Series",
     "years_covered": "2020-present",
-    "total_slots": "12.0",
+    "total_slots": "12",
     "key_slots": "1-Grain Gold Sun; 1-Grain Platinum; 12-Element Periodic Table Card",
     "completion_rule": "All cards in themed grain assay series",
     "ocr_auto_assign_rule": "Match asset_class=FRACTIONAL_CARD + series_name + card_num",
-    "notes": "Stored in 2.5x3.5 or CR80 card sleeves/binders"
+    "notes": "Stored in 2.5x3.5 or CR80 card sleeves/binders",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
   }
 ]

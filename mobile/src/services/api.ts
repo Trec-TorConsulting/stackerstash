@@ -304,6 +304,7 @@ export interface CollectionItem {
   breen_number?: string | null;
   overton_number?: string | null;
   snow_number?: string | null;
+  static_ref_key?: string | null;
   error_type?: string | null;
   pick_number?: string | null;
   friedberg_number?: string | null;

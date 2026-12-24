@@ -1,47 +1,137 @@
-"""Tests for compiled 15-sheet static corpus, spotter guide pack, spot_checks, and offline API."""
+"""Tests for relational static corpus pipeline, data/corpus hygiene, spot_checks, offline API, and static_ref_key."""
 
 from __future__ import annotations
 
+import gzip
 import hashlib
+import importlib.util
 import json
 import sqlite3
 from pathlib import Path
 
 import pytest
 
-from apps.catalog.models import StaticNumismaticSpec
+from apps.catalog.hydration import hydrate_from_static_match
+from apps.catalog.models import CollectionItem, StaticNumismaticSpec
 from apps.catalog.reference_catalog import match_static_reference
 from apps.catalog.reference_sync import seed_static_reference_catalog
 from apps.catalog.spot_checks import attach_spot_checks_to_candidate, build_spot_checks
 
+ROOT = Path(__file__).resolve().parents[2]
+CORPUS_DIR = ROOT / "data" / "corpus"
 COMPILED_DIR = Path(__file__).resolve().parents[1] / "apps" / "catalog" / "fixtures" / "reference" / "compiled"
+COMPILER_SCRIPT = ROOT / "scripts" / "compile_static_corpus.py"
 
 
-def test_compiled_bundle_integrity_and_sqlite_queryable():
-    manifest_path = COMPILED_DIR / "manifest.json"
-    assert manifest_path.exists()
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    assert manifest["source_workbook_count"] == 15
-    assert manifest["total_source_rows"] == 667
-    assert len(manifest["chunks"]) == 14
+def _load_compiler():
+    spec = importlib.util.spec_from_file_location("compile_static_corpus", COMPILER_SCRIPT)
+    assert spec and spec.loader
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
 
-    sqlite_path = COMPILED_DIR / manifest["sqlite"]["file"]
+
+def test_clean_checkout_compile_relational_sqlite_and_hygiene(tmp_path: Path):
+    """Proves compiler runs strictly from data/corpus/ with zero Inputs/ dependency."""
+    mod = _load_compiler()
+    build_dir = tmp_path / "build"
+    rt_dir = tmp_path / "compiled"
+    manifest = mod.compile_corpus(
+        corpus_dir=CORPUS_DIR,
+        build_dir=build_dir,
+        compiled_dir=rt_dir,
+        skip_packs=True,
+    )
+
+    assert manifest["schema_version"] == "2.0.0"
+    assert manifest["source_table_count"] == 16
+    assert manifest["total_rows"] >= 700
+    assert not (COMPILED_DIR / "stackerstash_corpus.sqlite").exists()
+
+    sqlite_path = build_dir / manifest["sqlite"]["file"]
+    gz_path = build_dir / manifest["sqlite"]["gzip_file"]
     assert sqlite_path.exists()
-    actual_sq_hash = hashlib.sha256(sqlite_path.read_bytes()).hexdigest()
-    assert actual_sq_hash == manifest["sqlite"]["sha256"]
+    assert gz_path.exists()
+    assert hashlib.sha256(sqlite_path.read_bytes()).hexdigest() == manifest["sqlite"]["sha256"]
+    assert hashlib.sha256(gz_path.read_bytes()).hexdigest() == manifest["sqlite"]["gzip_sha256"]
+    assert gzip.decompress(gz_path.read_bytes()) == sqlite_path.read_bytes()
+
+    for _name, meta in manifest["chunks"].items():
+        chunk_path = build_dir / meta["file"]
+        assert chunk_path.exists()
+        assert hashlib.sha256(chunk_path.read_bytes()).hexdigest() == meta["sha256"]
+        assert meta["row_count"] > 0
 
     conn = sqlite3.connect(str(sqlite_path))
     try:
-        for name, meta in manifest["chunks"].items():
-            chunk_path = COMPILED_DIR / meta["file"]
-            assert chunk_path.exists()
-            raw = chunk_path.read_bytes()
-            assert hashlib.sha256(raw).hexdigest() == meta["sha256"]
-            count = conn.execute(f'SELECT COUNT(*) FROM "{name}"').fetchone()[0]
-            assert count == meta["row_count"]
-            assert count > 0
+        conn.execute("PRAGMA foreign_keys = ON;")
+        assert conn.execute("PRAGMA foreign_key_check;").fetchall() == []
+
+        # Core typed relational tables (not payload_json blobs)
+        for tbl in ("coin_master_catalog", "metallurgy_specs", "varieties_and_errors", "slab_and_barcode_rules"):
+            cols = [r[1] for r in conn.execute(f'PRAGMA table_info("{tbl}")').fetchall()]
+            assert "payload_json" not in cols
+            assert len(cols) >= 10
+
+        # Part 8 world/ancient keywords & diagnostics populated
+        empty_wa = conn.execute(
+            "SELECT COUNT(*) FROM world_ancient WHERE TRIM(ocr_keywords) = '' OR TRIM(diagnostics) = ''"
+        ).fetchone()[0]
+        assert empty_wa == 0
+
+        # Part 9 NOTE-GB-001 (1/2 Goldback = 0.0005 ozt)
+        gb_backing = conn.execute(
+            "SELECT gold_or_silver_backing FROM banknotes WHERE record_id = 'NOTE-GB-001'"
+        ).fetchone()[0]
+        assert "0.0005" in gb_backing
+
+        # Part 7 repaired bullion rows
+        brit_markers = conn.execute(
+            "SELECT genuine_die_markers FROM counterfeit_diagnostics WHERE diagnostic_id = 'DIAG_BUL_BRITANNIA_AU'"
+        ).fetchone()[0]
+        assert "surface wave animation" in brit_markers
+
+        # Part 14 WALLET_SNAP_25X1G consistent & no scientific notation
+        ws_row = conn.execute(
+            "SELECT labeled_weight, exact_grams FROM fractional_cards WHERE item_id = 'WALLET_SNAP_25X1G'"
+        ).fetchone()
+        assert ws_row == ("25x1", "25.0")
+
+        # Part 15 repaired rows & 2000-P Cheerios
+        sba_keys = conn.execute(
+            "SELECT key_slots FROM collector_sets WHERE set_id = 'SET-US-1D-SBA-SAC'"
+        ).fetchone()[0]
+        assert "2000-P Cheerios" in sba_keys and "2000-W Cheerios" not in sba_keys
+        pkm_slots = conn.execute(
+            "SELECT years_covered, total_slots FROM collector_sets WHERE set_id = 'SET-TCG-PKM-BASE'"
+        ).fetchone()
+        assert pkm_slots == ("1999", "102")
+
+        # Extended row 57 DEALER_OPS repaired
+        dlr_text = conn.execute(
+            "SELECT diagnostic_or_rule_text FROM dealer_rules WHERE category_code = 'DLR-HOLD'"
+        ).fetchone()[0]
+        assert "municipal hold periods" in dlr_text
+
+        # Zero static USD price columns in varieties_and_errors & clean integer years
+        var_cols = [r[1].lower() for r in conn.execute("PRAGMA table_info('varieties_and_errors')").fetchall()]
+        assert not any("usd" in c or "price" in c for c in var_cols)
+        assert conn.execute("SELECT COUNT(*) FROM slab_and_barcode_rules").fetchone()[0] == 13
     finally:
         conn.close()
+
+
+@pytest.mark.django_db
+def test_compiled_runtime_manifest_integrity():
+    manifest_path = COMPILED_DIR / "manifest.json"
+    assert manifest_path.exists()
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    assert manifest["schema_version"] == "2.0.0"
+    assert "sqlite" not in manifest  # binary .sqlite is NOT committed inside backend fixtures
+    for meta in manifest["chunks"].values():
+        chunk_path = COMPILED_DIR / meta["file"]
+        assert chunk_path.exists()
+        assert hashlib.sha256(chunk_path.read_bytes()).hexdigest() == meta["sha256"]
 
 
 @pytest.mark.django_db
@@ -115,43 +205,71 @@ def test_spotter_pack_coverage_and_key_tiers():
 def test_spot_checks_for_key_transitions_and_varieties():
     seed_static_reference_catalog()
 
-    # 1944 cent -> magnet + 2.7 g vs 3.11 g
     c1944 = match_static_reference("1944 LINCOLN WHEAT CENT", {"year": "1944"})
     assert c1944 is not None
     txt44 = json.dumps(c1944["specs"]["spot_checks"]).lower()
     assert "magnet" in txt44 and "2.70" in txt44 and "3.11" in txt44
 
-    # 1982 cent -> 3.11 g copper vs 2.50 g zinc + small/large date
     checks82 = build_spot_checks({"title": "1982 Lincoln Memorial Cent", "series": "Lincoln Memorial Cent", "denomination": "1 Cent", "year": "1982", "country": "United States"})
     txt82 = json.dumps(checks82).lower()
     assert "3.11" in txt82 and "2.50" in txt82 and "small date" in txt82
 
-    # 1943 war nickel -> large mint mark above Monticello + 35% silver
     checks43n = build_spot_checks({"title": "1943-P Jefferson War Nickel", "series": "Jefferson Nickel", "denomination": "5 Cents", "year": "1943", "mint_mark": "P", "country": "United States"})
     txt43n = json.dumps(checks43n).lower()
     assert "monticello" in txt43n and "35%" in txt43n
 
-    # 2004-D Wisconsin quarter -> Extra Leaf High & Low
     checks_wi = build_spot_checks({"title": "2004-D Wisconsin State Quarter", "series": "50 State Quarters", "denomination": "25 Cents", "year": "2004", "mint_mark": "D", "country": "United States"})
-    txt_wi = json.dumps(checks_wi).lower()
-    assert "extra leaf" in txt_wi
+    assert "extra leaf" in json.dumps(checks_wi).lower()
 
-    # 1982 Roosevelt dime -> No P
     checks_dime = build_spot_checks({"title": "1982-P Roosevelt Dime", "series": "Roosevelt Dime", "denomination": "10 Cents", "year": "1982", "mint_mark": "P", "country": "United States"})
     assert any("no p" in c["title"].lower() or "no p" in json.dumps(c).lower() for c in checks_dime)
 
-    # 1878 Morgan dollar -> Top 100 VAM spot checks + PMD check
     checks_morg = build_spot_checks({"title": "1878 Morgan Silver Dollar", "series": "Morgan Dollar", "denomination": "$1", "year": "1878", "mint_mark": "P", "country": "United States"})
     assert any(c["kind"] == "VARIETY" and "vam" in c["catalog_code"].lower() for c in checks_morg)
 
-    # Unknown / empty item -> empty list, no error
     assert build_spot_checks({}) == []
 
-    # attach_spot_checks_to_candidate hydrates spot_checks & variety_candidates
     cand = {"title": "2005-D Jefferson Nickel", "series": "Jefferson Nickel", "denomination": "5 Cents", "year": "2005", "mint_mark": "D"}
     attach_spot_checks_to_candidate(cand)
     assert len(cand["spot_checks"]) >= 1
     assert any("bison" in json.dumps(c).lower() for c in cand["spot_checks"])
+
+
+@pytest.mark.django_db
+def test_static_ref_key_column_filter_and_hydration(api_client, user_a):
+    _, ws_a, token_a = user_a
+    headers = {"HTTP_AUTHORIZATION": f"Bearer {token_a}"}
+
+    item1 = CollectionItem.objects.create(
+        workspace=ws_a,
+        title="1921-D Morgan Dollar",
+        category="COIN",
+        static_ref_key="us_morgan_1921_d",
+    )
+    item2 = CollectionItem.objects.create(
+        workspace=ws_a,
+        title="1964 Kennedy Half",
+        category="COIN",
+    )
+
+    # Hydration writes dedicated column while keeping catalog_numbers backwards compatibility.
+    hydrate_from_static_match(
+        item2,
+        {"matched": True, "key": "us_kennedy_1964", "candidate": {}, "specs": {}},
+        save=True,
+    )
+    item2.refresh_from_db()
+    assert item2.static_ref_key == "us_kennedy_1964"
+    assert item2.catalog_numbers["static_ref_key"] == "us_kennedy_1964"
+
+    resp = api_client.get("/api/v1/catalog/items?static_ref_key=us_morgan_1921_d", **headers)
+    assert resp.status_code == 200
+    ids = [r["id"] for r in resp.json()]
+    assert ids == [str(item1.id)]
+
+    # Verify composite index is declared on model Meta.
+    idx_names = {idx.name for idx in CollectionItem._meta.indexes}
+    assert "cat_item_ws_static_ref_idx" in idx_names
 
 
 @pytest.mark.django_db
@@ -163,11 +281,12 @@ def test_offline_bundle_api_allowlist(api_client, user_a):
     assert m.status_code == 200
     body = m.json()
     assert "varieties_errors" in body["chunks"]
+    assert "slab_and_barcode_rules" in body["chunks"]
 
     chunk = api_client.get("/api/v1/catalog/reference/offline-chunk/varieties_errors", **headers)
     assert chunk.status_code == 200
     assert isinstance(chunk.json(), list)
-    assert len(chunk.json()) >= 100
+    assert len(chunk.json()) >= 150
 
     bad = api_client.get("/api/v1/catalog/reference/offline-chunk/not_a_real_chunk", **headers)
     assert bad.status_code == 404

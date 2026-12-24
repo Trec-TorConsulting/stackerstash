@@ -1,97 +1,128 @@
 {
   "version": "2026.12.24",
-  "schema_version": "1.0.0",
-  "source_workbook_count": 15,
-  "total_source_rows": 667,
-  "sqlite": {
-    "file": "stackerstash_corpus.sqlite",
-    "sha256": "6fef9889c90a79e6618941807170dc1a583866c3617419578e82cda123782ed8",
-    "bytes": 876544
+  "schema_version": "2.0.0",
+  "policy": "facts-only-no-static-usd-prices",
+  "source_table_count": 16,
+  "total_rows": 712,
+  "license_summary": {
+    "CC-BY-SA-4.0": 21,
+    "Clean-Room-Facts": 537,
+    "Public-Domain": 154
   },
   "chunks": {
-    "metallurgy": {
-      "file": "chunks/metallurgy.json",
-      "sha256": "06d087f57e81289fb06abd7d3123211d0126c06680711da68d1d09375af0bcd9",
-      "bytes": 24645,
-      "row_count": 32
+    "metallurgy_specs": {
+      "file": "chunks/metallurgy_specs.json",
+      "sha256": "35df29089c3568648f12844a8341344488fe95969f9aa3af1ad01f1b0d6fe839",
+      "bytes": 17585,
+      "row_count": 22
     },
-    "key_dates": {
-      "file": "chunks/key_dates.json",
-      "sha256": "3700c4394044fd642cd44505378f73c85395066b7491392615c6a7f16718c57b",
-      "bytes": 28002,
+    "coin_master_catalog": {
+      "file": "chunks/coin_master_catalog.json",
+      "sha256": "bd9fbb468159ab48a3997f2ee2047d85245e05774df83aa10c216e83cc5ea1fd",
+      "bytes": 37377,
       "row_count": 67
     },
-    "varieties_errors": {
-      "file": "chunks/varieties_errors.json",
-      "sha256": "4a7aff204adfcfa68856603f8124a725d22b692db9d3e93b2a260b4aa19e78a7",
-      "bytes": 64142,
-      "row_count": 119
+    "varieties_and_errors": {
+      "file": "chunks/varieties_and_errors.json",
+      "sha256": "8e381b4d1c11f06f6b32ee5546d22de667449264e55f21ba1e1cb4dd5a3cf54c",
+      "bytes": 139088,
+      "row_count": 155
+    },
+    "slab_and_barcode_rules": {
+      "file": "chunks/slab_and_barcode_rules.json",
+      "sha256": "32573445f8b219136873bea9ede81cc682433c623985b0f71545fd5181284a03",
+      "bytes": 7215,
+      "row_count": 13
+    },
+    "pmd_rules": {
+      "file": "chunks/pmd_rules.json",
+      "sha256": "af50788602ac327e979e20006625b215a458f25087b02e72538322aec38a96a1",
+      "bytes": 1528,
+      "row_count": 4
     },
     "us_series": {
       "file": "chunks/us_series.json",
-      "sha256": "5cd6243e2a3d692569f0f6945de426713bb5353529d908dbd77c8fd6bdad91da",
-      "bytes": 59038,
-      "row_count": 93
+      "sha256": "49b1b359de5c71a3f7e60e7dd6f333a14c7cf95772ec5810b1d73affbdb6612c",
+      "bytes": 55057,
+      "row_count": 81
     },
     "modern_bullion": {
       "file": "chunks/modern_bullion.json",
-      "sha256": "942b4f1eca28056c5c4186519af0ddd92f27aa65b3f4adde1861adcb798a037d",
-      "bytes": 17738,
+      "sha256": "36aa47464127bc0d462c7e2f001089e1f20b33aa20cceefc90709be709027100",
+      "bytes": 19232,
       "row_count": 23
     },
     "counterfeit_diagnostics": {
       "file": "chunks/counterfeit_diagnostics.json",
-      "sha256": "7e66b34a9ee9f573ac814fd80b0981e43bb70f246d1b4692a3bfd492290b43ee",
-      "bytes": 20668,
+      "sha256": "04a48f589b7e05ff983c81527a1e672a2f198a0d45539c89ff692b9041f81511",
+      "bytes": 22638,
       "row_count": 24
     },
     "world_ancient": {
       "file": "chunks/world_ancient.json",
-      "sha256": "6924606ed98f4fb0c8003e04063c535796e83c31a381b3a00c5923e4d82ff802",
-      "bytes": 21918,
+      "sha256": "ea95ff72d22379caee5524d08d4c102b250b2a2a9e3c17cb0d59d96697c89550",
+      "bytes": 22343,
       "row_count": 28
     },
     "banknotes": {
       "file": "chunks/banknotes.json",
-      "sha256": "3d5fde79062a9d6c6abbae7dad6af146b982c5477929dec527c9ecc75ffeb7b1",
-      "bytes": 26727,
-      "row_count": 31
+      "sha256": "382c6332024fab0d1ebe9b9cc86cbe3b0baaf0c347b95e9b2db06611a1e92442",
+      "bytes": 25056,
+      "row_count": 28
     },
     "cards_ocr": {
       "file": "chunks/cards_ocr.json",
-      "sha256": "83c9cac68136e9ba1e4b12dd2b349d5af808659e0a504eed71d2a02457bc260e",
-      "bytes": 22332,
+      "sha256": "c437645726b797bc35a9c009873375f8040aad9fc6216890cbaa765e614d06d2",
+      "bytes": 23472,
       "row_count": 28
     },
     "bullion_refiners": {
       "file": "chunks/bullion_refiners.json",
-      "sha256": "d372cfa1438b95b13e157a5af0ee3fb06723127a3099a141aa02635ce12654d1",
-      "bytes": 76917,
-      "row_count": 105
+      "sha256": "733d05bd017016cee26f271d64f396a3b63b331053cd92c4c8f01d0d23ed0eb1",
+      "bytes": 67616,
+      "row_count": 86
     },
     "storage_fit": {
       "file": "chunks/storage_fit.json",
-      "sha256": "c83f989ae9a8be2c60c2d0817f38ed5c9ff38e847e78c52553903cd71af1c96b",
-      "bytes": 15993,
+      "sha256": "5d07532480555b0014af5c9b4f3213974346dfaebb19d7124dec438e21eef120",
+      "bytes": 18698,
       "row_count": 33
     },
     "fractional_cards": {
       "file": "chunks/fractional_cards.json",
-      "sha256": "2818b7298ca8d624d29c87ccff8cae4f27f07f1600fc16da593019e6e6a19a85",
-      "bytes": 17488,
+      "sha256": "e1d74455b32dc8f2179051b84608062fc9447c85b753066effbbba22085205a7",
+      "bytes": 20035,
       "row_count": 31
     },
     "collector_sets": {
       "file": "chunks/collector_sets.json",
-      "sha256": "58ec721319a25adb5f1f9e36c8bba8bbe8287fd27b76a52c37584e0b20790e04",
-      "bytes": 26844,
+      "sha256": "ebf6aec25bfeac5feca228215c0d5579777829c7269954bc255389d1fd36a60c",
+      "bytes": 30367,
       "row_count": 44
     },
-    "pmd_and_slab_rules": {
-      "file": "chunks/pmd_and_slab_rules.json",
-      "sha256": "4a8e5382fb1fc5a35615ba3a3f0268f79cc7b85db3d5a575f04d0644eeca3970",
-      "bytes": 6888,
-      "row_count": 9
+    "dealer_rules": {
+      "file": "chunks/dealer_rules.json",
+      "sha256": "4782ddcf269593bcdaa32c207a5cbf73345a4fe5103c1c6f8f64874b00c066ec",
+      "bytes": 37737,
+      "row_count": 45
+    },
+    "metallurgy": {
+      "file": "chunks/metallurgy.json",
+      "sha256": "35df29089c3568648f12844a8341344488fe95969f9aa3af1ad01f1b0d6fe839",
+      "bytes": 17585,
+      "row_count": 22
+    },
+    "key_dates": {
+      "file": "chunks/key_dates.json",
+      "sha256": "bd9fbb468159ab48a3997f2ee2047d85245e05774df83aa10c216e83cc5ea1fd",
+      "bytes": 37377,
+      "row_count": 67
+    },
+    "varieties_errors": {
+      "file": "chunks/varieties_errors.json",
+      "sha256": "8e381b4d1c11f06f6b32ee5546d22de667449264e55f21ba1e1cb4dd5a3cf54c",
+      "bytes": 139088,
+      "row_count": 155
     }
   }
 }

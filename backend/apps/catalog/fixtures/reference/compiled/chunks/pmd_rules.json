@@ -1,0 +1,42 @@
+[
+  {
+    "rule_id": "PMD-DRYER",
+    "pmd_code": "PMD-01",
+    "title": "Dryer Coin (Post-Mint Damage)",
+    "diagnostic_rule": "Raised rolled lip with thickened rim and compressed diameter from tumbling in clothes dryer; face value only",
+    "edge_clue": "Rolled/Flattened",
+    "tier": "False Alarm",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
+  },
+  {
+    "rule_id": "PMD-VISE",
+    "pmd_code": "PMD-02",
+    "title": "Vise Job / Garage Job",
+    "diagnostic_rule": "Incuse (sunken) backwards lettering pressed from another coin squeezed in a vise; face value only",
+    "edge_clue": "Deformed",
+    "tier": "False Alarm",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
+  },
+  {
+    "rule_id": "PMD-MD",
+    "pmd_code": "PMD-03",
+    "title": "Machine / Mechanical Doubling",
+    "diagnostic_rule": "Flat shelf-like step adjacent to letters caused by loose die chatter (reduces letter width); no numismatic premium",
+    "edge_clue": "Standard",
+    "tier": "False Alarm",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
+  },
+  {
+    "rule_id": "PMD-PLATE",
+    "pmd_code": "PMD-04",
+    "title": "Plated / Science-Experiment Coin",
+    "diagnostic_rule": "Gold or silver colored modern cent/quarter plated after minting; verify standard weight (2.50g cent / 5.67g quarter)",
+    "edge_clue": "Standard",
+    "tier": "False Alarm",
+    "source_name": "STACKER_STASH_CLEAN_ROOM",
+    "license": "Clean-Room-Facts"
+  }
+]

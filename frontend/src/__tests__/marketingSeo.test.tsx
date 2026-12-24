@@ -242,10 +242,16 @@ describe("Static Crawler Assets & Edge Config", () => {
     expect(parseSlabBarcode("https://my.taggrading.com/card/TAG12345")).toEqual({
       grading_service: "TAG",
       cert_number: "TAG12345",
+      barcode_format: "URL",
+      candidate_services: ["TAG"],
+      verification_url: "https://my.taggrading.com/card/TAG12345",
     });
     expect(parseSlabBarcode("1234567")).toEqual({
-      grading_service: "PSA",
+      grading_service: null,
       cert_number: "1234567",
+      barcode_format: "NUMERIC_AMBIGUOUS",
+      candidate_services: ["PCGS", "PSA", "CACG", "ANACS", "ICG", "BGS", "CGC", "SGC"],
+      verification_url: "",
     });
   });
 });

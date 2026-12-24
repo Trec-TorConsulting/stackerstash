@@ -23,6 +23,7 @@ SPEC_SCALAR_FIELDS = (
     "breen_number",
     "overton_number",
     "snow_number",
+    "static_ref_key",
     "error_type",
     "pick_number",
     "friedberg_number",
@@ -232,10 +233,10 @@ def hydrate_from_static_match(item: CollectionItem, match: dict[str, Any] | None
     ):
         if key in candidate and key not in specs:
             specs[key] = candidate[key]
-    if match.get("key") and "catalog_numbers" not in specs:
-        specs.setdefault("catalog_numbers", {})
-        if isinstance(specs["catalog_numbers"], dict):
-            specs["catalog_numbers"]["static_ref_key"] = match["key"]
+    if match.get("key"):
+        specs.setdefault("static_ref_key", match["key"])
+        if "catalog_numbers" not in specs:
+            specs["catalog_numbers"] = {"static_ref_key": match["key"]}
     # Friedberg from banknote specs
     if specs.get("catalog_number") and not specs.get("friedberg_number"):
         cat = str(specs.get("catalog_number") or "")

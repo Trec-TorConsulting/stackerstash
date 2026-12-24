@@ -83,8 +83,12 @@ _require-backend-tag:
 _require-frontend-tag:
 	@test -n "$(FRONTEND_TAG)" || { echo "Set TAG=... or FRONTEND_TAG=..."; exit 1; }
 
+.PHONY: compile-corpus
+compile-corpus: ## Compile data/corpus/ into typed relational SQLite, .sqlite.gz, and JSON chunks
+	python3 "$(ROOT)/scripts/compile_static_corpus.py"
+
 .PHONY: build-backend
-build-backend: _require-backend-tag colima-check ## Multi-arch push backend (TAG or BACKEND_TAG)
+build-backend: _require-backend-tag colima-check compile-corpus ## Multi-arch push backend (TAG or BACKEND_TAG)
 	docker buildx build --builder "$(BUILDER)" --platform linux/arm64 --push \
 		-t "$(BACKEND_IMAGE):$(BACKEND_TAG)-arm64" \
 		-f "$(ROOT)/backend/Dockerfile" "$(ROOT)/backend"

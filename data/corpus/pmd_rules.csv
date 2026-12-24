@@ -1,0 +1,5 @@
+rule_id,pmd_code,title,diagnostic_rule,edge_clue,tier,source_name,license
+PMD-DRYER,PMD-01,Dryer Coin (Post-Mint Damage),Raised rolled lip with thickened rim and compressed diameter from tumbling in clothes dryer; face value only,Rolled/Flattened,False Alarm,STACKER_STASH_CLEAN_ROOM,Clean-Room-Facts
+PMD-VISE,PMD-02,Vise Job / Garage Job,Incuse (sunken) backwards lettering pressed from another coin squeezed in a vise; face value only,Deformed,False Alarm,STACKER_STASH_CLEAN_ROOM,Clean-Room-Facts
+PMD-MD,PMD-03,Machine / Mechanical Doubling,Flat shelf-like step adjacent to letters caused by loose die chatter (reduces letter width); no numismatic premium,Standard,False Alarm,STACKER_STASH_CLEAN_ROOM,Clean-Room-Facts
+PMD-PLATE,PMD-04,Plated / Science-Experiment Coin,Gold or silver colored modern cent/quarter plated after minting; verify standard weight (2.50g cent / 5.67g quarter),Standard,False Alarm,STACKER_STASH_CLEAN_ROOM,Clean-Room-Facts

@@ -402,7 +402,7 @@
     "extra_specs": {
       "serial_prefix_or_format": "State Prefix + Year + Serial",
       "district_or_code_rules": "Issued starting 2025 (Florida,Oklahoma,Arizona,etc.); 1/2000 ozt x 0.5",
-      "gold_or_silver_backing": "0.00025 ozt (0.00778 g) .9999 Au",
+      "gold_or_silver_backing": "0.0005 ozt (0.01555 g) .9999 Au",
       "fancy_serial_or_rarity_rules": "First-year state releases and low serials (<1000) trade above Goldback exchange rate",
       "local_id_guardrails": "Value tracks Goldback Official Exchange Rate (~2x melt) rather than raw spot alone"
     },
