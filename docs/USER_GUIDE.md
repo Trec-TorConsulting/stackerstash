@@ -168,3 +168,15 @@ The native **iOS & Android** app (`mobile/`, React Native) is a full collection 
 - **Vault parity**: search/filter (Coins, Bullion, Currency, Cards), item detail with photo galleries and valuation breakdown, CSV import, containers, vault management (create, edit, default, delete), shared-vault roles, and Settings for BYOK keys and billing status.
 - **Offline-friendly**: an offline queue and cached queries keep the app usable at coin shows.
 - **Production API**: `https://stackerstash.com` (set under **Settings → Backend Server**). For local development use your Mac's LAN address, e.g. `http://192.168.1.xxx:8000`. See [`mobile/README.md`](../mobile/README.md) for build and test instructions.
+
+## Physical Authentication & Counterfeit Guardrails (`0.20.31`)
+
+- Open **Verification Lab** on any item detail page (Web or Mobile) to run tolerance-checked measurements against catalog specs: weight, diameter, thickness, edge reed count, magnetic slide response, specific gravity (dry vs. displaced water or suspended wet weight), and non-harmonic multi-mode acoustic ping (`f1`/`f2`/`f3`).
+- Results are validated server-side and summarized on each item (`PASSED`, `WARNING`, `FAILED`, `UNVERIFIED`) so you can sort by **Recently Verified** / **Auth Status** and filter by **Physical Auth Status** or **Magnetic Response** across your vault.
+- Key counterfeited dates display inline genuine mintmark and die-diagnostic callouts directly on the item reference card.
+
+## Photograde Comparison & Strike/Surface Modifiers (`0.20.32`)
+
+- Click **Compare Photograde** on raw coins (Web & Mobile) to view your captured obverse/reverse photos side-by-side beside clean-room `AG-3`–`MS-63` wear-progression plates with toggleable ANA-standard high-point wear zones. Saving a milestone updates `photograde_user_grade` and numeric grade ranking without overwriting certified `grade` text.
+- Assign structured **Strike Designations** (`FS`, `FB`, `FSB`, `FBL`, `FH`, `DMPL`, `DPL`, `PL`, `CAM`, `DCAM`, `UCAM`), **Copper Color** (`RD`, `RB`, `BN`), **CAC Sticker** (`GREEN`, `GOLD`), **Eye Appeal**, **Slab Generation**, and multi-select **Details / Surface Problems** (`Cleaned`, `Scratched`, etc.). Both UI and API restrict designations to eligible series and suppress straight-grade MS/PF price-guide premiums on Details/problem coins.
+- Sort your vault numerically (**Highest/Lowest Grade (Numeric)**) so `MS-65` > `AU-58` > `VF-20` > `G-4` (with ungraded items last), and filter by strike, color, Details flag, or CAC sticker.

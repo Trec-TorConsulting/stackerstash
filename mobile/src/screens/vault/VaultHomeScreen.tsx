@@ -111,6 +111,12 @@ export const VaultHomeScreen: React.FC<{ navigation: any }> = ({ navigation }) =
           ...(filters.hasAttribution !== undefined
             ? { has_attribution: String(filters.hasAttribution) }
             : {}),
+          ...(filters.strikeDesignation ? { strike_designation: filters.strikeDesignation } : {}),
+          ...(filters.colorDesignation ? { color_designation: filters.colorDesignation } : {}),
+          ...(filters.isDetailsGrade !== undefined
+            ? { is_details_grade: String(filters.isDetailsGrade) }
+            : {}),
+          ...(filters.cacSticker ? { cac_sticker: filters.cacSticker } : {}),
           ...(filters.sortBy ? { sort: filters.sortBy } : {}),
         },
         signal
@@ -205,6 +211,10 @@ export const VaultHomeScreen: React.FC<{ navigation: any }> = ({ navigation }) =
     if (filters.errorClassification) count++;
     if (filters.attributionStatus) count++;
     if (filters.hasAttribution !== undefined) count++;
+    if (filters.strikeDesignation) count++;
+    if (filters.colorDesignation) count++;
+    if (filters.isDetailsGrade !== undefined) count++;
+    if (filters.cacSticker) count++;
     if (filters.sortBy && filters.sortBy !== '-created_at') count++;
     return count;
   }, [filters]);

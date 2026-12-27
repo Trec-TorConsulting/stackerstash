@@ -28,6 +28,10 @@ export interface FilterCriteria {
   errorClassification?: string;
   attributionStatus?: string;
   hasAttribution?: boolean;
+  strikeDesignation?: string;
+  colorDesignation?: string;
+  isDetailsGrade?: boolean;
+  cacSticker?: string;
   sortBy?: string;
 }
 
@@ -83,6 +87,8 @@ const SORT_OPTIONS = [
   { label: 'Highest Value', value: '-market_value_total' },
   { label: 'Lowest Value', value: 'market_value_total' },
   { label: 'Title A–Z', value: 'title' },
+  { label: 'Highest Grade', value: '-numeric_grade' },
+  { label: 'Lowest Grade', value: 'numeric_grade' },
   { label: 'FS #', value: 'fs_number' },
   { label: 'VAM #', value: 'vam_number' },
   { label: 'Overton #', value: 'overton_number' },
@@ -154,6 +160,10 @@ export const FilterModal: React.FC<FilterModalProps> = ({
       errorClassification: '',
       attributionStatus: '',
       hasAttribution: undefined,
+      strikeDesignation: '',
+      colorDesignation: '',
+      isDetailsGrade: undefined,
+      cacSticker: '',
       sortBy: '-created_at',
     };
     setDraft(emptyFilters);
@@ -424,6 +434,80 @@ export const FilterModal: React.FC<FilterModalProps> = ({
             </View>
 
             {/* Sort Order */}
+            <Text style={styles.sectionTitle}>GRADING MODIFIERS</Text>
+            <Text style={styles.inputLabel}>Strike Designation</Text>
+            <View style={styles.pillRow}>
+              {['', 'FS', 'FB', 'FSB', 'FBL', 'FH', 'DMPL', 'DPL', 'PL', 'CAM', 'DCAM', 'UCAM'].map((code) => {
+                const isSelected = (draft.strikeDesignation || '') === code;
+                return (
+                  <TouchableOpacity
+                    key={code || 'ALL'}
+                    style={[styles.pill, isSelected && styles.pillActive]}
+                    onPress={() => updateDraft((p) => ({ ...p, strikeDesignation: code }))}
+                  >
+                    <Text style={[styles.pillText, isSelected && styles.pillTextActive]}>
+                      {code || 'All'}
+                    </Text>
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
+            <Text style={styles.inputLabel}>Copper Color</Text>
+            <View style={styles.pillRow}>
+              {['', 'RD', 'RB', 'BN'].map((code) => {
+                const isSelected = (draft.colorDesignation || '') === code;
+                return (
+                  <TouchableOpacity
+                    key={code || 'ALL'}
+                    style={[styles.pill, isSelected && styles.pillActive]}
+                    onPress={() => updateDraft((p) => ({ ...p, colorDesignation: code }))}
+                  >
+                    <Text style={[styles.pillText, isSelected && styles.pillTextActive]}>
+                      {code || 'All'}
+                    </Text>
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
+            <Text style={styles.inputLabel}>Details / Problem Flag</Text>
+            <View style={styles.pillRow}>
+              {[
+                { label: 'All', value: undefined },
+                { label: 'Details Only', value: true },
+                { label: 'Straight Grade', value: false },
+              ].map((opt) => {
+                const isSelected = draft.isDetailsGrade === opt.value;
+                return (
+                  <TouchableOpacity
+                    key={opt.label}
+                    style={[styles.pill, isSelected && styles.pillActive]}
+                    onPress={() => updateDraft((p) => ({ ...p, isDetailsGrade: opt.value }))}
+                  >
+                    <Text style={[styles.pillText, isSelected && styles.pillTextActive]}>
+                      {opt.label}
+                    </Text>
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
+            <Text style={styles.inputLabel}>CAC Sticker</Text>
+            <View style={styles.pillRow}>
+              {['', 'GREEN', 'GOLD'].map((code) => {
+                const isSelected = (draft.cacSticker || '') === code;
+                return (
+                  <TouchableOpacity
+                    key={code || 'ALL'}
+                    style={[styles.pill, isSelected && styles.pillActive]}
+                    onPress={() => updateDraft((p) => ({ ...p, cacSticker: code }))}
+                  >
+                    <Text style={[styles.pillText, isSelected && styles.pillTextActive]}>
+                      {code || 'All'}
+                    </Text>
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
+
             <Text style={styles.sectionTitle}>SORT ORDER</Text>
             <View style={styles.pillRow}>
               {SORT_OPTIONS.map((so) => {

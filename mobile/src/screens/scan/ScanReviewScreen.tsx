@@ -16,6 +16,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { api, ApiError, SpotCheckItem, VisionIdentifyCandidate } from '../../services/api';
 import { DieMarkerOverlay } from '../../components/DieMarkerOverlay';
 import { PmdTriageWizard } from '../../components/PmdTriageWizard';
+import { GradingModifiersSection, type GradingModifiersValue } from '../../components/GradingModifiersSection';
 import { routeCatalogCodeToField, type AttributionPatch } from '../../utils/attribution';
 import { useAuth } from '../../context/AuthContext';
 import { useWorkspacePermissions } from '../../hooks/useWorkspacePermissions';
@@ -275,6 +276,16 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
   const [attributionStatus, setAttributionStatus] = useState('UNCHECKED');
   const [errorClassification, setErrorClassification] = useState('NONE');
   const [pmdType, setPmdType] = useState('NONE');
+  const [modifiers, setModifiers] = useState<GradingModifiersValue>({
+    strike_designation: 'NONE',
+    color_designation: 'NONE',
+    cac_sticker: 'NONE',
+    eye_appeal_tier: 'UNRATED',
+    slab_generation: '',
+    is_details_grade: false,
+    details_reason: 'NONE',
+    surface_problems: [],
+  });
   const [spotChecks, setSpotChecks] = useState<SpotCheckItem[]>([]);
   const [triageOpen, setTriageOpen] = useState(false);
   const [identifyConflicts, setIdentifyConflicts] = useState<FieldConflict[]>([]);
@@ -631,6 +642,14 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
       attribution_status: attributionStatus,
       error_classification: errorClassification,
       pmd_type: pmdType,
+      strike_designation: modifiers.strike_designation || 'NONE',
+      color_designation: modifiers.color_designation || 'NONE',
+      cac_sticker: modifiers.cac_sticker || 'NONE',
+      eye_appeal_tier: modifiers.eye_appeal_tier || 'UNRATED',
+      slab_generation: modifiers.slab_generation || '',
+      is_details_grade: Boolean(modifiers.is_details_grade),
+      details_reason: modifiers.details_reason || 'NONE',
+      surface_problems: modifiers.surface_problems || [],
       intake_source: 'CAMERA',
       auto_appraise: false,
     };
@@ -1277,6 +1296,18 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
             placeholderTextColor="#94A3B8"
             autoCapitalize="characters"
           />
+
+          {category !== 'CARD' && category !== 'PAPER' ? (
+            <View style={{ marginVertical: 6 }}>
+              <GradingModifiersSection
+                series={series}
+                title={name}
+                grade={grade || estimatedGrade}
+                value={modifiers}
+                onChange={(patch) => setModifiers((prev) => ({ ...prev, ...patch }))}
+              />
+            </View>
+          ) : null}
 
           <TouchableOpacity
             style={styles.aiButton}

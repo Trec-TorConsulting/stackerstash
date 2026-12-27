@@ -291,6 +291,54 @@ class CollectionItem(models.Model):
         WEAKLY_MAGNETIC = "WEAKLY_MAGNETIC", "Weakly Magnetic"
         STRONGLY_MAGNETIC = "STRONGLY_MAGNETIC", "Strongly Magnetic"
 
+    class StrikeDesignation(models.TextChoices):
+        NONE = "NONE", "None"
+        FS = "FS", "Full Steps (FS)"
+        FB = "FB", "Full Bands (FB)"
+        FSB = "FSB", "Full Split Bands (FSB)"
+        FBL = "FBL", "Full Bell Lines (FBL)"
+        FH = "FH", "Full Head (FH)"
+        DMPL = "DMPL", "Deep Mirror Prooflike (DMPL)"
+        DPL = "DPL", "Deep Prooflike (DPL)"
+        PL = "PL", "Prooflike (PL)"
+        CAM = "CAM", "Cameo (CAM)"
+        DCAM = "DCAM", "Deep Cameo (DCAM)"
+        UCAM = "UCAM", "Ultra Cameo (UCAM)"
+
+    class ColorDesignation(models.TextChoices):
+        NONE = "NONE", "None"
+        RD = "RD", "Red (RD)"
+        RB = "RB", "Red-Brown (RB)"
+        BN = "BN", "Brown (BN)"
+
+    class DetailsReason(models.TextChoices):
+        NONE = "NONE", "None"
+        CLEANED = "CLEANED", "Cleaned"
+        SCRATCHED = "SCRATCHED", "Scratched"
+        ENVIRONMENTAL_DAMAGE = "ENVIRONMENTAL_DAMAGE", "Environmental Damage"
+        WHIZZED = "WHIZZED", "Whizzed"
+        TOOLED = "TOOLED", "Tooled"
+        BENT = "BENT", "Bent"
+        HOLED = "HOLED", "Holed"
+        PLUGGED = "PLUGGED", "Plugged"
+        QUESTIONABLE_COLOR = "QUESTIONABLE_COLOR", "Questionable Color"
+        ALTERED_SURFACES = "ALTERED_SURFACES", "Altered Surfaces"
+        CORROSION = "CORROSION", "Corrosion"
+        DAMAGED = "DAMAGED", "Damaged"
+        GENUINE = "GENUINE", "Genuine (No Numeric Grade)"
+
+    class CacSticker(models.TextChoices):
+        NONE = "NONE", "None"
+        GREEN = "GREEN", "CAC Green Bean"
+        GOLD = "GOLD", "CAC Gold Bean"
+
+    class EyeAppealTier(models.TextChoices):
+        UNRATED = "UNRATED", "Unrated"
+        BELOW_AVG = "BELOW_AVG", "Below Average"
+        AVERAGE = "AVERAGE", "Average"
+        ABOVE_AVG = "ABOVE_AVG", "Above Average"
+        PREMIUM = "PREMIUM", "Premium / Monster"
+
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     workspace = models.ForeignKey(
         Workspace, on_delete=models.CASCADE, related_name="items"
@@ -345,6 +393,36 @@ class CollectionItem(models.Model):
     cert_verification_source = models.CharField(max_length=64, blank=True, default="")
     cert_verification_url = models.CharField(max_length=512, blank=True, default="")
     grade = models.CharField(max_length=32, blank=True, default="")
+    numeric_grade = models.DecimalField(max_digits=4, decimal_places=1, null=True, blank=True)
+    photograde_user_grade = models.CharField(max_length=32, blank=True, default="")
+    strike_designation = models.CharField(
+        max_length=12,
+        choices=StrikeDesignation.choices,
+        default=StrikeDesignation.NONE,
+    )
+    color_designation = models.CharField(
+        max_length=8,
+        choices=ColorDesignation.choices,
+        default=ColorDesignation.NONE,
+    )
+    is_details_grade = models.BooleanField(default=False)
+    details_reason = models.CharField(
+        max_length=24,
+        choices=DetailsReason.choices,
+        default=DetailsReason.NONE,
+    )
+    surface_problems = models.JSONField(default=list, blank=True)
+    cac_sticker = models.CharField(
+        max_length=8,
+        choices=CacSticker.choices,
+        default=CacSticker.NONE,
+    )
+    eye_appeal_tier = models.CharField(
+        max_length=12,
+        choices=EyeAppealTier.choices,
+        default=EyeAppealTier.UNRATED,
+    )
+    slab_generation = models.CharField(max_length=32, blank=True, default="")
     estimated_grade = models.CharField(max_length=32, blank=True, default="")
     estimated_grade_range = models.CharField(max_length=32, blank=True, default="")
     estimated_grade_rationale = models.TextField(blank=True, default="")
@@ -523,6 +601,13 @@ class CollectionItem(models.Model):
             models.Index(fields=["workspace", "physical_auth_status"], name="cat_item_ws_phys_auth_idx"),
             models.Index(fields=["workspace", "last_verified_at"], name="cat_item_ws_last_ver_idx"),
             models.Index(fields=["workspace", "magnetic_response"], name="cat_item_ws_mag_resp_idx"),
+            models.Index(fields=["workspace", "numeric_grade"], name="cat_item_ws_num_grade_idx"),
+            models.Index(fields=["workspace", "strike_designation"], name="cat_item_ws_strike_idx"),
+            models.Index(fields=["workspace", "color_designation"], name="cat_item_ws_color_idx"),
+            models.Index(fields=["workspace", "is_details_grade", "details_reason"], name="cat_item_ws_details_idx"),
+            models.Index(fields=["workspace", "cac_sticker"], name="cat_item_ws_cac_idx"),
+            models.Index(fields=["workspace", "grade"], name="cat_item_ws_grade_idx"),
+            models.Index(fields=["workspace", "estimated_grade"], name="cat_item_ws_est_grade_idx"),
         ]
         constraints = [
             models.UniqueConstraint(

@@ -35,6 +35,7 @@ import { ValuationBreakdownCard } from '../../components/ValuationBreakdownCard'
 import { DieMarkerOverlay } from '../../components/DieMarkerOverlay';
 import { PmdTriageWizard } from '../../components/PmdTriageWizard';
 import { VerificationLabCard } from '../../components/VerificationLabCard';
+import { EstimatedGradeCard } from '../../components/EstimatedGradeCard';
 import { ItemFormModal } from './ItemFormModal';
 import { buildSpecCards, formatVaultWeight } from '../../utils/itemSpecs';
 import {
@@ -914,6 +915,20 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
             />
           </View>
         ) : null}
+
+        <View style={{ marginBottom: 12 }}>
+          <EstimatedGradeCard
+            item={item}
+            isSaving={updateMutation.isPending}
+            onUpdateItem={
+              canEdit
+                ? async (patch) => {
+                    await updateMutation.mutateAsync(patch as Partial<CollectionItem>);
+                  }
+                : undefined
+            }
+          />
+        </View>
 
         <View style={{ marginBottom: 12 }}>
           <VerificationLabCard

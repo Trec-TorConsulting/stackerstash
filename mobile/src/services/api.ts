@@ -274,6 +274,16 @@ export interface CollectionItem {
   estimated_grade?: string | null;
   ai_confidence?: number | null;
   grade?: string | null;
+  numeric_grade?: number | string | null;
+  photograde_user_grade?: string | null;
+  strike_designation?: string | null;
+  color_designation?: string | null;
+  is_details_grade?: boolean | null;
+  details_reason?: string | null;
+  surface_problems?: string[] | null;
+  cac_sticker?: string | null;
+  eye_appeal_tier?: string | null;
+  slab_generation?: string | null;
   grading_service?: string | null;
   cert_number?: string | null;
   market_value?: string | null;

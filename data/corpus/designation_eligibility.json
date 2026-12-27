@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "strike": {
+    "FS": {
+      "label": "Full Steps (FS)",
+      "eligible_series_label": "Jefferson Nickels",
+      "series_patterns": ["jefferson", "war nickel", "wartime nickel", "monticello"],
+      "proof_only": false
+    },
+    "FB": {
+      "label": "Full Bands (FB)",
+      "eligible_series_label": "Mercury/Roosevelt Dimes",
+      "series_patterns": ["mercury", "winged liberty", "roosevelt", "roosie"],
+      "proof_only": false
+    },
+    "FSB": {
+      "label": "Full Split Bands (FSB)",
+      "eligible_series_label": "Mercury/Roosevelt Dimes",
+      "series_patterns": ["mercury", "winged liberty", "roosevelt", "roosie"],
+      "proof_only": false
+    },
+    "FBL": {
+      "label": "Full Bell Lines (FBL)",
+      "eligible_series_label": "Franklin Half Dollars",
+      "series_patterns": ["franklin"],
+      "proof_only": false
+    },
+    "FH": {
+      "label": "Full Head (FH)",
+      "eligible_series_label": "Standing Liberty Quarters",
+      "series_patterns": ["standing liberty", "slq"],
+      "proof_only": false
+    },
+    "DMPL": {
+      "label": "Deep Mirror Prooflike (DMPL)",
+      "eligible_series_label": "Morgan/Peace Dollars & eligible classic silver/gold",
+      "series_patterns": ["morgan", "peace", "silver eagle", "ase", "trade dollar", "saint-gaudens", "liberty head", "gold eagle", "seated liberty", "bust"],
+      "proof_only": false
+    },
+    "DPL": {
+      "label": "Deep Prooflike (DPL)",
+      "eligible_series_label": "Morgan/Peace Dollars & eligible classic silver/gold",
+      "series_patterns": ["morgan", "peace", "silver eagle", "ase", "trade dollar", "saint-gaudens", "liberty head", "gold eagle", "seated liberty", "bust"],
+      "proof_only": false
+    },
+    "PL": {
+      "label": "Prooflike (PL)",
+      "eligible_series_label": "Morgan/Peace Dollars & eligible classic silver/gold",
+      "series_patterns": ["morgan", "peace", "silver eagle", "ase", "trade dollar", "saint-gaudens", "liberty head", "gold eagle", "seated liberty", "bust"],
+      "proof_only": false
+    },
+    "CAM": {
+      "label": "Cameo (CAM)",
+      "eligible_series_label": "Proof strikes (PF/PR)",
+      "series_patterns": [],
+      "proof_only": true
+    },
+    "DCAM": {
+      "label": "Deep Cameo (DCAM)",
+      "eligible_series_label": "Proof strikes (PF/PR)",
+      "series_patterns": [],
+      "proof_only": true
+    },
+    "UCAM": {
+      "label": "Ultra Cameo (UCAM)",
+      "eligible_series_label": "Proof strikes (PF/PR)",
+      "series_patterns": [],
+      "proof_only": true
+    }
+  },
+  "color": {
+    "RD": {
+      "label": "Red (RD)",
+      "eligible_series_label": "Copper/bronze coinage (Half Cent, Large Cent, Flying Eagle, Indian Head, Lincoln Cent, Two Cent)",
+      "series_patterns": ["half cent", "large cent", "flying eagle", "indian head cent", "indian cent", "lincoln", "wheat cent", "memorial cent", "shield cent", "two cent", "2 cent", "bronze", "copper"]
+    },
+    "RB": {
+      "label": "Red-Brown (RB)",
+      "eligible_series_label": "Copper/bronze coinage (Half Cent, Large Cent, Flying Eagle, Indian Head, Lincoln Cent, Two Cent)",
+      "series_patterns": ["half cent", "large cent", "flying eagle", "indian head cent", "indian cent", "lincoln", "wheat cent", "memorial cent", "shield cent", "two cent", "2 cent", "bronze", "copper"]
+    },
+    "BN": {
+      "label": "Brown (BN)",
+      "eligible_series_label": "Copper/bronze coinage (Half Cent, Large Cent, Flying Eagle, Indian Head, Lincoln Cent, Two Cent)",
+      "series_patterns": ["half cent", "large cent", "flying eagle", "indian head cent", "indian cent", "lincoln", "wheat cent", "memorial cent", "shield cent", "two cent", "2 cent", "bronze", "copper"]
+    }
+  },
+  "surface_problems": [
+    { "code": "CLEANED", "label": "Cleaned" },
+    { "code": "SCRATCHED", "label": "Scratched" },
+    { "code": "ENVIRONMENTAL_DAMAGE", "label": "Environmental Damage" },
+    { "code": "WHIZZED", "label": "Whizzed" },
+    { "code": "TOOLED", "label": "Tooled" },
+    { "code": "BENT", "label": "Bent" },
+    { "code": "HOLED", "label": "Holed" },
+    { "code": "PLUGGED", "label": "Plugged" },
+    { "code": "QUESTIONABLE_COLOR", "label": "Questionable Color" },
+    { "code": "ALTERED_SURFACES", "label": "Altered Surfaces" },
+    { "code": "CORROSION", "label": "Corrosion" },
+    { "code": "DAMAGED", "label": "Damaged" },
+    { "code": "GENUINE", "label": "Genuine (No Numeric Grade)" }
+  ],
+  "cac_stickers": [
+    { "code": "NONE", "label": "None" },
+    { "code": "GREEN", "label": "CAC Green Bean" },
+    { "code": "GOLD", "label": "CAC Gold Bean" }
+  ],
+  "eye_appeal_tiers": [
+    { "code": "UNRATED", "label": "Unrated" },
+    { "code": "BELOW_AVG", "label": "Below Average" },
+    { "code": "AVERAGE", "label": "Average" },
+    { "code": "ABOVE_AVG", "label": "Above Average" },
+    { "code": "PREMIUM", "label": "Premium / Monster" }
+  ],
+  "slab_generations": [
+    { "code": "PCGS_RATTLER", "label": "PCGS Rattler (Gen 1.2)" },
+    { "code": "PCGS_DOILY", "label": "PCGS Doily (Gen 2.1)" },
+    { "code": "PCGS_OGH", "label": "PCGS Old Green Holder (Gen 3)" },
+    { "code": "PCGS_BLUE", "label": "PCGS Blue Label (Gen 4)" },
+    { "code": "PCGS_GOLD_SHIELD", "label": "PCGS Gold Shield / Secure" },
+    { "code": "NGC_FATTY", "label": "NGC Fatty (Gen 1–3)" },
+    { "code": "NGC_EDGEVIEW", "label": "NGC EdgeView / Modern" },
+    { "code": "ANACS_SOAPBOX", "label": "ANACS Soapbox" },
+    { "code": "PSA_OLD_FLIP", "label": "PSA Old Flip" },
+    { "code": "SAMPLE_SLAB", "label": "Sample Slab" }
+  ]
+}

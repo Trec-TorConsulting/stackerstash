@@ -753,11 +753,23 @@ def lookup_local_price(
         melt_usd = (fine_ozt * spots[metal]).quantize(_CENT, rounding=ROUND_HALF_UP)
 
     ver = get_local_pricing_cache_version()
+    is_details_item = bool(
+        getattr(item, "is_details_grade", False)
+        or (getattr(item, "surface_problems", None) or [])
+    )
+    eff_grade_bucket = keys["grade_bucket"]
+    eff_grading_tier = keys["grading_tier"]
+    details_suppressed = False
+    if is_details_item and eff_grade_bucket in {"MS60_62", "MS63_64", "MS65_66", "MS67_68", "MS69", "MS70", "MS69_70", "MS60+", "PR_PF", "AU", "AU50_58", "GRADE_9", "GRADE_9_5", "GRADE_10"}:
+        # Suppress straight-grade MS/PF price-guide premiums on Details/problem coins.
+        eff_grade_bucket = "ANY"
+        eff_grading_tier = "RAW"
+        details_suppressed = True
     spot_sig = "|".join(f"{k}:{spots[k]}" for k in sorted(spots))
     raw_sig = (
         f"v{ver}|{keys['primary_key']}|{','.join(keys['fallback_keys'])}|"
-        f"{keys['grading_tier']}|{keys['grade_bucket']}|{keys['finish_or_designation']}|"
-        f"{fine_ozt}|{melt_usd}|{spot_sig}"
+        f"{eff_grading_tier}|{eff_grade_bucket}|{keys['finish_or_designation']}|"
+        f"{int(is_details_item)}|{fine_ozt}|{melt_usd}|{spot_sig}"
     )
     cache_key = f"ref:price:v{ver}:{hashlib.sha256(raw_sig.encode()).hexdigest()[:24]}"
     try:
@@ -784,8 +796,8 @@ def lookup_local_price(
             continue
         entry, was_interp = _pick_best_entry(
             ckey,
-            keys["grading_tier"],
-            keys["grade_bucket"],
+            eff_grading_tier,
+            eff_grade_bucket,
             keys["finish_or_designation"],
             now,
         )
@@ -827,6 +839,7 @@ def lookup_local_price(
         "source_priority": matched_entry.source_priority,
         "is_live_synced": matched_entry.source_priority < 70,
         "interpolated": interpolated,
+        "details_suppressed": details_suppressed,
         "label": f"{matched_entry.source_name} ({matched_entry.canonical_key})",
     }
     try:

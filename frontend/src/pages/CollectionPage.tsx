@@ -105,6 +105,10 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
   const [hasAttribution, setHasAttribution] = useState("");
   const [physicalAuthStatus, setPhysicalAuthStatus] = useState("");
   const [magneticResponse, setMagneticResponse] = useState("");
+  const [strikeDesignation, setStrikeDesignation] = useState("");
+  const [colorDesignation, setColorDesignation] = useState("");
+  const [isDetailsGrade, setIsDetailsGrade] = useState("");
+  const [cacSticker, setCacSticker] = useState("");
   const [gradedFilter, setGradedFilter] = useState("");
   const [metalType, setMetalType] = useState("");
   const [status, setStatus] = useState("");
@@ -184,6 +188,10 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
         hasAttribution,
         physicalAuthStatus,
         magneticResponse,
+        strikeDesignation,
+        colorDesignation,
+        isDetailsGrade,
+        cacSticker,
         gradedFilter,
         metalType,
         status,
@@ -210,6 +218,10 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
         ...(hasAttribution ? { has_attribution: hasAttribution } : {}),
         ...(physicalAuthStatus ? { physical_auth_status: physicalAuthStatus } : {}),
         ...(magneticResponse ? { magnetic_response: magneticResponse } : {}),
+        ...(strikeDesignation ? { strike_designation: strikeDesignation } : {}),
+        ...(colorDesignation ? { color_designation: colorDesignation } : {}),
+        ...(isDetailsGrade ? { is_details_grade: isDetailsGrade } : {}),
+        ...(cacSticker ? { cac_sticker: cacSticker } : {}),
         graded: gradedFilter,
         metal_type: metalType,
         status,
@@ -518,6 +530,10 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
     hasAttribution,
     physicalAuthStatus,
     magneticResponse,
+    strikeDesignation,
+    colorDesignation,
+    isDetailsGrade,
+    cacSticker,
     gradedFilter,
     metalType,
     status,
@@ -540,6 +556,10 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
     setHasAttribution("");
     setPhysicalAuthStatus("");
     setMagneticResponse("");
+    setStrikeDesignation("");
+    setColorDesignation("");
+    setIsDetailsGrade("");
+    setCacSticker("");
     setGradedFilter("");
     setMetalType("");
     setStatus("");
@@ -853,6 +873,14 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
         onPhysicalAuthStatusChange={setPhysicalAuthStatus}
         magneticResponse={magneticResponse}
         onMagneticResponseChange={setMagneticResponse}
+        strikeDesignation={strikeDesignation}
+        onStrikeDesignationChange={setStrikeDesignation}
+        colorDesignation={colorDesignation}
+        onColorDesignationChange={setColorDesignation}
+        isDetailsGrade={isDetailsGrade}
+        onIsDetailsGradeChange={setIsDetailsGrade}
+        cacSticker={cacSticker}
+        onCacStickerChange={setCacSticker}
         activeFilterCount={activeFilterCount}
         onClearAll={clearAllFilters}
       />
