@@ -492,12 +492,14 @@ For Gemini, OpenAI, and Anthropic identification and AI appraisal calls, the sys
 #### Scenario: Normalized keys are unchanged
 - **WHEN** a cached-prefix request succeeds
 - **THEN** the app accepts the same JSON keys it accepts today, including the valuation range and identify candidate fields
+
 ### Requirement: Anthropic caches only the static system text
 Anthropic identification and appraisal requests SHALL set an explicit ephemeral cache breakpoint on the static system text only, using the default 5-minute TTL. The breakpoint SHALL NOT be placed on image blocks, and the request SHALL NOT ask for a 1-hour TTL.
 
 #### Scenario: Anthropic breakpoint stops before the photos
 - **WHEN** an Anthropic identification request includes photos
 - **THEN** the cache breakpoint is on the static system text and the image blocks come after it
+
 ### Requirement: OpenAI and Gemini use implicit prefixes only
 OpenAI requests for `gpt-4o` and `gpt-4o-mini` SHALL rely on implicit prefix caching and SHALL NOT send `prompt_cache_options`. Gemini 2.5 requests SHALL rely on implicit caching of a stable system instruction and SHALL NOT create explicit cached-content resources.
 
@@ -508,6 +510,7 @@ OpenAI requests for `gpt-4o` and `gpt-4o-mini` SHALL rely on implicit prefix cac
 #### Scenario: Gemini request does not create a cache resource
 - **WHEN** a Gemini 2.5 identification or appraisal runs
 - **THEN** the client does not call the cached-content create API
+
 ### Requirement: Groq and OpenRouter cache flags stay provider-specific
 Groq requests SHALL NOT send `cache_control`. OpenRouter requests SHALL send `cache_control` only when the selected model is an Anthropic model.
 
@@ -518,6 +521,7 @@ Groq requests SHALL NOT send `cache_control`. OpenRouter requests SHALL send `ca
 #### Scenario: OpenRouter Llama request has no Anthropic breakpoint
 - **WHEN** the selected OpenRouter model is not an Anthropic model
 - **THEN** the request does not include `cache_control`
+
 ### Requirement: Cache setup never fails the collector request
 If a provider rejects the cache breakpoint with HTTP 400, the system SHALL retry that request once without the breakpoint. The system SHALL NOT pad a prompt to reach a provider token floor. Cache usage counters SHALL be logged without the API key and SHALL NOT be shown to collectors.
 
@@ -656,3 +660,17 @@ The Vision/OCR identify pipeline SHALL enrich matched and AI-identified candidat
 - **WHEN** an item is identified via `LOCAL_CATALOG` or enriched via `_enrich_candidate_from_catalog`
 - **THEN** the returned candidate includes `spot_checks` derived from the compiled static knowledge base without calling external APIs
 
+### Requirement: Deterministic confidence gate, structured telemetry, and BYOK escalation guardrail
+Local and server identification pipelines SHALL short-circuit before Vision AI / BYOK ONLY when `local_confidence >= 0.88` AND category identity fields are resolved, SHALL return `{ gate_decision, local_confidence, escalation_reasons[] }`, SHALL gate `OCR_TEXT` returns on `ai_confidence >= 0.70`, SHALL offer a one-tap `"Escalate to Vision AI anyway"` override, and SHALL support an optional BYOK pre-escalation guardrail via `allow_ai_escalation`.
+
+#### Scenario: Low-confidence static match escalates instead of blocking Vision AI
+- **WHEN** `match_static_reference()` returns a partial keyword match with `confidence = 0.62` or missing `year`
+- **THEN** the gate does NOT short-circuit as `LOCAL_PASS`; it returns `escalation_reasons` including `"LOW_CONFIDENCE"` / `"MISSING_YEAR"` and escalates (or returns `DEFERRED_OFFLINE` when `allow_ai_escalation = false`)
+
+#### Scenario: User forces Vision AI override on a local pass
+- **WHEN** a user taps `"Escalate to Vision AI anyway"` after a `LOCAL_PASS`
+- **THEN** the client resubmits with `force_vision_ai = true`, recording `escalation_reasons = ["USER_FORCED_AI"]` and running Vision AI
+
+#### Scenario: BYOK confirmation guardrail prevents unexpected paid calls
+- **WHEN** a workspace enables `"Ask before paid BYOK Vision escalation"` and local matching falls below `0.88`
+- **THEN** the request pauses with `gate_decision = DEFERRED_OFFLINE` and `escalation_reasons`, prompting the user before invoking a paid BYOK Vision model
