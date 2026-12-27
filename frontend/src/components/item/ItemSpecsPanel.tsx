@@ -92,6 +92,7 @@ export function ItemSpecsPanel({
             key={`grade-${item.id}`}
             item={item}
             isSaving={isSaving}
+            onUpdateItem={canEdit ? onUpdateItem : undefined}
             onSaveGrade={
               canEdit
                 ? async (estimated_grade) => {
@@ -112,6 +113,7 @@ export function ItemSpecsPanel({
                 key={`grade-specs-${item.id}`}
                 item={item}
                 isSaving={isSaving}
+                onUpdateItem={canEdit ? onUpdateItem : undefined}
                 onSaveGrade={
                   canEdit
                     ? async (estimated_grade) => {

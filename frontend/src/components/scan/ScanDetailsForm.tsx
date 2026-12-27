@@ -10,6 +10,7 @@ import {
 import { CATEGORY_LABELS, GRADING_SERVICE_OPTIONS, METAL_LABELS } from "../../lib/format";
 import { DieMarkerOverlay } from "../numismatics/DieMarkerOverlay";
 import { PmdTriageWizard } from "../numismatics/PmdTriageWizard";
+import { GradingModifiersPanel } from "../valuation/GradingModifiersPanel";
 
 export type ScanItemFormState = {
   category: string;
@@ -29,6 +30,15 @@ export type ScanItemFormState = {
   grade: string;
   slab_designation: string;
   estimated_grade: string;
+  photograde_user_grade?: string;
+  strike_designation?: string;
+  color_designation?: string;
+  is_details_grade?: boolean;
+  details_reason?: string;
+  surface_problems?: string[];
+  cac_sticker?: string;
+  eye_appeal_tier?: string;
+  slab_generation?: string;
   ai_confidence: number | null;
   serial_number: string;
   container_id: string;
@@ -652,6 +662,26 @@ export function ScanDetailsForm({
             />
           </div>
         </div>
+
+        {form.category !== "CARD" && form.category !== "PAPER" && (
+          <GradingModifiersPanel
+            series={form.series}
+            title={form.title}
+            grade={form.grade || form.photograde_user_grade || form.estimated_grade}
+            isSlabbed={form.grading_service !== "NONE"}
+            value={{
+              strike_designation: form.strike_designation,
+              color_designation: form.color_designation,
+              cac_sticker: form.cac_sticker,
+              eye_appeal_tier: form.eye_appeal_tier,
+              slab_generation: form.slab_generation,
+              is_details_grade: form.is_details_grade,
+              details_reason: form.details_reason,
+              surface_problems: form.surface_problems,
+            }}
+            onChange={(patch) => setForm({ ...form, ...patch })}
+          />
+        )}
       </div>
 
       {/* 5. Progressive Disclosure: More Details & Reference Specs */}

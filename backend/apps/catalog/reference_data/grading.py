@@ -1,6 +1,10 @@
 from __future__ import annotations
 
+import json
 import re
+from decimal import Decimal
+from functools import lru_cache
+from pathlib import Path
 from typing import Any
 
 # ---------------------------------------------------------------------------
@@ -310,3 +314,300 @@ from .value_drivers import (  # noqa: E402, F401
     detect_third_tier_slab_brand,
     detect_value_drivers,
 )
+
+# ---------------------------------------------------------------------------
+# Photograde Manifest, Numeric Grade Parser & Series-Eligibility Guardrails
+# ---------------------------------------------------------------------------
+_REF_DATA_DIR = Path(__file__).resolve().parent
+
+
+@lru_cache(maxsize=1)
+def load_photograde_plates() -> dict[str, Any]:
+    path = _REF_DATA_DIR / "photograde_plates.json"
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+@lru_cache(maxsize=1)
+def load_designation_eligibility() -> dict[str, Any]:
+    path = _REF_DATA_DIR / "designation_eligibility.json"
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+DESIGNATION_ELIGIBILITY: dict[str, Any] = load_designation_eligibility()
+
+_ADJECTIVAL_GRADE_MAP: tuple[tuple[re.Pattern[str], Decimal], ...] = (
+    (re.compile(r"\b(?:GEM\s+BU|GEM\s+UNC|GEM\s+MINT)\b", re.I), Decimal("65.0")),
+    (re.compile(r"\b(?:CHOICE\s+BU|CHOICE\s+UNC)\b", re.I), Decimal("63.0")),
+    (re.compile(r"\b(?:BU|UNCIRCULATED|UNC|BRILLIANT\s+UNC)\b", re.I), Decimal("60.0")),
+    (re.compile(r"\b(?:CHOICE\s+AU|CH\.?\s*AU)\b", re.I), Decimal("55.0")),
+    (re.compile(r"\b(?:ABOUT\s+UNC|AU)\b", re.I), Decimal("50.0")),
+    (re.compile(r"\b(?:CHOICE\s+[EX]F|CH\.?\s*[EX]F)\b", re.I), Decimal("45.0")),
+    (re.compile(r"\b(?:EXTREMELY\s+FINE|XF|EF)\b", re.I), Decimal("40.0")),
+    (re.compile(r"\b(?:CHOICE\s+VF|CH\.?\s*VF)\b", re.I), Decimal("30.0")),
+    (re.compile(r"\b(?:VERY\s+FINE|VF)\b", re.I), Decimal("20.0")),
+    (re.compile(r"\b(?:FINE|F)\b", re.I), Decimal("12.0")),
+    (re.compile(r"\b(?:VERY\s+GOOD|VG)\b", re.I), Decimal("8.0")),
+    (re.compile(r"\b(?:ABOUT\s+GOOD|AG)\b", re.I), Decimal("3.0")),
+    (re.compile(r"\b(?:GOOD|G)\b", re.I), Decimal("4.0")),
+    (re.compile(r"\b(?:FAIR|FR)\b", re.I), Decimal("2.0")),
+    (re.compile(r"\b(?:POOR|PO)\b", re.I), Decimal("1.0")),
+)
+
+_CARD_ALPHA_GRADE_MAP: dict[str, Decimal] = {
+    "GEM MT": Decimal("10.0"),
+    "GEM MINT": Decimal("10.0"),
+    "PRISTINE": Decimal("10.0"),
+    "MINT": Decimal("9.0"),
+    "NM-MT": Decimal("8.0"),
+    "NM": Decimal("7.0"),
+    "LP": Decimal("5.0"),
+    "MP": Decimal("3.0"),
+    "HP": Decimal("2.0"),
+    "DMG": Decimal("1.0"),
+}
+
+_NUMERIC_PREFIX_RE = re.compile(
+    r"\b(?:MS|PF|PR|SP|AU|EF|XF|VF|F|VG|G|AG|FR|PO|PMG|GEM\s*MT|NM-MT|NM|EX-MT|EX|MINT|PSA|BGS|CGC|SGC|TAG)[-\s]*(\d{1,2}(?:\.\d)?)\+?\b",
+    re.I,
+)
+_BARE_NUMERIC_RE = re.compile(r"^\s*(\d{1,2}(?:\.\d)?)\+?\s*\*?\s*$")
+
+_DETAILS_ENUM_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
+    (re.compile(r"\b(?:IMPROPERLY\s+)?CLEANED\b", re.I), "CLEANED"),
+    (re.compile(r"\bQUESTIONABLE\s+COLOR\b", re.I), "QUESTIONABLE_COLOR"),
+    (re.compile(r"\bENVIRONMENTAL\s+DAMAGE\b", re.I), "ENVIRONMENTAL_DAMAGE"),
+    (re.compile(r"\bCORROSION\b", re.I), "CORROSION"),
+    (re.compile(r"\bSCRATCH(?:ED|ES)?\b", re.I), "SCRATCHED"),
+    (re.compile(r"\bALTERED\s+SURFACES?\b", re.I), "ALTERED_SURFACES"),
+    (re.compile(r"\bWHIZZED\b", re.I), "WHIZZED"),
+    (re.compile(r"\bTOOLED\b", re.I), "TOOLED"),
+    (re.compile(r"\bBENT\b", re.I), "BENT"),
+    (re.compile(r"\bHOLED\b", re.I), "HOLED"),
+    (re.compile(r"\bPLUGGED\b", re.I), "PLUGGED"),
+    (re.compile(r"\bDAMAGE[D]?\b", re.I), "DAMAGED"),
+    (re.compile(r"\bGENUINE\b", re.I), "GENUINE"),
+)
+
+_STRIKE_TOKEN_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
+    (re.compile(r"\bDMPL\b", re.I), "DMPL"),
+    (re.compile(r"\bDPL\b", re.I), "DPL"),
+    (re.compile(r"\bPL\b", re.I), "PL"),
+    (re.compile(r"\bDCAM\b", re.I), "DCAM"),
+    (re.compile(r"\bUCAM\b|\bULTRA\s+CAMEO\b|\bUC\b", re.I), "UCAM"),
+    (re.compile(r"\bCAM\b|\bCAMEO\b", re.I), "CAM"),
+    (re.compile(r"\bFSB\b|\bFULL\s+SPLIT\s+BANDS?\b", re.I), "FSB"),
+    (re.compile(r"\bFBL\b|\bFULL\s+BELL\s+LINES?\b", re.I), "FBL"),
+    (re.compile(r"\bFB\b|\bFULL\s+BANDS?\b", re.I), "FB"),
+    (re.compile(r"\bFS\b|\bFULL\s+STEPS?\b", re.I), "FS"),
+    (re.compile(r"\bFH\b|\bFULL\s+HEAD\b", re.I), "FH"),
+)
+
+_COLOR_TOKEN_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
+    (re.compile(r"\bRB\b|\bRED[-\s]BROWN\b", re.I), "RB"),
+    (re.compile(r"\bRD\b|\bRED\b", re.I), "RD"),
+    (re.compile(r"\bBN\b|\bBROWN\b", re.I), "BN"),
+)
+
+_SLAB_KEY_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
+    (re.compile(r"\b(?:RATTLER|GEN\s*1(?:\.2)?)\b", re.I), "PCGS_RATTLER"),
+    (re.compile(r"\b(?:DOILY|GEN\s*2(?:\.1)?)\b", re.I), "PCGS_DOILY"),
+    (re.compile(r"\b(?:OGH|OLD\s+GREEN\s+HOLDER|GEN\s*3)\b", re.I), "PCGS_OGH"),
+    (re.compile(r"\b(?:PCGS\s+BLUE\s+LABEL|GEN\s*4(?:\.\d)?)\b", re.I), "PCGS_BLUE"),
+    (re.compile(r"\b(?:GOLD\s+SHIELD|PCGS\s+SECURE|NFC\s+SHIELD|GEN\s*[56])\b", re.I), "PCGS_GOLD_SHIELD"),
+    (re.compile(r"\b(?:FATTY|OLD\s+FATTY|NGC\s+NO\s+LINE)\b", re.I), "NGC_FATTY"),
+    (re.compile(r"\b(?:EDGEVIEW|NGC\s+SCRATCH\s+RESISTANT|NGC\s+GEN\s*[4-6])\b", re.I), "NGC_EDGEVIEW"),
+    (re.compile(r"\b(?:ANACS\s+SOAPBOX|SOAPBOX|SMALL\s+WHITE\s+HOLDER)\b", re.I), "ANACS_SOAPBOX"),
+    (re.compile(r"\b(?:PSA\s+OLD\s+FLIP|PSA\s+RED\s+BORDER|PSA\s+GEN\s*1)\b", re.I), "PSA_OLD_FLIP"),
+    (re.compile(r"\bSAMPLE\s+SLAB\b", re.I), "SAMPLE_SLAB"),
+)
+
+
+def parse_numeric_grade(grade_text: str, category: str = "COIN") -> Decimal | None:
+    """Parse a grade string into a sortable numeric Decimal (Sheldon/PMG 1-70, TCG 1-10)."""
+    text = (grade_text or "").strip()
+    if not text:
+        return None
+    if _DETAILS_FLAG_RE.search(text):
+        return None
+    max_val = Decimal("10.0") if (category or "").upper() == "CARD" else Decimal("70.0")
+    match = _NUMERIC_PREFIX_RE.search(text) or _BARE_NUMERIC_RE.match(text)
+    if match:
+        val = Decimal(match.group(1))
+        if Decimal("1.0") <= val <= max_val:
+            return val.quantize(Decimal("0.1"))
+        return None
+    if (category or "").upper() == "CARD":
+        key = re.sub(r"\s+", " ", text.upper())
+        if key in _CARD_ALPHA_GRADE_MAP:
+            return _CARD_ALPHA_GRADE_MAP[key]
+        return None
+    for pat, val in _ADJECTIVAL_GRADE_MAP:
+        if pat.search(text):
+            return val
+    return None
+
+
+def normalize_slab_generation_key(text: str) -> str:
+    """Return normalized slab generation key (e.g. PCGS_OGH) or empty string."""
+    if not text:
+        return ""
+    for pat, key in _SLAB_KEY_PATTERNS:
+        if pat.search(text):
+            return key
+    return ""
+
+
+def extract_grade_modifiers(
+    grade_text: str,
+    slab_designation: str = "",
+    *,
+    category: str = "COIN",
+) -> dict[str, Any]:
+    """Deterministically extract structured grading modifiers from free text."""
+    combined = f"{grade_text or ''} {slab_designation or ''}".strip()
+    if not combined:
+        return {
+            "numeric_grade": None,
+            "is_details_grade": False,
+            "details_reason": "NONE",
+            "surface_problems": [],
+            "strike_designation": "NONE",
+            "color_designation": "NONE",
+            "cac_sticker": "NONE",
+            "slab_generation": "",
+        }
+    problems: list[str] = []
+    for pat, code in _DETAILS_ENUM_PATTERNS:
+        if pat.search(combined) and code not in problems:
+            problems.append(code)
+    is_details = bool(_DETAILS_FLAG_RE.search(combined) or problems)
+    details_reason = problems[0] if problems else ("GENUINE" if is_details else "NONE")
+
+    strike = "NONE"
+    for pat, code in _STRIKE_TOKEN_PATTERNS:
+        if pat.search(combined):
+            strike = code
+            break
+
+    color = "NONE"
+    for pat, code in _COLOR_TOKEN_PATTERNS:
+        if pat.search(combined):
+            color = code
+            break
+
+    cac = "NONE"
+    if re.search(r"\bCAC\s+GOLD\b|\bGOLD\s+BEAN\b", combined, re.I):
+        cac = "GOLD"
+    elif re.search(r"\bCAC(?:\s+GREEN)?\b|\bGREEN\s+BEAN\b", combined, re.I):
+        cac = "GREEN"
+
+    return {
+        "numeric_grade": None if is_details else parse_numeric_grade(grade_text, category=category),
+        "is_details_grade": is_details,
+        "details_reason": details_reason,
+        "surface_problems": problems,
+        "strike_designation": strike,
+        "color_designation": color,
+        "cac_sticker": cac,
+        "slab_generation": normalize_slab_generation_key(combined),
+    }
+
+
+def _is_proof_grade(grade_text: str) -> bool:
+    return bool(re.search(r"\b(?:PF|PR|PROOF)[-\s]*\d*\b", grade_text or "", re.I))
+
+
+def get_eligible_designations_for_series(
+    series: str = "",
+    *,
+    category: str = "COIN",
+    grade: str = "",
+    title: str = "",
+) -> dict[str, list[str]]:
+    """Return allowed strike and color designations for the given series/grade."""
+    haystack = f"{series or ''} {title or ''}".strip().lower()
+    is_proof = _is_proof_grade(grade) or "proof" in haystack
+    has_series_hint = bool(haystack)
+
+    strike_cfg = DESIGNATION_ELIGIBILITY.get("strike") or {}
+    color_cfg = DESIGNATION_ELIGIBILITY.get("color") or {}
+
+    allowed_strike = ["NONE"]
+    for code, rule in strike_cfg.items():
+        if rule.get("proof_only"):
+            if is_proof or not grade:
+                allowed_strike.append(code)
+            continue
+        patterns = rule.get("series_patterns") or []
+        if not has_series_hint or any(p in haystack for p in patterns):
+            allowed_strike.append(code)
+
+    allowed_color = ["NONE"]
+    for code, rule in color_cfg.items():
+        patterns = rule.get("series_patterns") or []
+        if not has_series_hint or any(p in haystack for p in patterns):
+            allowed_color.append(code)
+
+    return {
+        "strike_designations": allowed_strike,
+        "color_designations": allowed_color,
+    }
+
+
+def validate_designation_for_series(
+    series: str = "",
+    strike_designation: str = "NONE",
+    color_designation: str = "NONE",
+    *,
+    grade: str = "",
+    category: str = "COIN",
+    title: str = "",
+) -> None:
+    """Raise ValueError with eligible series hint if a designation is incompatible."""
+    haystack = f"{series or ''} {title or ''}".strip().lower()
+    if not haystack:
+        return
+
+    strike_code = (strike_designation or "NONE").strip().upper()
+    if strike_code and strike_code != "NONE":
+        rule = (DESIGNATION_ELIGIBILITY.get("strike") or {}).get(strike_code)
+        if rule:
+            if rule.get("proof_only"):
+                if grade and not _is_proof_grade(grade) and "proof" not in haystack:
+                    raise ValueError(
+                        f"strike_designation '{strike_code}' is only valid for {rule['eligible_series_label']}."
+                    )
+            else:
+                patterns = rule.get("series_patterns") or []
+                if patterns and not any(p in haystack for p in patterns):
+                    raise ValueError(
+                        f"strike_designation '{strike_code}' is not valid for '{series or title}'. "
+                        f"Eligible series: {rule['eligible_series_label']}."
+                    )
+
+    color_code = (color_designation or "NONE").strip().upper()
+    if color_code and color_code != "NONE":
+        rule = (DESIGNATION_ELIGIBILITY.get("color") or {}).get(color_code)
+        if rule:
+            patterns = rule.get("series_patterns") or []
+            if patterns and not any(p in haystack for p in patterns):
+                raise ValueError(
+                    f"color_designation '{color_code}' is not valid for '{series or title}'. "
+                    f"Eligible series: {rule['eligible_series_label']}."
+                )
+
+
+def filter_photograde_plates(series: str = "") -> dict[str, Any]:
+    """Return Photograde manifest optionally filtered to a matching series."""
+    manifest = load_photograde_plates()
+    query = (series or "").strip().lower()
+    if not query:
+        return manifest
+    matched = [
+        s
+        for s in manifest.get("series") or []
+        if query == s["series_id"].lower()
+        or query in s["name"].lower()
+        or any(alias in query or query in alias for alias in (s.get("aliases") or []))
+    ]
+    return {**manifest, "series": matched}

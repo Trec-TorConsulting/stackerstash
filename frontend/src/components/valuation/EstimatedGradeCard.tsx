@@ -1,23 +1,41 @@
 import { useState } from "react";
-import { Award, Edit3, Save, X, ShieldAlert, TrendingUp, MinusCircle } from "lucide-react";
+import { Award, Edit3, Layers, Save, X, ShieldAlert, TrendingUp, MinusCircle } from "lucide-react";
 import type { CollectionItem } from "../../lib/api";
 import { formatUsd } from "../../lib/format";
+import { GradingModifiersPanel } from "./GradingModifiersPanel";
+import { PhotogradeComparisonModal } from "./PhotogradeComparisonModal";
 
 interface EstimatedGradeCardProps {
   item: CollectionItem;
   onSaveGrade?: (grade: string) => Promise<void>;
+  onUpdateItem?: (patch: Record<string, unknown>) => Promise<unknown>;
   isSaving?: boolean;
 }
 
 const RAW_GRADEABLE_CATEGORIES = new Set(["COIN", "PAPER", "FLIPPER", "ROUND", "CARD"]);
 
-export function EstimatedGradeCard({ item, onSaveGrade, isSaving }: EstimatedGradeCardProps) {
+export function EstimatedGradeCard({
+  item,
+  onSaveGrade,
+  onUpdateItem,
+  isSaving,
+}: EstimatedGradeCardProps) {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(item.estimated_grade || "");
+  const [photogradeOpen, setPhotogradeOpen] = useState(false);
 
-  if (item.grading_service !== "NONE" || !RAW_GRADEABLE_CATEGORIES.has(item.category)) {
+  const isSlabbed = item.grading_service !== "NONE";
+  const isGradeable = RAW_GRADEABLE_CATEGORIES.has(item.category) || item.category === "SLAB";
+  if (!isGradeable) {
     return null;
   }
+
+  const obversePhoto =
+    item.photos?.find((p) => /obverse|front/i.test(p.label || ""))?.url ||
+    item.primary_photo_url ||
+    null;
+  const reversePhoto =
+    item.photos?.find((p) => /reverse|back/i.test(p.label || ""))?.url || null;
 
   const upside =
     item.grading_upside_usd !== undefined && item.grading_upside_usd !== null
@@ -38,15 +56,28 @@ export function EstimatedGradeCard({ item, onSaveGrade, isSaving }: EstimatedGra
         <div className="flex items-center gap-2">
           <Award className="h-4 w-4 text-indigo-400" />
           <h2 className="text-sm font-semibold text-slate-100 tracking-wide uppercase">
-            Estimated Grade &amp; Grading ROI
+            {isSlabbed ? "Grade & Surface Modifiers" : "Estimated Grade & Grading ROI"}
           </h2>
         </div>
         <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
-            <ShieldAlert className="h-3 w-3" />
-            {isUserLocked ? "User Estimate (Uncertified)" : "AI Estimate (Uncertified)"}
-          </span>
-          {onSaveGrade &&
+          {!isSlabbed && item.category !== "CARD" && item.category !== "PAPER" && (
+            <button
+              type="button"
+              onClick={() => setPhotogradeOpen(true)}
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25 transition"
+            >
+              <Layers className="h-3 w-3" />
+              Compare Photograde
+            </button>
+          )}
+          {!isSlabbed && (
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+              <ShieldAlert className="h-3 w-3" />
+              {isUserLocked ? "User Estimate (Uncertified)" : "AI Estimate (Uncertified)"}
+            </span>
+          )}
+          {!isSlabbed &&
+            onSaveGrade &&
             (!editing ? (
               <button
                 type="button"
@@ -70,7 +101,7 @@ export function EstimatedGradeCard({ item, onSaveGrade, isSaving }: EstimatedGra
         </div>
       </div>
 
-      {editing ? (
+      {!isSlabbed && editing ? (
         <form onSubmit={handleSave} className="flex items-center gap-2">
           <input
             type="text"
@@ -91,12 +122,28 @@ export function EstimatedGradeCard({ item, onSaveGrade, isSaving }: EstimatedGra
       ) : (
         <div className="flex flex-wrap items-baseline gap-4">
           <div className="px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800">
-            <div className="text-[11px] text-slate-500 uppercase">Estimated Grade</div>
+            <div className="text-[11px] text-slate-500 uppercase">
+              {isSlabbed ? "Certified Grade" : "Estimated Grade"}
+            </div>
             <div className="text-xl font-mono font-bold text-amber-300">
-              {item.estimated_grade || "Not Yet Estimated"}
+              {isSlabbed ? item.grade || "—" : item.estimated_grade || "Not Yet Estimated"}
             </div>
           </div>
-          {item.estimated_grade_range && (
+          {item.photograde_user_grade && (
+            <div className="px-3 py-1.5 rounded-xl bg-slate-950 border border-amber-500/30">
+              <div className="text-[11px] text-slate-500 uppercase">Photograde</div>
+              <div className="text-sm font-mono font-semibold text-amber-200">
+                {item.photograde_user_grade}
+              </div>
+            </div>
+          )}
+          {item.numeric_grade !== undefined && item.numeric_grade !== null && (
+            <div>
+              <div className="text-[11px] text-slate-500 uppercase">Numeric Rank</div>
+              <div className="text-sm font-mono text-slate-200">{item.numeric_grade}</div>
+            </div>
+          )}
+          {!isSlabbed && item.estimated_grade_range && (
             <div>
               <div className="text-[11px] text-slate-500 uppercase">Likely Range</div>
               <div className="text-sm font-mono text-slate-200">{item.estimated_grade_range}</div>
@@ -105,13 +152,13 @@ export function EstimatedGradeCard({ item, onSaveGrade, isSaving }: EstimatedGra
         </div>
       )}
 
-      {item.estimated_grade_rationale && (
+      {!isSlabbed && item.estimated_grade_rationale && (
         <p className="text-xs text-slate-300 leading-relaxed">
           {item.estimated_grade_rationale}
         </p>
       )}
 
-      {upside !== null && (
+      {!isSlabbed && upside !== null && (
         <div
           className={`rounded-xl px-3.5 py-2.5 text-xs border flex items-start gap-2 ${
             upside > 0
@@ -140,6 +187,29 @@ export function EstimatedGradeCard({ item, onSaveGrade, isSaving }: EstimatedGra
         </div>
       )}
 
+      {item.category !== "CARD" && item.category !== "PAPER" && (
+        <GradingModifiersPanel
+          series={item.series}
+          title={item.title}
+          grade={item.grade || item.photograde_user_grade || item.estimated_grade}
+          isSlabbed={isSlabbed}
+          disabled={!onUpdateItem || isSaving}
+          value={{
+            strike_designation: item.strike_designation,
+            color_designation: item.color_designation,
+            cac_sticker: item.cac_sticker,
+            eye_appeal_tier: item.eye_appeal_tier,
+            slab_generation: item.slab_generation,
+            is_details_grade: item.is_details_grade,
+            details_reason: item.details_reason,
+            surface_problems: item.surface_problems,
+          }}
+          onChange={(patch) => {
+            if (onUpdateItem) void onUpdateItem(patch);
+          }}
+        />
+      )}
+
       {item.category === "CARD" && (
         <div className="rounded-xl p-3 bg-slate-950 border border-slate-800 text-xs text-slate-300 space-y-1">
           <div className="font-semibold text-slate-200">Official Card Centering Rubrics:</div>
@@ -152,6 +222,24 @@ export function EstimatedGradeCard({ item, onSaveGrade, isSaving }: EstimatedGra
           </div>
         </div>
       )}
+
+      <PhotogradeComparisonModal
+        open={photogradeOpen}
+        onClose={() => setPhotogradeOpen(false)}
+        title={item.title}
+        series={item.series}
+        obversePhotoUrl={obversePhoto}
+        reversePhotoUrl={reversePhoto}
+        initialGrade={item.photograde_user_grade || item.estimated_grade || item.grade}
+        isSaving={isSaving}
+        onSavePhotograde={
+          onUpdateItem
+            ? async (gradeCode) => {
+                await onUpdateItem({ photograde_user_grade: gradeCode });
+              }
+            : undefined
+        }
+      />
     </div>
   );
 }

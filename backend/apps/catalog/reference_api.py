@@ -12,7 +12,12 @@ from apps.accounts.auth import WorkspaceAuth, enforce_rate_limit
 from apps.catalog.models import ReferenceSyncLog, StaticMarketBaseline
 from apps.catalog.reference_catalog import match_static_reference
 from apps.catalog.reference_data.banknote_guru import analyze_us_serial
-from apps.catalog.reference_data.grading import lookup_glossary_term
+from apps.catalog.reference_data.grading import (
+    DESIGNATION_ELIGIBILITY,
+    filter_photograde_plates,
+    get_eligible_designations_for_series,
+    lookup_glossary_term,
+)
 from apps.catalog.reference_data.storage_fit import recommend_storage_fit
 from apps.catalog.reference_sync import get_reference_coverage_status
 from apps.valuation.services import compute_grading_roi_usd
@@ -105,6 +110,38 @@ def reference_grading_roi(
         "tier": tier.upper(),
         "grading_upside_usd": str(upside),
     }
+
+
+@reference_router.get("/grading/designations")
+def reference_grading_designations(
+    request: Any,
+    series: str = Query("", max_length=120),
+    grade: str = Query("", max_length=32),
+    category: str = Query("COIN", max_length=24),
+    title: str = Query("", max_length=200),
+) -> dict[str, Any]:
+    """Return canonical designation eligibility matrix and optional series-filtered list."""
+    _rl(request, "reference_grading_designations")
+    eligible = get_eligible_designations_for_series(
+        series=series,
+        category=category,
+        grade=grade,
+        title=title,
+    )
+    return {
+        "eligibility": DESIGNATION_ELIGIBILITY,
+        "eligible_for_item": eligible,
+    }
+
+
+@reference_router.get("/grading/photograde")
+def reference_grading_photograde(
+    request: Any,
+    series: str = Query("", max_length=120),
+) -> dict[str, Any]:
+    """Return clean-room Photograde wear-progression manifest and optional CC0 slots."""
+    _rl(request, "reference_grading_photograde")
+    return filter_photograde_plates(series=series)
 
 
 @reference_router.get("/glossary")

@@ -1,0 +1,310 @@
+{
+  "schema_version": 1,
+  "license": "CC0-1.0 (clean-room original vector specs & ANA-aligned wear checklists)",
+  "milestones": [
+    { "code": "AG-3", "numeric": 3, "label": "About Good", "wear_level": 0.92 },
+    { "code": "G-4", "numeric": 4, "label": "Good", "wear_level": 0.80 },
+    { "code": "VG-8", "numeric": 8, "label": "Very Good", "wear_level": 0.68 },
+    { "code": "F-12", "numeric": 12, "label": "Fine", "wear_level": 0.54 },
+    { "code": "VF-20", "numeric": 20, "label": "Very Fine", "wear_level": 0.38 },
+    { "code": "XF-40", "numeric": 40, "label": "Extremely Fine", "wear_level": 0.22 },
+    { "code": "AU-50", "numeric": 50, "label": "About Uncirculated", "wear_level": 0.10 },
+    { "code": "MS-63", "numeric": 63, "label": "Choice Mint State", "wear_level": 0.00 }
+  ],
+  "series": [
+    {
+      "series_id": "lincoln_cent",
+      "name": "Lincoln Cent",
+      "aliases": ["lincoln cent", "wheat cent", "lincoln wheat", "lincoln memorial", "shield cent", "1 cent", "penny"],
+      "metal_tone": "#b8734b",
+      "obverse_high_points": [
+        { "id": "cheek_jaw", "label": "Cheek & Jawbone", "cx": 48, "cy": 46, "r": 12 },
+        { "id": "hair_ear", "label": "Hair Above Ear", "cx": 52, "cy": 33, "r": 10 },
+        { "id": "coat_lapel", "label": "Coat Lapel & Shoulder", "cx": 46, "cy": 68, "r": 14 }
+      ],
+      "reverse_high_points": [
+        { "id": "wheat_stalks", "label": "Wheat Stalks / Lines", "cx": 24, "cy": 50, "r": 14 },
+        { "id": "wheat_right", "label": "Right Wheat Lines", "cx": 76, "cy": 50, "r": 14 },
+        { "id": "memorial_columns", "label": "Memorial Columns / Steps", "cx": 50, "cy": 52, "r": 16 }
+      ],
+      "milestones": {
+        "AG-3": { "obverse_note": "Outline of Lincoln visible; parts of legends and date blend into the rim.", "reverse_note": "Wheat stalks nearly flat; lettering partially worn into rim.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "G-4": { "obverse_note": "Full rims and readable date; bust silhouette flat with no inner hair lines.", "reverse_note": "Outer wheat contours clear; individual grain lines completely smooth.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "VG-8": { "obverse_note": "Jawline begins separating from neck; slight ear contour emerges.", "reverse_note": "About half of upper wheat lines visible, tips still worn flat.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "F-12": { "obverse_note": "Cheekbone and jaw show clear modeling; major hair waves visible.", "reverse_note": "All wheat lines visible though soft near center and tips.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "VF-20": { "obverse_note": "Moderate flattening on cheek and hair above ear; bow tie clear.", "reverse_note": "Wheat lines sharp over most of stalk; light wear at center nodes.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "XF-40": { "obverse_note": "Light wear only on highest hair curls, cheek, and jaw high point.", "reverse_note": "Nearly full wheat lines with slight flatness on upper tips.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "AU-50": { "obverse_note": "Trace friction on cheekbone, jaw, and shoulder; ample mint luster remains.", "reverse_note": "Full wheat detail with minor rub on uppermost high points.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "MS-63": { "obverse_note": "No circulation wear; full hair detail and bright original luster with light marks.", "reverse_note": "Crisp, unworn wheat stalks or Memorial columns; minor contact marks.", "cc0_photo_url": null, "license": null, "attribution": null }
+      }
+    },
+    {
+      "series_id": "jefferson_nickel",
+      "name": "Jefferson Nickel",
+      "aliases": ["jefferson nickel", "war nickel", "wartime nickel", "monticello"],
+      "metal_tone": "#9fa6b0",
+      "obverse_high_points": [
+        { "id": "cheek", "label": "Cheekbone", "cx": 48, "cy": 47, "r": 12 },
+        { "id": "hair_temple", "label": "Hair Above Temple", "cx": 54, "cy": 34, "r": 11 },
+        { "id": "coat_collar", "label": "Collar & Shoulder", "cx": 48, "cy": 70, "r": 15 }
+      ],
+      "reverse_high_points": [
+        { "id": "monticello_steps", "label": "Monticello Steps (FS)", "cx": 50, "cy": 61, "r": 13 },
+        { "id": "triangular_pediment", "label": "Roof Pediment & Pillars", "cx": 50, "cy": 44, "r": 15 }
+      ],
+      "milestones": {
+        "AG-3": { "obverse_note": "Outline clear; legends weak at rim, hair completely smooth.", "reverse_note": "Building outline faint; steps and pillars worn completely flat.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "G-4": { "obverse_note": "Full rims; hair and collar merge into smooth silhouette.", "reverse_note": "Monticello roof outlined; pillar lines largely absent.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "VG-8": { "obverse_note": "Lower hair curl and jaw outline begin separating.", "reverse_note": "Outer pillars visible; dome smooth, steps missing.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "F-12": { "obverse_note": "Cheekbone rounded; major hair strands visible behind ear.", "reverse_note": "Pillars visible but flat; triangular pediment outlines present.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "VF-20": { "obverse_note": "Moderate wear on cheek and hair; eyebrow and ear sharp.", "reverse_note": "All pillars distinct; traces of horizontal step lines appear.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "XF-40": { "obverse_note": "Light wear on high hair curls and cheek high point.", "reverse_note": "Sharp roof lines and pillars; lower steps partially clear.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "AU-50": { "obverse_note": "Slight friction on cheek and collarbone with strong luster.", "reverse_note": "Minimal rub on roof peak; 5–6 steps checked for FS designation.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "MS-63": { "obverse_note": "Unworn luster with moderate bag marks; crisp hair strands.", "reverse_note": "No wear; inspect uninterrupted 5 or 6 full steps for Full Steps (FS).", "cc0_photo_url": null, "license": null, "attribution": null }
+      }
+    },
+    {
+      "series_id": "buffalo_nickel",
+      "name": "Buffalo Nickel",
+      "aliases": ["buffalo nickel", "indian head nickel"],
+      "metal_tone": "#9fa6b0",
+      "obverse_high_points": [
+        { "id": "cheek_braid", "label": "Cheek & Braid Tie", "cx": 48, "cy": 46, "r": 13 },
+        { "id": "date_rim", "label": "Date on Shoulder", "cx": 40, "cy": 72, "r": 12 },
+        { "id": "feathers", "label": "Feather Shafts", "cx": 64, "cy": 38, "r": 11 }
+      ],
+      "reverse_high_points": [
+        { "id": "horn", "label": "Horn", "cx": 33, "cy": 40, "r": 9 },
+        { "id": "shoulder_hip", "label": "Shoulder & Hip Fur", "cx": 43, "cy": 48, "r": 14 },
+        { "id": "tail", "label": "Tail", "cx": 76, "cy": 49, "r": 9 }
+      ],
+      "milestones": {
+        "AG-3": { "obverse_note": "Date partially illegible or worn into shoulder; profile outlined.", "reverse_note": "Buffalo silhouette flat; horn absent, legend blends into rim.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "G-4": { "obverse_note": "Full readable date required for G-4; cheekbone flat.", "reverse_note": "Horn gone; head and shoulder smooth; rim complete.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "VG-8": { "obverse_note": "Date strong; braid tie outline and feather separation emerge.", "reverse_note": "Lower half of horn shows; fur contours beginning to show.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "F-12": { "obverse_note": "Cheekbone shows rounding; most braid hair lines visible.", "reverse_note": "Three-quarters of horn visible; tail outline clear.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "VF-20": { "obverse_note": "Moderate wear on cheek and braid knot; feathers sharp.", "reverse_note": "Full horn outline with slight flattening at tip; hair shaggy.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "XF-40": { "obverse_note": "Light wear on high cheek, braid, and feather shafts.", "reverse_note": "Sharp full horn; light rub on hip and high shoulder fur.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "AU-50": { "obverse_note": "Trace cabinet friction on cheekbone; luster protected in fields.", "reverse_note": "Minor rub on shoulder hump and hip; full horn tip sharp.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "MS-63": { "obverse_note": "No wear; original satin luster with minor contact marks.", "reverse_note": "Complete shaggy fur texture and crisp horn tip.", "cc0_photo_url": null, "license": null, "attribution": null }
+      }
+    },
+    {
+      "series_id": "mercury_dime",
+      "name": "Mercury Dime",
+      "aliases": ["mercury dime", "winged liberty dime", "winged liberty"],
+      "metal_tone": "#bfc5cc",
+      "obverse_high_points": [
+        { "id": "wing_feathers", "label": "Cap Wing Feathers", "cx": 58, "cy": 38, "r": 14 },
+        { "id": "hair_braid", "label": "Hair Above Brow & Neck", "cx": 42, "cy": 44, "r": 12 }
+      ],
+      "reverse_high_points": [
+        { "id": "center_bands", "label": "Center Crossbands (FB/FSB)", "cx": 50, "cy": 50, "r": 12 },
+        { "id": "fasces_rods", "label": "Vertical Fasces Rods", "cx": 50, "cy": 34, "r": 12 },
+        { "id": "lower_bands", "label": "Lower Crossbands", "cx": 50, "cy": 68, "r": 12 }
+      ],
+      "milestones": {
+        "AG-3": { "obverse_note": "Date and LIBERTY may touch rim; wing feathers flat.", "reverse_note": "Fasces outlined; crossbands completely smooth.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "G-4": { "obverse_note": "All lettering distinct from rim; hair worn smooth.", "reverse_note": "Rods merged into smooth column; olive leaves faint.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "VG-8": { "obverse_note": "Outer hair curls and wing outlines beginning to separate.", "reverse_note": "Vertical rods show faintly; diagonal band lines weak.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "F-12": { "obverse_note": "All wing feathers outlined; front hair curls distinct.", "reverse_note": "Vertical rods visible top and bottom; center bands partially rounded.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "VF-20": { "obverse_note": "Moderate wear on high wing tips and temple hair.", "reverse_note": "All rods distinct; diagonal crossbands clearly separated.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "XF-40": { "obverse_note": "Light wear on hair over ear and lower wing edge.", "reverse_note": "Full rods and strong olive leaves; light wear on center bands.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "AU-50": { "obverse_note": "Slight friction on cheek and highest wing ridge; luster strong.", "reverse_note": "Minor rub on horizontal bands; inspect center bands for separation.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "MS-63": { "obverse_note": "Full mint luster, crisp wing barbs; light scattered marks.", "reverse_note": "No wear; completely split horizontal center bands earn FB / FSB.", "cc0_photo_url": null, "license": null, "attribution": null }
+      }
+    },
+    {
+      "series_id": "roosevelt_dime",
+      "name": "Roosevelt Dime",
+      "aliases": ["roosevelt dime", "roosie"],
+      "metal_tone": "#bfc5cc",
+      "obverse_high_points": [
+        { "id": "cheek", "label": "Cheek & Ear", "cx": 48, "cy": 47, "r": 12 },
+        { "id": "hair_waves", "label": "Hair Above Ear", "cx": 52, "cy": 33, "r": 11 }
+      ],
+      "reverse_high_points": [
+        { "id": "torch_bands", "label": "Upper & Lower Torch Bands (FB/FT)", "cx": 50, "cy": 46, "r": 12 },
+        { "id": "torch_flame", "label": "Torch Flame", "cx": 50, "cy": 26, "r": 9 }
+      ],
+      "milestones": {
+        "AG-3": { "obverse_note": "Portrait outlined; hair smooth, legends blend toward rim.", "reverse_note": "Torch outline faint; flame and leaves flat.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "G-4": { "obverse_note": "Full rim; ear and hair merge into smooth plane.", "reverse_note": "Torch body clear; horizontal bands completely absent.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "VG-8": { "obverse_note": "Ear outline visible; upper hair contour separates slightly.", "reverse_note": "Leaves outlined; vertical torch lines faint.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "F-12": { "obverse_note": "Hair waves above ear visible; jawline distinct.", "reverse_note": "Torch shaft separated; upper band hints visible.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "VF-20": { "obverse_note": "Moderate wear across cheek and high hair curls.", "reverse_note": "Flame lines visible; vertical grooves clear along torch.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "XF-40": { "obverse_note": "Light wear on cheekbone and hair over temple.", "reverse_note": "Full leaf veins; minor flatness on upper/lower horizontal bands.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "AU-50": { "obverse_note": "Trace friction on cheek and ear lobe; bright luster remains.", "reverse_note": "Slight rub on flame tip; check band split sharpness.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "MS-63": { "obverse_note": "No wear; full satin or frosty luster with modest marks.", "reverse_note": "Unworn torch; uninterrupted upper and lower band splits qualify for FB.", "cc0_photo_url": null, "license": null, "attribution": null }
+      }
+    },
+    {
+      "series_id": "standing_liberty_quarter",
+      "name": "Standing Liberty Quarter",
+      "aliases": ["standing liberty quarter", "slq", "standing liberty"],
+      "metal_tone": "#bfc5cc",
+      "obverse_high_points": [
+        { "id": "head_hair", "label": "Head & Hairline (FH)", "cx": 50, "cy": 22, "r": 10 },
+        { "id": "shield_rivets", "label": "Shield & Knee Drapery", "cx": 56, "cy": 50, "r": 14 }
+      ],
+      "reverse_high_points": [
+        { "id": "eagle_breast", "label": "Eagle Breast & Wings", "cx": 50, "cy": 48, "r": 16 }
+      ],
+      "milestones": {
+        "AG-3": { "obverse_note": "Date often worn off (Type 1) or faint; Liberty outline smooth.", "reverse_note": "Eagle silhouette visible; stars weak near rim.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "G-4": { "obverse_note": "Date readable; shield rim flat, gown folds absent.", "reverse_note": "All stars distinct; eagle feathers completely smooth.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "VG-8": { "obverse_note": "Shield rim begins defining; major leg contour visible.", "reverse_note": "Outer wing feathers outlined; breast smooth.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "F-12": { "obverse_note": "Inner shield border visible; drapery folds start showing.", "reverse_note": "Most wing feathers outlined; breast lightly flattened.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "VF-20": { "obverse_note": "Moderate wear on right knee and shield center; head outline clear.", "reverse_note": "All feathers distinct with flat high spots on center breast.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "XF-40": { "obverse_note": "Light wear on knee, breastplate, and shield rivets.", "reverse_note": "Sharp wing tips; light friction along upper breast feathers.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "AU-50": { "obverse_note": "Trace rub on right leg and gown; luster surrounds devices.", "reverse_note": "Slight friction on center eagle breast; rich mint luster.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "MS-63": { "obverse_note": "Unworn luster; crisp hairline, ear hole, and three leaves qualify for FH.", "reverse_note": "No wear on breast or leading wing feathers.", "cc0_photo_url": null, "license": null, "attribution": null }
+      }
+    },
+    {
+      "series_id": "washington_quarter",
+      "name": "Washington Quarter",
+      "aliases": ["washington quarter", "state quarter", "atb quarter"],
+      "metal_tone": "#bfc5cc",
+      "obverse_high_points": [
+        { "id": "hair_ribbon", "label": "Hair Curl & Queue Ribbon", "cx": 54, "cy": 42, "r": 14 },
+        { "id": "cheek", "label": "Cheek & Brow", "cx": 46, "cy": 44, "r": 12 }
+      ],
+      "reverse_high_points": [
+        { "id": "eagle_breast", "label": "Eagle Breast Feathers", "cx": 50, "cy": 48, "r": 15 },
+        { "id": "wing_tips", "label": "Upper Wing Edges", "cx": 30, "cy": 36, "r": 12 }
+      ],
+      "milestones": {
+        "AG-3": { "obverse_note": "Bust outlined; legends merge toward rim, hair smooth.", "reverse_note": "Eagle flat; wreath and legends heavily worn.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "G-4": { "obverse_note": "Full rims; hair and ribbon merge into single shape.", "reverse_note": "Eagle outline clear; breast feathers absent.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "VG-8": { "obverse_note": "Queue ribbon separates faintly; ear edge visible.", "reverse_note": "Outer wing feathers visible; center breast flat.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "F-12": { "obverse_note": "Major hair waves visible along top and neck.", "reverse_note": "Wing feathers clear; breast shows slight texture.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "VF-20": { "obverse_note": "Moderate wear on hair above ear and cheek high point.", "reverse_note": "Most breast feathers visible with flat upper edge.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "XF-40": { "obverse_note": "Light wear on hair curl near temple and ribbon knot.", "reverse_note": "Sharp eagle feathers with slight flatness at very center.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "AU-50": { "obverse_note": "Trace friction on cheek and highest hair lock; strong luster.", "reverse_note": "Minimal rub on breast center and wing high points.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "MS-63": { "obverse_note": "No wear; full frosty luster with moderate contact marks.", "reverse_note": "Complete breast feather texture and crisp wing tips.", "cc0_photo_url": null, "license": null, "attribution": null }
+      }
+    },
+    {
+      "series_id": "walking_liberty_half",
+      "name": "Walking Liberty Half Dollar",
+      "aliases": ["walking liberty half", "walker", "walking liberty"],
+      "metal_tone": "#c4cacf",
+      "obverse_high_points": [
+        { "id": "head_hand", "label": "Head & Outstretched Hand", "cx": 42, "cy": 28, "r": 12 },
+        { "id": "hip_skirt", "label": "Left Leg, Hip & Gown Lines", "cx": 52, "cy": 54, "r": 15 }
+      ],
+      "reverse_high_points": [
+        { "id": "eagle_breast", "label": "Eagle Breast & Leg Feathers", "cx": 48, "cy": 50, "r": 16 },
+        { "id": "wing_top", "label": "Leading Wing Edge", "cx": 64, "cy": 34, "r": 12 }
+      ],
+      "milestones": {
+        "AG-3": { "obverse_note": "Silhouette clear; date weak, skirt folds worn completely flat.", "reverse_note": "Eagle flat; lettering partially merges with rim.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "G-4": { "obverse_note": "Full rims and readable date; Liberty head flat.", "reverse_note": "All legends clear; breast and leg feathers gone.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "VG-8": { "obverse_note": "Major gown stripes visible; outstretched thumb faintly defined.", "reverse_note": "Half of wing feathers outlined; breast smooth.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "F-12": { "obverse_note": "Skirt lines continuous across leg; head contour emerging.", "reverse_note": "All wing feathers outlined; minor breast feather hints.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "VF-20": { "obverse_note": "Moderate wear on left leg, hip, and outstretched hand.", "reverse_note": "Leg feathers clear; upper breast shows moderate wear.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "XF-40": { "obverse_note": "Light wear on head, breast, and high thigh fold.", "reverse_note": "Sharp feathers with light friction along breast high point.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "AU-50": { "obverse_note": "Trace rub on left hand, head, and thigh; lustrous fields.", "reverse_note": "Slight friction on upper wing ridge and leg crest.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "MS-63": { "obverse_note": "No wear; radiant cartwheel luster with modest contact marks.", "reverse_note": "Full feather definition across breast, legs, and wingtips.", "cc0_photo_url": null, "license": null, "attribution": null }
+      }
+    },
+    {
+      "series_id": "franklin_half",
+      "name": "Franklin Half Dollar",
+      "aliases": ["franklin half", "ben franklin half"],
+      "metal_tone": "#c4cacf",
+      "obverse_high_points": [
+        { "id": "cheek_jaw", "label": "Cheek & Jaw", "cx": 48, "cy": 46, "r": 13 },
+        { "id": "hair_ear", "label": "Hair Behind Ear & Shoulder", "cx": 58, "cy": 42, "r": 13 }
+      ],
+      "reverse_high_points": [
+        { "id": "bell_lines", "label": "Lower Bell Lines (FBL)", "cx": 50, "cy": 64, "r": 15 },
+        { "id": "bell_yoke", "label": "Bell Yoke & Pass and Stow", "cx": 50, "cy": 34, "r": 14 }
+      ],
+      "milestones": {
+        "AG-3": { "obverse_note": "Franklin profile outlined; shoulder flat, legends weak.", "reverse_note": "Liberty Bell outline only; lines and crack worn smooth.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "G-4": { "obverse_note": "Full rims; hair strands absent, cheek completely flat.", "reverse_note": "Bell silhouette clear; horizontal bell lines absent.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "VG-8": { "obverse_note": "Ear edge and outer hair contour separate from neck.", "reverse_note": "Crack outlined; yoke strap edges begin emerging.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "F-12": { "obverse_note": "Major hair waves behind ear visible; jaw rounded.", "reverse_note": "Outer bell lines show at sides; center lines worn.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "VF-20": { "obverse_note": "Moderate wear on cheek and hair behind ear.", "reverse_note": "Lower bell lines visible across most width; yoke clear.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "XF-40": { "obverse_note": "Light wear on high cheekbone and shoulder ridge.", "reverse_note": "Sharp yoke and crack; lower bell lines slightly soft center.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "AU-50": { "obverse_note": "Trace friction on cheek and hair above collar; bright luster.", "reverse_note": "Minor rub on bell crown; inspect lower bell lines closely.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "MS-63": { "obverse_note": "No wear; clean frosty luster with light bag marks.", "reverse_note": "Unworn; complete uninterrupted lower bell lines qualify for FBL.", "cc0_photo_url": null, "license": null, "attribution": null }
+      }
+    },
+    {
+      "series_id": "kennedy_half",
+      "name": "Kennedy Half Dollar",
+      "aliases": ["kennedy half", "jfk half"],
+      "metal_tone": "#c4cacf",
+      "obverse_high_points": [
+        { "id": "cheek", "label": "Cheekbone & Ear", "cx": 48, "cy": 47, "r": 12 },
+        { "id": "hair_above_ear", "label": "Hair Above Ear", "cx": 54, "cy": 34, "r": 12 }
+      ],
+      "reverse_high_points": [
+        { "id": "shield_lines", "label": "Center Shield Lines", "cx": 50, "cy": 50, "r": 14 },
+        { "id": "eagle_neck", "label": "Eagle Head & Wing Tops", "cx": 50, "cy": 32, "r": 12 }
+      ],
+      "milestones": {
+        "AG-3": { "obverse_note": "Profile smooth; legends touch or thin near rim.", "reverse_note": "Seal silhouette flat; shield lines smooth.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "G-4": { "obverse_note": "Full rims; hair texture flat across side of head.", "reverse_note": "Eagle and shield outlined; stars faint near center.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "VG-8": { "obverse_note": "Ear separates from hair; major jaw curve defined.", "reverse_note": "Vertical shield stripes faintly visible.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "F-12": { "obverse_note": "Hair waves defined above ear; jawline sharp.", "reverse_note": "Shield stripes distinct; outer wing tips outlined.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "VF-20": { "obverse_note": "Moderate wear on cheek and hair above temple.", "reverse_note": "Eagle tail and arrows distinct; center shield slightly worn.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "XF-40": { "obverse_note": "Light wear on cheek high point and crown hair.", "reverse_note": "Sharp stars and shield stripes; minor rub on eagle neck.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "AU-50": { "obverse_note": "Trace friction on cheekbone and ear high point.", "reverse_note": "Slight rub on center shield; full original luster.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "MS-63": { "obverse_note": "No wear; full bright luster with moderate contact marks.", "reverse_note": "Crisp shield lines, stars, and feather tips.", "cc0_photo_url": null, "license": null, "attribution": null }
+      }
+    },
+    {
+      "series_id": "morgan_dollar",
+      "name": "Morgan Dollar",
+      "aliases": ["morgan dollar", "morgan silver dollar", "morgan"],
+      "metal_tone": "#c8cdd2",
+      "obverse_high_points": [
+        { "id": "hair_over_ear", "label": "Hair Over Ear", "cx": 54, "cy": 45, "r": 12 },
+        { "id": "cotton_leaves", "label": "Cotton Leaves & Bolls", "cx": 42, "cy": 28, "r": 11 },
+        { "id": "cheek_jaw", "label": "Cheek & Jaw", "cx": 44, "cy": 52, "r": 12 }
+      ],
+      "reverse_high_points": [
+        { "id": "eagle_breast", "label": "Eagle Breast Feathers", "cx": 50, "cy": 49, "r": 14 },
+        { "id": "top_wing_tips", "label": "Leading Wing Edges", "cx": 26, "cy": 36, "r": 12 }
+      ],
+      "milestones": {
+        "AG-3": { "obverse_note": "Head outlined; date readable, legends weak into rim.", "reverse_note": "Eagle flat; wreath leaves merged into smooth outline.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "G-4": { "obverse_note": "Full rims; LIBERTY faint or partial, hair completely flat.", "reverse_note": "All lettering distinct; eagle breast smooth.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "VG-8": { "obverse_note": "Full LIBERTY readable though weak; major hair waves show.", "reverse_note": "Outer wing feathers defined; center breast smooth.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "F-12": { "obverse_note": "LIBERTY crisp; cotton leaves outlined, hair over ear rounded.", "reverse_note": "Wing feathers clear; breast mostly smooth.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "VF-20": { "obverse_note": "Moderate wear on hair above ear and cotton leaves.", "reverse_note": "All feathers outlined; light feather detail at lower breast.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "XF-40": { "obverse_note": "Light wear on hair over ear, cotton leaves, and cheek high point.", "reverse_note": "Sharp eagle feathers with minor flatness on center breast.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "AU-50": { "obverse_note": "Trace cabinet friction on cheek and hair above ear; luster strong.", "reverse_note": "Slight rub on breast center and upper wing edges.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "MS-63": { "obverse_note": "No wear; full mint luster with moderate bag marks in fields/cheek.", "reverse_note": "Complete breast feathers; check mirror depth for PL / DMPL.", "cc0_photo_url": null, "license": null, "attribution": null }
+      }
+    },
+    {
+      "series_id": "peace_dollar",
+      "name": "Peace Dollar",
+      "aliases": ["peace dollar", "peace silver dollar"],
+      "metal_tone": "#c8cdd2",
+      "obverse_high_points": [
+        { "id": "hair_ear_bun", "label": "Hair Above Ear & Bun", "cx": 54, "cy": 46, "r": 14 },
+        { "id": "tiara_rays", "label": "Tiara Rays & Cheek", "cx": 44, "cy": 34, "r": 12 }
+      ],
+      "reverse_high_points": [
+        { "id": "eagle_shoulder", "label": "Eagle Shoulder & Upper Wing", "cx": 46, "cy": 44, "r": 15 },
+        { "id": "tail_rock", "label": "Tail Feathers & Rock Edge", "cx": 64, "cy": 64, "r": 12 }
+      ],
+      "milestones": {
+        "AG-3": { "obverse_note": "Head outlined; date weak, crown rays worn flat.", "reverse_note": "Eagle silhouette smooth; rays barely visible.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "G-4": { "obverse_note": "Full rims; hair strands absent, tiara flattened.", "reverse_note": "PEACE readable; shoulder and wing feathers smooth.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "VG-8": { "obverse_note": "Major hair waves behind ear begin separating.", "reverse_note": "Lower wing feathers outlined; shoulder flat.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "F-12": { "obverse_note": "Hair over brow and bun contoured; rays clear.", "reverse_note": "Wing tips and tail feathers outlined clearly.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "VF-20": { "obverse_note": "Moderate wear on hair above ear and center tiara spikes.", "reverse_note": "Feathers clear on wing; upper shoulder moderately flattened.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "XF-40": { "obverse_note": "Light wear on high hair curls above ear and cheek.", "reverse_note": "Sharp rays and tail; slight wear on right shoulder edge.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "AU-50": { "obverse_note": "Trace friction on cheek and highest hair lock; lustrous satin finish.", "reverse_note": "Minor rub on upper shoulder and wing high point.", "cc0_photo_url": null, "license": null, "attribution": null },
+        "MS-63": { "obverse_note": "No wear; full satin cartwheel luster with moderate contact marks.", "reverse_note": "Complete sharp shoulder and tail feather definition.", "cc0_photo_url": null, "license": null, "attribution": null }
+      }
+    }
+  ]
+}

@@ -15,6 +15,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { X, Check } from 'lucide-react-native';
 import type { CollectionItem, ContainerNode } from '../../services/api';
+import { GradingModifiersSection } from '../../components/GradingModifiersSection';
 
 export const ITEM_CATEGORIES = ['COIN', 'PAPER', 'BAR', 'ROUND', 'CARD', 'SLAB', 'FLIPPER', 'OTHER'] as const;
 export const ITEM_STATUSES = ['IN_COLLECTION', 'FOR_SALE', 'SOLD', 'WISHLIST'] as const;
@@ -62,6 +63,14 @@ type FormState = {
   attribution_status: string;
   error_classification: string;
   pmd_type: string;
+  strike_designation: string;
+  color_designation: string;
+  cac_sticker: string;
+  eye_appeal_tier: string;
+  slab_generation: string;
+  is_details_grade: boolean;
+  details_reason: string;
+  surface_problems: string[];
   composition: string;
   diameter_mm: string;
   thickness_mm: string;
@@ -119,6 +128,14 @@ export function itemToFormState(item?: Partial<CollectionItem> | null): FormStat
     attribution_status: str(item?.attribution_status) || 'UNCHECKED',
     error_classification: str(item?.error_classification) || 'NONE',
     pmd_type: str(item?.pmd_type) || 'NONE',
+    strike_designation: str(item?.strike_designation) || 'NONE',
+    color_designation: str(item?.color_designation) || 'NONE',
+    cac_sticker: str(item?.cac_sticker) || 'NONE',
+    eye_appeal_tier: str(item?.eye_appeal_tier) || 'UNRATED',
+    slab_generation: str(item?.slab_generation),
+    is_details_grade: Boolean(item?.is_details_grade),
+    details_reason: str(item?.details_reason) || 'NONE',
+    surface_problems: Array.isArray(item?.surface_problems) ? item.surface_problems : [],
     composition: str(item?.composition),
     diameter_mm: str(item?.diameter_mm),
     thickness_mm: str(item?.thickness_mm),
@@ -142,6 +159,7 @@ const TEXT_FIELDS = [
   'grade', 'cert_number', 'serial_number', 'vendor', 'notes', 'variety', 'fs_number',
   'vam_number', 'overton_number', 'sheldon_number', 'coneca_number', 'breen_number',
   'snow_number', 'error_type', 'attribution_status', 'error_classification', 'pmd_type',
+  'strike_designation', 'color_designation', 'cac_sticker', 'eye_appeal_tier', 'slab_generation', 'details_reason',
   'composition', 'edge_type', 'designer', 'card_game', 'set_name', 'set_code',
   'card_number', 'rarity', 'card_finish', 'card_edition', 'language', 'raw_condition',
   'category', 'status', 'metal_type', 'weight_unit', 'grading_service',
@@ -179,7 +197,18 @@ export function buildItemPayload(
   original: FormState | null
 ): Partial<CollectionItem> & Record<string, unknown> {
   const payload: Record<string, unknown> = {};
-  const changed = (k: keyof FormState) => !original || form[k].trim() !== original[k].trim();
+  const changed = (k: keyof FormState) => {
+    if (!original) return true;
+    const a = form[k];
+    const b = original[k];
+    if (Array.isArray(a) || Array.isArray(b)) {
+      return JSON.stringify(a) !== JSON.stringify(b);
+    }
+    if (typeof a === 'boolean' || typeof b === 'boolean') {
+      return a !== b;
+    }
+    return String(a).trim() !== String(b).trim();
+  };
 
   for (const k of TEXT_FIELDS) {
     if (!changed(k)) continue;
@@ -209,6 +238,8 @@ export function buildItemPayload(
     if (v) payload.mintage = Number(v);
     else if (original) payload.mintage = null;
   }
+  if (changed('is_details_grade')) payload.is_details_grade = form.is_details_grade;
+  if (changed('surface_problems')) payload.surface_problems = form.surface_problems;
   if (changed('market_value_unit') && form.market_value_unit.trim()) {
     payload.market_value_unit = form.market_value_unit.trim();
     payload.lock_market_value = true;
@@ -300,7 +331,7 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
       <TextInput
         testID={`item-form-${key}`}
         style={[styles.input, opts.multiline && styles.inputMultiline]}
-        value={form[key]}
+        value={String(form[key] ?? '')}
         onChangeText={set(key)}
         placeholder={opts.placeholder}
         placeholderTextColor="#94A3B8"
@@ -402,6 +433,27 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
             <View style={styles.row}>
               <View style={styles.half}>{field('Grade', 'grade', { placeholder: 'MS 65' })}</View>
               <View style={styles.half}>{field('Cert number', 'cert_number')}</View>
+            </View>
+          ) : null}
+
+          {form.category !== 'CARD' && form.category !== 'PAPER' ? (
+            <View style={{ marginVertical: 8 }}>
+              <GradingModifiersSection
+                series={form.series}
+                title={form.title}
+                grade={form.grade}
+                value={{
+                  strike_designation: form.strike_designation,
+                  color_designation: form.color_designation,
+                  cac_sticker: form.cac_sticker,
+                  eye_appeal_tier: form.eye_appeal_tier,
+                  slab_generation: form.slab_generation,
+                  is_details_grade: form.is_details_grade,
+                  details_reason: form.details_reason,
+                  surface_problems: form.surface_problems,
+                }}
+                onChange={(patch) => setForm((prev) => ({ ...prev, ...patch }))}
+              />
             </View>
           ) : null}
 

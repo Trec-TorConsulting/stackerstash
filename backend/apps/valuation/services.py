@@ -732,8 +732,13 @@ def reconcile_item_valuation(
             grading_tier = value_drivers_meta["grading_tier"]
             canon_grade = normalize_grade_code(str(item.grade or ""))
             details_info = parse_details_grade(str(item.grade or ""), slab_desig)
+            has_details_flag = bool(
+                getattr(item, "is_details_grade", False)
+                or (getattr(item, "surface_problems", None) or [])
+                or details_info["is_details_grade"]
+            )
             is_straight_grade_70 = (
-                not details_info["is_details_grade"]
+                not has_details_flag
                 and grading_tier == "TIER_1"
                 and canon_grade.startswith(("MS70", "PF70", "PR70", "SP70"))
             )

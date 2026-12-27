@@ -9,7 +9,7 @@ from uuid import UUID
 
 from django.core.files.base import ContentFile
 from django.db import IntegrityError, transaction
-from django.db.models import Q
+from django.db.models import F, Q
 from django.http import StreamingHttpResponse
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
@@ -151,6 +151,16 @@ class ItemIn(Schema):
     cert_verification_source: str = ""
     cert_verification_url: str = ""
     grade: str = ""
+    numeric_grade: Decimal | None = None
+    photograde_user_grade: str = ""
+    strike_designation: str = CollectionItem.StrikeDesignation.NONE
+    color_designation: str = CollectionItem.ColorDesignation.NONE
+    is_details_grade: bool = False
+    details_reason: str = CollectionItem.DetailsReason.NONE
+    surface_problems: list[str] = []
+    cac_sticker: str = CollectionItem.CacSticker.NONE
+    eye_appeal_tier: str = CollectionItem.EyeAppealTier.UNRATED
+    slab_generation: str = ""
     estimated_grade: str = ""
     ai_confidence: float | None = None
     ai_enrichment_pending: bool = False
@@ -229,6 +239,16 @@ class ItemPatch(Schema):
     grading_service: str | None = None
     cert_number: str | None = None
     grade: str | None = None
+    numeric_grade: Decimal | None = None
+    photograde_user_grade: str | None = None
+    strike_designation: str | None = None
+    color_designation: str | None = None
+    is_details_grade: bool | None = None
+    details_reason: str | None = None
+    surface_problems: list[str] | None = None
+    cac_sticker: str | None = None
+    eye_appeal_tier: str | None = None
+    slab_generation: str | None = None
     estimated_grade: str | None = None
     estimated_grade_range: str | None = None
     estimated_grade_rationale: str | None = None
@@ -320,6 +340,16 @@ class ItemOut(Schema):
     cert_population_higher: int | None = None
     cert_warnings: list[str] = []
     grade: str
+    numeric_grade: Decimal | None = None
+    photograde_user_grade: str = ""
+    strike_designation: str = CollectionItem.StrikeDesignation.NONE
+    color_designation: str = CollectionItem.ColorDesignation.NONE
+    is_details_grade: bool = False
+    details_reason: str = CollectionItem.DetailsReason.NONE
+    surface_problems: list[str] = []
+    cac_sticker: str = CollectionItem.CacSticker.NONE
+    eye_appeal_tier: str = CollectionItem.EyeAppealTier.UNRATED
+    slab_generation: str = ""
     estimated_grade: str
     estimated_grade_range: str
     estimated_grade_rationale: str
@@ -635,6 +665,16 @@ def _item_to_out(
         ),
         cert_warnings=list(attrs.get("cert_warnings") or []),
         grade=item.grade,
+        numeric_grade=item.numeric_grade,
+        photograde_user_grade=item.photograde_user_grade,
+        strike_designation=item.strike_designation,
+        color_designation=item.color_designation,
+        is_details_grade=bool(item.is_details_grade),
+        details_reason=item.details_reason,
+        surface_problems=list(item.surface_problems or []),
+        cac_sticker=item.cac_sticker,
+        eye_appeal_tier=item.eye_appeal_tier,
+        slab_generation=item.slab_generation,
         estimated_grade=item.estimated_grade,
         estimated_grade_range=item.estimated_grade_range,
         estimated_grade_rationale=item.estimated_grade_rationale,
@@ -1013,6 +1053,15 @@ def list_items(
     has_attribution: bool | None = None,
     physical_auth_status: str | None = None,
     magnetic_response: str | None = None,
+    strike_designation: str | None = None,
+    color_designation: str | None = None,
+    is_details_grade: bool | None = None,
+    details_reason: str | None = None,
+    cac_sticker: str | None = None,
+    eye_appeal_tier: str | None = None,
+    slab_generation: str | None = None,
+    min_numeric_grade: Decimal | None = None,
+    max_numeric_grade: Decimal | None = None,
     tag: str | None = None,
     is_estimate: bool | None = None,
     q: str | None = None,
@@ -1081,6 +1130,24 @@ def list_items(
         qs = qs.filter(physical_auth_status=physical_auth_status.strip().upper())
     if magnetic_response:
         qs = qs.filter(magnetic_response=magnetic_response.strip().upper())
+    if strike_designation:
+        qs = qs.filter(strike_designation=strike_designation.strip().upper())
+    if color_designation:
+        qs = qs.filter(color_designation=color_designation.strip().upper())
+    if is_details_grade is not None:
+        qs = qs.filter(is_details_grade=is_details_grade)
+    if details_reason:
+        qs = qs.filter(details_reason=details_reason.strip().upper())
+    if cac_sticker:
+        qs = qs.filter(cac_sticker=cac_sticker.strip().upper())
+    if eye_appeal_tier:
+        qs = qs.filter(eye_appeal_tier=eye_appeal_tier.strip().upper())
+    if slab_generation:
+        qs = qs.filter(slab_generation=slab_generation.strip().upper())
+    if min_numeric_grade is not None:
+        qs = qs.filter(numeric_grade__gte=min_numeric_grade)
+    if max_numeric_grade is not None:
+        qs = qs.filter(numeric_grade__lte=max_numeric_grade)
     if has_attribution is not None:
         attr_q = (
             ~Q(fs_number="")
@@ -1153,6 +1220,8 @@ def list_items(
         "-physical_auth_status": ("-physical_auth_status", "-id"),
         "last_verified_at": ("last_verified_at", "id"),
         "-last_verified_at": ("-last_verified_at", "-id"),
+        "numeric_grade": (F("numeric_grade").asc(nulls_last=True), "id"),
+        "-numeric_grade": (F("numeric_grade").desc(nulls_last=True), "-id"),
     }
 
     if not tag and sort in sql_order_map:
@@ -1203,6 +1272,8 @@ def list_items(
         "-physical_auth_status": lambda i: i.physical_auth_status,
         "last_verified_at": lambda i: i.last_verified_at.isoformat() if i.last_verified_at else "",
         "-last_verified_at": lambda i: i.last_verified_at.isoformat() if i.last_verified_at else "",
+        "numeric_grade": lambda i: (i.numeric_grade is None, i.numeric_grade if i.numeric_grade is not None else Decimal("0")),
+        "-numeric_grade": lambda i: (i.numeric_grade is not None, i.numeric_grade if i.numeric_grade is not None else Decimal("0")),
     }
     reverse = sort.startswith("-")
     key_fn = sort_key_map.get(sort, sort_key_map["-created_at"])
@@ -1282,6 +1353,16 @@ _EDITABLE_ITEM_FIELDS = {
     "grading_service",
     "cert_number",
     "grade",
+    "numeric_grade",
+    "photograde_user_grade",
+    "strike_designation",
+    "color_designation",
+    "is_details_grade",
+    "details_reason",
+    "surface_problems",
+    "cac_sticker",
+    "eye_appeal_tier",
+    "slab_generation",
     "estimated_grade",
     "estimated_grade_range",
     "estimated_grade_rationale",
@@ -1330,6 +1411,69 @@ _EDITABLE_ITEM_FIELDS = {
 }
 
 
+def _apply_grading_modifier_rules(
+    item: CollectionItem,
+    *,
+    explicit_numeric_grade: Decimal | None = None,
+    has_explicit_numeric: bool = False,
+) -> None:
+    """Validate series eligibility, sync Details flags/problems, and derive numeric_grade."""
+    from apps.catalog.reference_data.grading import (
+        extract_grade_modifiers,
+        parse_numeric_grade,
+        validate_designation_for_series,
+    )
+
+    try:
+        validate_designation_for_series(
+            series=item.series or "",
+            strike_designation=item.strike_designation or "NONE",
+            color_designation=item.color_designation or "NONE",
+            grade=item.grade or item.photograde_user_grade or item.estimated_grade or "",
+            category=item.category or "COIN",
+            title=item.title or "",
+        )
+    except ValueError as exc:
+        raise HttpError(400, str(exc)) from exc
+
+    problems = list(item.surface_problems or [])
+    if item.details_reason and item.details_reason != CollectionItem.DetailsReason.NONE:
+        item.is_details_grade = True
+        if item.details_reason not in problems:
+            problems.insert(0, item.details_reason)
+    elif problems:
+        item.is_details_grade = True
+        item.details_reason = problems[0]
+    item.surface_problems = problems
+
+    attrs = item.attributes if isinstance(item.attributes, dict) else {}
+    slab_desig = str(attrs.get("slab_designation") or "")
+    primary_grade = (
+        (item.grade or "").strip()
+        or (item.photograde_user_grade or "").strip()
+        or (item.estimated_grade or "").strip()
+    )
+    if primary_grade or slab_desig:
+        parsed = extract_grade_modifiers(primary_grade, slab_desig, category=item.category or "COIN")
+        if parsed["is_details_grade"] and not item.is_details_grade:
+            item.is_details_grade = True
+        if item.details_reason == CollectionItem.DetailsReason.NONE and parsed["details_reason"] != "NONE":
+            item.details_reason = parsed["details_reason"]
+        if not item.surface_problems and parsed["surface_problems"]:
+            item.surface_problems = parsed["surface_problems"]
+        if not item.slab_generation and parsed["slab_generation"]:
+            item.slab_generation = parsed["slab_generation"]
+
+    if has_explicit_numeric:
+        item.numeric_grade = explicit_numeric_grade
+    elif item.is_details_grade and not (
+        (item.grade or "").strip() and parse_numeric_grade(item.grade, category=item.category or "COIN") is not None
+    ):
+        item.numeric_grade = None
+    else:
+        item.numeric_grade = parse_numeric_grade(primary_grade, category=item.category or "COIN")
+
+
 def _validate_item_choices_and_bounds(data: dict[str, Any]) -> None:
     from apps.catalog.attribution import ATTRIBUTION_CODE_FIELDS, normalize_attribution_code
 
@@ -1351,6 +1495,11 @@ def _validate_item_choices_and_bounds(data: dict[str, Any]) -> None:
         "attribution_status": set(CollectionItem.AttributionStatus.values),
         "error_classification": set(CollectionItem.ErrorClassification.values),
         "pmd_type": set(CollectionItem.PmdType.values),
+        "strike_designation": set(CollectionItem.StrikeDesignation.values),
+        "color_designation": set(CollectionItem.ColorDesignation.values),
+        "details_reason": set(CollectionItem.DetailsReason.values),
+        "cac_sticker": set(CollectionItem.CacSticker.values),
+        "eye_appeal_tier": set(CollectionItem.EyeAppealTier.values),
     }
     for field, allowed in strict_enum_map.items():
         if field in data and data[field] is not None:
@@ -1358,6 +1507,18 @@ def _validate_item_choices_and_bounds(data: dict[str, Any]) -> None:
             if normalized_enum not in allowed:
                 raise HttpError(422, f"Invalid {field}: {data[field]}")
             data[field] = normalized_enum
+    if "surface_problems" in data and data["surface_problems"] is not None:
+        valid_problems = set(CollectionItem.DetailsReason.values) - {"NONE"}
+        cleaned_problems: list[str] = []
+        for raw_p in data["surface_problems"]:
+            code = str(raw_p or "").strip().upper()
+            if not code:
+                continue
+            if code not in valid_problems:
+                raise HttpError(422, f"Invalid surface_problems entry: {raw_p}")
+            if code not in cleaned_problems:
+                cleaned_problems.append(code)
+        data["surface_problems"] = cleaned_problems
     for field in ATTRIBUTION_CODE_FIELDS:
         if field in data and data[field] is not None:
             try:
@@ -1427,6 +1588,16 @@ def create_item(request, payload: ItemIn):
         cert_verification_source=payload.cert_verification_source.strip()[:64],
         cert_verification_url=payload.cert_verification_url.strip()[:512],
         grade=payload.grade.strip(),
+        numeric_grade=data.get("numeric_grade"),
+        photograde_user_grade=(payload.photograde_user_grade or "").strip(),
+        strike_designation=data.get("strike_designation") or CollectionItem.StrikeDesignation.NONE,
+        color_designation=data.get("color_designation") or CollectionItem.ColorDesignation.NONE,
+        is_details_grade=bool(data.get("is_details_grade", False)),
+        details_reason=data.get("details_reason") or CollectionItem.DetailsReason.NONE,
+        surface_problems=list(data.get("surface_problems") or []),
+        cac_sticker=data.get("cac_sticker") or CollectionItem.CacSticker.NONE,
+        eye_appeal_tier=data.get("eye_appeal_tier") or CollectionItem.EyeAppealTier.UNRATED,
+        slab_generation=(payload.slab_generation or "").strip().upper(),
         estimated_grade=payload.estimated_grade.strip(),
         ai_confidence=None,
         ai_enrichment_pending=False,
@@ -1604,6 +1775,11 @@ def create_item(request, payload: ItemIn):
         else:
             item.taxonomy_path = "/".join(segments)[:240]
 
+    _apply_grading_modifier_rules(
+        item,
+        explicit_numeric_grade=data.get("numeric_grade"),
+        has_explicit_numeric=data.get("numeric_grade") is not None,
+    )
     item.save()
     refresh_item_melt_from_latest_spot(item)
 
@@ -1904,6 +2080,11 @@ def update_item(request, item_id: UUID, payload: ItemPatch):
         item.sort_updated_at = timezone.now()
     if "market_value_unit" in data and item.market_value_unit != prev_market_value_unit:
         item.valued_at = timezone.now()
+    _apply_grading_modifier_rules(
+        item,
+        explicit_numeric_grade=data.get("numeric_grade"),
+        has_explicit_numeric="numeric_grade" in data,
+    )
     item.save()
 
     if audit_before and request.headers.get("X-Staff-Token"):

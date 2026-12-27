@@ -213,3 +213,26 @@ CREATE INDEX ver_log_ws_created_idx ON verification_physicalverificationlog (wor
 ```
 
 Canonical resonance targets live in `data/corpus/acoustic_ping_profiles.json` (mirrored to backend, Web, and Mobile).
+
+## 6. Photograde, Numeric Grade & Strike/Surface Modifiers (`0.20.32`)
+
+Migration `catalog.0033_collectionitem_photograde_and_modifiers` + deterministic backfill `catalog.0034_backfill_photograde_and_modifiers` add:
+
+| Column | Type | Default / Nullable | Indexed |
+| --- | --- | --- | --- |
+| `numeric_grade` | `numeric(4,1)` | `NULL` | `(workspace_id, numeric_grade)` (`cat_item_ws_num_grade_idx`) |
+| `photograde_user_grade` | `varchar(32)` | `""` | — |
+| `strike_designation` | `varchar(12)` enum (`NONE`, `FS`, `FB`, `FSB`, `FBL`, `FH`, `DMPL`, `DPL`, `PL`, `CAM`, `DCAM`, `UCAM`) | `'NONE'` | `(workspace_id, strike_designation)` (`cat_item_ws_strike_idx`) |
+| `color_designation` | `varchar(8)` enum (`NONE`, `RD`, `RB`, `BN`) | `'NONE'` | `(workspace_id, color_designation)` (`cat_item_ws_color_idx`) |
+| `is_details_grade` | `boolean` | `false` | `(workspace_id, is_details_grade, details_reason)` (`cat_item_ws_details_idx`) |
+| `details_reason` | `varchar(24)` enum (`NONE`, `CLEANED`, `SCRATCHED`, `ENVIRONMENTAL_DAMAGE`, `WHIZZED`, `TOOLED`, `BENT`, `HOLED`, `PLUGGED`, `QUESTIONABLE_COLOR`, `ALTERED_SURFACES`, `CORROSION`, `DAMAGED`, `GENUINE`) | `'NONE'` | covered by `cat_item_ws_details_idx` |
+| `surface_problems` | `jsonb` list of problem codes | `[]` | — |
+| `cac_sticker` | `varchar(8)` enum (`NONE`, `GREEN`, `GOLD`) | `'NONE'` | `(workspace_id, cac_sticker)` (`cat_item_ws_cac_idx`) |
+| `eye_appeal_tier` | `varchar(12)` enum (`UNRATED`, `BELOW_AVG`, `AVERAGE`, `ABOVE_AVG`, `PREMIUM`) | `'UNRATED'` | — |
+| `slab_generation` | `varchar(32)` | `""` | — |
+
+Additional composite indexes on `collectionitem`:
+- `cat_item_ws_grade_idx` on `(workspace_id, grade)`
+- `cat_item_ws_est_grade_idx` on `(workspace_id, estimated_grade)`
+
+Canonical clean-room plates and series-eligibility rules live in `data/corpus/photograde_plates.json` and `data/corpus/designation_eligibility.json` (mirrored to backend, Web, and Mobile).

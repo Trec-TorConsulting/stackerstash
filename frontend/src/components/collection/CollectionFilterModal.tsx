@@ -54,6 +54,14 @@ interface CollectionFilterModalProps {
   onPhysicalAuthStatusChange?: (value: string) => void;
   magneticResponse?: string;
   onMagneticResponseChange?: (value: string) => void;
+  strikeDesignation?: string;
+  onStrikeDesignationChange?: (value: string) => void;
+  colorDesignation?: string;
+  onColorDesignationChange?: (value: string) => void;
+  isDetailsGrade?: string;
+  onIsDetailsGradeChange?: (value: string) => void;
+  cacSticker?: string;
+  onCacStickerChange?: (value: string) => void;
   activeFilterCount: number;
   onClearAll: () => void;
 }
@@ -104,6 +112,14 @@ export function CollectionFilterModal({
   onPhysicalAuthStatusChange,
   magneticResponse = "",
   onMagneticResponseChange,
+  strikeDesignation = "",
+  onStrikeDesignationChange,
+  colorDesignation = "",
+  onColorDesignationChange,
+  isDetailsGrade = "",
+  onIsDetailsGradeChange,
+  cacSticker = "",
+  onCacStickerChange,
   activeFilterCount,
   onClearAll,
 }: CollectionFilterModalProps) {
@@ -155,6 +171,8 @@ export function CollectionFilterModal({
               <option value="-melt_value_total">Highest Melt</option>
               <option value="-gain_loss">Best Gain/Loss</option>
               <option value="title">Title A–Z</option>
+              <option value="-numeric_grade">Highest Grade (Numeric)</option>
+              <option value="numeric_grade">Lowest Grade (Numeric)</option>
               <option value="fs_number">FS #</option>
               <option value="vam_number">VAM #</option>
               <option value="overton_number">Overton #</option>
@@ -481,6 +499,88 @@ export function CollectionFilterModal({
                     <option value="DIAMAGNETIC_SLIDE">Diamagnetic Slide</option>
                     <option value="WEAKLY_MAGNETIC">Weakly Magnetic</option>
                     <option value="STRONGLY_MAGNETIC">Strongly Magnetic</option>
+                  </select>
+                </div>
+              )}
+              {onStrikeDesignationChange && (
+                <div>
+                  <label htmlFor="collection-strike-filter" className="block text-xs text-slate-400 mb-1">
+                    Strike Designation
+                  </label>
+                  <select
+                    id="collection-strike-filter"
+                    aria-label="Filter by strike designation"
+                    value={strikeDesignation}
+                    onChange={(e) => onStrikeDesignationChange(e.target.value)}
+                    className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-100"
+                  >
+                    <option value="">All Strikes</option>
+                    <option value="FS">FS (Full Steps)</option>
+                    <option value="FB">FB (Full Bands)</option>
+                    <option value="FSB">FSB (Full Split Bands)</option>
+                    <option value="FBL">FBL (Full Bell Lines)</option>
+                    <option value="FH">FH (Full Head)</option>
+                    <option value="DMPL">DMPL</option>
+                    <option value="DPL">DPL</option>
+                    <option value="PL">PL</option>
+                    <option value="CAM">CAM</option>
+                    <option value="DCAM">DCAM</option>
+                    <option value="UCAM">UCAM</option>
+                  </select>
+                </div>
+              )}
+              {onColorDesignationChange && (
+                <div>
+                  <label htmlFor="collection-color-filter" className="block text-xs text-slate-400 mb-1">
+                    Copper Color
+                  </label>
+                  <select
+                    id="collection-color-filter"
+                    aria-label="Filter by copper color"
+                    value={colorDesignation}
+                    onChange={(e) => onColorDesignationChange(e.target.value)}
+                    className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-100"
+                  >
+                    <option value="">All Colors</option>
+                    <option value="RD">RD (Red)</option>
+                    <option value="RB">RB (Red-Brown)</option>
+                    <option value="BN">BN (Brown)</option>
+                  </select>
+                </div>
+              )}
+              {onIsDetailsGradeChange && (
+                <div>
+                  <label htmlFor="collection-details-filter" className="block text-xs text-slate-400 mb-1">
+                    Details / Problem Flag
+                  </label>
+                  <select
+                    id="collection-details-filter"
+                    aria-label="Filter by Details or problem coin flag"
+                    value={isDetailsGrade}
+                    onChange={(e) => onIsDetailsGradeChange(e.target.value)}
+                    className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-100"
+                  >
+                    <option value="">All Items</option>
+                    <option value="true">Details / Problem Only</option>
+                    <option value="false">Straight Grade Only</option>
+                  </select>
+                </div>
+              )}
+              {onCacStickerChange && (
+                <div>
+                  <label htmlFor="collection-cac-filter" className="block text-xs text-slate-400 mb-1">
+                    CAC Sticker
+                  </label>
+                  <select
+                    id="collection-cac-filter"
+                    aria-label="Filter by CAC sticker"
+                    value={cacSticker}
+                    onChange={(e) => onCacStickerChange(e.target.value)}
+                    className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-100"
+                  >
+                    <option value="">All Items</option>
+                    <option value="GREEN">CAC Green Bean</option>
+                    <option value="GOLD">CAC Gold Bean</option>
                   </select>
                 </div>
               )}
