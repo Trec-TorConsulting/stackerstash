@@ -108,6 +108,7 @@ def test_identify_images_uses_text_only_tier_before_vision_when_ocr_is_rich(user
                 "weight_value": 1,
                 "weight_unit": "OZ_T",
                 "purity": 0.999,
+                "ai_confidence": 0.85,
             },
             "raw": {},
         }
@@ -444,7 +445,7 @@ def test_vision_services_comprehensive_branches(monkeypatch):
         "apps.vision.services.extract_text_from_images", return_value="1921 MORGAN SILVER DOLLAR 1 OZ SILVER UNITED STATES"
     ), patch(
         "apps.vision.services._call_openai_compat_chat",
-        return_value={"parsed": {"title": "1921 Morgan"}, "raw": {}},
+        return_value={"parsed": {"title": "1921 Morgan", "ai_confidence": 0.85}, "raw": {}},
     ), patch("apps.vision.cache.store_image_cache", side_effect=RuntimeError("ocr store fail")):
         ocr_ok = services.identify_images([(prepped[0][0], "image/jpeg")], ws)
         assert ocr_ok["provider_used"] == "OCR_TEXT"

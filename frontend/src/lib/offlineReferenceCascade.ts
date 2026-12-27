@@ -26,9 +26,15 @@ export interface LocalCascadeResult {
   fallbackToVisionAi: boolean;
 }
 
-const IDB_NAME = "stackerstash-offline-corpus";
+export const OFFLINE_CORPUS_DB_NAME = "stackerstash-offline-corpus";
+const IDB_NAME = OFFLINE_CORPUS_DB_NAME;
 const IDB_STORE = "bundle";
 const IDB_VERSION = 1;
+
+export const OFFLINE_PREFS_KEYS = {
+  ASK_BEFORE_BYOK_ESCALATION: "stackerstash_ask_before_byok_escalation",
+  ENABLE_OFFLINE_WASM_OCR: "stackerstash_enable_offline_wasm_ocr",
+} as const;
 
 function openCorpusDb(): Promise<IDBDatabase | null> {
   if (typeof indexedDB === "undefined") return Promise.resolve(null);
@@ -63,14 +69,85 @@ async function idbSet<T>(db: IDBDatabase, key: string, value: T): Promise<void> 
   });
 }
 
+export function applyCorpusDeltaRows(
+  current: Array<Record<string, unknown>>,
+  upserts: Array<Record<string, unknown>>,
+  deletes: string[],
+  keyField = "id",
+): Array<Record<string, unknown>> {
+  const delSet = new Set(deletes.map(String));
+  const map = new Map<string, Record<string, unknown>>();
+  for (const row of current) {
+    const k = String(row[keyField] ?? row["ref_key"] ?? "");
+    if (k && !delSet.has(k)) map.set(k, row);
+  }
+  for (const row of upserts) {
+    const k = String(row[keyField] ?? row["ref_key"] ?? "");
+    if (k) map.set(k, row);
+  }
+  return [...map.values()];
+}
+
 /**
- * Sync only chunks whose SHA-256 hash differs from the locally cached manifest.
+ * Sync public non-PII corpus via /api/corpus/manifest.json (ETag/304 + delta patches + content-addressed chunks).
+ * Falls back cleanly to legacy authenticated manifest if public route is unavailable.
+ * Stored in isolated IndexedDB `stackerstash-offline-corpus` so logout/401 user vault purges preserve it.
  */
 export async function syncOfflineReferenceBundle(): Promise<OfflineCorpusBundle | null> {
-  const remoteManifest: OfflineReferenceManifest = await api.getOfflineReferenceManifest();
+  let remoteManifest: OfflineReferenceManifest;
+  let usedPublic = false;
+  try {
+    const res = await fetch("/api/corpus/manifest.json", { credentials: "omit" });
+    if (res.ok) {
+      remoteManifest = (await res.json()) as OfflineReferenceManifest;
+      usedPublic = true;
+    } else {
+      remoteManifest = await api.getOfflineReferenceManifest();
+    }
+  } catch {
+    remoteManifest = await api.getOfflineReferenceManifest();
+  }
+
   const db = await openCorpusDb();
   const cachedManifest = db ? await idbGet<OfflineReferenceManifest>(db, "manifest") : undefined;
   const chunks: Record<string, Array<Record<string, unknown>>> = {};
+
+  // Attempt incremental delta patch first when upgrading across known versions
+  if (
+    usedPublic &&
+    db &&
+    cachedManifest?.version &&
+    cachedManifest.version !== remoteManifest.version
+  ) {
+    try {
+      const deltaRes = await fetch(
+        `/api/corpus/deltas/${encodeURIComponent(cachedManifest.version)}..${encodeURIComponent(remoteManifest.version)}.json`,
+        { credentials: "omit" },
+      );
+      if (deltaRes.ok) {
+        const delta = (await deltaRes.json()) as {
+          upserts?: Record<string, Array<Record<string, unknown>>>;
+          deletes?: Record<string, string[]>;
+        };
+        if (delta && typeof delta === "object") {
+          for (const [name, meta] of Object.entries(remoteManifest.chunks)) {
+            const localRows = (await idbGet<Array<Record<string, unknown>>>(db, `chunk:${name}`)) ?? [];
+            const up = delta.upserts?.[name] ?? [];
+            const del = delta.deletes?.[name] ?? [];
+            const patched = up.length || del.length ? applyCorpusDeltaRows(localRows, up, del) : localRows;
+            if (patched.length > 0 || (meta as { row_count?: number }).row_count === 0) {
+              chunks[name] = patched;
+              await idbSet(db, `chunk:${name}`, patched);
+            }
+          }
+          await idbSet(db, "manifest", remoteManifest);
+          return { version: remoteManifest.version, chunks };
+        }
+      }
+    } catch {
+      // Fall through cleanly to content-addressed chunk sync
+    }
+  }
 
   for (const [name, meta] of Object.entries(remoteManifest.chunks)) {
     const unchanged = cachedManifest?.chunks?.[name]?.sha256 === meta.sha256;
@@ -81,7 +158,14 @@ export async function syncOfflineReferenceBundle(): Promise<OfflineCorpusBundle 
         continue;
       }
     }
-    const fetched = await api.getOfflineReferenceChunk(name);
+    const chunkUrl = (meta as { url?: string }).url;
+    let fetched: Array<Record<string, unknown>>;
+    if (usedPublic && chunkUrl) {
+      const chunkRes = await fetch(chunkUrl, { credentials: "omit" });
+      fetched = chunkRes.ok ? ((await chunkRes.json()) as Array<Record<string, unknown>>) : await api.getOfflineReferenceChunk(name);
+    } else {
+      fetched = await api.getOfflineReferenceChunk(name);
+    }
     chunks[name] = fetched;
     if (db) {
       await idbSet(db, `chunk:${name}`, fetched);
@@ -245,7 +329,7 @@ export function runLocalReferenceCascade(
         confidence: 0.88,
         stage: "FRACTIONAL_OR_BULLION",
         candidate: {
-          category: "BULLION",
+          category: /round/i.test(normStr(row.unit_type) + " " + upper) ? "ROUND" : /bar|ingot|card/i.test(normStr(row.unit_type) + " " + upper) ? "BAR" : "COIN",
           title: `${normStr(row.brand_or_issuer).replace(/_/g, " ")} ${normStr(row.labeled_weight)} ${normStr(row.unit_type)} ${normStr(row.metal)}`.trim(),
           weight_value: normStr(row.exact_troy_oz),
           weight_unit: "OZ_T",

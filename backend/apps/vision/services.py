@@ -1591,6 +1591,9 @@ def _record_vision_success(
     ocr_text: str = "",
     deadline: float | None = None,
     stage_a_checked: set[tuple[str, str]] | None = None,
+    gate_decision: str | None = None,
+    local_confidence: float | None = None,
+    escalation_reasons: list[str] | None = None,
 ) -> dict[str, Any]:
     effective_ocr = ocr_text or str((res.get("raw") or {}).get("ocr_text") or "")
     candidate = _normalize_candidate(res["parsed"], barcode_hint, ocr_text=effective_ocr)
@@ -1677,6 +1680,22 @@ def _record_vision_success(
         ),
         "cert_warnings": list(candidate.get("cert_warnings") or []),
         "quota_deferred": quota_deferred,
+        "gate_decision": gate_decision
+        or (
+            "LOCAL_PASS"
+            if provider_used in ("LOCAL_CATALOG", "COLLECTION_LEARNING", "CERT_LOOKUP", "CACHE")
+            else "ESCALATED_TEXT_LLM"
+            if provider_used == "OCR_TEXT"
+            else "DEFERRED_OFFLINE"
+            if quota_deferred
+            else "ESCALATED_VISION"
+        ),
+        "local_confidence": (
+            round(float(local_confidence), 4)
+            if local_confidence is not None
+            else round(float(candidate.get("ai_confidence") or 0.0), 4)
+        ),
+        "escalation_reasons": list(escalation_reasons or []),
     }
 
 
@@ -2060,6 +2079,8 @@ def identify_images(
     barcode_hint: str | None = None,
     intake_mode: str = "camera",
     identify_mode: str = "full",
+    force_vision_ai: bool = False,
+    allow_ai_escalation: bool = True,
 ) -> dict[str, Any]:
     """
     Identify item metadata using a local-first cascade:
@@ -2071,11 +2092,21 @@ def identify_images(
     """
     from apps.catalog.reference_catalog import match_static_reference
     from apps.vision.cache import lookup_cert_cache, lookup_image_cache
+    from apps.vision.confidence_gate import evaluate_confidence_gate, is_ocr_text_confident
 
     deadline = time.monotonic() + 35.0
+    last_gate: dict[str, Any] | None = (
+        {
+            "gate_decision": "ESCALATED_VISION",
+            "local_confidence": 0.0,
+            "escalation_reasons": ["USER_FORCED_AI"],
+        }
+        if force_vision_ai
+        else None
+    )
 
     # 1. Image hash cache hit (SHA-256 or close perceptual dHash)
-    cached_hit = lookup_image_cache(workspace, images)
+    cached_hit = None if force_vision_ai else lookup_image_cache(workspace, images)
     if cached_hit and cached_hit.get("parsed_candidate"):
         cached_provider = cached_hit.get("provider_used")
         if _cached_ocr_text_hit_is_safe(cached_provider, cached_hit.get("parsed_candidate")):
@@ -2125,7 +2156,7 @@ def identify_images(
                 hints["grade"] = cert_cached["grade"]
 
     stage_a_checked: set[tuple[str, str]] = set()
-    if identify_mode != "fast_local":
+    if identify_mode != "fast_local" and not force_vision_ai:
         cert_hit = _try_live_cert_identification(
             workspace=workspace,
             hints=hints,
@@ -2148,8 +2179,9 @@ def identify_images(
         )
     )
 
+    best_local_candidate: dict[str, Any] | None = None
     static_match = match_static_reference(ocr_text, hints)
-    if static_match and static_match.get("candidate") and not incomplete_slab:
+    if static_match and static_match.get("candidate"):
         merged_raw = dict(static_match["candidate"])
         specs = dict(static_match.get("specs") or {})
         for key in (
@@ -2181,15 +2213,47 @@ def identify_images(
         )
         enriched["static_ref_key"] = static_match.get("key")
         enriched["specs"] = specs
-        return _record_vision_success(
-            workspace,
-            "LOCAL_CATALOG",
-            {"parsed": enriched, "raw": {"ocr_text": ocr_text, "static_key": static_match.get("key")}},
-            images,
-            barcode_hint,
-            intake_mode,
-            warning="Identified locally via OCR + static collectible catalog (0 AI tokens).",
+        best_local_candidate = enriched
+        local_conf = float(
+            enriched.get("ai_confidence") or static_match.get("confidence") or 0.0
         )
+        gate = evaluate_confidence_gate(
+            local_confidence=local_conf,
+            candidate=enriched,
+            category=str(enriched.get("category") or "COIN"),
+            force_vision_ai=force_vision_ai,
+            allow_ai_escalation=allow_ai_escalation,
+            incomplete_slab=incomplete_slab,
+        )
+        last_gate = gate
+        if gate["should_short_circuit"]:
+            return _record_vision_success(
+                workspace,
+                "LOCAL_CATALOG",
+                {"parsed": enriched, "raw": {"ocr_text": ocr_text, "static_key": static_match.get("key")}},
+                images,
+                barcode_hint,
+                intake_mode,
+                warning="Identified locally via OCR + static collectible catalog (0 AI tokens).",
+                gate_decision="LOCAL_PASS",
+                local_confidence=gate["local_confidence"],
+                escalation_reasons=[],
+            )
+        if gate["gate_decision"] == "DEFERRED_OFFLINE" and not force_vision_ai:
+            return _record_vision_success(
+                workspace,
+                "LOCAL_CATALOG",
+                {"parsed": enriched, "raw": {"ocr_text": ocr_text, "static_key": static_match.get("key")}},
+                images,
+                barcode_hint,
+                intake_mode,
+                warning="AI escalation deferred; review local match or escalate manually.",
+                quota_deferred=True,
+                cache_result=False,
+                gate_decision="DEFERRED_OFFLINE",
+                local_confidence=gate["local_confidence"],
+                escalation_reasons=gate["escalation_reasons"],
+            )
 
     # Global collection learnings + static packs before Vision AI (community / non-BYOK path)
     learned_set_key: str | None = None
@@ -2220,7 +2284,8 @@ def identify_images(
                 )
             )
             if (
-                not incomplete_slab
+                not force_vision_ai
+                and not incomplete_slab
                 and float(learned.get("confidence") or 0.0) >= PROMOTE_MIN_CONFIDENCE
                 and has_grounded_identity
             ):
@@ -2357,13 +2422,17 @@ def identify_images(
     # Stay safely under Gunicorn's 60s worker timeout in production
     ollama_failed = False
     gemini_quota_hit = False
+    ocr_text_attempted = False
 
     # 3. Text-only LLM tier when OCR extracted rich text (avoids sending image tokens)
     if (
-        (deadline - time.monotonic()) > 2.0
+        not force_vision_ai
+        and allow_ai_escalation
+        and (deadline - time.monotonic()) > 2.0
         and len(ocr_text.strip()) >= 25
         and hints.get("has_usable_hints")
     ):
+        ocr_text_attempted = True
         ocr_text_res = _attempt_ocr_fallback(
             workspace=workspace,
             images=images,
@@ -2389,7 +2458,12 @@ def identify_images(
             and ocr_text_res.get("provider_used") == "OCR_TEXT"
             and (ocr_text_res.get("candidate", {}).get("title") or "").strip()
         ):
-            if _ocr_text_candidate_is_grounded(ocr_text, hints, ocr_text_res.get("candidate")):
+            ocr_ai_conf = (ocr_text_res.get("candidate") or {}).get("ai_confidence")
+            if not is_ocr_text_confident(ocr_ai_conf):
+                provider_errors.append(
+                    "OCR_TEXT: confidence below 0.70; escalating to Vision"
+                )
+            elif _ocr_text_candidate_is_grounded(ocr_text, hints, ocr_text_res.get("candidate")):
                 confirmed_cand = _confirm_slab_candidate_with_authority(
                     ocr_text_res["candidate"],
                     workspace=workspace,
@@ -2403,22 +2477,57 @@ def identify_images(
                     confirmed_cand.get("cert_verification_url") or confirmed_cand.get("verification_url") or ""
                 )
                 ocr_text_res["cert_warnings"] = list(confirmed_cand.get("cert_warnings") or [])
-                if float((ocr_text_res.get("candidate") or {}).get("ai_confidence") or 0.0) >= 0.70:
-                    try:
-                        from apps.vision.cache import store_image_cache
+                ocr_text_res["gate_decision"] = "ESCALATED_TEXT_LLM"
+                ocr_text_res["local_confidence"] = (
+                    (last_gate or {}).get("local_confidence")
+                    if last_gate
+                    else round(float(ocr_ai_conf or 0.0), 4)
+                )
+                ocr_text_res["escalation_reasons"] = list((last_gate or {}).get("escalation_reasons") or [])
+                try:
+                    from apps.vision.cache import store_image_cache
 
-                        store_image_cache(workspace, images, "OCR_TEXT", ocr_text_res["candidate"])
-                    except Exception as exc:
-                        logger.debug("Skipped OCR text image cache store: %s", exc)
+                    store_image_cache(workspace, images, "OCR_TEXT", ocr_text_res["candidate"])
+                except Exception as exc:
+                    logger.debug("Skipped OCR text image cache store: %s", exc)
                 ocr_text_res["warning"] = "Identified via OCR + text-only LLM (zero image tokens)."
                 return ocr_text_res
-            provider_errors.append(
-                "OCR_TEXT: rejected ungrounded candidate; escalating to Vision"
-            )
-            logger.info(
-                "OCR_TEXT grounding failed for title=%s; continuing to Vision",
-                (ocr_text_res.get("candidate") or {}).get("title"),
-            )
+            else:
+                provider_errors.append(
+                    "OCR_TEXT: rejected ungrounded candidate; escalating to Vision"
+                )
+                logger.info(
+                    "OCR_TEXT grounding failed for title=%s; continuing to Vision",
+                    (ocr_text_res.get("candidate") or {}).get("title"),
+                )
+
+    if not allow_ai_escalation and not force_vision_ai:
+        deferred_cand = _normalize_candidate(
+            best_local_candidate or hints or {},
+            barcode_hint,
+            ocr_text=ocr_text,
+        )
+        gate_reasons = list((last_gate or {}).get("escalation_reasons") or ["LOW_CONFIDENCE"])
+        job = IdentificationJob.objects.create(
+            workspace=workspace,
+            status=IdentificationJob.Status.MANUAL_FALLBACK,
+            provider_used="LOCAL_CATALOG" if best_local_candidate else "MANUAL",
+            parsed_candidate=deferred_cand,
+            error_message="AI escalation disabled by caller (DEFERRED_OFFLINE)",
+        )
+        v_status, v_warnings = _run_image_verification(images, deferred_cand, intake_mode)
+        return {
+            "job_id": str(job.id),
+            "provider_used": "LOCAL_CATALOG" if best_local_candidate else "MANUAL",
+            "candidate": deferred_cand,
+            "warning": "AI escalation deferred by user setting; review fields or tap Escalate to Vision AI anyway.",
+            "verification_status": v_status,
+            "verification_warnings": v_warnings,
+            "quota_deferred": True,
+            "gate_decision": "DEFERRED_OFFLINE",
+            "local_confidence": (last_gate or {}).get("local_confidence", 0.0),
+            "escalation_reasons": gate_reasons,
+        }
 
     # 4. Compact composite Vision AI escalation
     if ocr_text and ocr_text.strip():
@@ -2678,7 +2787,7 @@ def identify_images(
                 logger.warning("Ollama vision failed: %s", err_msg)
                 provider_errors.append(f"Ollama: {err_msg}")
 
-    if deadline - time.monotonic() >= 12.0:
+    if not force_vision_ai and not ocr_text_attempted and deadline - time.monotonic() >= 12.0:
         ocr_result = _attempt_ocr_fallback(
             workspace=workspace,
             images=images,

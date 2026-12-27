@@ -68,7 +68,7 @@ def api_security_headers_middleware(get_response):
         if request.path.startswith("/api/v1/public/"):
             response["X-Robots-Tag"] = "noindex, nofollow"
         if request.path.startswith("/api/"):
-            if request.path != "/api/v1/public/spots":
+            if request.path != "/api/v1/public/spots" and not request.path.startswith("/api/corpus/"):
                 response["Cache-Control"] = "no-store"
             if settings.DEBUG and request.path.rstrip("/") == "/api/v1/docs":
                 pass

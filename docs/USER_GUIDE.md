@@ -198,3 +198,8 @@ The native **iOS & Android** app (`mobile/`, React Native) is a full collection 
 - **Banknotes & Goldbacks:** Federal Reserve Bank districts (`A1`–`L12`) decode automatically, Star Notes check BEP print-run rarity tiers (`COMMON`, `SEMI_SCARCE`, `SCARCE`, `RARE`), US FRN signature pairings validate against Series years, and all 12 active Goldback states share exact fractional gold math (`1/4 = 0.00025`, `1/2 = 0.0005`, `1 = 0.001`, ..., `100 = 0.1` ozt).
 - **Bullion Bars & Assay:** LBMA Good Delivery, sovereign mint, and boutique refiners (`PAMP Suisse`, `Valcambi`, `Perth Mint`, `Argor-Heraeus`, `Metalor`, `Engelhard`, `Johnson Matthey`, `Geiger`, `Sunshine Minting`) normalize accreditation, purities, and standard bar/assay dimensions.
 - **Trading Cards:** All 9 card attributes are indexed directly on each item for fast SQL filtering/sorting, and optional facts-only **Pokémon**, **MTG**, and **Yu-Gi-Oh!** packs can be downloaded or removed locally without bloating the core app bundle.
+
+## Offline Corpus Delta Sync & AI Confidence Gate (`0.20.36`)
+
+- Static numismatic, banknote, refiner, and variety reference data is served from public, immutable, CDN-cacheable endpoints (`/api/corpus/manifest.json`, content-addressed chunks, compressed `.sqlite.gz`, and incremental delta patches) completely isolated from private user vault caches.
+- Local/OCR identification short-circuits before Vision AI **only** when confidence is `>= 88%` and required identity fields (e.g., series + year + denomination/mintmark) are resolved. Low-confidence or incomplete matches automatically escalate (or pause offline with a one-tap **Escalate to Vision AI anyway** option when BYOK confirmation guardrails are enabled).

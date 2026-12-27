@@ -1304,6 +1304,9 @@ export interface VisionIdentifyResponse {
   verification_status?: "VERIFIED" | "FLAGGED" | string;
   verification_warnings?: string[];
   quota_deferred?: boolean;
+  gate_decision?: "LOCAL_PASS" | "ESCALATED_TEXT_LLM" | "ESCALATED_VISION" | "DEFERRED_OFFLINE" | string;
+  local_confidence?: number;
+  escalation_reasons?: string[];
 }
 
 export interface ApiFetchOptions extends RequestInit {
@@ -2127,7 +2130,8 @@ export const api = {
     files: File[],
     barcodeHint?: string,
     intakeMode: "camera" | "upload" = "camera",
-    identifyMode: "full" | "fast_local" = "full"
+    identifyMode: "full" | "fast_local" = "full",
+    options?: { forceVisionAi?: boolean; allowAiEscalation?: boolean }
   ) => {
     const form = new FormData();
     files.forEach((f) => form.append("files", f));
@@ -2135,6 +2139,12 @@ export const api = {
     form.append("intake_mode", intakeMode);
     if (identifyMode !== "full") {
       form.append("identify_mode", identifyMode);
+    }
+    if (options?.forceVisionAi) {
+      form.append("force_vision_ai", "true");
+    }
+    if (options?.allowAiEscalation === false) {
+      form.append("allow_ai_escalation", "false");
     }
     return apiFetch<VisionIdentifyResponse>("/vision/identify", { method: "POST", body: form });
   },

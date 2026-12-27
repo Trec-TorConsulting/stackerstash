@@ -18,6 +18,7 @@ import {
   type AuthUser,
 } from "./lib/api";
 import { clearOfflineCache, setActiveOfflineUserId } from "./lib/offlineCache";
+import { syncOfflineReferenceBundle } from "./lib/offlineReferenceCascade";
 import { ComingSoonPage } from "./pages/ComingSoonPage";
 import { HelpCenterPage } from "./pages/HelpCenterPage";
 import { MarketingPage } from "./pages/MarketingPage";
@@ -131,6 +132,13 @@ export function AppRoutes() {
   const location = useLocation();
   const [user, setUser] = useState<AuthUser | null>(null);
   const [checking, setChecking] = useState(Boolean(getAuthToken()));
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      void syncOfflineReferenceBundle().catch(() => {});
+    }, 1500);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     let active = true;

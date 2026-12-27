@@ -21,6 +21,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useWorkspacePermissions } from '../../hooks/useWorkspacePermissions';
 import { exportInsuranceReport } from '../../services/insuranceReport';
 import { clearOfflineQueue } from '../../services/offlineQueue';
+import { getAskBeforeByokEscalation, setAskBeforeByokEscalation } from '../../services/offlineCorpus';
 import { useDataSaver } from '../../lib/responsiveImage';
 import {
   fetchSubscriptionProducts,
@@ -123,6 +124,10 @@ export const SettingsScreen: React.FC = () => {
     }
   };
   const { manual: dataSaverManual, setManual: setDataSaverManual } = useDataSaver();
+  const [askBeforeByok, setAskBeforeByok] = useState(false);
+  useEffect(() => {
+    void getAskBeforeByokEscalation().then(setAskBeforeByok);
+  }, []);
   const queryClient = useQueryClient();
   const { isOwner } = useWorkspacePermissions();
   const insets = useSafeAreaInsets();
@@ -691,6 +696,26 @@ export const SettingsScreen: React.FC = () => {
               accessibilityRole="switch"
               accessibilityLabel="Data Saver for images"
               accessibilityState={{ checked: dataSaverManual }}
+              trackColor={{ false: '#334155', true: '#F59E0B' }}
+              thumbColor="#FFFFFF"
+            />
+          </View>
+          <View style={[styles.switchRow, { marginTop: 12 }]}>
+            <View style={{ flex: 1, marginRight: 12 }}>
+              <Text style={styles.prefLabel}>Ask before paid BYOK Vision escalation</Text>
+              <Text style={styles.prefDesc}>
+                Pause low-confidence scans so you can choose before spending BYOK Vision AI tokens.
+              </Text>
+            </View>
+            <Switch
+              value={askBeforeByok}
+              onValueChange={(val) => {
+                setAskBeforeByok(val);
+                void setAskBeforeByokEscalation(val);
+              }}
+              accessibilityRole="switch"
+              accessibilityLabel="Ask before paid BYOK Vision escalation"
+              accessibilityState={{ checked: askBeforeByok }}
               trackColor={{ false: '#334155', true: '#F59E0B' }}
               thumbColor="#FFFFFF"
             />
