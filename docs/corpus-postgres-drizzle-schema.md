@@ -236,3 +236,24 @@ Additional composite indexes on `collectionitem`:
 - `cat_item_ws_est_grade_idx` on `(workspace_id, estimated_grade)`
 
 Canonical clean-room plates and series-eligibility rules live in `data/corpus/photograde_plates.json` and `data/corpus/designation_eligibility.json` (mirrored to backend, Web, and Mobile).
+
+## 7. Mintage, Survival, Cert Population & Unified Album Templates (`0.20.33`)
+
+Migrations `catalog.0035_mintage_survival_transitions_and_slot_tier`, `catalog.0036_backfill_cert_population_and_key_tier`, and `registry.0003_mintage_survival_transitions_and_slot_tier` add:
+
+| Table.Column | Type | Default / Nullable | Indexed |
+| --- | --- | --- | --- |
+| `collectionitem.key_date_tier` | `varchar(20)` enum (`COMMON`, `SEMI_KEY`, `KEY_DATE`, `CONDITIONAL_RARITY`) | `'COMMON'` | `(workspace_id, key_date_tier)` (`cat_item_ws_key_tier_idx`) |
+| `collectionitem.survival_estimate_total` | `bigint` unsigned | `NULL` | — |
+| `collectionitem.survival_estimate_ms65` | `bigint` unsigned | `NULL` | `(workspace_id, survival_estimate_ms65)` (`cat_item_ws_surv_ms65_idx`) |
+| `collectionitem.cert_population` | `integer` unsigned | `NULL` | — |
+| `collectionitem.cert_population_higher` | `integer` unsigned | `NULL` | — |
+| `collectionitem.transition_variant` | `varchar(48)` | `""` | — |
+| `staticnumismaticspec.key_date_tier` | `varchar(20)` | `'COMMON'` | — |
+| `staticnumismaticspec.survival_estimate_total` | `bigint` unsigned | `NULL` | — |
+| `staticnumismaticspec.survival_estimate_ms65` | `bigint` unsigned | `NULL` | — |
+| `registryslot.slot_tier` | `varchar(16)` enum (`KEY_DATE`, `SEMI_KEY`, `COMMON`, `VARIETY`) | `'COMMON'` | — |
+| `collectionpackslot.slot_tier` | `varchar(16)` enum (`KEY_DATE`, `SEMI_KEY`, `COMMON`, `VARIETY`) | `'COMMON'` | — |
+
+Additional composite indexes on `collectionitem`: `cat_item_ws_mintage_idx`, `cat_item_ws_key_date_idx`, `cat_item_ws_yr_mm_idx`, `cat_item_ws_series_idx`.
+Canonical `TEMPLATES` (including 76-slot `Dansco 7070` and Whitman Lincoln Cent #1/#2) seed both `RegistryTemplate` and `CollectionPack` from one loader.

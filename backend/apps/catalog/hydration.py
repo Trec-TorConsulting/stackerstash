@@ -18,6 +18,9 @@ SPEC_SCALAR_FIELDS = (
     "thickness_mm",
     "edge_type",
     "designer",
+    "key_date_tier",
+    "survival_estimate_total",
+    "survival_estimate_ms65",
     "vam_number",
     "fs_number",
     "breen_number",
@@ -484,6 +487,22 @@ def apply_cert_verification_to_item(
 
         pop_val = attrs.get("population")
         if pop_val is not None:
+            try:
+                pop_int = int(pop_val)
+                if pop_int >= 0 and item.cert_population != pop_int:
+                    item.cert_population = pop_int
+                    updated_fields.append("cert_population")
+            except (TypeError, ValueError):
+                pass
+            pop_hi_raw = attrs.get("population_higher")
+            if pop_hi_raw not in (None, ""):
+                try:
+                    pop_hi_int = int(pop_hi_raw)
+                    if pop_hi_int >= 0 and item.cert_population_higher != pop_hi_int:
+                        item.cert_population_higher = pop_hi_int
+                        updated_fields.append("cert_population_higher")
+                except (TypeError, ValueError):
+                    pass
             cats_dict = item.catalog_numbers if isinstance(item.catalog_numbers, dict) else {}
             cat_ref = str(cats_dict.get("PCGS") or cats_dict.get("PSA_SPEC") or cats_dict.get("static_ref_key") or "")
             asset_cls = (

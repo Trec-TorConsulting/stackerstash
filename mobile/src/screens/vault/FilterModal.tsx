@@ -32,6 +32,7 @@ export interface FilterCriteria {
   colorDesignation?: string;
   isDetailsGrade?: boolean;
   cacSticker?: string;
+  keyDateTier?: string;
   sortBy?: string;
 }
 
@@ -89,6 +90,8 @@ const SORT_OPTIONS = [
   { label: 'Title A–Z', value: 'title' },
   { label: 'Highest Grade', value: '-numeric_grade' },
   { label: 'Lowest Grade', value: 'numeric_grade' },
+  { label: 'Lowest Mintage', value: 'mintage' },
+  { label: 'Lowest MS-65 Survival', value: 'survival_estimate_ms65' },
   { label: 'FS #', value: 'fs_number' },
   { label: 'VAM #', value: 'vam_number' },
   { label: 'Overton #', value: 'overton_number' },
@@ -164,6 +167,7 @@ export const FilterModal: React.FC<FilterModalProps> = ({
       colorDesignation: '',
       isDetailsGrade: undefined,
       cacSticker: '',
+      keyDateTier: '',
       sortBy: '-created_at',
     };
     setDraft(emptyFilters);
@@ -502,6 +506,30 @@ export const FilterModal: React.FC<FilterModalProps> = ({
                   >
                     <Text style={[styles.pillText, isSelected && styles.pillTextActive]}>
                       {code || 'All'}
+                    </Text>
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
+
+            <Text style={styles.inputLabel}>Rarity Tier</Text>
+            <View style={styles.pillRow}>
+              {[
+                { label: 'All', value: '' },
+                { label: 'Key Date', value: 'KEY_DATE' },
+                { label: 'Semi-Key', value: 'SEMI_KEY' },
+                { label: 'Conditional Rarity', value: 'CONDITIONAL_RARITY' },
+                { label: 'Common', value: 'COMMON' },
+              ].map((opt) => {
+                const isSelected = (draft.keyDateTier || '') === opt.value;
+                return (
+                  <TouchableOpacity
+                    key={opt.label}
+                    style={[styles.pill, isSelected && styles.pillActive]}
+                    onPress={() => updateDraft((p) => ({ ...p, keyDateTier: opt.value }))}
+                  >
+                    <Text style={[styles.pillText, isSelected && styles.pillTextActive]}>
+                      {opt.label}
                     </Text>
                   </TouchableOpacity>
                 );

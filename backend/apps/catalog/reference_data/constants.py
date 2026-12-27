@@ -277,19 +277,24 @@ def detect_transition_year_metal(
 
         # War Nickels (1942-1945)
         if any(d in d_norm for d in ("nickel", "5c")):
-            is_war_nickel = False
-            if 1943 <= yr <= 1945:
-                is_war_nickel = True
-            elif yr == 1942 and mm_norm in ("P", "S"):
-                is_war_nickel = True
-
-            if is_war_nickel:
+            if yr == 1942 and mm_norm in ("P", ""):
+                return {
+                    "metal_type": "DUAL_COMPOSITION",
+                    "purity": Decimal("0.000000"),
+                    "composition": "1942-P Dual Composition: Cupronickel (0% Ag, no mintmark) OR 35% Silver War Nickel (large P above Monticello)",
+                    "transition_note": "1942-P Nickel requires visual mintmark check: large 'P' above Monticello = 35% silver (0.05626 ozt), no mintmark = cupronickel (0% silver).",
+                    "is_precious_metal": False,
+                    "requires_visual_check": True,
+                    "transition_variants": ["WAR_SILVER", "CUPRONICKEL"],
+                }
+            if 1943 <= yr <= 1945 or (yr == 1942 and mm_norm == "S"):
                 return {
                     "metal_type": "SILVER",
                     "purity": Decimal("0.350000"),
                     "composition": "56% Copper, 35% Silver, 9% Manganese",
                     "transition_note": "1942-1945 35% Silver War Nickel (Large mint mark over Monticello)",
                     "is_precious_metal": True,
+                    "transition_variants": ["WAR_SILVER"],
                 }
             return {
                 "metal_type": "NONE",
@@ -299,8 +304,32 @@ def detect_transition_year_metal(
                 "is_precious_metal": False,
             }
 
-        # Lincoln Cents (1982 copper vs zinc transition)
+        # Susan B. Anthony Dollar (1979-P Wide vs Narrow Rim transition)
+        if ("anthony" in d_norm or "sba" in d_norm or ("dollar" in d_norm and yr == 1979)):
+            if yr == 1979 and mm_norm in ("P", ""):
+                return {
+                    "metal_type": "NONE",
+                    "purity": Decimal("0.000000"),
+                    "composition": "Cupronickel Clad (8.10 g)",
+                    "transition_note": "1979-P SBA Dollar: check WIDE_RIM (Near Date — '1' nearly touches rim) vs NARROW_RIM.",
+                    "is_precious_metal": False,
+                    "requires_visual_check": True,
+                    "transition_variants": ["WIDE_RIM", "NARROW_RIM"],
+                }
+
+        # Lincoln Cents (1943 steel & 1982 copper vs zinc transition)
         if any(d in d_norm for d in ("cent", "penny", "1c")):
+            if yr == 1943:
+                return {
+                    "metal_type": "STEEL",
+                    "purity": Decimal("0.000000"),
+                    "composition": "Zinc-Coated Steel (2.70 grams, magnetic)",
+                    "transition_note": "1943 Wartime Steel Cent (2.70g magnetic). Non-magnetic 3.11g bronze is an extreme wrong-planchet rarity requiring certification.",
+                    "is_precious_metal": False,
+                    "requires_scale_verification": True,
+                    "wrong_planchet_alert": "Non-magnetic 3.11g 1943 bronze cent",
+                    "transition_variants": ["STEEL"],
+                }
             if yr <= 1981:
                 return {
                     "metal_type": "COPPER",
@@ -314,9 +343,10 @@ def detect_transition_year_metal(
                     "metal_type": "COPPER",
                     "purity": Decimal("0.950000"),
                     "composition": "1982 Transition: 95% Copper (3.11g) or Zinc core (2.50g)",
-                    "transition_note": "1982 Transition year (scale check required: 3.11g copper vs 2.50g zinc)",
+                    "transition_note": "1982 Transition year (scale check required: 3.11g copper vs 2.50g zinc; check Large vs Small Date)",
                     "is_precious_metal": True,
                     "requires_scale_verification": True,
+                    "transition_variants": ["COPPER_LARGE_DATE", "COPPER_SMALL_DATE", "ZINC_LARGE_DATE", "ZINC_SMALL_DATE"],
                 }
             return {
                 "metal_type": "NONE",

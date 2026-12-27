@@ -53,11 +53,20 @@ class CollectionPack(models.Model):
 class CollectionPackSlot(models.Model):
     """One checklist slot inside a CollectionPack."""
 
+    class SlotTier(models.TextChoices):
+        KEY_DATE = "KEY_DATE", "Key Date"
+        SEMI_KEY = "SEMI_KEY", "Semi-Key"
+        COMMON = "COMMON", "Common"
+        VARIETY = "VARIETY", "Variety"
+
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     pack = models.ForeignKey(CollectionPack, on_delete=models.CASCADE, related_name="slots")
     position = models.PositiveIntegerField()
     slot_key = models.SlugField(max_length=120)
     label = models.CharField(max_length=200)
+    slot_tier = models.CharField(
+        max_length=16, choices=SlotTier.choices, default=SlotTier.COMMON
+    )
     match_criteria_json = models.JSONField(default=dict, blank=True)
 
     class Meta:

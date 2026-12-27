@@ -138,8 +138,52 @@ export function NumismaticSpecsCard({ item, onSaveSpecs, isSaving }: NumismaticS
     },
     {
       key: "is_key_date",
-      label: "Key Date",
-      value: item.is_key_date ? "Yes" : null,
+      label: "Key Date Tier",
+      value:
+        item.key_date_tier && item.key_date_tier !== "COMMON"
+          ? item.key_date_tier.replace(/_/g, " ")
+          : item.is_key_date
+            ? "KEY DATE"
+            : null,
+    },
+    {
+      key: "survival_estimate_total",
+      label: "Est. Survival (Total)",
+      value: item.survival_estimate_total
+        ? item.survival_estimate_total.toLocaleString()
+        : null,
+    },
+    {
+      key: "survival_estimate_ms65",
+      label: "Est. Survival (MS-65)",
+      value: item.survival_estimate_ms65
+        ? item.survival_estimate_ms65.toLocaleString()
+        : null,
+    },
+    {
+      key: "conditional_rarity_ratio",
+      label: "MS-65 / Mintage Ratio",
+      value:
+        item.survival_estimate_ms65 && item.mintage
+          ? `${((item.survival_estimate_ms65 / item.mintage) * 100).toFixed(4)}%`
+          : null,
+    },
+    {
+      key: "cert_population",
+      label: "Cert Population",
+      value:
+        item.cert_population !== undefined && item.cert_population !== null
+          ? `${item.cert_population.toLocaleString()}${
+              item.cert_population_higher !== undefined && item.cert_population_higher !== null
+                ? ` (${item.cert_population_higher.toLocaleString()} higher)`
+                : ""
+            }`
+          : null,
+    },
+    {
+      key: "transition_variant",
+      label: "Transition Variant",
+      value: item.transition_variant ? item.transition_variant.replace(/_/g, " ") : null,
     },
     { key: "variety", label: "Variety / VAM", value: item.variety || null },
     { key: "vam_number", label: "VAM #", value: item.vam_number || null },

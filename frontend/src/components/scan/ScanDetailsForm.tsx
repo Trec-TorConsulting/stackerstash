@@ -63,6 +63,7 @@ export type ScanItemFormState = {
   mint_mark: string;
   mintage: number | null;
   is_key_date: boolean;
+  transition_variant?: string;
   composition: string;
   diameter_mm: string | null;
   thickness_mm: string | null;
@@ -645,6 +646,35 @@ export function ScanDetailsForm({
                 placeholder="e.g. XF45, AU58, BU"
                 className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm"
               />
+            </div>
+          )}
+
+          {form.category !== "CARD" && form.category !== "PAPER" && (
+            <div className="sm:col-span-2">
+              <label htmlFor="scan-transition-variant" className="block text-xs text-slate-400 mb-1">
+                Transition Variant (optional)
+              </label>
+              <select
+                id="scan-transition-variant"
+                name="transition_variant"
+                value={form.transition_variant || ""}
+                onChange={(e) => setForm({ ...form, transition_variant: e.target.value })}
+                className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm"
+              >
+                <option value="">None / Standard</option>
+                <option value="COPPER_LARGE_DATE">1982 Copper Large Date (3.11g)</option>
+                <option value="COPPER_SMALL_DATE">1982 Copper Small Date (3.11g)</option>
+                <option value="ZINC_LARGE_DATE">1982 Zinc Large Date (2.50g)</option>
+                <option value="ZINC_SMALL_DATE">1982 Zinc Small Date (2.50g)</option>
+                <option value="STEEL">1943 Steel Cent (2.70g magnetic)</option>
+                <option value="WAR_SILVER">1942-45 Wartime 35% Silver Nickel (Large P/D/S)</option>
+                <option value="CUPRONICKEL">1942 Cupronickel Nickel (0% Ag)</option>
+                <option value="SILVER_40">1965-70 40% Silver Kennedy Half</option>
+                <option value="SILVER_90">Pre-1965 90% Silver</option>
+                <option value="CLAD">Cupronickel Clad</option>
+                <option value="WIDE_RIM">1979-P SBA Wide Rim (Near Date)</option>
+                <option value="NARROW_RIM">1979-P SBA Narrow Rim</option>
+              </select>
             </div>
           )}
 

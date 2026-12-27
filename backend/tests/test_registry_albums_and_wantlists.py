@@ -87,12 +87,14 @@ def _morgan_album(user, ws):
 def test_seed_command_is_idempotent_and_creates_flagship_templates(capsys):
     call_command("seed_registry_templates")
     first_slots = RegistrySlot.objects.count()
-    assert RegistryTemplate.objects.count() == 6
+    assert RegistryTemplate.objects.count() == 8
     slugs = set(RegistryTemplate.objects.values_list("slug", flat=True))
     assert slugs == {
         "dansco-7070-us-type-set",
         "morgan-dollars",
         "lincoln-cents",
+        "lincoln-cents-whitman-1",
+        "lincoln-cents-whitman-2",
         "american-silver-eagles",
         "us-type-notes",
         "pokemon-base-set",
@@ -102,7 +104,7 @@ def test_seed_command_is_idempotent_and_creates_flagship_templates(capsys):
 
     call_command("seed_registry_templates")
     assert RegistrySlot.objects.count() == first_slots
-    assert RegistryTemplate.objects.count() == 6
+    assert RegistryTemplate.objects.count() == 8
 
 
 @pytest.mark.django_db

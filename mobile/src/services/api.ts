@@ -308,6 +308,12 @@ export interface CollectionItem {
   vendor?: string | null;
   mintage?: number | null;
   is_key_date?: boolean;
+  key_date_tier?: string | null;
+  survival_estimate_total?: number | null;
+  survival_estimate_ms65?: number | null;
+  cert_population?: number | null;
+  cert_population_higher?: number | null;
+  transition_variant?: string | null;
   variety?: string | null;
   vam_number?: string | null;
   fs_number?: string | null;
@@ -980,6 +986,18 @@ export const api = {
           title: string;
           flag_type: string;
           detail: string;
+        }>;
+      };
+      collection_completeness?: {
+        started_count: number;
+        collections: Array<{
+          set_key: string;
+          name: string;
+          owned: number;
+          total: number;
+          progress: number;
+          status: string;
+          missing: Array<{ slot_key: string; label: string; slot_tier?: string }>;
         }>;
       };
     }>('/valuation/reports'),

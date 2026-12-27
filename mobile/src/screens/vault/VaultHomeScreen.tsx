@@ -117,6 +117,7 @@ export const VaultHomeScreen: React.FC<{ navigation: any }> = ({ navigation }) =
             ? { is_details_grade: String(filters.isDetailsGrade) }
             : {}),
           ...(filters.cacSticker ? { cac_sticker: filters.cacSticker } : {}),
+          ...(filters.keyDateTier ? { key_date_tier: filters.keyDateTier } : {}),
           ...(filters.sortBy ? { sort: filters.sortBy } : {}),
         },
         signal
@@ -215,6 +216,7 @@ export const VaultHomeScreen: React.FC<{ navigation: any }> = ({ navigation }) =
     if (filters.colorDesignation) count++;
     if (filters.isDetailsGrade !== undefined) count++;
     if (filters.cacSticker) count++;
+    if (filters.keyDateTier) count++;
     if (filters.sortBy && filters.sortBy !== '-created_at') count++;
     return count;
   }, [filters]);

@@ -125,37 +125,121 @@ def _type(label: str, denom: str, lo: int, hi: int, *keywords: str, key: bool = 
 
 
 _DANSCO_7070: list[SlotSpec] = [
-    _type("Flowing Hair / Large Cent", "cent", 1793, 1857, "large cent", "liberty cap", "draped bust", "braided hair"),
-    _type("Flying Eagle Cent", "cent", 1856, 1858, "flying eagle"),
-    _type("Indian Head Cent", "cent", 1859, 1909, "indian head", "indian cent"),
-    _type("Lincoln Wheat Cent", "cent", 1909, 1958, "lincoln", "wheat"),
-    _type("Lincoln Memorial Cent", "cent", 1959, 2008, "lincoln", "memorial"),
-    _type("Two-Cent Piece", "two_cent", 1864, 1873, "two cent", "2 cent"),
-    _type("Shield Nickel", "nickel", 1866, 1883, "shield"),
-    _type("Liberty Head (V) Nickel", "nickel", 1883, 1913, "liberty head", "v nickel"),
-    _type("Buffalo Nickel", "nickel", 1913, 1938, "buffalo", "indian head"),
-    _type("Jefferson Nickel", "nickel", 1938, 2003, "jefferson"),
-    _type("Seated Liberty Dime", "dime", 1837, 1891, "seated"),
-    _type("Barber Dime", "dime", 1892, 1916, "barber"),
-    _type("Mercury Dime", "dime", 1916, 1945, "mercury", "winged liberty"),
-    _type("Roosevelt Dime", "dime", 1946, 2030, "roosevelt"),
-    _type("Seated Liberty Quarter", "quarter", 1838, 1891, "seated"),
-    _type("Barber Quarter", "quarter", 1892, 1916, "barber"),
-    _type("Standing Liberty Quarter", "quarter", 1916, 1930, "standing liberty"),
-    _type("Washington Quarter", "quarter", 1932, 1998, "washington"),
-    _type("Seated Liberty Half Dollar", "half_dollar", 1839, 1891, "seated"),
-    _type("Barber Half Dollar", "half_dollar", 1892, 1915, "barber"),
-    _type("Walking Liberty Half Dollar", "half_dollar", 1916, 1947, "walking liberty"),
-    _type("Franklin Half Dollar", "half_dollar", 1948, 1963, "franklin"),
-    _type("Kennedy Half Dollar", "half_dollar", 1964, 2030, "kennedy"),
-    _type("Seated Liberty Dollar", "dollar", 1840, 1873, "seated"),
-    _type("Trade Dollar", "dollar", 1873, 1885, "trade dollar", key=True),
-    _type("Morgan Dollar", "dollar", 1878, 1921, "morgan"),
-    _type("Peace Dollar", "dollar", 1921, 1935, "peace"),
-    _type("Eisenhower Dollar", "dollar", 1971, 1978, "eisenhower", "ike"),
-    _type("Susan B. Anthony Dollar", "dollar", 1979, 1999, "anthony", "sba"),
-    _type("Sacagawea / Native American Dollar", "dollar", 2000, 2030, "sacagawea", "native american"),
+    # Half Cents (4)
+    _type("Liberty Cap Half Cent (1793-1797)", "half_cent", 1793, 1797, "liberty cap", "half cent", key=True),
+    _type("Draped Bust Half Cent (1800-1808)", "half_cent", 1800, 1808, "draped bust", "half cent"),
+    _type("Classic Head Half Cent (1809-1836)", "half_cent", 1809, 1836, "classic head", "half cent"),
+    _type("Braided Hair Half Cent (1840-1857)", "half_cent", 1840, 1857, "braided hair", "half cent"),
+    # Large Cents (5)
+    _type("Flowing Hair / Chain Large Cent (1793)", "cent", 1793, 1793, "flowing hair", "chain cent", "wreath cent", key=True),
+    _type("Liberty Cap Large Cent (1793-1796)", "cent", 1793, 1796, "liberty cap", "large cent", key=True),
+    _type("Draped Bust Large Cent (1796-1807)", "cent", 1796, 1807, "draped bust", "large cent"),
+    _type("Classic Head Large Cent (1808-1814)", "cent", 1808, 1814, "classic head", "large cent"),
+    _type("Coronet / Braided Hair Large Cent (1816-1857)", "cent", 1816, 1857, "coronet", "braided hair", "large cent"),
+    # Small Cents (9)
+    _type("Flying Eagle Cent (1856-1858)", "cent", 1856, 1858, "flying eagle"),
+    _type("Indian Head Cent — Copper-Nickel (1859)", "cent", 1859, 1859, "indian head", "indian cent"),
+    _type("Indian Head Cent — CN Oak Wreath (1860-1864)", "cent", 1860, 1864, "indian head", "indian cent"),
+    _type("Indian Head Cent — Bronze (1864-1909)", "cent", 1864, 1909, "indian head", "indian cent"),
+    _type("Lincoln Wheat Cent — VDB (1909)", "cent", 1909, 1909, "lincoln", "vdb"),
+    _type("Lincoln Wheat Cent — Bronze (1909-1958)", "cent", 1909, 1958, "lincoln", "wheat"),
+    _type("Lincoln Cent — Wartime Steel (1943)", "cent", 1943, 1943, "lincoln", "steel"),
+    _type("Lincoln Memorial Cent — Bronze (1959-1982)", "cent", 1959, 1982, "lincoln", "memorial"),
+    _type("Lincoln Memorial / Shield Cent — Zinc (1982-Present)", "cent", 1982, 2030, "lincoln", "shield", "memorial"),
+    # Two-Cent & Three-Cent Pieces (3)
+    _type("Two-Cent Piece (1864-1873)", "two_cent", 1864, 1873, "two cent", "2 cent"),
+    _type("Three-Cent Silver (1851-1873)", "three_cent", 1851, 1873, "three cent silver", "trime"),
+    _type("Three-Cent Nickel (1865-1889)", "three_cent", 1865, 1889, "three cent nickel"),
+    # Half Dimes (4)
+    _type("Capped Bust Half Dime (1829-1837)", "half_dime", 1829, 1837, "capped bust", "half dime"),
+    _type("Seated Liberty Half Dime — Stars (1838-1853)", "half_dime", 1838, 1853, "seated", "half dime"),
+    _type("Seated Liberty Half Dime — Arrows (1853-1855)", "half_dime", 1853, 1855, "seated", "arrows", "half dime"),
+    _type("Seated Liberty Half Dime — Legend (1860-1873)", "half_dime", 1860, 1873, "seated", "legend", "half dime"),
+    # Nickels (8)
+    _type("Shield Nickel — With Rays (1866-1867)", "nickel", 1866, 1867, "shield", "rays"),
+    _type("Shield Nickel — No Rays (1867-1883)", "nickel", 1867, 1883, "shield"),
+    _type("Liberty Head (V) Nickel — No Cents (1883)", "nickel", 1883, 1883, "liberty head", "v nickel", "no cents"),
+    _type("Liberty Head (V) Nickel — With Cents (1883-1913)", "nickel", 1883, 1913, "liberty head", "v nickel"),
+    _type("Buffalo Nickel — Type 1 Raised Mound (1913)", "nickel", 1913, 1913, "buffalo", "type 1"),
+    _type("Buffalo Nickel — Type 2 Recessed (1913-1938)", "nickel", 1913, 1938, "buffalo"),
+    _type("Jefferson Nickel — Wartime Silver (1942-1945)", "nickel", 1942, 1945, "jefferson", "war nickel"),
+    _type("Jefferson Nickel — Cupronickel (1938-Present)", "nickel", 1938, 2030, "jefferson"),
+    # Dimes (8)
+    _type("Draped Bust Dime (1796-1807)", "dime", 1796, 1807, "draped bust", key=True),
+    _type("Capped Bust Dime (1809-1837)", "dime", 1809, 1837, "capped bust"),
+    _type("Seated Liberty Dime — Stars (1838-1860)", "dime", 1838, 1860, "seated"),
+    _type("Seated Liberty Dime — Arrows (1853-1855)", "dime", 1853, 1855, "seated", "arrows"),
+    _type("Seated Liberty Dime — Legend (1860-1891)", "dime", 1860, 1891, "seated", "legend"),
+    _type("Barber Dime (1892-1916)", "dime", 1892, 1916, "barber"),
+    _type("Mercury Dime (1916-1945)", "dime", 1916, 1945, "mercury", "winged liberty"),
+    _type("Roosevelt Dime — Silver (1946-1964)", "dime", 1946, 1964, "roosevelt"),
+    # Twenty-Cent Piece (1)
+    _type("Twenty-Cent Piece (1875-1878)", "twenty_cent", 1875, 1878, "twenty cent", "20 cent", key=True),
+    # Quarters (11)
+    _type("Capped Bust Quarter — Large (1815-1828)", "quarter", 1815, 1828, "capped bust", key=True),
+    _type("Capped Bust Quarter — Reduced (1831-1838)", "quarter", 1831, 1838, "capped bust"),
+    _type("Seated Liberty Quarter — No Motto (1838-1865)", "quarter", 1838, 1865, "seated"),
+    _type("Seated Liberty Quarter — Arrows & Rays (1853)", "quarter", 1853, 1853, "seated", "rays"),
+    _type("Seated Liberty Quarter — With Motto (1866-1891)", "quarter", 1866, 1891, "seated", "motto"),
+    _type("Barber Quarter (1892-1916)", "quarter", 1892, 1916, "barber"),
+    _type("Standing Liberty Quarter — Type 1 (1916-1917)", "quarter", 1916, 1917, "standing liberty", "type 1", key=True),
+    _type("Standing Liberty Quarter — Type 2 (1917-1930)", "quarter", 1917, 1930, "standing liberty"),
+    _type("Washington Quarter — Silver (1932-1964)", "quarter", 1932, 1964, "washington"),
+    _type("Washington Quarter — Clad (1965-1998)", "quarter", 1965, 1998, "washington"),
+    _type("Washington State / ATB Quarter (1999-Present)", "quarter", 1999, 2030, "state quarter", "atb", "washington"),
+    # Half Dollars (10)
+    _type("Draped Bust Half Dollar (1801-1807)", "half_dollar", 1801, 1807, "draped bust", key=True),
+    _type("Capped Bust Half Dollar — Lettered Edge (1807-1836)", "half_dollar", 1807, 1836, "capped bust"),
+    _type("Capped Bust Half Dollar — Reeded Edge (1836-1839)", "half_dollar", 1836, 1839, "capped bust", "reeded"),
+    _type("Seated Liberty Half Dollar — No Motto (1839-1866)", "half_dollar", 1839, 1866, "seated"),
+    _type("Seated Liberty Half Dollar — Arrows (1853-1855)", "half_dollar", 1853, 1855, "seated", "arrows"),
+    _type("Seated Liberty Half Dollar — With Motto (1866-1891)", "half_dollar", 1866, 1891, "seated", "motto"),
+    _type("Barber Half Dollar (1892-1915)", "half_dollar", 1892, 1915, "barber"),
+    _type("Walking Liberty Half Dollar (1916-1947)", "half_dollar", 1916, 1947, "walking liberty"),
+    _type("Franklin Half Dollar (1948-1963)", "half_dollar", 1948, 1963, "franklin"),
+    _type("Kennedy Half Dollar — Silver / Clad (1964-Present)", "half_dollar", 1964, 2030, "kennedy"),
+    # Dollars (9)
+    _type("Draped Bust Dollar (1795-1803)", "dollar", 1795, 1803, "draped bust", key=True),
+    _type("Seated Liberty Dollar — No Motto (1840-1865)", "dollar", 1840, 1865, "seated", key=True),
+    _type("Seated Liberty Dollar — With Motto (1866-1873)", "dollar", 1866, 1873, "seated", "motto", key=True),
+    _type("Trade Dollar (1873-1885)", "dollar", 1873, 1885, "trade dollar", key=True),
+    _type("Morgan Dollar (1878-1921)", "dollar", 1878, 1921, "morgan"),
+    _type("Peace Dollar (1921-1935)", "dollar", 1921, 1935, "peace"),
+    _type("Eisenhower Dollar (1971-1978)", "dollar", 1971, 1978, "eisenhower", "ike"),
+    _type("Susan B. Anthony Dollar (1979-1999)", "dollar", 1979, 1999, "anthony", "sba"),
+    _type("Sacagawea / Native American Dollar (2000-Present)", "dollar", 2000, 2030, "sacagawea", "native american"),
+    # Modern & Commemorative Issues (4) -> Total = 76 core slots
+    _type("Roosevelt Dime — Clad (1965-Present)", "dime", 1965, 2030, "roosevelt"),
+    _type("Washington Bicentennial Quarter (1976)", "quarter", 1976, 1976, "bicentennial", "quarter"),
+    _type("Kennedy Bicentennial Half Dollar (1976)", "half_dollar", 1976, 1976, "bicentennial", "half"),
+    _type("American Silver Eagle (1986-Present)", "dollar", 1986, 2030, "silver eagle", "american eagle"),
 ]
+
+
+def _lincoln_whitman_slots(start_year: int, end_year: int) -> list[SlotSpec]:
+    base = {"denomination": "cent", "keywords_any": ["lincoln", "wheat", "memorial"]}
+    slots: list[SlotSpec] = []
+    if start_year <= 1909 <= end_year:
+        slots.extend([
+            ("1909 VDB Lincoln Cent", {**base, "year": 1909, "mint_mark": "P", "keywords_any": ["vdb"]}, 1.0, False),
+            ("1909-S VDB Lincoln Cent", {**base, "year": 1909, "mint_mark": "S", "keywords_any": ["vdb"]}, 2.0, True),
+            ("1909 Lincoln Cent", {**base, "year": 1909, "mint_mark": "P", "exclude_keywords": ["vdb"]}, 1.0, False),
+            ("1909-S Lincoln Cent", {**base, "year": 1909, "mint_mark": "S", "exclude_keywords": ["vdb"]}, KEY_WEIGHT, True),
+        ])
+    for year in range(max(1910, start_year), end_year + 1):
+        if year in _LINCOLN_MINTS:
+            mints = _LINCOLN_MINTS[year]
+        elif year <= 1964:
+            mints = ("P", "D") if year in (1956, 1957, 1958, 1959, 1960, 1961, 1962, 1963, 1964) else ("P", "D", "S")
+        elif 1965 <= year <= 1967:
+            mints = ("P",)
+        else:
+            mints = ("P", "D", "S")
+        for mint in mints:
+            key = (year, mint) in _LINCOLN_KEYS
+            label = f"{year}-{mint} Lincoln Cent" if mint != "P" else f"{year} Lincoln Cent"
+            slots.append((label, {**base, "year": year, "mint_mark": mint}, KEY_WEIGHT if key else 1.0, key))
+    return slots
 
 # ---------------------------------------------------------------------------
 # US Small-Size Type Notes
@@ -258,6 +342,20 @@ TEMPLATES: list[TemplateSpec] = [
         "category": "COIN",
         "description": "Lincoln Wheat cent date and mint-mark set, 1909-1958.",
         "slots": _lincoln_slots(),
+    },
+    {
+        "slug": "lincoln-cents-whitman-1",
+        "name": "Lincoln Cents Whitman Folder #1 (1909–1940)",
+        "category": "COIN",
+        "description": "Classic Whitman #1 Lincoln Wheat Cent album folder, 1909-1940.",
+        "slots": _lincoln_whitman_slots(1909, 1940),
+    },
+    {
+        "slug": "lincoln-cents-whitman-2",
+        "name": "Lincoln Cents Whitman Folder #2 (1941–1974)",
+        "category": "COIN",
+        "description": "Classic Whitman #2 Lincoln Cent album folder, 1941-1974.",
+        "slots": _lincoln_whitman_slots(1941, 1974),
     },
     {
         "slug": "american-silver-eagles",

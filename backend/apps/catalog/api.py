@@ -177,6 +177,12 @@ class ItemIn(Schema):
     mint_mark: str = ""
     mintage: int | None = None
     is_key_date: bool = False
+    key_date_tier: str = CollectionItem.KeyDateTier.COMMON
+    survival_estimate_total: int | None = None
+    survival_estimate_ms65: int | None = None
+    cert_population: int | None = None
+    cert_population_higher: int | None = None
+    transition_variant: str = ""
     variety: str = ""
     vam_number: str = ""
     fs_number: str = ""
@@ -269,6 +275,12 @@ class ItemPatch(Schema):
     mint_mark: str | None = None
     mintage: int | None = None
     is_key_date: bool | None = None
+    key_date_tier: str | None = None
+    survival_estimate_total: int | None = None
+    survival_estimate_ms65: int | None = None
+    cert_population: int | None = None
+    cert_population_higher: int | None = None
+    transition_variant: str | None = None
     variety: str | None = None
     vam_number: str | None = None
     fs_number: str | None = None
@@ -386,6 +398,10 @@ class ItemOut(Schema):
     mint_mark: str
     mintage: int | None
     is_key_date: bool = False
+    key_date_tier: str = CollectionItem.KeyDateTier.COMMON
+    survival_estimate_total: int | None = None
+    survival_estimate_ms65: int | None = None
+    transition_variant: str = ""
     variety: str
     vam_number: str = ""
     fs_number: str = ""
@@ -653,15 +669,23 @@ def _item_to_out(
         cert_verification_source=item.cert_verification_source or "",
         cert_verification_url=item.cert_verification_url or "",
         cert_population=(
-            int(attrs["population"])
-            if attrs.get("population") not in (None, "") and str(attrs.get("population")).isdigit()
-            else None
+            item.cert_population
+            if item.cert_population is not None
+            else (
+                int(attrs["population"])
+                if attrs.get("population") not in (None, "") and str(attrs.get("population")).isdigit()
+                else None
+            )
         ),
         cert_population_higher=(
-            int(attrs["population_higher"])
-            if attrs.get("population_higher") not in (None, "")
-            and str(attrs.get("population_higher")).isdigit()
-            else None
+            item.cert_population_higher
+            if item.cert_population_higher is not None
+            else (
+                int(attrs["population_higher"])
+                if attrs.get("population_higher") not in (None, "")
+                and str(attrs.get("population_higher")).isdigit()
+                else None
+            )
         ),
         cert_warnings=list(attrs.get("cert_warnings") or []),
         grade=item.grade,
@@ -710,6 +734,10 @@ def _item_to_out(
         mint_mark=item.mint_mark,
         mintage=item.mintage,
         is_key_date=bool(item.is_key_date),
+        key_date_tier=item.key_date_tier,
+        survival_estimate_total=item.survival_estimate_total,
+        survival_estimate_ms65=item.survival_estimate_ms65,
+        transition_variant=item.transition_variant,
         variety=item.variety,
         vam_number=item.vam_number,
         fs_number=item.fs_number,
@@ -1062,6 +1090,9 @@ def list_items(
     slab_generation: str | None = None,
     min_numeric_grade: Decimal | None = None,
     max_numeric_grade: Decimal | None = None,
+    key_date_tier: str | None = None,
+    is_key_date: bool | None = None,
+    transition_variant: str | None = None,
     tag: str | None = None,
     is_estimate: bool | None = None,
     q: str | None = None,
@@ -1148,6 +1179,12 @@ def list_items(
         qs = qs.filter(numeric_grade__gte=min_numeric_grade)
     if max_numeric_grade is not None:
         qs = qs.filter(numeric_grade__lte=max_numeric_grade)
+    if key_date_tier:
+        qs = qs.filter(key_date_tier=key_date_tier.strip().upper())
+    if is_key_date is not None:
+        qs = qs.filter(is_key_date=is_key_date)
+    if transition_variant:
+        qs = qs.filter(transition_variant=transition_variant.strip().upper())
     if has_attribution is not None:
         attr_q = (
             ~Q(fs_number="")
@@ -1222,6 +1259,12 @@ def list_items(
         "-last_verified_at": ("-last_verified_at", "-id"),
         "numeric_grade": (F("numeric_grade").asc(nulls_last=True), "id"),
         "-numeric_grade": (F("numeric_grade").desc(nulls_last=True), "-id"),
+        "mintage": (F("mintage").asc(nulls_last=True), "id"),
+        "-mintage": (F("mintage").desc(nulls_last=True), "-id"),
+        "survival_estimate_ms65": (F("survival_estimate_ms65").asc(nulls_last=True), "id"),
+        "-survival_estimate_ms65": (F("survival_estimate_ms65").desc(nulls_last=True), "-id"),
+        "key_date_tier": ("key_date_tier", "id"),
+        "-key_date_tier": ("-key_date_tier", "-id"),
     }
 
     if not tag and sort in sql_order_map:
@@ -1378,6 +1421,12 @@ _EDITABLE_ITEM_FIELDS = {
     "mint_mark",
     "mintage",
     "is_key_date",
+    "key_date_tier",
+    "survival_estimate_total",
+    "survival_estimate_ms65",
+    "cert_population",
+    "cert_population_higher",
+    "transition_variant",
     "variety",
     "vam_number",
     "fs_number",
@@ -1500,6 +1549,7 @@ def _validate_item_choices_and_bounds(data: dict[str, Any]) -> None:
         "details_reason": set(CollectionItem.DetailsReason.values),
         "cac_sticker": set(CollectionItem.CacSticker.values),
         "eye_appeal_tier": set(CollectionItem.EyeAppealTier.values),
+        "key_date_tier": set(CollectionItem.KeyDateTier.values),
     }
     for field, allowed in strict_enum_map.items():
         if field in data and data[field] is not None:
@@ -1640,6 +1690,12 @@ def create_item(request, payload: ItemIn):
     item.mint_mark = payload.mint_mark
     item.mintage = payload.mintage
     item.is_key_date = bool(payload.is_key_date)
+    item.key_date_tier = data.get("key_date_tier") or CollectionItem.KeyDateTier.COMMON
+    item.survival_estimate_total = payload.survival_estimate_total
+    item.survival_estimate_ms65 = payload.survival_estimate_ms65
+    item.cert_population = payload.cert_population
+    item.cert_population_higher = payload.cert_population_higher
+    item.transition_variant = (payload.transition_variant or "").strip().upper()
     item.variety = payload.variety
     item.vam_number = data["vam_number"]
     item.fs_number = data["fs_number"]
@@ -1963,6 +2019,12 @@ SPEC_FIELDS = {
     "mint_mark",
     "mintage",
     "is_key_date",
+    "key_date_tier",
+    "survival_estimate_total",
+    "survival_estimate_ms65",
+    "cert_population",
+    "cert_population_higher",
+    "transition_variant",
     "variety",
     "vam_number",
     "fs_number",

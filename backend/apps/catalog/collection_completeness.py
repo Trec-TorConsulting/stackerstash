@@ -178,7 +178,11 @@ def build_collection_completeness(
             if matched:
                 owned_keys.add(slot_key)
             else:
-                missing.append({"slot_key": slot_key, "label": label})
+                missing.append({
+                    "slot_key": slot_key,
+                    "label": label,
+                    "slot_tier": str(slot.get("slot_tier") or criteria.get("slot_tier") or "COMMON"),
+                })
 
         total = len(slots)
         owned_n = len(owned_keys)
@@ -435,12 +439,16 @@ def _upsert_pack(
     )
     pack.slots.all().delete()
     for i, slot in enumerate(slots):
-        criteria = {k: v for k, v in slot.items() if k not in ("slot_key", "label")}
+        criteria = {k: v for k, v in slot.items() if k not in ("slot_key", "label", "slot_tier")}
+        tier = str(slot.get("slot_tier") or ("KEY_DATE" if slot.get("is_key_date") else "COMMON")).upper()
+        if tier not in {"KEY_DATE", "SEMI_KEY", "COMMON", "VARIETY"}:
+            tier = "COMMON"
         CollectionPackSlot.objects.create(
             pack=pack,
             position=i + 1,
             slot_key=str(slot["slot_key"])[:120],
             label=str(slot["label"])[:200],
+            slot_tier=tier,
             match_criteria_json=criteria,
         )
     return was_created
@@ -475,10 +483,16 @@ def seed_core_collection_packs() -> int:
         if was:
             created += 1
 
-    # Goldback denominations from banknote pack / common matrix
+    # Official Goldback denominations (1/4 through 100 — no 20 Goldback exists)
     gb_slots = [
-        {"slot_key": d, "label": f"{d} Goldback", "denomination": d, "series": "Goldback"}
-        for d in ("1", "5", "10", "20", "50")
+        {
+            "slot_key": d.replace("/", "-"),
+            "label": f"{d} Goldback",
+            "denomination": d,
+            "series": "Goldback",
+            "slot_tier": "KEY_DATE" if d in ("50", "100") else "COMMON",
+        }
+        for d in ("1/4", "1/2", "1", "2", "5", "10", "25", "50", "100")
     ]
     if _upsert_pack(
         set_key="goldbacks",

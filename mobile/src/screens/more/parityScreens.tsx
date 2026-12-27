@@ -27,16 +27,35 @@ function AlbumCreateForm({
   const [name, setName] = useState('');
   const [busy, setBusy] = useState(false);
 
+  const [templates, setTemplates] = useState<any[]>([]);
+  const [templateId, setTemplateId] = useState<string>('');
+
+  React.useEffect(() => {
+    let active = true;
+    parityApi.listRegistryTemplates?.()
+      .then((rows) => {
+        if (active && Array.isArray(rows)) setTemplates(rows);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const submit = async () => {
     const trimmed = name.trim();
-    if (!trimmed) {
-      Alert.alert('Name required', 'Enter an album name.');
+    if (!trimmed && !templateId) {
+      Alert.alert('Name required', 'Enter an album name or pick an official template.');
       return;
     }
     setBusy(true);
     try {
-      const created = await parityApi.createAlbum({ name: trimmed });
+      const payload: Record<string, unknown> = templateId
+        ? { name: trimmed || templates.find((t) => String(t.id) === templateId)?.name || 'Album', template_id: templateId, auto_match: true }
+        : { name: trimmed };
+      const created = await parityApi.createAlbum(payload);
       setName('');
+      setTemplateId('');
       await onCreated(created);
     } catch (err: any) {
       Alert.alert('Create Failed', err?.message || 'Unable to create album.');
@@ -47,6 +66,37 @@ function AlbumCreateForm({
 
   return (
     <View style={formStyles.card}>
+      {templates.length > 0 ? (
+        <>
+          <Text style={formStyles.label}>Official Template (optional)</Text>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 8 }}>
+            {templates.slice(0, 8).map((tpl) => {
+              const selected = templateId === String(tpl.id);
+              return (
+                <TouchableOpacity
+                  key={String(tpl.id)}
+                  onPress={() => {
+                    setTemplateId(selected ? '' : String(tpl.id));
+                    if (!name.trim() && !selected) setName(String(tpl.name || ''));
+                  }}
+                  style={{
+                    paddingHorizontal: 8,
+                    paddingVertical: 5,
+                    borderRadius: 8,
+                    borderWidth: 1,
+                    borderColor: selected ? '#F59E0B' : '#334155',
+                    backgroundColor: selected ? 'rgba(245,158,11,0.2)' : '#020617',
+                  }}
+                >
+                  <Text style={{ color: selected ? '#FDE68A' : '#CBD5E1', fontSize: 11, fontWeight: '600' }}>
+                    {String(tpl.name || tpl.slug)} ({tpl.slot_count ?? 0})
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
+        </>
+      ) : null}
       <Text style={formStyles.label}>Album Name</Text>
       <TextInput
         style={formStyles.input}
@@ -68,6 +118,167 @@ function AlbumCreateForm({
   );
 }
 
+function AlbumDetailActions({
+  row,
+  canEdit,
+  reload,
+  close,
+}: {
+  row: any;
+  canEdit: boolean;
+  reload: () => Promise<void>;
+  close: () => void;
+}) {
+  const [detail, setDetail] = useState<any>(row?.slots ? row : null);
+  const [whatIfResult, setWhatIfResult] = useState<string>('');
+  const [busy, setBusy] = useState(false);
+
+  React.useEffect(() => {
+    if (!row?.id || row?.slots) return;
+    let active = true;
+    parityApi.getAlbum?.(String(row.id))
+      .then((res) => {
+        if (active && res) setDetail(res);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [row?.id]);
+
+  const slots: any[] = Array.isArray(detail?.slots) ? detail.slots : [];
+
+  return (
+    <View style={{ gap: 8 }}>
+      {slots.length > 0 ? (
+        <View style={{ gap: 4 }}>
+          <Text style={formStyles.label}>Slot Grid ({slots.length} slots)</Text>
+          {slots.slice(0, 12).map((slot) => {
+            const owned = slot.status === 'OWNED';
+            const tier = String(slot.slot_tier || (slot.is_key_date ? 'KEY_DATE' : 'COMMON')).toUpperCase();
+            const badge =
+              tier === 'KEY_DATE'
+                ? 'Key Date'
+                : tier === 'SEMI_KEY'
+                  ? 'Semi-Key'
+                  : tier === 'VARIETY'
+                    ? 'Variety'
+                    : 'Common';
+            return (
+              <View
+                key={slot.position}
+                style={{
+                  flexDirection: 'row',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  paddingVertical: 4,
+                  borderBottomWidth: 1,
+                  borderBottomColor: '#1E293B',
+                }}
+              >
+                <Text style={{ color: owned ? '#F8FAFC' : '#94A3B8', fontSize: 12, flex: 1 }}>
+                  {slot.position}. {slot.label}
+                </Text>
+                <Text
+                  style={{
+                    color: owned ? '#34D399' : tier === 'KEY_DATE' ? '#FBBF24' : '#64748B',
+                    fontSize: 10,
+                    fontWeight: '700',
+                  }}
+                >
+                  {owned ? 'Owned' : badge}
+                </Text>
+              </View>
+            );
+          })}
+        </View>
+      ) : null}
+
+      {whatIfResult ? (
+        <Text style={{ color: '#FDE68A', fontSize: 12 }}>{whatIfResult}</Text>
+      ) : null}
+
+      {canEdit && row?.id ? (
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+          <TouchableOpacity
+            style={formStyles.submitBtn}
+            disabled={busy}
+            onPress={async () => {
+              setBusy(true);
+              try {
+                const updated = await parityApi.autoMatchAlbum(String(row.id));
+                setDetail(updated);
+                await reload();
+              } catch (err: any) {
+                Alert.alert('Auto-match failed', err?.message || 'Unable to match items.');
+              } finally {
+                setBusy(false);
+              }
+            }}
+            testID="album-automatch-btn"
+          >
+            <Text style={formStyles.submitText}>Auto-Match</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={formStyles.submitBtn}
+            disabled={busy}
+            onPress={async () => {
+              setBusy(true);
+              try {
+                const firstMissing = slots.find((s) => s.status !== 'OWNED');
+                const sim = await parityApi.whatIfAlbum(String(row.id), {
+                  position: firstMissing?.position ?? 1,
+                  grade: 'MS-65',
+                });
+                setWhatIfResult(`What-If MS-65 score: ${sim?.projected_score ?? sim?.score ?? '—'}`);
+              } catch (err: any) {
+                Alert.alert('What-If failed', err?.message || 'Unable to simulate upgrade.');
+              } finally {
+                setBusy(false);
+              }
+            }}
+            testID="album-whatif-btn"
+          >
+            <Text style={formStyles.submitText}>What-If</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={formStyles.submitBtn}
+            disabled={busy}
+            onPress={async () => {
+              setBusy(true);
+              try {
+                const res = await parityApi.pushMissingToWantList(String(row.id), {});
+                Alert.alert('Want List updated', `Added ${res?.created_count ?? 0} missing slots.`);
+              } catch (err: any) {
+                Alert.alert('Push failed', err?.message || 'Unable to push missing slots.');
+              } finally {
+                setBusy(false);
+              }
+            }}
+            testID="album-push-wantlist-btn"
+          >
+            <Text style={formStyles.submitText}>Push Missing</Text>
+          </TouchableOpacity>
+        </View>
+      ) : null}
+
+      {canEdit && row?.id ? (
+        <TouchableOpacity
+          style={formStyles.dangerBtn}
+          onPress={async () => {
+            await parityApi.deleteAlbum(String(row.id));
+            close();
+            await reload();
+          }}
+          testID="album-delete-btn"
+        >
+          <Text style={formStyles.dangerText}>Delete Album</Text>
+        </TouchableOpacity>
+      ) : null}
+    </View>
+  );
+}
+
 export function AlbumsScreen() {
   return (
     <ParityListScreen
@@ -81,20 +292,9 @@ export function AlbumsScreen() {
         emptyMessage: 'No registry albums yet.',
         createLabel: 'New Album',
         renderCreateForm: ({ onCreated }) => <AlbumCreateForm onCreated={onCreated} />,
-        renderDetailActions: ({ row, canEdit, reload, close }) =>
-          canEdit && row?.id ? (
-            <TouchableOpacity
-              style={formStyles.dangerBtn}
-              onPress={async () => {
-                await parityApi.deleteAlbum(String(row.id));
-                close();
-                await reload();
-              }}
-              testID="album-delete-btn"
-            >
-              <Text style={formStyles.dangerText}>Delete Album</Text>
-            </TouchableOpacity>
-          ) : null,
+        renderDetailActions: ({ row, canEdit, reload, close }) => (
+          <AlbumDetailActions row={row} canEdit={canEdit} reload={reload} close={close} />
+        ),
       }}
     />
   );

@@ -339,6 +339,12 @@ class CollectionItem(models.Model):
         ABOVE_AVG = "ABOVE_AVG", "Above Average"
         PREMIUM = "PREMIUM", "Premium / Monster"
 
+    class KeyDateTier(models.TextChoices):
+        COMMON = "COMMON", "Common"
+        SEMI_KEY = "SEMI_KEY", "Semi-Key"
+        KEY_DATE = "KEY_DATE", "Key Date"
+        CONDITIONAL_RARITY = "CONDITIONAL_RARITY", "Conditional Rarity"
+
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     workspace = models.ForeignKey(
         Workspace, on_delete=models.CASCADE, related_name="items"
@@ -480,6 +486,16 @@ class CollectionItem(models.Model):
     mint_mark = models.CharField(max_length=16, blank=True, default="")
     mintage = models.PositiveBigIntegerField(null=True, blank=True)
     is_key_date = models.BooleanField(default=False)
+    key_date_tier = models.CharField(
+        max_length=20,
+        choices=KeyDateTier.choices,
+        default=KeyDateTier.COMMON,
+    )
+    survival_estimate_total = models.PositiveBigIntegerField(null=True, blank=True)
+    survival_estimate_ms65 = models.PositiveBigIntegerField(null=True, blank=True)
+    cert_population = models.PositiveIntegerField(null=True, blank=True)
+    cert_population_higher = models.PositiveIntegerField(null=True, blank=True)
+    transition_variant = models.CharField(max_length=48, blank=True, default="")
     variety = models.CharField(max_length=120, blank=True, default="")
     vam_number = models.CharField(max_length=32, blank=True, default="")
     fs_number = models.CharField(max_length=32, blank=True, default="")
@@ -608,6 +624,12 @@ class CollectionItem(models.Model):
             models.Index(fields=["workspace", "cac_sticker"], name="cat_item_ws_cac_idx"),
             models.Index(fields=["workspace", "grade"], name="cat_item_ws_grade_idx"),
             models.Index(fields=["workspace", "estimated_grade"], name="cat_item_ws_est_grade_idx"),
+            models.Index(fields=["workspace", "mintage"], name="cat_item_ws_mintage_idx"),
+            models.Index(fields=["workspace", "is_key_date"], name="cat_item_ws_key_date_idx"),
+            models.Index(fields=["workspace", "key_date_tier"], name="cat_item_ws_key_tier_idx"),
+            models.Index(fields=["workspace", "survival_estimate_ms65"], name="cat_item_ws_surv_ms65_idx"),
+            models.Index(fields=["workspace", "year", "mint_mark"], name="cat_item_ws_yr_mm_idx"),
+            models.Index(fields=["workspace", "series"], name="cat_item_ws_series_idx"),
         ]
         constraints = [
             models.UniqueConstraint(

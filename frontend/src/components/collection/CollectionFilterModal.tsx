@@ -62,6 +62,8 @@ interface CollectionFilterModalProps {
   onIsDetailsGradeChange?: (value: string) => void;
   cacSticker?: string;
   onCacStickerChange?: (value: string) => void;
+  keyDateTier?: string;
+  onKeyDateTierChange?: (value: string) => void;
   activeFilterCount: number;
   onClearAll: () => void;
 }
@@ -120,6 +122,8 @@ export function CollectionFilterModal({
   onIsDetailsGradeChange,
   cacSticker = "",
   onCacStickerChange,
+  keyDateTier = "",
+  onKeyDateTierChange,
   activeFilterCount,
   onClearAll,
 }: CollectionFilterModalProps) {
@@ -173,6 +177,10 @@ export function CollectionFilterModal({
               <option value="title">Title A–Z</option>
               <option value="-numeric_grade">Highest Grade (Numeric)</option>
               <option value="numeric_grade">Lowest Grade (Numeric)</option>
+              <option value="mintage">Lowest Mintage</option>
+              <option value="-mintage">Highest Mintage</option>
+              <option value="survival_estimate_ms65">Lowest MS-65 Survival</option>
+              <option value="-survival_estimate_ms65">Highest MS-65 Survival</option>
               <option value="fs_number">FS #</option>
               <option value="vam_number">VAM #</option>
               <option value="overton_number">Overton #</option>
@@ -581,6 +589,26 @@ export function CollectionFilterModal({
                     <option value="">All Items</option>
                     <option value="GREEN">CAC Green Bean</option>
                     <option value="GOLD">CAC Gold Bean</option>
+                  </select>
+                </div>
+              )}
+              {onKeyDateTierChange && (
+                <div>
+                  <label htmlFor="collection-key-tier-filter" className="block text-xs text-slate-400 mb-1">
+                    Rarity Tier
+                  </label>
+                  <select
+                    id="collection-key-tier-filter"
+                    aria-label="Filter by key date tier"
+                    value={keyDateTier}
+                    onChange={(e) => onKeyDateTierChange(e.target.value)}
+                    className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-100"
+                  >
+                    <option value="">All Tiers</option>
+                    <option value="KEY_DATE">Key Date</option>
+                    <option value="SEMI_KEY">Semi-Key</option>
+                    <option value="CONDITIONAL_RARITY">Conditional Rarity</option>
+                    <option value="COMMON">Common</option>
                   </select>
                 </div>
               )}

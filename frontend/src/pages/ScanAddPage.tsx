@@ -390,6 +390,7 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
     mint_mark: "",
     mintage: null as number | null,
     is_key_date: false,
+    transition_variant: "",
     composition: "",
     diameter_mm: null as string | null,
     thickness_mm: null as string | null,

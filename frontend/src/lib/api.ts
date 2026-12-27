@@ -471,6 +471,12 @@ export interface CollectionItem {
   mint_mark?: string;
   mintage?: number | null;
   is_key_date?: boolean;
+  key_date_tier?: string;
+  survival_estimate_total?: number | null;
+  survival_estimate_ms65?: number | null;
+  cert_population?: number | null;
+  cert_population_higher?: number | null;
+  transition_variant?: string;
   variety?: string;
   vam_number?: string;
   fs_number?: string;
@@ -885,6 +891,7 @@ export interface RegistrySlot {
   label: string;
   weight: number;
   is_key_date: boolean;
+  slot_tier?: string;
   status: "OWNED" | "MISSING";
   manual_override: boolean;
   item: RegistrySlotItem | null;

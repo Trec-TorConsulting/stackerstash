@@ -60,6 +60,7 @@ class SlotDefOut(Schema):
     label: str
     weight: float
     is_key_date: bool
+    slot_tier: str = "COMMON"
     match_criteria: dict[str, Any]
 
 
@@ -104,6 +105,7 @@ class SlotOut(Schema):
     label: str
     weight: float
     is_key_date: bool
+    slot_tier: str = "COMMON"
     status: str
     manual_override: bool
     item: SlotItemOut | None = None
@@ -376,6 +378,7 @@ def get_template(request, template_id: UUID):
             label=s.label,
             weight=float(s.weight),
             is_key_date=s.is_key_date,
+            slot_tier=s.slot_tier,
             match_criteria=s.match_criteria_json or {},
         )
         for s in t.slots.all()

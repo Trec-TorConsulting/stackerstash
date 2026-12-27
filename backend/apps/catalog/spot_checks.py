@@ -290,6 +290,19 @@ def _transition_and_metallurgy_checks(candidate: dict[str, Any], specs: dict[str
                     priority=2,
                 )
             )
+        elif year == 1979 and ("susan b" in title_l or "anthony" in title_l or "sba" in title_l or "dollar" in denom_l):
+            checks.append(
+                _make_check(
+                    kind="VARIETY",
+                    title="1979-P SBA Wide Rim (Near Date) vs Narrow Rim",
+                    how_to_check=[
+                        "Inspect the gap between the date '1979' and the bottom rim on the obverse.",
+                        "WIDE_RIM (Near Date): the '1' in 1979 nearly touches the rim — significantly scarcer than standard Narrow Rim.",
+                    ],
+                    pmd_check="Rim hits or dents can distort spacing; verify uniform wide rim all around.",
+                    priority=2,
+                )
+            )
 
     # Fractional grain / avoirdupois copper guardrails
     if "grain" in denom_l or "grain" in title_l:
