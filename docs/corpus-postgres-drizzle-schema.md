@@ -267,3 +267,12 @@ Migration `accounts.0028_user_experience_mode` adds:
 | `accounts_user.experience_mode` | `varchar(12)` enum (`BEGINNER`, `ADVANCED`, `DEALER`) | `'BEGINNER'` | B-tree (`db_index=True`) |
 
 Strictly decoupled from `PlanTier.DEALER_PRO` commercial billing entitlements.
+
+## 9. Multi-Asset Indexed Fields & Opt-In TCG Packs (`0.20.35`)
+
+Migrations `catalog.0037_multi_asset_indexed_fields` + `catalog.0038_backfill_multi_asset_card_fields` promote and add 23 indexed columns on `collectionitem`:
+- **Trading Cards (9):** `card_game`, `set_name`, `set_code`, `card_number`, `card_rarity` (API alias `rarity`), `card_finish`, `card_edition`, `card_language` (API alias `language`), `raw_condition`. Indexes: `cat_item_ws_card_key_idx`, `cat_item_ws_card_set_idx`, `cat_item_ws_card_rar_idx`.
+- **Paper / Goldbacks (9):** `frb_district`, `series_year`, `treasurer_signature`, `secretary_signature`, `seal_color`, `is_star_note`, `star_note_rarity_tier`, `paper_quality_designation`, `goldback_state`. Indexes: `cat_item_ws_friedberg_idx`, `cat_item_ws_pick_idx`, `cat_item_ws_frb_dist_idx`, `cat_item_ws_star_note_idx`, `cat_item_ws_gb_state_idx`, `cat_item_ws_paper_qual_idx`.
+- **Bullion (5):** `refiner_id`, `refiner_accreditation`, `assay_serial`, `is_sealed_assay`, `bar_dimensions_mm`. Indexes: `cat_item_ws_refiner_id_idx`, `cat_item_ws_refiner_acc_idx`, `cat_item_ws_sealed_idx`.
+
+Opt-in facts-only TCG franchise packs (`pokemon`, `mtg`, `yugioh`) are compiled via `scripts/compile_tcg_packs.py` with SHA-256 hashes and served from `/api/v1/catalog/reference/tcg-packs/`.

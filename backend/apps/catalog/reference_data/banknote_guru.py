@@ -22,18 +22,125 @@ FRB_DISTRICTS: dict[str, dict[str, str]] = {
 }
 
 # ---------------------------------------------------------------------------
-# Goldback Complete State Matrix & Alpha / First-Year Registry
+# Goldback Complete State Matrix (unified from goldback.py — 12 active states)
 # ---------------------------------------------------------------------------
-GOLDBACK_STATE_MATRIX: dict[str, dict[str, Any]] = {
-    "UTAH": {"state": "Utah", "first_year": 2019, "has_alpha": True, "series_active": True},
-    "NEVADA": {"state": "Nevada", "first_year": 2020, "has_alpha": True, "series_active": True},
-    "NEW HAMPSHIRE": {"state": "New Hampshire", "first_year": 2021, "has_alpha": True, "series_active": True},
-    "WYOMING": {"state": "Wyoming", "first_year": 2022, "has_alpha": True, "series_active": True},
-    "SOUTH DAKOTA": {"state": "South Dakota", "first_year": 2023, "has_alpha": True, "series_active": True},
-    "FLORIDA": {"state": "Florida", "first_year": 2024, "has_alpha": True, "series_active": True},
-    "OKLAHOMA": {"state": "Oklahoma", "first_year": 2025, "has_alpha": True, "series_active": True},
-    "ARIZONA": {"state": "Arizona", "first_year": 2025, "has_alpha": True, "series_active": True},
+from apps.catalog.goldback import GOLDBACK_STATES  # noqa: E402
+
+_GOLDBACK_FIRST_YEARS: dict[str, int] = {
+    "Utah": 2019,
+    "Nevada": 2020,
+    "New Hampshire": 2021,
+    "Wyoming": 2022,
+    "South Dakota": 2023,
+    "Florida": 2024,
+    "Oklahoma": 2025,
+    "Arizona": 2025,
+    "Idaho": 2026,
+    "California": 2026,
+    "Washington D.C.": 2026,
+    "Texas": 2026,
 }
+
+GOLDBACK_STATE_MATRIX: dict[str, dict[str, Any]] = {
+    st.upper(): {
+        "state": st,
+        "first_year": _GOLDBACK_FIRST_YEARS.get(st, 2025),
+        "has_alpha": True,
+        "series_active": True,
+    }
+    for st in GOLDBACK_STATES
+}
+
+# ---------------------------------------------------------------------------
+# US FRN Series-to-Treasurer / Secretary Signature Validation Matrix (BEP PD)
+# ---------------------------------------------------------------------------
+FRN_SIGNATURE_MATRIX: dict[str, list[tuple[str, str]]] = {
+    "1996": [("withrow", "rubin")],
+    "1999": [("withrow", "summers")],
+    "2001": [("marin", "o'neill")],
+    "2003": [("marin", "snow")],
+    "2003A": [("cabral", "snow")],
+    "2006": [("cabral", "paulson")],
+    "2009": [("rios", "geithner")],
+    "2013": [("rios", "lew")],
+    "2017": [("carranza", "mnuchin")],
+    "2017A": [("carranza", "mnuchin")],
+    "2021": [("malerba", "yellen")],
+}
+
+
+def validate_frn_signatures(
+    series_year: str,
+    treasurer: str,
+    secretary: str,
+) -> dict[str, Any]:
+    """Validate US FRN (series_year, treasurer, secretary) against public-domain BEP pairings."""
+    sy = (series_year or "").strip().upper()
+    tr = (treasurer or "").strip().lower()
+    sec = (secretary or "").strip().lower()
+    if not sy or (not tr and not sec):
+        return {"valid": None, "mismatch": False, "expected": FRN_SIGNATURE_MATRIX.get(sy, [])}
+    pairs = FRN_SIGNATURE_MATRIX.get(sy)
+    if not pairs:
+        return {"valid": None, "mismatch": False, "expected": []}
+    matched = any((not tr or t in tr) and (not sec or s in sec) for t, s in pairs)
+    if matched:
+        return {"valid": True, "mismatch": False, "expected": pairs}
+    return {
+        "valid": False,
+        "mismatch": True,
+        "expected": pairs,
+        "warning": (
+            f"Signature pair ({treasurer or '?'} / {secretary or '?'}) does not match "
+            f"official BEP records for Series {sy}."
+        ),
+    }
+
+
+def _classify_print_run_rarity(print_run: int | None) -> str:
+    if print_run is None or print_run <= 0:
+        return "SCARCE"
+    if print_run <= 640_000:
+        return "RARE"
+    if print_run <= 1_280_000:
+        return "SCARCE"
+    if print_run <= 3_200_000:
+        return "SEMI_SCARCE"
+    return "COMMON"
+
+
+def lookup_star_note_run(
+    series: str,
+    denomination: str,
+    frb_district: str,
+    serial_num: int,
+) -> dict[str, Any] | None:
+    """Query StaticBanknoteSpec(STAR_RUN) for BEP print-run rarity tier."""
+    try:
+        from apps.catalog.reference_models import StaticBanknoteSpec
+
+        qs = StaticBanknoteSpec.objects.filter(
+            record_kind=StaticBanknoteSpec.RecordKind.STAR_RUN,
+            serial_range_start__lte=serial_num,
+            serial_range_end__gte=serial_num,
+        )
+        if series:
+            qs = qs.filter(series__iexact=series.strip())
+        if denomination:
+            qs = qs.filter(denomination__icontains=denomination.strip().replace("$", ""))
+        if frb_district:
+            dist_norm = frb_district.strip().upper()
+            qs = qs.filter(frb_district__iexact=dist_norm) | qs.filter(frb_district__istartswith=dist_norm[:1])
+        row = qs.order_by("print_run_size").first()
+        if row is None:
+            return None
+        return {
+            "ref_key": row.ref_key,
+            "print_run_size": row.print_run_size,
+            "star_note_rarity_tier": _classify_print_run_rarity(row.print_run_size),
+        }
+    except Exception:
+        return None
 
 
 # ---------------------------------------------------------------------------
@@ -63,7 +170,12 @@ def _is_date_serial(digits: str) -> bool:
     return False
 
 
-def analyze_us_serial(serial_number: str) -> dict[str, Any]:
+def analyze_us_serial(
+    serial_number: str,
+    *,
+    series: str = "",
+    denomination: str = "",
+) -> dict[str, Any]:
     """
     Deterministically analyze a US currency serial number for fancy patterns,
     rarity tiers, Federal Reserve Bank district, and replacement/facility markers.
@@ -180,11 +292,24 @@ def analyze_us_serial(serial_number: str) -> dict[str, Any]:
     if _is_date_serial(digits) and num_unique >= 4:
         patterns.append("BIRTHDAY")
         rarity = _bump_common(rarity, "SCARCE")
-    # 12. Star note
+    # 12. Star note (wired to BEP StaticBanknoteSpec STAR_RUN print-run lookup)
+    star_run_info: dict[str, Any] | None = None
+    star_note_rarity_tier = "NONE"
     if is_star:
         patterns.append("STAR_NOTE")
-        if rarity == "COMMON":
-            rarity = "SCARCE"
+        star_run_info = lookup_star_note_run(
+            series=series,
+            denomination=denomination,
+            frb_district=district_info.get("code", ""),
+            serial_num=numeric_val,
+        )
+        if star_run_info:
+            star_note_rarity_tier = star_run_info["star_note_rarity_tier"]
+            rarity = star_note_rarity_tier if rarity == "COMMON" else rarity
+        else:
+            star_note_rarity_tier = "SCARCE"
+            if rarity == "COMMON":
+                rarity = "SCARCE"
 
     summary_parts = []
     if is_star:
@@ -201,6 +326,8 @@ def analyze_us_serial(serial_number: str) -> dict[str, Any]:
         "prefix": prefix,
         "suffix": suffix,
         "is_star_note": is_star,
+        "star_note_rarity_tier": star_note_rarity_tier,
+        "print_run_size": star_run_info["print_run_size"] if star_run_info else None,
         "is_fort_worth": is_fw,
         "frb_district": district_info.get("code", ""),
         "frb_bank": district_info.get("bank", ""),

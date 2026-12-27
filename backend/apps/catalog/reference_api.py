@@ -375,3 +375,37 @@ def reference_offline_chunk(request: Any, chunk_name: str) -> list[dict[str, Any
     if not str(chunk_path).startswith(str(compiled_dir.resolve())) or not chunk_path.exists():
         raise HttpError(404, f"Offline reference chunk file missing: {chunk_name}")
     return json.loads(chunk_path.read_text(encoding="utf-8"))
+
+
+@reference_router.get("/tcg-packs/manifest")
+def reference_tcg_packs_manifest(request: Any) -> dict[str, Any]:
+    """Return manifest of opt-in, facts-only downloadable TCG franchise packs."""
+    import json
+    from pathlib import Path
+
+    _rl(request, "reference_tcg_packs_manifest")
+    manifest_path = Path(__file__).resolve().parent / "fixtures" / "reference" / "compiled" / "tcg_packs" / "manifest.json"
+    if not manifest_path.exists():
+        return {"schema_version": 1, "packs": {}}
+    return json.loads(manifest_path.read_text(encoding="utf-8"))
+
+
+@reference_router.get("/tcg-packs/{pack_id}")
+def reference_tcg_pack_download(request: Any, pack_id: str) -> dict[str, Any]:
+    """Serve a single opt-in TCG franchise pack validated against manifest keys."""
+    import json
+    from pathlib import Path
+
+    _rl(request, "reference_tcg_pack_download")
+    packs_dir = Path(__file__).resolve().parent / "fixtures" / "reference" / "compiled" / "tcg_packs"
+    manifest_path = packs_dir / "manifest.json"
+    if not manifest_path.exists():
+        raise HttpError(404, "TCG packs manifest not found.")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    meta = (manifest.get("packs") or {}).get(pack_id)
+    if meta is None:
+        raise HttpError(404, f"Unknown TCG franchise pack: {pack_id}")
+    pack_path = (packs_dir / meta["file"]).resolve()
+    if not str(pack_path).startswith(str(packs_dir.resolve())) or not pack_path.exists():
+        raise HttpError(404, f"TCG pack file missing: {pack_id}")
+    return json.loads(pack_path.read_text(encoding="utf-8"))

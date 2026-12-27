@@ -345,6 +345,24 @@ class CollectionItem(models.Model):
         KEY_DATE = "KEY_DATE", "Key Date"
         CONDITIONAL_RARITY = "CONDITIONAL_RARITY", "Conditional Rarity"
 
+    class StarNoteRarityTier(models.TextChoices):
+        NONE = "NONE", "None"
+        COMMON = "COMMON", "Common"
+        SEMI_SCARCE = "SEMI_SCARCE", "Semi-Scarce"
+        SCARCE = "SCARCE", "Scarce"
+        RARE = "RARE", "Rare"
+
+    class PaperQualityDesignation(models.TextChoices):
+        NONE = "NONE", "None"
+        EPQ = "EPQ", "EPQ (PMG)"
+        PPQ = "PPQ", "PPQ (PCGS Banknote)"
+
+    class RefinerAccreditation(models.TextChoices):
+        NONE = "NONE", "None"
+        LBMA_GD = "LBMA_GD", "LBMA Good Delivery"
+        SOVEREIGN = "SOVEREIGN", "Sovereign Mint"
+        BOUTIQUE = "BOUTIQUE", "Boutique / Private Refiner"
+
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     workspace = models.ForeignKey(
         Workspace, on_delete=models.CASCADE, related_name="items"
@@ -523,6 +541,44 @@ class CollectionItem(models.Model):
     pick_number = models.CharField(max_length=32, blank=True, default="")
     friedberg_number = models.CharField(max_length=32, blank=True, default="")
     fancy_serial_tags = models.JSONField(default=list, blank=True)
+    # Multi-asset indexed fields: Trading Cards
+    card_game = models.CharField(max_length=64, blank=True, default="")
+    set_name = models.CharField(max_length=160, blank=True, default="")
+    set_code = models.CharField(max_length=32, blank=True, default="")
+    card_number = models.CharField(max_length=32, blank=True, default="")
+    card_rarity = models.CharField(max_length=64, blank=True, default="")
+    card_finish = models.CharField(max_length=64, blank=True, default="")
+    card_edition = models.CharField(max_length=64, blank=True, default="")
+    card_language = models.CharField(max_length=32, blank=True, default="")
+    raw_condition = models.CharField(max_length=16, blank=True, default="")
+    # Multi-asset indexed fields: Paper Banknotes & Goldbacks
+    frb_district = models.CharField(max_length=16, blank=True, default="")
+    series_year = models.CharField(max_length=16, blank=True, default="")
+    treasurer_signature = models.CharField(max_length=64, blank=True, default="")
+    secretary_signature = models.CharField(max_length=64, blank=True, default="")
+    seal_color = models.CharField(max_length=24, blank=True, default="")
+    is_star_note = models.BooleanField(default=False)
+    star_note_rarity_tier = models.CharField(
+        max_length=16,
+        choices=StarNoteRarityTier.choices,
+        default=StarNoteRarityTier.NONE,
+    )
+    paper_quality_designation = models.CharField(
+        max_length=12,
+        choices=PaperQualityDesignation.choices,
+        default=PaperQualityDesignation.NONE,
+    )
+    goldback_state = models.CharField(max_length=32, blank=True, default="")
+    # Multi-asset indexed fields: Bullion Bars / Rounds / Assay
+    refiner_id = models.CharField(max_length=64, blank=True, default="")
+    refiner_accreditation = models.CharField(
+        max_length=16,
+        choices=RefinerAccreditation.choices,
+        default=RefinerAccreditation.NONE,
+    )
+    assay_serial = models.CharField(max_length=64, blank=True, default="")
+    is_sealed_assay = models.BooleanField(default=False)
+    bar_dimensions_mm = models.CharField(max_length=48, blank=True, default="")
     composition = models.CharField(max_length=120, blank=True, default="")
     gross_weight_grams = models.DecimalField(
         max_digits=10, decimal_places=4, null=True, blank=True
@@ -630,6 +686,18 @@ class CollectionItem(models.Model):
             models.Index(fields=["workspace", "survival_estimate_ms65"], name="cat_item_ws_surv_ms65_idx"),
             models.Index(fields=["workspace", "year", "mint_mark"], name="cat_item_ws_yr_mm_idx"),
             models.Index(fields=["workspace", "series"], name="cat_item_ws_series_idx"),
+            models.Index(fields=["workspace", "card_game", "set_code", "card_number"], name="cat_item_ws_card_key_idx"),
+            models.Index(fields=["workspace", "card_game", "set_name"], name="cat_item_ws_card_set_idx"),
+            models.Index(fields=["workspace", "card_rarity"], name="cat_item_ws_card_rar_idx"),
+            models.Index(fields=["workspace", "friedberg_number"], name="cat_item_ws_friedberg_idx"),
+            models.Index(fields=["workspace", "pick_number"], name="cat_item_ws_pick_idx"),
+            models.Index(fields=["workspace", "frb_district"], name="cat_item_ws_frb_dist_idx"),
+            models.Index(fields=["workspace", "is_star_note", "star_note_rarity_tier"], name="cat_item_ws_star_note_idx"),
+            models.Index(fields=["workspace", "goldback_state"], name="cat_item_ws_gb_state_idx"),
+            models.Index(fields=["workspace", "paper_quality_designation"], name="cat_item_ws_paper_qual_idx"),
+            models.Index(fields=["workspace", "refiner_id"], name="cat_item_ws_refiner_id_idx"),
+            models.Index(fields=["workspace", "refiner_accreditation"], name="cat_item_ws_refiner_acc_idx"),
+            models.Index(fields=["workspace", "is_sealed_assay"], name="cat_item_ws_sealed_idx"),
         ]
         constraints = [
             models.UniqueConstraint(

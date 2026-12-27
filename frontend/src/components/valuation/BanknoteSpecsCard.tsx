@@ -1,5 +1,6 @@
 import { useId, useState } from "react";
 import { Banknote, Edit3, Save, ShieldCheck, Sparkles, X } from "lucide-react";
+import { decodeFrbDistrict, getGoldbackWeightOzt } from "../../lib/banknoteUtils";
 import type { CollectionItem } from "../../lib/api";
 import { detectFancySerial } from "../../lib/format";
 
@@ -159,7 +160,29 @@ export function BanknoteSpecsCard({ item, onSaveSpecs, isSaving }: BanknoteSpecs
     {
       key: "issuing_bank",
       label: "Issuing Bank / District",
-      value: item.mint_or_refiner || readBanknoteAttr(item, "district"),
+      value: (() => {
+        const decoded = decodeFrbDistrict(item.frb_district || serial || "");
+        if (decoded) return `${decoded.code} — ${decoded.bank}`;
+        return item.mint_or_refiner || readBanknoteAttr(item, "district");
+      })(),
+    },
+    {
+      key: "star_note_rarity",
+      label: "Star Note Rarity",
+      value: item.is_star_note
+        ? (item.star_note_rarity_tier && item.star_note_rarity_tier !== "NONE"
+            ? item.star_note_rarity_tier.replace(/_/g, " ")
+            : "STAR NOTE")
+        : null,
+    },
+    {
+      key: "goldback_weight",
+      label: "Goldback State / Fine Au",
+      value: (() => {
+        const wt = getGoldbackWeightOzt((item.denomination || "").replace(/\s*goldbacks?/i, ""));
+        if (!item.goldback_state && wt === null) return null;
+        return [item.goldback_state, wt !== null ? `${wt} ozt .9999 Au` : ""].filter(Boolean).join(" · ");
+      })(),
     },
     { key: "serial_number", label: "Serial Number", value: serial },
     { key: "friedberg_number", label: "Friedberg #", value: initialFriedberg },

@@ -161,8 +161,14 @@ export function buildSpecCards(item: CollectionItem): SpecCard[] {
   if (category === 'PAPER') {
     const paper = rows([
       ['Serial Number', item.serial_number],
+      ['FRB District', item.frb_district],
+      ['Series Year', item.series_year],
       ['Friedberg #', item.friedberg_number],
       ['Pick #', item.pick_number],
+      ['Star Note', item.is_star_note ? (item.star_note_rarity_tier && item.star_note_rarity_tier !== 'NONE' ? item.star_note_rarity_tier.replace(/_/g, ' ') : 'Yes') : null],
+      ['Paper Quality', item.paper_quality_designation && item.paper_quality_designation !== 'NONE' ? item.paper_quality_designation : null],
+      ['Goldback State', item.goldback_state],
+      ['Seal Color', item.seal_color],
       [
         'Fancy Serial Tags',
         Array.isArray(item.fancy_serial_tags) && item.fancy_serial_tags.length
@@ -172,6 +178,20 @@ export function buildSpecCards(item: CollectionItem): SpecCard[] {
     ]);
     if (paper.length) cards.push({ key: 'paper', title: 'PAPER CURRENCY', rows: paper });
   }
+
+  const bullionMeta = rows([
+    ['Refiner', item.refiner_id],
+    [
+      'Accreditation',
+      item.refiner_accreditation && item.refiner_accreditation !== 'NONE'
+        ? item.refiner_accreditation.replace(/_/g, ' ')
+        : null,
+    ],
+    ['Assay Serial', item.assay_serial],
+    ['Sealed Assay', item.is_sealed_assay ? 'Yes' : null],
+    ['Dimensions', item.bar_dimensions_mm],
+  ]);
+  if (bullionMeta.length) cards.push({ key: 'bullion_assay', title: 'BULLION & ASSAY', rows: bullionMeta });
 
   const metal = rows([
     ['Metal', item.metal_type],
