@@ -168,3 +168,48 @@ export const collectionItems = pgTable(
 ```
 
 Canonical attribution normalization (`normalizeAttributionCode`) ensures `FS-101`, `VAM-14`, `O-101`, `S-1`, `NC-1`, `DDO-001`, `B-1234`, and `S1-1` are stored consistently so prefix B-tree scans match exact and normalized queries.
+
+## 5. Physical Authentication Summary & Verification Logs (`catalog.0032` + `verification.0002`)
+
+Added by `physical-authentication-and-counterfeit-guardrails` to eliminate N+1 `PhysicalVerificationLog.exists()` queries in `list_items` and support deterministic server-side tolerance evaluation.
+
+### `catalog_collectionitem` Columns & Indexes
+
+```sql
+ALTER TABLE catalog_collectionitem
+  ADD COLUMN physical_auth_status varchar(16) NOT NULL DEFAULT 'UNVERIFIED',
+  ADD COLUMN last_verified_at timestamptz NULL,
+  ADD COLUMN measured_weight_g numeric(12,4) NULL,
+  ADD COLUMN measured_diameter_mm numeric(10,3) NULL,
+  ADD COLUMN measured_thickness_mm numeric(10,3) NULL,
+  ADD COLUMN measured_sg numeric(8,4) NULL,
+  ADD COLUMN measured_ping_hz numeric(10,2) NULL,
+  ADD COLUMN magnetic_response varchar(24) NOT NULL DEFAULT 'UNKNOWN',
+  ADD COLUMN weight_tolerance_g numeric(8,4) NULL,
+  ADD COLUMN specific_gravity_target numeric(8,4) NULL,
+  ADD COLUMN ping_frequency_hz_target numeric(10,2) NULL;
+
+CREATE INDEX cat_item_ws_phys_auth_idx ON catalog_collectionitem (workspace_id, physical_auth_status);
+CREATE INDEX cat_item_ws_last_ver_idx ON catalog_collectionitem (workspace_id, last_verified_at);
+CREATE INDEX cat_item_ws_mag_resp_idx ON catalog_collectionitem (workspace_id, magnetic_response);
+```
+
+### `verification_physicalverificationlog` Columns & Indexes
+
+```sql
+ALTER TABLE verification_physicalverificationlog
+  ADD COLUMN dry_weight_g numeric(12,4) NULL,
+  ADD COLUMN wet_weight_g numeric(12,4) NULL,
+  ADD COLUMN sg_method varchar(20) NOT NULL DEFAULT 'TARED_WATER_CUP',
+  ADD COLUMN magnetic_response varchar(24) NOT NULL DEFAULT 'UNKNOWN',
+  ADD COLUMN f1_hz numeric(10,2) NULL,
+  ADD COLUMN f2_hz numeric(10,2) NULL,
+  ADD COLUMN f3_hz numeric(10,2) NULL,
+  ADD COLUMN reed_count_measured smallint NULL,
+  ADD COLUMN evaluated_tolerance_details jsonb NOT NULL DEFAULT '{}'::jsonb;
+
+CREATE INDEX ver_log_item_passed_idx ON verification_physicalverificationlog (item_id, passed);
+CREATE INDEX ver_log_ws_created_idx ON verification_physicalverificationlog (workspace_id, created_at DESC);
+```
+
+Canonical resonance targets live in `data/corpus/acoustic_ping_profiles.json` (mirrored to backend, Web, and Mobile).

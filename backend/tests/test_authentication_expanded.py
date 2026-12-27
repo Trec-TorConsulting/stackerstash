@@ -26,4 +26,4 @@ def test_expanded_ping_frequencies_and_counterfeit_alerts():
 
     prof_buffalo = get_authentication_profile("American Gold Buffalo 1 oz")
     assert prof_buffalo["ping_specs"] is not None
-    assert prof_buffalo["ping_specs"]["f1_fundamental_hz"] == 7450
+    assert prof_buffalo["ping_specs"]["f1_fundamental_hz"] == 4210

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Compass, Edit3, Save, ShieldQuestion, X, Ruler } from "lucide-react";
+import { getCounterfeitDiagnosticForItem } from "../../data/coinPingProfiles";
 import type { CollectionItem } from "../../lib/api";
 import {
   ATTRIBUTION_STATUS_LABELS,
@@ -123,6 +124,8 @@ export function NumismaticSpecsCard({ item, onSaveSpecs, isSaving }: NumismaticS
   const catalogEntries = Object.entries(item.catalog_numbers || {});
   const attrs = (item.attributes || {}) as Record<string, any>;
   const auth = attrs.authentication || attrs.specs?.authentication;
+  const localCounterfeit = getCounterfeitDiagnosticForItem(item);
+  const counterfeitAlert = auth?.counterfeit_alert || localCounterfeit;
   const storageFit = attrs.storage_fit || attrs.specs?.storage_fit;
   const serialAnalysis = attrs.serial_analysis || attrs.specs?.serial_analysis;
 
@@ -361,10 +364,31 @@ export function NumismaticSpecsCard({ item, onSaveSpecs, isSaving }: NumismaticS
                 "Soft PVC/vinyl flips can leach plasticizers over time. Re-house into archival Mylar (Saflip) or an Air-Tite capsule."}
             </div>
           )}
-          {auth?.counterfeit_alert && (
-            <div className="sm:col-span-2 rounded-xl p-3 bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs">
-              <span className="font-semibold block mb-0.5">⚠️ High Risk Counterfeit Checklist:</span>
-              {auth.counterfeit_alert.target} — {auth.counterfeit_alert.risk_level} Risk
+          {counterfeitAlert && (
+            <div
+              className="sm:col-span-2 rounded-xl p-3 bg-rose-500/10 border border-rose-500/30 text-rose-200 text-xs space-y-1"
+              data-testid="numismatic-counterfeit-card"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-semibold text-rose-300">
+                  ⚠️ High Risk Counterfeit Checklist: {counterfeitAlert.target}
+                </span>
+                <span className="px-1.5 py-0.5 rounded bg-rose-500/20 text-[10px] font-bold text-rose-300">
+                  {counterfeitAlert.risk_level} Risk
+                </span>
+              </div>
+              {Array.isArray(counterfeitAlert.common_fakes) && counterfeitAlert.common_fakes.length > 0 && (
+                <p className="text-[11px] text-rose-200/80">
+                  <span className="font-semibold">Common fakes:</span> {counterfeitAlert.common_fakes.join(" · ")}
+                </p>
+              )}
+              {Array.isArray(counterfeitAlert.diagnostics) && counterfeitAlert.diagnostics.length > 0 && (
+                <ul className="list-disc pl-4 space-y-0.5 text-[11px] text-rose-100/90">
+                  {counterfeitAlert.diagnostics.map((d: string, i: number) => (
+                    <li key={i}>{d}</li>
+                  ))}
+                </ul>
+              )}
             </div>
           )}
           {(auth?.ping_specs || storageFit || serialAnalysis) && (

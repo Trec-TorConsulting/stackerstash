@@ -1,117 +1,78 @@
 from __future__ import annotations
 
+import json
 import re
+from pathlib import Path
 from typing import Any
 
 # ---------------------------------------------------------------------------
-# Acoustic Ping Resonance Frequencies (Fundamental and Harmonics in Hz)
+# Canonical Acoustic Ping Resonance Frequencies & Physical Specs
+# Loaded from the single clean-room source of truth shared with Web & Mobile.
 # ---------------------------------------------------------------------------
+_PING_PROFILES_PATH = Path(__file__).resolve().parent / "acoustic_ping_profiles.json"
+_PING_DATA = json.loads(_PING_PROFILES_PATH.read_text(encoding="utf-8"))
+ALLOY_SG_SPECS: dict[str, dict[str, Any]] = _PING_DATA["alloy_sg"]
+CANONICAL_PHYSICAL_PROFILES: list[dict[str, Any]] = _PING_DATA["profiles"]
+
 PING_FREQUENCIES_HZ: dict[str, dict[str, Any]] = {
-    "AMERICAN_SILVER_EAGLE_1OZ": {
-        "title": "American Silver Eagle 1 oz",
-        "diameter_mm": 40.6,
-        "f1_fundamental_hz": 5920,
-        "f2_harmonic_hz": 11850,
-        "f3_harmonic_hz": 16400,
-        "tolerance_pct": 2.5,
-    },
-    "CANADIAN_SILVER_MAPLE_1OZ": {
-        "title": "Canadian Silver Maple Leaf 1 oz",
-        "diameter_mm": 38.0,
-        "f1_fundamental_hz": 6450,
-        "f2_harmonic_hz": 12900,
-        "f3_harmonic_hz": 17800,
-        "tolerance_pct": 2.5,
-    },
-    "AMERICAN_GOLD_EAGLE_1OZ": {
-        "title": "American Gold Eagle 1 oz (22K)",
-        "diameter_mm": 32.7,
-        "f1_fundamental_hz": 7820,
-        "f2_harmonic_hz": 15640,
-        "f3_harmonic_hz": 21600,
-        "tolerance_pct": 2.5,
-    },
-    "SOUTH_AFRICAN_KRUGERRAND_1OZ": {
-        "title": "South African Gold Krugerrand 1 oz (22K)",
-        "diameter_mm": 32.77,
-        "f1_fundamental_hz": 7780,
-        "f2_harmonic_hz": 15560,
-        "f3_harmonic_hz": 21500,
-        "tolerance_pct": 2.5,
-    },
-    "MORGAN_SILVER_DOLLAR": {
-        "title": "Morgan Silver Dollar (90% Silver)",
-        "diameter_mm": 38.1,
-        "f1_fundamental_hz": 6220,
-        "f2_harmonic_hz": 12440,
-        "f3_harmonic_hz": 17200,
-        "tolerance_pct": 3.0,
-    },
-    "PEACE_SILVER_DOLLAR": {
-        "title": "Peace Silver Dollar (90% Silver)",
-        "diameter_mm": 38.1,
-        "f1_fundamental_hz": 6260,
-        "f2_harmonic_hz": 12520,
-        "f3_harmonic_hz": 17300,
-        "tolerance_pct": 3.0,
-    },
-    "AMERICAN_GOLD_BUFFALO_1OZ": {
-        "title": "American Gold Buffalo 1 oz (24K)",
-        "diameter_mm": 32.7,
-        "f1_fundamental_hz": 7450,
-        "f2_harmonic_hz": 14900,
-        "f3_harmonic_hz": 20600,
-        "tolerance_pct": 2.5,
-    },
-    "BRITISH_SILVER_BRITANNIA_1OZ": {
-        "title": "British Silver Britannia 1 oz",
-        "diameter_mm": 38.61,
-        "f1_fundamental_hz": 6350,
-        "f2_harmonic_hz": 12700,
-        "f3_harmonic_hz": 17550,
-        "tolerance_pct": 2.5,
-    },
-    "MEXICAN_SILVER_LIBERTAD_1OZ": {
-        "title": "Mexican Silver Libertad 1 oz",
-        "diameter_mm": 40.0,
-        "f1_fundamental_hz": 6080,
-        "f2_harmonic_hz": 12160,
-        "f3_harmonic_hz": 16800,
-        "tolerance_pct": 2.5,
-    },
-    "AUSTRIAN_SILVER_PHILHARMONIC_1OZ": {
-        "title": "Austrian Silver Philharmonic 1 oz",
-        "diameter_mm": 37.0,
-        "f1_fundamental_hz": 6720,
-        "f2_harmonic_hz": 13440,
-        "f3_harmonic_hz": 18550,
-        "tolerance_pct": 2.5,
-    },
-    "AMERICAN_GOLD_EAGLE_1_2OZ": {
-        "title": "American Gold Eagle 1/2 oz (22K)",
-        "diameter_mm": 27.0,
-        "f1_fundamental_hz": 9150,
-        "f2_harmonic_hz": 18300,
-        "f3_harmonic_hz": 24800,
-        "tolerance_pct": 3.0,
-    },
-    "AMERICAN_GOLD_EAGLE_1_4OZ": {
-        "title": "American Gold Eagle 1/4 oz (22K)",
-        "diameter_mm": 22.0,
-        "f1_fundamental_hz": 11200,
-        "f2_harmonic_hz": 22400,
-        "f3_harmonic_hz": 28500,
-        "tolerance_pct": 3.0,
-    },
-    "AMERICAN_GOLD_EAGLE_1_10OZ": {
-        "title": "American Gold Eagle 1/10 oz (22K)",
-        "diameter_mm": 16.5,
-        "f1_fundamental_hz": 14600,
-        "f2_harmonic_hz": 27800,
-        "f3_harmonic_hz": 34200,
-        "tolerance_pct": 3.5,
-    },
+    row["key"]: {
+        **row,
+        "f1_fundamental_hz": row["f1_hz"],
+        "f2_harmonic_hz": row["f2_hz"],
+        "f3_harmonic_hz": row["f3_hz"],
+    }
+    for row in CANONICAL_PHYSICAL_PROFILES
 }
+
+
+def get_physical_profile_for_item(
+    title: str = "",
+    series: str = "",
+    year: str | int | None = None,
+    metal_type: str = "",
+) -> dict[str, Any] | None:
+    """Resolve the canonical physical & multi-mode ping profile for an item.
+
+    Distinguishes 2016+ Chinese Silver Pandas (30.00 g) from pre-2016 (31.103 g).
+    """
+    blob = f"{series or ''} {title or ''}".upper()
+    year_int: int | None = None
+    if year is not None:
+        m = re.search(r"\b(1[7-9]\d{2}|20[0-2]\d)\b", str(year))
+        year_int = int(m.group(1)) if m else None
+    if year_int is None:
+        m = re.search(r"\b(1[7-9]\d{2}|20[0-2]\d)\b", blob)
+        year_int = int(m.group(1)) if m else None
+
+    # Special-case year-gated Chinese Silver Panda weight transition (2016+)
+    if "PANDA" in blob and "GOLD" not in blob:
+        if year_int is not None and year_int >= 2016:
+            return PING_FREQUENCIES_HZ.get("CHINESE_SILVER_PANDA_2016_PLUS")
+        return PING_FREQUENCIES_HZ.get("CHINESE_SILVER_PANDA_PRE2016")
+
+    # Fractional Gold Eagles checked before 1 oz AGE
+    if "GOLD EAGLE" in blob or "AMERICAN EAGLE" in blob and "GOLD" in blob:
+        if "1/10" in blob or "TENTH" in blob:
+            return PING_FREQUENCIES_HZ.get("AMERICAN_GOLD_EAGLE_1_10OZ")
+        if "1/4" in blob or "QUARTER OZ" in blob:
+            return PING_FREQUENCIES_HZ.get("AMERICAN_GOLD_EAGLE_1_4OZ")
+        if "1/2" in blob or "HALF OZ" in blob:
+            return PING_FREQUENCIES_HZ.get("AMERICAN_GOLD_EAGLE_1_2OZ")
+        return PING_FREQUENCIES_HZ.get("AMERICAN_GOLD_EAGLE_1OZ")
+
+    for row in CANONICAL_PHYSICAL_PROFILES:
+        if row["key"].startswith("CHINESE_SILVER_PANDA"):
+            continue
+        if row.get("year_min") and (year_int is None or year_int < row["year_min"]):
+            continue
+        if row.get("year_max") and (year_int is None or year_int > row["year_max"]):
+            continue
+        if any(kw in blob for kw in row.get("match_keywords", [])):
+            # Guard Buffalo Nickel vs Gold Buffalo
+            if row["code"] == "BUFFALO" and "NICKEL" in blob:
+                continue
+            return PING_FREQUENCIES_HZ[row["key"]]
+    return None
 
 # ---------------------------------------------------------------------------
 # Sovereign Mint Anti-Counterfeit Security Features Registry

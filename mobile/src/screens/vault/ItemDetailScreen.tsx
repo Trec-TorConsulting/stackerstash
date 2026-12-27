@@ -34,6 +34,7 @@ import { PhotoCropModal } from '../../components/PhotoCropModal';
 import { ValuationBreakdownCard } from '../../components/ValuationBreakdownCard';
 import { DieMarkerOverlay } from '../../components/DieMarkerOverlay';
 import { PmdTriageWizard } from '../../components/PmdTriageWizard';
+import { VerificationLabCard } from '../../components/VerificationLabCard';
 import { ItemFormModal } from './ItemFormModal';
 import { buildSpecCards, formatVaultWeight } from '../../utils/itemSpecs';
 import {
@@ -913,6 +914,13 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
             />
           </View>
         ) : null}
+
+        <View style={{ marginBottom: 12 }}>
+          <VerificationLabCard
+            item={item}
+            onSaved={() => queryClient.invalidateQueries({ queryKey: ['item', id] })}
+          />
+        </View>
 
         {/* Category specification cards */}
         {specCards.map((card) => (

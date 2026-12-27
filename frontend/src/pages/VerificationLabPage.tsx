@@ -43,6 +43,7 @@ export function VerificationLabPage() {
           </Link>
           <VerificationLabPanel
             itemId={itemId}
+            item={items.find((i: { id: string }) => i.id === itemId)}
             physicallyVerified={items.find((i: { id: string }) => i.id === itemId)?.physically_verified}
           />
         </div>

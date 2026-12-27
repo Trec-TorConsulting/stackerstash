@@ -106,8 +106,8 @@ describe("VerificationLabPanel coverage", () => {
 
     fireEvent.change(screen.getByLabelText("Weight g"), { target: { value: "31.1" } });
     fireEvent.change(screen.getByLabelText("Dry g (SG)"), { target: { value: "10" } });
-    fireEvent.change(screen.getByLabelText("Wet g (SG)"), { target: { value: "10.5" } });
-    fireEvent.change(screen.getByRole("combobox"), { target: { value: "MORGAN" } });
+    fireEvent.change(screen.getByLabelText("Displaced water g"), { target: { value: "1.0" } });
+    fireEvent.change(screen.getAllByRole("combobox")[0], { target: { value: "MORGAN" } });
     fireEvent.click(screen.getByRole("button", { name: "Save hardware / SG log" }));
     expect(await screen.findByText(/Verification logged/i)).toBeInTheDocument();
   });

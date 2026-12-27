@@ -56,8 +56,8 @@ def test_create_and_list_verifications_badge(api_client, plus):
         data={
             "method": "ACOUSTIC_PING",
             "passed": True,
-            "resonance_hz": "4120.5",
-            "notes": "Matches ASE profile",
+            "resonance_hz": "4550.0",
+            "notes": "Matches Krugerrand canonical profile",
         },
         content_type="application/json",
         **_h(token, ws.id),
@@ -73,7 +73,7 @@ def test_create_and_list_verifications_badge(api_client, plus):
     assert detail2.json()["physically_verified"] is True
 
 
-def test_plus_tier_required(api_client, user_b):
+def test_free_tier_can_log_counterfeit_safety_checks(api_client, user_b):
     user, ws, token = user_b
     _tier(user, PlanTier.FREE)
     item = CollectionItem.objects.create(
@@ -88,7 +88,8 @@ def test_plus_tier_required(api_client, user_b):
         content_type="application/json",
         **_h(token, ws.id),
     )
-    assert r.status_code == 402
+    assert r.status_code == 200
+    assert r.json()["passed"] is True
 
 
 def test_failed_log_does_not_set_badge(api_client, plus):

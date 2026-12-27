@@ -278,6 +278,19 @@ class CollectionItem(models.Model):
         ALTERED_DATE_MINTMARK = "ALTERED_DATE_MINTMARK", "Altered Date or Mintmark"
         OTHER_PMD = "OTHER_PMD", "Other Post-Mint Damage"
 
+    class PhysicalAuthStatus(models.TextChoices):
+        UNVERIFIED = "UNVERIFIED", "Unverified"
+        PASSED = "PASSED", "Passed"
+        WARNING = "WARNING", "Warning"
+        FAILED = "FAILED", "Failed"
+
+    class MagneticResponse(models.TextChoices):
+        UNKNOWN = "UNKNOWN", "Unknown"
+        NON_MAGNETIC = "NON_MAGNETIC", "Non-Magnetic"
+        DIAMAGNETIC_SLIDE = "DIAMAGNETIC_SLIDE", "Diamagnetic Slide (Silver/Gold)"
+        WEAKLY_MAGNETIC = "WEAKLY_MAGNETIC", "Weakly Magnetic"
+        STRONGLY_MAGNETIC = "STRONGLY_MAGNETIC", "Strongly Magnetic"
+
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     workspace = models.ForeignKey(
         Workspace, on_delete=models.CASCADE, related_name="items"
@@ -428,6 +441,25 @@ class CollectionItem(models.Model):
     )
     edge_type = models.CharField(max_length=64, blank=True, default="")
     designer = models.CharField(max_length=120, blank=True, default="")
+    physical_auth_status = models.CharField(
+        max_length=16,
+        choices=PhysicalAuthStatus.choices,
+        default=PhysicalAuthStatus.UNVERIFIED,
+    )
+    last_verified_at = models.DateTimeField(null=True, blank=True)
+    measured_weight_g = models.DecimalField(max_digits=12, decimal_places=4, null=True, blank=True)
+    measured_diameter_mm = models.DecimalField(max_digits=10, decimal_places=3, null=True, blank=True)
+    measured_thickness_mm = models.DecimalField(max_digits=10, decimal_places=3, null=True, blank=True)
+    measured_sg = models.DecimalField(max_digits=8, decimal_places=4, null=True, blank=True)
+    measured_ping_hz = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
+    magnetic_response = models.CharField(
+        max_length=24,
+        choices=MagneticResponse.choices,
+        default=MagneticResponse.UNKNOWN,
+    )
+    weight_tolerance_g = models.DecimalField(max_digits=8, decimal_places=4, null=True, blank=True)
+    specific_gravity_target = models.DecimalField(max_digits=8, decimal_places=4, null=True, blank=True)
+    ping_frequency_hz_target = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
     catalog_numbers = models.JSONField(default=dict, blank=True)
     specs_provenance = models.JSONField(default=dict, blank=True)
 
@@ -488,6 +520,9 @@ class CollectionItem(models.Model):
             models.Index(fields=["workspace", "snow_number"], name="cat_item_ws_snow_idx"),
             models.Index(fields=["workspace", "error_classification"], name="cat_item_ws_err_cls_idx"),
             models.Index(fields=["workspace", "attribution_status"], name="cat_item_ws_attr_stat_idx"),
+            models.Index(fields=["workspace", "physical_auth_status"], name="cat_item_ws_phys_auth_idx"),
+            models.Index(fields=["workspace", "last_verified_at"], name="cat_item_ws_last_ver_idx"),
+            models.Index(fields=["workspace", "magnetic_response"], name="cat_item_ws_mag_resp_idx"),
         ]
         constraints = [
             models.UniqueConstraint(

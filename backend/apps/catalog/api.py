@@ -385,6 +385,17 @@ class ItemOut(Schema):
     photo_verification_status: str
     photo_verification_notes: list[str]
     physically_verified: bool = False
+    physical_auth_status: str = CollectionItem.PhysicalAuthStatus.UNVERIFIED
+    last_verified_at: datetime | None = None
+    measured_weight_g: Decimal | None = None
+    measured_diameter_mm: Decimal | None = None
+    measured_thickness_mm: Decimal | None = None
+    measured_sg: Decimal | None = None
+    measured_ping_hz: Decimal | None = None
+    magnetic_response: str = CollectionItem.MagneticResponse.UNKNOWN
+    weight_tolerance_g: Decimal | None = None
+    specific_gravity_target: Decimal | None = None
+    ping_frequency_hz_target: Decimal | None = None
     sort_category: str
     sort_subcategory: str
     sort_override: bool
@@ -564,12 +575,7 @@ def _apply_card_fields(
 
 
 def _item_physically_verified(item: CollectionItem) -> bool:
-    try:
-        from apps.verification.models import PhysicalVerificationLog
-
-        return PhysicalVerificationLog.objects.filter(item_id=item.id, passed=True).exists()
-    except Exception:
-        return False
+    return item.physical_auth_status == CollectionItem.PhysicalAuthStatus.PASSED
 
 
 def _item_to_out(
@@ -692,7 +698,18 @@ def _item_to_out(
         intake_source=item.intake_source,
         photo_verification_status=item.photo_verification_status,
         photo_verification_notes=item.photo_verification_notes or [],
-        physically_verified=_item_physically_verified(item),
+        physically_verified=item.physical_auth_status == CollectionItem.PhysicalAuthStatus.PASSED,
+        physical_auth_status=item.physical_auth_status,
+        last_verified_at=item.last_verified_at,
+        measured_weight_g=item.measured_weight_g,
+        measured_diameter_mm=item.measured_diameter_mm,
+        measured_thickness_mm=item.measured_thickness_mm,
+        measured_sg=item.measured_sg,
+        measured_ping_hz=item.measured_ping_hz,
+        magnetic_response=item.magnetic_response,
+        weight_tolerance_g=item.weight_tolerance_g,
+        specific_gravity_target=item.specific_gravity_target,
+        ping_frequency_hz_target=item.ping_frequency_hz_target,
         sort_category=item.sort_category,
         sort_subcategory=item.sort_subcategory,
         sort_override=item.sort_override,
@@ -994,6 +1011,8 @@ def list_items(
     attribution_status: str | None = None,
     pmd_type: str | None = None,
     has_attribution: bool | None = None,
+    physical_auth_status: str | None = None,
+    magnetic_response: str | None = None,
     tag: str | None = None,
     is_estimate: bool | None = None,
     q: str | None = None,
@@ -1058,6 +1077,10 @@ def list_items(
         qs = qs.filter(attribution_status=attribution_status.strip().upper())
     if pmd_type:
         qs = qs.filter(pmd_type=pmd_type.strip().upper())
+    if physical_auth_status:
+        qs = qs.filter(physical_auth_status=physical_auth_status.strip().upper())
+    if magnetic_response:
+        qs = qs.filter(magnetic_response=magnetic_response.strip().upper())
     if has_attribution is not None:
         attr_q = (
             ~Q(fs_number="")
@@ -1126,6 +1149,10 @@ def list_items(
         "-attribution_status": ("-attribution_status", "-id"),
         "error_classification": ("error_classification", "id"),
         "-error_classification": ("-error_classification", "-id"),
+        "physical_auth_status": ("physical_auth_status", "id"),
+        "-physical_auth_status": ("-physical_auth_status", "-id"),
+        "last_verified_at": ("last_verified_at", "id"),
+        "-last_verified_at": ("-last_verified_at", "-id"),
     }
 
     if not tag and sort in sql_order_map:
@@ -1172,6 +1199,10 @@ def list_items(
         "-attribution_status": lambda i: i.attribution_status,
         "error_classification": lambda i: i.error_classification,
         "-error_classification": lambda i: i.error_classification,
+        "physical_auth_status": lambda i: i.physical_auth_status,
+        "-physical_auth_status": lambda i: i.physical_auth_status,
+        "last_verified_at": lambda i: i.last_verified_at.isoformat() if i.last_verified_at else "",
+        "-last_verified_at": lambda i: i.last_verified_at.isoformat() if i.last_verified_at else "",
     }
     reverse = sort.startswith("-")
     key_fn = sort_key_map.get(sort, sort_key_map["-created_at"])

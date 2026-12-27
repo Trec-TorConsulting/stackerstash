@@ -503,6 +503,17 @@ export interface CollectionItem {
   intake_source?: string;
   photo_verification_status?: string;
   physically_verified?: boolean;
+  physical_auth_status?: "UNCHECKED" | "UNVERIFIED" | "PASSED" | "WARNING" | "FAILED" | string;
+  last_verified_at?: string | null;
+  measured_weight_g?: string | null;
+  measured_diameter_mm?: string | null;
+  measured_thickness_mm?: string | null;
+  measured_sg?: string | null;
+  measured_ping_hz?: string | null;
+  magnetic_response?: string;
+  weight_tolerance_g?: string | null;
+  specific_gravity_target?: string | null;
+  ping_frequency_hz_target?: string | null;
   photo_verification_notes?: string[];
   sort_category?: string;
   sort_subcategory?: string;
