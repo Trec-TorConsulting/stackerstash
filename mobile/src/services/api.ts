@@ -207,6 +207,7 @@ export interface AuthUser {
   id: string;
   email: string;
   display_name: string;
+  experience_mode?: 'BEGINNER' | 'ADVANCED' | 'DEALER' | string;
   email_verified?: boolean;
   mfa_enabled?: boolean;
   is_staff: boolean;
@@ -1160,6 +1161,12 @@ export const api = {
   deleteCredential: (provider: string) =>
     apiFetch<void>(`/settings/credentials/${encodeURIComponent(provider)}`, {
       method: 'DELETE',
+    }),
+
+  updateProfile: (payload: { display_name?: string; experience_mode?: string }) =>
+    apiFetch<AuthUser>('/auth/me', {
+      method: 'PATCH',
+      body: JSON.stringify(payload),
     }),
 
   deleteAccount: (password: string) =>

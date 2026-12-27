@@ -11,6 +11,12 @@ import { CATEGORY_LABELS, GRADING_SERVICE_OPTIONS, METAL_LABELS } from "../../li
 import { DieMarkerOverlay } from "../numismatics/DieMarkerOverlay";
 import { PmdTriageWizard } from "../numismatics/PmdTriageWizard";
 import { GradingModifiersPanel } from "../valuation/GradingModifiersPanel";
+import { ExperienceModeSwitcher } from "../ExperienceModeSwitcher";
+import {
+  TOP_10_PMD_FALSE_ALARMS,
+  formatBeginnerCallouts,
+  type ExperienceMode,
+} from "../../lib/experienceMode";
 
 export type ScanItemFormState = {
   category: string;
@@ -98,6 +104,8 @@ interface ScanDetailsFormProps {
   onConfirmVariety?: (check: SpotCheckItem) => void;
   obversePreviewUrl?: string | null;
   reversePreviewUrl?: string | null;
+  experienceMode?: ExperienceMode;
+  onExperienceModeChange?: (mode: ExperienceMode) => void;
 }
 
 /**
@@ -115,6 +123,8 @@ export function ScanDetailsForm({
   onConfirmVariety,
   obversePreviewUrl,
   reversePreviewUrl,
+  experienceMode = "BEGINNER",
+  onExperienceModeChange,
 }: ScanDetailsFormProps) {
   const hasEnrichedSpecs = Boolean(
     form.mintage ||
@@ -694,7 +704,55 @@ export function ScanDetailsForm({
         </div>
 
         {form.category !== "CARD" && form.category !== "PAPER" && (
-          <GradingModifiersPanel
+          <div className="space-y-3">
+            {onExperienceModeChange && (
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-[11px] text-slate-400">Experience Mode</span>
+                <ExperienceModeSwitcher
+                  compact
+                  value={experienceMode}
+                  onChange={onExperienceModeChange}
+                />
+              </div>
+            )}
+
+            {experienceMode === "BEGINNER" && (() => {
+              const callouts = formatBeginnerCallouts({
+                title: form.title,
+                series: form.series,
+                year: form.year,
+                denomination: form.denomination,
+                metal_type: form.metal_type,
+                purity: form.purity,
+                mintage: form.mintage,
+                is_key_date: form.is_key_date,
+                transition_variant: form.transition_variant,
+              });
+              return (
+                <div className="rounded-xl bg-amber-500/10 border border-amber-500/30 p-3 space-y-2" data-testid="beginner-callouts">
+                  {callouts.map((c, idx) => (
+                    <div key={`${c.kind}-${idx}`} className="text-xs">
+                      <div className="font-semibold text-amber-200">{c.title}</div>
+                      <div className="text-slate-300 text-[11px]">{c.body}</div>
+                    </div>
+                  ))}
+                  <details className="text-[11px] text-slate-300">
+                    <summary className="cursor-pointer font-semibold text-amber-300">
+                      Top-10 PMD False-Alarm Checklist (check before tagging an error)
+                    </summary>
+                    <ul className="mt-1.5 space-y-1 pl-4 list-disc text-slate-400">
+                      {TOP_10_PMD_FALSE_ALARMS.map((item) => (
+                        <li key={item.title}>
+                          <strong className="text-slate-200">{item.title}:</strong> {item.cue}
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                </div>
+              );
+            })()}
+
+            <GradingModifiersPanel
             series={form.series}
             title={form.title}
             grade={form.grade || form.photograde_user_grade || form.estimated_grade}
@@ -711,6 +769,7 @@ export function ScanDetailsForm({
             }}
             onChange={(patch) => setForm({ ...form, ...patch })}
           />
+          </div>
         )}
       </div>
 

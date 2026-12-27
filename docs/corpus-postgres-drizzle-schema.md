@@ -257,3 +257,13 @@ Migrations `catalog.0035_mintage_survival_transitions_and_slot_tier`, `catalog.0
 
 Additional composite indexes on `collectionitem`: `cat_item_ws_mintage_idx`, `cat_item_ws_key_date_idx`, `cat_item_ws_yr_mm_idx`, `cat_item_ws_series_idx`.
 Canonical `TEMPLATES` (including 76-slot `Dansco 7070` and Whitman Lincoln Cent #1/#2) seed both `RegistryTemplate` and `CollectionPack` from one loader.
+
+## 8. Progressive Disclosure Collector Modes (`0.20.34`)
+
+Migration `accounts.0028_user_experience_mode` adds:
+
+| Table.Column | Type | Default | Indexed |
+| --- | --- | --- | --- |
+| `accounts_user.experience_mode` | `varchar(12)` enum (`BEGINNER`, `ADVANCED`, `DEALER`) | `'BEGINNER'` | B-tree (`db_index=True`) |
+
+Strictly decoupled from `PlanTier.DEALER_PRO` commercial billing entitlements.

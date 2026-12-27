@@ -302,6 +302,7 @@ export interface AuthUser {
   id: string;
   email: string;
   display_name: string;
+  experience_mode?: "BEGINNER" | "ADVANCED" | "DEALER" | string;
   email_verified?: boolean;
   mfa_enabled?: boolean;
   is_staff: boolean;
@@ -1794,7 +1795,7 @@ export const api = {
     apiFetch<void>(`/auth/invites/${encodePathSegment(token)}/decline`, {
       method: "POST",
     }),
-  updateProfile: (payload: { display_name: string }) =>
+  updateProfile: (payload: { display_name?: string; experience_mode?: string }) =>
     apiFetch<AuthUser>("/auth/me", {
       method: "PATCH",
       body: JSON.stringify(payload),

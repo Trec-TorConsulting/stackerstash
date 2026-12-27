@@ -179,6 +179,7 @@ class UserOut(Schema):
     id: UUID
     email: str
     display_name: str
+    experience_mode: str = User.ExperienceMode.BEGINNER
     email_verified: bool = False
     mfa_enabled: bool = False
     is_staff: bool
@@ -262,7 +263,8 @@ class CredentialIn(Schema):
 
 
 class MePatchIn(Schema):
-    display_name: str
+    display_name: str | None = None
+    experience_mode: str | None = None
 
 
 class ChangePasswordIn(Schema):
@@ -448,6 +450,7 @@ def _serialize_user(user: User, workspace=None) -> UserOut:
         id=user.id,
         email=user.email,
         display_name=user.display_name,
+        experience_mode=user.experience_mode or User.ExperienceMode.BEGINNER,
         email_verified=bool(user.email_verified),
         mfa_enabled=UserMFADevice.objects.filter(user=user, is_verified=True).exists(),
         is_staff=user.is_staff,
@@ -852,8 +855,21 @@ def me(request):
 @auth_router.patch("/me", response=UserOut, auth=WorkspaceAuth())
 def update_me(request, payload: MePatchIn):
     user = request.user
-    user.display_name = payload.display_name.strip()[:120]
-    user.save(update_fields=["display_name"])
+    updated_fields: list[str] = []
+    if payload.display_name is not None:
+        user.display_name = payload.display_name.strip()[:120]
+        updated_fields.append("display_name")
+    if payload.experience_mode is not None:
+        mode = payload.experience_mode.strip().upper()
+        if mode not in set(User.ExperienceMode.values):
+            raise HttpError(
+                400,
+                f"Invalid experience_mode '{payload.experience_mode}'. Must be one of: BEGINNER, ADVANCED, DEALER.",
+            )
+        user.experience_mode = mode
+        updated_fields.append("experience_mode")
+    if updated_fields:
+        user.save(update_fields=updated_fields)
     return _serialize_user(user, request.workspace)
 
 

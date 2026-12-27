@@ -50,10 +50,21 @@ class UserManager(BaseUserManager["User"]):
 class User(AbstractUser):
     """Email-authenticated user model."""
 
+    class ExperienceMode(models.TextChoices):
+        BEGINNER = "BEGINNER", "Beginner (Guided Discovery)"
+        ADVANCED = "ADVANCED", "Advanced (Attribution)"
+        DEALER = "DEALER", "Dealer View (Speed & Attribution)"
+
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     username = models.CharField(max_length=254, unique=True)
     email = models.EmailField(unique=True)
     display_name = models.CharField(max_length=120, blank=True, default="")
+    experience_mode = models.CharField(
+        max_length=12,
+        choices=ExperienceMode.choices,
+        default=ExperienceMode.BEGINNER,
+        db_index=True,
+    )
     email_verified = models.BooleanField(default=False)
     email_verified_at = models.DateTimeField(null=True, blank=True)
     terms_accepted_at = models.DateTimeField(null=True, blank=True)

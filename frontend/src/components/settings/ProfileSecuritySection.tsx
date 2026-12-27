@@ -15,7 +15,9 @@ import {
 import QRCode from "qrcode";
 import { useEffect, useState } from "react";
 import { ConfirmDialog } from "../ConfirmDialog";
+import { ExperienceModeSwitcher } from "../ExperienceModeSwitcher";
 import { useToast } from "../ToastProvider";
+import { EXPERIENCE_MODE_META, normalizeExperienceMode, type ExperienceMode } from "../../lib/experienceMode";
 import { api, authEvents, setAuthToken, type AuthUser } from "../../lib/api";
 import { getStoredTheme, setThemePreference, type ThemePreference } from "../../lib/theme";
 
@@ -325,6 +327,32 @@ export function ProfileSecuritySection({
             {updateProfileMut.isPending ? "Saving..." : "Save Profile"}
           </button>
         </form>
+
+        <div className="rounded-xl bg-slate-950/70 border border-slate-800 p-3.5 space-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div className="text-xs font-semibold text-slate-200">Collector Experience Mode</div>
+              <div className="text-[11px] text-slate-400">
+                Layout preference only — free on every plan (Dealer View does not change Buy Desk/POS billing).
+              </div>
+            </div>
+            <ExperienceModeSwitcher
+              compact
+              value={normalizeExperienceMode(resolvedUser?.experience_mode)}
+              onChange={(mode: ExperienceMode) => {
+                api
+                  .updateProfile({ experience_mode: mode })
+                  .then(() => {
+                    qc.invalidateQueries({ queryKey: ["me"] });
+                    toast.success(`Switched to ${EXPERIENCE_MODE_META[mode].label}.`);
+                  })
+                  .catch((err) => {
+                    toast.error(err instanceof Error ? err.message : "Failed to update experience mode.");
+                  });
+              }}
+            />
+          </div>
+        </div>
 
         <form
           onSubmit={(e) => {
