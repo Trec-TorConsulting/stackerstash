@@ -186,3 +186,9 @@ The native **iOS & Android** app (`mobile/`, React Native) is a full collection 
 - Item reference cards on Web and Mobile display **Key Date Tier** (`Common`, `Semi-Key`, `Key Date`, `Conditional Rarity`), **Est. Survival (Total / MS-65)**, **MS-65 / Mintage Ratio**, live **Cert Population**, and **Transition Variant** (`1943` steel cent, `1942-P` dual-composition nickel, `1982` copper/zinc Large & Small Date, `1965–1970` 40% Kennedy half, `1979-P` SBA Wide vs. Narrow Rim).
 - Browse official album templates including the full **76-slot Dansco 7070 U.S. Type Set** and **Whitman Lincoln Cent folders #1 (1909–1940) & #2 (1941–1974)** on both Web and Mobile. Empty slots display explicit **Key Date**, **Semi-Key**, **Variety**, or **Common** badges.
 - Native Mobile **Albums** now includes template selection, slot grid inspection, **Auto-Match**, **What-If** upgrade simulation, and **Push Missing to Want List**; Mobile **Reports** now shows started-set **Collection Completeness** gaps with tier badges (Goldback completeness packs use official `1/4, 1/2, 1, 2, 5, 10, 25, 50, 100` denominations).
+
+## Collector Experience Modes (`0.20.34`)
+
+- Choose **Beginner (Guided Discovery)**, **Advanced (Attribution)**, or **Dealer View (Speed & Attribution)** from **Settings** or directly in the scan flow (Web & Mobile).
+- **Beginner Mode** surfaces plain-English silver/gold melt callouts, low-mintage key-date warnings, transition-year scale/magnet prompts (`1982` cent, `1943` steel cent, `1942–1945` war nickel, `1965–1970` 40% Kennedy, `1979-P` SBA), and the **Top-10 PMD False-Alarm Checklist**.
+- Mode switching is non-destructive (all saved indexed fields remain intact and visible) and free on every plan — **Dealer View** is a UI layout preference only and does not affect `Dealer Pro` Buy Desk/POS/CRM billing.

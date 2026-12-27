@@ -17,6 +17,8 @@ import { api, ApiError, SpotCheckItem, VisionIdentifyCandidate } from '../../ser
 import { DieMarkerOverlay } from '../../components/DieMarkerOverlay';
 import { PmdTriageWizard } from '../../components/PmdTriageWizard';
 import { GradingModifiersSection, type GradingModifiersValue } from '../../components/GradingModifiersSection';
+import { ExperienceModeSwitcher } from '../../components/ExperienceModeSwitcher';
+import { formatBeginnerCallouts, normalizeExperienceMode, type ExperienceMode } from '../../utils/experienceMode';
 import { routeCatalogCodeToField, type AttributionPatch } from '../../utils/attribution';
 import { useAuth } from '../../context/AuthContext';
 import { useWorkspacePermissions } from '../../hooks/useWorkspacePermissions';
@@ -133,6 +135,9 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
   const queryClient = useQueryClient();
   const insets = useSafeAreaInsets();
   const { user, currentWorkspace } = useAuth();
+  const [expMode, setExpMode] = useState<ExperienceMode>(() =>
+    normalizeExperienceMode(user?.experience_mode),
+  );
   const { data: billingStatus } = useQuery({
     queryKey: ['billing-status', currentWorkspace?.id],
     queryFn: () => api.getBillingStatus(),
@@ -1298,7 +1303,34 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
           />
 
           {category !== 'CARD' && category !== 'PAPER' ? (
-            <View style={{ marginVertical: 6 }}>
+            <View style={{ marginVertical: 6, gap: 8 }}>
+              <ExperienceModeSwitcher
+                value={expMode}
+                onChange={(mode) => {
+                  setExpMode(mode);
+                  void api.updateProfile({ experience_mode: mode }).catch(() => {});
+                }}
+              />
+              {expMode === 'BEGINNER' ? (() => {
+                const callouts = formatBeginnerCallouts({
+                  title: name,
+                  series,
+                  year,
+                  denomination,
+                  metal_type: metalType,
+                  purity,
+                });
+                return callouts.length > 0 ? (
+                  <View style={{ padding: 10, borderRadius: 10, borderWidth: 1, borderColor: 'rgba(245,158,11,0.4)', backgroundColor: 'rgba(245,158,11,0.1)', gap: 4 }}>
+                    {callouts.map((c, idx) => (
+                      <View key={`${c.kind}-${idx}`}>
+                        <Text style={{ color: '#FDE68A', fontSize: 12, fontWeight: '700' }}>{c.title}</Text>
+                        <Text style={{ color: '#CBD5E1', fontSize: 11 }}>{c.body}</Text>
+                      </View>
+                    ))}
+                  </View>
+                ) : null;
+              })() : null}
               <GradingModifiersSection
                 series={series}
                 title={name}

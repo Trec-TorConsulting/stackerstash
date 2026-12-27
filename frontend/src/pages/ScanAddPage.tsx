@@ -21,6 +21,7 @@ import { GuidedCameraModal } from "../components/GuidedCameraModal";
 import { Modal } from "../components/Modal";
 import { ScanPhotoSlots, type StagedPhoto } from "../components/scan/ScanPhotoSlots";
 import { ScanDetailsForm, type ScanItemFormState } from "../components/scan/ScanDetailsForm";
+import { normalizeExperienceMode, type ExperienceMode } from "../lib/experienceMode";
 import {
   api,
   isPlatformVisionQuotaError,
@@ -1647,6 +1648,14 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
               saving={saving}
               onSubmit={handleSave}
               spotChecks={spotChecks}
+              experienceMode={normalizeExperienceMode(
+                (qc.getQueryData(["me"]) as { experience_mode?: string } | undefined)?.experience_mode,
+              )}
+              onExperienceModeChange={(mode: ExperienceMode) => {
+                void api.updateProfile({ experience_mode: mode }).then(() => {
+                  qc.invalidateQueries({ queryKey: ["me"] });
+                });
+              }}
               obversePreviewUrl={files.find((f) => f.label === "OBVERSE")?.preview || files[0]?.preview || null}
               reversePreviewUrl={files.find((f) => f.label === "REVERSE")?.preview || files[1]?.preview || null}
               onConfirmVariety={(chk) => {

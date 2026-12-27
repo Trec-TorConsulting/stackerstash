@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -15,6 +15,8 @@ import {
   KeyboardAvoidingView,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { ExperienceModeSwitcher } from '../../components/ExperienceModeSwitcher';
+import { normalizeExperienceMode, type ExperienceMode } from '../../utils/experienceMode';
 import { useAuth } from '../../context/AuthContext';
 import { useWorkspacePermissions } from '../../hooks/useWorkspacePermissions';
 import { exportInsuranceReport } from '../../services/insuranceReport';
@@ -105,6 +107,21 @@ const PROVIDER_NAMES: Record<string, { name: string; desc: string }> = {
 
 export const SettingsScreen: React.FC = () => {
   const { user, currentWorkspace, logout, refreshProfile } = useAuth();
+  const [expMode, setExpMode] = useState<ExperienceMode>(() =>
+    normalizeExperienceMode(user?.experience_mode),
+  );
+  useEffect(() => {
+    setExpMode(normalizeExperienceMode(user?.experience_mode));
+  }, [user?.experience_mode]);
+  const handleExperienceModeChange = async (mode: ExperienceMode) => {
+    setExpMode(mode);
+    try {
+      await api.updateProfile({ experience_mode: mode });
+      await refreshProfile();
+    } catch {
+      setExpMode(normalizeExperienceMode(user?.experience_mode));
+    }
+  };
   const { manual: dataSaverManual, setManual: setDataSaverManual } = useDataSaver();
   const queryClient = useQueryClient();
   const { isOwner } = useWorkspacePermissions();
@@ -375,6 +392,10 @@ export const SettingsScreen: React.FC = () => {
         <View style={styles.card}>
           <Text style={styles.userName}>{user?.display_name || user?.email}</Text>
           <Text style={styles.userEmail}>{user?.email}</Text>
+          <View style={{ marginTop: 10, gap: 6 }}>
+            <Text style={styles.wsSub}>Experience Mode (UI layout only — free on all plans)</Text>
+            <ExperienceModeSwitcher value={expMode} onChange={handleExperienceModeChange} />
+          </View>
           <View style={styles.tierRow}>
             {isLoadingBilling ? (
               <ActivityIndicator color="#F59E0B" size="small" testID="tier-loading" />
