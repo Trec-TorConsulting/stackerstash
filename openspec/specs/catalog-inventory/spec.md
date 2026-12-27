@@ -561,3 +561,60 @@ The catalog API SHALL normalize attribution codes on write (`ItemIn`, `ItemPatch
 - **WHEN** a user submits `sheldon_number`, `coneca_number`, `attribution_status`, `error_classification`, or `pmd_type` via `ItemIn` or `ItemPatch`
 - **THEN** the API validates enum bounds, normalizes catalog codes, persists the fields, and marks their `specs_provenance` as `USER`
 
+### Requirement: Denormalized indexed physical-authentication summary on CollectionItem
+`CollectionItem` SHALL persist `physical_auth_status`, `last_verified_at`, `measured_weight_g`, `measured_diameter_mm`, `measured_thickness_mm`, `measured_sg`, `measured_ping_hz`, `magnetic_response`, `weight_tolerance_g`, `specific_gravity_target`, and `ping_frequency_hz_target` with composite indexes on `(workspace, physical_auth_status)`, `(workspace, last_verified_at)`, and `(workspace, magnetic_response)`. `list_items` SHALL read these columns directly without per-item `.exists()` queries.
+
+#### Scenario: Vault list filters by verification status without N+1 queries
+- **WHEN** a user requests `GET /api/v1/catalog/items?physical_auth_status=FAILED` or `sort=last_verified_at`
+- **THEN** `list_items` uses the indexed column directly in SQL and executes zero per-item `PhysicalVerificationLog.exists()` queries
+
+### Requirement: Indexed grading, strike, color, Details, CAC, and slab-generation columns
+`CollectionItem` SHALL store `numeric_grade`, `photograde_user_grade`, `strike_designation`, `color_designation`, `is_details_grade`, `details_reason`, `surface_problems`, `cac_sticker`, `eye_appeal_tier`, and `slab_generation` with composite `(workspace, <field>)` B-tree indexes covering those fields plus `grade` and `estimated_grade`.
+
+#### Scenario: Vault sorts numerically by grade instead of alphabetically
+- **WHEN** a user requests `GET /api/v1/catalog/items?sort=-numeric_grade` on a vault containing `G-4`, `VF-20`, `AU-58`, `MS-63`, and `MS-65`
+- **THEN** items return in exact Sheldon order: `MS-65`, `MS-63`, `AU-58`, `VF-20`, `G-4`
+
+#### Scenario: Vault filters by strike designation or problem coin flag
+- **WHEN** a user requests `GET /api/v1/catalog/items?strike_designation=FBL` or `is_details_grade=true` or `cac_sticker=GREEN`
+- **THEN** `list_items` executes indexed SQL filters scoped to the workspace and returns matching items only
+
+### Requirement: Indexed mintage, survival estimate, cert population, and transition columns
+`CollectionItem` SHALL store `key_date_tier`, `survival_estimate_total`, `survival_estimate_ms65`, `cert_population`, `cert_population_higher`, and `transition_variant` with composite `(workspace, <field>)` indexes across those fields plus `mintage`, `is_key_date`, `(year, mint_mark)`, and `series`. `StaticNumismaticSpec` SHALL carry `survival_estimate_total`, `survival_estimate_ms65`, and `key_date_tier`.
+
+#### Scenario: Vault sorts and filters by mintage and conditional rarity
+- **WHEN** a user queries `GET /api/v1/catalog/items?key_date_tier=CONDITIONAL_RARITY&sort=survival_estimate_ms65`
+- **THEN** `list_items` executes an indexed SQL query returning items ordered by ascending MS-65 survival count without reading `attributes` JSON
+
+#### Scenario: Live cert population populates indexed columns only from authorized hydration
+- **WHEN** an authoritative slab cert lookup returns `population` and `population_higher`
+- **THEN** `CollectionItem.cert_population` and `CollectionItem.cert_population_higher` are updated directly while clean-room static survival estimates remain stored in `survival_estimate_total` and `survival_estimate_ms65`
+
+### Requirement: Accurate transitional-year composition detection
+`detect_transition_year_metal` and scan spot checks SHALL return `STEEL` (`2.70 g`, magnetic) for `1943` U.S. Lincoln Cents, flag `1942-P` Jefferson Nickels as `DUAL_COMPOSITION` requiring a large-`P`-above-Monticello visual check, flag `1982` cents (`3.11 g` copper vs. `2.50 g` zinc and Large vs. Small Date), flag `1965–1970` Kennedy Half Dollars (`40% silver`), and flag `1979-P` Susan B. Anthony Dollars for `WIDE_RIM` (Near Date) vs. `NARROW_RIM` inspection.
+
+#### Scenario: 1943 Lincoln cent resolves as steel, not copper
+- **WHEN** `detect_transition_year_metal("United States", "1 Cent", 1943)` runs
+- **THEN** it returns `STEEL` (zinc-coated steel, `2.70 g`, magnetic) with a wrong-planchet alert for rare non-magnetic `3.11 g` copper
+
+#### Scenario: 1942-P nickel triggers dual-composition check
+- **WHEN** a `1942-P` Jefferson Nickel is evaluated
+- **THEN** the system does NOT unconditionally assign 35% silver and instead prompts the user to verify whether a large `P` appears above Monticello
+
+#### Scenario: 1979 SBA dollar triggers Wide vs Narrow Rim alert
+- **WHEN** a `1979-P` Susan B. Anthony Dollar is scanned or matched
+- **THEN** `spot_checks` includes a `WIDE_RIM` (Near Date) vs. `NARROW_RIM` check
+
+### Requirement: Indexed per-item columns for Trading Cards
+`CollectionItem` SHALL store dedicated typed columns (`card_game`, `set_name`, `set_code`, `card_number`, `card_rarity`, `card_finish`, `card_edition`, `card_language`, `raw_condition`) backfilled from `attributes` JSON, with workspace-scoped composite indexes on `(workspace, card_game, set_code, card_number)`, `(workspace, card_game, set_name)`, and `(workspace, card_rarity)`.
+
+#### Scenario: Backfill preserves existing card JSON values in indexed columns
+- **WHEN** the migration runs against items holding card fields in `attributes` JSON
+- **THEN** all 9 card columns are populated deterministically without losing any `attributes` data, and `GET /api/v1/catalog/items?card_game=Pokemon&set_code=base1&card_number=4/102` executes via index
+
+### Requirement: Indexed per-item columns for Banknotes, Goldbacks, and Bullion
+`CollectionItem` SHALL store dedicated typed columns and workspace-scoped composite indexes for Banknotes/Goldbacks (`frb_district`, `series_year`, `treasurer_signature`, `secretary_signature`, `seal_color`, `is_star_note`, `star_note_rarity_tier`, `paper_quality_designation`, `goldback_state`, plus `friedberg_number`/`pick_number`) and Bullion (`refiner_id`, `refiner_accreditation`, `assay_serial`, `is_sealed_assay`, `bar_dimensions_mm`).
+
+#### Scenario: Filter vault by Star Note rarity or LBMA bullion refiner
+- **WHEN** a user queries `GET /api/v1/catalog/items?is_star_note=true&star_note_rarity_tier=RARE` or `?refiner_accreditation=LBMA_GD&is_sealed_assay=true`
+- **THEN** `list_items` executes indexed SQL filters scoped to the workspace
