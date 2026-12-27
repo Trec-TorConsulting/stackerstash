@@ -1883,7 +1883,7 @@ function ItemDetailContent({
           <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-400 mb-2">
             Verification
           </h2>
-          <VerificationLabPanel itemId={item.id} physicallyVerified={item.physically_verified} />
+          <VerificationLabPanel itemId={item.id} item={item} physicallyVerified={item.physically_verified} />
         </section>
       )}
 

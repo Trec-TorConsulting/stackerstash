@@ -54,8 +54,8 @@
     },
     "counterfeit_diagnostics": {
       "file": "chunks/counterfeit_diagnostics.json",
-      "sha256": "04a48f589b7e05ff983c81527a1e672a2f198a0d45539c89ff692b9041f81511",
-      "bytes": 22638,
+      "sha256": "59116dc4dff6808ee23cd87b0faa9ce8f8239f8f3342f145eba8e693f9be2982",
+      "bytes": 22639,
       "row_count": 24
     },
     "world_ancient": {

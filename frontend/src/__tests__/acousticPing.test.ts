@@ -10,10 +10,10 @@ import { decryptField, encryptField, generateDek } from "../lib/vaultCrypto";
 describe("acoustic ping FFT matcher", () => {
   it("extracts synthetic sine-sum peaks near ASE resonance", () => {
     const sampleRate = 44100;
-    const buf = syntheticFrequencyBuffer([4120, 8240], sampleRate);
+    const buf = syntheticFrequencyBuffer([4680, 6650], sampleRate);
     const peaks = extractPeaksFromFrequencyData(buf, sampleRate, { floor: 0.05 });
     expect(peaks.length).toBeGreaterThan(0);
-    expect(Math.abs(peaks[0].hz - 4120)).toBeLessThan(30);
+    expect(Math.abs(peaks[0].hz - 4680)).toBeLessThan(30);
     const best = matchBestProfile(peaks.map((p) => p.hz));
     expect(best.matched).toBe(true);
     expect(best.profile?.code).toBe("ASE");
@@ -26,7 +26,12 @@ describe("specific gravity calculator", () => {
     const dry = 31.103;
     const expectedSg = ALLOY_SG.Ag999;
     const wet = dry - dry / expectedSg;
-    const result = checkDimensions(ase, { weightG: 31.103, dryG: dry, wetG: wet });
+    const result = checkDimensions(ase, {
+      weightG: 31.103,
+      dryG: dry,
+      wetG: wet,
+      sgMethod: "SUSPENDED_WEIGHT",
+    });
     expect(result.sgOk).toBe(true);
     expect(result.allOk).toBe(true);
   });
@@ -35,15 +40,19 @@ describe("specific gravity calculator", () => {
     const buffalo = COIN_PING_PROFILES.find((p) => p.code === "BUFFALO")!;
     const dry = 31.103;
     const wetOk = dry - dry / ALLOY_SG.Au9999;
-    expect(checkDimensions(buffalo, { dryG: dry, wetG: wetOk }).sgOk).toBe(true);
+    expect(
+      checkDimensions(buffalo, { dryG: dry, wetG: wetOk, sgMethod: "SUSPENDED_WEIGHT" }).sgOk
+    ).toBe(true);
     const wetBad = dry - dry / 8.9;
-    expect(checkDimensions(buffalo, { dryG: dry, wetG: wetBad }).sgOk).toBe(false);
+    expect(
+      checkDimensions(buffalo, { dryG: dry, wetG: wetBad, sgMethod: "SUSPENDED_WEIGHT" }).sgOk
+    ).toBe(false);
   });
 
   it("matchResonance respects tolerance window", () => {
     const ase = COIN_PING_PROFILES.find((p) => p.code === "ASE")!;
-    expect(matchResonance([4125], ase).matched).toBe(true);
-    expect(matchResonance([5000], ase).matched).toBe(false);
+    expect(matchResonance([4685], ase).matched).toBe(true);
+    expect(matchResonance([5500], ase).matched).toBe(false);
   });
 });
 

@@ -105,3 +105,27 @@ export async function calibrateAmbientNoise(
   }
   return samples ? sum / samples : 0.1;
 }
+
+/** Synthesize audible reference ping tones for ear comparison using Web Audio API. */
+export async function playReferencePingTones(freqsHz: number[], durationSec = 0.9): Promise<void> {
+  const valid = freqsHz.filter((hz) => Number.isFinite(hz) && hz >= 100 && hz <= 16000);
+  if (!valid.length || typeof AudioContext === "undefined") return;
+  const ctx = new AudioContext();
+  const now = ctx.currentTime;
+  const gain = ctx.createGain();
+  gain.gain.setValueAtTime(0.001, now);
+  gain.gain.exponentialRampToValueAtTime(0.22 / valid.length, now + 0.015);
+  gain.gain.exponentialRampToValueAtTime(0.0005, now + durationSec);
+  gain.connect(ctx.destination);
+
+  for (const hz of valid) {
+    const osc = ctx.createOscillator();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(hz, now);
+    osc.connect(gain);
+    osc.start(now);
+    osc.stop(now + durationSec);
+  }
+  await new Promise((resolve) => setTimeout(resolve, durationSec * 1000 + 30));
+  await ctx.close();
+}

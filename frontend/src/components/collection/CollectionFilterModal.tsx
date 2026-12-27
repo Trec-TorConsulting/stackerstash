@@ -50,6 +50,10 @@ interface CollectionFilterModalProps {
   onAttributionStatusChange?: (value: string) => void;
   hasAttribution?: string;
   onHasAttributionChange?: (value: string) => void;
+  physicalAuthStatus?: string;
+  onPhysicalAuthStatusChange?: (value: string) => void;
+  magneticResponse?: string;
+  onMagneticResponseChange?: (value: string) => void;
   activeFilterCount: number;
   onClearAll: () => void;
 }
@@ -96,6 +100,10 @@ export function CollectionFilterModal({
   onAttributionStatusChange,
   hasAttribution = "",
   onHasAttributionChange,
+  physicalAuthStatus = "",
+  onPhysicalAuthStatusChange,
+  magneticResponse = "",
+  onMagneticResponseChange,
   activeFilterCount,
   onClearAll,
 }: CollectionFilterModalProps) {
@@ -152,6 +160,8 @@ export function CollectionFilterModal({
               <option value="overton_number">Overton #</option>
               <option value="sheldon_number">Sheldon #</option>
               <option value="attribution_status">Attribution Status</option>
+              <option value="-last_verified_at">Recently Verified</option>
+              <option value="physical_auth_status">Auth Status</option>
             </select>
           </div>
 
@@ -434,6 +444,46 @@ export function CollectionFilterModal({
                   <option value="false">Unattributed Only</option>
                 </select>
               </div>
+              {onPhysicalAuthStatusChange && (
+                <div>
+                  <label htmlFor="collection-phys-auth-filter" className="block text-xs text-slate-400 mb-1">
+                    Physical Auth Status
+                  </label>
+                  <select
+                    id="collection-phys-auth-filter"
+                    aria-label="Filter by physical authentication status"
+                    value={physicalAuthStatus}
+                    onChange={(e) => onPhysicalAuthStatusChange(e.target.value)}
+                    className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-100"
+                  >
+                    <option value="">All Auth Statuses</option>
+                    <option value="PASSED">Passed</option>
+                    <option value="WARNING">Warning</option>
+                    <option value="FAILED">Failed</option>
+                    <option value="UNVERIFIED">Unverified</option>
+                  </select>
+                </div>
+              )}
+              {onMagneticResponseChange && (
+                <div>
+                  <label htmlFor="collection-mag-filter" className="block text-xs text-slate-400 mb-1">
+                    Magnetic Response
+                  </label>
+                  <select
+                    id="collection-mag-filter"
+                    aria-label="Filter by magnetic response"
+                    value={magneticResponse}
+                    onChange={(e) => onMagneticResponseChange(e.target.value)}
+                    className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-100"
+                  >
+                    <option value="">All Responses</option>
+                    <option value="NON_MAGNETIC">Non-Magnetic</option>
+                    <option value="DIAMAGNETIC_SLIDE">Diamagnetic Slide</option>
+                    <option value="WEAKLY_MAGNETIC">Weakly Magnetic</option>
+                    <option value="STRONGLY_MAGNETIC">Strongly Magnetic</option>
+                  </select>
+                </div>
+              )}
             </>
           )}
         </div>

@@ -321,6 +321,17 @@ export interface CollectionItem {
   thickness_mm?: number | string | null;
   edge_type?: string | null;
   designer?: string | null;
+  physical_auth_status?: string | null;
+  last_verified_at?: string | null;
+  measured_weight_g?: number | string | null;
+  measured_diameter_mm?: number | string | null;
+  measured_thickness_mm?: number | string | null;
+  measured_sg?: number | string | null;
+  measured_ping_hz?: number | string | null;
+  magnetic_response?: string | null;
+  weight_tolerance_g?: number | string | null;
+  specific_gravity_target?: number | string | null;
+  ping_frequency_hz_target?: number | string | null;
   fine_troy_oz?: number | string | null;
   market_value_low?: string | number | null;
   market_value_high?: string | number | null;

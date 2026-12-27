@@ -103,6 +103,8 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
   const [errorClassification, setErrorClassification] = useState("");
   const [attributionStatus, setAttributionStatus] = useState("");
   const [hasAttribution, setHasAttribution] = useState("");
+  const [physicalAuthStatus, setPhysicalAuthStatus] = useState("");
+  const [magneticResponse, setMagneticResponse] = useState("");
   const [gradedFilter, setGradedFilter] = useState("");
   const [metalType, setMetalType] = useState("");
   const [status, setStatus] = useState("");
@@ -180,6 +182,8 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
         errorClassification,
         attributionStatus,
         hasAttribution,
+        physicalAuthStatus,
+        magneticResponse,
         gradedFilter,
         metalType,
         status,
@@ -204,6 +208,8 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
         ...(errorClassification ? { error_classification: errorClassification } : {}),
         ...(attributionStatus ? { attribution_status: attributionStatus } : {}),
         ...(hasAttribution ? { has_attribution: hasAttribution } : {}),
+        ...(physicalAuthStatus ? { physical_auth_status: physicalAuthStatus } : {}),
+        ...(magneticResponse ? { magnetic_response: magneticResponse } : {}),
         graded: gradedFilter,
         metal_type: metalType,
         status,
@@ -510,6 +516,8 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
     errorClassification,
     attributionStatus,
     hasAttribution,
+    physicalAuthStatus,
+    magneticResponse,
     gradedFilter,
     metalType,
     status,
@@ -530,6 +538,8 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
     setErrorClassification("");
     setAttributionStatus("");
     setHasAttribution("");
+    setPhysicalAuthStatus("");
+    setMagneticResponse("");
     setGradedFilter("");
     setMetalType("");
     setStatus("");
@@ -839,6 +849,10 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
         onAttributionStatusChange={setAttributionStatus}
         hasAttribution={hasAttribution}
         onHasAttributionChange={setHasAttribution}
+        physicalAuthStatus={physicalAuthStatus}
+        onPhysicalAuthStatusChange={setPhysicalAuthStatus}
+        magneticResponse={magneticResponse}
+        onMagneticResponseChange={setMagneticResponse}
         activeFilterCount={activeFilterCount}
         onClearAll={clearAllFilters}
       />
