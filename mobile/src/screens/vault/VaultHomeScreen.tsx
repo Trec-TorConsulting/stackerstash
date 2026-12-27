@@ -93,7 +93,28 @@ export const VaultHomeScreen: React.FC<{ navigation: any }> = ({ navigation }) =
           signal
         );
       }
-      const list = await api.getItems({ category: activeCategory, q: debouncedQ }, signal);
+      const list = await api.getItems(
+        {
+          category: activeCategory,
+          q: debouncedQ,
+          ...(filters.fsNumber ? { fs_number: filters.fsNumber } : {}),
+          ...(filters.vamNumber ? { vam_number: filters.vamNumber } : {}),
+          ...(filters.overtonNumber ? { overton_number: filters.overtonNumber } : {}),
+          ...(filters.sheldonNumber ? { sheldon_number: filters.sheldonNumber } : {}),
+          ...(filters.conecaNumber ? { coneca_number: filters.conecaNumber } : {}),
+          ...(filters.errorClassification
+            ? { error_classification: filters.errorClassification }
+            : {}),
+          ...(filters.attributionStatus
+            ? { attribution_status: filters.attributionStatus }
+            : {}),
+          ...(filters.hasAttribution !== undefined
+            ? { has_attribution: String(filters.hasAttribution) }
+            : {}),
+          ...(filters.sortBy ? { sort: filters.sortBy } : {}),
+        },
+        signal
+      );
       return { items: list, total: list.length, page: 1, page_size: list.length, has_next: false };
     },
     getNextPageParam: (lastPage) => (lastPage.has_next ? lastPage.page + 1 : undefined),
@@ -176,6 +197,14 @@ export const VaultHomeScreen: React.FC<{ navigation: any }> = ({ navigation }) =
     if (filters.gradingService) count++;
     if (filters.minYear) count++;
     if (filters.maxYear) count++;
+    if (filters.fsNumber) count++;
+    if (filters.vamNumber) count++;
+    if (filters.overtonNumber) count++;
+    if (filters.sheldonNumber) count++;
+    if (filters.conecaNumber) count++;
+    if (filters.errorClassification) count++;
+    if (filters.attributionStatus) count++;
+    if (filters.hasAttribution !== undefined) count++;
     if (filters.sortBy && filters.sortBy !== '-created_at') count++;
     return count;
   }, [filters]);
@@ -241,6 +270,16 @@ export const VaultHomeScreen: React.FC<{ navigation: any }> = ({ navigation }) =
       list.sort((a, b) => getMarketNum(a) - getMarketNum(b));
     } else if (filters.sortBy === 'title') {
       list.sort((a, b) => (a.title || a.name || '').localeCompare(b.title || b.name || ''));
+    } else if (filters.sortBy === 'fs_number') {
+      list.sort((a, b) => (a.fs_number || '').localeCompare(b.fs_number || ''));
+    } else if (filters.sortBy === 'vam_number') {
+      list.sort((a, b) => (a.vam_number || '').localeCompare(b.vam_number || ''));
+    } else if (filters.sortBy === 'overton_number') {
+      list.sort((a, b) => (a.overton_number || '').localeCompare(b.overton_number || ''));
+    } else if (filters.sortBy === 'sheldon_number') {
+      list.sort((a, b) => (a.sheldon_number || '').localeCompare(b.sheldon_number || ''));
+    } else if (filters.sortBy === 'attribution_status') {
+      list.sort((a, b) => (a.attribution_status || '').localeCompare(b.attribution_status || ''));
     }
 
     return list;

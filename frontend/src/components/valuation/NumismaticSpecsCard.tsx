@@ -1,6 +1,14 @@
 import { useState } from "react";
-import { Edit3, Save, X, Ruler } from "lucide-react";
+import { Compass, Edit3, Save, ShieldQuestion, X, Ruler } from "lucide-react";
 import type { CollectionItem } from "../../lib/api";
+import {
+  ATTRIBUTION_STATUS_LABELS,
+  ERROR_CLASSIFICATION_LABELS,
+  PMD_TYPE_LABELS,
+  type AttributionPatch,
+} from "../../lib/attribution";
+import { DieMarkerOverlay } from "../numismatics/DieMarkerOverlay";
+import { PmdTriageWizard } from "../numismatics/PmdTriageWizard";
 
 interface NumismaticSpecsCardProps {
   item: CollectionItem;
@@ -20,6 +28,8 @@ const PROVENANCE_BADGE: Record<string, string> = {
 
 export function NumismaticSpecsCard({ item, onSaveSpecs, isSaving }: NumismaticSpecsCardProps) {
   const [editing, setEditing] = useState(false);
+  const [showOverlay, setShowOverlay] = useState(false);
+  const [showTriage, setShowTriage] = useState(false);
   const [form, setForm] = useState({
     mint_mark: item.mint_mark || "",
     mintage: item.mintage ? String(item.mintage) : "",
@@ -27,6 +37,14 @@ export function NumismaticSpecsCard({ item, onSaveSpecs, isSaving }: NumismaticS
     variety: item.variety || "",
     vam_number: item.vam_number || "",
     fs_number: item.fs_number || "",
+    overton_number: item.overton_number || "",
+    sheldon_number: item.sheldon_number || "",
+    coneca_number: item.coneca_number || "",
+    breen_number: item.breen_number || "",
+    snow_number: item.snow_number || "",
+    attribution_status: item.attribution_status || "UNCHECKED",
+    error_classification: item.error_classification || "NONE",
+    pmd_type: item.pmd_type || "NONE",
     error_type: item.error_type || "",
     composition: item.composition || "",
     gross_weight_grams: item.gross_weight_grams || "",
@@ -44,6 +62,14 @@ export function NumismaticSpecsCard({ item, onSaveSpecs, isSaving }: NumismaticS
       variety: item.variety || "",
       vam_number: item.vam_number || "",
       fs_number: item.fs_number || "",
+      overton_number: item.overton_number || "",
+      sheldon_number: item.sheldon_number || "",
+      coneca_number: item.coneca_number || "",
+      breen_number: item.breen_number || "",
+      snow_number: item.snow_number || "",
+      attribution_status: item.attribution_status || "UNCHECKED",
+      error_classification: item.error_classification || "NONE",
+      pmd_type: item.pmd_type || "NONE",
       error_type: item.error_type || "",
       composition: item.composition || "",
       gross_weight_grams: item.gross_weight_grams || "",
@@ -65,6 +91,14 @@ export function NumismaticSpecsCard({ item, onSaveSpecs, isSaving }: NumismaticS
         variety: form.variety.trim(),
         vam_number: form.vam_number.trim(),
         fs_number: form.fs_number.trim(),
+        overton_number: form.overton_number.trim(),
+        sheldon_number: form.sheldon_number.trim(),
+        coneca_number: form.coneca_number.trim(),
+        breen_number: form.breen_number.trim(),
+        snow_number: form.snow_number.trim(),
+        attribution_status: form.attribution_status,
+        error_classification: form.error_classification,
+        pmd_type: form.pmd_type,
         error_type: form.error_type.trim(),
         composition: form.composition.trim(),
         gross_weight_grams: form.gross_weight_grams || null,
@@ -77,6 +111,12 @@ export function NumismaticSpecsCard({ item, onSaveSpecs, isSaving }: NumismaticS
     } catch {
       // Keep edit mode open so user can retry or adjust inputs
     }
+  }
+
+  async function handleApplyTriage(patch: AttributionPatch) {
+    if (!onSaveSpecs) return;
+    await onSaveSpecs(patch);
+    setShowTriage(false);
   }
 
   const prov = item.specs_provenance || {};
@@ -101,6 +141,35 @@ export function NumismaticSpecsCard({ item, onSaveSpecs, isSaving }: NumismaticS
     { key: "variety", label: "Variety / VAM", value: item.variety || null },
     { key: "vam_number", label: "VAM #", value: item.vam_number || null },
     { key: "fs_number", label: "FS #", value: item.fs_number || null },
+    { key: "overton_number", label: "Overton #", value: item.overton_number || null },
+    { key: "sheldon_number", label: "Sheldon #", value: item.sheldon_number || null },
+    { key: "coneca_number", label: "CONECA #", value: item.coneca_number || null },
+    { key: "breen_number", label: "Breen #", value: item.breen_number || null },
+    { key: "snow_number", label: "Snow #", value: item.snow_number || null },
+    {
+      key: "attribution_status",
+      label: "Attribution Status",
+      value:
+        item.attribution_status && item.attribution_status !== "UNCHECKED"
+          ? ATTRIBUTION_STATUS_LABELS[item.attribution_status] || item.attribution_status
+          : null,
+    },
+    {
+      key: "error_classification",
+      label: "Error Classification",
+      value:
+        item.error_classification && item.error_classification !== "NONE"
+          ? ERROR_CLASSIFICATION_LABELS[item.error_classification] || item.error_classification
+          : null,
+    },
+    {
+      key: "pmd_type",
+      label: "PMD Type",
+      value:
+        item.pmd_type && item.pmd_type !== "NONE"
+          ? PMD_TYPE_LABELS[item.pmd_type] || item.pmd_type
+          : null,
+    },
     { key: "error_type", label: "Error Type", value: item.error_type || null },
     { key: "composition", label: "Composition", value: item.composition || null },
     {
@@ -124,32 +193,76 @@ export function NumismaticSpecsCard({ item, onSaveSpecs, isSaving }: NumismaticS
 
   return (
     <div className="rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-4">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <Ruler className="h-4 w-4 text-amber-400" />
           <h2 className="text-sm font-semibold text-slate-100 tracking-wide uppercase">
             Numismatic Specifications
           </h2>
         </div>
-        {onSaveSpecs &&
-          (!editing ? (
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setShowOverlay((v) => !v)}
+            className="inline-flex items-center gap-1 text-xs text-slate-400 hover:text-amber-300 transition"
+          >
+            <Compass className="h-3.5 w-3.5" /> {showOverlay ? "Hide Markers" : "Die Markers"}
+          </button>
+          {onSaveSpecs && (
             <button
               type="button"
-              onClick={startEdit}
+              onClick={() => setShowTriage((v) => !v)}
               className="inline-flex items-center gap-1 text-xs text-slate-400 hover:text-amber-300 transition"
             >
-              <Edit3 className="h-3.5 w-3.5" /> Edit Specs
+              <ShieldQuestion className="h-3.5 w-3.5" /> {showTriage ? "Hide Triage" : "PMD Triage"}
             </button>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setEditing(false)}
-              className="inline-flex items-center gap-1 text-xs text-slate-400 hover:text-slate-200 transition"
-            >
-              <X className="h-3.5 w-3.5" /> Cancel
-            </button>
-          ))}
+          )}
+          {onSaveSpecs &&
+            (!editing ? (
+              <button
+                type="button"
+                onClick={startEdit}
+                className="inline-flex items-center gap-1 text-xs text-slate-400 hover:text-amber-300 transition"
+              >
+                <Edit3 className="h-3.5 w-3.5" /> Edit Specs
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setEditing(false)}
+                className="inline-flex items-center gap-1 text-xs text-slate-400 hover:text-slate-200 transition"
+              >
+                <X className="h-3.5 w-3.5" /> Cancel
+              </button>
+            ))}
+        </div>
       </div>
+
+      {showOverlay && (
+        <DieMarkerOverlay
+          series={item.series}
+          title={item.title}
+          year={item.year}
+          mintMark={item.mint_mark}
+          catalogCode={
+            item.fs_number ||
+            item.vam_number ||
+            item.overton_number ||
+            item.sheldon_number ||
+            item.coneca_number
+          }
+          obverseImageUrl={item.photos?.find((p) => p.label === "OBVERSE")?.url || item.primary_photo_url}
+          reverseImageUrl={item.photos?.find((p) => p.label === "REVERSE")?.url || null}
+        />
+      )}
+
+      {showTriage && onSaveSpecs && (
+        <PmdTriageWizard
+          seriesHint={item.series || item.title}
+          onApplyOutcome={handleApplyTriage}
+          onClose={() => setShowTriage(false)}
+        />
+      )}
 
       {editing ? (
         <form onSubmit={handleSubmit} className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
@@ -170,6 +283,11 @@ export function NumismaticSpecsCard({ item, onSaveSpecs, isSaving }: NumismaticS
               ["variety", "Variety / VAM", "text"],
               ["vam_number", "VAM #", "text"],
               ["fs_number", "FS #", "text"],
+              ["overton_number", "Overton #", "text"],
+              ["sheldon_number", "Sheldon #", "text"],
+              ["coneca_number", "CONECA #", "text"],
+              ["breen_number", "Breen #", "text"],
+              ["snow_number", "Snow #", "text"],
               ["error_type", "Error Type", "text"],
               ["composition", "Composition", "text"],
               ["gross_weight_grams", "Gross Weight (g)", "number"],

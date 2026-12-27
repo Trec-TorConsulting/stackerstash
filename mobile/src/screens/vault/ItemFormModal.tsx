@@ -51,6 +51,17 @@ type FormState = {
   notes: string;
   mintage: string;
   variety: string;
+  fs_number: string;
+  vam_number: string;
+  overton_number: string;
+  sheldon_number: string;
+  coneca_number: string;
+  breen_number: string;
+  snow_number: string;
+  error_type: string;
+  attribution_status: string;
+  error_classification: string;
+  pmd_type: string;
   composition: string;
   diameter_mm: string;
   thickness_mm: string;
@@ -97,6 +108,17 @@ export function itemToFormState(item?: Partial<CollectionItem> | null): FormStat
     notes: str(item?.notes),
     mintage: str(item?.mintage),
     variety: str(item?.variety),
+    fs_number: str(item?.fs_number),
+    vam_number: str(item?.vam_number),
+    overton_number: str(item?.overton_number),
+    sheldon_number: str(item?.sheldon_number),
+    coneca_number: str(item?.coneca_number),
+    breen_number: str(item?.breen_number),
+    snow_number: str(item?.snow_number),
+    error_type: str(item?.error_type),
+    attribution_status: str(item?.attribution_status) || 'UNCHECKED',
+    error_classification: str(item?.error_classification) || 'NONE',
+    pmd_type: str(item?.pmd_type) || 'NONE',
     composition: str(item?.composition),
     diameter_mm: str(item?.diameter_mm),
     thickness_mm: str(item?.thickness_mm),
@@ -117,10 +139,12 @@ export function itemToFormState(item?: Partial<CollectionItem> | null): FormStat
 
 const TEXT_FIELDS = [
   'title', 'year', 'country', 'mint_mark', 'mint_or_refiner', 'denomination', 'series',
-  'grade', 'cert_number', 'serial_number', 'vendor', 'notes', 'variety', 'composition',
-  'edge_type', 'designer', 'card_game', 'set_name', 'set_code', 'card_number', 'rarity',
-  'card_finish', 'card_edition', 'language', 'raw_condition', 'category', 'status',
-  'metal_type', 'weight_unit', 'grading_service',
+  'grade', 'cert_number', 'serial_number', 'vendor', 'notes', 'variety', 'fs_number',
+  'vam_number', 'overton_number', 'sheldon_number', 'coneca_number', 'breen_number',
+  'snow_number', 'error_type', 'attribution_status', 'error_classification', 'pmd_type',
+  'composition', 'edge_type', 'designer', 'card_game', 'set_name', 'set_code',
+  'card_number', 'rarity', 'card_finish', 'card_edition', 'language', 'raw_condition',
+  'category', 'status', 'metal_type', 'weight_unit', 'grading_service',
 ] as const;
 const DECIMAL_FIELDS = ['weight_value', 'purity', 'diameter_mm', 'thickness_mm'] as const;
 const NULLABLE_DECIMAL_FIELDS = ['purchase_price', 'diameter_mm', 'thickness_mm'] as const;
@@ -360,6 +384,18 @@ export const ItemFormModal: React.FC<ItemFormModalProps> = ({
           {field('Country / issuer', 'country')}
           {field('Mint / refiner', 'mint_or_refiner')}
           {field('Series', 'series')}
+          <View style={styles.row}>
+            <View style={styles.half}>{field('FS #', 'fs_number', { placeholder: 'FS-101' })}</View>
+            <View style={styles.half}>{field('VAM #', 'vam_number', { placeholder: 'VAM-14' })}</View>
+          </View>
+          <View style={styles.row}>
+            <View style={styles.half}>{field('Overton #', 'overton_number', { placeholder: 'O-101' })}</View>
+            <View style={styles.half}>{field('Sheldon #', 'sheldon_number', { placeholder: 'S-1' })}</View>
+          </View>
+          <View style={styles.row}>
+            <View style={styles.half}>{field('CONECA #', 'coneca_number', { placeholder: 'DDO-001' })}</View>
+            <View style={styles.half}>{field('Error Type', 'error_type', { placeholder: 'doubled_die_obverse' })}</View>
+          </View>
 
           {pills('Grading service', 'grading_service', GRADING_SERVICE_OPTIONS)}
           {form.grading_service !== 'NONE' ? (

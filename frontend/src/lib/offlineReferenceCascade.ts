@@ -340,7 +340,6 @@ export function runLocalReferenceCascade(
         priority: 1,
         error_type: normLower(row.Record_Type || "variety"),
         catalog_code: code || undefined,
-        estimated_value_range_usd: normStr(row.Estimated_Raw_Value_Range_USD) || undefined,
       });
     }
 

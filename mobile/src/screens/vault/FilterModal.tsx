@@ -20,6 +20,14 @@ export interface FilterCriteria {
   gradingService?: string;
   minYear?: string;
   maxYear?: string;
+  fsNumber?: string;
+  vamNumber?: string;
+  overtonNumber?: string;
+  sheldonNumber?: string;
+  conecaNumber?: string;
+  errorClassification?: string;
+  attributionStatus?: string;
+  hasAttribution?: boolean;
   sortBy?: string;
 }
 
@@ -75,6 +83,28 @@ const SORT_OPTIONS = [
   { label: 'Highest Value', value: '-market_value_total' },
   { label: 'Lowest Value', value: 'market_value_total' },
   { label: 'Title A–Z', value: 'title' },
+  { label: 'FS #', value: 'fs_number' },
+  { label: 'VAM #', value: 'vam_number' },
+  { label: 'Overton #', value: 'overton_number' },
+  { label: 'Sheldon #', value: 'sheldon_number' },
+  { label: 'Attribution Status', value: 'attribution_status' },
+];
+
+const ERROR_CLASS_OPTIONS = [
+  { label: 'All', value: '' },
+  { label: 'Die Variety', value: 'DIE_VARIETY' },
+  { label: 'Planchet Error', value: 'PLANCHET_ERROR' },
+  { label: 'Striking Error', value: 'STRIKING_ERROR' },
+  { label: 'Die Error', value: 'DIE_ERROR' },
+  { label: 'PMD', value: 'PMD' },
+];
+
+const ATTR_STATUS_OPTIONS = [
+  { label: 'All', value: '' },
+  { label: 'Confirmed', value: 'CONFIRMED' },
+  { label: 'Ruled Out (PMD)', value: 'PMD_RULED_OUT' },
+  { label: 'Needs Review', value: 'NEEDS_REVIEW' },
+  { label: 'Unchecked', value: 'UNCHECKED' },
 ];
 
 export const FilterModal: React.FC<FilterModalProps> = ({
@@ -116,6 +146,14 @@ export const FilterModal: React.FC<FilterModalProps> = ({
       gradingService: '',
       minYear: '',
       maxYear: '',
+      fsNumber: '',
+      vamNumber: '',
+      overtonNumber: '',
+      sheldonNumber: '',
+      conecaNumber: '',
+      errorClassification: '',
+      attributionStatus: '',
+      hasAttribution: undefined,
       sortBy: '-created_at',
     };
     setDraft(emptyFilters);
@@ -280,6 +318,109 @@ export const FilterModal: React.FC<FilterModalProps> = ({
                   accessibilityLabel="Maximum year"
                 />
               </View>
+            </View>
+
+            {/* Attribution & PMD Filters */}
+            <Text style={styles.sectionTitle}>VARIETY & ATTRIBUTION</Text>
+            <View style={styles.inputRow}>
+              <View style={{ flex: 1, marginRight: 8 }}>
+                <Text style={styles.inputLabel}>FS #</Text>
+                <TextInput
+                  style={styles.yearInput}
+                  value={draft.fsNumber || ''}
+                  onChangeText={(t) => updateDraft((p) => ({ ...p, fsNumber: t }))}
+                  placeholder="FS-101"
+                  placeholderTextColor="#94A3B8"
+                  autoCapitalize="characters"
+                  accessibilityLabel="Filter by FS number"
+                />
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.inputLabel}>VAM #</Text>
+                <TextInput
+                  style={styles.yearInput}
+                  value={draft.vamNumber || ''}
+                  onChangeText={(t) => updateDraft((p) => ({ ...p, vamNumber: t }))}
+                  placeholder="VAM-14"
+                  placeholderTextColor="#94A3B8"
+                  autoCapitalize="characters"
+                  accessibilityLabel="Filter by VAM number"
+                />
+              </View>
+            </View>
+            <View style={styles.inputRow}>
+              <View style={{ flex: 1, marginRight: 8 }}>
+                <Text style={styles.inputLabel}>Overton #</Text>
+                <TextInput
+                  style={styles.yearInput}
+                  value={draft.overtonNumber || ''}
+                  onChangeText={(t) => updateDraft((p) => ({ ...p, overtonNumber: t }))}
+                  placeholder="O-101"
+                  placeholderTextColor="#94A3B8"
+                  autoCapitalize="characters"
+                  accessibilityLabel="Filter by Overton number"
+                />
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.inputLabel}>Sheldon #</Text>
+                <TextInput
+                  style={styles.yearInput}
+                  value={draft.sheldonNumber || ''}
+                  onChangeText={(t) => updateDraft((p) => ({ ...p, sheldonNumber: t }))}
+                  placeholder="S-1"
+                  placeholderTextColor="#94A3B8"
+                  autoCapitalize="characters"
+                  accessibilityLabel="Filter by Sheldon number"
+                />
+              </View>
+            </View>
+            <Text style={styles.inputLabel}>CONECA #</Text>
+            <TextInput
+              style={[styles.yearInput, { marginBottom: 8 }]}
+              value={draft.conecaNumber || ''}
+              onChangeText={(t) => updateDraft((p) => ({ ...p, conecaNumber: t }))}
+              placeholder="DDO-001"
+              placeholderTextColor="#94A3B8"
+              autoCapitalize="characters"
+              accessibilityLabel="Filter by CONECA number"
+            />
+            <Text style={styles.inputLabel}>Error Classification</Text>
+            <View style={styles.pillRow}>
+              {ERROR_CLASS_OPTIONS.map((opt) => {
+                const isSelected = (draft.errorClassification || '') === opt.value;
+                return (
+                  <TouchableOpacity
+                    key={opt.label}
+                    style={[styles.pill, isSelected && styles.pillActive]}
+                    accessibilityRole="button"
+                    accessibilityState={{ selected: isSelected }}
+                    onPress={() => updateDraft((p) => ({ ...p, errorClassification: opt.value }))}
+                  >
+                    <Text style={[styles.pillText, isSelected && styles.pillTextActive]}>
+                      {opt.label}
+                    </Text>
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
+            <Text style={styles.inputLabel}>Attribution Status</Text>
+            <View style={styles.pillRow}>
+              {ATTR_STATUS_OPTIONS.map((opt) => {
+                const isSelected = (draft.attributionStatus || '') === opt.value;
+                return (
+                  <TouchableOpacity
+                    key={opt.label}
+                    style={[styles.pill, isSelected && styles.pillActive]}
+                    accessibilityRole="button"
+                    accessibilityState={{ selected: isSelected }}
+                    onPress={() => updateDraft((p) => ({ ...p, attributionStatus: opt.value }))}
+                  >
+                    <Text style={[styles.pillText, isSelected && styles.pillTextActive]}>
+                      {opt.label}
+                    </Text>
+                  </TouchableOpacity>
+                );
+              })}
             </View>
 
             {/* Sort Order */}

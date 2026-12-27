@@ -29,7 +29,12 @@ class VarietyIn(Schema):
     fs_number: str | None = None
     breen_number: str | None = None
     overton_number: str | None = None
+    sheldon_number: str | None = None
+    coneca_number: str | None = None
     snow_number: str | None = None
+    attribution_status: str | None = None
+    error_classification: str | None = None
+    pmd_type: str | None = None
     error_type: str | None = None
     pick_number: str | None = None
     friedberg_number: str | None = None
@@ -42,7 +47,12 @@ class VarietyOut(Schema):
     fs_number: str
     breen_number: str
     overton_number: str
+    sheldon_number: str
+    coneca_number: str
     snow_number: str
+    attribution_status: str
+    error_classification: str
+    pmd_type: str
     error_type: str
     pick_number: str
     friedberg_number: str
@@ -162,15 +172,44 @@ def classify_serial(request, payload: SerialIn):
 
 @grading_router.patch("/items/{item_id}/variety", response=VarietyOut)
 def patch_variety(request, item_id: UUID, payload: VarietyIn):
+    from apps.catalog.attribution import (
+        ATTRIBUTION_CODE_FIELDS,
+        ATTRIBUTION_TRACKED_FIELDS,
+        normalize_attribution_code,
+    )
+
     require_editor(request)
     item = get_object_or_404(CollectionItem, id=item_id, workspace=request.workspace)
+    enum_choices = {
+        "attribution_status": set(CollectionItem.AttributionStatus.values),
+        "error_classification": set(CollectionItem.ErrorClassification.values),
+        "pmd_type": set(CollectionItem.PmdType.values),
+    }
+    provenance = dict(item.specs_provenance or {})
     for field in (
-        "vam_number", "fs_number", "breen_number", "overton_number", "snow_number",
-        "error_type", "pick_number", "friedberg_number", "variety",
+        "vam_number", "fs_number", "breen_number", "overton_number", "sheldon_number",
+        "coneca_number", "snow_number", "attribution_status", "error_classification",
+        "pmd_type", "error_type", "pick_number", "friedberg_number", "variety",
     ):
         val = getattr(payload, field)
-        if val is not None:
+        if val is None:
+            continue
+        if field in ATTRIBUTION_CODE_FIELDS:
+            try:
+                coerced = normalize_attribution_code(field, val)
+            except ValueError as exc:
+                raise HttpError(422, str(exc)) from exc
+            setattr(item, field, coerced)
+        elif field in enum_choices:
+            coerced = str(val).strip().upper()
+            if coerced not in enum_choices[field]:
+                raise HttpError(422, f"Invalid {field}: {val}")
+            setattr(item, field, coerced)
+        else:
             setattr(item, field, str(val)[:80])
+        if field in ATTRIBUTION_TRACKED_FIELDS:
+            provenance[field] = "USER"
+    item.specs_provenance = provenance
     item.save()
     return VarietyOut(
         item_id=item.id,
@@ -178,7 +217,12 @@ def patch_variety(request, item_id: UUID, payload: VarietyIn):
         fs_number=item.fs_number,
         breen_number=item.breen_number,
         overton_number=item.overton_number,
+        sheldon_number=item.sheldon_number,
+        coneca_number=item.coneca_number,
         snow_number=item.snow_number,
+        attribution_status=item.attribution_status,
+        error_classification=item.error_classification,
+        pmd_type=item.pmd_type,
         error_type=item.error_type,
         pick_number=item.pick_number,
         friedberg_number=item.friedberg_number,

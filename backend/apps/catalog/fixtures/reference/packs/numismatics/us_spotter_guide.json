@@ -2371,8 +2371,7 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Normal 7 tail feathers reverse",
-      "rarity_tier": "Top 100 VAM",
-      "estimated_raw_value_range_usd": "65-450"
+      "rarity_tier": "Top 100 VAM"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -2424,8 +2423,7 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Normal 8 tail feathers without profile doubling",
-      "rarity_tier": "Top 100 VAM",
-      "estimated_raw_value_range_usd": "75-600"
+      "rarity_tier": "Top 100 VAM"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -2477,8 +2475,7 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Machine doubling on stars",
-      "rarity_tier": "Top 100 VAM",
-      "estimated_raw_value_range_usd": "60-350"
+      "rarity_tier": "Top 100 VAM"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -2531,8 +2528,7 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Bag mark or scratch across field",
-      "rarity_tier": "Top 100 VAM",
-      "estimated_raw_value_range_usd": "150-900"
+      "rarity_tier": "Top 100 VAM"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -2585,8 +2581,7 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Normal die polish outside wing",
-      "rarity_tier": "Top 100 VAM",
-      "estimated_raw_value_range_usd": "140-750"
+      "rarity_tier": "Top 100 VAM"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -2639,8 +2634,7 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Flat shelf-like mechanical doubling",
-      "rarity_tier": "Top 100 VAM",
-      "estimated_raw_value_range_usd": "150-850"
+      "rarity_tier": "Top 100 VAM"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -2693,8 +2687,7 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Rounded 1879 eagle breast with slanted arrow feather",
-      "rarity_tier": "Top 100 VAM",
-      "estimated_raw_value_range_usd": "120-1200"
+      "rarity_tier": "Top 100 VAM"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -2747,8 +2740,7 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Normal large O mintmark",
-      "rarity_tier": "Top 100 VAM",
-      "estimated_raw_value_range_usd": "80-1500"
+      "rarity_tier": "Top 100 VAM"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -2801,8 +2793,7 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Flat shelf doubling on date",
-      "rarity_tier": "Top 100 VAM",
-      "estimated_raw_value_range_usd": "60-850"
+      "rarity_tier": "Top 100 VAM"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -2855,8 +2846,7 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Die chip inside 0",
-      "rarity_tier": "Top 100 VAM",
-      "estimated_raw_value_range_usd": "55-400"
+      "rarity_tier": "Top 100 VAM"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -2909,8 +2899,7 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Die chip or rust inside O",
-      "rarity_tier": "Top 100 VAM",
-      "estimated_raw_value_range_usd": "50-350"
+      "rarity_tier": "Top 100 VAM"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -2963,8 +2952,7 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Bag mark distorting mintmark",
-      "rarity_tier": "Top 100 VAM",
-      "estimated_raw_value_range_usd": "60-500"
+      "rarity_tier": "Top 100 VAM"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -3017,8 +3005,7 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Weak strike on normal O",
-      "rarity_tier": "Top 100 VAM",
-      "estimated_raw_value_range_usd": "55-420"
+      "rarity_tier": "Top 100 VAM"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -3071,8 +3058,7 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Die erosion doubling",
-      "rarity_tier": "Top 100 VAM",
-      "estimated_raw_value_range_usd": "45-250"
+      "rarity_tier": "Top 100 VAM"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -3125,8 +3111,7 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Flat shelf strike doubling",
-      "rarity_tier": "Top 100 VAM",
-      "estimated_raw_value_range_usd": "45-240"
+      "rarity_tier": "Top 100 VAM"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -3178,8 +3163,7 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Scratch across date",
-      "rarity_tier": "Top 100 VAM",
-      "estimated_raw_value_range_usd": "45-275"
+      "rarity_tier": "Top 100 VAM"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -3231,8 +3215,7 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Bag mark near tail",
-      "rarity_tier": "Top 100 VAM",
-      "estimated_raw_value_range_usd": "55-350"
+      "rarity_tier": "Top 100 VAM"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -3284,8 +3267,7 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Wear flattening eyelid",
-      "rarity_tier": "Top 100 VAM",
-      "estimated_raw_value_range_usd": "50-300"
+      "rarity_tier": "Top 100 VAM"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -3337,8 +3319,7 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Die chip under 7",
-      "rarity_tier": "Top 100 VAM",
-      "estimated_raw_value_range_usd": "50-320"
+      "rarity_tier": "Top 100 VAM"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -3391,8 +3372,7 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Deep post-mint scratch (incuse vs raised)",
-      "rarity_tier": "Top 100 VAM",
-      "estimated_raw_value_range_usd": "150-2500"
+      "rarity_tier": "Top 100 VAM"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -3445,8 +3425,7 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Strike doubling on profile",
-      "rarity_tier": "Top 100 VAM",
-      "estimated_raw_value_range_usd": "120-2000"
+      "rarity_tier": "Top 100 VAM"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -3499,8 +3478,7 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Normal round O mintmark",
-      "rarity_tier": "Top 100 VAM",
-      "estimated_raw_value_range_usd": "50-300"
+      "rarity_tier": "Top 100 VAM"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -3552,8 +3530,7 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Bag mark on cheek/lip",
-      "rarity_tier": "Top 100 VAM",
-      "estimated_raw_value_range_usd": "50-325"
+      "rarity_tier": "Top 100 VAM"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -3606,8 +3583,7 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Incuse scratch in field",
-      "rarity_tier": "Top 100 VAM",
-      "estimated_raw_value_range_usd": "160-850"
+      "rarity_tier": "Top 100 VAM"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -3660,8 +3636,7 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Normal large O mintmark",
-      "rarity_tier": "Top 100 VAM",
-      "estimated_raw_value_range_usd": "80-950"
+      "rarity_tier": "Top 100 VAM"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -3713,8 +3688,7 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Environmental corrosion (pitted incuse)",
-      "rarity_tier": "Top 100 VAM",
-      "estimated_raw_value_range_usd": "50-300"
+      "rarity_tier": "Top 100 VAM"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -3767,8 +3741,7 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Die chip inside O",
-      "rarity_tier": "Top 100 VAM",
-      "estimated_raw_value_range_usd": "85-900"
+      "rarity_tier": "Top 100 VAM"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -3820,8 +3793,7 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Flat mechanical doubling",
-      "rarity_tier": "Top 100 VAM",
-      "estimated_raw_value_range_usd": "90-1800"
+      "rarity_tier": "Top 100 VAM"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -3874,8 +3846,7 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Normal full-size O mintmark",
-      "rarity_tier": "Top 100 VAM",
-      "estimated_raw_value_range_usd": "55-400"
+      "rarity_tier": "Top 100 VAM"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -3928,8 +3899,7 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Post-mint rim ding",
-      "rarity_tier": "Top 100 VAM",
-      "estimated_raw_value_range_usd": "45-220"
+      "rarity_tier": "Top 100 VAM"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -3981,8 +3951,7 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Cleaned/whizzed surface",
-      "rarity_tier": "Top 50 Peace VAM",
-      "estimated_raw_value_range_usd": "180-950"
+      "rarity_tier": "Top 50 Peace VAM"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -4034,8 +4003,7 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Bag mark on ear",
-      "rarity_tier": "Top 50 Peace VAM",
-      "estimated_raw_value_range_usd": "45-250"
+      "rarity_tier": "Top 50 Peace VAM"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -4087,8 +4055,7 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Scratch across wing",
-      "rarity_tier": "Top 50 Peace VAM",
-      "estimated_raw_value_range_usd": "45-225"
+      "rarity_tier": "Top 50 Peace VAM"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -4140,8 +4107,7 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Hairline cleaning scratches",
-      "rarity_tier": "Top 50 Peace VAM",
-      "estimated_raw_value_range_usd": "45-280"
+      "rarity_tier": "Top 50 Peace VAM"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -4193,8 +4159,7 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Circulation nick",
-      "rarity_tier": "Top 50 Peace VAM",
-      "estimated_raw_value_range_usd": "45-240"
+      "rarity_tier": "Top 50 Peace VAM"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -4246,8 +4211,7 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Bag mark",
-      "rarity_tier": "Top 50 Peace VAM",
-      "estimated_raw_value_range_usd": "45-220"
+      "rarity_tier": "Top 50 Peace VAM"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -4299,8 +4263,7 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Weak strike from grease",
-      "rarity_tier": "Top 50 Peace VAM",
-      "estimated_raw_value_range_usd": "45-260"
+      "rarity_tier": "Top 50 Peace VAM"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -4353,8 +4316,7 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Strike doubling",
-      "rarity_tier": "Top 50 Peace VAM",
-      "estimated_raw_value_range_usd": "65-450"
+      "rarity_tier": "Top 50 Peace VAM"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -4407,8 +4369,7 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Flat mechanical doubling",
-      "rarity_tier": "Top 50 Peace VAM",
-      "estimated_raw_value_range_usd": "75-650"
+      "rarity_tier": "Top 50 Peace VAM"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -4460,8 +4421,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Machine doubling on date",
-      "rarity_tier": "Cherrypicker Key",
-      "estimated_raw_value_range_usd": "150-1200"
+      "rarity_tier": "Cherrypicker Key"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -4514,8 +4474,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Die chip or wear on S",
-      "rarity_tier": "Cherrypicker Key",
-      "estimated_raw_value_range_usd": "140-650"
+      "rarity_tier": "Cherrypicker Key"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -4567,8 +4526,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Circulation wear flattening letters",
-      "rarity_tier": "Cherrypicker Key",
-      "estimated_raw_value_range_usd": "85-1500"
+      "rarity_tier": "Cherrypicker Key"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -4620,8 +4578,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Flat shelf doubling",
-      "rarity_tier": "Cherrypicker Key",
-      "estimated_raw_value_range_usd": "60-900"
+      "rarity_tier": "Cherrypicker Key"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -4673,8 +4630,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Minor die deterioration",
-      "rarity_tier": "Cherrypicker Key",
-      "estimated_raw_value_range_usd": "35-450"
+      "rarity_tier": "Cherrypicker Key"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -4726,8 +4682,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "1955 Poor Man's doubled die (die wear on last 5)",
-      "rarity_tier": "Cherrypicker Iconic",
-      "estimated_raw_value_range_usd": "1200-8500"
+      "rarity_tier": "Cherrypicker Iconic"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -4780,8 +4735,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Common machine doubling (also doubles mintmark)",
-      "rarity_tier": "Cherrypicker Iconic",
-      "estimated_raw_value_range_usd": "15000-65000"
+      "rarity_tier": "Cherrypicker Iconic"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -4834,8 +4788,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Large Date (7 sits lower than 0; sharp LIBERTY)",
-      "rarity_tier": "Cherrypicker Key",
-      "estimated_raw_value_range_usd": "35-150"
+      "rarity_tier": "Cherrypicker Key"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -4887,8 +4840,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Die deterioration doubling",
-      "rarity_tier": "Cherrypicker Key",
-      "estimated_raw_value_range_usd": "50-550"
+      "rarity_tier": "Cherrypicker Key"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -4940,8 +4892,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Minor dies 2-9 or machine doubling",
-      "rarity_tier": "Cherrypicker Iconic",
-      "estimated_raw_value_range_usd": "250-1200"
+      "rarity_tier": "Cherrypicker Iconic"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -4993,8 +4944,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Plating split doubling on zinc cents",
-      "rarity_tier": "Cherrypicker Iconic",
-      "estimated_raw_value_range_usd": "150-650"
+      "rarity_tier": "Cherrypicker Iconic"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -5046,8 +4996,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Zinc plating bubble near ear",
-      "rarity_tier": "Cherrypicker Iconic",
-      "estimated_raw_value_range_usd": "80-400"
+      "rarity_tier": "Cherrypicker Iconic"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -5099,8 +5048,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Normal Wide AM (clear gap between A and M)",
-      "rarity_tier": "Cherrypicker Key",
-      "estimated_raw_value_range_usd": "1500-9500"
+      "rarity_tier": "Cherrypicker Key"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -5153,8 +5101,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Normal Wide AM",
-      "rarity_tier": "Cherrypicker Key",
-      "estimated_raw_value_range_usd": "400-3500"
+      "rarity_tier": "Cherrypicker Key"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -5206,8 +5153,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Flat mechanical doubling",
-      "rarity_tier": "Cherrypicker Iconic",
-      "estimated_raw_value_range_usd": "25-120"
+      "rarity_tier": "Cherrypicker Iconic"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -5259,8 +5205,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Normal Close AM (A and M touching)",
-      "rarity_tier": "Cherrypicker Key",
-      "estimated_raw_value_range_usd": "15-95"
+      "rarity_tier": "Cherrypicker Key"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -5312,8 +5257,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Normal Close AM",
-      "rarity_tier": "Cherrypicker Key",
-      "estimated_raw_value_range_usd": "60-450"
+      "rarity_tier": "Cherrypicker Key"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -5365,8 +5309,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Normal Close AM",
-      "rarity_tier": "Cherrypicker Key",
-      "estimated_raw_value_range_usd": "15-85"
+      "rarity_tier": "Cherrypicker Key"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -5418,8 +5361,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Heavy wear obscuring date",
-      "rarity_tier": "Cherrypicker Iconic",
-      "estimated_raw_value_range_usd": "2500-25000"
+      "rarity_tier": "Cherrypicker Iconic"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -5472,8 +5414,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Corrosion or wear on date",
-      "rarity_tier": "Cherrypicker Iconic",
-      "estimated_raw_value_range_usd": "850-12000"
+      "rarity_tier": "Cherrypicker Iconic"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -5525,8 +5466,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Wear on reverse lettering",
-      "rarity_tier": "Cherrypicker Key",
-      "estimated_raw_value_range_usd": "75-950"
+      "rarity_tier": "Cherrypicker Key"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -5579,8 +5519,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Altered coin with leg filed off (check die markers)",
-      "rarity_tier": "Cherrypicker Iconic",
-      "estimated_raw_value_range_usd": "450-3500"
+      "rarity_tier": "Cherrypicker Iconic"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -5632,8 +5571,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Flat strike doubling",
-      "rarity_tier": "Cherrypicker Iconic",
-      "estimated_raw_value_range_usd": "65-750"
+      "rarity_tier": "Cherrypicker Iconic"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -5686,8 +5624,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Die chip near mintmark",
-      "rarity_tier": "Cherrypicker Iconic",
-      "estimated_raw_value_range_usd": "90-1400"
+      "rarity_tier": "Cherrypicker Iconic"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -5739,8 +5676,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Die chip in 3",
-      "rarity_tier": "Cherrypicker Key",
-      "estimated_raw_value_range_usd": "60-550"
+      "rarity_tier": "Cherrypicker Key"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -5792,8 +5728,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Bag mark on eye",
-      "rarity_tier": "Cherrypicker Key",
-      "estimated_raw_value_range_usd": "45-350"
+      "rarity_tier": "Cherrypicker Key"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -5846,8 +5781,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Die deterioration",
-      "rarity_tier": "Cherrypicker Key",
-      "estimated_raw_value_range_usd": "75-650"
+      "rarity_tier": "Cherrypicker Key"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -5900,8 +5834,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Die chip in S",
-      "rarity_tier": "Cherrypicker Key",
-      "estimated_raw_value_range_usd": "45-400"
+      "rarity_tier": "Cherrypicker Key"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -5954,8 +5887,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Die chip in D",
-      "rarity_tier": "Cherrypicker Key",
-      "estimated_raw_value_range_usd": "40-350"
+      "rarity_tier": "Cherrypicker Key"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -6008,8 +5940,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Incuse scratch across bison",
-      "rarity_tier": "Cherrypicker Modern",
-      "estimated_raw_value_range_usd": "40-300"
+      "rarity_tier": "Cherrypicker Modern"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -6061,8 +5992,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Circulation scratch on 2",
-      "rarity_tier": "Cherrypicker Iconic",
-      "estimated_raw_value_range_usd": "400-3500"
+      "rarity_tier": "Cherrypicker Iconic"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -6115,8 +6045,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Wear or bag mark on date",
-      "rarity_tier": "Cherrypicker Iconic",
-      "estimated_raw_value_range_usd": "450-4000"
+      "rarity_tier": "Cherrypicker Iconic"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -6169,8 +6098,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Normal full-size S mintmark",
-      "rarity_tier": "Cherrypicker Key",
-      "estimated_raw_value_range_usd": "20-180"
+      "rarity_tier": "Cherrypicker Key"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -6223,8 +6151,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Machine doubling",
-      "rarity_tier": "Cherrypicker Key",
-      "estimated_raw_value_range_usd": "25-160"
+      "rarity_tier": "Cherrypicker Key"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -6276,8 +6203,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "1982-S Proof with S removed",
-      "rarity_tier": "Cherrypicker Key",
-      "estimated_raw_value_range_usd": "75-450"
+      "rarity_tier": "Cherrypicker Key"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -6329,8 +6255,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Light Motto vs Heavy Motto normal hub difference",
-      "rarity_tier": "Cherrypicker Key",
-      "estimated_raw_value_range_usd": "65-850"
+      "rarity_tier": "Cherrypicker Key"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -6382,8 +6307,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Mechanical doubling",
-      "rarity_tier": "Cherrypicker Key",
-      "estimated_raw_value_range_usd": "85-1100"
+      "rarity_tier": "Cherrypicker Key"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -6436,8 +6360,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Strike doubling",
-      "rarity_tier": "Cherrypicker Key",
-      "estimated_raw_value_range_usd": "60-750"
+      "rarity_tier": "Cherrypicker Key"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -6489,8 +6412,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Mechanical doubling",
-      "rarity_tier": "Cherrypicker Key",
-      "estimated_raw_value_range_usd": "70-800"
+      "rarity_tier": "Cherrypicker Key"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -6543,8 +6465,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Die chip in D",
-      "rarity_tier": "Cherrypicker Key",
-      "estimated_raw_value_range_usd": "65-650"
+      "rarity_tier": "Cherrypicker Key"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -6597,8 +6518,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Die chip in S",
-      "rarity_tier": "Cherrypicker Key",
-      "estimated_raw_value_range_usd": "75-750"
+      "rarity_tier": "Cherrypicker Key"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -6651,8 +6571,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Die gouge or scratch near corn",
-      "rarity_tier": "Cherrypicker Modern",
-      "estimated_raw_value_range_usd": "60-350"
+      "rarity_tier": "Cherrypicker Modern"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -6705,8 +6624,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Bag mark near husk",
-      "rarity_tier": "Cherrypicker Modern",
-      "estimated_raw_value_range_usd": "50-300"
+      "rarity_tier": "Cherrypicker Modern"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -6758,8 +6676,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Circulation wear on motto",
-      "rarity_tier": "Cherrypicker Modern",
-      "estimated_raw_value_range_usd": "15-75"
+      "rarity_tier": "Cherrypicker Modern"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -6812,8 +6729,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Die chip in tree line",
-      "rarity_tier": "Cherrypicker Modern",
-      "estimated_raw_value_range_usd": "20-120"
+      "rarity_tier": "Cherrypicker Modern"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -6865,8 +6781,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Wear flattening motto",
-      "rarity_tier": "Cherrypicker Key",
-      "estimated_raw_value_range_usd": "75-950"
+      "rarity_tier": "Cherrypicker Key"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -6918,8 +6833,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Machine doubling",
-      "rarity_tier": "Cherrypicker Key",
-      "estimated_raw_value_range_usd": "65-750"
+      "rarity_tier": "Cherrypicker Key"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -6971,8 +6885,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Strike doubling",
-      "rarity_tier": "Cherrypicker Key",
-      "estimated_raw_value_range_usd": "85-1100"
+      "rarity_tier": "Cherrypicker Key"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -7024,8 +6937,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Scratch on lip",
-      "rarity_tier": "Cherrypicker Iconic",
-      "estimated_raw_value_range_usd": "35-250"
+      "rarity_tier": "Cherrypicker Iconic"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -7077,8 +6989,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Strike doubling",
-      "rarity_tier": "Cherrypicker Iconic",
-      "estimated_raw_value_range_usd": "350-2500"
+      "rarity_tier": "Cherrypicker Iconic"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -7130,8 +7041,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Normal 1964 Proof hair",
-      "rarity_tier": "Cherrypicker Iconic",
-      "estimated_raw_value_range_usd": "40-250"
+      "rarity_tier": "Cherrypicker Iconic"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -7184,8 +7094,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Flat mechanical doubling",
-      "rarity_tier": "Cherrypicker Iconic",
-      "estimated_raw_value_range_usd": "35-250"
+      "rarity_tier": "Cherrypicker Iconic"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -7237,8 +7146,7 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Weak strike with faint trace of FG still visible",
-      "rarity_tier": "Cherrypicker Key",
-      "estimated_raw_value_range_usd": "30-220"
+      "rarity_tier": "Cherrypicker Key"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -7288,8 +7196,7 @@
       ],
       "error_type": "mint_error",
       "pmd_check": "Clipped planchet (missing metal vs blank unstruck metal)",
-      "rarity_tier": "Error Tier 1",
-      "estimated_raw_value_range_usd": "20-500"
+      "rarity_tier": "Error Tier 1"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -7339,8 +7246,7 @@
       ],
       "error_type": "mint_error",
       "pmd_check": "Hammered/spooned edge (thickened raised rim)",
-      "rarity_tier": "Error Tier 1",
-      "estimated_raw_value_range_usd": "25-350"
+      "rarity_tier": "Error Tier 1"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -7390,8 +7296,7 @@
       ],
       "error_type": "mint_error",
       "pmd_check": "Plated coin (weight matches standard coin)",
-      "rarity_tier": "Error Tier 1",
-      "estimated_raw_value_range_usd": "150-5000"
+      "rarity_tier": "Error Tier 1"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -7441,8 +7346,7 @@
       ],
       "error_type": "mint_error",
       "pmd_check": "Vise job (mirror-image incuse impression)",
-      "rarity_tier": "Error Tier 1",
-      "estimated_raw_value_range_usd": "300-4000"
+      "rarity_tier": "Error Tier 1"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -7492,8 +7396,7 @@
       ],
       "error_type": "mint_error",
       "pmd_check": "Vise/hammer sandwich impression",
-      "rarity_tier": "Error Tier 1",
-      "estimated_raw_value_range_usd": "100-2500"
+      "rarity_tier": "Error Tier 1"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -7543,8 +7446,7 @@
       ],
       "error_type": "mint_error",
       "pmd_check": "Snipped/cut coin (sharp sheared metal with no Blakesley weakness)",
-      "rarity_tier": "Error Tier 2",
-      "estimated_raw_value_range_usd": "10-150"
+      "rarity_tier": "Error Tier 2"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -7594,8 +7496,7 @@
       ],
       "error_type": "mint_error",
       "pmd_check": "Magician two-headed/two-tailed hollowed coin (visible seam)",
-      "rarity_tier": "Error Tier 2",
-      "estimated_raw_value_range_usd": "25-400"
+      "rarity_tier": "Error Tier 2"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -7645,8 +7546,7 @@
       ],
       "error_type": "mint_error",
       "pmd_check": "Acid damage or glue/epoxy residue on surface",
-      "rarity_tier": "Error Tier 2",
-      "estimated_raw_value_range_usd": "10-120"
+      "rarity_tier": "Error Tier 2"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -7696,8 +7596,7 @@
       ],
       "error_type": "mint_error",
       "pmd_check": "Post-mint wear or filing",
-      "rarity_tier": "Error Tier 2",
-      "estimated_raw_value_range_usd": "10-250"
+      "rarity_tier": "Error Tier 2"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"
@@ -7747,8 +7646,7 @@
       ],
       "error_type": "mint_error",
       "pmd_check": "Solder blob or weld damage",
-      "rarity_tier": "Error Tier 2",
-      "estimated_raw_value_range_usd": "25-350"
+      "rarity_tier": "Error Tier 2"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED"

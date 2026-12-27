@@ -172,7 +172,12 @@ class ItemIn(Schema):
     fs_number: str = ""
     breen_number: str = ""
     overton_number: str = ""
+    sheldon_number: str = ""
+    coneca_number: str = ""
     snow_number: str = ""
+    attribution_status: str = CollectionItem.AttributionStatus.UNCHECKED
+    error_classification: str = CollectionItem.ErrorClassification.NONE
+    pmd_type: str = CollectionItem.PmdType.NONE
     static_ref_key: str = ""
     error_type: str = ""
     pick_number: str = ""
@@ -249,7 +254,12 @@ class ItemPatch(Schema):
     fs_number: str | None = None
     breen_number: str | None = None
     overton_number: str | None = None
+    sheldon_number: str | None = None
+    coneca_number: str | None = None
     snow_number: str | None = None
+    attribution_status: str | None = None
+    error_classification: str | None = None
+    pmd_type: str | None = None
     static_ref_key: str | None = None
     error_type: str | None = None
     pick_number: str | None = None
@@ -351,7 +361,12 @@ class ItemOut(Schema):
     fs_number: str = ""
     breen_number: str = ""
     overton_number: str = ""
+    sheldon_number: str = ""
+    coneca_number: str = ""
     snow_number: str = ""
+    attribution_status: str = CollectionItem.AttributionStatus.UNCHECKED
+    error_classification: str = CollectionItem.ErrorClassification.NONE
+    pmd_type: str = CollectionItem.PmdType.NONE
     static_ref_key: str = ""
     error_type: str = ""
     pick_number: str = ""
@@ -654,7 +669,12 @@ def _item_to_out(
         fs_number=item.fs_number,
         breen_number=item.breen_number,
         overton_number=item.overton_number,
+        sheldon_number=item.sheldon_number,
+        coneca_number=item.coneca_number,
         snow_number=item.snow_number,
+        attribution_status=item.attribution_status,
+        error_classification=item.error_classification,
+        pmd_type=item.pmd_type,
         static_ref_key=item.static_ref_key,
         error_type=item.error_type,
         pick_number=item.pick_number,
@@ -963,6 +983,17 @@ def list_items(
     status: str | None = None,
     ownership_type: str | None = None,
     static_ref_key: str | None = None,
+    fs_number: str | None = None,
+    vam_number: str | None = None,
+    overton_number: str | None = None,
+    sheldon_number: str | None = None,
+    coneca_number: str | None = None,
+    breen_number: str | None = None,
+    snow_number: str | None = None,
+    error_classification: str | None = None,
+    attribution_status: str | None = None,
+    pmd_type: str | None = None,
+    has_attribution: bool | None = None,
     tag: str | None = None,
     is_estimate: bool | None = None,
     q: str | None = None,
@@ -971,6 +1002,8 @@ def list_items(
     offset: int = Query(0, ge=0),
     paginated: bool = False,
 ):
+    from apps.catalog.attribution import safe_normalize_filter_code
+
     qs = (
         CollectionItem.objects.filter(workspace=request.workspace)
         .select_related("container", "taxonomy_node", "workspace")
@@ -1007,26 +1040,92 @@ def list_items(
         qs = qs.filter(ownership_type=ownership_type)
     if static_ref_key:
         qs = qs.filter(static_ref_key=static_ref_key.strip())
+    for field_name, raw_val in (
+        ("fs_number", fs_number),
+        ("vam_number", vam_number),
+        ("overton_number", overton_number),
+        ("sheldon_number", sheldon_number),
+        ("coneca_number", coneca_number),
+        ("breen_number", breen_number),
+        ("snow_number", snow_number),
+    ):
+        if raw_val and raw_val.strip():
+            norm = safe_normalize_filter_code(field_name, raw_val)
+            qs = qs.filter(**{f"{field_name}__startswith": norm})
+    if error_classification:
+        qs = qs.filter(error_classification=error_classification.strip().upper())
+    if attribution_status:
+        qs = qs.filter(attribution_status=attribution_status.strip().upper())
+    if pmd_type:
+        qs = qs.filter(pmd_type=pmd_type.strip().upper())
+    if has_attribution is not None:
+        attr_q = (
+            ~Q(fs_number="")
+            | ~Q(vam_number="")
+            | ~Q(overton_number="")
+            | ~Q(sheldon_number="")
+            | ~Q(coneca_number="")
+            | ~Q(breen_number="")
+            | ~Q(snow_number="")
+            | Q(attribution_status=CollectionItem.AttributionStatus.CONFIRMED)
+            | ~Q(error_classification__in=["", CollectionItem.ErrorClassification.NONE])
+        )
+        qs = qs.filter(attr_q) if has_attribution else qs.exclude(attr_q)
     if is_estimate is not None:
         qs = qs.filter(is_estimate=is_estimate)
     if q:
         term = q.strip()
-        qs = qs.filter(
+        q_filter = (
             Q(title__icontains=term)
             | Q(cert_number__icontains=term)
             | Q(serial_number__icontains=term)
             | Q(mint_or_refiner__icontains=term)
             | Q(country__icontains=term)
             | Q(series__icontains=term)
+            | Q(variety__icontains=term)
+            | Q(error_type__icontains=term)
+            | Q(fs_number__icontains=term)
+            | Q(vam_number__icontains=term)
+            | Q(overton_number__icontains=term)
+            | Q(sheldon_number__icontains=term)
+            | Q(coneca_number__icontains=term)
+            | Q(breen_number__icontains=term)
+            | Q(snow_number__icontains=term)
             | Q(notes__icontains=term)
             | Q(attributes__icontains=term)
         )
+        hyphen_term = term.replace(" ", "-")
+        if hyphen_term != term:
+            q_filter |= (
+                Q(fs_number__icontains=hyphen_term)
+                | Q(vam_number__icontains=hyphen_term)
+                | Q(overton_number__icontains=hyphen_term)
+                | Q(sheldon_number__icontains=hyphen_term)
+                | Q(coneca_number__icontains=hyphen_term)
+                | Q(breen_number__icontains=hyphen_term)
+                | Q(snow_number__icontains=hyphen_term)
+            )
+        qs = qs.filter(q_filter)
 
     sql_order_map = {
         "-created_at": ("-created_at", "-id"),
         "created_at": ("created_at", "id"),
         "title": ("title", "id"),
         "-purchase_date": ("-purchase_date", "-created_at", "-id"),
+        "fs_number": ("fs_number", "id"),
+        "-fs_number": ("-fs_number", "-id"),
+        "vam_number": ("vam_number", "id"),
+        "-vam_number": ("-vam_number", "-id"),
+        "overton_number": ("overton_number", "id"),
+        "-overton_number": ("-overton_number", "-id"),
+        "sheldon_number": ("sheldon_number", "id"),
+        "-sheldon_number": ("-sheldon_number", "-id"),
+        "coneca_number": ("coneca_number", "id"),
+        "-coneca_number": ("-coneca_number", "-id"),
+        "attribution_status": ("attribution_status", "id"),
+        "-attribution_status": ("-attribution_status", "-id"),
+        "error_classification": ("error_classification", "id"),
+        "-error_classification": ("-error_classification", "-id"),
     }
 
     if not tag and sort in sql_order_map:
@@ -1059,6 +1158,20 @@ def list_items(
         "-purchase_date": lambda i: i.purchase_date or date.min,
         "-created_at": lambda i: i.created_at,
         "created_at": lambda i: i.created_at,
+        "fs_number": lambda i: i.fs_number,
+        "-fs_number": lambda i: i.fs_number,
+        "vam_number": lambda i: i.vam_number,
+        "-vam_number": lambda i: i.vam_number,
+        "overton_number": lambda i: i.overton_number,
+        "-overton_number": lambda i: i.overton_number,
+        "sheldon_number": lambda i: i.sheldon_number,
+        "-sheldon_number": lambda i: i.sheldon_number,
+        "coneca_number": lambda i: i.coneca_number,
+        "-coneca_number": lambda i: i.coneca_number,
+        "attribution_status": lambda i: i.attribution_status,
+        "-attribution_status": lambda i: i.attribution_status,
+        "error_classification": lambda i: i.error_classification,
+        "-error_classification": lambda i: i.error_classification,
     }
     reverse = sort.startswith("-")
     key_fn = sort_key_map.get(sort, sort_key_map["-created_at"])
@@ -1158,7 +1271,12 @@ _EDITABLE_ITEM_FIELDS = {
     "fs_number",
     "breen_number",
     "overton_number",
+    "sheldon_number",
+    "coneca_number",
     "snow_number",
+    "attribution_status",
+    "error_classification",
+    "pmd_type",
     "static_ref_key",
     "error_type",
     "pick_number",
@@ -1182,6 +1300,8 @@ _EDITABLE_ITEM_FIELDS = {
 
 
 def _validate_item_choices_and_bounds(data: dict[str, Any]) -> None:
+    from apps.catalog.attribution import ATTRIBUTION_CODE_FIELDS, normalize_attribution_code
+
     # Coerce Vision/"none" weight units before the choice gate (paper/novelty scans).
     if "weight_unit" in data and data["weight_unit"] is not None:
         data["weight_unit"] = normalize_weight_unit(str(data["weight_unit"]))
@@ -1196,6 +1316,23 @@ def _validate_item_choices_and_bounds(data: dict[str, Any]) -> None:
     for field, allowed in choice_map.items():
         if field in data and data[field] is not None and data[field] not in allowed:
             raise HttpError(400, f"Invalid {field}: {data[field]}")
+    strict_enum_map = {
+        "attribution_status": set(CollectionItem.AttributionStatus.values),
+        "error_classification": set(CollectionItem.ErrorClassification.values),
+        "pmd_type": set(CollectionItem.PmdType.values),
+    }
+    for field, allowed in strict_enum_map.items():
+        if field in data and data[field] is not None:
+            normalized_enum = str(data[field]).strip().upper()
+            if normalized_enum not in allowed:
+                raise HttpError(422, f"Invalid {field}: {data[field]}")
+            data[field] = normalized_enum
+    for field in ATTRIBUTION_CODE_FIELDS:
+        if field in data and data[field] is not None:
+            try:
+                data[field] = normalize_attribution_code(field, data[field])
+            except ValueError as exc:
+                raise HttpError(422, str(exc)) from exc
     if "weight_value" in data and data["weight_value"] is not None and data["weight_value"] < 0:
         raise HttpError(400, "weight_value must be >= 0")
     if "purity" in data and data["purity"] is not None and not (Decimal("0") <= data["purity"] <= Decimal("1")):
@@ -1302,11 +1439,16 @@ def create_item(request, payload: ItemIn):
     item.mintage = payload.mintage
     item.is_key_date = bool(payload.is_key_date)
     item.variety = payload.variety
-    item.vam_number = payload.vam_number
-    item.fs_number = payload.fs_number
-    item.breen_number = payload.breen_number
-    item.overton_number = payload.overton_number
-    item.snow_number = payload.snow_number
+    item.vam_number = data["vam_number"]
+    item.fs_number = data["fs_number"]
+    item.breen_number = data["breen_number"]
+    item.overton_number = data["overton_number"]
+    item.sheldon_number = data["sheldon_number"]
+    item.coneca_number = data["coneca_number"]
+    item.snow_number = data["snow_number"]
+    item.attribution_status = data["attribution_status"]
+    item.error_classification = data["error_classification"]
+    item.pmd_type = data["pmd_type"]
     item.static_ref_key = payload.static_ref_key
     item.error_type = payload.error_type
     item.pick_number = payload.pick_number
@@ -1347,12 +1489,25 @@ def create_item(request, payload: ItemIn):
         "fancy_serial_tags": payload.fancy_serial_tags,
         "variety_candidates": payload.variety_candidates,
         "catalog_numbers": payload.catalog_numbers,
-        "vam_number": payload.vam_number,
-        "fs_number": payload.fs_number,
+        "vam_number": data["vam_number"],
+        "fs_number": data["fs_number"],
+        "breen_number": data["breen_number"],
+        "overton_number": data["overton_number"],
+        "sheldon_number": data["sheldon_number"],
+        "coneca_number": data["coneca_number"],
+        "snow_number": data["snow_number"],
+        "attribution_status": data["attribution_status"],
+        "error_classification": data["error_classification"],
+        "pmd_type": data["pmd_type"],
         "error_type": payload.error_type,
     }
     # Mark explicitly provided create fields as USER when non-empty so later AI cannot clobber
     prov = dict(item.specs_provenance or {})
+    default_enums = {
+        "attribution_status": CollectionItem.AttributionStatus.UNCHECKED,
+        "error_classification": CollectionItem.ErrorClassification.NONE,
+        "pmd_type": CollectionItem.PmdType.NONE,
+    }
     for field, val in candidate_specs.items():
         if val not in (None, "", [], {}, False) or (field == "is_key_date" and payload.is_key_date):
             if field in {
@@ -1368,6 +1523,14 @@ def create_item(request, payload: ItemIn):
                 "pick_number",
                 "vam_number",
                 "fs_number",
+                "breen_number",
+                "overton_number",
+                "sheldon_number",
+                "coneca_number",
+                "snow_number",
+                "attribution_status",
+                "error_classification",
+                "pmd_type",
                 "error_type",
                 "is_key_date",
                 "fancy_serial_tags",
@@ -1376,6 +1539,9 @@ def create_item(request, payload: ItemIn):
                 # Intake-provided values are treated as USER when the client sent them
                 if field == "is_key_date":
                     if payload.is_key_date:
+                        prov[field] = "USER"
+                elif field in default_enums:
+                    if val != default_enums[field]:
                         prov[field] = "USER"
                 elif val not in (None, "", [], {}):
                     prov[field] = "USER"
@@ -1595,7 +1761,12 @@ SPEC_FIELDS = {
     "fs_number",
     "breen_number",
     "overton_number",
+    "sheldon_number",
+    "coneca_number",
     "snow_number",
+    "attribution_status",
+    "error_classification",
+    "pmd_type",
     "static_ref_key",
     "error_type",
     "pick_number",

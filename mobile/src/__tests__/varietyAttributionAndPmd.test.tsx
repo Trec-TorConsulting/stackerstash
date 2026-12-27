@@ -1,0 +1,89 @@
+import React from 'react';
+import { fireEvent, render } from '@testing-library/react-native';
+import { DieMarkerOverlay } from '../components/DieMarkerOverlay';
+import { PmdTriageWizard } from '../components/PmdTriageWizard';
+import { FilterModal } from '../screens/vault/FilterModal';
+import {
+  findDieMarkerOverlay,
+  normalizeAttributionCode,
+  routeCatalogCodeToField,
+} from '../utils/attribution';
+import { buildSpecCards } from '../utils/itemSpecs';
+import type { CollectionItem } from '../services/api';
+
+describe('mobile attribution utilities & itemSpecs', () => {
+  it('normalizes and routes catalog codes', () => {
+    expect(normalizeAttributionCode('fs', 'fs 101')).toBe('FS-101');
+    expect(normalizeAttributionCode('vam', 'vam 14')).toBe('VAM-14');
+    expect(normalizeAttributionCode('overton', 'overton 101')).toBe('O-101');
+    expect(normalizeAttributionCode('sheldon', 'sheldon 1')).toBe('S-1');
+    expect(normalizeAttributionCode('coneca', 'ddo 2')).toBe('DDO-002');
+    expect(routeCatalogCodeToField('o-101')).toEqual({ overton_number: 'O-101' });
+    expect(routeCatalogCodeToField('s-1', 'Early Large Cent')).toEqual({ sheldon_number: 'S-1' });
+    expect(findDieMarkerOverlay({ series: 'Lincoln Cent', year: 1955 }).id).toBe('lincoln_1955_ddo');
+  });
+
+  it('includes Overton, Sheldon, CONECA, and PMD fields in buildSpecCards', () => {
+    const cards = buildSpecCards({
+      id: '1',
+      title: '1955 Cent',
+      category: 'COIN',
+      overton_number: 'O-101',
+      sheldon_number: 'S-1',
+      coneca_number: 'DDO-001',
+      attribution_status: 'PMD_RULED_OUT',
+      error_classification: 'PMD',
+      pmd_type: 'MACHINE_DOUBLING',
+    } as CollectionItem);
+    const idRows = cards.find((c) => c.key === 'identity')?.rows || [];
+    expect(idRows.some((r) => r.label === 'Overton #' && r.value === 'O-101')).toBe(true);
+    expect(idRows.some((r) => r.label === 'Sheldon #' && r.value === 'S-1')).toBe(true);
+    expect(idRows.some((r) => r.label === 'CONECA #' && r.value === 'DDO-001')).toBe(true);
+    expect(idRows.some((r) => r.label === 'PMD Type' && r.value === 'MACHINE DOUBLING')).toBe(true);
+  });
+});
+
+describe('mobile DieMarkerOverlay & PmdTriageWizard & FilterModal', () => {
+  it('renders DieMarkerOverlay with side toggle and zoom controls', async () => {
+    const { getByText, getByTestId } = await render(
+      <DieMarkerOverlay
+        series="Lincoln Cent"
+        year={1955}
+        obverseImageUrl="https://example.com/obv.jpg"
+        reverseImageUrl="https://example.com/rev.jpg"
+      />
+    );
+    expect(getByTestId('die-marker-overlay')).toBeTruthy();
+    await fireEvent.press(getByText('3x'));
+    expect(getByText('Loupe 3x')).toBeTruthy();
+  });
+
+  it('walks PmdTriageWizard to MACHINE_DOUBLING outcome', async () => {
+    const onApply = jest.fn();
+    const { getByText } = await render(<PmdTriageWizard onApplyOutcome={onApply} />);
+    await fireEvent.press(getByText('Doubled letters, date, or mintmark'));
+    await fireEvent.press(getByText('Flat, shelf-like doubling affecting the mint mark'));
+    await fireEvent.press(getByText('Apply Triage Result'));
+    expect(onApply).toHaveBeenCalledWith({
+      attribution_status: 'PMD_RULED_OUT',
+      error_classification: 'PMD',
+      pmd_type: 'MACHINE_DOUBLING',
+    });
+  });
+
+  it('applies attribution filters and sort in FilterModal', async () => {
+    const onApply = jest.fn();
+    const { getByLabelText, getByText } = await render(
+      <FilterModal
+        visible
+        filters={{}}
+        onApply={onApply}
+        onClose={jest.fn()}
+        onReset={jest.fn()}
+      />
+    );
+    await fireEvent.changeText(getByLabelText('Filter by FS number'), 'FS-101');
+    await fireEvent.press(getByText('Apply Filters'));
+    expect(onApply).toHaveBeenCalledWith(expect.objectContaining({ fsNumber: 'FS-101' }));
+  });
+});

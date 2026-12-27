@@ -1,0 +1,216 @@
+{
+  "schema_version": "1.0.0",
+  "license": "Clean-Room-Taxonomy-MIT",
+  "source_name": "STACKER_STASH_CLEAN_ROOM_ERROR_REF_TAXONOMY",
+  "start_node_id": "root",
+  "nodes": [
+    {
+      "id": "root",
+      "question": "What kind of anomaly are you seeing on the coin?",
+      "clues": [
+        "Use angled lighting and a 5x–10x loupe whenever possible.",
+        "Ask whether the mark happened before/during the strike (raised, mint-caused) or after (incuse, worn, squeezed)."
+      ],
+      "options": [
+        { "label": "Doubled letters, date, or mintmark", "next_node_id": "doubling_check" },
+        { "label": "Unusual rim, edge, collar, or stretched shape", "next_node_id": "rim_check" },
+        { "label": "Surface bubbles, flaking, mirror-image marks, or corrosion", "next_node_id": "surface_check" },
+        { "label": "Unusual color, weight, or suspicious date/mintmark", "next_node_id": "planchet_check" }
+      ]
+    },
+    {
+      "id": "doubling_check",
+      "question": "Inspect the doubled letters and mintmark at 10x. Which best matches?",
+      "clues": [
+        "True die doubling adds rounded, raised metal with distinct notched serifs.",
+        "Machine doubling pushes metal aside into a flat, shiny, step-like shelf."
+      ],
+      "options": [
+        {
+          "label": "Rounded, raised doubling on primary design devices with split serifs (mintmark NOT shelf-doubled)",
+          "outcome": {
+            "error_classification": "DIE_VARIETY",
+            "pmd_type": "NONE",
+            "attribution_status": "CONFIRMED",
+            "title": "Likely True Die Variety (DDO / DDR / OMM)",
+            "beginner_summary": "Raised, notched separation on primary devices indicates a hubbed die variety rather than strike chatter.",
+            "next_action": "Select or enter the matching FS, VAM, Overton, Sheldon, or CONECA catalog code."
+          }
+        },
+        {
+          "label": "Flat, shelf-like doubling affecting the mint mark",
+          "outcome": {
+            "error_classification": "PMD",
+            "pmd_type": "MACHINE_DOUBLING",
+            "attribution_status": "PMD_RULED_OUT",
+            "title": "Machine / Strike Doubling (Not a Variety)",
+            "beginner_summary": "Flat shelf-like doubling (often also shifting the mintmark) happens when a loose die chatters after striking. It carries no Cherrypicker premium.",
+            "next_action": "Save as ruled out (PMD) so it stays documented without cluttering variety filters."
+          }
+        },
+        {
+          "label": "Mushy, radial ridges streaming toward the rim on an older worn die",
+          "outcome": {
+            "error_classification": "PMD",
+            "pmd_type": "DIE_DETERIORATION",
+            "attribution_status": "PMD_RULED_OUT",
+            "title": "Die Deterioration Doubling",
+            "beginner_summary": "Radial ghosting toward the rim comes from an overused die breaking down, not a doubled hub.",
+            "next_action": "Record as PMD / Die Deterioration."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rim_check",
+      "question": "Compare diameter, weight, and rim thickness against a normal coin:",
+      "clues": [
+        "Broadstrikes expand wider than normal with flat, spread letters and normal crispness.",
+        "Dryer coins shrink in diameter with a tall, rolled, spooned rim."
+      ],
+      "options": [
+        {
+          "label": "Wider than normal with plain uncollared edge or blank crescent of unstruck metal",
+          "outcome": {
+            "error_classification": "STRIKING_ERROR",
+            "pmd_type": "NONE",
+            "attribution_status": "NEEDS_REVIEW",
+            "title": "Likely Broadstrike or Off-Center Strike",
+            "beginner_summary": "Uncollared expansion or a clean unstruck crescent suggests a genuine press/collar striking error.",
+            "next_action": "Verify weight matches a standard planchet and consider dealer/TPG verification."
+          }
+        },
+        {
+          "label": "Smaller diameter with thick, rolled, smooth rim",
+          "outcome": {
+            "error_classification": "PMD",
+            "pmd_type": "DRYER_COIN",
+            "attribution_status": "PMD_RULED_OUT",
+            "title": "Dryer Coin (Post-Mint Damage)",
+            "beginner_summary": "Repeated tumbling in a commercial dryer or rolling cylinder upsets and thickens the rim while shrinking diameter.",
+            "next_action": "Mark as Dryer Coin (PMD)."
+          }
+        },
+        {
+          "label": "Hammered or flattened edge with bright peened tool marks",
+          "outcome": {
+            "error_classification": "PMD",
+            "pmd_type": "SPOONED_EDGE",
+            "attribution_status": "PMD_RULED_OUT",
+            "title": "Spooned / Hammered Edge (PMD)",
+            "beginner_summary": "Tapping the edge with a spoon or hammer thickens the rim evenly into a ring-making blank.",
+            "next_action": "Mark as Spooned Edge (PMD)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "surface_check",
+      "question": "Look closely at the surface feature's relief and orientation:",
+      "clues": [
+        "Die breaks/cuds are raised featureless blobs connected directly to the rim.",
+        "Vise jobs press another coin into the surface, creating sunken mirror-image letters."
+      ],
+      "options": [
+        {
+          "label": "Raised featureless lump connected directly to the rim or raised crack across devices",
+          "outcome": {
+            "error_classification": "DIE_ERROR",
+            "pmd_type": "NONE",
+            "attribution_status": "NEEDS_REVIEW",
+            "title": "Likely Die Break / Rim Cud",
+            "beginner_summary": "Raised metal filling a cracked or chipped die face forms die cracks, chips, or rim cuds.",
+            "next_action": "Photograph with oblique lighting and mark for review or VAM/CONECA matching."
+          }
+        },
+        {
+          "label": "Sunken, backward (mirror-image) letters with flattening on the opposite side",
+          "outcome": {
+            "error_classification": "PMD",
+            "pmd_type": "VISE_JOB",
+            "attribution_status": "PMD_RULED_OUT",
+            "title": "Vise Job / Squeeze Damage (PMD)",
+            "beginner_summary": "Two coins squeezed in a vise leave backward incuse impressions and crush the back side—unlike true brockages or double strikes.",
+            "next_action": "Mark as Vise Job (PMD)."
+          }
+        },
+        {
+          "label": "Bubbled or blistered bumps on a post-1982 copper-plated zinc cent",
+          "outcome": {
+            "error_classification": "PMD",
+            "pmd_type": "PLATING_BLISTER",
+            "attribution_status": "PMD_RULED_OUT",
+            "title": "Zinc Plating Blister (Common / No Premium)",
+            "beginner_summary": "Trapped gas lifts thin copper plating off a zinc core during striking; pressing gently with a toothpick often confirms hollowness.",
+            "next_action": "Mark as Plating Blister."
+          }
+        },
+        {
+          "label": "Pitted, dark, porous, or chalky eaten-away metal",
+          "outcome": {
+            "error_classification": "PMD",
+            "pmd_type": "ACID_CORROSION",
+            "attribution_status": "PMD_RULED_OUT",
+            "title": "Acid / Environmental Corrosion (PMD)",
+            "beginner_summary": "Soil moisture, vinegar, bleach, or road chemicals etch away surfaces leaving sunken pits.",
+            "next_action": "Mark as Acid / Environmental Corrosion (PMD)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "planchet_check",
+      "question": "Check the coin on a 0.01 g pocket scale and with a non-marring magnet:",
+      "clues": [
+        "Genuine wrong-planchet errors match the weight and magnetic response of the other planchet.",
+        "Plating or altered digits leave normal host-coin weight."
+      ],
+      "options": [
+        {
+          "label": "Weight matches a DIFFERENT denomination/alloy (e.g., 2.70 g magnetic 1944 cent or 3.11 g 1943 cent)",
+          "outcome": {
+            "error_classification": "PLANCHET_ERROR",
+            "pmd_type": "NONE",
+            "attribution_status": "NEEDS_REVIEW",
+            "title": "Potential Wrong-Planchet / Off-Metal Error",
+            "beginner_summary": "Off-spec weight matching another blank metal requires careful third-party authentication.",
+            "next_action": "Store safely in Mylar/capsule and submit for expert authentication before selling."
+          }
+        },
+        {
+          "label": "Unusual silver/gold color, but weight matches a standard coin",
+          "outcome": {
+            "error_classification": "PMD",
+            "pmd_type": "POST_MINT_PLATED",
+            "attribution_status": "PMD_RULED_OUT",
+            "title": "Post-Mint Plated / Novelty Altered Coin",
+            "beginner_summary": "Electroplating adds negligible mass, so the coin still weighs the same as a normal circulating piece.",
+            "next_action": "Mark as Post-Mint Plated (PMD)."
+          }
+        },
+        {
+          "label": "Seams, glue, or tool marks around a key date or mintmark",
+          "outcome": {
+            "error_classification": "PMD",
+            "pmd_type": "ALTERED_DATE_MINTMARK",
+            "attribution_status": "PMD_RULED_OUT",
+            "title": "Suspected Altered Date or Mintmark",
+            "beginner_summary": "Added mintmarks or shaved digits often show tool rings, discoloration, or wrong serif geometry.",
+            "next_action": "Do not treat as authentic key date; mark as Altered Date/Mintmark."
+          }
+        },
+        {
+          "label": "Not sure yet — needs scale, caliper, or dealer inspection",
+          "outcome": {
+            "error_classification": "NONE",
+            "pmd_type": "NONE",
+            "attribution_status": "NEEDS_REVIEW",
+            "title": "Flagged for Further Review",
+            "beginner_summary": "Keeping the item flagged avoids throwing away a genuine error or overvaluing damage.",
+            "next_action": "Weigh to 0.01 g, check diameter, and compare against official mint specs."
+          }
+        }
+      ]
+    }
+  ]
+}

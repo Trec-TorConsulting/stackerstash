@@ -466,7 +466,12 @@ export interface CollectionItem {
   fs_number?: string;
   breen_number?: string;
   overton_number?: string;
+  sheldon_number?: string;
+  coneca_number?: string;
   snow_number?: string;
+  attribution_status?: string;
+  error_classification?: string;
+  pmd_type?: string;
   static_ref_key?: string;
   error_type?: string;
   pick_number?: string;
@@ -1203,6 +1208,14 @@ export interface VisionCandidate {
   fancy_serial_tags?: string[];
   vam_number?: string;
   fs_number?: string;
+  breen_number?: string;
+  overton_number?: string;
+  sheldon_number?: string;
+  coneca_number?: string;
+  snow_number?: string;
+  attribution_status?: string;
+  error_classification?: string;
+  pmd_type?: string;
   error_type?: string;
   catalog_numbers?: Record<string, string>;
   specs?: Record<string, unknown>;
@@ -1217,7 +1230,6 @@ export interface SpotCheckItem {
   key_tier?: string;
   error_type?: string;
   catalog_code?: string;
-  estimated_value_range_usd?: string;
 }
 
 export interface OfflineReferenceManifest {

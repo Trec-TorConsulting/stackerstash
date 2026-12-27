@@ -22,7 +22,12 @@ SPEC_SCALAR_FIELDS = (
     "fs_number",
     "breen_number",
     "overton_number",
+    "sheldon_number",
+    "coneca_number",
     "snow_number",
+    "attribution_status",
+    "error_classification",
+    "pmd_type",
     "static_ref_key",
     "error_type",
     "pick_number",
@@ -52,6 +57,11 @@ def _empty(val: Any, *, field: str | None = None, provenance: dict[str, str] | N
 
 
 def _set_if_allowed(item: CollectionItem, field: str, value: Any, source: str, provenance: dict[str, str]) -> bool:
+    from apps.catalog.attribution import (
+        ATTRIBUTION_CODE_FIELDS,
+        ATTRIBUTION_TRACKED_FIELDS,
+        normalize_attribution_code,
+    )
     from apps.catalog.locks import is_field_locked
 
     if field == "is_key_date":
@@ -59,16 +69,29 @@ def _set_if_allowed(item: CollectionItem, field: str, value: Any, source: str, p
             return False
     elif _empty(value):
         return False
+    if field in ATTRIBUTION_TRACKED_FIELDS and item.attribution_status == CollectionItem.AttributionStatus.PMD_RULED_OUT:
+        return False
     if provenance.get(field) == "USER" or is_field_locked(item, field):
         return False
     current = getattr(item, field, None)
     # Only fill empties, or replace AI / same-source values — never clobber PCGS/STATIC/etc.
-    if not _empty(current, field=field, provenance=provenance) and provenance.get(field) not in (
-        None,
-        "AI",
-        source,
+    is_default_enum = (
+        (field == "attribution_status" and current == CollectionItem.AttributionStatus.UNCHECKED)
+        or (field in {"error_classification", "pmd_type"} and current == "NONE")
+    )
+    if (
+        not is_default_enum
+        and not _empty(current, field=field, provenance=provenance)
+        and provenance.get(field) not in (None, "AI", source)
     ):
         return False
+    if field in ATTRIBUTION_CODE_FIELDS:
+        try:
+            value = normalize_attribution_code(field, str(value))
+        except ValueError:
+            return False
+        if not value:
+            return False
     model_field = CollectionItem._meta.get_field(field)
     max_len = getattr(model_field, "max_length", None)
     if max_len and isinstance(value, str):
@@ -164,10 +187,19 @@ def hydrate_item_from_sources(
                 only = candidates[0]
                 cats = only.get("catalog_numbers") or {}
                 if isinstance(cats, dict):
-                    if cats.get("FS") and _set_if_allowed(item, "fs_number", cats.get("FS"), source_tag, provenance):
-                        updated_fields.append("fs_number")
-                    if cats.get("VAM") and _set_if_allowed(item, "vam_number", cats.get("VAM"), source_tag, provenance):
-                        updated_fields.append("vam_number")
+                    for cat_key, target_field in (
+                        ("FS", "fs_number"),
+                        ("VAM", "vam_number"),
+                        ("Overton", "overton_number"),
+                        ("O", "overton_number"),
+                        ("Sheldon", "sheldon_number"),
+                        ("S", "sheldon_number"),
+                        ("CONECA", "coneca_number"),
+                        ("Breen", "breen_number"),
+                        ("Snow", "snow_number"),
+                    ):
+                        if cats.get(cat_key) and _set_if_allowed(item, target_field, cats.get(cat_key), source_tag, provenance):
+                            updated_fields.append(target_field)
                 err = only.get("error_type") or ""
                 if err and _set_if_allowed(item, "error_type", err, source_tag, provenance):
                     updated_fields.append("error_type")

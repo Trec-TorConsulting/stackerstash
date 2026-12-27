@@ -68,3 +68,103 @@ type ParsedSlabBarcode = {
 };
 ```
 Plain 7–10 digit barcodes NEVER default blindly to `"PSA"`; literal hyphenated `\d{7,8}-\d{3}` barcodes NEVER default blindly to `"NGC"`.
+
+## 4. Variety, Error Attribution & PMD Triage Columns (`0031_collectionitem_attribution_and_pmd_fields`)
+
+Added by `variety-error-attribution-and-pmd-triage` directly on `catalog_collectionitem` for indexed workspace-scoped filtering, sorting, and free-text search across 10k+ items without scanning `attributes` JSON.
+
+### Enum Constants
+
+```ts
+export const ATTRIBUTION_STATUSES = [
+  "UNCHECKED",
+  "CONFIRMED",
+  "PMD_RULED_OUT",
+  "NEEDS_REVIEW",
+] as const;
+
+export const ERROR_CLASSIFICATIONS = [
+  "NONE",
+  "DIE_VARIETY",
+  "PLANCHET_ERROR",
+  "STRIKING_ERROR",
+  "DIE_ERROR",
+  "PMD",
+] as const;
+
+export const PMD_TYPES = [
+  "NONE",
+  "MACHINE_DOUBLING",
+  "DRYER_COIN",
+  "VISE_JOB",
+  "PLATING_BLISTER",
+  "DIE_DETERIORATION",
+  "ACID_CORROSION",
+  "SPOONED_EDGE",
+  "POST_MINT_PLATED",
+  "ALTERED_DATE_MINTMARK",
+  "OTHER_PMD",
+] as const;
+```
+
+### Postgres DDL
+
+```sql
+ALTER TABLE catalog_collectionitem
+  ADD COLUMN sheldon_number varchar(32) NOT NULL DEFAULT '',
+  ADD COLUMN coneca_number varchar(32) NOT NULL DEFAULT '',
+  ADD COLUMN attribution_status varchar(16) NOT NULL DEFAULT 'UNCHECKED',
+  ADD COLUMN error_classification varchar(24) NOT NULL DEFAULT 'NONE',
+  ADD COLUMN pmd_type varchar(32) NOT NULL DEFAULT 'NONE';
+
+CREATE INDEX cat_item_ws_fs_num_idx ON catalog_collectionitem (workspace_id, fs_number);
+CREATE INDEX cat_item_ws_vam_num_idx ON catalog_collectionitem (workspace_id, vam_number);
+CREATE INDEX cat_item_ws_overton_idx ON catalog_collectionitem (workspace_id, overton_number);
+CREATE INDEX cat_item_ws_sheldon_idx ON catalog_collectionitem (workspace_id, sheldon_number);
+CREATE INDEX cat_item_ws_coneca_idx ON catalog_collectionitem (workspace_id, coneca_number);
+CREATE INDEX cat_item_ws_breen_idx ON catalog_collectionitem (workspace_id, breen_number);
+CREATE INDEX cat_item_ws_snow_idx ON catalog_collectionitem (workspace_id, snow_number);
+CREATE INDEX cat_item_ws_err_cls_idx ON catalog_collectionitem (workspace_id, error_classification);
+CREATE INDEX cat_item_ws_attr_stat_idx ON catalog_collectionitem (workspace_id, attribution_status);
+```
+
+### Drizzle ORM Parity (`api-ts/src/db/schema/catalog.ts`)
+
+```ts
+import { index, pgTable, uuid, varchar } from "drizzle-orm/pg-core";
+
+export const collectionItems = pgTable(
+  "catalog_collectionitem",
+  {
+    id: uuid("id").primaryKey(),
+    workspaceId: uuid("workspace_id").notNull(),
+    fsNumber: varchar("fs_number", { length: 32 }).notNull().default(""),
+    vamNumber: varchar("vam_number", { length: 32 }).notNull().default(""),
+    overtonNumber: varchar("overton_number", { length: 32 }).notNull().default(""),
+    sheldonNumber: varchar("sheldon_number", { length: 32 }).notNull().default(""),
+    conecaNumber: varchar("coneca_number", { length: 32 }).notNull().default(""),
+    breenNumber: varchar("breen_number", { length: 32 }).notNull().default(""),
+    snowNumber: varchar("snow_number", { length: 32 }).notNull().default(""),
+    attributionStatus: varchar("attribution_status", { length: 16 })
+      .notNull()
+      .default("UNCHECKED"),
+    errorClassification: varchar("error_classification", { length: 24 })
+      .notNull()
+      .default("NONE"),
+    pmdType: varchar("pmd_type", { length: 32 }).notNull().default("NONE"),
+  },
+  (table) => ({
+    wsFsNumIdx: index("cat_item_ws_fs_num_idx").on(table.workspaceId, table.fsNumber),
+    wsVamNumIdx: index("cat_item_ws_vam_num_idx").on(table.workspaceId, table.vamNumber),
+    wsOvertonIdx: index("cat_item_ws_overton_idx").on(table.workspaceId, table.overtonNumber),
+    wsSheldonIdx: index("cat_item_ws_sheldon_idx").on(table.workspaceId, table.sheldonNumber),
+    wsConecaIdx: index("cat_item_ws_coneca_idx").on(table.workspaceId, table.conecaNumber),
+    wsBreenIdx: index("cat_item_ws_breen_idx").on(table.workspaceId, table.breenNumber),
+    wsSnowIdx: index("cat_item_ws_snow_idx").on(table.workspaceId, table.snowNumber),
+    wsErrClsIdx: index("cat_item_ws_err_cls_idx").on(table.workspaceId, table.errorClassification),
+    wsAttrStatIdx: index("cat_item_ws_attr_stat_idx").on(table.workspaceId, table.attributionStatus),
+  })
+);
+```
+
+Canonical attribution normalization (`normalizeAttributionCode`) ensures `FS-101`, `VAM-14`, `O-101`, `S-1`, `NC-1`, `DDO-001`, `B-1234`, and `S1-1` are stored consistently so prefix B-tree scans match exact and normalized queries.
