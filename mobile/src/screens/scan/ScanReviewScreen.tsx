@@ -21,6 +21,7 @@ import { ExperienceModeSwitcher } from '../../components/ExperienceModeSwitcher'
 import { formatBeginnerCallouts, normalizeExperienceMode, type ExperienceMode } from '../../utils/experienceMode';
 import { routeCatalogCodeToField, type AttributionPatch } from '../../utils/attribution';
 import { useAuth } from '../../context/AuthContext';
+import { getAskBeforeByokEscalation } from '../../services/offlineCorpus';
 import { useWorkspacePermissions } from '../../hooks/useWorkspacePermissions';
 import { ViewOnlyNotice } from '../../components/ViewOnlyNotice';
 import { PhotoCropModal } from '../../components/PhotoCropModal';
@@ -309,6 +310,8 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
   const [isIdentifying, setIsIdentifying] = useState(false);
   const [aiSuggestions, setAiSuggestions] = useState<VisionIdentifyCandidate[]>([]);
   const [aiNotice, setAiNotice] = useState<string | null>(null);
+  const [lastGateDecision, setLastGateDecision] = useState<string | null>(null);
+  const [lastProviderUsed, setLastProviderUsed] = useState<string | null>(null);
 
   const [uploadStatus, setUploadStatus] = useState<
     'idle' | 'creating_item' | 'uploading_obverse' | 'uploading_reverse' | 'success' | 'error'
@@ -359,13 +362,17 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
   const handleAiIdentify = async (override?: {
     obverseUri?: string | null;
     reverseUri?: string | null;
+    forceVisionAi?: boolean;
   }) => {
     setIsIdentifying(true);
     setAiNotice(null);
     setAiSuggestions([]);
 
     try {
-      const ready = override || (await ensureNormalizedPhotos());
+      const ready =
+        override && (override.obverseUri !== undefined || override.reverseUri !== undefined)
+          ? override
+          : await ensureNormalizedPhotos();
       const nextObverse = ready.obverseUri ?? obverseUri;
       const nextReverse = ready.reverseUri ?? reverseUri;
       if (nextObverse && nextObverse !== obverseUri) setObverseUri(nextObverse);
@@ -376,7 +383,13 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
         return;
       }
 
-      const response = await api.identifyImages(uris);
+      const askBeforeByok = override?.forceVisionAi ? false : await getAskBeforeByokEscalation();
+      const response = await api.identifyImages(uris, 'camera', {
+        forceVisionAi: override?.forceVisionAi,
+        allowAiEscalation: override?.forceVisionAi ? true : !askBeforeByok,
+      });
+      setLastGateDecision(response.gate_decision ?? null);
+      setLastProviderUsed(response.provider_used ?? null);
       const candidates =
         response.candidates && response.candidates.length > 0
           ? response.candidates
@@ -980,7 +993,25 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
       {aiNotice && (
         <View style={styles.noticeBox} testID="ai-notice-box" accessibilityLiveRegion="polite">
           <AlertCircle color="#F59E0B" size={14} />
-          <Text style={styles.noticeText}>{aiNotice}</Text>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.noticeText}>{aiNotice}</Text>
+            {!isIdentifying &&
+              (lastGateDecision === 'LOCAL_PASS' ||
+                lastGateDecision === 'DEFERRED_OFFLINE' ||
+                lastProviderUsed === 'LOCAL_CATALOG') && (
+                <TouchableOpacity
+                  onPress={() => void handleAiIdentify({ forceVisionAi: true })}
+                  style={{ marginTop: 6, alignSelf: 'flex-start' }}
+                  accessibilityRole="button"
+                  accessibilityLabel="Escalate to Vision AI anyway"
+                  testID="escalate-vision-anyway-btn"
+                >
+                  <Text style={{ color: '#FCD34D', fontSize: 12, fontWeight: '600' }}>
+                    Escalate to Vision AI anyway
+                  </Text>
+                </TouchableOpacity>
+              )}
+          </View>
         </View>
       )}
 

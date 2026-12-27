@@ -14,6 +14,13 @@ from django.http import (
 from django.urls import path, re_path
 from django.views.static import serve
 
+from apps.catalog.corpus_views import (
+    corpus_chunk_view,
+    corpus_delta_view,
+    corpus_manifest_view,
+    corpus_sqlite_view,
+)
+
 from .api import api
 from .health import healthz, readyz
 from .media_signing import MediaSignatureError, verify_signed_media_path
@@ -103,6 +110,10 @@ urlpatterns = [
     path("readyz", readyz, name="readyz"),
     path("metrics", metrics_view, name="metrics"),
     path("api/v1/", api.urls),
+    path("api/corpus/manifest.json", corpus_manifest_view, name="corpus-manifest"),
+    path("api/corpus/chunks/<str:chunk_name>.<str:sha256>.json", corpus_chunk_view, name="corpus-chunk"),
+    path("api/corpus/sqlite/<str:version>.sqlite.gz", corpus_sqlite_view, name="corpus-sqlite"),
+    path("api/corpus/deltas/<str:from_version>..<str:to_version>.json", corpus_delta_view, name="corpus-delta"),
     re_path(rf"^{media_prefix}(?P<path>.*)$", serve_media),
 ]
 

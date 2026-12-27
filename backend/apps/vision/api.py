@@ -61,6 +61,8 @@ def identify_item_from_photos(
     barcode_hint: str | None = Form(None),
     intake_mode: Literal["camera", "upload"] = Form("camera"),
     identify_mode: Literal["full", "fast_local"] = Form("full"),
+    force_vision_ai: bool = Form(False),
+    allow_ai_escalation: bool = Form(True),
 ):
     require_editor(request)
     enforce_rate_limit(request, "vision_identify", identifier=str(request.user.id), limit=15, window_seconds=60)
@@ -88,6 +90,8 @@ def identify_item_from_photos(
             barcode_hint=cleaned_barcode,
             intake_mode=intake_mode,
             identify_mode=identify_mode,
+            force_vision_ai=force_vision_ai,
+            allow_ai_escalation=allow_ai_escalation,
         )
     except Exception:
         record_vision_outcome("error")

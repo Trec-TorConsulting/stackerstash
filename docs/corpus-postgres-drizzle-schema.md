@@ -276,3 +276,16 @@ Migrations `catalog.0037_multi_asset_indexed_fields` + `catalog.0038_backfill_mu
 - **Bullion (5):** `refiner_id`, `refiner_accreditation`, `assay_serial`, `is_sealed_assay`, `bar_dimensions_mm`. Indexes: `cat_item_ws_refiner_id_idx`, `cat_item_ws_refiner_acc_idx`, `cat_item_ws_sealed_idx`.
 
 Opt-in facts-only TCG franchise packs (`pokemon`, `mtg`, `yugioh`) are compiled via `scripts/compile_tcg_packs.py` with SHA-256 hashes and served from `/api/v1/catalog/reference/tcg-packs/`.
+
+## 10. Public Immutable Corpus CDN & Confidence Gate (`0.20.36`)
+
+Django routes map 1:1 to Cloudflare R2 / Vercel Blob CDN storage for `api-ts/` parity:
+
+| Endpoint | Cache-Control | Purpose |
+| --- | --- | --- |
+| `GET /api/corpus/manifest.json` | `public, max-age=300, stale-while-revalidate=3600` (`ETag` / `304`) | Bundle version, SHA-256 chunk map, SQLite URL, deltas |
+| `GET /api/corpus/chunks/{name}.{sha256}.json` | `public, max-age=31536000, immutable` | Allowlisted content-addressed JSON chunks |
+| `GET /api/corpus/sqlite/{version}.sqlite.gz` | `public, max-age=31536000, immutable` | Compressed relational SQLite bundle |
+| `GET /api/corpus/deltas/{from}..{to}.json` | `public, max-age=31536000, immutable` | Incremental `{ upserts, deletes, sha256 }` delta patch |
+
+Deterministic confidence gate (`backend/apps/vision/confidence_gate.py` & `mobile/src/services/offlineCorpus.ts`) requires `local_confidence >= 0.88` AND complete category identity fields before returning `LOCAL_PASS`; otherwise emits `ESCALATED_VISION` or `DEFERRED_OFFLINE` with `escalation_reasons[]`. `OCR_TEXT` outputs require `ai_confidence >= 0.70`.

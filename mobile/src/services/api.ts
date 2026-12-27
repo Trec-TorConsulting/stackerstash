@@ -509,6 +509,10 @@ export interface VisionIdentifyResponse {
   detected_text?: string;
   detected_shape?: string;
   confidence?: number;
+  gate_decision?: 'LOCAL_PASS' | 'ESCALATED_TEXT_LLM' | 'ESCALATED_VISION' | 'DEFERRED_OFFLINE' | string;
+  local_confidence?: number;
+  escalation_reasons?: string[];
+  quota_deferred?: boolean;
 }
 
 export interface ContainerNode {
@@ -1023,7 +1027,11 @@ export const api = {
     }),
 
   // Vision
-  identifyImages: async (fileUris: string[], intakeMode = 'camera') => {
+  identifyImages: async (
+    fileUris: string[],
+    intakeMode = 'camera',
+    options?: { forceVisionAi?: boolean; allowAiEscalation?: boolean },
+  ) => {
     const form = new FormData();
     for (let idx = 0; idx < fileUris.length; idx++) {
       const uri = fileUris[idx];
@@ -1032,6 +1040,12 @@ export const api = {
       form.append('files', filePart as unknown as Blob, filename);
     }
     form.append('intake_mode', intakeMode);
+    if (options?.forceVisionAi) {
+      form.append('force_vision_ai', 'true');
+    }
+    if (options?.allowAiEscalation === false) {
+      form.append('allow_ai_escalation', 'false');
+    }
     return apiFetch<VisionIdentifyResponse>('/vision/identify', {
       method: 'POST',
       body: form,

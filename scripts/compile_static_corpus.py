@@ -716,6 +716,8 @@ def compile_corpus(
     (compiled_dir / "manifest.json").write_text(
         json.dumps(rt_manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
+    # Package compressed SQLite DB inside backend/ compiled dir so Docker images serve /api/corpus/sqlite/<ver>.sqlite.gz
+    (compiled_dir / "stackerstash_corpus.sqlite.gz").write_bytes(sqlite_gz_bytes)
 
     # 3. Synchronize additive fixture packs for Django seeding
     if not skip_packs:

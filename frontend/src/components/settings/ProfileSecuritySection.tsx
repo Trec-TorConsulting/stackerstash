@@ -352,6 +352,56 @@ export function ProfileSecuritySection({
               }}
             />
           </div>
+          <div className="pt-2 border-t border-slate-800/80 grid gap-2 sm:grid-cols-2">
+            <label className="flex items-center justify-between gap-2 text-xs text-slate-300 cursor-pointer">
+              <span>Ask before paid BYOK Vision escalation</span>
+              <input
+                type="checkbox"
+                className="accent-amber-400 h-4 w-4"
+                defaultChecked={
+                  typeof window !== "undefined" &&
+                  window.localStorage.getItem("stackerstash_ask_before_byok_escalation") === "true"
+                }
+                onChange={(e) => {
+                  if (typeof window !== "undefined") {
+                    window.localStorage.setItem(
+                      "stackerstash_ask_before_byok_escalation",
+                      e.target.checked ? "true" : "false",
+                    );
+                  }
+                  toast.success(
+                    e.target.checked
+                      ? "Low-confidence scans will pause before Vision AI escalation."
+                      : "Low-confidence scans will escalate automatically.",
+                  );
+                }}
+              />
+            </label>
+            <label className="flex items-center justify-between gap-2 text-xs text-slate-300 cursor-pointer">
+              <span>Enable offline browser OCR</span>
+              <input
+                type="checkbox"
+                className="accent-amber-400 h-4 w-4"
+                defaultChecked={
+                  typeof window !== "undefined" &&
+                  window.localStorage.getItem("stackerstash_enable_offline_wasm_ocr") === "true"
+                }
+                onChange={(e) => {
+                  if (typeof window !== "undefined") {
+                    window.localStorage.setItem(
+                      "stackerstash_enable_offline_wasm_ocr",
+                      e.target.checked ? "true" : "false",
+                    );
+                  }
+                  toast.success(
+                    e.target.checked
+                      ? "Offline browser OCR enabled (lazy-loaded on scan)."
+                      : "Offline browser OCR disabled.",
+                  );
+                }}
+              />
+            </label>
+          </div>
         </div>
 
         <form

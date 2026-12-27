@@ -329,6 +329,8 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
   const [identifying, setIdentifying] = useState(false);
   const [aiNotice, setAiNotice] = useState<string | null>(null);
   const [quotaDeferred, setQuotaDeferred] = useState(false);
+  const [lastGateDecision, setLastGateDecision] = useState<string | null>(null);
+  const [lastProviderUsed, setLastProviderUsed] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   // Upload-only: user explicitly chose to continue with a single Front (Obverse) photo.
@@ -836,6 +838,7 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
   async function runIdentify(
     targetFiles: StagedPhoto[] = files,
     source: "CAMERA" | "UPLOAD" | "MANUAL" = intakeSource,
+    opts?: { forceVisionAi?: boolean },
   ) {
     identifyAbortRef.current?.abort();
     const controller = new AbortController();
@@ -853,12 +856,23 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
       );
       if (controller.signal.aborted || seq !== identifySeqRef.current) return;
       const sanitizedHint = barcodeHint.trim().slice(0, 64) || undefined;
+      const askBeforeByok =
+        !opts?.forceVisionAi &&
+        typeof window !== "undefined" &&
+        window.localStorage.getItem("stackerstash_ask_before_byok_escalation") === "true";
       const res = await api.identifyImages(
         normalizedFiles,
         sanitizedHint,
-        source === "CAMERA" ? "camera" : "upload"
+        source === "CAMERA" ? "camera" : "upload",
+        "full",
+        {
+          forceVisionAi: opts?.forceVisionAi,
+          allowAiEscalation: opts?.forceVisionAi ? true : !askBeforeByok,
+        },
       );
       if (controller.signal.aborted || seq !== identifySeqRef.current || !mountedRef.current) return;
+      setLastGateDecision(res.gate_decision ?? null);
+      setLastProviderUsed(res.provider_used ?? null);
       const status = res.verification_status === "FLAGGED" ? "FLAGGED" : "VERIFIED";
       setVerificationStatus(status);
       setVerificationWarnings(res.verification_warnings || []);
@@ -1502,8 +1516,21 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
         )}
 
         {aiNotice && (
-          <div className="p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-200 text-sm">
-            {aiNotice}
+          <div className="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-200 text-sm">
+            <span>{aiNotice}</span>
+            {files.length > 0 &&
+              !identifying &&
+              (lastGateDecision === "LOCAL_PASS" ||
+                lastGateDecision === "DEFERRED_OFFLINE" ||
+                lastProviderUsed === "LOCAL_CATALOG") && (
+                <button
+                  type="button"
+                  onClick={() => void runIdentify(files, intakeSource, { forceVisionAi: true })}
+                  className="shrink-0 rounded-lg border border-indigo-400/50 bg-indigo-500/20 px-2.5 py-1 text-xs font-medium text-indigo-100 hover:bg-indigo-500/30"
+                >
+                  Escalate to Vision AI anyway
+                </button>
+              )}
           </div>
         )}
       </div>
