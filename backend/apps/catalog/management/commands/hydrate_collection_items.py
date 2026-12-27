@@ -8,6 +8,7 @@ from apps.accounts.models import Workspace
 from apps.catalog.hydration import (
     build_query_for_item,
     confirm_slab_item_certification,
+    enrich_item_from_new_corpus_fields,
     hydrate_from_static_match,
 )
 from apps.catalog.models import CollectionItem
@@ -48,6 +49,12 @@ class Command(BaseCommand):
                 },
             )
             result = hydrate_from_static_match(item, match, save=False)
+            corpus_res = enrich_item_from_new_corpus_fields(item, save=False)
+            if corpus_res.get("updated_fields"):
+                result["updated_fields"] = sorted(
+                    set(result.get("updated_fields") or [])
+                    | set(corpus_res.get("updated_fields") or [])
+                )
             if item.cert_number and item.grading_service != CollectionItem.GradingService.NONE:
                 try:
                     cert_res = confirm_slab_item_certification(item, item.workspace, save=False)

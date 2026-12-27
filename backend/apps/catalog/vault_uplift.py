@@ -129,7 +129,11 @@ def uplift_workspace(
 ) -> dict[str, Any]:
     """Run deterministic non-AI KB/static/pricing propagation and optional CV image cleanup."""
     from apps.catalog.fractional_metal import apply_fractional_specs_to_item
-    from apps.catalog.hydration import build_query_for_item, hydrate_from_static_match
+    from apps.catalog.hydration import (
+        build_query_for_item,
+        enrich_item_from_new_corpus_fields,
+        hydrate_from_static_match,
+    )
     from apps.catalog.image_cleanup import (
         IMAGE_CLEANUP_PIPELINE_VERSION,
         evaluate_and_clean_photo,
@@ -234,6 +238,10 @@ def uplift_workspace(
                 item_changed = True
             if apply_fractional_specs_to_item(item):
                 item_changed = True
+
+        corpus_res = enrich_item_from_new_corpus_fields(item, save=False)
+        if corpus_res.get("updated_fields"):
+            item_changed = True
 
         if not is_field_locked(item, "market_value_unit"):
             try:

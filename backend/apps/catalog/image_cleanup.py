@@ -25,7 +25,7 @@ from apps.catalog.models import CollectionItem, ItemPhoto
 
 logger = logging.getLogger(__name__)
 
-IMAGE_CLEANUP_PIPELINE_VERSION = 1
+IMAGE_CLEANUP_PIPELINE_VERSION = 2
 MAX_PHOTOS_PER_RUN = 50
 BACKUP_RETENTION_DAYS = 30
 
@@ -39,6 +39,10 @@ def _photo_shape_hint(photo: ItemPhoto) -> str | None:
         return None
     if item.category == CollectionItem.Category.SLAB:
         return "slab"
+    if item.category == CollectionItem.Category.BAR:
+        return "bar"
+    if item.category == CollectionItem.Category.ROUND:
+        return "coin"
     if item.category == CollectionItem.Category.PAPER:
         return "note"
     if item.category == CollectionItem.Category.CARD:
@@ -102,8 +106,15 @@ def evaluate_and_clean_photo(
 
     upright_changed = False
     try:
+        import numpy as np
+
         upright = ensure_content_upright(img, shape_hint=shape_hint)
-        upright_changed = upright.size != img.size
+        if upright.size != img.size:
+            upright_changed = True
+        else:
+            a = np.asarray(img.convert("L").resize((64, 64)), dtype=np.int16)
+            b = np.asarray(upright.convert("L").resize((64, 64)), dtype=np.int16)
+            upright_changed = float(np.abs(a - b).mean()) > 4.0
     except Exception:
         upright_changed = False
 
@@ -161,6 +172,13 @@ def evaluate_and_clean_photo(
         if warnings:
             photo.verification_notes = list(dict.fromkeys([*(photo.verification_notes or []), *warnings]))
         photo.save()
+
+        try:
+            from apps.catalog.image_variants import apply_variants
+
+            apply_variants(photo, processed_bytes)
+        except Exception as exc:
+            logger.debug("Variant generation skipped for %s: %s", photo.id, exc)
 
         superseded = [n for n in (old_image_name, old_thumb_name) if n]
         if storage and superseded:

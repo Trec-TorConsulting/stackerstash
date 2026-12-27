@@ -1233,7 +1233,22 @@ def _enhance_detail(img: Image.Image) -> Image.Image:
     lab_out = np.stack([L, np.clip(a, 0, 255), np.clip(b, 0, 255)], axis=2).astype(np.uint8)
     rgb_out = cv2.cvtColor(cv2.cvtColor(lab_out, cv2.COLOR_LAB2BGR), cv2.COLOR_BGR2RGB)
     pil_rgb = Image.fromarray(rgb_out, mode="RGB")
-    pil_rgb = pil_rgb.filter(ImageFilter.UnsharpMask(radius=1.1, percent=42, threshold=3))
+
+    # Adaptive crisp numismatic sharpening: gently boost soft captures, dial back ultra-sharp ones.
+    sharp_pct = 68
+    try:
+        work = pil_rgb.convert("L")
+        if max(work.size) > 480:
+            work.thumbnail((480, 480), Image.Resampling.BILINEAR)
+        lap_var = float(cv2.Laplacian(np.array(work, dtype=np.uint8), cv2.CV_64F).var())
+        if lap_var < 60.0:
+            sharp_pct = 90
+        elif lap_var > 280.0:
+            sharp_pct = 48
+    except Exception:
+        sharp_pct = 68
+
+    pil_rgb = pil_rgb.filter(ImageFilter.UnsharpMask(radius=1.2, percent=sharp_pct, threshold=3))
     pil_rgb = ImageEnhance.Contrast(pil_rgb).enhance(1.04)
 
     if has_alpha:
@@ -1978,10 +1993,142 @@ def _detect_note_paper_bounds(img: Image.Image) -> tuple[float, float, float, fl
     return (left, top, right, bottom)
 
 
+def _ocr_bar_orientation_scores(
+    img: Image.Image,
+) -> dict[int, tuple[float, int, int]] | None:
+    """
+    Score the 4 cardinal orientations (0, 90, 180, 270 deg CCW) of a bullion bar/assay
+    card cutout using RapidOCR with ``use_cls=False`` and a horizontal-box filter.
+
+    Returns ``{deg: (score, token_count, char_count)}`` or ``None`` if OCR is unavailable.
+    """
+    try:
+        from apps.vision.ocr import _get_ocr_engine
+    except Exception:
+        return None
+    engine = _get_ocr_engine()
+    if engine is None:
+        return None
+
+    def _score_candidate(candidate: Image.Image) -> tuple[float, int, int]:
+        work = candidate.convert("RGB")
+        if max(work.size) > 512:
+            work = work.copy()
+            work.thumbnail((512, 512), Image.Resampling.BILINEAR)
+        gray = ImageOps.autocontrast(ImageOps.grayscale(work), cutoff=1).convert("RGB")
+        buf = io.BytesIO()
+        gray.save(buf, format="JPEG", quality=88)
+        payload = buf.getvalue()
+        try:
+            result, _ = engine(payload, use_cls=False)
+        except TypeError:
+            try:
+                result, _ = engine(payload)
+            except Exception:
+                return (0.0, 0, 0)
+        except Exception:
+            return (0.0, 0, 0)
+        if not result:
+            return (0.0, 0, 0)
+
+        total = 0.0
+        tokens = 0
+        chars = 0
+        for entry in result:
+            if not isinstance(entry, (list, tuple)) or len(entry) < 3:
+                continue
+            box, text, raw_conf = entry[0], entry[1], entry[2]
+            try:
+                conf = float(raw_conf)
+            except (TypeError, ValueError):
+                continue
+            t = str(text).strip().upper()
+            if conf < 0.45 or len(t) < 2:
+                continue
+            compact = re.sub(r"[^A-Z0-9]", "", t)
+            if len(compact) < 2:
+                continue
+            try:
+                xs = [float(pt[0]) for pt in box]
+                ys = [float(pt[1]) for pt in box]
+            except (TypeError, ValueError, IndexError):
+                continue
+            span_x = max(xs) - min(xs)
+            span_y = max(ys) - min(ys)
+            if span_y > span_x * 1.15:
+                continue
+            bonus = 1.0
+            if any(
+                kw in t
+                for kw in (
+                    "FINE",
+                    "SILVER",
+                    "GOLD",
+                    "TITANIUM",
+                    "COPPER",
+                    "PLATINUM",
+                    "PALLADIUM",
+                    "OUNCE",
+                    "TROY",
+                    "GRAM",
+                    "SUISSE",
+                    "VALCAMBI",
+                    "PAMP",
+                    "GEIGER",
+                    "CERTIFICATE",
+                    "ASSAY",
+                    "999",
+                    "1000G",
+                    "1OZ",
+                    "GRADE",
+                )
+            ):
+                bonus = 1.6
+            total += conf * min(len(compact), 14) * bonus
+            tokens += 1
+            chars += len(compact)
+        return (total, tokens, chars)
+
+    scores: dict[int, tuple[float, int, int]] = {}
+    for deg in (0, 90, 180, 270):
+        rotated = img if deg == 0 else img.rotate(deg, expand=True)
+        scores[deg] = _score_candidate(rotated)
+    return scores
+
+
+def _orient_bar_content_upright(img: Image.Image) -> Image.Image:
+    """
+    Rotate a bullion bar or assay card to upright reading orientation using 4-way OCR.
+    Never flips 180° on raw brightness (metallic specular glare flips upright bars).
+    """
+    w, h = img.size
+    if min(w, h) < 48:
+        return img
+    scores = _ocr_bar_orientation_scores(img)
+    if not scores:
+        return img
+    base_score, _base_toks, _base_chars = scores.get(0, (0.0, 0, 0))
+    best_deg = 0
+    best_score = base_score
+    for deg in (90, 180, 270):
+        sc, toks, chars = scores.get(deg, (0.0, 0, 0))
+        if toks < 2 and chars < 6:
+            continue
+        if sc > best_score and sc >= max(base_score * 1.35, 3.0):
+            best_score = sc
+            best_deg = deg
+    if best_deg == 0:
+        return img
+    return img.rotate(best_deg, expand=True)
+
+
 def _orient_rect_content_upright(
     img: Image.Image, *, shape_hint: str | None = None
 ) -> Image.Image:
     """Upright rectangular subjects (cards/slabs), including 180° when needed."""
+    if shape_hint == "bar":
+        return _orient_bar_content_upright(img)
+
     w, h = img.size
     oriented = img
     # Only landscape→portrait when sideways-text confidence is high (protects landscape cards).
@@ -2044,7 +2191,9 @@ def ensure_content_upright(img: Image.Image, *, shape_hint: str | None = None) -
         return _orient_coin_content_upright(img)
     if hint == "note":
         return _orient_note_content_upright(img)
-    if hint in ("rect", "slab", "bar", None):
+    if hint == "bar":
+        return _orient_bar_content_upright(img)
+    if hint in ("rect", "slab", None):
         return _orient_rect_content_upright(img, shape_hint=hint)
     return auto_orient_upright(img)
 
@@ -3323,6 +3472,7 @@ def process_item_image(
             and target_size[0] > 0
             and target_size[1] > 0
             and max(target_size) <= max_dimension
+            and not (fell_back_from_cutout and box is None)
         ):
             tw, th = int(target_size[0]), int(target_size[1])
             cw, ch = img.size
@@ -3711,9 +3861,28 @@ def _is_tight_slab_cutout(rgba: Image.Image) -> bool:
     )
     frame_aspect = min(w, h) / float(max(w, h))
     # Uncropped camera frames are fully opaque including corners (Guam SLAB_FRONT).
-    # Already-cropped solid holder canvases are portrait near ~0.55 and OK.
+    # Already-cropped solid holder canvases are portrait near ~0.55 and OK only when
+    # outer borders do not look like a dark/carbon desk mat.
     if opaque_frac >= 0.98 and corner_opaque:
         if 0.46 <= frame_aspect <= 0.70 and max(w, h) >= int(min(w, h) * 1.15):
+            if _desk_texture_in_corners(rgba):
+                return False
+            rgb = arr[:, :, :3].astype(np.float32)
+            lum = 0.299 * rgb[:, :, 0] + 0.587 * rgb[:, :, 1] + 0.114 * rgb[:, :, 2]
+            bh = max(4, int(h * 0.06))
+            bw = max(4, int(w * 0.06))
+            dark_border_mean = float(
+                np.mean(
+                    [
+                        (lum[:bh, :] < 55.0).mean(),
+                        (lum[-bh:, :] < 55.0).mean(),
+                        (lum[:, :bw] < 55.0).mean(),
+                        (lum[:, -bw:] < 55.0).mean(),
+                    ]
+                )
+            )
+            if dark_border_mean > 0.45:
+                return False
             return True
         return False
     # Typical phone still 3:4 / 4:3 with no alpha punch-out.
@@ -3975,13 +4144,22 @@ def _isolate_rectangular_holder(
         bounds = _detect_dark_backdrop_holder_bounds(src)
         if bounds is not None and shape_hint == "slab":
             bx0, by0, bx1, by1 = bounds
-            if (bx1 - bx0) >= int(src.size[0] * 0.96) and (by1 - by0) >= int(src.size[1] * 0.96):
+            bw_d, bh_d = bx1 - bx0, by1 - by0
+            dark_area = float(max(1, bw_d * bh_d))
+            frame_area = float(max(1, src.size[0] * src.size[1]))
+            dark_ratio = bw_d / float(max(1, bh_d))
+            bad_aspect = bh_d < bw_d * 1.12 or dark_ratio < 0.46 or dark_ratio > 0.84
+            too_large = (dark_area / frame_area) > 0.72
+            if bad_aspect or too_large:
                 rail_bounds = _detect_slab_rails_bounds(src)
                 if rail_bounds is not None:
                     rw = rail_bounds[2] - rail_bounds[0]
                     rh = rail_bounds[3] - rail_bounds[1]
-                    if (rw * rh) < int(src.size[0] * src.size[1] * 0.70):
+                    rail_area = float(max(1, rw * rh))
+                    if bad_aspect or rail_area < dark_area * 0.85:
                         bounds = rail_bounds
+                elif bad_aspect:
+                    bounds = None
         if bounds is None and shape_hint == "slab":
             # Directional vertical/horizontal rail detector: immune to carbon-fiber weave,
             # glare, corner clutter, and works on both dark desks and light tables.

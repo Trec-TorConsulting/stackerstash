@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+import logging
 from decimal import Decimal
 from typing import Any
 
 from apps.catalog.models import CollectionItem
+
+logger = logging.getLogger(__name__)
 
 # Fields merged with specs_provenance tracking
 SPEC_SCALAR_FIELDS = (
@@ -590,3 +593,403 @@ def confirm_slab_item_certification(
         },
     )
     return apply_cert_verification_to_item(item, cert_res, save=save)
+
+
+_ALLOY_SG_TARGETS: tuple[tuple[str, Decimal], ...] = (
+    ("titanium", Decimal("4.54")),
+    ("9999 gold", Decimal("19.32")),
+    ("999 gold", Decimal("19.32")),
+    ("24k", Decimal("19.32")),
+    ("22k", Decimal("17.70")),
+    ("90% gold", Decimal("17.18")),
+    ("91.67%", Decimal("17.70")),
+    ("platinum", Decimal("21.45")),
+    ("palladium", Decimal("12.02")),
+    ("9999 silver", Decimal("10.49")),
+    ("999 silver", Decimal("10.49")),
+    (".999", Decimal("10.49")),
+    ("fine silver", Decimal("10.49")),
+    ("90% silver", Decimal("10.31")),
+    ("80% silver", Decimal("10.17")),
+    ("72% silver", Decimal("10.05")),
+    ("40% silver", Decimal("9.53")),
+    ("35% silver", Decimal("9.35")),
+    ("zinc", Decimal("7.14")),
+    ("steel", Decimal("7.85")),
+    ("copper", Decimal("8.96")),
+    ("brass", Decimal("8.53")),
+    ("bronze", Decimal("8.80")),
+    ("nickel", Decimal("8.90")),
+    ("clad", Decimal("8.92")),
+)
+
+_SINGLE_MINT_TO_NAME = {
+    "P": "U.S. Mint",
+    "D": "U.S. Mint",
+    "S": "U.S. Mint",
+    "W": "U.S. Mint",
+    "O": "U.S. Mint",
+    "CC": "U.S. Mint",
+    "M": "Mexican Mint",
+}
+
+
+def _infer_sg_target(item: CollectionItem) -> Decimal | None:
+    comp = (item.composition or "").lower()
+    title = (item.title or "").lower()
+    blob = f"{comp} {title}"
+    metal = (item.metal_type or "").upper()
+    if "titanium" in blob:
+        return Decimal("4.54")
+    for token, sg in _ALLOY_SG_TARGETS:
+        if token in comp:
+            return sg
+    if metal == "GOLD":
+        if item.purity and Decimal(str(item.purity)) >= Decimal("0.99"):
+            return Decimal("19.32")
+        if item.purity and Decimal(str(item.purity)) >= Decimal("0.91"):
+            return Decimal("17.70")
+        return Decimal("17.18")
+    if metal == "SILVER":
+        if item.purity and Decimal(str(item.purity)) >= Decimal("0.99"):
+            return Decimal("10.49")
+        if item.purity and Decimal(str(item.purity)) >= Decimal("0.88"):
+            return Decimal("10.31")
+        if item.purity and Decimal(str(item.purity)) >= Decimal("0.38"):
+            return Decimal("9.53")
+        return Decimal("10.49")
+    if metal == "PLATINUM":
+        return Decimal("21.45")
+    if metal == "PALLADIUM":
+        return Decimal("12.02")
+    if metal == "COPPER":
+        return Decimal("8.96")
+    for token, sg in _ALLOY_SG_TARGETS:
+        if token in title:
+            return sg
+    return None
+
+
+def enrich_item_from_new_corpus_fields(
+    item: CollectionItem,
+    *,
+    save: bool = False,
+) -> dict[str, Any]:
+    """Deterministically populate 0.20.29–0.20.36 fields on a CollectionItem without AI.
+
+    Respects ``is_item_locked`` and ``USER`` provenance entries.
+    """
+    import re
+
+    from apps.catalog.locks import is_item_locked
+
+    if is_item_locked(item):
+        return {"updated_fields": [], "provenance": dict(item.specs_provenance or {})}
+
+    provenance = dict(item.specs_provenance or {})
+    attrs = dict(item.attributes or {})
+    updated: list[str] = []
+
+    def _set(field: str, value: Any, source: str = "CORPUS", *, allow_replace_default: bool = False) -> None:
+        if value in (None, "", []):
+            return
+        if provenance.get(field) == "USER":
+            return
+        cur = getattr(item, field, None)
+        if allow_replace_default:
+            if cur not in (None, "", "NONE", "UNKNOWN", "UNVERIFIED", "COMMON", [], False):
+                return
+        elif cur not in (None, "", [], False):
+            return
+        if field == "specific_gravity_target" or field == "weight_tolerance_g" or field == "ping_frequency_hz_target":
+            value = Decimal(str(value))
+        elif field in {"survival_estimate_total", "survival_estimate_ms65"}:
+            value = int(value)
+        elif field == "is_key_date" or field == "is_star_note" or field == "is_sealed_assay":
+            value = bool(value)
+        elif hasattr(item._meta.get_field(field), "max_length"):
+            ml = item._meta.get_field(field).max_length
+            if ml and isinstance(value, str):
+                value = value.strip()[:ml]
+        if cur != value:
+            setattr(item, field, value)
+            provenance[field] = source
+            updated.append(field)
+
+    # 1. Clean 1-char mint_or_refiner values on coins/slabs/rounds
+    ref_raw = (item.mint_or_refiner or "").strip()
+    if (
+        len(ref_raw) == 1
+        and ref_raw.upper() in _SINGLE_MINT_TO_NAME
+        and item.category in (
+            CollectionItem.Category.COIN,
+            CollectionItem.Category.SLAB,
+            CollectionItem.Category.ROUND,
+        )
+        and provenance.get("mint_or_refiner") != "USER"
+    ):
+        mm = ref_raw.upper()
+        if not (item.mint_mark or "").strip() and provenance.get("mint_mark") != "USER":
+            item.mint_mark = mm
+            provenance["mint_mark"] = "CORPUS"
+            updated.append("mint_mark")
+        country_u = (item.country or "").upper()
+        mint_name = "Mexican Mint" if (mm == "M" and ("MEX" in country_u or "LIBERTAD" in (item.title or "").upper() or "PESO" in (item.title or "").upper())) else _SINGLE_MINT_TO_NAME[mm]
+        if mm != "B":
+            item.mint_or_refiner = mint_name
+            provenance["mint_or_refiner"] = "CORPUS"
+            updated.append("mint_or_refiner")
+
+    # 2. Coins & Slabs: physical auth targets, survival/key-date tier, transition alert, grading modifiers
+    if item.category in (CollectionItem.Category.COIN, CollectionItem.Category.SLAB, CollectionItem.Category.ROUND):
+        try:
+            from apps.catalog.reference_data.authentication import get_physical_profile_for_item
+
+            prof = get_physical_profile_for_item(
+                title=item.title or "",
+                series=item.series or "",
+                year=item.year or "",
+                metal_type=item.metal_type or "",
+            )
+            if prof:
+                if prof.get("weight_g") and not item.gross_weight_grams:
+                    _set("gross_weight_grams", Decimal(str(prof["weight_g"])), "AUTH_PROFILE")
+                if prof.get("diameter_mm") and not item.diameter_mm:
+                    _set("diameter_mm", Decimal(str(prof["diameter_mm"])), "AUTH_PROFILE")
+                if prof.get("thickness_mm") and not item.thickness_mm:
+                    _set("thickness_mm", Decimal(str(prof["thickness_mm"])), "AUTH_PROFILE")
+                if prof.get("tolerance_pct") and (item.gross_weight_grams or prof.get("weight_g")):
+                    base_wt = float(item.gross_weight_grams or prof.get("weight_g"))
+                    tol_g = round(base_wt * (float(prof["tolerance_pct"]) / 100.0), 4)
+                    _set("weight_tolerance_g", tol_g, "AUTH_PROFILE")
+                if prof.get("f1_hz"):
+                    _set("ping_frequency_hz_target", prof["f1_hz"], "AUTH_PROFILE")
+                if prof.get("sg"):
+                    _set("specific_gravity_target", prof["sg"], "AUTH_PROFILE")
+                if prof.get("edge_type"):
+                    _set("edge_type", prof["edge_type"], "AUTH_PROFILE")
+        except Exception as exc:
+            logger.debug("Auth profile enrichment skipped for %s: %s", item.id, exc)
+
+        sg_fallback = _infer_sg_target(item)
+        if sg_fallback is not None:
+            _set("specific_gravity_target", sg_fallback, "ALLOY_SG")
+
+        if item.gross_weight_grams and not item.weight_tolerance_g:
+            tol_pct = 0.005 if float(item.gross_weight_grams) >= 100 else 0.015
+            _set("weight_tolerance_g", round(float(item.gross_weight_grams) * tol_pct, 4), "ALLOY_TOL")
+
+        if item.magnetic_response in ("", "UNKNOWN", None) and (item.metal_type or "").upper() in {
+            "SILVER",
+            "GOLD",
+            "PLATINUM",
+            "PALLADIUM",
+            "COPPER",
+        }:
+            _set("magnetic_response", "NON_MAGNETIC", "ALLOY_SPEC", allow_replace_default=True)
+
+        # StaticNumismaticSpec survival & key-date tier
+        if item.static_ref_key:
+            try:
+                from apps.catalog.reference_models import StaticNumismaticSpec
+
+                spec = StaticNumismaticSpec.objects.filter(ref_key=item.static_ref_key).first()
+                if spec:
+                    if spec.mintage and not item.mintage:
+                        _set("mintage", spec.mintage, "STATIC")
+                    if getattr(spec, "survival_estimate_total", None):
+                        _set("survival_estimate_total", spec.survival_estimate_total, "STATIC")
+                    if getattr(spec, "survival_estimate_ms65", None):
+                        _set("survival_estimate_ms65", spec.survival_estimate_ms65, "STATIC")
+                    if spec.is_key_date and not item.is_key_date:
+                        _set("is_key_date", True, "STATIC")
+                    if spec.is_key_date:
+                        _set("key_date_tier", "KEY", "STATIC", allow_replace_default=True)
+                    if spec.diameter_mm and not item.diameter_mm:
+                        _set("diameter_mm", spec.diameter_mm, "STATIC")
+                    if spec.thickness_mm and not item.thickness_mm:
+                        _set("thickness_mm", spec.thickness_mm, "STATIC")
+                    if spec.edge_type and not item.edge_type:
+                        _set("edge_type", spec.edge_type, "STATIC")
+            except Exception as exc:
+                logger.debug("Static spec enrichment skipped for %s: %s", item.id, exc)
+
+        # Key-date tier heuristic from mintage / is_key_date
+        if item.is_key_date and item.key_date_tier in ("", "COMMON", None):
+            _set("key_date_tier", "KEY", "CORPUS", allow_replace_default=True)
+
+        # Transition variant detection
+        try:
+            from apps.catalog.reference_data.constants import detect_transition_year_metal
+
+            tr = detect_transition_year_metal(
+                series=item.series or item.title or "",
+                year=item.year or "",
+                weight_g=float(item.gross_weight_grams) if item.gross_weight_grams else None,
+            )
+            if isinstance(tr, dict) and tr.get("variant"):
+                _set("transition_variant", str(tr["variant"]), "TRANSITION")
+        except Exception as exc:
+            logger.debug("Transition enrichment skipped for %s: %s", item.id, exc)
+
+        # Grading modifiers & slab generation
+        try:
+            from apps.catalog.reference_data.grading import extract_grade_modifiers
+
+            mods = extract_grade_modifiers(
+                item.grade or "",
+                f"{item.variety or ''} {item.notes or ''}",
+                category=item.category,
+            )
+            if mods.get("numeric_grade") is not None:
+                _set("numeric_grade", mods["numeric_grade"], "GRADE_PARSE")
+            if mods.get("strike_designation") and mods["strike_designation"] != "NONE":
+                _set("strike_designation", mods["strike_designation"], "GRADE_PARSE", allow_replace_default=True)
+            if mods.get("color_designation") and mods["color_designation"] != "NONE":
+                _set("color_designation", mods["color_designation"], "GRADE_PARSE", allow_replace_default=True)
+            if mods.get("is_details_grade") and not item.is_details_grade:
+                item.is_details_grade = True
+                provenance["is_details_grade"] = "GRADE_PARSE"
+                updated.append("is_details_grade")
+            if mods.get("details_reason") and mods["details_reason"] != "NONE":
+                _set("details_reason", mods["details_reason"], "GRADE_PARSE", allow_replace_default=True)
+            if mods.get("cac_sticker") and mods["cac_sticker"] != "NONE":
+                _set("cac_sticker", mods["cac_sticker"], "GRADE_PARSE", allow_replace_default=True)
+            if mods.get("slab_generation"):
+                _set("slab_generation", mods["slab_generation"], "GRADE_PARSE")
+        except Exception as exc:
+            logger.debug("Grade modifier enrichment skipped for %s: %s", item.id, exc)
+
+        if item.category == CollectionItem.Category.SLAB and not item.slab_generation:
+            svc = (item.grading_service or "").upper()
+            cert = (item.cert_number or "").strip()
+            if svc == "PCGS" and cert:
+                _set("slab_generation", "PCGS_GOLD_SHIELD_NFC" if len(cert) >= 8 else "PCGS_LEGACY", "SLAB_RULE")
+            elif svc == "NGC" and cert:
+                _set("slab_generation", "NGC_GEN6_HOLOGRAM" if "-" in cert or len(cert) >= 8 else "NGC_LEGACY", "SLAB_RULE")
+            elif svc == "CACG":
+                _set("slab_generation", "CACG_MODERN", "SLAB_RULE")
+            elif svc == "ICG":
+                _set("slab_generation", "ICG_MODERN", "SLAB_RULE")
+            elif svc == "ANACS":
+                _set("slab_generation", "ANACS_YELLOW_MODERN", "SLAB_RULE")
+
+    # 3. Bullion Bars & Rounds: LBMA refiner normalization, assay card flag, SG target
+    if item.category in (CollectionItem.Category.BAR, CollectionItem.Category.ROUND):
+        try:
+            from apps.catalog.reference_data.refiners import lookup_refiner_stamp
+
+            ref = lookup_refiner_stamp(f"{item.title or ''} {item.mint_or_refiner or ''} {item.series or ''}")
+            if ref:
+                _set("refiner_id", ref.get("refiner_id") or "", "REFINER_REG")
+                _set("refiner_accreditation", ref.get("refiner_accreditation") or "", "REFINER_REG", allow_replace_default=True)
+                _set("bar_dimensions_mm", ref.get("bar_dimensions_mm") or "", "REFINER_REG")
+                if not (item.mint_or_refiner or "").strip() and ref.get("canonical_name"):
+                    _set("mint_or_refiner", ref["canonical_name"], "REFINER_REG")
+        except Exception as exc:
+            logger.debug("Refiner enrichment skipped for %s: %s", item.id, exc)
+        sg_b = _infer_sg_target(item)
+        if sg_b is not None:
+            _set("specific_gravity_target", sg_b, "ALLOY_SG")
+        if item.gross_weight_grams and not item.weight_tolerance_g:
+            tol_pct = 0.005 if float(item.gross_weight_grams) >= 100 else 0.015
+            _set("weight_tolerance_g", round(float(item.gross_weight_grams) * tol_pct, 4), "ALLOY_TOL")
+        blob_l = f"{item.title or ''} {item.notes or ''}".lower()
+        if ("assay" in blob_l or "sealed" in blob_l) and not item.is_sealed_assay:
+            _set("is_sealed_assay", True, "CORPUS")
+
+    # 4. Paper Currency & Goldbacks
+    if item.category == CollectionItem.Category.PAPER or "goldback" in (item.title or "").lower():
+        try:
+            from apps.catalog.goldback import is_goldback_text, parse_goldback_denomination
+
+            if is_goldback_text(item.title, item.series, item.taxonomy_path):
+                parsed_gb = parse_goldback_denomination(item.title, item.series)
+                if isinstance(parsed_gb, dict) and parsed_gb.get("state"):
+                    _set("goldback_state", str(parsed_gb["state"]).upper()[:40], "GOLDBACK")
+                else:
+                    for st in (
+                        "UTAH", "NEVADA", "NEW HAMPSHIRE", "WYOMING", "SOUTH DAKOTA",
+                        "FLORIDA", "OKLAHOMA", "ARIZONA", "TEXAS", "COLORADO", "IDAHO", "MONTANA",
+                    ):
+                        if st.lower() in f"{item.title or ''} {item.series or ''}".lower():
+                            _set("goldback_state", st, "GOLDBACK")
+                            break
+        except Exception as exc:
+            logger.debug("Goldback enrichment skipped for %s: %s", item.id, exc)
+        if item.serial_number:
+            try:
+                from apps.catalog.reference_data.banknote_guru import analyze_us_serial, lookup_star_note_run
+
+                analysis = analyze_us_serial(item.serial_number)
+                if isinstance(analysis, dict):
+                    if analysis.get("is_star_note") or "*" in (item.serial_number or "") or "star" in (item.title or "").lower():
+                        _set("is_star_note", True, "BEP")
+                        star = lookup_star_note_run(item.year or item.series_year or "", item.denomination or "", item.serial_number)
+                        if isinstance(star, dict) and star.get("rarity_tier"):
+                            _set("star_note_rarity_tier", star["rarity_tier"], "BEP", allow_replace_default=True)
+                    m_frb = re.match(r"^[A-Z]?([A-L])\d{8}", (item.serial_number or "").strip().upper())
+                    if m_frb:
+                        _set("frb_district", m_frb.group(1), "BEP")
+            except Exception as exc:
+                logger.debug("Banknote serial enrichment skipped for %s: %s", item.id, exc)
+        if item.year and not item.series_year:
+            _set("series_year", item.year, "CORPUS")
+        if "silver certificate" in (item.title or "").lower():
+            _set("seal_color", "BLUE", "BEP")
+        elif "federal reserve note" in (item.title or "").lower():
+            _set("seal_color", "GREEN", "BEP")
+        elif "united states note" in (item.title or "").lower() or "red seal" in (item.title or "").lower():
+            _set("seal_color", "RED", "BEP")
+
+    # 5. Trading Cards: bidirectional sync between attributes JSON and indexed columns
+    if item.category == CollectionItem.Category.CARD:
+        for attr_key, col_name in (
+            ("card_game", "card_game"),
+            ("set_name", "set_name"),
+            ("set_code", "set_code"),
+            ("card_number", "card_number"),
+            ("rarity", "card_rarity"),
+            ("card_rarity", "card_rarity"),
+            ("card_finish", "card_finish"),
+            ("card_edition", "card_edition"),
+            ("language", "card_language"),
+            ("card_language", "card_language"),
+            ("raw_condition", "raw_condition"),
+        ):
+            attr_val = attrs.get(attr_key)
+            col_val = getattr(item, col_name, "")
+            if attr_val and not col_val:
+                _set(col_name, attr_val, "ATTR_SYNC")
+            elif col_val and not attr_val:
+                attrs[attr_key] = col_val
+        t_blob = f"{item.title or ''} {item.series or ''}"
+        t_low = t_blob.lower()
+        if not item.card_game:
+            if any(k in t_low for k in ("pokemon", "pokémon", "charizard", "pikachu")):
+                _set("card_game", "POKEMON", "CORPUS")
+            elif any(k in t_low for k in ("magic:", "mtg", "planeswalker")):
+                _set("card_game", "MTG", "CORPUS")
+            elif any(k in t_low for k in ("yu-gi-oh", "yugioh")):
+                _set("card_game", "YUGIOH", "CORPUS")
+            elif any(k in t_low for k in ("nfl", "football", "quarterback", "eagles", "topps football", "panini football")):
+                _set("card_game", "FOOTBALL", "CORPUS")
+            elif any(k in t_low for k in ("mlb", "baseball", "ohtani", "panini prizm baseball")):
+                _set("card_game", "BASEBALL", "CORPUS")
+            elif any(k in t_low for k in ("nba", "basketball")):
+                _set("card_game", "BASKETBALL", "CORPUS")
+        if not item.card_number:
+            m_num = re.search(r"#([A-Za-z0-9-]+)", item.title or "")
+            if m_num:
+                _set("card_number", m_num.group(1), "CORPUS")
+        if not item.set_name and item.year:
+            for brand in ("Topps Chrome", "Topps", "Panini Prizm", "Panini", "Bowman", "Donruss", "Upper Deck"):
+                if brand.lower() in t_low:
+                    _set("set_name", f"{item.year} {brand}", "CORPUS")
+                    break
+
+    item.specs_provenance = provenance
+    item.attributes = attrs
+    if save and updated:
+        item.save()
+    return {"updated_fields": sorted(set(updated)), "provenance": provenance}
