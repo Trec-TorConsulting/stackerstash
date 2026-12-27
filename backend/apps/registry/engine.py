@@ -435,6 +435,7 @@ def _rows(album: UserAlbumSet, *, with_thumbs: bool = True) -> list[dict[str, An
             "label": slot["label"],
             "weight": slot["weight"],
             "is_key_date": slot["is_key_date"],
+            "slot_tier": slot.get("slot_tier") or ("KEY_DATE" if slot["is_key_date"] else "COMMON"),
             "status": "OWNED" if item else "MISSING",
             "manual_override": bool(assignment and assignment.manual_override),
             "item": None,

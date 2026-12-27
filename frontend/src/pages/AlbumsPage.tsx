@@ -446,7 +446,38 @@ function SlotCell({
           {slot.manual_override && <span className="text-amber-300">pinned</span>}
         </div>
       ) : (
-        <div className="mt-1 text-[10px] text-slate-600">Not owned</div>
+        <div className="mt-1 flex flex-wrap items-center gap-1 text-[10px]">
+          <span className="text-slate-600">Not owned</span>
+          {(() => {
+            const tier = (slot.slot_tier || (slot.is_key_date ? "KEY_DATE" : "COMMON")).toUpperCase();
+            if (tier === "KEY_DATE") {
+              return (
+                <span className="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-semibold">
+                  Key Date
+                </span>
+              );
+            }
+            if (tier === "SEMI_KEY") {
+              return (
+                <span className="px-1.5 py-0.5 rounded bg-orange-500/15 text-orange-300 border border-orange-500/30 font-medium">
+                  Semi-Key
+                </span>
+              );
+            }
+            if (tier === "VARIETY") {
+              return (
+                <span className="px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 font-medium">
+                  Variety
+                </span>
+              );
+            }
+            return (
+              <span className="px-1.5 py-0.5 rounded bg-slate-800/80 text-slate-400 border border-slate-700/80">
+                Common
+              </span>
+            );
+          })()}
+        </div>
       )}
     </>
   );

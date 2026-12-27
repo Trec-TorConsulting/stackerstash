@@ -37,6 +37,12 @@ class RegistryTemplate(models.Model):
 class RegistrySlot(models.Model):
     """One checklist position of a `RegistryTemplate` plus its item-matching criteria."""
 
+    class SlotTier(models.TextChoices):
+        KEY_DATE = "KEY_DATE", "Key Date"
+        SEMI_KEY = "SEMI_KEY", "Semi-Key"
+        COMMON = "COMMON", "Common"
+        VARIETY = "VARIETY", "Variety"
+
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     template = models.ForeignKey(RegistryTemplate, on_delete=models.CASCADE, related_name="slots")
     position = models.PositiveIntegerField()
@@ -44,6 +50,9 @@ class RegistrySlot(models.Model):
     match_criteria_json = models.JSONField(default=dict, blank=True)
     weight = models.DecimalField(max_digits=6, decimal_places=2, default=1)
     is_key_date = models.BooleanField(default=False)
+    slot_tier = models.CharField(
+        max_length=16, choices=SlotTier.choices, default=SlotTier.COMMON
+    )
 
     class Meta:
         ordering = ["template", "position"]
@@ -85,6 +94,7 @@ class UserAlbumSet(models.Model):
                     "match_criteria": dict(s.match_criteria_json or {}),
                     "weight": float(s.weight),
                     "is_key_date": s.is_key_date,
+                    "slot_tier": s.slot_tier,
                     "slot_id": s.id,
                 }
                 for s in self.template.slots.all()

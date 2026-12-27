@@ -109,6 +109,7 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
   const [colorDesignation, setColorDesignation] = useState("");
   const [isDetailsGrade, setIsDetailsGrade] = useState("");
   const [cacSticker, setCacSticker] = useState("");
+  const [keyDateTier, setKeyDateTier] = useState("");
   const [gradedFilter, setGradedFilter] = useState("");
   const [metalType, setMetalType] = useState("");
   const [status, setStatus] = useState("");
@@ -192,6 +193,7 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
         colorDesignation,
         isDetailsGrade,
         cacSticker,
+        keyDateTier,
         gradedFilter,
         metalType,
         status,
@@ -222,6 +224,7 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
         ...(colorDesignation ? { color_designation: colorDesignation } : {}),
         ...(isDetailsGrade ? { is_details_grade: isDetailsGrade } : {}),
         ...(cacSticker ? { cac_sticker: cacSticker } : {}),
+        ...(keyDateTier ? { key_date_tier: keyDateTier } : {}),
         graded: gradedFilter,
         metal_type: metalType,
         status,
@@ -534,6 +537,7 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
     colorDesignation,
     isDetailsGrade,
     cacSticker,
+    keyDateTier,
     gradedFilter,
     metalType,
     status,
@@ -560,6 +564,7 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
     setColorDesignation("");
     setIsDetailsGrade("");
     setCacSticker("");
+    setKeyDateTier("");
     setGradedFilter("");
     setMetalType("");
     setStatus("");
@@ -881,6 +886,8 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
         onIsDetailsGradeChange={setIsDetailsGrade}
         cacSticker={cacSticker}
         onCacStickerChange={setCacSticker}
+        keyDateTier={keyDateTier}
+        onKeyDateTierChange={setKeyDateTier}
         activeFilterCount={activeFilterCount}
         onClearAll={clearAllFilters}
       />

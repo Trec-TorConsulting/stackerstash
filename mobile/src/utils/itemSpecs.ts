@@ -94,8 +94,45 @@ export function buildSpecCards(item: CollectionItem): SpecCard[] {
       item.pmd_type && item.pmd_type !== 'NONE' ? item.pmd_type.replace(/_/g, ' ') : null,
     ],
     ['Error Type', item.error_type],
-    ['Key Date', item.is_key_date ? 'Yes' : null],
+    [
+      'Key Date Tier',
+      item.key_date_tier && item.key_date_tier !== 'COMMON'
+        ? item.key_date_tier.replace(/_/g, ' ')
+        : item.is_key_date
+          ? 'KEY DATE'
+          : null,
+    ],
     ['Mintage', item.mintage, (v) => Number(v).toLocaleString('en-US')],
+    [
+      'Est. Survival (Total)',
+      item.survival_estimate_total,
+      (v) => Number(v).toLocaleString('en-US'),
+    ],
+    [
+      'Est. Survival (MS-65)',
+      item.survival_estimate_ms65,
+      (v) => Number(v).toLocaleString('en-US'),
+    ],
+    [
+      'MS-65 / Mintage Ratio',
+      item.survival_estimate_ms65 && item.mintage
+        ? `${((Number(item.survival_estimate_ms65) / Number(item.mintage)) * 100).toFixed(4)}%`
+        : null,
+    ],
+    [
+      'Cert Population',
+      item.cert_population !== undefined && item.cert_population !== null
+        ? `${Number(item.cert_population).toLocaleString('en-US')}${
+            item.cert_population_higher !== undefined && item.cert_population_higher !== null
+              ? ` (${Number(item.cert_population_higher).toLocaleString('en-US')} higher)`
+              : ''
+          }`
+        : null,
+    ],
+    [
+      'Transition Variant',
+      item.transition_variant ? item.transition_variant.replace(/_/g, ' ') : null,
+    ],
     ['Quantity', item.quantity && Number(item.quantity) > 1 ? item.quantity : null],
   ]);
   if (identity.length) {

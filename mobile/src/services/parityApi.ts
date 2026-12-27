@@ -10,11 +10,19 @@ function enc(seg: string): string {
 
 export const parityApi = {
   // Registry / albums
-  listAlbums: () => apiFetch<unknown[]>('/registry/sets/'),
+  listRegistryTemplates: () => apiFetch<any[]>('/registry/templates'),
+  listAlbums: () => apiFetch<any[]>('/registry/sets/'),
+  getAlbum: (id: string) => apiFetch<any>(`/registry/sets/${enc(id)}`),
   createAlbum: (payload: Record<string, unknown>) =>
-    apiFetch<unknown>('/registry/sets/', { method: 'POST', body: JSON.stringify(payload) }),
+    apiFetch<any>('/registry/sets/', { method: 'POST', body: JSON.stringify(payload) }),
   deleteAlbum: (id: string) =>
     apiFetch<void>(`/registry/sets/${enc(id)}`, { method: 'DELETE' }),
+  autoMatchAlbum: (id: string) =>
+    apiFetch<any>(`/registry/sets/${enc(id)}/auto-match`, { method: 'POST' }),
+  whatIfAlbum: (id: string, payload: Record<string, unknown>) =>
+    apiFetch<any>(`/registry/sets/${enc(id)}/what-if`, { method: 'POST', body: JSON.stringify(payload) }),
+  pushMissingToWantList: (id: string, payload: Record<string, unknown>) =>
+    apiFetch<any>(`/registry/sets/${enc(id)}/push-missing-to-want-list`, { method: 'POST', body: JSON.stringify(payload) }),
 
   // Want list
   listWantItems: () => apiFetch<unknown[]>('/wantlist/'),

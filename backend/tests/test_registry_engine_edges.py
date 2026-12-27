@@ -207,10 +207,10 @@ def test_what_if_slot_picking(user_a):
     out = engine.simulate_what_if(
         dansco, {"title": "1955 Franklin Half Dollar", "year": "1955", "denomination": "Half Dollar", "grade": "MS65"}
     )
-    assert out["slot_label"] == "Franklin Half Dollar"
+    assert out["slot_label"] == "Franklin Half Dollar (1948-1963)"
     # wrong denomination for year range is skipped; falls to the matching slot only
     out = engine.simulate_what_if(dansco, {"title": "1921 Peace Dollar", "year": "1921", "denomination": "Dollar", "grade": "MS64"})
-    assert out["slot_label"] == "Peace Dollar"
+    assert out["slot_label"] == "Peace Dollar (1921-1935)"
 
     cards = UserAlbumSet.objects.create(workspace=ws, user=user, template=_tpl("pokemon-base-set"), name="P")
     out = engine.simulate_what_if(
