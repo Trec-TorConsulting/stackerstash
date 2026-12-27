@@ -199,6 +199,20 @@ class ItemIn(Schema):
     pick_number: str = ""
     friedberg_number: str = ""
     fancy_serial_tags: list[str] = []
+    frb_district: str = ""
+    series_year: str = ""
+    treasurer_signature: str = ""
+    secretary_signature: str = ""
+    seal_color: str = ""
+    is_star_note: bool = False
+    star_note_rarity_tier: str = CollectionItem.StarNoteRarityTier.NONE
+    paper_quality_designation: str = CollectionItem.PaperQualityDesignation.NONE
+    goldback_state: str = ""
+    refiner_id: str = ""
+    refiner_accreditation: str = CollectionItem.RefinerAccreditation.NONE
+    assay_serial: str = ""
+    is_sealed_assay: bool = False
+    bar_dimensions_mm: str = ""
     variety_candidates: list[dict[str, Any]] = []
     composition: str = ""
     gross_weight_grams: Decimal | None = None
@@ -297,6 +311,20 @@ class ItemPatch(Schema):
     pick_number: str | None = None
     friedberg_number: str | None = None
     fancy_serial_tags: list[str] | None = None
+    frb_district: str | None = None
+    series_year: str | None = None
+    treasurer_signature: str | None = None
+    secretary_signature: str | None = None
+    seal_color: str | None = None
+    is_star_note: bool | None = None
+    star_note_rarity_tier: str | None = None
+    paper_quality_designation: str | None = None
+    goldback_state: str | None = None
+    refiner_id: str | None = None
+    refiner_accreditation: str | None = None
+    assay_serial: str | None = None
+    is_sealed_assay: bool | None = None
+    bar_dimensions_mm: str | None = None
     variety_candidates: list[dict[str, Any]] | None = None
     composition: str | None = None
     gross_weight_grams: Decimal | None = None
@@ -418,6 +446,20 @@ class ItemOut(Schema):
     pick_number: str = ""
     friedberg_number: str = ""
     fancy_serial_tags: list[str] = []
+    frb_district: str = ""
+    series_year: str = ""
+    treasurer_signature: str = ""
+    secretary_signature: str = ""
+    seal_color: str = ""
+    is_star_note: bool = False
+    star_note_rarity_tier: str = CollectionItem.StarNoteRarityTier.NONE
+    paper_quality_designation: str = CollectionItem.PaperQualityDesignation.NONE
+    goldback_state: str = ""
+    refiner_id: str = ""
+    refiner_accreditation: str = CollectionItem.RefinerAccreditation.NONE
+    assay_serial: str = ""
+    is_sealed_assay: bool = False
+    bar_dimensions_mm: str = ""
     variety_candidates: list[dict[str, Any]] = []
     composition: str
     gross_weight_grams: Decimal | None
@@ -598,13 +640,25 @@ def _apply_card_fields(
     values: dict[str, Any],
     provenance: dict[str, str] | None = None,
 ) -> None:
-    """Sync structured card fields into item.attributes (and item.series for set_name)."""
+    """Sync structured card fields into dedicated indexed columns AND item.attributes."""
     attrs = dict(item.attributes or {})
+    col_map = {
+        "card_game": "card_game",
+        "set_name": "set_name",
+        "set_code": "set_code",
+        "card_number": "card_number",
+        "rarity": "card_rarity",
+        "card_finish": "card_finish",
+        "card_edition": "card_edition",
+        "language": "card_language",
+        "raw_condition": "raw_condition",
+    }
     for field in CARD_ATTRIBUTE_FIELDS:
         if field not in values:
             continue
         raw_val = values[field]
         cleaned = str(raw_val or "").strip()
+        setattr(item, col_map[field], cleaned)
         if cleaned:
             attrs[field] = cleaned
             if provenance is not None:
@@ -617,6 +671,7 @@ def _apply_card_fields(
         item.series = str(attrs["set_name"])
     elif item.series and not attrs.get("set_name") and item.is_card_item:
         attrs["set_name"] = item.series
+        item.set_name = item.series
     item.attributes = attrs
 
 
@@ -754,6 +809,20 @@ def _item_to_out(
         pick_number=item.pick_number,
         friedberg_number=item.friedberg_number,
         fancy_serial_tags=list(item.fancy_serial_tags or []),
+        frb_district=item.frb_district,
+        series_year=item.series_year,
+        treasurer_signature=item.treasurer_signature,
+        secretary_signature=item.secretary_signature,
+        seal_color=item.seal_color,
+        is_star_note=bool(item.is_star_note),
+        star_note_rarity_tier=item.star_note_rarity_tier,
+        paper_quality_designation=item.paper_quality_designation,
+        goldback_state=item.goldback_state,
+        refiner_id=item.refiner_id,
+        refiner_accreditation=item.refiner_accreditation,
+        assay_serial=item.assay_serial,
+        is_sealed_assay=bool(item.is_sealed_assay),
+        bar_dimensions_mm=item.bar_dimensions_mm,
         variety_candidates=list(attrs.get("variety_candidates") or []),
         composition=item.composition,
         gross_weight_grams=item.gross_weight_grams,
@@ -786,15 +855,15 @@ def _item_to_out(
         taxonomy_node_id=item.taxonomy_node_id,
         is_graded=item.is_graded,
         is_card_item=is_card,
-        card_game=str(attrs.get("card_game") or ""),
-        set_name=set_name,
-        set_code=str(attrs.get("set_code") or ""),
-        card_number=str(attrs.get("card_number") or ""),
-        rarity=str(attrs.get("rarity") or ""),
-        card_finish=str(attrs.get("card_finish") or ""),
-        card_edition=str(attrs.get("card_edition") or ""),
-        language=str(attrs.get("language") or ""),
-        raw_condition=str(attrs.get("raw_condition") or ""),
+        card_game=item.card_game or str(attrs.get("card_game") or ""),
+        set_name=item.set_name or set_name,
+        set_code=item.set_code or str(attrs.get("set_code") or ""),
+        card_number=item.card_number or str(attrs.get("card_number") or ""),
+        rarity=item.card_rarity or str(attrs.get("rarity") or ""),
+        card_finish=item.card_finish or str(attrs.get("card_finish") or ""),
+        card_edition=item.card_edition or str(attrs.get("card_edition") or ""),
+        language=item.card_language or str(attrs.get("language") or ""),
+        raw_condition=item.raw_condition or str(attrs.get("raw_condition") or ""),
         appraisal_job_id=appraisal_job_id,
         ownership_type=item.ownership_type,
         hold_until=item.hold_until,
@@ -1093,6 +1162,18 @@ def list_items(
     key_date_tier: str | None = None,
     is_key_date: bool | None = None,
     transition_variant: str | None = None,
+    card_game: str | None = None,
+    set_code: str | None = None,
+    card_number: str | None = None,
+    card_rarity: str | None = None,
+    frb_district: str | None = None,
+    is_star_note: bool | None = None,
+    star_note_rarity_tier: str | None = None,
+    paper_quality_designation: str | None = None,
+    goldback_state: str | None = None,
+    refiner_id: str | None = None,
+    refiner_accreditation: str | None = None,
+    is_sealed_assay: bool | None = None,
     tag: str | None = None,
     is_estimate: bool | None = None,
     q: str | None = None,
@@ -1185,6 +1266,30 @@ def list_items(
         qs = qs.filter(is_key_date=is_key_date)
     if transition_variant:
         qs = qs.filter(transition_variant=transition_variant.strip().upper())
+    if card_game:
+        qs = qs.filter(card_game__iexact=card_game.strip())
+    if set_code:
+        qs = qs.filter(set_code__iexact=set_code.strip())
+    if card_number:
+        qs = qs.filter(card_number__iexact=card_number.strip())
+    if card_rarity:
+        qs = qs.filter(card_rarity__iexact=card_rarity.strip())
+    if frb_district:
+        qs = qs.filter(frb_district__iexact=frb_district.strip())
+    if is_star_note is not None:
+        qs = qs.filter(is_star_note=is_star_note)
+    if star_note_rarity_tier:
+        qs = qs.filter(star_note_rarity_tier=star_note_rarity_tier.strip().upper())
+    if paper_quality_designation:
+        qs = qs.filter(paper_quality_designation=paper_quality_designation.strip().upper())
+    if goldback_state:
+        qs = qs.filter(goldback_state__iexact=goldback_state.strip())
+    if refiner_id:
+        qs = qs.filter(refiner_id__iexact=refiner_id.strip())
+    if refiner_accreditation:
+        qs = qs.filter(refiner_accreditation=refiner_accreditation.strip().upper())
+    if is_sealed_assay is not None:
+        qs = qs.filter(is_sealed_assay=is_sealed_assay)
     if has_attribution is not None:
         attr_q = (
             ~Q(fs_number="")
@@ -1443,6 +1548,20 @@ _EDITABLE_ITEM_FIELDS = {
     "pick_number",
     "friedberg_number",
     "fancy_serial_tags",
+    "frb_district",
+    "series_year",
+    "treasurer_signature",
+    "secretary_signature",
+    "seal_color",
+    "is_star_note",
+    "star_note_rarity_tier",
+    "paper_quality_designation",
+    "goldback_state",
+    "refiner_id",
+    "refiner_accreditation",
+    "assay_serial",
+    "is_sealed_assay",
+    "bar_dimensions_mm",
     "composition",
     "gross_weight_grams",
     "diameter_mm",
@@ -1550,6 +1669,9 @@ def _validate_item_choices_and_bounds(data: dict[str, Any]) -> None:
         "cac_sticker": set(CollectionItem.CacSticker.values),
         "eye_appeal_tier": set(CollectionItem.EyeAppealTier.values),
         "key_date_tier": set(CollectionItem.KeyDateTier.values),
+        "star_note_rarity_tier": set(CollectionItem.StarNoteRarityTier.values),
+        "paper_quality_designation": set(CollectionItem.PaperQualityDesignation.values),
+        "refiner_accreditation": set(CollectionItem.RefinerAccreditation.values),
     }
     for field, allowed in strict_enum_map.items():
         if field in data and data[field] is not None:
@@ -1712,6 +1834,20 @@ def create_item(request, payload: ItemIn):
     item.pick_number = payload.pick_number
     item.friedberg_number = payload.friedberg_number
     item.fancy_serial_tags = list(payload.fancy_serial_tags or [])
+    item.frb_district = (payload.frb_district or "").strip().upper()
+    item.series_year = (payload.series_year or "").strip().upper()
+    item.treasurer_signature = (payload.treasurer_signature or "").strip()
+    item.secretary_signature = (payload.secretary_signature or "").strip()
+    item.seal_color = (payload.seal_color or "").strip().upper()
+    item.is_star_note = bool(payload.is_star_note)
+    item.star_note_rarity_tier = data.get("star_note_rarity_tier") or CollectionItem.StarNoteRarityTier.NONE
+    item.paper_quality_designation = data.get("paper_quality_designation") or CollectionItem.PaperQualityDesignation.NONE
+    item.goldback_state = (payload.goldback_state or "").strip()
+    item.refiner_id = (payload.refiner_id or "").strip().lower()
+    item.refiner_accreditation = data.get("refiner_accreditation") or CollectionItem.RefinerAccreditation.NONE
+    item.assay_serial = (payload.assay_serial or "").strip()
+    item.is_sealed_assay = bool(payload.is_sealed_assay)
+    item.bar_dimensions_mm = (payload.bar_dimensions_mm or "").strip()
     item.composition = payload.composition
     item.gross_weight_grams = payload.gross_weight_grams
     item.diameter_mm = payload.diameter_mm
@@ -2041,6 +2177,20 @@ SPEC_FIELDS = {
     "pick_number",
     "friedberg_number",
     "fancy_serial_tags",
+    "frb_district",
+    "series_year",
+    "treasurer_signature",
+    "secretary_signature",
+    "seal_color",
+    "is_star_note",
+    "star_note_rarity_tier",
+    "paper_quality_designation",
+    "goldback_state",
+    "refiner_id",
+    "refiner_accreditation",
+    "assay_serial",
+    "is_sealed_assay",
+    "bar_dimensions_mm",
     "composition",
     "gross_weight_grams",
     "diameter_mm",

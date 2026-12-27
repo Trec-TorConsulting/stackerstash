@@ -192,3 +192,9 @@ The native **iOS & Android** app (`mobile/`, React Native) is a full collection 
 - Choose **Beginner (Guided Discovery)**, **Advanced (Attribution)**, or **Dealer View (Speed & Attribution)** from **Settings** or directly in the scan flow (Web & Mobile).
 - **Beginner Mode** surfaces plain-English silver/gold melt callouts, low-mintage key-date warnings, transition-year scale/magnet prompts (`1982` cent, `1943` steel cent, `1942–1945` war nickel, `1965–1970` 40% Kennedy, `1979-P` SBA), and the **Top-10 PMD False-Alarm Checklist**.
 - Mode switching is non-destructive (all saved indexed fields remain intact and visible) and free on every plan — **Dealer View** is a UI layout preference only and does not affect `Dealer Pro` Buy Desk/POS/CRM billing.
+
+## Multi-Asset Reference & Opt-In TCG Packs (`0.20.35`)
+
+- **Banknotes & Goldbacks:** Federal Reserve Bank districts (`A1`–`L12`) decode automatically, Star Notes check BEP print-run rarity tiers (`COMMON`, `SEMI_SCARCE`, `SCARCE`, `RARE`), US FRN signature pairings validate against Series years, and all 12 active Goldback states share exact fractional gold math (`1/4 = 0.00025`, `1/2 = 0.0005`, `1 = 0.001`, ..., `100 = 0.1` ozt).
+- **Bullion Bars & Assay:** LBMA Good Delivery, sovereign mint, and boutique refiners (`PAMP Suisse`, `Valcambi`, `Perth Mint`, `Argor-Heraeus`, `Metalor`, `Engelhard`, `Johnson Matthey`, `Geiger`, `Sunshine Minting`) normalize accreditation, purities, and standard bar/assay dimensions.
+- **Trading Cards:** All 9 card attributes are indexed directly on each item for fast SQL filtering/sorting, and optional facts-only **Pokémon**, **MTG**, and **Yu-Gi-Oh!** packs can be downloaded or removed locally without bloating the core app bundle.

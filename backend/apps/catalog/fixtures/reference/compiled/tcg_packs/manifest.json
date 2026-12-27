@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "packs": {
+    "pokemon": {
+      "id": "pokemon",
+      "name": "Pok\u00e9mon TCG Index",
+      "file": "pokemon.json",
+      "sha256": "aba078690946dfa7c195c12bdb44ed01f246a41011e896a2f48e1308fb339a17",
+      "size_bytes": 540,
+      "card_count": 8,
+      "source": "PokemonTCG/pokemon-tcg-data (facts-only)",
+      "license": "Open factual catalog identifiers (no artwork/prices)",
+      "schema": [
+        "set_code",
+        "card_number",
+        "card_name",
+        "rarity"
+      ]
+    },
+    "mtg": {
+      "id": "mtg",
+      "name": "Magic: The Gathering Index",
+      "file": "mtg.json",
+      "sha256": "9fdc34c72b8fd70e009ad5386e11eb2804d6ab1ada46e00efa2a6cb66a9ae17c",
+      "size_bytes": 441,
+      "card_count": 7,
+      "source": "MTGJSON / Scryfall Bulk (facts-only)",
+      "license": "Open factual catalog identifiers (no artwork/prices)",
+      "schema": [
+        "set_code",
+        "card_number",
+        "card_name",
+        "rarity"
+      ]
+    },
+    "yugioh": {
+      "id": "yugioh",
+      "name": "Yu-Gi-Oh! TCG Index",
+      "file": "yugioh.json",
+      "sha256": "f30634466c49c7e69b2e9f57d3de8358e15adb82f636889f6ca54746dd86d93c",
+      "size_bytes": 454,
+      "card_count": 5,
+      "source": "YGOPRODeck Open Bulk (facts-only)",
+      "license": "Open factual catalog identifiers (no artwork/prices)",
+      "schema": [
+        "set_code",
+        "card_number",
+        "card_name",
+        "rarity"
+      ]
+    }
+  }
+}
