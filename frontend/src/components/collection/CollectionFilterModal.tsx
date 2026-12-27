@@ -1,6 +1,10 @@
 import { RotateCcw, SlidersHorizontal, X } from "lucide-react";
 import { Modal } from "../Modal";
 import {
+  ATTRIBUTION_STATUS_LABELS,
+  ERROR_CLASSIFICATION_LABELS,
+} from "../../lib/attribution";
+import {
   CATEGORY_LABELS,
   METAL_LABELS,
   SORT_CATEGORY_LABELS,
@@ -30,6 +34,22 @@ interface CollectionFilterModalProps {
   onStatusChange: (value: string) => void;
   taxonomyPath: string;
   onTaxonomyPathChange: (value: string) => void;
+  fsNumber?: string;
+  onFsNumberChange?: (value: string) => void;
+  vamNumber?: string;
+  onVamNumberChange?: (value: string) => void;
+  overtonNumber?: string;
+  onOvertonNumberChange?: (value: string) => void;
+  sheldonNumber?: string;
+  onSheldonNumberChange?: (value: string) => void;
+  conecaNumber?: string;
+  onConecaNumberChange?: (value: string) => void;
+  errorClassification?: string;
+  onErrorClassificationChange?: (value: string) => void;
+  attributionStatus?: string;
+  onAttributionStatusChange?: (value: string) => void;
+  hasAttribution?: string;
+  onHasAttributionChange?: (value: string) => void;
   activeFilterCount: number;
   onClearAll: () => void;
 }
@@ -60,6 +80,22 @@ export function CollectionFilterModal({
   onStatusChange,
   taxonomyPath,
   onTaxonomyPathChange,
+  fsNumber = "",
+  onFsNumberChange,
+  vamNumber = "",
+  onVamNumberChange,
+  overtonNumber = "",
+  onOvertonNumberChange,
+  sheldonNumber = "",
+  onSheldonNumberChange,
+  conecaNumber = "",
+  onConecaNumberChange,
+  errorClassification = "",
+  onErrorClassificationChange,
+  attributionStatus = "",
+  onAttributionStatusChange,
+  hasAttribution = "",
+  onHasAttributionChange,
   activeFilterCount,
   onClearAll,
 }: CollectionFilterModalProps) {
@@ -111,6 +147,11 @@ export function CollectionFilterModal({
               <option value="-melt_value_total">Highest Melt</option>
               <option value="-gain_loss">Best Gain/Loss</option>
               <option value="title">Title A–Z</option>
+              <option value="fs_number">FS #</option>
+              <option value="vam_number">VAM #</option>
+              <option value="overton_number">Overton #</option>
+              <option value="sheldon_number">Sheldon #</option>
+              <option value="attribution_status">Attribution Status</option>
             </select>
           </div>
 
@@ -271,6 +312,130 @@ export function CollectionFilterModal({
               className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-100"
             />
           </div>
+
+          {onFsNumberChange && (
+            <>
+              <div>
+                <label htmlFor="collection-fs-filter" className="block text-xs text-slate-400 mb-1">
+                  FS #
+                </label>
+                <input
+                  id="collection-fs-filter"
+                  aria-label="Filter by FS number"
+                  value={fsNumber}
+                  onChange={(e) => onFsNumberChange(e.target.value)}
+                  placeholder="e.g. FS-101"
+                  className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm font-mono text-slate-100"
+                />
+              </div>
+              <div>
+                <label htmlFor="collection-vam-filter" className="block text-xs text-slate-400 mb-1">
+                  VAM #
+                </label>
+                <input
+                  id="collection-vam-filter"
+                  aria-label="Filter by VAM number"
+                  value={vamNumber}
+                  onChange={(e) => onVamNumberChange?.(e.target.value)}
+                  placeholder="e.g. VAM-14"
+                  className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm font-mono text-slate-100"
+                />
+              </div>
+              <div>
+                <label htmlFor="collection-overton-filter" className="block text-xs text-slate-400 mb-1">
+                  Overton #
+                </label>
+                <input
+                  id="collection-overton-filter"
+                  aria-label="Filter by Overton number"
+                  value={overtonNumber}
+                  onChange={(e) => onOvertonNumberChange?.(e.target.value)}
+                  placeholder="e.g. O-101"
+                  className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm font-mono text-slate-100"
+                />
+              </div>
+              <div>
+                <label htmlFor="collection-sheldon-filter" className="block text-xs text-slate-400 mb-1">
+                  Sheldon #
+                </label>
+                <input
+                  id="collection-sheldon-filter"
+                  aria-label="Filter by Sheldon number"
+                  value={sheldonNumber}
+                  onChange={(e) => onSheldonNumberChange?.(e.target.value)}
+                  placeholder="e.g. S-1"
+                  className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm font-mono text-slate-100"
+                />
+              </div>
+              <div>
+                <label htmlFor="collection-coneca-filter" className="block text-xs text-slate-400 mb-1">
+                  CONECA #
+                </label>
+                <input
+                  id="collection-coneca-filter"
+                  aria-label="Filter by CONECA number"
+                  value={conecaNumber}
+                  onChange={(e) => onConecaNumberChange?.(e.target.value)}
+                  placeholder="e.g. DDO-001"
+                  className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm font-mono text-slate-100"
+                />
+              </div>
+              <div>
+                <label htmlFor="collection-error-class-filter" className="block text-xs text-slate-400 mb-1">
+                  Error Classification
+                </label>
+                <select
+                  id="collection-error-class-filter"
+                  aria-label="Filter by error classification"
+                  value={errorClassification}
+                  onChange={(e) => onErrorClassificationChange?.(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-100"
+                >
+                  <option value="">All Classifications</option>
+                  {Object.entries(ERROR_CLASSIFICATION_LABELS).map(([k, v]) => (
+                    <option key={k} value={k}>
+                      {v}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label htmlFor="collection-attr-status-filter" className="block text-xs text-slate-400 mb-1">
+                  Attribution Status
+                </label>
+                <select
+                  id="collection-attr-status-filter"
+                  aria-label="Filter by attribution status"
+                  value={attributionStatus}
+                  onChange={(e) => onAttributionStatusChange?.(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-100"
+                >
+                  <option value="">All Statuses</option>
+                  {Object.entries(ATTRIBUTION_STATUS_LABELS).map(([k, v]) => (
+                    <option key={k} value={k}>
+                      {v}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label htmlFor="collection-has-attr-filter" className="block text-xs text-slate-400 mb-1">
+                  Attributed Items
+                </label>
+                <select
+                  id="collection-has-attr-filter"
+                  aria-label="Filter by attributed items"
+                  value={hasAttribution}
+                  onChange={(e) => onHasAttributionChange?.(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-100"
+                >
+                  <option value="">All Items</option>
+                  <option value="true">Attributed Only</option>
+                  <option value="false">Unattributed Only</option>
+                </select>
+              </div>
+            </>
+          )}
         </div>
       </div>
 

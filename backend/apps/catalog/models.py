@@ -251,6 +251,33 @@ class CollectionItem(models.Model):
         FLAGGED = "FLAGGED", "Flagged / Needs Review"
         OVERRIDDEN = "OVERRIDDEN", "User Overridden"
 
+    class AttributionStatus(models.TextChoices):
+        UNCHECKED = "UNCHECKED", "Unchecked"
+        CONFIRMED = "CONFIRMED", "Confirmed Variety/Error"
+        PMD_RULED_OUT = "PMD_RULED_OUT", "Ruled Out (PMD)"
+        NEEDS_REVIEW = "NEEDS_REVIEW", "Needs Review"
+
+    class ErrorClassification(models.TextChoices):
+        NONE = "NONE", "None"
+        DIE_VARIETY = "DIE_VARIETY", "Die Variety"
+        PLANCHET_ERROR = "PLANCHET_ERROR", "Planchet Error"
+        STRIKING_ERROR = "STRIKING_ERROR", "Striking Error"
+        DIE_ERROR = "DIE_ERROR", "Die Error"
+        PMD = "PMD", "Post-Mint Damage"
+
+    class PmdType(models.TextChoices):
+        NONE = "NONE", "None"
+        MACHINE_DOUBLING = "MACHINE_DOUBLING", "Machine / Strike Doubling"
+        DRYER_COIN = "DRYER_COIN", "Dryer Coin"
+        VISE_JOB = "VISE_JOB", "Vise Job / Squeeze"
+        PLATING_BLISTER = "PLATING_BLISTER", "Zinc Plating Blister"
+        DIE_DETERIORATION = "DIE_DETERIORATION", "Die Deterioration Doubling"
+        ACID_CORROSION = "ACID_CORROSION", "Acid / Environmental Corrosion"
+        SPOONED_EDGE = "SPOONED_EDGE", "Spooned / Hammered Edge"
+        POST_MINT_PLATED = "POST_MINT_PLATED", "Post-Mint Plated / Altered Metal"
+        ALTERED_DATE_MINTMARK = "ALTERED_DATE_MINTMARK", "Altered Date or Mintmark"
+        OTHER_PMD = "OTHER_PMD", "Other Post-Mint Damage"
+
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     workspace = models.ForeignKey(
         Workspace, on_delete=models.CASCADE, related_name="items"
@@ -367,7 +394,24 @@ class CollectionItem(models.Model):
     fs_number = models.CharField(max_length=32, blank=True, default="")
     breen_number = models.CharField(max_length=32, blank=True, default="")
     overton_number = models.CharField(max_length=32, blank=True, default="")
+    sheldon_number = models.CharField(max_length=32, blank=True, default="")
+    coneca_number = models.CharField(max_length=32, blank=True, default="")
     snow_number = models.CharField(max_length=32, blank=True, default="")
+    attribution_status = models.CharField(
+        max_length=16,
+        choices=AttributionStatus.choices,
+        default=AttributionStatus.UNCHECKED,
+    )
+    error_classification = models.CharField(
+        max_length=24,
+        choices=ErrorClassification.choices,
+        default=ErrorClassification.NONE,
+    )
+    pmd_type = models.CharField(
+        max_length=32,
+        choices=PmdType.choices,
+        default=PmdType.NONE,
+    )
     error_type = models.CharField(max_length=80, blank=True, default="")
     pick_number = models.CharField(max_length=32, blank=True, default="")
     friedberg_number = models.CharField(max_length=32, blank=True, default="")
@@ -435,6 +479,15 @@ class CollectionItem(models.Model):
             models.Index(fields=["workspace", "-market_value_unit"]),
             models.Index(fields=["workspace", "-created_at"], name="cat_item_ws_created_idx"),
             models.Index(fields=["workspace", "static_ref_key"], name="cat_item_ws_static_ref_idx"),
+            models.Index(fields=["workspace", "fs_number"], name="cat_item_ws_fs_num_idx"),
+            models.Index(fields=["workspace", "vam_number"], name="cat_item_ws_vam_num_idx"),
+            models.Index(fields=["workspace", "overton_number"], name="cat_item_ws_overton_idx"),
+            models.Index(fields=["workspace", "sheldon_number"], name="cat_item_ws_sheldon_idx"),
+            models.Index(fields=["workspace", "coneca_number"], name="cat_item_ws_coneca_idx"),
+            models.Index(fields=["workspace", "breen_number"], name="cat_item_ws_breen_idx"),
+            models.Index(fields=["workspace", "snow_number"], name="cat_item_ws_snow_idx"),
+            models.Index(fields=["workspace", "error_classification"], name="cat_item_ws_err_cls_idx"),
+            models.Index(fields=["workspace", "attribution_status"], name="cat_item_ws_attr_stat_idx"),
         ]
         constraints = [
             models.UniqueConstraint(

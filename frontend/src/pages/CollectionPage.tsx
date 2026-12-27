@@ -95,6 +95,14 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
   const [sortCategory, setSortCategory] = useState("");
   const [sortSubcategory, setSortSubcategory] = useState("");
   const [taxonomyPath, setTaxonomyPath] = useState("");
+  const [fsNumber, setFsNumber] = useState("");
+  const [vamNumber, setVamNumber] = useState("");
+  const [overtonNumber, setOvertonNumber] = useState("");
+  const [sheldonNumber, setSheldonNumber] = useState("");
+  const [conecaNumber, setConecaNumber] = useState("");
+  const [errorClassification, setErrorClassification] = useState("");
+  const [attributionStatus, setAttributionStatus] = useState("");
+  const [hasAttribution, setHasAttribution] = useState("");
   const [gradedFilter, setGradedFilter] = useState("");
   const [metalType, setMetalType] = useState("");
   const [status, setStatus] = useState("");
@@ -164,6 +172,14 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
         sortCategory,
         sortSubcategory,
         taxonomyPath,
+        fsNumber,
+        vamNumber,
+        overtonNumber,
+        sheldonNumber,
+        conecaNumber,
+        errorClassification,
+        attributionStatus,
+        hasAttribution,
         gradedFilter,
         metalType,
         status,
@@ -180,6 +196,14 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
         sort_category: sortCategory,
         sort_subcategory: sortSubcategory,
         ...(taxonomyPath ? { taxonomy_path: taxonomyPath } : {}),
+        ...(fsNumber ? { fs_number: fsNumber } : {}),
+        ...(vamNumber ? { vam_number: vamNumber } : {}),
+        ...(overtonNumber ? { overton_number: overtonNumber } : {}),
+        ...(sheldonNumber ? { sheldon_number: sheldonNumber } : {}),
+        ...(conecaNumber ? { coneca_number: conecaNumber } : {}),
+        ...(errorClassification ? { error_classification: errorClassification } : {}),
+        ...(attributionStatus ? { attribution_status: attributionStatus } : {}),
+        ...(hasAttribution ? { has_attribution: hasAttribution } : {}),
         graded: gradedFilter,
         metal_type: metalType,
         status,
@@ -478,6 +502,14 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
     sortCategory,
     sortSubcategory,
     taxonomyPath,
+    fsNumber,
+    vamNumber,
+    overtonNumber,
+    sheldonNumber,
+    conecaNumber,
+    errorClassification,
+    attributionStatus,
+    hasAttribution,
     gradedFilter,
     metalType,
     status,
@@ -490,6 +522,14 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
     setSortCategory("");
     setSortSubcategory("");
     setTaxonomyPath("");
+    setFsNumber("");
+    setVamNumber("");
+    setOvertonNumber("");
+    setSheldonNumber("");
+    setConecaNumber("");
+    setErrorClassification("");
+    setAttributionStatus("");
+    setHasAttribution("");
     setGradedFilter("");
     setMetalType("");
     setStatus("");
@@ -783,6 +823,22 @@ export function CollectionPage({ activeWorkspace }: { activeWorkspace?: UserWork
         onStatusChange={setStatus}
         taxonomyPath={taxonomyPath}
         onTaxonomyPathChange={setTaxonomyPath}
+        fsNumber={fsNumber}
+        onFsNumberChange={setFsNumber}
+        vamNumber={vamNumber}
+        onVamNumberChange={setVamNumber}
+        overtonNumber={overtonNumber}
+        onOvertonNumberChange={setOvertonNumber}
+        sheldonNumber={sheldonNumber}
+        onSheldonNumberChange={setSheldonNumber}
+        conecaNumber={conecaNumber}
+        onConecaNumberChange={setConecaNumber}
+        errorClassification={errorClassification}
+        onErrorClassificationChange={setErrorClassification}
+        attributionStatus={attributionStatus}
+        onAttributionStatusChange={setAttributionStatus}
+        hasAttribution={hasAttribution}
+        onHasAttributionChange={setHasAttribution}
         activeFilterCount={activeFilterCount}
         onClearAll={clearAllFilters}
       />

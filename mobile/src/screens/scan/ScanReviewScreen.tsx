@@ -13,7 +13,10 @@ import {
   Platform,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { api, ApiError, VisionIdentifyCandidate } from '../../services/api';
+import { api, ApiError, SpotCheckItem, VisionIdentifyCandidate } from '../../services/api';
+import { DieMarkerOverlay } from '../../components/DieMarkerOverlay';
+import { PmdTriageWizard } from '../../components/PmdTriageWizard';
+import { routeCatalogCodeToField, type AttributionPatch } from '../../utils/attribution';
 import { useAuth } from '../../context/AuthContext';
 import { useWorkspacePermissions } from '../../hooks/useWorkspacePermissions';
 import { ViewOnlyNotice } from '../../components/ViewOnlyNotice';
@@ -261,6 +264,19 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
   const [aiConfidence, setAiConfidence] = useState<number | undefined>(undefined);
   const [notes, setNotes] = useState('');
   const [taxonomyPath, setTaxonomyPath] = useState('');
+  const [fsNumber, setFsNumber] = useState('');
+  const [vamNumber, setVamNumber] = useState('');
+  const [overtonNumber, setOvertonNumber] = useState('');
+  const [sheldonNumber, setSheldonNumber] = useState('');
+  const [conecaNumber, setConecaNumber] = useState('');
+  const [breenNumber, setBreenNumber] = useState('');
+  const [snowNumber, setSnowNumber] = useState('');
+  const [errorType, setErrorType] = useState('');
+  const [attributionStatus, setAttributionStatus] = useState('UNCHECKED');
+  const [errorClassification, setErrorClassification] = useState('NONE');
+  const [pmdType, setPmdType] = useState('NONE');
+  const [spotChecks, setSpotChecks] = useState<SpotCheckItem[]>([]);
+  const [triageOpen, setTriageOpen] = useState(false);
   const [identifyConflicts, setIdentifyConflicts] = useState<FieldConflict[]>([]);
 
   // Contextual Slab / Graded state
@@ -454,6 +470,15 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
     if (candidate.taxonomy_path) {
       setTaxonomyPath(String(candidate.taxonomy_path));
     }
+    if (candidate.fs_number) setFsNumber(String(candidate.fs_number));
+    if (candidate.vam_number) setVamNumber(String(candidate.vam_number));
+    if (candidate.overton_number) setOvertonNumber(String(candidate.overton_number));
+    if (candidate.sheldon_number) setSheldonNumber(String(candidate.sheldon_number));
+    if (candidate.coneca_number) setConecaNumber(String(candidate.coneca_number));
+    if (candidate.breen_number) setBreenNumber(String(candidate.breen_number));
+    if (candidate.snow_number) setSnowNumber(String(candidate.snow_number));
+    if (candidate.error_type) setErrorType(String(candidate.error_type));
+    if (Array.isArray(candidate.spot_checks)) setSpotChecks(candidate.spot_checks);
 
     // Set estimated valuation if returned by AI
     if (
@@ -595,6 +620,17 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
       market_value_unit: valuation.trim() || undefined,
       notes: notes.trim() || undefined,
       taxonomy_path: taxonomyPath.trim() || undefined,
+      fs_number: fsNumber.trim() || undefined,
+      vam_number: vamNumber.trim() || undefined,
+      overton_number: overtonNumber.trim() || undefined,
+      sheldon_number: sheldonNumber.trim() || undefined,
+      coneca_number: conecaNumber.trim() || undefined,
+      breen_number: breenNumber.trim() || undefined,
+      snow_number: snowNumber.trim() || undefined,
+      error_type: errorType.trim() || undefined,
+      attribution_status: attributionStatus,
+      error_classification: errorClassification,
+      pmd_type: pmdType,
       intake_source: 'CAMERA',
       auto_appraise: false,
     };
@@ -1181,6 +1217,141 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
           placeholderTextColor="#94A3B8"
           multiline
         />
+
+        {/* Attribution & PMD Triage Section */}
+        <View style={{ marginTop: 8, gap: 8 }}>
+          <View style={styles.row}>
+            <View style={{ flex: 1, marginRight: 8 }}>
+              <Text style={styles.label}>FS #</Text>
+              <TextInput
+                style={styles.input}
+                value={fsNumber}
+                onChangeText={setFsNumber}
+                placeholder="FS-101"
+                placeholderTextColor="#94A3B8"
+                autoCapitalize="characters"
+              />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.label}>VAM #</Text>
+              <TextInput
+                style={styles.input}
+                value={vamNumber}
+                onChangeText={setVamNumber}
+                placeholder="VAM-14"
+                placeholderTextColor="#94A3B8"
+                autoCapitalize="characters"
+              />
+            </View>
+          </View>
+          <View style={styles.row}>
+            <View style={{ flex: 1, marginRight: 8 }}>
+              <Text style={styles.label}>Overton #</Text>
+              <TextInput
+                style={styles.input}
+                value={overtonNumber}
+                onChangeText={setOvertonNumber}
+                placeholder="O-101"
+                placeholderTextColor="#94A3B8"
+                autoCapitalize="characters"
+              />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.label}>Sheldon #</Text>
+              <TextInput
+                style={styles.input}
+                value={sheldonNumber}
+                onChangeText={setSheldonNumber}
+                placeholder="S-1"
+                placeholderTextColor="#94A3B8"
+                autoCapitalize="characters"
+              />
+            </View>
+          </View>
+          <Text style={styles.label}>CONECA #</Text>
+          <TextInput
+            style={styles.input}
+            value={conecaNumber}
+            onChangeText={setConecaNumber}
+            placeholder="DDO-001"
+            placeholderTextColor="#94A3B8"
+            autoCapitalize="characters"
+          />
+
+          <TouchableOpacity
+            style={styles.aiButton}
+            onPress={() => setTriageOpen((o) => !o)}
+            accessibilityRole="button"
+          >
+            <Text style={styles.aiButtonText}>
+              {triageOpen ? 'Hide PMD vs Error Triage' : 'PMD vs Error Triage'}
+            </Text>
+          </TouchableOpacity>
+
+          {triageOpen ? (
+            <PmdTriageWizard
+              seriesHint={series || name}
+              onApplyOutcome={(patch: AttributionPatch) => {
+                setAttributionStatus(patch.attribution_status);
+                setErrorClassification(patch.error_classification);
+                setPmdType(patch.pmd_type);
+                if (patch.fs_number) setFsNumber(patch.fs_number);
+                if (patch.vam_number) setVamNumber(patch.vam_number);
+                if (patch.overton_number) setOvertonNumber(patch.overton_number);
+                if (patch.sheldon_number) setSheldonNumber(patch.sheldon_number);
+                if (patch.coneca_number) setConecaNumber(patch.coneca_number);
+                setTriageOpen(false);
+              }}
+              onClose={() => setTriageOpen(false)}
+            />
+          ) : null}
+
+          {spotChecks.length > 0 ? (
+            <View style={{ gap: 8 }}>
+              {spotChecks.some((c) => c.kind === 'VARIETY') ? (
+                <DieMarkerOverlay
+                  series={series}
+                  title={name}
+                  year={year}
+                  catalogCode={spotChecks.find((c) => c.kind === 'VARIETY' && c.catalog_code)?.catalog_code}
+                  obverseImageUrl={obverseUri}
+                  reverseImageUrl={reverseUri}
+                />
+              ) : null}
+              {spotChecks.map((chk, idx) => (
+                <View key={`${chk.kind}-${idx}`} style={styles.errorBox}>
+                  <View style={{ flex: 1, gap: 4 }}>
+                    <Text style={{ color: '#FDE68A', fontWeight: '700', fontSize: 12 }}>{chk.title}</Text>
+                    {chk.how_to_check.map((line, i) => (
+                      <Text key={i} style={{ color: '#CBD5E1', fontSize: 11 }}>
+                        • {line}
+                      </Text>
+                    ))}
+                    {chk.kind === 'VARIETY' ? (
+                      <TouchableOpacity
+                        style={{ marginTop: 4, alignSelf: 'flex-start', paddingHorizontal: 10, paddingVertical: 6, borderRadius: 6, backgroundColor: '#F59E0B' }}
+                        onPress={() => {
+                          const routed = routeCatalogCodeToField(chk.catalog_code, series || name);
+                          setAttributionStatus('CONFIRMED');
+                          setErrorClassification('DIE_VARIETY');
+                          setPmdType('NONE');
+                          if (chk.error_type) setErrorType(chk.error_type);
+                          if (routed.fs_number) setFsNumber(routed.fs_number);
+                          if (routed.vam_number) setVamNumber(routed.vam_number);
+                          if (routed.overton_number) setOvertonNumber(routed.overton_number);
+                          if (routed.sheldon_number) setSheldonNumber(routed.sheldon_number);
+                          if (routed.coneca_number) setConecaNumber(routed.coneca_number);
+                        }}
+                      >
+                        <Text style={{ color: '#0B0F19', fontWeight: '700', fontSize: 11 }}>Confirm variety</Text>
+                      </TouchableOpacity>
+                    ) : null}
+                  </View>
+                </View>
+              ))}
+            </View>
+          ) : null}
+        </View>
 
         {/* Upload Error & Resilient Retry Banner */}
         {uploadError && (

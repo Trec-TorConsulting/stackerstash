@@ -489,7 +489,6 @@ def _variety_candidates_for(num: Any) -> list[dict[str, Any]]:
                 "diagnostics": extra.get("diagnostics") or [],
                 "pmd_check": extra.get("pmd_check") or "",
                 "key_tier": extra.get("key_tier") or "",
-                "estimated_value_range_usd": extra.get("estimated_raw_value_range_usd") or "",
                 "is_key_date": bool(num.is_key_date),
             }
         )
@@ -514,7 +513,6 @@ def _variety_candidates_for(num: Any) -> list[dict[str, Any]]:
                 "diagnostics": vextra.get("diagnostics") or [],
                 "pmd_check": vextra.get("pmd_check") or "",
                 "key_tier": vextra.get("key_tier") or "",
-                "estimated_value_range_usd": vextra.get("estimated_raw_value_range_usd") or "",
                 "is_key_date": bool(var.is_key_date),
             }
         )

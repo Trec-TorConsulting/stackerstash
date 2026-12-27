@@ -3,10 +3,10 @@
   "schema_version": "2.0.0",
   "policy": "facts-only-no-static-usd-prices",
   "source_table_count": 16,
-  "total_rows": 712,
+  "total_rows": 725,
   "license_summary": {
     "CC-BY-SA-4.0": 21,
-    "Clean-Room-Facts": 537,
+    "Clean-Room-Facts": 550,
     "Public-Domain": 154
   },
   "chunks": {
@@ -24,9 +24,9 @@
     },
     "varieties_and_errors": {
       "file": "chunks/varieties_and_errors.json",
-      "sha256": "8e381b4d1c11f06f6b32ee5546d22de667449264e55f21ba1e1cb4dd5a3cf54c",
-      "bytes": 139088,
-      "row_count": 155
+      "sha256": "add691e211bf1217838e9a526d4efad0d0314ff6a3c50d0fea635e807714c301",
+      "bytes": 151493,
+      "row_count": 168
     },
     "slab_and_barcode_rules": {
       "file": "chunks/slab_and_barcode_rules.json",
@@ -120,9 +120,9 @@
     },
     "varieties_errors": {
       "file": "chunks/varieties_errors.json",
-      "sha256": "8e381b4d1c11f06f6b32ee5546d22de667449264e55f21ba1e1cb4dd5a3cf54c",
-      "bytes": 139088,
-      "row_count": 155
+      "sha256": "add691e211bf1217838e9a526d4efad0d0314ff6a3c50d0fea635e807714c301",
+      "bytes": 151493,
+      "row_count": 168
     }
   }
 }

@@ -1,7 +1,15 @@
-import { Award, ChevronDown, ChevronRight, ShieldAlert } from "lucide-react";
+import { Award, ChevronDown, ChevronRight, ShieldAlert, ShieldQuestion } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { SpotCheckItem } from "../../lib/api";
+import {
+  ATTRIBUTION_STATUS_LABELS,
+  ERROR_CLASSIFICATION_LABELS,
+  PMD_TYPE_LABELS,
+  type AttributionPatch,
+} from "../../lib/attribution";
 import { CATEGORY_LABELS, GRADING_SERVICE_OPTIONS, METAL_LABELS } from "../../lib/format";
+import { DieMarkerOverlay } from "../numismatics/DieMarkerOverlay";
+import { PmdTriageWizard } from "../numismatics/PmdTriageWizard";
 
 export type ScanItemFormState = {
   category: string;
@@ -57,6 +65,14 @@ export type ScanItemFormState = {
   fancy_serial_tags: string[];
   vam_number: string;
   fs_number: string;
+  overton_number?: string;
+  sheldon_number?: string;
+  coneca_number?: string;
+  breen_number?: string;
+  snow_number?: string;
+  attribution_status?: string;
+  error_classification?: string;
+  pmd_type?: string;
   error_type: string;
   catalog_numbers: Record<string, string>;
 }
@@ -69,6 +85,8 @@ interface ScanDetailsFormProps {
   onSubmit: (e: React.FormEvent) => void;
   spotChecks?: SpotCheckItem[];
   onConfirmVariety?: (check: SpotCheckItem) => void;
+  obversePreviewUrl?: string | null;
+  reversePreviewUrl?: string | null;
 }
 
 /**
@@ -84,6 +102,8 @@ export function ScanDetailsForm({
   onSubmit,
   spotChecks = [],
   onConfirmVariety,
+  obversePreviewUrl,
+  reversePreviewUrl,
 }: ScanDetailsFormProps) {
   const hasEnrichedSpecs = Boolean(
     form.mintage ||
@@ -92,10 +112,31 @@ export function ScanDetailsForm({
       form.diameter_mm ||
       form.mint_mark ||
       form.variety_candidates.length > 0 ||
-      form.friedberg_number
+      form.friedberg_number ||
+      form.fs_number ||
+      form.vam_number ||
+      form.overton_number ||
+      form.sheldon_number ||
+      form.coneca_number
   );
 
   const [moreDetailsOpen, setMoreDetailsOpen] = useState(hasEnrichedSpecs);
+  const [triageOpen, setTriageOpen] = useState(false);
+
+  const applyTriage = (patch: AttributionPatch) => {
+    setForm((prev) => ({
+      ...prev,
+      attribution_status: patch.attribution_status,
+      error_classification: patch.error_classification,
+      pmd_type: patch.pmd_type,
+      fs_number: patch.fs_number ?? prev.fs_number,
+      vam_number: patch.vam_number ?? prev.vam_number,
+      overton_number: patch.overton_number ?? prev.overton_number,
+      sheldon_number: patch.sheldon_number ?? prev.sheldon_number,
+      coneca_number: patch.coneca_number ?? prev.coneca_number,
+    }));
+    setTriageOpen(false);
+  };
 
   useEffect(() => {
     if (hasEnrichedSpecs) setMoreDetailsOpen(true);
@@ -785,6 +826,93 @@ export function ScanDetailsForm({
                       />
                     </label>
                   )}
+                  <label>
+                    <span className="text-slate-400 block mb-1">FS #</span>
+                    <input
+                      value={form.fs_number || ""}
+                      onChange={(e) => setForm({ ...form, fs_number: e.target.value })}
+                      placeholder="FS-101"
+                      className="w-full px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-800 font-mono"
+                    />
+                  </label>
+                  <label>
+                    <span className="text-slate-400 block mb-1">VAM #</span>
+                    <input
+                      value={form.vam_number || ""}
+                      onChange={(e) => setForm({ ...form, vam_number: e.target.value })}
+                      placeholder="VAM-14"
+                      className="w-full px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-800 font-mono"
+                    />
+                  </label>
+                  <label>
+                    <span className="text-slate-400 block mb-1">Overton #</span>
+                    <input
+                      value={form.overton_number || ""}
+                      onChange={(e) => setForm({ ...form, overton_number: e.target.value })}
+                      placeholder="O-101"
+                      className="w-full px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-800 font-mono"
+                    />
+                  </label>
+                  <label>
+                    <span className="text-slate-400 block mb-1">Sheldon #</span>
+                    <input
+                      value={form.sheldon_number || ""}
+                      onChange={(e) => setForm({ ...form, sheldon_number: e.target.value })}
+                      placeholder="S-1"
+                      className="w-full px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-800 font-mono"
+                    />
+                  </label>
+                  <label>
+                    <span className="text-slate-400 block mb-1">CONECA #</span>
+                    <input
+                      value={form.coneca_number || ""}
+                      onChange={(e) => setForm({ ...form, coneca_number: e.target.value })}
+                      placeholder="DDO-001"
+                      className="w-full px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-800 font-mono"
+                    />
+                  </label>
+                  <label>
+                    <span className="text-slate-400 block mb-1">Attribution Status</span>
+                    <select
+                      value={form.attribution_status || "UNCHECKED"}
+                      onChange={(e) => setForm({ ...form, attribution_status: e.target.value })}
+                      className="w-full px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-800"
+                    >
+                      {Object.entries(ATTRIBUTION_STATUS_LABELS).map(([k, v]) => (
+                        <option key={k} value={k}>
+                          {v}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <label>
+                    <span className="text-slate-400 block mb-1">Error Classification</span>
+                    <select
+                      value={form.error_classification || "NONE"}
+                      onChange={(e) => setForm({ ...form, error_classification: e.target.value })}
+                      className="w-full px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-800"
+                    >
+                      {Object.entries(ERROR_CLASSIFICATION_LABELS).map(([k, v]) => (
+                        <option key={k} value={k}>
+                          {v}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <label>
+                    <span className="text-slate-400 block mb-1">PMD Type</span>
+                    <select
+                      value={form.pmd_type || "NONE"}
+                      onChange={(e) => setForm({ ...form, pmd_type: e.target.value })}
+                      className="w-full px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-800"
+                    >
+                      {Object.entries(PMD_TYPE_LABELS).map(([k, v]) => (
+                        <option key={k} value={k}>
+                          {v}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
                 </div>
                 {form.variety_candidates.length > 0 && (
                   <div className="text-xs text-slate-300">
@@ -806,13 +934,39 @@ export function ScanDetailsForm({
           aria-label="Check your coin"
           className="rounded-xl border border-amber-500/30 bg-amber-500/5 p-4 space-y-3"
         >
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <ShieldAlert className="h-4 w-4 text-amber-400 shrink-0" />
             <h3 className="text-sm font-semibold text-amber-200">Check your coin</h3>
             <span className="text-[11px] text-amber-300/80 ml-auto">
               {spotChecks.length} check{spotChecks.length === 1 ? "" : "s"}
             </span>
+            <button
+              type="button"
+              onClick={() => setTriageOpen((o) => !o)}
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 hover:border-amber-500/50 text-[11px] font-medium text-slate-200 transition"
+            >
+              <ShieldQuestion className="h-3.5 w-3.5 text-amber-400" />
+              {triageOpen ? "Hide PMD Triage" : "PMD vs Error Triage"}
+            </button>
           </div>
+          {triageOpen && (
+            <PmdTriageWizard
+              seriesHint={form.series || form.title}
+              onApplyOutcome={applyTriage}
+              onClose={() => setTriageOpen(false)}
+            />
+          )}
+          {spotChecks.some((c) => c.kind === "VARIETY") && (
+            <DieMarkerOverlay
+              series={form.series}
+              title={form.title}
+              year={form.year}
+              mintMark={form.mint_mark}
+              catalogCode={spotChecks.find((c) => c.kind === "VARIETY" && c.catalog_code)?.catalog_code}
+              obverseImageUrl={obversePreviewUrl}
+              reverseImageUrl={reversePreviewUrl}
+            />
+          )}
           <div className="space-y-2.5">
             {spotChecks.map((chk, idx) => (
               <div

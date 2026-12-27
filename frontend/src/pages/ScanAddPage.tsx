@@ -393,6 +393,14 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
     fancy_serial_tags: [] as string[],
     vam_number: "",
     fs_number: "",
+    overton_number: "",
+    sheldon_number: "",
+    coneca_number: "",
+    breen_number: "",
+    snow_number: "",
+    attribution_status: "UNCHECKED",
+    error_classification: "NONE",
+    pmd_type: "NONE",
     error_type: "",
     catalog_numbers: {} as Record<string, string>,
   });
@@ -912,6 +920,11 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
           : f.fancy_serial_tags,
         vam_number: String(c.vam_number || f.vam_number || ""),
         fs_number: String(c.fs_number || f.fs_number || ""),
+        overton_number: String(c.overton_number || f.overton_number || ""),
+        sheldon_number: String(c.sheldon_number || f.sheldon_number || ""),
+        coneca_number: String(c.coneca_number || f.coneca_number || ""),
+        breen_number: String(c.breen_number || f.breen_number || ""),
+        snow_number: String(c.snow_number || f.snow_number || ""),
         error_type: String(c.error_type || f.error_type || ""),
         catalog_numbers:
           c.catalog_numbers && typeof c.catalog_numbers === "object"
@@ -1624,6 +1637,8 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
               saving={saving}
               onSubmit={handleSave}
               spotChecks={spotChecks}
+              obversePreviewUrl={files.find((f) => f.label === "OBVERSE")?.preview || files[0]?.preview || null}
+              reversePreviewUrl={files.find((f) => f.label === "REVERSE")?.preview || files[1]?.preview || null}
               onConfirmVariety={(chk) => {
                 setForm((prev) => {
                   const code = (chk.catalog_code || "").toUpperCase();
@@ -1631,8 +1646,19 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
                     ...prev,
                     variety: chk.title,
                     error_type: chk.error_type || prev.error_type,
+                    attribution_status: "CONFIRMED",
+                    error_classification: "DIE_VARIETY",
+                    pmd_type: "NONE",
                     fs_number: code.startsWith("FS-") ? chk.catalog_code || prev.fs_number : prev.fs_number,
                     vam_number: code.startsWith("VAM-") ? chk.catalog_code || prev.vam_number : prev.vam_number,
+                    overton_number: code.startsWith("O-") ? chk.catalog_code || prev.overton_number : prev.overton_number,
+                    sheldon_number:
+                      code.startsWith("S-") || code.startsWith("NC-")
+                        ? chk.catalog_code || prev.sheldon_number
+                        : prev.sheldon_number,
+                    coneca_number: /^(DDO|DDR|RPM|OMM|DMO|BIE|RPD)-/.test(code)
+                      ? chk.catalog_code || prev.coneca_number
+                      : prev.coneca_number,
                   };
                 });
               }}

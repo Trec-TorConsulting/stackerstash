@@ -1,0 +1,492 @@
+{
+  "schema_version": "1.0.0",
+  "license": "Clean-Room-Geometry-MIT",
+  "source_name": "STACKER_STASH_CLEAN_ROOM",
+  "coordinate_system": "normalized_circle_0_100",
+  "overlays": [
+    {
+      "id": "lincoln_1955_ddo",
+      "series": "Lincoln Cent",
+      "year": 1955,
+      "mint_mark": "P",
+      "catalog_code": "FS-101",
+      "title": "1955 Doubled Die Obverse",
+      "zones": [
+        {
+          "side": "OBVERSE",
+          "shape": "arc",
+          "cx": 50,
+          "cy": 50,
+          "r": 38,
+          "start_deg": 200,
+          "end_deg": 340,
+          "clock_face": "10–2 o'clock",
+          "label": "LIBERTY & Motto",
+          "cue": "Strong counterclockwise rounded separation on IN GOD WE TRUST and LIBERTY."
+        },
+        {
+          "side": "OBVERSE",
+          "shape": "rect",
+          "x": 58,
+          "y": 54,
+          "w": 22,
+          "h": 14,
+          "clock_face": "4 o'clock",
+          "label": "1955 Date",
+          "cue": "Every digit shows bold, distinct raised doubling—not flat shelf wear."
+        }
+      ]
+    },
+    {
+      "id": "lincoln_1969_s_ddo",
+      "series": "Lincoln Cent",
+      "year": 1969,
+      "mint_mark": "S",
+      "catalog_code": "FS-101",
+      "title": "1969-S Doubled Die Obverse",
+      "zones": [
+        {
+          "side": "OBVERSE",
+          "shape": "arc",
+          "cx": 50,
+          "cy": 50,
+          "r": 38,
+          "start_deg": 195,
+          "end_deg": 335,
+          "clock_face": "9–2 o'clock",
+          "label": "Lettering Spread",
+          "cue": "Rounded raised doubling on LIBERTY and motto."
+        },
+        {
+          "side": "OBVERSE",
+          "shape": "circle",
+          "cx": 68,
+          "cy": 62,
+          "r": 9,
+          "clock_face": "4–5 o'clock",
+          "label": "1969 vs S Mintmark",
+          "cue": "Date 1969 is doubled; S mintmark must NOT be doubled."
+        }
+      ]
+    },
+    {
+      "id": "lincoln_1972_ddo",
+      "series": "Lincoln Cent",
+      "year": 1972,
+      "mint_mark": "P",
+      "catalog_code": "FS-101",
+      "title": "1972 Doubled Die Obverse",
+      "zones": [
+        {
+          "side": "OBVERSE",
+          "shape": "arc",
+          "cx": 50,
+          "cy": 50,
+          "r": 39,
+          "start_deg": 190,
+          "end_deg": 350,
+          "clock_face": "9–3 o'clock",
+          "label": "Obverse Motto",
+          "cue": "Clockwise raised spread across IN GOD WE TRUST and LIBERTY."
+        },
+        {
+          "side": "OBVERSE",
+          "shape": "rect",
+          "x": 58,
+          "y": 54,
+          "w": 22,
+          "h": 13,
+          "clock_face": "4 o'clock",
+          "label": "1972 Date",
+          "cue": "Clear notch separation on top curves of 9 and 7."
+        }
+      ]
+    },
+    {
+      "id": "lincoln_1983_ddr",
+      "series": "Lincoln Cent",
+      "year": 1983,
+      "mint_mark": "P",
+      "catalog_code": "FS-801",
+      "title": "1983 Doubled Die Reverse",
+      "zones": [
+        {
+          "side": "REVERSE",
+          "shape": "rect",
+          "x": 28,
+          "y": 64,
+          "w": 44,
+          "h": 16,
+          "clock_face": "5–7 o'clock",
+          "label": "ONE CENT",
+          "cue": "Thick raised doubling across ONE CENT letters (avoid zinc split-plating lines)."
+        },
+        {
+          "side": "REVERSE",
+          "shape": "arc",
+          "cx": 50,
+          "cy": 50,
+          "r": 38,
+          "start_deg": 200,
+          "end_deg": 340,
+          "clock_face": "10–2 o'clock",
+          "label": "Outer Legend",
+          "cue": "Distinct notched separation on UNITED STATES OF AMERICA."
+        }
+      ]
+    },
+    {
+      "id": "lincoln_1984_doubled_ear",
+      "series": "Lincoln Cent",
+      "year": 1984,
+      "mint_mark": "P",
+      "catalog_code": "FS-101",
+      "title": "1984 Doubled Ear",
+      "zones": [
+        {
+          "side": "OBVERSE",
+          "shape": "circle",
+          "cx": 42,
+          "cy": 46,
+          "r": 10,
+          "clock_face": "9–10 o'clock (center)",
+          "label": "Earlobe",
+          "cue": "Second complete raised earlobe positioned clearly below primary ear."
+        }
+      ]
+    },
+    {
+      "id": "lincoln_close_wide_am",
+      "series": "Lincoln Cent",
+      "catalog_code": "FS-901",
+      "title": "Close / Wide AM Reverse",
+      "zones": [
+        {
+          "side": "REVERSE",
+          "shape": "rect",
+          "x": 54,
+          "y": 72,
+          "w": 22,
+          "h": 13,
+          "clock_face": "5 o'clock",
+          "label": "A & M in AMERICA",
+          "cue": "Check gap between bases of A and M (Close AM nearly touches; Wide AM has clear gap)."
+        },
+        {
+          "side": "REVERSE",
+          "shape": "circle",
+          "cx": 68,
+          "cy": 63,
+          "r": 7,
+          "clock_face": "4–5 o'clock",
+          "label": "FG Initials",
+          "cue": "Close AM places FG far from Memorial base; Wide AM places FG closer."
+        }
+      ]
+    },
+    {
+      "id": "buffalo_1937_d_3leg",
+      "series": "Buffalo Nickel",
+      "year": 1937,
+      "mint_mark": "D",
+      "catalog_code": "FS-901",
+      "title": "1937-D Three-Legged Buffalo",
+      "zones": [
+        {
+          "side": "REVERSE",
+          "shape": "rect",
+          "x": 27,
+          "y": 48,
+          "w": 18,
+          "h": 24,
+          "clock_face": "7–8 o'clock",
+          "label": "Front Right Leg",
+          "cue": "Front right leg missing from knee down with detached hoof on mound."
+        },
+        {
+          "side": "REVERSE",
+          "shape": "circle",
+          "cx": 42,
+          "cy": 64,
+          "r": 9,
+          "clock_face": "6–7 o'clock",
+          "label": "Belly Stream",
+          "cue": "Look for over-polished rough fields behind the neck and beneath the belly."
+        }
+      ]
+    },
+    {
+      "id": "jefferson_1939_ddr",
+      "series": "Jefferson Nickel",
+      "year": 1939,
+      "mint_mark": "P",
+      "catalog_code": "FS-801",
+      "title": "1939 Doubled Monticello",
+      "zones": [
+        {
+          "side": "REVERSE",
+          "shape": "rect",
+          "x": 22,
+          "y": 60,
+          "w": 56,
+          "h": 22,
+          "clock_face": "5–7 o'clock",
+          "label": "MONTICELLO & FIVE CENTS",
+          "cue": "Wide raised doubling on MONTICELLO and FIVE CENTS lettering."
+        }
+      ]
+    },
+    {
+      "id": "mercury_1942_41",
+      "series": "Mercury Dime",
+      "year": 1942,
+      "catalog_code": "FS-101",
+      "title": "1942/41 Overdate",
+      "zones": [
+        {
+          "side": "OBVERSE",
+          "shape": "rect",
+          "x": 38,
+          "y": 70,
+          "w": 26,
+          "h": 15,
+          "clock_face": "6 o'clock",
+          "label": "1942 Date",
+          "cue": "Clear underlying '1' visible overlapping or left of the '2' in 1942."
+        }
+      ]
+    },
+    {
+      "id": "roosevelt_1982_no_p",
+      "series": "Roosevelt Dime",
+      "year": 1982,
+      "mint_mark": "P",
+      "catalog_code": "FS-501",
+      "title": "1982 No P Mintmark",
+      "zones": [
+        {
+          "side": "OBVERSE",
+          "shape": "circle",
+          "cx": 64,
+          "cy": 68,
+          "r": 10,
+          "clock_face": "5 o'clock",
+          "label": "Mintmark Zone",
+          "cue": "Business strike area above date completely lacks the 'P' mintmark."
+        }
+      ]
+    },
+    {
+      "id": "wisconsin_2004_d_leaf",
+      "series": "State Quarter (Wisconsin)",
+      "year": 2004,
+      "mint_mark": "D",
+      "catalog_code": "FS-901",
+      "title": "2004-D Wisconsin Extra Leaf",
+      "zones": [
+        {
+          "side": "REVERSE",
+          "shape": "rect",
+          "x": 20,
+          "y": 38,
+          "w": 24,
+          "h": 28,
+          "clock_face": "8–9 o'clock",
+          "label": "Corn Husk Left Side",
+          "cue": "Extra raised leaf curves upward (High Leaf, FS-901) or downward (Low Leaf, FS-902) above cheese wheel."
+        }
+      ]
+    },
+    {
+      "id": "franklin_1955_bugs_bunny",
+      "series": "Franklin Half Dollar",
+      "year": 1955,
+      "mint_mark": "P",
+      "catalog_code": "FS-401",
+      "title": "1955 Bugs Bunny Die Clash",
+      "zones": [
+        {
+          "side": "OBVERSE",
+          "shape": "circle",
+          "cx": 60,
+          "cy": 48,
+          "r": 9,
+          "clock_face": "3 o'clock (center)",
+          "label": "Upper Lip",
+          "cue": "Raised clashed eagle wing-feather spikes projecting from Franklin's mouth."
+        }
+      ]
+    },
+    {
+      "id": "kennedy_1964_accented_hair",
+      "series": "Kennedy Half Dollar",
+      "year": 1964,
+      "mint_mark": "P",
+      "catalog_code": "FS-101",
+      "title": "1964 Accented Hair Proof",
+      "zones": [
+        {
+          "side": "OBVERSE",
+          "shape": "circle",
+          "cx": 42,
+          "cy": 38,
+          "r": 12,
+          "clock_face": "10–11 o'clock",
+          "label": "Hair Above Ear",
+          "cue": "Extra-strong vertical hair strands above ear."
+        },
+        {
+          "side": "OBVERSE",
+          "shape": "circle",
+          "cx": 30,
+          "cy": 24,
+          "r": 8,
+          "clock_face": "10 o'clock",
+          "label": "I in LIBERTY",
+          "cue": "Missing lower-left serif on the letter I in LIBERTY."
+        }
+      ]
+    },
+    {
+      "id": "morgan_1878_tail_feathers",
+      "series": "Morgan Dollar",
+      "year": 1878,
+      "mint_mark": "P",
+      "catalog_code": "VAM-1A",
+      "title": "1878 7/8 or 8 Tail Feathers",
+      "zones": [
+        {
+          "side": "REVERSE",
+          "shape": "rect",
+          "x": 38,
+          "y": 54,
+          "w": 24,
+          "h": 18,
+          "clock_face": "6 o'clock (center)",
+          "label": "Eagle Tail Feathers",
+          "cue": "Count feather tips above bow: 8 distinct feathers or 7 overlapping 8."
+        }
+      ]
+    },
+    {
+      "id": "morgan_1888_o_hot_lips",
+      "series": "Morgan Dollar",
+      "year": 1888,
+      "mint_mark": "O",
+      "catalog_code": "VAM-4",
+      "title": "1888-O Hot Lips / Scarface",
+      "zones": [
+        {
+          "side": "OBVERSE",
+          "shape": "circle",
+          "cx": 36,
+          "cy": 48,
+          "r": 11,
+          "clock_face": "9 o'clock (center)",
+          "label": "Lips & Cheek",
+          "cue": "Check for bold doubled lips (VAM-4) or raised diagonal die break across cheek (VAM-1B)."
+        }
+      ]
+    },
+    {
+      "id": "capped_bust_half_overton",
+      "series": "Capped Bust Half Dollar",
+      "catalog_code": "O-101",
+      "title": "Capped Bust Overton Diagnostics",
+      "zones": [
+        {
+          "side": "OBVERSE",
+          "shape": "rect",
+          "x": 34,
+          "y": 72,
+          "w": 32,
+          "h": 15,
+          "clock_face": "6 o'clock",
+          "label": "Date & Overdate",
+          "cue": "Inspect digit spacing, recutting, and star-to-curl alignment."
+        },
+        {
+          "side": "REVERSE",
+          "shape": "arc",
+          "cx": 50,
+          "cy": 50,
+          "r": 36,
+          "start_deg": 200,
+          "end_deg": 340,
+          "clock_face": "10–2 o'clock",
+          "label": "Legend & Scroll",
+          "cue": "Compare letter alignment (50 C. / scroll ends / wing tips) to confirm Overton die marriage."
+        }
+      ]
+    },
+    {
+      "id": "large_cent_sheldon",
+      "series": "Early Large Cent",
+      "catalog_code": "S-1",
+      "title": "Early Large Cent Sheldon Diagnostics",
+      "zones": [
+        {
+          "side": "OBVERSE",
+          "shape": "rect",
+          "x": 32,
+          "y": 70,
+          "w": 36,
+          "h": 15,
+          "clock_face": "6 o'clock",
+          "label": "Date & Bust Alignment",
+          "cue": "Verify digit positions, leaf/curl placement, and LIBERTY spacing."
+        },
+        {
+          "side": "REVERSE",
+          "shape": "circle",
+          "cx": 50,
+          "cy": 52,
+          "r": 22,
+          "clock_face": "Center",
+          "label": "Wreath / Chain & Fraction",
+          "cue": "Count leaves/berries or chain links and inspect fraction bar length."
+        }
+      ]
+    },
+    {
+      "id": "generic_variety_fallback",
+      "series": "*",
+      "catalog_code": "",
+      "title": "General Die-Marker Checklist",
+      "zones": [
+        {
+          "side": "OBVERSE",
+          "shape": "arc",
+          "cx": 50,
+          "cy": 50,
+          "r": 38,
+          "start_deg": 200,
+          "end_deg": 340,
+          "clock_face": "10–2 o'clock",
+          "label": "Legend & Motto",
+          "cue": "Check outer letters for raised rounded separation vs. flat shelf doubling."
+        },
+        {
+          "side": "OBVERSE",
+          "shape": "circle",
+          "cx": 58,
+          "cy": 66,
+          "r": 12,
+          "clock_face": "5 o'clock",
+          "label": "Date & Mintmark",
+          "cue": "Check for overdates, repunched mintmarks, or altered digits under 10x loupe."
+        },
+        {
+          "side": "REVERSE",
+          "shape": "circle",
+          "cx": 50,
+          "cy": 50,
+          "r": 26,
+          "clock_face": "Center",
+          "label": "Primary Reverse Devices",
+          "cue": "Inspect raised die cracks, cuds attached to rim, or missing initials."
+        }
+      ]
+    }
+  ]
+}

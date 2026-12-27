@@ -536,3 +536,10 @@ The catalog API and Scan & Add UI SHALL detect duplicate `serial_number` values 
 - **WHEN** `cert_number` or `serial_number` on Scan & Add matches an existing item in the active workspace
 - **THEN** Scan & Add renders a warning banner naming the existing item and linking to its detail page
 
+### Requirement: Indexed static_ref_key canonical catalog linkage on CollectionItem
+`CollectionItem` SHALL store `static_ref_key` (`CharField(120)`, default `""`) with a composite B-tree index on `(workspace, static_ref_key)` linking each identified item directly to its canonical `coin_master_catalog` (or equivalent asset-class) reference key.
+
+#### Scenario: Re-hydration and filtering join directly by static_ref_key
+- **WHEN** a user filters `GET /api/v1/catalog/items?static_ref_key=us_morgan_1921_d` or workspace re-hydration executes
+- **THEN** the lookup resolves directly via the `(workspace, static_ref_key)` index
+

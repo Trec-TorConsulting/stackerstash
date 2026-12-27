@@ -32,6 +32,8 @@ import { ZoomableImage } from '../../components/ZoomableImage';
 import { CachedMediaImage } from '../../components/CachedMediaImage';
 import { PhotoCropModal } from '../../components/PhotoCropModal';
 import { ValuationBreakdownCard } from '../../components/ValuationBreakdownCard';
+import { DieMarkerOverlay } from '../../components/DieMarkerOverlay';
+import { PmdTriageWizard } from '../../components/PmdTriageWizard';
 import { ItemFormModal } from './ItemFormModal';
 import { buildSpecCards, formatVaultWeight } from '../../utils/itemSpecs';
 import {
@@ -90,6 +92,8 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
   const [isAppraising, setIsAppraising] = useState(false);
   const [appraisalStep, setAppraisalStep] = useState<string | null>(null);
   const [editVisible, setEditVisible] = useState(false);
+  const [showOverlay, setShowOverlay] = useState(false);
+  const [showTriage, setShowTriage] = useState(false);
   const [cropUri, setCropUri] = useState<string | null>(null);
   const [cropPhotoId, setCropPhotoId] = useState<string | null>(null);
   const [newPhotoLabel, setNewPhotoLabel] = useState<string>('OTHER');
@@ -851,6 +855,63 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
               Verify {item.grading_service} Cert #{item.cert_number}
             </Text>
           </TouchableOpacity>
+        ) : null}
+
+        {/* Die Marker Overlay & PMD Triage Controls */}
+        <View style={{ flexDirection: 'row', gap: 8, marginBottom: 12 }}>
+          <TouchableOpacity
+            style={styles.certButton}
+            onPress={() => setShowOverlay((v) => !v)}
+            accessibilityRole="button"
+            testID="toggle-die-markers-btn"
+          >
+            <Text style={styles.certButtonText}>{showOverlay ? 'Hide Die Markers' : 'Die Markers'}</Text>
+          </TouchableOpacity>
+          {canEdit ? (
+            <TouchableOpacity
+              style={styles.certButton}
+              onPress={() => setShowTriage((v) => !v)}
+              accessibilityRole="button"
+              testID="toggle-pmd-triage-btn"
+            >
+              <Text style={styles.certButtonText}>{showTriage ? 'Hide PMD Triage' : 'PMD Triage'}</Text>
+            </TouchableOpacity>
+          ) : null}
+        </View>
+        {showOverlay ? (
+          <View style={{ marginBottom: 12 }}>
+            <DieMarkerOverlay
+              series={item.series}
+              title={item.title}
+              year={item.year}
+              mintMark={item.mint_mark}
+              catalogCode={
+                item.fs_number ||
+                item.vam_number ||
+                item.overton_number ||
+                item.sheldon_number ||
+                item.coneca_number
+              }
+              obverseImageUrl={resolveMediaUrl(
+                item.photos?.find((p) => p.label === 'OBVERSE')?.image_url || item.primary_photo_url
+              )}
+              reverseImageUrl={resolveMediaUrl(
+                item.photos?.find((p) => p.label === 'REVERSE')?.image_url || null
+              )}
+            />
+          </View>
+        ) : null}
+        {showTriage && canEdit ? (
+          <View style={{ marginBottom: 12 }}>
+            <PmdTriageWizard
+              seriesHint={item.series || item.title || ''}
+              onApplyOutcome={(patch) => {
+                updateMutation.mutate(patch as Partial<CollectionItem>);
+                setShowTriage(false);
+              }}
+              onClose={() => setShowTriage(false)}
+            />
+          </View>
         ) : null}
 
         {/* Category specification cards */}

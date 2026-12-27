@@ -72,6 +72,27 @@ export function buildSpecCards(item: CollectionItem): SpecCard[] {
     ['Variety', item.variety],
     ['VAM #', item.vam_number],
     ['FS #', item.fs_number],
+    ['Overton #', item.overton_number],
+    ['Sheldon #', item.sheldon_number],
+    ['CONECA #', item.coneca_number],
+    ['Breen #', item.breen_number],
+    ['Snow #', item.snow_number],
+    [
+      'Attribution Status',
+      item.attribution_status && item.attribution_status !== 'UNCHECKED'
+        ? item.attribution_status.replace(/_/g, ' ')
+        : null,
+    ],
+    [
+      'Error Classification',
+      item.error_classification && item.error_classification !== 'NONE'
+        ? item.error_classification.replace(/_/g, ' ')
+        : null,
+    ],
+    [
+      'PMD Type',
+      item.pmd_type && item.pmd_type !== 'NONE' ? item.pmd_type.replace(/_/g, ' ') : null,
+    ],
     ['Error Type', item.error_type],
     ['Key Date', item.is_key_date ? 'Yes' : null],
     ['Mintage', item.mintage, (v) => Number(v).toLocaleString('en-US')],

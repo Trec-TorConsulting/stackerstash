@@ -303,7 +303,12 @@ export interface CollectionItem {
   fs_number?: string | null;
   breen_number?: string | null;
   overton_number?: string | null;
+  sheldon_number?: string | null;
+  coneca_number?: string | null;
   snow_number?: string | null;
+  attribution_status?: string | null;
+  error_classification?: string | null;
+  pmd_type?: string | null;
   static_ref_key?: string | null;
   error_type?: string | null;
   pick_number?: string | null;
@@ -424,6 +429,28 @@ export interface VisionIdentifyCandidate {
   set_name?: string;
   set_code?: string;
   card_number?: string;
+  fs_number?: string;
+  vam_number?: string;
+  overton_number?: string;
+  sheldon_number?: string;
+  coneca_number?: string;
+  breen_number?: string;
+  snow_number?: string;
+  error_type?: string;
+  variety_candidates?: Array<Record<string, unknown>>;
+  spot_checks?: SpotCheckItem[];
+}
+
+export interface SpotCheckItem {
+  kind: string;
+  title: string;
+  how_to_check: string[];
+  pmd_check?: string;
+  priority: number;
+  ref_key?: string;
+  key_tier?: string;
+  error_type?: string;
+  catalog_code?: string;
 }
 
 export interface VisionIdentifyResponse {
@@ -718,6 +745,14 @@ export const api = {
       q?: string;
       category?: string;
       sort?: string;
+      fs_number?: string;
+      vam_number?: string;
+      overton_number?: string;
+      sheldon_number?: string;
+      coneca_number?: string;
+      error_classification?: string;
+      attribution_status?: string;
+      has_attribution?: boolean;
     } = {},
     signal?: AbortSignal
   ) => {
@@ -728,6 +763,14 @@ export const api = {
     if (params.q) qs.set('q', params.q);
     if (params.category) qs.set('category', params.category);
     if (params.sort) qs.set('sort', params.sort);
+    if (params.fs_number) qs.set('fs_number', params.fs_number);
+    if (params.vam_number) qs.set('vam_number', params.vam_number);
+    if (params.overton_number) qs.set('overton_number', params.overton_number);
+    if (params.sheldon_number) qs.set('sheldon_number', params.sheldon_number);
+    if (params.coneca_number) qs.set('coneca_number', params.coneca_number);
+    if (params.error_classification) qs.set('error_classification', params.error_classification);
+    if (params.attribution_status) qs.set('attribution_status', params.attribution_status);
+    if (params.has_attribution !== undefined) qs.set('has_attribution', String(params.has_attribution));
     return apiFetch<{
       items: CollectionItem[];
       total: number;

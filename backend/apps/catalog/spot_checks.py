@@ -42,35 +42,65 @@ def _norm_series(text: Any) -> str:
     return s
 
 
+_SERIES_BOUNDARY_TOKENS = (
+    "morgan",
+    "peace",
+    "buffalo nickel",
+    "indian head nickel",
+    "jefferson",
+    "mercury",
+    "roosevelt",
+    "standing liberty",
+    "washington",
+    "wisconsin",
+    "kansas",
+    "minnesota",
+    "delaware",
+    "walking liberty",
+    "capped bust",
+    "early large cent",
+    "large cent",
+    "flowing hair",
+    "draped bust",
+    "franklin",
+    "kennedy",
+    "lincoln",
+    "indian head cent",
+)
+
+_CIRCULATING_DENOM_TOKENS = ("nickel", "cent", "dime", "quarter", "half dollar")
+_BULLION_SERIES_TOKENS = ("gold buffalo", "platinum", "palladium", "gold eagle", "silver eagle", "american buffalo")
+
+
+def _has_token(text: str, token: str) -> bool:
+    return bool(re.search(rf"\b{re.escape(token)}\b", text))
+
+
 def _series_matches(row_series: str, cand_series: str, cand_title: str) -> bool:
     rs = _norm_series(row_series)
     if not rs:
         return False
     cs = _norm_series(cand_series)
     ct = _norm_series(cand_title)
-    if rs == cs or rs in cs or (cs and cs in rs):
+    cand_blob = f"{cs} {ct}".strip()
+
+    # Prevent circulating base-metal/silver series from cross-matching bullion series
+    # (e.g. "Buffalo Nickel" must never match "2024 American Gold Buffalo").
+    row_is_circulating = any(_has_token(rs, tok) for tok in _CIRCULATING_DENOM_TOKENS)
+    cand_is_bullion_conflict = any(_has_token(cand_blob, tok) for tok in _BULLION_SERIES_TOKENS) and not any(
+        _has_token(cand_blob, tok) for tok in ("nickel", "5 cent", "5 cents")
+    )
+    if row_is_circulating and cand_is_bullion_conflict:
+        return False
+    if "gold" in cand_blob.split() and "gold" not in rs.split() and row_is_circulating:
+        return False
+
+    if rs == cs or _has_token(cs, rs) or (cs and len(cs) >= 6 and _has_token(rs, cs)):
         return True
-    # Match distinctive series keywords (e.g. "wisconsin", "morgan", "lincoln", "mercury", "kennedy", "buffalo")
-    for token in (
-        "morgan",
-        "peace",
-        "buffalo",
-        "jefferson",
-        "mercury",
-        "roosevelt",
-        "standing liberty",
-        "washington",
-        "wisconsin",
-        "kansas",
-        "minnesota",
-        "delaware",
-        "walking liberty",
-        "franklin",
-        "kennedy",
-        "lincoln",
-        "indian head",
-    ):
-        if token in rs and (token in cs or token in ct):
+    if len(rs) >= 8 and _has_token(ct, rs):
+        return True
+    for token in _SERIES_BOUNDARY_TOKENS:
+        if _has_token(rs, token) and (_has_token(cs, token) or _has_token(ct, token)):
             return True
     return False
 
@@ -131,7 +161,6 @@ def _make_check(
     key_tier: str = "",
     error_type: str = "",
     catalog_code: str = "",
-    estimated_value_range_usd: str = "",
 ) -> dict[str, Any]:
     cleaned = [str(x).strip() for x in how_to_check if str(x or "").strip()]
     return {
@@ -144,7 +173,6 @@ def _make_check(
         "key_tier": str(key_tier or "").strip(),
         "error_type": str(error_type or "").strip(),
         "catalog_code": str(catalog_code or "").strip(),
-        "estimated_value_range_usd": str(estimated_value_range_usd or "").strip(),
     }
 
 
@@ -333,6 +361,10 @@ def build_spot_checks(
             vc.get("catalog_code")
             or cat_nums.get("FS")
             or cat_nums.get("VAM")
+            or cat_nums.get("Overton")
+            or cat_nums.get("O")
+            or cat_nums.get("Sheldon")
+            or cat_nums.get("S")
             or cat_nums.get("CONECA")
             or cat_nums.get("code")
             or ""
@@ -351,7 +383,6 @@ def build_spot_checks(
                     key_tier=tier,
                     error_type=str(vc.get("error_type") or ""),
                     catalog_code=cat_code,
-                    estimated_value_range_usd=str(vc.get("estimated_value_range_usd") or ""),
                 )
             )
 
@@ -376,6 +407,7 @@ def build_spot_checks(
             or row.get("vam_number")
             or row.get("overton_number")
             or row.get("sheldon_number")
+            or row.get("coneca_number")
             or ""
         )
         rarity = str(row.get("rarity_tier") or "")
@@ -532,7 +564,6 @@ def attach_spot_checks_to_candidate(
                 "diagnostics": c["how_to_check"],
                 "pmd_check": c["pmd_check"],
                 "key_tier": c["key_tier"],
-                "estimated_value_range_usd": c["estimated_value_range_usd"],
             }
             for c in checks
             if c["kind"] == "VARIETY"
