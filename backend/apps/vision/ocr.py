@@ -253,18 +253,35 @@ def parse_ocr_numismatic_hints(
             if digits_match:
                 cert_number = digits_match.group(1)
 
-    # 4. Banknote serial number & paper indicators
+    # 4. Bullion/Geiger cues and serial numbers (banknote vs bar)
+    is_bullion_or_geiger = any(
+        kw in upper
+        for kw in (
+            "GEIGER",
+            "EDELMETALLE",
+            "FEINSILBER",
+            "FINE SILVER",
+            "FINE GOLD",
+            "TROY OZ",
+            ".999",
+            "BULLION",
+            "ASSAY",
+            "BAR",
+        )
+    )
     serial_number = ""
-    serial_match = re.search(r"\b([A-Z]{1,2}\s?\d{8}\s?[A-Z\*])\b", upper)
-    if serial_match:
-        candidate_sn = re.sub(r"\s+", "", serial_match.group(1))
-        if not candidate_sn.startswith(("MS", "PR", "PF", "AU", "VF", "XF")):
-            serial_number = candidate_sn
-    if not serial_number:
-        alt_serial = re.search(r"\b([A-Z]{1,2}\d{7,9}[A-Z\*]?)\b", upper)
-        if alt_serial and not alt_serial.group(1).startswith(("MS", "PR", "PF", "AU", "VF", "XF")):
-            serial_number = alt_serial.group(1)
-    has_banknote_serial = bool(serial_number)
+    has_banknote_serial = False
+    if not is_bullion_or_geiger:
+        serial_match = re.search(r"\b([A-Z]{1,2}\s?\d{8}\s?[A-Z\*])\b", upper)
+        if serial_match:
+            candidate_sn = re.sub(r"\s+", "", serial_match.group(1))
+            if not candidate_sn.startswith(("MS", "PR", "PF", "AU", "VF", "XF")):
+                serial_number = candidate_sn
+        if not serial_number:
+            alt_serial = re.search(r"\b([A-Z]{1,2}\d{7,9}[A-Z\*]?)\b", upper)
+            if alt_serial and not alt_serial.group(1).startswith(("MS", "PR", "PF", "AU", "VF", "XF")):
+                serial_number = alt_serial.group(1)
+        has_banknote_serial = bool(serial_number)
     if not serial_number:
         labeled_serial = re.search(
             r"\b(?:SERIAL\s*(?:NO\.?|NUM(?:BER)?|#)?|S/N|SN)\s*[:#]?\s*([A-Z0-9][A-Z0-9\-/]{3,23})\b",
@@ -272,23 +289,33 @@ def parse_ocr_numismatic_hints(
         )
         if labeled_serial:
             serial_number = labeled_serial.group(1)
+    if not serial_number and is_bullion_or_geiger:
+        _grade_prefixes = ("MS", "PR", "PF", "AU", "VF", "XF", "SP", "AG", "VG", "GD", "FR", "PO")
+        for bar_match in re.finditer(r"\b([A-Z]\s?\d{6,8})\b", upper):
+            cand = re.sub(r"\s+", "", bar_match.group(1))
+            if not cand.startswith(_grade_prefixes):
+                serial_number = cand
+                break
 
-    is_paper = any(
-        kw in upper
-        for kw in (
-            "FEDERAL RESERVE",
-            "SILVER CERTIFICATE",
-            "UNITED STATES NOTE",
-            "TREASURY",
-            "SERIES",
-            "LEGAL TENDER",
-            "BANKNOTE",
-            "PMG",
-            "PCGS BANKNOTE",
-            "GOLDBACK",
-            "NEGOTIABLE INSTRUMENT",
+    is_paper = (
+        any(
+            kw in upper
+            for kw in (
+                "FEDERAL RESERVE",
+                "SILVER CERTIFICATE",
+                "UNITED STATES NOTE",
+                "TREASURY",
+                "SERIES",
+                "LEGAL TENDER",
+                "BANKNOTE",
+                "PMG",
+                "PCGS BANKNOTE",
+                "GOLDBACK",
+                "NEGOTIABLE INSTRUMENT",
+            )
         )
-    ) or has_banknote_serial
+        or has_banknote_serial
+    )
 
     # 5. Year / Series
     year = ""
@@ -534,6 +561,8 @@ def parse_ocr_numismatic_hints(
     elif is_paper:
         category = "PAPER"
     elif any(kw in upper for kw in ("BAR", "INGOT", "GEIGER", "FINE SILVER", "FINE GOLD")) and weight_value > 0:
+        category = "BAR"
+    elif "GEIGER" in upper:
         category = "BAR"
     elif in_flip_2x2:
         category = "COIN"

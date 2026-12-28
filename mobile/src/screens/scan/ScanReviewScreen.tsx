@@ -34,6 +34,7 @@ import { cleanupTempFile } from '../../services/storage';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { manipulateAsync, SaveFormat } from 'expo-image-manipulator';
 import * as Haptics from 'expo-haptics';
+import * as ImagePicker from 'expo-image-picker';
 import {
   Sparkles,
   CheckCircle2,
@@ -56,6 +57,11 @@ import {
   recognizeImageText,
 } from '../../services/nativeVision';
 import { recordSuccessfulScanSave } from '../../services/storeReview';
+import {
+  GEIGER_SERIAL_REQUIRED_MESSAGE,
+  isGeigerSilverBar,
+  normalizeSerialForCompare,
+} from '../../utils/barSerial';
 
 const GRADING_SERVICES = [
   'PCGS',
@@ -315,36 +321,121 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
   const [certNumber, setCertNumber] = useState<string>(
     prefilledCert?.cert_number ? String(prefilledCert.cert_number) : '',
   );
+  const [serialNumber, setSerialNumber] = useState<string>('');
+  const [duplicateSerialMatch, setDuplicateSerialMatch] = useState<{
+    id: string;
+    title: string;
+    value: string;
+  } | null>(null);
   const [visionBusy, setVisionBusy] = useState(false);
 
+  const geigerBar = isGeigerSilverBar({
+    title: name,
+    mint_or_refiner: mintOrRefiner,
+    series,
+    taxonomy_path: taxonomyPath,
+    metal_type: metalType,
+    category,
+  });
+  const geigerSerialMissing = geigerBar && !serialNumber.trim();
+
+  useEffect(() => {
+    const trimmed = serialNumber.trim();
+    const targetNorm = normalizeSerialForCompare(trimmed);
+    if (!targetNorm || targetNorm.length < 3 || typeof api.getItems !== 'function') {
+      setDuplicateSerialMatch(null);
+      return;
+    }
+    setDuplicateSerialMatch(null);
+    let active = true;
+    const timer = setTimeout(() => {
+      void api
+        .getItems({ q: trimmed })
+        .then((res) => {
+          if (!active || !Array.isArray(res)) return;
+          const lowerTitle = name.trim().toLowerCase();
+          const match = res.find((item) => {
+            const snNorm = normalizeSerialForCompare(item.serial_number);
+            const assayNorm = normalizeSerialForCompare(item.assay_serial);
+            const hits = snNorm === targetNorm || assayNorm === targetNorm;
+            if (!hits) return false;
+            if (category === 'CARD' && item.category === 'CARD') {
+              return !lowerTitle || (item.title || '').trim().toLowerCase() === lowerTitle;
+            }
+            return item.category !== 'CARD';
+          });
+          setDuplicateSerialMatch(
+            match ? { id: match.id, title: match.title || 'Existing Item', value: trimmed } : null,
+          );
+        })
+        .catch(() => {
+          // Non-blocking pre-check; backend enforces duplicate checks on save.
+        });
+    }, 350);
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
+  }, [serialNumber, category, name, currentWorkspace?.id]);
+
+  const handlePickBackPhoto = async () => {
+    try {
+      const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
+      if (status !== 'granted') {
+        Alert.alert('Permission Needed', 'Allow photo library access to add the back photo.');
+        return;
+      }
+      const picked = await ImagePicker.launchImageLibraryAsync({
+        mediaTypes: ImagePicker.MediaTypeOptions.Images,
+        quality: 0.92,
+      });
+      if (!picked.canceled && picked.assets?.[0]?.uri) {
+        userTouchedPhotosRef.current = true;
+        setReverseUri(picked.assets[0].uri);
+      }
+    } catch {
+      Alert.alert('Photo Picker Error', 'Could not select back photo.');
+    }
+  };
+
   const handleOnDeviceOcr = async () => {
-    const uri = obverseUri || reverseUri;
-    if (!uri) return;
+    // Check reverse (back) first for bars / Geiger bars where serials are stamped.
+    const preferReverse = category === 'BAR' || geigerBar;
+    const orderedUris = (
+      preferReverse ? [reverseUri, obverseUri] : [obverseUri, reverseUri]
+    ).filter(Boolean) as string[];
+    if (!orderedUris.length) return;
     setVisionBusy(true);
     try {
-      const [ocr, barcodes] = await Promise.all([
-        recognizeImageText(uri),
-        detectImageBarcodes(uri),
-      ]);
-      const barcodeCert = barcodes.find((b) => b.parsed)?.parsed ?? null;
-      const cert = barcodeCert ?? ocr.certCandidates[0] ?? null;
+      const results = await Promise.all(
+        orderedUris.map(async (u) => ({
+          ocr: await recognizeImageText(u),
+          barcodes: await detectImageBarcodes(u),
+        })),
+      );
+      const barcodeCert =
+        results.flatMap((r) => r.barcodes).find((b) => b.parsed)?.parsed ?? null;
+      const allCertCandidates = results.flatMap((r) => r.ocr.certCandidates);
+      const allSerials = Array.from(
+        new Set(results.flatMap((r) => r.ocr.serialCandidates)),
+      );
+      const cert = barcodeCert ?? allCertCandidates[0] ?? null;
       if (cert) {
         setIsGraded(true);
         if (cert.grading_service) setGradingService(cert.grading_service);
         if (cert.grade) setGrade(cert.grade);
         setCertNumber(cert.cert_number);
       }
-      if (ocr.serialCandidates.length > 0 && !notes.includes(ocr.serialCandidates[0])) {
-        setNotes((prev) =>
-          [prev, `Serial: ${ocr.serialCandidates.join(', ')}`].filter(Boolean).join('\n'),
-        );
+      if (allSerials.length > 0) {
+        setSerialNumber(allSerials[0]);
       }
+      const anyAvailable = results.some((r) => r.ocr.available);
       setAiNotice(
         cert
           ? `On-Device Vision found ${cert.grading_service || 'cert'} #${cert.cert_number}.`
-          : ocr.serialCandidates.length > 0
-            ? `On-Device Vision found serial ${ocr.serialCandidates[0]}.`
-            : ocr.available
+          : allSerials.length > 0
+            ? `On-Device Vision found serial ${allSerials[0]}.`
+            : anyAvailable
               ? 'On-Device Vision ran — no cert or serial detected.'
               : 'On-Device Apple Vision is only available on iOS.',
       );
@@ -616,6 +707,20 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
       }
       if (candidate.grade) setGrade(candidate.grade);
       if (candidate.cert_number) setCertNumber(candidate.cert_number);
+    } else if (!prefilledCert) {
+      // Clear stale slab mode when AI identifies an ungraded raw coin/item.
+      const normalizedCandCategory = candidate.category
+        ? normalizeIntakeCategory(candidate.category)
+        : '';
+      if ((normalizedCandCategory && normalizedCandCategory !== 'SLAB') || rawService === 'NONE') {
+        setIsGraded(false);
+      }
+    }
+    const candSerial =
+      (candidate as { serial_number?: string; assay_serial?: string }).serial_number ||
+      (candidate as { assay_serial?: string }).assay_serial;
+    if (candSerial && String(candSerial).trim()) {
+      setSerialNumber(String(candSerial).trim());
     }
 
     // Coin/card graders must stay SLAB/CARD — never keep a mistaken PAPER category for cutouts.
@@ -732,6 +837,7 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
       estimated_grade: estimatedGrade.trim() || undefined,
       ai_confidence: aiConfidence,
       cert_number: isGraded ? certNumber.trim() || undefined : undefined,
+      serial_number: serialNumber.trim() || undefined,
       purchase_price: purchasePrice.trim() || undefined,
       market_value_unit: valuation.trim() || undefined,
       notes: notes.trim() || undefined,
@@ -813,6 +919,17 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
   const handleSaveToVault = async () => {
     if (!name.trim()) {
       Alert.alert('Required', 'Please enter a name for the collectible.');
+      return;
+    }
+    if (geigerSerialMissing) {
+      Alert.alert('Serial Number Required', GEIGER_SERIAL_REQUIRED_MESSAGE);
+      return;
+    }
+    if (duplicateSerialMatch) {
+      Alert.alert(
+        'Duplicate Serial Number',
+        `Serial #${duplicateSerialMatch.value} already exists in your vault (${duplicateSerialMatch.title}).`,
+      );
       return;
     }
 
@@ -1192,6 +1309,80 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
           onChangeText={setName}
           placeholder="e.g. 1921 Morgan Silver Dollar"
           placeholderTextColor="#94A3B8"
+        />
+
+        {geigerSerialMissing && (
+          <View
+            testID="geiger-serial-required-banner"
+            style={[
+              styles.noticeBox,
+              { borderColor: '#F59E0B', backgroundColor: 'rgba(245,158,11,0.12)', marginTop: 10 },
+            ]}
+            accessibilityRole="alert"
+            accessibilityLiveRegion="polite"
+          >
+            <AlertCircle color="#F59E0B" size={16} />
+            <View style={{ flex: 1, gap: 6 }}>
+              <Text style={[styles.noticeText, { color: '#FDE68A' }]}>
+                {GEIGER_SERIAL_REQUIRED_MESSAGE}
+              </Text>
+              {!reverseUri && (
+                <TouchableOpacity
+                  testID="geiger-add-back-photo-btn"
+                  onPress={() => void handlePickBackPhoto()}
+                  style={{
+                    alignSelf: 'flex-start',
+                    paddingHorizontal: 10,
+                    paddingVertical: 6,
+                    borderRadius: 8,
+                    backgroundColor: '#F59E0B',
+                  }}
+                  accessibilityRole="button"
+                >
+                  <Text style={{ color: '#0B0F19', fontSize: 12, fontWeight: '700' }}>
+                    Add Back Photo
+                  </Text>
+                </TouchableOpacity>
+              )}
+            </View>
+          </View>
+        )}
+
+        {duplicateSerialMatch && (
+          <View
+            testID="duplicate-serial-banner"
+            style={[
+              styles.noticeBox,
+              { borderColor: '#EF4444', backgroundColor: 'rgba(239,68,68,0.12)', marginTop: 10 },
+            ]}
+            accessibilityRole="alert"
+            accessibilityLiveRegion="assertive"
+          >
+            <AlertCircle color="#EF4444" size={16} />
+            <Text style={[styles.noticeText, { color: '#FECACA', flex: 1 }]}>
+              {`Duplicate serial #${duplicateSerialMatch.value} already exists in your vault (${duplicateSerialMatch.title}).`}
+            </Text>
+          </View>
+        )}
+
+        <Text style={styles.label}>
+          {geigerBar ? 'Serial Number (Required — Stamped on Back) *' : 'Serial Number'}
+        </Text>
+        <TextInput
+          testID="serial-number-input"
+          style={[
+            styles.input,
+            duplicateSerialMatch
+              ? { borderColor: '#EF4444', borderWidth: 1.5 }
+              : geigerSerialMissing
+                ? { borderColor: '#F59E0B', borderWidth: 1.5 }
+                : null,
+          ]}
+          value={serialNumber}
+          onChangeText={setSerialNumber}
+          placeholder={geigerBar ? 'Stamped back serial (e.g. A1234567)' : 'Note / Bar / Edition serial #'}
+          placeholderTextColor="#94A3B8"
+          autoCapitalize="characters"
         />
 
         <Text style={styles.label}>Taxonomy path</Text>

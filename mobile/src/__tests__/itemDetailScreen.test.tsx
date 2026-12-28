@@ -429,8 +429,8 @@ describe('ItemDetailScreen photo management', () => {
     expect(await screen.findByText('Could not open photo library.')).toBeTruthy();
   });
 
-  it('crops a photo: applies, cancels, and ignores unknown photo ids', async () => {
-    (api.uploadPhoto as jest.Mock).mockResolvedValue({});
+  it('crops a photo: applies, cancels, and replaces in-place without duplicates', async () => {
+    (api.uploadPhoto as jest.Mock).mockResolvedValue({ id: 'p1' });
     await mount();
     await fireEvent.press(screen.getByTestId('photo-crop-btn'));
     expect(screen.getByTestId('crop-uri')).toHaveTextContent('https://x.test/a.jpg');
@@ -439,6 +439,24 @@ describe('ItemDetailScreen photo management', () => {
 
     await fireEvent.press(screen.getByTestId('photo-crop-btn'));
     await fireEvent.press(screen.getByTestId('crop-apply'));
-    await waitFor(() => expect(api.uploadPhoto).toHaveBeenCalledWith('i1', 'file:///cropped.jpg', 'OBVERSE', true, undefined, false, { autoCrop: false }));
+    await waitFor(() =>
+      expect(api.uploadPhoto).toHaveBeenCalledWith(
+        'i1',
+        'file:///cropped.jpg',
+        'OBVERSE',
+        true,
+        undefined,
+        false,
+        { autoCrop: false, replacePhotoId: 'p1' }
+      )
+    );
+    expect(api.deletePhoto).not.toHaveBeenCalled();
+
+    // Legacy backend fallback: if server created a new photo id, delete the superseded original.
+    (api.uploadPhoto as jest.Mock).mockResolvedValueOnce({ id: 'p_new' });
+    (api.deletePhoto as jest.Mock).mockResolvedValueOnce(undefined);
+    await fireEvent.press(screen.getByTestId('photo-crop-btn'));
+    await fireEvent.press(screen.getByTestId('crop-apply'));
+    await waitFor(() => expect(api.deletePhoto).toHaveBeenCalledWith('i1', 'p1'));
   });
 });

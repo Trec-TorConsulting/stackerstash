@@ -153,12 +153,12 @@ function subjectNearFrameEdge(sample: GuidedFrameSample): boolean {
  */
 export function subjectLeavesFrame(box: SubjectBox, edgeClipped = false): boolean {
   const { cx, cy } = boxCenter(box);
-  const centerInFrame = cx >= 0.28 && cx <= 0.72 && cy >= 0.28 && cy <= 0.72;
+  const centerInFrame = cx >= 0.34 && cx <= 0.66 && cy >= 0.34 && cy <= 0.66;
   const cutOff =
-    box.x <= 0.02 ||
-    box.y <= 0.02 ||
-    box.x + box.width >= 0.98 ||
-    box.y + box.height >= 0.98;
+    box.x <= 0.03 ||
+    box.y <= 0.03 ||
+    box.x + box.width >= 0.97 ||
+    box.y + box.height >= 0.97;
   // edgeClipped means the detector saw the subject leaving the frame
   // before any squaring pulled the box inward.
   if (edgeClipped || cutOff) return true;
@@ -250,17 +250,18 @@ export function evaluateGuidedGates(
   const fill = frameBox.width * frameBox.height;
   const { cx, cy } = boxCenter(frameBox);
   const nearEdge = subjectLeavesFrame(frameBox, sample.edgeClipped === true);
-  // Wide in-frame band: the guide tracks the subject (CoinSnap-style). Do not
-  // force the user to walk the phone until the item sits in a tight bullseye.
+  // Keep subjects reasonably centered so corner captures on textured mats
+  // cannot auto-snap before the user centers them.
   const framing =
     !sample.handInFrame &&
     !nearEdge &&
     fill >= config.fillMin &&
     fill <= config.fillMax &&
-    cx >= 0.1 &&
-    cx <= 0.9 &&
-    cy >= 0.1 &&
-    cy <= 0.9;
+    cx >= 0.24 &&
+    cx <= 0.76 &&
+    cy >= 0.24 &&
+    cy <= 0.76 &&
+    Math.hypot(cx - 0.5, cy - 0.5) <= 0.28;
 
   // Downsampled luma sharpness under-scores smooth paper and glossy cards
   // relative to coin rims. Soft-only optical zoom is coin-shaped only, so
@@ -318,8 +319,14 @@ function guidanceFor(
   if (!gates.shapeFit) return 'Hold steady — finding the item';
   if (!gates.framing) {
     const box = sample.previewBox ?? sample.box;
-    const fill = box ? box.width * box.height : 0;
-    if (fill > 0 && fill < 0.22) return 'Hold steady — zooming in';
+    if (box) {
+      const { cx, cy } = boxCenter(box);
+      if (Math.hypot(cx - 0.5, cy - 0.5) > 0.28) {
+        return 'Center the item in the frame';
+      }
+      const fill = box.width * box.height;
+      if (fill > 0 && fill < 0.22) return 'Hold steady — zooming in';
+    }
     return 'Hold steady — tracking the item';
   }
   if (!gates.sharpness) {

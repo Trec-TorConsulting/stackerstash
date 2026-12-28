@@ -131,6 +131,7 @@ Strict rules:
 - PRIVY MARKS, MINT ERRORS & DIE VARIETIES (HIGH-VALUE FACTORS): Carefully inspect obverse and reverse fields for privy marks (2026 250th Anniversary Liberty Bell privy, 9/11 privy, 2020 V75 WWII privy, 2021 O/CC privies, 2024 Star privy, 2025 Eagle/Army/Navy/Marine Corps privies) and mint errors/varieties (Missing Edge Lettering, Wounded Eagle, Cheerios Dollar, DDO/DDR Doubled Die, RPM/OMM, Off-Center, Broadstrike, Wrong Planchet, Cud, Clipped Planchet). Record any detected privy/variety in "variety" (and include it in "title"), and any mint error in "error_type".
 - For trading cards, Pokémon cards, Magic: The Gathering, Yu-Gi-Oh!, Lorcana, One Piece, or sports cards (Topps, Panini, Upper Deck, Bowman, etc.): set "category" to "CARD" (or "SLAB" if inside a PSA/BGS/CGC/SGC/TAG slab), default "metal_type" to "NONE" and "weight_value" to 0 for paper/cardstock, BUT if the card is an actual precious-metal card (solid gold/silver/copper metal card, minted metal collectible, stated troy weight or .999 fineness on the card/COA), set metal_type/weight/purity accordingly and keep category="CARD". Do not confuse finish names like "Gold Parallel" or "Gold Holofoil" with actual metal content. Populate "card_game" (e.g. "Pokémon", "Magic: The Gathering", "Basketball", "Baseball", "Football"), "set_name" (including insert/subset name like "Quest for the Crown"), "set_code", "card_number" (e.g. "4/102", "256", "QC-7"), "serial_number" (for numbered parallels like "0644/2026" or "15/99" on front or back), "rarity", "card_finish" (Holo, Reverse Holo, Full Art, Alt Art, Foil, Refractor, Gold Parallel, Rookie Card / RC, etc.), "card_edition" (1st Edition, Shadowless, Unlimited, etc.), "language", and "raw_condition" (NM, LP, MP, HP, DMG) if ungraded.
 - SERIAL NUMBERS (ALL CATEGORIES): Whenever ANY scanned item—paper currency/banknotes (including US dollar bills, star notes, Goldbacks, Silverbacks, and slabbed banknotes), bullion bars, coins, rounds, medals, CoA/assay cards, trading cards, or slabs—displays a visible serial number, control number, or numbered edition (e.g. "0142/1000"), ALWAYS transcribe it into "serial_number" (separate from any grading-slab "cert_number").
+- GEIGER EDELMETALLE SILVER BAR SERIAL NUMBER RULE: Geiger Edelmetalle silver bars ALWAYS carry a unique stamped serial number on the reverse (back) (e.g. "A 1234567", "A1234567", "B0123456", or stamped digits on the textured LEV/Schloss Güldengossa reverse or matching assay card). ALWAYS inspect the reverse image carefully and transcribe the stamped serial number into "serial_number" (normalized without extra internal spaces when clear). Never confuse ".999" fineness, year, or weight ("1 OZ", "100 G", "10 OZ", "1 KG") with a serial number.
 - For Goldbacks (Aurum/Goldback Inc. 24K .9999 gold foil voluntary currency notes across Utah, Nevada, New Hampshire, Wyoming, South Dakota, Florida, Oklahoma, Arizona, Idaho, California, etc.), NEVER confuse fractional Goldbacks with troy-ounce bullion: 1/4 = 0.00025 ozt (1/4,000), 1/2 = 0.0005 ozt (1/2,000), 1 = 0.001 ozt (1/1,000), 2 = 0.002 ozt (1/500), 5 = 0.005 ozt (1/200), 10 = 0.01 ozt (1/100), 25 = 0.025 ozt (1/40), 50 = 0.05 ozt (1/20), 100 = 0.1 ozt (1/10). Set category="PAPER", metal_type="GOLD", purity=0.9999, weight_unit="OZ_T", and read the exact year and serial number printed on the note.
 - For micro / fractional precious-metal ROUNDS and tiny capsule pieces (Air-Tite / direct-fit capsules, "micro gold", novelty themes like 420/cannabis leaf, Liquid Bullion, Monarch Precious Metals, etc.): ALWAYS read stamped weight legends such as "1/500 OZT", "1/1000 oz", "1/2000 oz", "0.5g", "1g" before guessing. Set category="ROUND", weight_unit to match the stamp (OZ_T for troy fractions, G for gram stamps), purity from the stamp (.999 / .9999), and NEVER invent 1 oz bullion weight or leave weight_value=0 when a fractional legend is visible or strongly implied. Typical dens: 1/2000 ozt=0.0005, 1/1000 ozt=0.001, 1/500 ozt=0.002, 1/250 ozt=0.004, 1/10 g=0.1g, 0.5g, 1g. Put the stamped fraction into "denomination" (e.g. "1/500 ozt").
 - CRITICAL WEIGHT & METAL ACCURACY RULE: Weight and metal type drive melt and valuation directly—read the exact stamped denomination/weight/metal legend before outputting fields:
@@ -570,6 +571,25 @@ def _normalize_candidate(
     ):
         if raw.get(meta_key) not in (None, "", [], {}):
             candidate[meta_key] = raw[meta_key]
+    from apps.catalog.serial_rules import (
+        GEIGER_MISSING_SERIAL_WARNING,
+        is_geiger_silver_bar,
+    )
+
+    if is_geiger_silver_bar(
+        title=str(candidate.get("title") or ""),
+        mint_or_refiner=str(candidate.get("mint_or_refiner") or ""),
+        series=str(candidate.get("series") or ""),
+        taxonomy_path=str(candidate.get("taxonomy_path") or ""),
+        metal_type=str(candidate.get("metal_type") or ""),
+        category=str(candidate.get("category") or ""),
+    ) and not str(candidate.get("serial_number") or "").strip():
+        auth = dict(candidate.get("authenticity") or {})
+        warnings = list(auth.get("warnings") or [])
+        if GEIGER_MISSING_SERIAL_WARNING not in warnings:
+            warnings.append(GEIGER_MISSING_SERIAL_WARNING)
+        auth["warnings"] = warnings
+        candidate["authenticity"] = auth
     return candidate
 
 

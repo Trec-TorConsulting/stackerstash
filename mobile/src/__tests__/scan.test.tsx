@@ -453,6 +453,63 @@ describe('Scan Section Tests', () => {
       expect(screen.getByDisplayValue('5 Utah Goldback')).toBeTruthy();
     });
 
+    it('clears stale slab grading mode when AI identifies an ungraded raw coin', async () => {
+      (api.identifyImages as jest.Mock).mockResolvedValue({
+        confidence: 0.92,
+        candidates: [
+          {
+            title: '1921 Morgan Silver Dollar',
+            category: 'COIN',
+            year: 1921,
+            metal_type: 'SILVER',
+            grading_service: 'NONE',
+            confidence: 0.92,
+          },
+        ],
+      });
+      (api.createItem as jest.Mock).mockResolvedValue({ id: 'item_raw_morgan', title: '1921 Morgan Silver Dollar' });
+      (api.uploadPhoto as jest.Mock).mockResolvedValue({ id: 'photo_raw_1', is_primary: true });
+
+      await render(
+        <QueryClientProvider client={queryClient}>
+          <ScanReviewScreen
+            {...defaultProps}
+            route={{
+              params: {
+                ...defaultProps.route.params,
+                shapeMode: 'slab' as const,
+              },
+            }}
+          />
+        </QueryClientProvider>
+      );
+
+      await waitFor(() => {
+        expect(screen.getByDisplayValue('1921 Morgan Silver Dollar')).toBeTruthy();
+      });
+
+      await act(async () => {
+        fireEvent.press(screen.getByTestId('save-to-vault-btn'));
+      });
+
+      await waitFor(() => {
+        expect(api.createItem).toHaveBeenCalledWith(
+          expect.objectContaining({
+            category: 'COIN',
+            grading_service: 'NONE',
+          })
+        );
+        expect(api.uploadPhoto).toHaveBeenCalledWith(
+          'item_raw_morgan',
+          'file:///path/obverse.jpg',
+          'OBVERSE',
+          true,
+          'coin',
+          true
+        );
+      });
+    });
+
     it('toggles contextual slab details and saves grading information', async () => {
       (api.createItem as jest.Mock).mockResolvedValue({ id: 'item_slab_1', name: 'PCGS MS65 Morgan' });
       (api.uploadPhoto as jest.Mock).mockResolvedValue({ id: 'photo_1', is_primary: true });

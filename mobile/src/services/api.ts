@@ -862,7 +862,7 @@ export const api = {
     isPrimary = false,
     shapeHint?: string,
     removeBackground = true,
-    options: { autoCrop?: boolean; idempotencyKey?: string } = {}
+    options: { autoCrop?: boolean; idempotencyKey?: string; replacePhotoId?: string } = {}
   ) => {
     const form = new FormData();
     const filename = fileUri.split('/').pop() || 'photo.jpg';
@@ -875,6 +875,9 @@ export const api = {
     form.append('clean_cutout', String(removeBackground));
     if (shapeHint) {
       form.append('shape_hint', shapeHint);
+    }
+    if (options.replacePhotoId) {
+      form.append('replace_photo_id', options.replacePhotoId);
     }
 
     const key =

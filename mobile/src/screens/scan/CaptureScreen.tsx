@@ -72,7 +72,7 @@ const REVERSE_ARM_MS = 4000;
 /** Back needs a bit longer than the front so a flipping hand does not auto-snap. */
 const REVERSE_LOCK_CONFIG: GuidedLockConfig = {
   ...DEFAULT_GUIDED_LOCK_CONFIG,
-  lockReadyMs: 450,
+  lockReadyMs: 400,
   softFailTolerance: 6,
   maxCenterDelta: 0.18,
   minIoU: 0.28,
@@ -348,13 +348,12 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
       } else if (Date.now() >= zoomGuidanceUntil.current && next.guidance) {
         setGuidanceText(next.guidance);
       }
-      // Green already means "Capturing". On the back, snap then — don't wait
-      // for another progress climb or for the live label to rematch the front.
-      // The lock itself already used the front shape.
-      const reverseGreen = stepRef.current === 'reverse' && (next.lockReady || next.completed);
+      // Require full lock completion on reverse as well so a brief green flicker
+      // during a flip does not fire the shutter prematurely.
+      const reverseDone = stepRef.current === 'reverse' && next.completed;
       const frontDone = stepRef.current !== 'reverse' && next.completed;
       const aboutToSnap =
-        (reverseGreen || frontDone) &&
+        (reverseDone || frontDone) &&
         autoSnapRef.current &&
         Date.now() >= snapCooldownUntil.current;
       // A zoom ramp on this same frame arms a cooldown and drops the lock,
@@ -523,14 +522,18 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
           return;
         }
         const finalCaptures = { obverseUri, reverseUri };
+        const capturedShape = shapeRef.current;
 
         setStep('obverse');
         setStagedCaptures({ obverseUri: null, reverseUri: null });
         normalizedObverseRef.current = null;
+        frontShapeRef.current = null;
+        shapeRef.current = 'coin';
+        setDetectedShape('coin');
 
         navigation.navigate('ScanReview', {
           captures: finalCaptures,
-          shapeMode: shapeRef.current,
+          shapeMode: capturedShape,
           ...(detectedCertRef.current ? { prefilledCert: detectedCertRef.current } : {}),
         });
         setDetectedCert(null);

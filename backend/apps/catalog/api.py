@@ -1466,22 +1466,30 @@ def _check_duplicate_serial_number(
     title: str | None = None,
     exclude_item_id: UUID | None = None,
 ) -> None:
+    from apps.catalog.serial_rules import normalize_serial_for_compare
+
     cleaned = (serial_number or "").strip()
-    if not cleaned:
+    target_norm = normalize_serial_for_compare(cleaned)
+    if not target_norm:
         return
-    qs = CollectionItem.objects.filter(workspace=workspace, serial_number__iexact=cleaned)
+    qs = CollectionItem.objects.filter(workspace=workspace).exclude(
+        Q(serial_number="") & Q(assay_serial="")
+    )
     if exclude_item_id is not None:
         qs = qs.exclude(id=exclude_item_id)
     if (category or "").upper() == CollectionItem.Category.CARD:
         qs = qs.filter(category=CollectionItem.Category.CARD, title__iexact=(title or "").strip())
     else:
         qs = qs.exclude(category=CollectionItem.Category.CARD)
-    existing = qs.first()
-    if existing is not None:
-        raise HttpError(
-            409,
-            f"An item with serial number '{cleaned}' already exists in this workspace ({existing.title}).",
-        )
+    for row in qs.only("id", "title", "serial_number", "assay_serial"):
+        if (
+            normalize_serial_for_compare(row.serial_number) == target_norm
+            or normalize_serial_for_compare(row.assay_serial) == target_norm
+        ):
+            raise HttpError(
+                409,
+                f"An item with serial number '{cleaned}' already exists in this workspace ({row.title}).",
+            )
 
 
 _EDITABLE_ITEM_FIELDS = {
@@ -1716,11 +1724,30 @@ def create_item(request, payload: ItemIn):
     _validate_item_choices_and_bounds(data)
     if payload.status != CollectionItem.Status.SOLD:
         assert_can_add_active_items(request.workspace.owner, adding=1)
+    from apps.catalog.serial_rules import (
+        GEIGER_SERIAL_REQUIRED_ERROR,
+        is_geiger_silver_bar,
+    )
+
     container = _validate_container(request.workspace, payload.container_id)
+    effective_serial = (payload.serial_number or "").strip() or (payload.assay_serial or "").strip()
+    if (
+        payload.intake_source
+        in (CollectionItem.IntakeSource.CAMERA, CollectionItem.IntakeSource.UPLOAD)
+        and is_geiger_silver_bar(
+            title=payload.title,
+            mint_or_refiner=payload.mint_or_refiner,
+            series=payload.series,
+            metal_type=payload.metal_type,
+            category=payload.category,
+        )
+        and not effective_serial
+    ):
+        raise HttpError(400, GEIGER_SERIAL_REQUIRED_ERROR)
     _check_duplicate_cert_number(request.workspace, payload.cert_number)
     _check_duplicate_serial_number(
         request.workspace,
-        payload.serial_number,
+        effective_serial,
         category=payload.category,
         title=payload.title,
     )
@@ -1774,7 +1801,7 @@ def create_item(request, payload: ItemIn):
         ai_confidence=None,
         ai_enrichment_pending=False,
         ai_enqueued_at=None,
-        serial_number=payload.serial_number.strip(),
+        serial_number=effective_serial,
         purchase_price=payload.purchase_price,
         purchase_date=payload.purchase_date,
         vendor=payload.vendor,
@@ -2248,6 +2275,18 @@ def update_item(request, item_id: UUID, payload: ItemPatch):
             title=data.get("title") or item.title,
             exclude_item_id=item.id,
         )
+    if "assay_serial" in data:
+        data["assay_serial"] = (data["assay_serial"] or "").strip()
+        if data["assay_serial"]:
+            _check_duplicate_serial_number(
+                request.workspace,
+                data["assay_serial"],
+                category=data.get("category") or item.category,
+                title=data.get("title") or item.title,
+                exclude_item_id=item.id,
+            )
+            if not (data.get("serial_number") if "serial_number" in data else item.serial_number):
+                data["serial_number"] = data["assay_serial"]
     if "container_id" in data:
         item.container = _validate_container(request.workspace, data.pop("container_id"))
     taxonomy_path = data.pop("taxonomy_path", None)
@@ -2523,12 +2562,15 @@ def _item_shape_hint(item: CollectionItem, label: str) -> str | None:
     if item.is_card_item or item.grading_service in CollectionItem.CARD_GRADING_SERVICES:
         return "rect"
     # Coin slab services (NGC/PCGS/ICG/…) win over a mistaken PAPER category — never note-crop holders.
-    if (
-        item.category == CollectionItem.Category.SLAB
-        or (
-            item.grading_service not in ("", CollectionItem.GradingService.NONE)
-            and item.grading_service not in _PAPER_GRADING_SERVICES
-            and item.grading_service not in CollectionItem.CARD_GRADING_SERVICES
+    # Guard against raw COIN/ROUND items carrying a stray grading_service with no grade or cert.
+    has_grade_or_cert = bool((item.grade or "").strip() or (item.cert_number or "").strip())
+    if item.category == CollectionItem.Category.SLAB or (
+        item.grading_service not in ("", CollectionItem.GradingService.NONE)
+        and item.grading_service not in _PAPER_GRADING_SERVICES
+        and item.grading_service not in CollectionItem.CARD_GRADING_SERVICES
+        and (
+            item.category not in (CollectionItem.Category.COIN, CollectionItem.Category.ROUND)
+            or has_grade_or_cert
         )
     ):
         return "slab"
@@ -2571,13 +2613,13 @@ def _item_shape_hint(item: CollectionItem, label: str) -> str | None:
         # Flip holders are near-square; do not steal coin-primary cutouts via sibling aspect.
         if aspect >= 1.25 and item.category != CollectionItem.Category.FLIPPER:
             return "rect"
-    if (
-        item.category in (
-            CollectionItem.Category.COIN,
-            CollectionItem.Category.ROUND,
-            CollectionItem.Category.FLIPPER,
-        )
-        and item.grading_service == CollectionItem.GradingService.NONE
+    if item.category in (
+        CollectionItem.Category.COIN,
+        CollectionItem.Category.ROUND,
+        CollectionItem.Category.FLIPPER,
+    ) and (
+        item.grading_service in ("", CollectionItem.GradingService.NONE)
+        or not has_grade_or_cert
     ):
         return "coin"
     return None
@@ -2595,15 +2637,18 @@ def upload_item_photo(
     remove_background: bool = Form(False),
     clean_cutout: bool = Form(False),
     shape_hint: str | None = Form(None),
+    replace_photo_id: UUID | None = Form(None),
 ):
     """Upload a photo. Honors an optional ``Idempotency-Key`` header: a retry with the same key
-    returns the photo created by the first attempt instead of creating a duplicate."""
+    returns the photo created by the first attempt instead of creating a duplicate.
+    Pass ``replace_photo_id`` to replace an existing photo on this item in-place (e.g. manual crop)."""
+    resolved_replace_id = replace_photo_id if isinstance(replace_photo_id, (UUID, str)) else None
     headers = getattr(request, "headers", None)
     key = ((headers.get("Idempotency-Key") if headers else None) or "").strip()[:128]
     if not key:
         return _upload_item_photo_core(
             request, item_id, file, label, is_primary, auto_crop,
-            remove_background, clean_cutout, shape_hint,
+            remove_background, clean_cutout, shape_hint, resolved_replace_id,
         )
     require_editor(request)
     existing = (
@@ -2617,7 +2662,7 @@ def upload_item_photo(
         return Status(201, _photo_to_out(existing.photo))
     result = _upload_item_photo_core(
         request, item_id, file, label, is_primary, auto_crop,
-        remove_background, clean_cutout, shape_hint,
+        remove_background, clean_cutout, shape_hint, resolved_replace_id,
     )
     photo_id = getattr(result.value if hasattr(result, "value") else result, "id", None)
     if photo_id:
@@ -2673,16 +2718,23 @@ def _upload_item_photo_core(
     remove_background: bool,
     clean_cutout: bool,
     shape_hint: str | None,
+    replace_photo_id: UUID | None = None,
 ):
     """
     Upload a photo. When ``auto_crop`` is true (default) the server detects the
     item's edges and crops to them. When ``remove_background`` or ``clean_cutout``
     is true, the server extracts a clean, transparent cutout (circular for coins,
     rectangular for slabs/notes). Clients send ``auto_crop=false`` when they
-    have already cropped the photo.
+    have already cropped the photo. When ``replace_photo_id`` is provided, the
+    existing photo record is updated in-place instead of creating a duplicate.
     """
     require_editor(request)
     item = get_object_or_404(CollectionItem, id=item_id, workspace=request.workspace)
+    replace_photo: ItemPhoto | None = None
+    if replace_photo_id is not None:
+        replace_photo = get_object_or_404(
+            ItemPhoto, id=replace_photo_id, item=item, workspace=request.workspace
+        )
     if label not in dict(ItemPhoto.Label.choices):
         raise HttpError(400, f"Invalid photo label: {label}")
 
@@ -2709,7 +2761,7 @@ def _upload_item_photo_core(
     make_primary = is_primary or not has_existing
 
     # Graded coin slabs: one Front/Back capture → coin cutout + full-holder companion.
-    if _should_split_graded_slab_photos(item, label, do_clean_cutout=do_clean_cutout):
+    if replace_photo is None and _should_split_graded_slab_photos(item, label, do_clean_cutout=do_clean_cutout):
         try:
             coin_res, slab_res = extract_coin_and_slab_images(raw_bytes, enhance=True)
         except Exception as exc:
@@ -2851,6 +2903,48 @@ def _upload_item_photo_core(
         thumb_content = ContentFile(thumb_bytes, name=f"thumb-{label.lower()}.{thumb_ext}")
     except Exception:
         thumb_content = None
+
+    if replace_photo is not None:
+        old_name = replace_photo.image.name
+        old_thumb_name = replace_photo.thumbnail.name if replace_photo.thumbnail else ""
+        replace_primary = bool(is_primary or replace_photo.is_primary)
+        if replace_primary:
+            item.photos.exclude(id=replace_photo.id).update(is_primary=False)
+        replace_photo.image.save(
+            f"photo-{label.lower()}.{ext}",
+            ContentFile(processed_bytes),
+            save=False,
+        )
+        if thumb_content is not None:
+            replace_photo.thumbnail.save(
+                thumb_content.name,
+                thumb_content,
+                save=False,
+            )
+        replace_photo.label = label
+        replace_photo.is_primary = replace_primary
+        replace_photo.width = width
+        replace_photo.height = height
+        replace_photo.is_locked = not bool(auto_crop)
+        replace_photo.save(
+            update_fields=[
+                "image",
+                "thumbnail",
+                "label",
+                "is_primary",
+                "width",
+                "height",
+                "is_locked",
+            ]
+        )
+        apply_variants(replace_photo, processed_bytes)
+        if old_name and old_name != replace_photo.image.name:
+            replace_photo.image.storage.delete(old_name)
+        if old_thumb_name and old_thumb_name != (
+            replace_photo.thumbnail.name if replace_photo.thumbnail else ""
+        ):
+            replace_photo.thumbnail.storage.delete(old_thumb_name)
+        return Status(201, _photo_to_out(replace_photo))
 
     if make_primary:
         item.photos.update(is_primary=False)
