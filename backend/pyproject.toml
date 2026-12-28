@@ -1,6 +1,6 @@
 [project]
 name = "stackerstash-backend"
-version = "0.1.0"
+version = "0.21.0"
 description = "Enterprise-grade multi-tenant backend for Stacker Stash (coins, paper currency, and bullion collection tracking)"
 requires-python = ">=3.12"
 dependencies = [

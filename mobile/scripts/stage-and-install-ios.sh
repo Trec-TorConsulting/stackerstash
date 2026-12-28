@@ -67,6 +67,14 @@ ditto "$SRC" "$STAGED"
 rm -f "$STAGED/ip.txt"
 cp "$HBC" "$STAGED/main.jsbundle"
 
+SRC_PLIST="$MOBILE/ios/StackerStash/Info.plist"
+if [[ -f "$SRC_PLIST" && -f "$STAGED/Info.plist" ]]; then
+  SHORT_VER="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$SRC_PLIST" 2>/dev/null || true)"
+  BUILD_VER="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$SRC_PLIST" 2>/dev/null || true)"
+  [[ -n "$SHORT_VER" ]] && /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $SHORT_VER" "$STAGED/Info.plist"
+  [[ -n "$BUILD_VER" ]] && /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $BUILD_VER" "$STAGED/Info.plist"
+fi
+
 ENT="/tmp/StackersStash.entitlements"
 codesign -d --entitlements :- "$SRC" >"$ENT" 2>/dev/null
 codesign --force --deep --sign "$IDENTITY" --entitlements "$ENT" "$STAGED"
