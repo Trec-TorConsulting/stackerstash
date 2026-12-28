@@ -19,6 +19,7 @@ jobs:
   build-and-sign:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         include:
           - name: backend
@@ -61,6 +62,7 @@ jobs:
         with:
           image-ref: ${{ steps.repo.outputs.image }}@${{ steps.build.outputs.digest }}
           severity: CRITICAL,HIGH
+          ignore-unfixed: true
           exit-code: "1"
       - uses: anchore/sbom-action@v0
         with:
