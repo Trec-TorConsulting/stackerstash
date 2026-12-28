@@ -123,6 +123,12 @@
       "sha256": "09540fd805aba7f9ca001e83d0261fe51d2b1d4486ebe08ae6cdf55ba3e33c18",
       "bytes": 708409,
       "row_count": 766
+    },
+    "verification_profiles": {
+      "file": "chunks/verification_profiles.json",
+      "sha256": "8090dd7ab7224213fb6ee9b0c7bc18dcfbcf19dbd59b64e765c9404259e308f4",
+      "bytes": 17539,
+      "row_count": 32
     }
   }
 }
