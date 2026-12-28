@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { View, ActivityIndicator, StyleSheet } from 'react-native';
+import { View, ActivityIndicator, StyleSheet, Platform } from 'react-native';
 import {
   NavigationContainer,
   CommonActions,
@@ -17,6 +17,7 @@ import { ContainersScreen } from '../screens/vault/ContainersScreen';
 import { ErrorBoundary } from '../components/ErrorBoundary';
 import { OfflineBanner, useOfflineBannerVisible } from '../components/OfflineBanner';
 import { OfflineSyncManager } from '../components/OfflineSyncManager';
+import { BiometricLockOverlay } from '../components/BiometricLockOverlay';
 import { getPendingInviteToken, setPendingInviteToken } from '../services/storage';
 import { VaultHomeScreen } from '../screens/vault/VaultHomeScreen';
 import { ItemDetailScreen } from '../screens/vault/ItemDetailScreen';
@@ -54,6 +55,12 @@ export const linking: LinkingOptions<any> = {
       InviteAccept: 'invite/:token',
       Main: {
         screens: {
+          VaultTab: {
+            screens: {
+              ItemDetail: 'item/:id',
+            },
+          },
+          PortfolioTab: 'portfolio',
           ScanTab: {
             // `stackerstash://scan` focuses the tab without wiping ScanReview.
             // `stackerstash://scan/capture` forces a fresh Capture (tooling / Scan Next).
@@ -95,12 +102,18 @@ function VaultStack() {
       <VaultStackNav.Screen
         name="Containers"
         component={ContainersScreen}
-        options={{ title: 'Storage Containers' }}
+        options={{
+          title: 'Storage Containers',
+          ...(Platform.OS === 'ios' ? { presentation: 'formSheet' as const } : {}),
+        }}
       />
       <VaultStackNav.Screen
         name="ImportCsv"
         component={ImportCsvScreen}
-        options={{ title: 'Import Collection' }}
+        options={{
+          title: 'Import Collection',
+          ...(Platform.OS === 'ios' ? { presentation: 'formSheet' as const } : {}),
+        }}
       />
     </VaultStackNav.Navigator>
   );
@@ -278,7 +291,7 @@ function MainTabs() {
 }
 
 const RootNavigatorInner: React.FC = () => {
-  const { user, isLoading } = useAuth();
+  const { user, isLoading, logout } = useAuth();
   const bannerVisible = useOfflineBannerVisible();
   const insets = useSafeAreaInsets();
 
@@ -331,6 +344,7 @@ const RootNavigatorInner: React.FC = () => {
           </Stack.Navigator>
         </NavigationContainer>
       </SafeAreaInsetsContext.Provider>
+      {user ? <BiometricLockOverlay onSignOut={() => void logout()} /> : null}
     </View>
   );
 };

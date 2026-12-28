@@ -14,7 +14,7 @@ import { useAuth } from '../../context/AuthContext';
 import { api } from '../../services/api';
 
 export const LoginScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
-  const { login, loginWithPasskey, verifyMfa } = useAuth();
+  const { login, loginWithPasskey, loginWithApple, verifyMfa } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [mfaToken, setMfaToken] = useState<string | null>(null);
@@ -56,6 +56,26 @@ export const LoginScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleAppleLogin = async () => {
+    setError(null);
+    setLoading(true);
+    try {
+      const res = await loginWithApple();
+      if (res?.mfaRequired && res.mfaToken) {
+        setMfaToken(res.mfaToken);
+        setMfaCode('');
+      }
+    } catch (err: any) {
+      setError(err?.message || 'Sign in with Apple failed.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleGoogleLogin = () => {
+    setError('Google sign-in is available on the web app. Use Apple, Passkey, or email on iOS.');
   };
 
   const showGoogle = Boolean(providers.google_client_id);
@@ -225,6 +245,7 @@ export const LoginScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
               {showGoogle && (
                 <TouchableOpacity
                   style={styles.secondaryBtn}
+                  onPress={handleGoogleLogin}
                   disabled={loading}
                   testID="google-login-btn"
                   accessibilityRole="button"
@@ -237,6 +258,7 @@ export const LoginScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
               {showApple && (
                 <TouchableOpacity
                   style={styles.secondaryBtn}
+                  onPress={handleAppleLogin}
                   disabled={loading}
                   testID="apple-login-btn"
                   accessibilityRole="button"

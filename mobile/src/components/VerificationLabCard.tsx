@@ -2,7 +2,13 @@ import React, { useMemo, useState } from 'react';
 import { StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { ShieldAlert, ShieldCheck, Volume2 } from 'lucide-react-native';
 import { isDeviceOffline } from '../hooks/useNetworkStatus';
+import { useMagnetometerCheck } from '../hooks/useMagnetometerCheck';
 import { apiFetch } from '../services/api';
+import {
+  buildAcousticVerificationPayload,
+  captureAcousticPing,
+} from '../services/nativeAcousticPing';
+import { readBleScaleGrams, scanBleDevices } from '../services/nativeBluetooth';
 import {
   enqueueOfflineVerification,
   evaluatePhysicalChecks,
@@ -37,6 +43,70 @@ export const VerificationLabCard: React.FC<VerificationLabCardProps> = ({ item, 
   const [magnetic, setMagnetic] = useState<MagneticResponse>('UNKNOWN');
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [pingBusy, setPingBusy] = useState(false);
+  const [bleBusy, setBleBusy] = useState(false);
+  const magnetometer = useMagnetometerCheck();
+
+  const handleAcousticPing = async () => {
+    setPingBusy(true);
+    setStatusMsg('Listening… strike the coin gently now.');
+    try {
+      const outcome = await captureAcousticPing(profile);
+      setStatusMsg(outcome.summary);
+      if (outcome.available && outcome.peaks.length > 0) {
+        const body = buildAcousticVerificationPayload(outcome);
+        try {
+          if (await isDeviceOffline()) {
+            await enqueueOfflineVerification(item.id, body);
+          } else {
+            await apiFetch(`/catalog/items/${item.id}/verifications`, {
+              method: 'POST',
+              body: JSON.stringify(body),
+            });
+            onSaved?.();
+          }
+        } catch {
+          await enqueueOfflineVerification(item.id, body);
+        }
+      }
+    } catch (err: any) {
+      setStatusMsg(err?.message || 'Acoustic ping failed.');
+    } finally {
+      setPingBusy(false);
+    }
+  };
+
+  const handleMagPreScreen = async () => {
+    setStatusMsg('Measuring ambient field… hold a neodymium magnet near the coin.');
+    const res = await magnetometer.runCheck(1800);
+    if (res) {
+      setMagnetic(res.classification);
+      setStatusMsg(res.message);
+    }
+  };
+
+  const handleBleScale = async () => {
+    setBleBusy(true);
+    setStatusMsg('Scanning for BLE pocket scale…');
+    try {
+      const devices = await scanBleDevices('scale', 3000);
+      if (!devices.length) {
+        setStatusMsg('No BLE scale found nearby. Ensure it is powered on and advertising.');
+        return;
+      }
+      const grams = await readBleScaleGrams(devices[0].id, 6000);
+      if (grams == null) {
+        setStatusMsg(`Connected to ${devices[0].name} but received unrecognized weight bytes.`);
+        return;
+      }
+      setWeightG(grams.toFixed(2));
+      setStatusMsg(`Captured ${grams.toFixed(2)}g from ${devices[0].name}.`);
+    } catch (err: any) {
+      setStatusMsg(err?.message || 'BLE scale read failed.');
+    } finally {
+      setBleBusy(false);
+    }
+  };
 
   const evalRes = evaluatePhysicalChecks(profile, {
     weightG: weightG ? Number(weightG) : null,
@@ -226,6 +296,41 @@ export const VerificationLabCard: React.FC<VerificationLabCardProps> = ({ item, 
         {evalRes.overallStatus}
         {evalRes.measuredSg != null ? ` · SG ${evalRes.measuredSg.toFixed(4)}` : ''} — {evalRes.message}
       </Text>
+
+      <View style={styles.toggleRow}>
+        <TouchableOpacity
+          testID="acoustic-ping-btn"
+          style={styles.pill}
+          disabled={pingBusy}
+          onPress={() => void handleAcousticPing()}
+          accessibilityRole="button"
+          accessibilityLabel="Listen for coin ping"
+        >
+          <Text style={styles.pillText}>{pingBusy ? 'Listening…' : 'Listen for Coin Ping'}</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          testID="mag-prescreen-btn"
+          style={styles.pill}
+          disabled={magnetometer.running}
+          onPress={() => void handleMagPreScreen()}
+          accessibilityRole="button"
+          accessibilityLabel="Magnetometer pre-screen"
+        >
+          <Text style={styles.pillText}>
+            {magnetometer.running ? 'Measuring…' : 'Mag Pre-Screen'}
+          </Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          testID="ble-scale-btn"
+          style={styles.pill}
+          disabled={bleBusy}
+          onPress={() => void handleBleScale()}
+          accessibilityRole="button"
+          accessibilityLabel="Read weight from BLE scale"
+        >
+          <Text style={styles.pillText}>{bleBusy ? 'Scanning…' : 'BLE Scale'}</Text>
+        </TouchableOpacity>
+      </View>
 
       <TouchableOpacity style={styles.saveBtn} onPress={handleSave} disabled={busy} accessibilityRole="button">
         <Text style={styles.saveText}>{busy ? 'Saving…' : 'Log Verification Check'}</Text>

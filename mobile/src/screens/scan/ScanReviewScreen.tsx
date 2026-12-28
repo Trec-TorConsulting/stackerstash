@@ -49,6 +49,13 @@ import {
 import { mergeIdentifyFaces, type FieldConflict } from '../../scan/identifyMerge';
 import { normalizeImage } from '../../scan/normalizeImage';
 import { evaluateImageUriGlare } from '../../scan/assist/reviewGlare';
+import {
+  detectImageBarcodes,
+  isNativeVisionAvailable,
+  liftSubjectFromImage,
+  recognizeImageText,
+} from '../../services/nativeVision';
+import { recordSuccessfulScanSave } from '../../services/storeReview';
 
 const GRADING_SERVICES = [
   'PCGS',
@@ -135,7 +142,7 @@ export const ScanReviewScreen: React.FC<ScanReviewProps> = (props) => {
 };
 
 const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
-  const { captures, shapeMode, identifySession } = route.params || {};
+  const { captures, shapeMode, identifySession, prefilledCert } = route.params || {};
   const queryClient = useQueryClient();
   const insets = useSafeAreaInsets();
   const { user, currentWorkspace } = useAuth();
@@ -300,10 +307,74 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
   const [identifyConflicts, setIdentifyConflicts] = useState<FieldConflict[]>([]);
 
   // Contextual Slab / Graded state
-  const [isGraded, setIsGraded] = useState<boolean>(shapeMode === 'slab');
-  const [gradingService, setGradingService] = useState<string>('PCGS');
-  const [grade, setGrade] = useState<string>('');
-  const [certNumber, setCertNumber] = useState<string>('');
+  const [isGraded, setIsGraded] = useState<boolean>(shapeMode === 'slab' || Boolean(prefilledCert));
+  const [gradingService, setGradingService] = useState<string>(
+    prefilledCert?.grading_service ? String(prefilledCert.grading_service).toUpperCase() : 'PCGS',
+  );
+  const [grade, setGrade] = useState<string>(prefilledCert?.grade ? String(prefilledCert.grade) : '');
+  const [certNumber, setCertNumber] = useState<string>(
+    prefilledCert?.cert_number ? String(prefilledCert.cert_number) : '',
+  );
+  const [visionBusy, setVisionBusy] = useState(false);
+
+  const handleOnDeviceOcr = async () => {
+    const uri = obverseUri || reverseUri;
+    if (!uri) return;
+    setVisionBusy(true);
+    try {
+      const [ocr, barcodes] = await Promise.all([
+        recognizeImageText(uri),
+        detectImageBarcodes(uri),
+      ]);
+      const barcodeCert = barcodes.find((b) => b.parsed)?.parsed ?? null;
+      const cert = barcodeCert ?? ocr.certCandidates[0] ?? null;
+      if (cert) {
+        setIsGraded(true);
+        if (cert.grading_service) setGradingService(cert.grading_service);
+        if (cert.grade) setGrade(cert.grade);
+        setCertNumber(cert.cert_number);
+      }
+      if (ocr.serialCandidates.length > 0 && !notes.includes(ocr.serialCandidates[0])) {
+        setNotes((prev) =>
+          [prev, `Serial: ${ocr.serialCandidates.join(', ')}`].filter(Boolean).join('\n'),
+        );
+      }
+      setAiNotice(
+        cert
+          ? `On-Device Vision found ${cert.grading_service || 'cert'} #${cert.cert_number}.`
+          : ocr.serialCandidates.length > 0
+            ? `On-Device Vision found serial ${ocr.serialCandidates[0]}.`
+            : ocr.available
+              ? 'On-Device Vision ran — no cert or serial detected.'
+              : 'On-Device Apple Vision is only available on iOS.',
+      );
+    } catch (err: any) {
+      setAiNotice(err?.message || 'On-Device OCR failed.');
+    } finally {
+      setVisionBusy(false);
+    }
+  };
+
+  const handleLiftSubject = async (side: 'obverse' | 'reverse') => {
+    const uri = side === 'obverse' ? obverseUri : reverseUri;
+    if (!uri) return;
+    setVisionBusy(true);
+    try {
+      const cutoutUri = await liftSubjectFromImage(uri);
+      if (!cutoutUri) {
+        setAiNotice('Foreground subject lifting is only available on iOS 17+.');
+        return;
+      }
+      userTouchedPhotosRef.current = true;
+      if (side === 'obverse') setObverseUri(cutoutUri);
+      else setReverseUri(cutoutUri);
+      setAiNotice(`Background removed for ${side} photo via Apple Vision.`);
+    } catch (err: any) {
+      setAiNotice(err?.message || 'Could not isolate subject foreground.');
+    } finally {
+      setVisionBusy(false);
+    }
+  };
 
   // Financial fields
   const [purchasePrice, setPurchasePrice] = useState<string>('');
@@ -807,6 +878,7 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
 
       setUploadStatus('success');
       await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+      void recordSuccessfulScanSave();
 
       queryClient.invalidateQueries({ queryKey: ['items'] });
       queryClient.invalidateQueries({ queryKey: ['summary'] });
@@ -998,6 +1070,54 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
           </>
         )}
       </TouchableOpacity>
+      {isNativeVisionAvailable() && (obverseUri || reverseUri) ? (
+        <View style={{ flexDirection: 'row', gap: 8, marginTop: 8 }}>
+          <TouchableOpacity
+            testID="vision-ocr-btn"
+            style={[
+              styles.rotateBtn,
+              {
+                flex: 1,
+                backgroundColor: '#1E293B',
+                borderRadius: 10,
+                paddingVertical: 10,
+                alignItems: 'center',
+              },
+            ]}
+            disabled={visionBusy}
+            onPress={() => void handleOnDeviceOcr()}
+            accessibilityRole="button"
+            accessibilityLabel="Run on-device Vision OCR and barcode scan"
+          >
+            <Text style={{ color: '#FDE68A', fontSize: 12, fontWeight: '700' }}>
+              {visionBusy ? 'Analyzing…' : 'On-Device OCR'}
+            </Text>
+          </TouchableOpacity>
+          {obverseUri ? (
+            <TouchableOpacity
+              testID="vision-cutout-btn"
+              style={[
+                styles.rotateBtn,
+                {
+                  flex: 1,
+                  backgroundColor: '#1E293B',
+                  borderRadius: 10,
+                  paddingVertical: 10,
+                  alignItems: 'center',
+                },
+              ]}
+              disabled={visionBusy}
+              onPress={() => void handleLiftSubject('obverse')}
+              accessibilityRole="button"
+              accessibilityLabel="Remove background with Apple Vision"
+            >
+              <Text style={{ color: '#CBD5E1', fontSize: 12, fontWeight: '700' }}>
+                Remove Background
+              </Text>
+            </TouchableOpacity>
+          ) : null}
+        </View>
+      ) : null}
       {platformScansRemaining != null ? (
         <Text style={{ color: '#94A3B8', fontSize: 12, marginTop: 8 }} testID="platform-scans-remaining">
           {platformScansRemaining} platform scans left this month

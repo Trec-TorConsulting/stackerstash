@@ -49,6 +49,9 @@ import { normalizeImage } from '../../scan/normalizeImage';
 import { capturesAreSameSide } from '../../scan/sideDifference';
 import { useWorkspacePermissions } from '../../hooks/useWorkspacePermissions';
 import { ViewOnlyNotice } from '../../components/ViewOnlyNotice';
+import { useCameraLevel } from '../../hooks/useCameraLevel';
+import { parseSlabBarcode, type ParsedSlabBarcode } from '../../lib/certPatterns';
+import { isNfcSupported, scanNfcTag } from '../../services/nativeNfc';
 
 export type { ScanShapeMode };
 
@@ -140,6 +143,37 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
   const [guideColor, setGuideColor] = useState('#F59E0B');
   const [detectedShape, setDetectedShape] = useState<ScanShapeMode>('coin');
   const [frameAspect, setFrameAspect] = useState(ANALYSIS_FRAME_ASPECT);
+  const [detectedCert, setDetectedCert] = useState<ParsedSlabBarcode | null>(null);
+  const detectedCertRef = useRef<ParsedSlabBarcode | null>(null);
+  detectedCertRef.current = detectedCert;
+  const cameraLevel = useCameraLevel(isFocused);
+  const nfcSupported = isNfcSupported();
+
+  const handleBarcodeScanned = useCallback((rawValue: string) => {
+    const parsed = parseSlabBarcode(rawValue, 'SLAB');
+    if (!parsed) return;
+    if (detectedCertRef.current?.cert_number === parsed.cert_number) return;
+    setDetectedCert(parsed);
+    void Promise.resolve(
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success),
+    ).catch(() => undefined);
+  }, []);
+
+  const handleNfcSlabTap = useCallback(async () => {
+    try {
+      const scan = await scanNfcTag('Hold your iPhone near the NFC slab tag.');
+      if (scan.parsedCert) {
+        setDetectedCert(scan.parsedCert);
+        void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined);
+      } else if (scan.url) {
+        setGuidanceText(`NFC tag read: ${scan.url}`);
+      } else {
+        setGuidanceText('NFC tag read — no slab certificate URL found.');
+      }
+    } catch (err: any) {
+      setErrorMessage(err?.message || 'NFC scan cancelled or unavailable.');
+    }
+  }, []);
 
   const cameraRef = useRef<GuidedCameraHandle>(null);
   const frameAspectRef = useRef(ANALYSIS_FRAME_ASPECT);
@@ -497,7 +531,9 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
         navigation.navigate('ScanReview', {
           captures: finalCaptures,
           shapeMode: shapeRef.current,
+          ...(detectedCertRef.current ? { prefilledCert: detectedCertRef.current } : {}),
         });
+        setDetectedCert(null);
       }
     } catch (err: any) {
       console.warn('Capture error:', err);
@@ -684,6 +720,7 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
           torch={torch}
           zoom={opticalZoom}
           flashMode={flashMode}
+          onCodeScanned={handleBarcodeScanned}
         />
       ) : null}
       {mappedOverlay ? (
@@ -827,6 +864,45 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
         </View>
 
         <View style={styles.bottomAssist} pointerEvents="box-none">
+          {detectedCert && (
+            <TouchableOpacity
+              testID="live-cert-pill"
+              style={[
+                styles.guidanceBox,
+                { borderWidth: 1, borderColor: '#22C55E', backgroundColor: 'rgba(20,83,45,0.88)' },
+              ]}
+              onPress={() => setDetectedCert(null)}
+              accessibilityRole="button"
+              accessibilityLabel={`Detected ${detectedCert.grading_service || 'slab'} cert ${detectedCert.cert_number}. Tap to dismiss.`}
+            >
+              <Text style={[styles.guidanceText, { color: '#BBF7D0' }]}>
+                {`Slab Detected: ${detectedCert.grading_service || 'CERT'} #${detectedCert.cert_number}${detectedCert.grade ? ` · ${detectedCert.grade}` : ''}`}
+              </Text>
+            </TouchableOpacity>
+          )}
+          {cameraLevel.available && (
+            <View testID="camera-level-pill" style={[styles.guidanceBox, { paddingVertical: 4 }]}>
+              <Text
+                style={[
+                  styles.guidanceText,
+                  { fontSize: 11, color: cameraLevel.isLevel ? '#6EE7B7' : '#FCD34D' },
+                ]}
+              >
+                {cameraLevel.hint}
+              </Text>
+            </View>
+          )}
+          {nfcSupported && (
+            <TouchableOpacity
+              testID="nfc-slab-scan-btn"
+              style={[styles.autoSnapButton, { minHeight: 36, paddingHorizontal: 14 }]}
+              onPress={() => void handleNfcSlabTap()}
+              accessibilityRole="button"
+              accessibilityLabel="Scan NFC slab tag"
+            >
+              <Text style={styles.autoSnapText}>Tap NFC Slab</Text>
+            </TouchableOpacity>
+          )}
           <View style={styles.guidanceBox} testID="capture-guidance-pill">
             <Text style={styles.guidanceText} accessibilityLiveRegion="polite">
               {guidanceText}

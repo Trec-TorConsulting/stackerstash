@@ -46,3 +46,7 @@ Signing uses your local Apple Development identity and the embedded team provisi
 ## Universal Links & App Links
 
 Production universal/app links (`https://stackerstash.com/invite/*` and `/items/*`) are generated at container startup from the `APPLE_TEAM_ID` and `ANDROID_CERT_SHA256` environment variables. When unset, the `/.well-known/` files return HTTP 404 rather than publishing placeholder IDs.
+
+## Native iOS Capabilities (Personal vs. Paid Apple Team)
+
+The `mobile/plugins/withStackersIosCapabilities.js` plugin always syncs `Info.plist` usage descriptions (`NSMicrophoneUsageDescription`, `NFCReaderUsageDescription`, `NSBluetoothAlwaysUsageDescription`, `NSMotionUsageDescription`). Four capabilities require a paid Apple Developer Program team (`Sign in with Apple`, `Associated Domains`, `NFC Tag Reading`, and `App Groups`), so they are only written to `StackerStash.entitlements` when `STACKERS_PAID_APPLE_ENTITLEMENTS=1` is set during prebuild. Local Personal Team builds keep `StackerStash.entitlements` empty so Xcode signs and deploys cleanly while still running `AVAudioEngine`/`vDSP`, `Vision`, `CryptoKit`, `CoreBluetooth`, `CoreSpotlight`, `AppIntents`, `LocalAuthentication`, `CoreMotion`, and `StoreReview`.

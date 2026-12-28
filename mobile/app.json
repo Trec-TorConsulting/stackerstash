@@ -57,6 +57,10 @@
         "ITSAppUsesNonExemptEncryption": false,
         "NSCameraUsageDescription": "Allow Stacker Stash to access your camera to scan coins, currency, slabs, and collectibles.",
         "NSPhotoLibraryUsageDescription": "Allow Stacker Stash to select collectible images from your library.",
+        "NSMicrophoneUsageDescription": "Allow Stacker Stash to use the microphone for acoustic coin ping authenticity verification.",
+        "NFCReaderUsageDescription": "Allow Stacker Stash to read and write NFC tags on graded slabs, containers, and emergency packets.",
+        "NSBluetoothAlwaysUsageDescription": "Allow Stacker Stash to connect to Bluetooth pocket gram scales and portable thermal label printers.",
+        "NSMotionUsageDescription": "Allow Stacker Stash to use motion and magnetometer sensors for camera leveling and magnetic pre-screening.",
         "NSAppTransportSecurity": {
           "NSAllowsArbitraryLoads": false,
           "NSExceptionDomains": {
@@ -96,14 +100,8 @@
     },
     "plugins": [
       "expo-secure-store",
-      [
-        "expo-camera",
-        {
-          "cameraPermission": "Allow Stacker Stash to access your camera to scan coins, currency, slabs, and collectibles.",
-          "recordAudioAndroid": false,
-          "microphonePermission": false
-        }
-      ],
+      "expo-apple-authentication",
+      "expo-local-authentication",
       [
         "expo-image-picker",
         {
@@ -114,6 +112,7 @@
       "@sentry/react-native",
       "expo-sharing",
       "expo-iap",
+      "./plugins/withStackersIosCapabilities",
       "./plugins/withStackersTlsPinning",
       "./plugins/withStackersScreenSecurity",
       "./plugins/withStackersReleaseSigning",

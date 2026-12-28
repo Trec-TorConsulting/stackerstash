@@ -26,6 +26,9 @@ import { formatVaultWeight } from '../../utils/itemSpecs';
 import { useAuth } from '../../context/AuthContext';
 import { useWorkspacePermissions } from '../../hooks/useWorkspacePermissions';
 import { ItemFormModal } from './ItemFormModal';
+import { showVaultItemQuickActions } from '../../components/VaultItemActions';
+import { indexVaultItemsInSpotlight } from '../../services/nativeSpotlightAndWidgets';
+import { printBleLabel, scanBleDevices } from '../../services/nativeBluetooth';
 import {
   Search,
   Plus,
@@ -167,6 +170,11 @@ export const VaultHomeScreen: React.FC<{ navigation: any }> = ({ navigation }) =
   );
 
   useEffect(() => subscribeOfflineQueue(setQueuedScans), []);
+
+  useEffect(() => {
+    if (!rawItems.length) return;
+    void indexVaultItemsInSpotlight(rawItems);
+  }, [rawItems]);
 
   useEffect(() => {
     if (dataSaver || rawItems.length === 0) return;
@@ -313,6 +321,34 @@ export const VaultHomeScreen: React.FC<{ navigation: any }> = ({ navigation }) =
       <TouchableOpacity
         style={styles.itemCard}
         onPress={() => navigation.navigate('ItemDetail', { id: item.id })}
+        onLongPress={() =>
+          showVaultItemQuickActions(item, {
+            onViewDetails: (target) => navigation.navigate('ItemDetail', { id: target.id }),
+            onVerify: () => navigation.navigate('MoreTab', { screen: 'VerificationLab' }),
+            onPrintLabel: (target) => {
+              void (async () => {
+                try {
+                  const printers = await scanBleDevices('printer', 3000);
+                  if (!printers.length) {
+                    Alert.alert('No Printer Found', 'Power on a BLE thermal label printer and try again.');
+                    return;
+                  }
+                  await printBleLabel(printers[0].id, {
+                    title: target.title || target.name || 'Item',
+                    subtitle: [target.category, target.metal_type, target.grade || target.estimated_grade]
+                      .filter(Boolean)
+                      .join(' · '),
+                    barcode: target.cert_number || String(target.id).slice(0, 12),
+                    price: target.market_value ? `$${target.market_value}` : undefined,
+                  });
+                  Alert.alert('Label Printed', `Sent label to ${printers[0].name}.`);
+                } catch (err: any) {
+                  Alert.alert('BLE Print Failed', err?.message || 'Could not print label.');
+                }
+              })();
+            },
+          })
+        }
         accessibilityRole="button"
         accessibilityLabel={`${itemName}${item.year ? `, ${item.year}` : ''}${itemValue ? `, value ${itemValue}` : ''}`}
         accessibilityHint="Opens item details"
