@@ -154,6 +154,27 @@ Strict rules:
 - Set "ai_confidence" between 0.0 and 1.0.
 """
 
+OLLAMA_IDENTIFICATION_PROMPT = """Identify this collectible (coin, banknote/Goldback, bullion bar/round, trading/sports card, or graded slab).
+Return ONLY a compact JSON object (omit empty/zero fields) with applicable keys:
+{"category":"COIN|PAPER|BAR|ROUND|CARD|SLAB|OTHER","title":"","country":"","year":"","mint_or_refiner":"","denomination":"","series":"","metal_type":"NONE|GOLD|SILVER|PLATINUM|PALLADIUM|COPPER","weight_value":0,"weight_unit":"OZ_T|G|KG|OZ_AVDP","purity":0.999,"grading_service":"NONE|PCGS|NGC|PMG|PCGS_BANKNOTE|CACG|ANACS|ICG|SEGS|PSA|BGS|CGC|SGC|TAG|OTHER","cert_number":"","grade":"","slab_designation":"","variety":"","error_type":"","estimated_grade":"","serial_number":"","card_game":"","set_name":"","set_code":"","card_number":"","rarity":"","card_finish":"","card_edition":"","language":"","raw_condition":"","estimated_value_usd":0,"ai_confidence":0.0,"notes":"","authenticity":{"is_physical_item":true,"is_pic_of_pic":false,"is_synthetic_or_edited":false,"front_back_consistent":true,"warnings":[]}}
+Rules:
+- Read visible inscriptions carefully; never invent years, mints, cert_numbers, or serial_numbers.
+- Only set grading_service to a major grader if that name/logo is visibly legible; for PCGS spec/cert labels put only digits after the slash in cert_number; preserve Details/Genuine grades.
+- Transcribe visible serial numbers (banknotes, Geiger/bullion bars, COAs, numbered cards) into serial_number.
+- Keep stamped fractional/metric/AVDP weights accurate (e.g. 1/1000 ozt=0.001 OZ_T, 1 KG=1.0 KG, 1 AVDP OZ copper=1.0 OZ_AVDP); Goldbacks are PAPER GOLD 0.9999 OZ_T at denomination/1000.
+- Circulating coins in 2x2 flips keep category=COIN (not bullion). Paper trading cards keep metal_type=NONE.
+"""
+
+
+def _build_ollama_prompt(full_prompt: str, max_tail_chars: int = 1600) -> str:
+    """Keep Ollama vision requests comfortably within a 4096-token context window."""
+    if full_prompt.startswith(IDENTIFICATION_PROMPT):
+        tail = full_prompt[len(IDENTIFICATION_PROMPT) :].strip()
+        if tail:
+            return f"{OLLAMA_IDENTIFICATION_PROMPT}\n{tail[:max_tail_chars]}\n"
+        return OLLAMA_IDENTIFICATION_PROMPT
+    return full_prompt[: len(OLLAMA_IDENTIFICATION_PROMPT) + max_tail_chars]
+
 
 def _get_secret(workspace: Workspace, provider: str) -> str:
     return resolve_workspace_secret(workspace, provider)
@@ -2118,12 +2139,14 @@ def _identify_with_platform_ollama(
     )
     min_conf = float(getattr(settings, "PLATFORM_OLLAMA_MIN_CONFIDENCE", 0.70))
     try:
-        ollama_images = _prepare_images_for_vision(images, max_dimension=768)
+        ollama_images = _build_vision_composite(
+            _prepare_images_for_vision(images, max_dimension=768), max_side=768
+        )
         res = _call_ollama_vision(
             ollama_images,
             platform_url,
             model_name,
-            prompt,
+            _build_ollama_prompt(prompt),
             timeout=max(3.0, timeout),
         )
         parsed = dict(res.get("parsed") or {})
@@ -3153,12 +3176,14 @@ def identify_images(
             provider_errors.append("Ollama: Skipped (request time budget exhausted)")
         else:
             try:
-                ollama_images = _prepare_images_for_vision(images, max_dimension=768)
+                ollama_images = _build_vision_composite(
+                    _prepare_images_for_vision(images, max_dimension=768), max_side=768
+                )
                 res = _call_ollama_vision(
                     ollama_images,
                     ollama_url,
                     ollama_model,
-                    prompt,
+                    _build_ollama_prompt(prompt),
                     timeout=min(25.0, remaining),
                 )
                 if deadline - time.monotonic() >= 6.0:
