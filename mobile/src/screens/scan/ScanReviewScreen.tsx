@@ -19,7 +19,12 @@ import { PmdTriageWizard } from '../../components/PmdTriageWizard';
 import { GradingModifiersSection, type GradingModifiersValue } from '../../components/GradingModifiersSection';
 import { ExperienceModeSwitcher } from '../../components/ExperienceModeSwitcher';
 import { formatBeginnerCallouts, normalizeExperienceMode, type ExperienceMode } from '../../utils/experienceMode';
-import { routeCatalogCodeToField, type AttributionPatch } from '../../utils/attribution';
+import {
+  findSpecificDieMarkerOverlay,
+  isEligibleForCoinTriage,
+  routeCatalogCodeToField,
+  type AttributionPatch,
+} from '../../utils/attribution';
 import { useAuth } from '../../context/AuthContext';
 import {
   getAskBeforeByokEscalation,
@@ -1733,46 +1738,91 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
             </View>
           ) : null}
 
-          <TouchableOpacity
-            style={styles.aiButton}
-            onPress={() => setTriageOpen((o) => !o)}
-            accessibilityRole="button"
-          >
-            <Text style={styles.aiButtonText}>
-              {triageOpen ? 'Hide PMD vs Error Triage' : 'PMD vs Error Triage'}
-            </Text>
-          </TouchableOpacity>
+          {(() => {
+            const scanCatalogCode =
+              spotChecks.find((c) => c.kind === 'VARIETY' && c.catalog_code)?.catalog_code ||
+              fsNumber ||
+              vamNumber ||
+              overtonNumber ||
+              sheldonNumber ||
+              conecaNumber;
+            const specificOverlay = findSpecificDieMarkerOverlay({
+              series,
+              title: name,
+              year,
+              catalogCode: scanCatalogCode,
+            });
+            const canTriageScan = isEligibleForCoinTriage({
+              category,
+              title: name,
+              series,
+              error_type: errorType,
+              fs_number: fsNumber,
+              vam_number: vamNumber,
+              overton_number: overtonNumber,
+              sheldon_number: sheldonNumber,
+              coneca_number: conecaNumber,
+              error_classification: errorClassification,
+            });
+            if (!canTriageScan) return null;
+            return (
+              <>
+                <TouchableOpacity
+                  style={styles.aiButton}
+                  onPress={() => setTriageOpen((o) => !o)}
+                  accessibilityRole="button"
+                >
+                  <Text style={styles.aiButtonText}>
+                    {triageOpen ? 'Hide PMD vs Error Triage' : 'PMD vs Error Triage'}
+                  </Text>
+                </TouchableOpacity>
 
-          {triageOpen ? (
-            <PmdTriageWizard
-              seriesHint={series || name}
-              onApplyOutcome={(patch: AttributionPatch) => {
-                setAttributionStatus(patch.attribution_status);
-                setErrorClassification(patch.error_classification);
-                setPmdType(patch.pmd_type);
-                if (patch.fs_number) setFsNumber(patch.fs_number);
-                if (patch.vam_number) setVamNumber(patch.vam_number);
-                if (patch.overton_number) setOvertonNumber(patch.overton_number);
-                if (patch.sheldon_number) setSheldonNumber(patch.sheldon_number);
-                if (patch.coneca_number) setConecaNumber(patch.coneca_number);
-                setTriageOpen(false);
-              }}
-              onClose={() => setTriageOpen(false)}
-            />
-          ) : null}
+                {triageOpen ? (
+                  <PmdTriageWizard
+                    seriesHint={series || name}
+                    itemTitle={name}
+                    knownVarietyTitle={specificOverlay?.title || null}
+                    onApplyOutcome={(patch: AttributionPatch) => {
+                      setAttributionStatus(patch.attribution_status);
+                      setErrorClassification(patch.error_classification);
+                      setPmdType(patch.pmd_type);
+                      if (patch.fs_number) setFsNumber(patch.fs_number);
+                      if (patch.vam_number) setVamNumber(patch.vam_number);
+                      if (patch.overton_number) setOvertonNumber(patch.overton_number);
+                      if (patch.sheldon_number) setSheldonNumber(patch.sheldon_number);
+                      if (patch.coneca_number) setConecaNumber(patch.coneca_number);
+                      setTriageOpen(false);
+                    }}
+                    onClose={() => setTriageOpen(false)}
+                  />
+                ) : null}
+              </>
+            );
+          })()}
 
           {spotChecks.length > 0 ? (
             <View style={{ gap: 8 }}>
-              {spotChecks.some((c) => c.kind === 'VARIETY') ? (
-                <DieMarkerOverlay
-                  series={series}
-                  title={name}
-                  year={year}
-                  catalogCode={spotChecks.find((c) => c.kind === 'VARIETY' && c.catalog_code)?.catalog_code}
-                  obverseImageUrl={obverseUri}
-                  reverseImageUrl={reverseUri}
-                />
-              ) : null}
+              {(() => {
+                if (!spotChecks.some((c) => c.kind === 'VARIETY')) return null;
+                const overlayDef = findSpecificDieMarkerOverlay({
+                  series,
+                  title: name,
+                  year,
+                  catalogCode: spotChecks.find((c) => c.kind === 'VARIETY' && c.catalog_code)?.catalog_code,
+                });
+                if (!overlayDef) return null;
+                return (
+                  <DieMarkerOverlay
+                    overlay={overlayDef}
+                    series={series}
+                    title={name}
+                    year={year}
+                    catalogCode={spotChecks.find((c) => c.kind === 'VARIETY' && c.catalog_code)?.catalog_code}
+                    obverseImageUrl={obverseUri}
+                    reverseImageUrl={reverseUri}
+                  />
+                );
+              })()}
               {spotChecks.map((chk, idx) => (
                 <View key={`${chk.kind}-${idx}`} style={styles.errorBox}>
                   <View style={{ flex: 1, gap: 4 }}>

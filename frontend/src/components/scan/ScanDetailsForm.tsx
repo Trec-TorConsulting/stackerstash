@@ -4,6 +4,8 @@ import type { SpotCheckItem } from "../../lib/api";
 import {
   ATTRIBUTION_STATUS_LABELS,
   ERROR_CLASSIFICATION_LABELS,
+  findSpecificDieMarkerOverlay,
+  isEligibleForCoinTriage,
   PMD_TYPE_LABELS,
   type AttributionPatch,
 } from "../../lib/attribution";
@@ -1078,39 +1080,65 @@ export function ScanDetailsForm({
           aria-label="Check your coin"
           className="rounded-xl border border-amber-500/30 bg-amber-500/5 p-4 space-y-3"
         >
-          <div className="flex flex-wrap items-center gap-2">
-            <ShieldAlert className="h-4 w-4 text-amber-400 shrink-0" />
-            <h3 className="text-sm font-semibold text-amber-200">Check your coin</h3>
-            <span className="text-[11px] text-amber-300/80 ml-auto">
-              {spotChecks.length} check{spotChecks.length === 1 ? "" : "s"}
-            </span>
-            <button
-              type="button"
-              onClick={() => setTriageOpen((o) => !o)}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 hover:border-amber-500/50 text-[11px] font-medium text-slate-200 transition"
-            >
-              <ShieldQuestion className="h-3.5 w-3.5 text-amber-400" />
-              {triageOpen ? "Hide PMD Triage" : "PMD vs Error Triage"}
-            </button>
-          </div>
-          {triageOpen && (
-            <PmdTriageWizard
-              seriesHint={form.series || form.title}
-              onApplyOutcome={applyTriage}
-              onClose={() => setTriageOpen(false)}
-            />
-          )}
-          {spotChecks.some((c) => c.kind === "VARIETY") && (
-            <DieMarkerOverlay
-              series={form.series}
-              title={form.title}
-              year={form.year}
-              mintMark={form.mint_mark}
-              catalogCode={spotChecks.find((c) => c.kind === "VARIETY" && c.catalog_code)?.catalog_code}
-              obverseImageUrl={obversePreviewUrl}
-              reverseImageUrl={reversePreviewUrl}
-            />
-          )}
+          {(() => {
+            const scanCatalogCode =
+              spotChecks.find((c) => c.kind === "VARIETY" && c.catalog_code)?.catalog_code ||
+              form.fs_number ||
+              form.vam_number ||
+              form.overton_number ||
+              form.sheldon_number ||
+              form.coneca_number;
+            const specificOverlay = findSpecificDieMarkerOverlay({
+              series: form.series,
+              title: form.title,
+              year: form.year,
+              mintMark: form.mint_mark,
+              catalogCode: scanCatalogCode,
+            });
+            const canTriage = isEligibleForCoinTriage(form);
+            return (
+              <>
+                <div className="flex flex-wrap items-center gap-2">
+                  <ShieldAlert className="h-4 w-4 text-amber-400 shrink-0" />
+                  <h3 className="text-sm font-semibold text-amber-200">Check your coin</h3>
+                  <span className="text-[11px] text-amber-300/80 ml-auto">
+                    {spotChecks.length} check{spotChecks.length === 1 ? "" : "s"}
+                  </span>
+                  {canTriage && (
+                    <button
+                      type="button"
+                      onClick={() => setTriageOpen((o) => !o)}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 hover:border-amber-500/50 text-[11px] font-medium text-slate-200 transition"
+                    >
+                      <ShieldQuestion className="h-3.5 w-3.5 text-amber-400" />
+                      {triageOpen ? "Hide PMD Triage" : "PMD vs Error Triage"}
+                    </button>
+                  )}
+                </div>
+                {triageOpen && canTriage && (
+                  <PmdTriageWizard
+                    seriesHint={form.series || form.title}
+                    itemTitle={form.title}
+                    knownVarietyTitle={specificOverlay?.title || null}
+                    onApplyOutcome={applyTriage}
+                    onClose={() => setTriageOpen(false)}
+                  />
+                )}
+                {spotChecks.some((c) => c.kind === "VARIETY") && specificOverlay && (
+                  <DieMarkerOverlay
+                    overlay={specificOverlay}
+                    series={form.series}
+                    title={form.title}
+                    year={form.year}
+                    mintMark={form.mint_mark}
+                    catalogCode={scanCatalogCode}
+                    obverseImageUrl={obversePreviewUrl}
+                    reverseImageUrl={reversePreviewUrl}
+                  />
+                )}
+              </>
+            );
+          })()}
           <div className="space-y-2.5">
             {spotChecks.map((chk, idx) => (
               <div

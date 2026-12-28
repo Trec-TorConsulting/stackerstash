@@ -23,6 +23,8 @@ interface TreeNode {
 
 interface PmdTriageWizardProps {
   seriesHint?: string;
+  itemTitle?: string;
+  knownVarietyTitle?: string | null;
   onApplyOutcome: (patch: AttributionPatch) => void;
   onClose?: () => void;
 }
@@ -35,6 +37,8 @@ const NODE_BY_ID = Object.fromEntries(NODES.map((n) => [n.id, n]));
  */
 export const PmdTriageWizard: React.FC<PmdTriageWizardProps> = ({
   seriesHint = '',
+  itemTitle = '',
+  knownVarietyTitle = null,
   onApplyOutcome,
   onClose,
 }) => {
@@ -114,6 +118,17 @@ export const PmdTriageWizard: React.FC<PmdTriageWizardProps> = ({
           ) : null}
         </View>
       </View>
+
+      {itemTitle || seriesHint ? (
+        <View style={styles.contextBanner} testID="pmd-triage-item-context">
+          <Text style={styles.contextTitle}>Triaging: {itemTitle || seriesHint}</Text>
+          <Text style={styles.contextSub}>
+            {knownVarietyTitle
+              ? `Known variety: ${knownVarietyTitle}`
+              : 'No cataloged die varieties for this date — use to distinguish mint errors from post-mint damage.'}
+          </Text>
+        </View>
+      ) : null}
 
       {outcome ? (
         <View style={styles.body}>
@@ -233,4 +248,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   applyBtnText: { color: '#0B0F19', fontSize: 13, fontWeight: '700' },
+  contextBanner: {
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#1E293B',
+    backgroundColor: '#131B2E',
+    paddingHorizontal: 10,
+    paddingVertical: 7,
+    gap: 2,
+  },
+  contextTitle: { color: '#E2E8F0', fontSize: 11, fontWeight: '600' },
+  contextSub: { color: '#94A3B8', fontSize: 11 },
 });

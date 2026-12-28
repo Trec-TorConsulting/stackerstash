@@ -22,6 +22,8 @@ interface TreeNode {
 
 interface PmdTriageWizardProps {
   seriesHint?: string;
+  itemTitle?: string;
+  knownVarietyTitle?: string | null;
   onApplyOutcome: (patch: AttributionPatch) => void;
   onClose?: () => void;
 }
@@ -33,7 +35,13 @@ const NODE_BY_ID = Object.fromEntries(NODES.map((n) => [n.id, n]));
  * Offline-capable PMD vs. Mint Error triage decision tree grounded in
  * clean-room Error-Ref.com taxonomy.
  */
-export function PmdTriageWizard({ seriesHint = "", onApplyOutcome, onClose }: PmdTriageWizardProps) {
+export function PmdTriageWizard({
+  seriesHint = "",
+  itemTitle = "",
+  knownVarietyTitle = null,
+  onApplyOutcome,
+  onClose,
+}: PmdTriageWizardProps) {
   const [history, setHistory] = useState<string[]>([]);
   const [currentId, setCurrentId] = useState<string>(triageTree.start_node_id);
   const [outcome, setOutcome] = useState<TriageOutcome | null>(null);
@@ -124,6 +132,22 @@ export function PmdTriageWizard({ seriesHint = "", onApplyOutcome, onClose }: Pm
           )}
         </div>
       </div>
+
+      {(itemTitle || seriesHint) && (
+        <div
+          className="rounded-lg border border-slate-800 bg-slate-900/70 px-3 py-2 space-y-0.5"
+          data-testid="pmd-triage-item-context"
+        >
+          <p className="text-[11px] font-medium text-slate-200">
+            Triaging: {itemTitle || seriesHint}
+          </p>
+          <p className="text-[11px] text-slate-400">
+            {knownVarietyTitle
+              ? `Known variety: ${knownVarietyTitle}`
+              : "No cataloged die varieties for this date — use to distinguish mint errors from post-mint damage."}
+          </p>
+        </div>
+      )}
 
       {outcome ? (
         <div className="space-y-3">
