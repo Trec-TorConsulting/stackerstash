@@ -3,6 +3,12 @@ name: Release Images & SBOM
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Optional semver tag to publish (e.g. 0.21.0)"
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -30,13 +36,18 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+      - id: repo
+        run: |
+          OWNER="${GITHUB_REPOSITORY_OWNER,,}"
+          echo "image=ghcr.io/${OWNER}/stackerstash-${{ matrix.name }}" >> "$GITHUB_OUTPUT"
       - id: meta
         uses: docker/metadata-action@v5
         with:
-          images: ghcr.io/${{ github.repository_owner }}/stackerstash-${{ matrix.name }}
+          images: ${{ steps.repo.outputs.image }}
           tags: |
             type=sha,prefix=sha-
             type=semver,pattern={{version}}
+            type=raw,value=${{ inputs.version }},enable=${{ github.event_name == 'workflow_dispatch' && inputs.version != '' }}
       - id: build
         uses: docker/build-push-action@v6
         with:
@@ -46,18 +57,18 @@ jobs:
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-      - uses: aquasecurity/trivy-action@0.33.1
+      - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
-          image-ref: ghcr.io/${{ github.repository_owner }}/stackerstash-${{ matrix.name }}@${{ steps.build.outputs.digest }}
+          image-ref: ${{ steps.repo.outputs.image }}@${{ steps.build.outputs.digest }}
           severity: CRITICAL,HIGH
           exit-code: "1"
       - uses: anchore/sbom-action@v0
         with:
-          image: ghcr.io/${{ github.repository_owner }}/stackerstash-${{ matrix.name }}@${{ steps.build.outputs.digest }}
+          image: ${{ steps.repo.outputs.image }}@${{ steps.build.outputs.digest }}
           format: cyclonedx-json
           output-file: sbom-${{ matrix.name }}.cdx.json
       - uses: sigstore/cosign-installer@v3
-      - run: cosign sign --yes ghcr.io/${{ github.repository_owner }}/stackerstash-${{ matrix.name }}@${{ steps.build.outputs.digest }}
+      - run: cosign sign --yes ${{ steps.repo.outputs.image }}@${{ steps.build.outputs.digest }}
       - uses: actions/upload-artifact@v4
         with:
           name: sbom-${{ matrix.name }}
