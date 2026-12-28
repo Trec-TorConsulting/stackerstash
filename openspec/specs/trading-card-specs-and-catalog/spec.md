@@ -180,3 +180,10 @@ The compiled card-pack manifest SHALL expose 6 facts-only opt-in packs (`pokemon
 #### Scenario: Sports card OCR resolves flagship NFL and MLB cards offline
 - **WHEN** a user scans a `2024 Topps Jalen Hurts #167` or `2019 Panini Prizm Shohei Ohtani #153`
 - **THEN** the compiled sports pack contains a matching entry with `set_code`, `card_number`, `card_name`, and `rarity`
+
+### Requirement: Eight Facts-Only TCG and Sports Card Packs
+`scripts/compile_tcg_packs.py` SHALL compile at least 8 facts-only opt-in packs (`pokemon`, `mtg`, `yugioh`, `sports_nfl`, `sports_mlb`, `sports_nba`, `sports_nhl`, `sports_soccer`) totaling at least 2,500 cards, support optional `--ingest-open-bulk` ingestion, and pair with at least 120 `cards_ocr.csv` rules plus `PSA`/`BGS`/`SGC`/`CGC`/`TAG` slab rules.
+
+#### Scenario: Compiled card pack manifest passes facts-only hygiene
+- **WHEN** `scripts/compile_tcg_packs.py` runs
+- **THEN** `manifest.json` lists 8 packs totaling at least 2,500 entries with zero USD price keys

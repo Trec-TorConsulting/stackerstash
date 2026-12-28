@@ -67,3 +67,10 @@ The system SHALL detect standalone PWA mode accurately in `usePwaInstall`, clear
 #### Scenario: Logout purges vault caches without deleting public static corpus
 - **WHEN** a user logs out or receives HTTP 401 on Web PWA
 - **THEN** all user/vault/draft/POS IndexedDB stores are wiped immediately while the non-PII public static corpus remains cached
+
+### Requirement: Live Offline Scan Precheck on Web and Mobile
+Web and Mobile scan flows SHALL expose offline precheck helpers combining cached corpus chunks with installed TCG/Sports packs and invoke them during live scan review to surface instant local matches and spot-checks.
+
+#### Scenario: Offline coin-show scan resolves locally
+- **WHEN** a user scans with cached corpus data while offline or in fast-local mode
+- **THEN** local cascade matches, spot-checks, and PMD alerts appear immediately without requiring network Vision AI
