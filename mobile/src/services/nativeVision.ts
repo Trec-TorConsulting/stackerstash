@@ -4,6 +4,7 @@ import StackersIosNative, {
   type NativeVisionTextBlock,
 } from 'stackers-ios-native';
 import { parseSlabBarcode, type ParsedSlabBarcode } from '../lib/certPatterns';
+import { extractBarSerials } from '../utils/barSerial';
 
 export interface ParsedImageBarcode extends NativeVisionBarcode {
   parsed: ParsedSlabBarcode | null;
@@ -46,7 +47,9 @@ export async function recognizeImageText(uri: string): Promise<OnDeviceOcrResult
   }
   const blocks = await StackersIosNative.recognizeImageText(uri);
   const fullText = blocks.map((b) => b.text).join('\n');
-  const serialCandidates = extractBanknoteSerials(fullText);
+  const serialCandidates = Array.from(
+    new Set([...extractBanknoteSerials(fullText), ...extractBarSerials(fullText)]),
+  );
   const certCandidates: ParsedSlabBarcode[] = [];
   for (const b of blocks) {
     const parsed = parseSlabBarcode(b.text, fullText);

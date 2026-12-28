@@ -205,6 +205,35 @@ describe('guidedLock', () => {
     expect(gates.framing).toBe(false);
   });
 
+  it('rejects off-center corner captures on textured mats and guides centering', () => {
+    // Mirrors item0_SLAB_1_REVERSE (top-left corner)
+    const topLeftSlab = lockReadySample('slab', {
+      box: { x: 0.02, y: 0.01, width: 0.43, height: 0.50 },
+      previewBox: { x: 0.02, y: 0.01, width: 0.43, height: 0.50 },
+    });
+    expect(evaluateGuidedGates(topLeftSlab, 'slab', null).framing).toBe(false);
+    const slabState = feed(createInitialGuidedLockState(), 10, () => topLeftSlab, 'slab');
+    expect(slabState.completed).toBe(false);
+
+    // Mirrors item1_COIN_0_OBVERSE (bottom-right corner)
+    const bottomRightCoin = lockReadySample('coin', {
+      box: { x: 0.25, y: 0.43, width: 0.71, height: 0.55 },
+      previewBox: { x: 0.25, y: 0.43, width: 0.71, height: 0.55 },
+    });
+    expect(evaluateGuidedGates(bottomRightCoin, 'coin', null).framing).toBe(false);
+    const coinState = feed(createInitialGuidedLockState(), 10, () => bottomRightCoin, 'coin');
+    expect(coinState.completed).toBe(false);
+
+    // Non-clipped subject tucked in the corner (center offset > 0.28)
+    const cornerCoin = lockReadySample('coin', {
+      box: { x: 0.09, y: 0.09, width: 0.30, height: 0.30 },
+      previewBox: { x: 0.09, y: 0.09, width: 0.30, height: 0.30 },
+    });
+    expect(evaluateGuidedGates(cornerCoin, 'coin', null).framing).toBe(false);
+    const cornerState = advanceGuidedLock(createInitialGuidedLockState(), cornerCoin, 'coin');
+    expect(cornerState.guidance).toMatch(/center the item in the frame/i);
+  });
+
   it('uses the preview box for fill so a portrait card is not marked too small', () => {
     const sample = {
       timestampMs: 1,

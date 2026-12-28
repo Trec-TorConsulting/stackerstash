@@ -364,11 +364,22 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
     setCropPhotoId(null);
     if (!photo) return;
     await runPhotoOp(
-      () =>
-        // Same label replaces the old photo server-side; primary flag is preserved.
-        api.uploadPhoto(id, uri, (photo.label as any) || 'OTHER', photo.is_primary, undefined, false, {
-          autoCrop: false,
-        }),
+      async () => {
+        // Replace the cropped photo in-place via replacePhotoId; primary flag is preserved.
+        const uploaded = await api.uploadPhoto(
+          id,
+          uri,
+          (photo.label as any) || 'OTHER',
+          photo.is_primary,
+          undefined,
+          false,
+          { autoCrop: false, replacePhotoId: photo.id }
+        );
+        // Fallback cleanup if talking to an older backend that ignores replace_photo_id.
+        if (uploaded?.id && uploaded.id !== photo.id) {
+          await api.deletePhoto(id, photo.id);
+        }
+      },
       'Failed to save cropped photo.'
     );
   };

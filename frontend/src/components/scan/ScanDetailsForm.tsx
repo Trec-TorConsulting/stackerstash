@@ -106,6 +106,8 @@ interface ScanDetailsFormProps {
   reversePreviewUrl?: string | null;
   experienceMode?: ExperienceMode;
   onExperienceModeChange?: (mode: ExperienceMode) => void;
+  geigerSerialRequired?: boolean;
+  hasReversePhoto?: boolean;
 }
 
 /**
@@ -125,6 +127,8 @@ export function ScanDetailsForm({
   reversePreviewUrl,
   experienceMode = "BEGINNER",
   onExperienceModeChange,
+  geigerSerialRequired = false,
+  hasReversePhoto = true,
 }: ScanDetailsFormProps) {
   const hasEnrichedSpecs = Boolean(
     form.mintage ||
@@ -690,15 +694,34 @@ export function ScanDetailsForm({
 
           <div className={form.grading_service !== "NONE" ? "sm:col-span-2" : ""}>
             <label htmlFor="scan-serial-number" className="block text-xs text-slate-400 mb-1">
-              Item / Banknote / Bar Serial #
+              {geigerSerialRequired
+                ? "Item / Banknote / Bar Serial # (Required — stamped on back)"
+                : "Item / Banknote / Bar Serial #"}
             </label>
+            {geigerSerialRequired && (
+              <div
+                data-testid="geiger-serial-required-banner"
+                role="alert"
+                className="mb-2 rounded-xl border border-amber-500/50 bg-amber-500/10 px-3 py-2 text-xs text-amber-200"
+              >
+                Geiger Silver Bars have a serial number stamped on the back — please record it
+                before saving to prevent duplicate scans.
+                {!hasReversePhoto && " Attach a back (reverse) photo to capture it automatically."}
+              </div>
+            )}
             <input
               id="scan-serial-number"
               name="serial_number"
               value={form.serial_number}
               onChange={(e) => setForm({ ...form, serial_number: e.target.value })}
-              placeholder="Note serial # or serialized bar #"
-              className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm font-mono"
+              placeholder={
+                geigerSerialRequired
+                  ? "Stamped back serial (e.g. A1234567)"
+                  : "Note serial # or serialized bar #"
+              }
+              className={`w-full px-3 py-2 rounded-xl bg-slate-950 text-sm font-mono border ${
+                geigerSerialRequired ? "border-amber-500" : "border-slate-800"
+              }`}
             />
           </div>
         </div>

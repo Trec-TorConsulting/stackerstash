@@ -3678,8 +3678,35 @@ def _detect_dark_backdrop_holder_bounds(img: Image.Image) -> tuple[int, int, int
     ratio = bw / float(bh)
     if ratio < 0.46 or ratio > 0.84:
         return None
-    if bw * bh < 0.28 * w * h:  # pragma: no cover — rare mask / bbox interaction in unit tests
+    frame_area = float(w * h)
+    if bw * bh < 0.28 * frame_area:  # pragma: no cover — rare mask / bbox interaction in unit tests
         return None  # pragma: no cover
+    if bw * bh >= 0.85 * frame_area or (bw >= 0.92 * w and bh >= 0.92 * h):
+        ko = max(3, k // 2) | 1
+        opened = cv2.morphologyEx(mask, cv2.MORPH_OPEN, np.ones((ko, ko), np.uint8))
+        n_labels, _labels, stats, _centroids = cv2.connectedComponentsWithStats(opened, connectivity=8)
+        best: tuple[int, int, int, int] | None = None
+        best_area = 0
+        for i in range(1, n_labels):
+            cx, cy, cbw, cbh, area = stats[i]
+            if cbw < 40 or cbh < 40 or cbh < cbw * 1.15:
+                continue
+            c_ratio = cbw / float(cbh)
+            if c_ratio < 0.46 or c_ratio > 0.84:
+                continue
+            area_frac = float(area) / frame_area
+            if area_frac < 0.06 or area_frac > 0.78:
+                continue
+            bbox_frac = float(cbw * cbh) / frame_area
+            if bbox_frac > 0.85 or (cbw >= 0.92 * w and cbh >= 0.92 * h):
+                continue
+            solidity = float(area) / max(1.0, float(cbw * cbh))
+            if solidity < 0.45:
+                continue
+            if area > best_area:
+                best_area = int(area)
+                best = (int(cx), int(cy), int(cx + cbw), int(cy + cbh))
+        return best
     return x0, y0, x1, y1
 
 
@@ -3860,6 +3887,27 @@ def _is_tight_slab_cutout(rgba: Image.Image) -> bool:
         for r, c in ((0, 0), (0, w - 1), (h - 1, 0), (h - 1, w - 1))
     )
     frame_aspect = min(w, h) / float(max(w, h))
+    # Uncropped camera frames with dark carbon-fiber / desk borders can have 4
+    # tiny transparent rounded corners punched by extract_rectangular_cutout,
+    # defeating corner_opaque alone. Reject when opaque borders are mostly dark.
+    if opaque_frac >= 0.94:
+        rgb = arr[:, :, :3].astype(np.float32)
+        lum = 0.299 * rgb[:, :, 0] + 0.587 * rgb[:, :, 1] + 0.114 * rgb[:, :, 2]
+        bh = max(4, int(h * 0.06))
+        bw = max(4, int(w * 0.06))
+        strips = (
+            (lum[:bh, :], opaque[:bh, :]),
+            (lum[-bh:, :], opaque[-bh:, :]),
+            (lum[:, :bw], opaque[:, :bw]),
+            (lum[:, -bw:], opaque[:, -bw:]),
+        )
+        edge_dark = [float((s[m] < 55.0).mean()) if m.any() else 0.0 for s, m in strips]
+        dark_border_mean = float(np.mean(edge_dark))
+        dark_edges_over_50 = sum(1 for d in edge_dark if d > 0.50)
+        if (dark_border_mean > 0.48 and dark_edges_over_50 >= 3) or (
+            dark_border_mean > 0.55 and dark_edges_over_50 >= 2
+        ):
+            return False
     # Uncropped camera frames are fully opaque including corners (Guam SLAB_FRONT).
     # Already-cropped solid holder canvases are portrait near ~0.55 and OK only when
     # outer borders do not look like a dark/carbon desk mat.
@@ -4158,7 +4206,11 @@ def _isolate_rectangular_holder(
                     rail_area = float(max(1, rw * rh))
                     if bad_aspect or rail_area < dark_area * 0.85:
                         bounds = rail_bounds
-                elif bad_aspect:
+                elif (
+                    bad_aspect
+                    or (dark_area / frame_area) > 0.85
+                    or (bw_d >= 0.92 * src.size[0] and bh_d >= 0.92 * src.size[1])
+                ):
                     bounds = None
         if bounds is None and shape_hint == "slab":
             # Directional vertical/horizontal rail detector: immune to carbon-fiber weave,

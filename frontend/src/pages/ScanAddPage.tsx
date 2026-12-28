@@ -23,6 +23,11 @@ import { ScanPhotoSlots, type StagedPhoto } from "../components/scan/ScanPhotoSl
 import { ScanDetailsForm, type ScanItemFormState } from "../components/scan/ScanDetailsForm";
 import { normalizeExperienceMode, type ExperienceMode } from "../lib/experienceMode";
 import {
+  GEIGER_SERIAL_REQUIRED_MESSAGE,
+  isGeigerSilverBar,
+  normalizeSerialForCompare,
+} from "../lib/geigerSerial";
+import {
   api,
   isPlatformVisionQuotaError,
   isPlanLimitError,
@@ -443,17 +448,21 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
         const res = await api.getItems({ q: lookupTerm, limit: "10" });
         if (!active || !Array.isArray(res)) return;
         const lowerCert = cert.toLowerCase();
-        const lowerSerial = serial.toLowerCase();
+        const normSerial = normalizeSerialForCompare(serial);
         const lowerTitle = form.title.trim().toLowerCase();
         const match = res.find((item) => {
           if (lowerCert && item.cert_number?.trim().toLowerCase() === lowerCert) {
             return true;
           }
-          if (lowerSerial && item.serial_number?.trim().toLowerCase() === lowerSerial) {
-            if (form.category === "CARD" && item.category === "CARD") {
-              return !lowerTitle || item.title.trim().toLowerCase() === lowerTitle;
+          if (normSerial) {
+            const itemSerialNorm = normalizeSerialForCompare(item.serial_number);
+            const itemAssayNorm = normalizeSerialForCompare(item.assay_serial);
+            if (itemSerialNorm === normSerial || itemAssayNorm === normSerial) {
+              if (form.category === "CARD" && item.category === "CARD") {
+                return !lowerTitle || item.title.trim().toLowerCase() === lowerTitle;
+              }
+              return item.category !== "CARD";
             }
-            return item.category !== "CARD";
           }
           return false;
         });
@@ -1018,11 +1027,19 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
     }
   }
 
+  const geigerSerialRequired = isGeigerSilverBar(form) && !form.serial_number.trim();
+  const hasReversePhoto = files.some((f) => f.label === "REVERSE");
+
   async function handleSave(e: React.FormEvent) {
     e.preventDefault();
     if (savingRef.current) return;
     if (missingRequiredSides) {
       setError(MISSING_SIDES_ERROR);
+      return;
+    }
+    if (geigerSerialRequired) {
+      setError(GEIGER_SERIAL_REQUIRED_MESSAGE);
+      setDetailsOpen(true);
       return;
     }
     if (verificationStatus === "FLAGGED" && !overrideConfirmed) {
@@ -1704,6 +1721,8 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
               flatContainers={flatContainers}
               saving={saving}
               onSubmit={handleSave}
+              geigerSerialRequired={geigerSerialRequired}
+              hasReversePhoto={hasReversePhoto}
               spotChecks={spotChecks}
               experienceMode={normalizeExperienceMode(
                 (qc.getQueryData(["me"]) as { experience_mode?: string } | undefined)?.experience_mode,
