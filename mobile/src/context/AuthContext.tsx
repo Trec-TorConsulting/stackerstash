@@ -9,6 +9,7 @@ import {
 } from '../services/api';
 import { queryClient } from '../services/queryClient';
 import { clearPersistedQueryCache } from '../services/cachePersistence';
+import { clearSpotlightIndex, clearWidgetSnapshot } from '../services/nativeSpotlightAndWidgets';
 import {
   initStorage,
   getAuthToken,
@@ -72,6 +73,7 @@ interface AuthContextType {
   isLoading: boolean;
   login: (email: string, password: string) => Promise<AuthLoginResult>;
   loginWithPasskey: (email?: string) => Promise<AuthLoginResult>;
+  loginWithApple: () => Promise<AuthLoginResult>;
   verifyMfa: (mfaToken: string, code: string) => Promise<void>;
   register: (
     email: string,
@@ -125,6 +127,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       queryClient.cancelQueries();
       queryClient.clear();
       void clearPersistedQueryCache();
+      clearWidgetSnapshot();
+      void clearSpotlightIndex();
       setUser(null);
       setCurrentWorkspace(null);
       setWorkspaces([]);
@@ -215,6 +219,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     queryClient.cancelQueries();
     queryClient.clear();
     await clearPersistedQueryCache();
+    clearWidgetSnapshot();
+    await clearSpotlightIndex();
     await cleanupAllTempFiles();
     await setAuthToken(null);
     await setActiveWorkspaceId(null);
@@ -228,6 +234,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (matched) {
       setCurrentWorkspace(matched);
       await setActiveWorkspaceId(matched.id);
+      clearWidgetSnapshot();
+      await clearSpotlightIndex();
       queryClient.clear();
     }
   };
@@ -260,6 +268,54 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return { mfaRequired: false };
   };
 
+  const loginWithApple = async (): Promise<AuthLoginResult> => {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const AppleAuth = require('expo-apple-authentication');
+    const available =
+      typeof AppleAuth?.isAvailableAsync === 'function'
+        ? await AppleAuth.isAvailableAsync()
+        : false;
+    if (!available) {
+      throw new Error('Sign in with Apple is not available on this device.');
+    }
+    let credential: any;
+    try {
+      credential = await AppleAuth.signInAsync({
+        requestedScopes: [
+          AppleAuth.AppleAuthenticationScope?.FULL_NAME ?? 0,
+          AppleAuth.AppleAuthenticationScope?.EMAIL ?? 1,
+        ],
+      });
+    } catch (err: any) {
+      if (err?.code === 'ERR_REQUEST_CANCELED' || err?.code === 'ERR_CANCELED') {
+        return { mfaRequired: false, detail: 'cancelled' };
+      }
+      throw new Error(err?.message || 'Sign in with Apple failed.');
+    }
+    const idToken = credential?.identityToken;
+    if (!idToken) {
+      throw new Error('Apple did not return an identity token.');
+    }
+    const nameParts = [credential?.fullName?.givenName, credential?.fullName?.familyName].filter(
+      Boolean,
+    );
+    const res = await api.oauthApple({
+      id_token: idToken,
+      display_name: nameParts.length ? nameParts.join(' ') : undefined,
+      terms_accepted: true,
+      privacy_accepted: true,
+    });
+    if (res?.mfa_required && res.mfa_token) {
+      return {
+        mfaRequired: true,
+        mfaToken: res.mfa_token,
+        detail: res.detail,
+      };
+    }
+    await applyAuthenticatedSession(res);
+    return { mfaRequired: false };
+  };
+
   return (
     <AuthContext.Provider
       value={{
@@ -269,6 +325,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         isLoading,
         login,
         loginWithPasskey,
+        loginWithApple,
         verifyMfa,
         register,
         logout,

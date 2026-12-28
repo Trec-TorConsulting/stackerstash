@@ -1,4 +1,4 @@
-import React, { useCallback, useRef } from 'react';
+import React, { useCallback, useEffect, useRef } from 'react';
 import {
   View,
   Text,
@@ -12,6 +12,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { api, PortfolioSummary } from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
+import { syncPortfolioWidgetSnapshot } from '../../services/nativeSpotlightAndWidgets';
 import { TrendingUp, RefreshCw, Layers } from 'lucide-react-native';
 
 export const PortfolioScreen: React.FC = () => {
@@ -40,6 +41,11 @@ export const PortfolioScreen: React.FC = () => {
       queryClient.invalidateQueries({ queryKey: ['summary', currentWorkspace?.id] });
     },
   });
+
+  useEffect(() => {
+    if (!summary) return;
+    syncPortfolioWidgetSnapshot(summary, currentWorkspace?.default_currency || 'USD', false);
+  }, [summary, currentWorkspace?.default_currency]);
 
   if (isLoading && !summary) {
     return (

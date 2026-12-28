@@ -84,13 +84,38 @@ export async function setActiveWorkspaceId(workspaceId: string | null): Promise<
 export async function getOrCreateCacheEncryptionKey(): Promise<string> {
   const existing = await SecureStore.getItemAsync(CACHE_ENC_KEY).catch(() => null);
   if (existing) return existing;
-  const randomBytes = Array.from({ length: 32 }, () =>
-    Math.floor(Math.random() * 256)
-      .toString(16)
-      .padStart(2, '0')
-  ).join('');
+  let randomBytes: string;
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const Crypto = require('expo-crypto');
+    if (typeof Crypto?.getRandomBytes === 'function') {
+      const bytes: Uint8Array = Crypto.getRandomBytes(32);
+      randomBytes = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+    } else {
+      throw new Error('expo-crypto unavailable');
+    }
+  } catch {
+    randomBytes = Array.from({ length: 32 }, () =>
+      Math.floor(Math.random() * 256)
+        .toString(16)
+        .padStart(2, '0')
+    ).join('');
+  }
   await SecureStore.setItemAsync(CACHE_ENC_KEY, randomBytes, SECURE_STORE_OPTS).catch(() => {});
   return randomBytes;
+}
+
+function getNativeCryptoBridge(): {
+  aesGcmEncrypt?: (plainText: string, hexKey: string) => string;
+  aesGcmDecrypt?: (payload: string, hexKey: string) => string;
+} | null {
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const mod = require('stackers-ios-native');
+    return mod?.default ?? mod ?? null;
+  } catch {
+    return null;
+  }
 }
 
 export function xorEncryptString(plainText: string, hexKey: string): string {
@@ -103,8 +128,25 @@ export function xorEncryptString(plainText: string, hexKey: string): string {
   return out.map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-/** Encrypt an arbitrary (unicode-safe) string payload to hex for at-rest cache storage. */
+/**
+ * Encrypt an arbitrary (unicode-safe) string payload for at-rest cache storage.
+ * Uses native CryptoKit AES-GCM (`aesgcm:v1:...`) when available on iOS; falls
+ * back to hex XOR encoding on non-iOS/web/test environments.
+ */
 export function encryptCachePayload(plainText: string, hexKey: string): string {
+  if (hexKey) {
+    const bridge = getNativeCryptoBridge();
+    if (typeof bridge?.aesGcmEncrypt === 'function') {
+      try {
+        const sealed = bridge.aesGcmEncrypt(plainText, hexKey);
+        if (typeof sealed === 'string' && sealed.startsWith('aesgcm:v1:')) {
+          return sealed;
+        }
+      } catch {
+        // Fall back to legacy encoding below
+      }
+    }
+  }
   const utf8 = unescape(encodeURIComponent(plainText));
   if (!hexKey) return utf8.split('').map((c) => c.charCodeAt(0).toString(16).padStart(2, '0')).join('');
   const out: string[] = [];
@@ -116,8 +158,16 @@ export function encryptCachePayload(plainText: string, hexKey: string): string {
   return out.join('');
 }
 
-/** Inverse of `encryptCachePayload`. Throws on malformed input. */
-export function decryptCachePayload(hexText: string, hexKey: string): string {
+/** Inverse of `encryptCachePayload`. Supports both `aesgcm:v1:` and legacy hex payloads. */
+export function decryptCachePayload(cipherText: string, hexKey: string): string {
+  if (cipherText.startsWith('aesgcm:v1:')) {
+    const bridge = getNativeCryptoBridge();
+    if (typeof bridge?.aesGcmDecrypt !== 'function') {
+      throw new Error('AES-GCM decrypt unavailable');
+    }
+    return bridge.aesGcmDecrypt(cipherText, hexKey);
+  }
+  const hexText = cipherText;
   if (hexText.length % 2 !== 0 || /[^0-9a-fA-F]/.test(hexText)) {
     throw new Error('Invalid cache payload');
   }

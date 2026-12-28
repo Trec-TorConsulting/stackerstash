@@ -1,0 +1,12 @@
+{
+  "name": "stackers-ios-native",
+  "version": "1.0.0",
+  "description": "First-party iOS native SDK bridge for Stacker Stash (AVAudioEngine/vDSP, Vision, CoreNFC, CryptoKit, CoreBluetooth, CoreSpotlight, WidgetKit)",
+  "main": "index.ts",
+  "types": "index.ts",
+  "private": true,
+  "peerDependencies": {
+    "expo-modules-core": "*",
+    "react-native": "*"
+  }
+}

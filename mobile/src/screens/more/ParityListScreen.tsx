@@ -24,6 +24,7 @@ export type ParityListConfig = {
   onCreate?: () => Promise<void> | void;
   createLabel?: string;
   emptyMessage?: string;
+  renderHeader?: () => React.ReactNode;
   renderCreateForm?: (opts: {
     onCreated: (created?: any) => Promise<void>;
     onCancel: () => void;
@@ -140,6 +141,7 @@ export function ParityListScreen({ config }: { config: ParityListConfig }) {
 
   return (
     <View style={[styles.container, { paddingBottom: insets.bottom }]} testID={config.testID}>
+      {config.renderHeader ? config.renderHeader() : null}
       {canEdit && (config.renderCreateForm || config.onCreate) ? (
         <TouchableOpacity
           style={styles.createBtn}

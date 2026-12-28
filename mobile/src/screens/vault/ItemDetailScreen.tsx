@@ -25,6 +25,7 @@ import {
   resolveMediaUrl,
   openSafeExternalUrl,
 } from '../../services/api';
+import { printBleLabel, scanBleDevices } from '../../services/nativeBluetooth';
 import { useAuth } from '../../context/AuthContext';
 import { useWorkspacePermissions } from '../../hooks/useWorkspacePermissions';
 import { useNetworkStatus } from '../../hooks/useNetworkStatus';
@@ -858,6 +859,38 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
             </Text>
           </TouchableOpacity>
         ) : null}
+
+        <TouchableOpacity
+          style={styles.toolBtn}
+          testID="print-ble-label-btn"
+          onPress={() => {
+            void (async () => {
+              setActionError(null);
+              try {
+                const printers = await scanBleDevices('printer', 3000);
+                if (!printers.length) {
+                  setActionError('No BLE thermal label printer found nearby.');
+                  return;
+                }
+                await printBleLabel(printers[0].id, {
+                  title: itemName,
+                  subtitle: [item.category, item.metal_type, item.grade || item.estimated_grade]
+                    .filter(Boolean)
+                    .join(' · '),
+                  barcode: item.cert_number || String(item.id).slice(0, 12),
+                  price: marketValDisplay,
+                });
+                Alert.alert('Label Printed', `Sent label to ${printers[0].name}.`);
+              } catch (err: any) {
+                setActionError(err?.message || 'BLE label print failed.');
+              }
+            })();
+          }}
+          accessibilityRole="button"
+          accessibilityLabel="Print BLE thermal label"
+        >
+          <Text style={styles.toolBtnText}>Print BLE Label</Text>
+        </TouchableOpacity>
 
         {/* Die Marker Overlay & PMD Triage Controls */}
         <View style={{ flexDirection: 'row', gap: 8, marginBottom: 12 }}>

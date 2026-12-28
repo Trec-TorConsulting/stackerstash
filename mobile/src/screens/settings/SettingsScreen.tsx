@@ -22,6 +22,12 @@ import { useWorkspacePermissions } from '../../hooks/useWorkspacePermissions';
 import { exportInsuranceReport } from '../../services/insuranceReport';
 import { clearOfflineQueue } from '../../services/offlineQueue';
 import { getAskBeforeByokEscalation, setAskBeforeByokEscalation } from '../../services/offlineCorpus';
+import {
+  authenticateBiometric,
+  getBiometricLockEnabled,
+  isBiometricAvailable,
+  setBiometricLockEnabled,
+} from '../../services/biometricLock';
 import { useDataSaver } from '../../lib/responsiveImage';
 import {
   fetchSubscriptionProducts,
@@ -125,9 +131,21 @@ export const SettingsScreen: React.FC = () => {
   };
   const { manual: dataSaverManual, setManual: setDataSaverManual } = useDataSaver();
   const [askBeforeByok, setAskBeforeByok] = useState(false);
+  const [biometricAvailable, setBiometricAvailable] = useState(false);
+  const [biometricEnabled, setBiometricEnabled] = useState(false);
   useEffect(() => {
     void getAskBeforeByokEscalation().then(setAskBeforeByok);
+    void isBiometricAvailable().then(setBiometricAvailable);
+    void getBiometricLockEnabled().then(setBiometricEnabled);
   }, []);
+  const handleToggleBiometricLock = async (next: boolean) => {
+    if (next) {
+      const ok = await authenticateBiometric('Enable Face ID / Touch ID vault lock');
+      if (!ok) return;
+    }
+    setBiometricEnabled(next);
+    await setBiometricLockEnabled(next);
+  };
   const queryClient = useQueryClient();
   const { isOwner } = useWorkspacePermissions();
   const insets = useSafeAreaInsets();
@@ -720,6 +738,26 @@ export const SettingsScreen: React.FC = () => {
               thumbColor="#FFFFFF"
             />
           </View>
+          {biometricAvailable && (
+            <View style={[styles.switchRow, { marginTop: 12 }]}>
+              <View style={{ flex: 1, marginRight: 12 }}>
+                <Text style={styles.prefLabel}>Face ID / Touch ID Vault Lock</Text>
+                <Text style={styles.prefDesc}>
+                  Require biometric authentication when returning to Stacker Stash from the background.
+                </Text>
+              </View>
+              <Switch
+                testID="biometric-lock-switch"
+                value={biometricEnabled}
+                onValueChange={(val) => void handleToggleBiometricLock(val)}
+                accessibilityRole="switch"
+                accessibilityLabel="Face ID or Touch ID vault lock"
+                accessibilityState={{ checked: biometricEnabled }}
+                trackColor={{ false: '#334155', true: '#F59E0B' }}
+                thumbColor="#FFFFFF"
+              />
+            </View>
+          )}
         </View>
       </View>
 

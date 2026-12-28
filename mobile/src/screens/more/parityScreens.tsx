@@ -10,6 +10,8 @@ import {
 import { ParityListScreen } from './ParityListScreen';
 import { parityApi } from '../../services/parityApi';
 import { api } from '../../services/api';
+import { isNfcSupported, scanNfcTag, writeNfcTagUrl } from '../../services/nativeNfc';
+import { printBleLabel, scanBleDevices } from '../../services/nativeBluetooth';
 
 function titleOf(row: any, fallbacks: string[]): string {
   for (const key of fallbacks) {
@@ -562,6 +564,28 @@ export function DealerDeskScreen() {
 }
 
 export function PosScreen() {
+  const [bleStatus, setBleStatus] = useState<string | null>(null);
+
+  const handlePrintSampleLabel = async (row: any) => {
+    try {
+      setBleStatus('Scanning for BLE thermal printer…');
+      const printers = await scanBleDevices('printer', 3000);
+      if (!printers.length) {
+        setBleStatus('No BLE printer found nearby.');
+        return;
+      }
+      await printBleLabel(printers[0].id, {
+        title: titleOf(row, ['receipt_number', 'id']),
+        subtitle: String(row?.status || 'POS'),
+        barcode: String(row?.receipt_number || row?.id || '').slice(0, 18),
+        price: row?.total ? `$${row.total}` : undefined,
+      });
+      setBleStatus(`Sent label to ${printers[0].name}.`);
+    } catch (err: any) {
+      setBleStatus(err?.message || 'BLE print failed.');
+    }
+  };
+
   return (
     <ParityListScreen
       config={{
@@ -571,6 +595,18 @@ export function PosScreen() {
         labelOf: (r) => titleOf(r, ['receipt_number', 'id']),
         detailOf: (r) => [r?.status, r?.total].filter(Boolean).join(' · '),
         emptyMessage: 'No POS transactions yet (Dealer Pro).',
+        renderDetailActions: ({ row }) => (
+          <View style={formStyles.card}>
+            <TouchableOpacity
+              testID="pos-print-ble-btn"
+              style={formStyles.submitBtn}
+              onPress={() => void handlePrintSampleLabel(row)}
+            >
+              <Text style={formStyles.submitText}>Print Thermal Label (BLE)</Text>
+            </TouchableOpacity>
+            {bleStatus ? <Text style={{ color: '#94A3B8', fontSize: 12 }}>{bleStatus}</Text> : null}
+          </View>
+        ),
       }}
     />
   );
@@ -689,15 +725,84 @@ export function GroupGradingScreen() {
 }
 
 export function EmergencyScreen() {
+  const [nfcMsg, setNfcMsg] = useState<string | null>(null);
+  const nfcSupported = isNfcSupported();
+
+  const handleScanTag = async () => {
+    try {
+      const scan = await scanNfcTag('Hold your iPhone near a container or emergency NFC tag.');
+      setNfcMsg(
+        scan.parsedCert
+          ? `Slab ${scan.parsedCert.grading_service || ''} #${scan.parsedCert.cert_number}`
+          : scan.url
+            ? `Read URL: ${scan.url}`
+            : scan.text
+              ? `Read text: ${scan.text}`
+              : 'NFC tag read (empty NDEF).',
+      );
+    } catch (err: any) {
+      setNfcMsg(err?.message || 'NFC scan cancelled or unavailable.');
+    }
+  };
+
+  const handleWriteTag = async (url: string) => {
+    try {
+      await writeNfcTagUrl(url, 'Hold your iPhone near a writable NFC container tag.');
+      setNfcMsg(`Wrote NFC tag: ${url}`);
+    } catch (err: any) {
+      setNfcMsg(err?.message || 'NFC write failed.');
+    }
+  };
+
   return (
     <ParityListScreen
       config={{
         title: 'Emergency Access',
         testID: 'emergency-screen',
-        load: () => parityApi.listBeneficiaries() as Promise<unknown[]>,
-        labelOf: (r) => titleOf(r, ['name', 'email', 'id']),
-        detailOf: (r) => [r?.relationship, r?.status].filter(Boolean).join(' · '),
-        emptyMessage: 'No beneficiaries configured.',
+        load: async () => {
+          const [bens, tags] = await Promise.all([
+            parityApi.listBeneficiaries().catch(() => []),
+            parityApi.listEmergencyTags().catch(() => []),
+          ]);
+          return [
+            ...(Array.isArray(bens) ? bens : []),
+            ...(Array.isArray(tags) ? tags : []),
+          ];
+        },
+        labelOf: (r) => titleOf(r, ['name', 'email', 'container_name', 'nfc_payload', 'id']),
+        detailOf: (r) =>
+          [r?.relationship, r?.status, r?.nfc_payload ? 'NFC Tag' : null].filter(Boolean).join(' · '),
+        emptyMessage: 'No beneficiaries or NFC tags configured.',
+        renderHeader: () => (
+          <View style={formStyles.card}>
+            <TouchableOpacity
+              testID="emergency-nfc-scan-btn"
+              style={formStyles.submitBtn}
+              onPress={() => void handleScanTag()}
+            >
+              <Text style={formStyles.submitText}>
+                {nfcSupported ? 'Scan NFC Tag' : 'Scan NFC Tag (iOS Hardware)'}
+              </Text>
+            </TouchableOpacity>
+            {nfcMsg ? (
+              <Text testID="emergency-nfc-status" style={{ color: '#94A3B8', fontSize: 12 }}>
+                {nfcMsg}
+              </Text>
+            ) : null}
+          </View>
+        ),
+        renderDetailActions: ({ row, canEdit }) =>
+          canEdit && row?.nfc_payload ? (
+            <View style={formStyles.card}>
+              <TouchableOpacity
+                testID="emergency-nfc-write-btn"
+                style={formStyles.submitBtn}
+                onPress={() => void handleWriteTag(String(row.nfc_payload))}
+              >
+                <Text style={formStyles.submitText}>Write NFC Tag</Text>
+              </TouchableOpacity>
+            </View>
+          ) : null,
       }}
     />
   );

@@ -17,24 +17,6 @@ jest.mock('lucide-react-native', () => {
   );
 });
 
-jest.mock('expo-camera', () => {
-  const React = require('react');
-  const { View } = require('react-native');
-  return {
-    CameraView: React.forwardRef((props, ref) => {
-      React.useImperativeHandle(ref, () => ({
-        takePictureAsync: jest.fn(async () => ({
-          uri: 'file:///mock_capture.jpg',
-          width: 1600,
-          height: 1600,
-        })),
-      }));
-      return React.createElement(View, { testID: 'mock-camera-view', ...props });
-    }),
-    useCameraPermissions: () => [{ granted: true, canAskAgain: true }, jest.fn()],
-  };
-});
-
 jest.mock('react-native-vision-camera', () => {
   const React = require('react');
   const { View } = require('react-native');
@@ -51,6 +33,7 @@ jest.mock('react-native-vision-camera', () => {
       requestPermission: jest.fn(async () => true),
     }),
     useFrameOutput: () => ({ kind: 'frame' }),
+    useObjectOutput: jest.fn((opts) => ({ kind: 'object', types: opts?.types })),
     usePhotoOutput: jest.fn(() => ({
       capturePhotoToFile: jest.fn(async () => ({
         filePath: '/tmp/mock_capture.jpg',
@@ -242,3 +225,50 @@ jest.mock('react-native-reanimated', () => {
     runOnJS: (fn) => fn,
   };
 });
+
+jest.mock('expo-apple-authentication', () => ({
+  isAvailableAsync: jest.fn(async () => true),
+  signInAsync: jest.fn(async () => ({
+    identityToken: 'apple-id-token-mock',
+    fullName: { givenName: 'Tobey', familyName: 'Collector' },
+    email: 'tobey@example.com',
+  })),
+  AppleAuthenticationScope: { FULL_NAME: 0, EMAIL: 1 },
+}));
+
+jest.mock('expo-local-authentication', () => ({
+  hasHardwareAsync: jest.fn(async () => true),
+  isEnrolledAsync: jest.fn(async () => true),
+  authenticateAsync: jest.fn(async () => ({ success: true })),
+}));
+
+jest.mock('expo-sensors', () => ({
+  DeviceMotion: {
+    isAvailableAsync: jest.fn(async () => false),
+    setUpdateInterval: jest.fn(),
+    addListener: jest.fn(() => ({ remove: jest.fn() })),
+  },
+  Magnetometer: {
+    isAvailableAsync: jest.fn(async () => false),
+    setUpdateInterval: jest.fn(),
+    addListener: jest.fn(() => ({ remove: jest.fn() })),
+  },
+}));
+
+jest.mock('expo-store-review', () => ({
+  isAvailableAsync: jest.fn(async () => true),
+  requestReview: jest.fn(async () => undefined),
+}));
+
+jest.mock('expo-crypto', () => ({
+  getRandomBytes: jest.fn((len) => {
+    const arr = new Uint8Array(len);
+    for (let i = 0; i < len; i++) arr[i] = (i * 17 + 42) & 0xff;
+    return arr;
+  }),
+}));
+
+jest.mock('stackers-ios-native', () => ({
+  __esModule: true,
+  default: null,
+}));
