@@ -351,6 +351,21 @@ def _load_compiled_manifest() -> dict[str, Any]:
     return json.loads(manifest_path.read_text(encoding="utf-8"))
 
 
+@reference_router.get("/verification-profiles")
+def reference_verification_profiles(request: Any) -> dict[str, Any]:
+    """Return canonical acoustic ping profiles and physical authenticity tolerances."""
+    import json
+    from pathlib import Path
+
+    _rl(request, "reference_verification_profiles")
+    profiles_path = (
+        Path(__file__).resolve().parent / "reference_data" / "acoustic_ping_profiles.json"
+    )
+    if not profiles_path.exists():
+        raise HttpError(404, "Canonical verification profiles file not found.")
+    return json.loads(profiles_path.read_text(encoding="utf-8"))
+
+
 @reference_router.get("/offline-manifest")
 def reference_offline_manifest(request: Any) -> dict[str, Any]:
     """Return the versioned offline corpus manifest with per-chunk SHA-256 hashes."""

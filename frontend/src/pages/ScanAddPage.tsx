@@ -47,12 +47,9 @@ const VISION_BYOK_PROVIDERS = new Set([
 ]);
 import { useWorkspacePermissions } from "../lib/workspaceContext";
 import {
-  autoCropImageFile,
-  harmonizeCropPair,
   isAutoCropSupported,
   readAutoCropPreference,
   writeAutoCropPreference,
-  type AutoCropResult,
 } from "../lib/autoCrop";
 import { evaluateImageFileGlare } from "../lib/cameraMetrics";
 import { mergeIdentifyFaces } from "../lib/identifyMerge";
@@ -66,7 +63,12 @@ import {
   isSupportedImageFile,
   normalizeImageFileForUpload,
 } from "../lib/imageUtils";
-import { clearScanDraft, saveScanDraft } from "../lib/offlineCache";
+import {
+  clearScanDraft,
+  enqueueScanOutbox,
+  saveScanDraft,
+} from "../lib/offlineCache";
+import { replayScanOutbox, type ExtendedScanOutboxEntry } from "../lib/scanOutboxReplay";
 
 const IDENTIFIED_TEXT_FIELDS: (keyof VisionCandidate)[] = [
   "title",
@@ -116,12 +118,13 @@ export function hasIdentifiedCandidateInfo(candidate: Partial<VisionCandidate>):
 const PAPER_GRADING = new Set(["PMG", "PCGS_BANKNOTE"]);
 const CARD_GRADING = new Set(["PSA", "BGS", "CGC", "SGC", "TAG"]);
 
-/** Upload options that trigger server dual coin+slab extract for graded coin holders. */
+/** Canonical server-authoritative upload options for ALL categories (API-first). */
 export function gradedSlabUploadOptions(
   category: string,
   gradingService: string,
   label: string,
-  autoCrop = true
+  autoCrop = true,
+  extra: { grade?: string; certNumber?: string; recommendedShapeHint?: string | null } = {}
 ): {
   autoCrop: boolean;
   removeBackground?: boolean;
@@ -129,36 +132,43 @@ export function gradedSlabUploadOptions(
   shapeHint?: string;
 } {
   const face = label === "OBVERSE" || label === "REVERSE";
-  const gradedCoinSlab =
-    face &&
-    !CARD_GRADING.has(gradingService) &&
-    !PAPER_GRADING.has(gradingService) &&
-    (category === "SLAB" || (gradingService && gradingService !== "NONE"));
-  if (gradedCoinSlab) {
+  const hasGradeOrCert = Boolean((extra.grade || "").trim() || (extra.certNumber || "").trim());
+  let shapeHint = extra.recommendedShapeHint || "";
+  if (!shapeHint) {
+    if (category === "PAPER" || PAPER_GRADING.has(gradingService)) {
+      shapeHint = "note";
+    } else if (category === "CARD" || CARD_GRADING.has(gradingService)) {
+      shapeHint = "rect";
+    } else if (category === "BAR") {
+      shapeHint = "bar";
+    } else if (
+      face &&
+      (category === "SLAB" ||
+        (gradingService &&
+          gradingService !== "NONE" &&
+          !CARD_GRADING.has(gradingService) &&
+          !PAPER_GRADING.has(gradingService) &&
+          (category !== "COIN" && category !== "ROUND" ? true : hasGradeOrCert)))
+    ) {
+      shapeHint = "slab";
+    } else if (category === "COIN" || category === "ROUND" || category === "FLIPPER") {
+      shapeHint = "coin";
+    }
+  }
+  if (!autoCrop) {
     return {
-      autoCrop,
-      removeBackground: true,
-      cleanCutout: true,
-      shapeHint: "slab",
+      autoCrop: false,
+      removeBackground: false,
+      cleanCutout: false,
+      ...(shapeHint ? { shapeHint } : {}),
     };
   }
-  if (category === "PAPER" || PAPER_GRADING.has(gradingService)) {
-    return {
-      autoCrop,
-      removeBackground: true,
-      cleanCutout: true,
-      shapeHint: "note",
-    };
-  }
-  if (category === "CARD" || CARD_GRADING.has(gradingService)) {
-    return {
-      autoCrop,
-      removeBackground: true,
-      cleanCutout: true,
-      shapeHint: "rect",
-    };
-  }
-  return { autoCrop };
+  return {
+    autoCrop: true,
+    removeBackground: true,
+    cleanCutout: true,
+    ...(shapeHint ? { shapeHint } : {}),
+  };
 }
 
 export function applyGuidedShapeCategory(
@@ -167,6 +177,7 @@ export function applyGuidedShapeCategory(
 ): string {
   if (detectedShape === "card" && prevCategory !== "CARD") return "CARD";
   if (detectedShape === "coin" && prevCategory !== "COIN") return "COIN";
+  if (detectedShape === "slab" && prevCategory !== "SLAB") return "SLAB";
   if (detectedShape === "note" && prevCategory !== "PAPER") return "PAPER";
   return prevCategory;
 }
@@ -336,6 +347,8 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
   const [quotaDeferred, setQuotaDeferred] = useState(false);
   const [lastGateDecision, setLastGateDecision] = useState<string | null>(null);
   const [lastProviderUsed, setLastProviderUsed] = useState<string | null>(null);
+  const [recommendedShapeHint, setRecommendedShapeHint] = useState<string | null>(null);
+  const [apiRequiredFields, setApiRequiredFields] = useState<string[]>([]);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   // Upload-only: user explicitly chose to continue with a single Front (Obverse) photo.
@@ -445,6 +458,26 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
     let active = true;
     const timer = window.setTimeout(async () => {
       try {
+        if (typeof api.checkDuplicate === "function") {
+          const check = await api.checkDuplicate({
+            cert_number: cert,
+            serial_number: serial,
+            category: form.category,
+            title: form.title,
+          });
+          if (!active) return;
+          if (check?.duplicate && check.match) {
+            setDuplicateMatch({
+              id: check.match.id,
+              title: check.match.title,
+              field: check.match.matched_field === "cert_number" ? "cert_number" : "serial_number",
+              value: check.match.matched_value,
+            });
+          } else {
+            setDuplicateMatch(null);
+          }
+          return;
+        }
         const res = await api.getItems({ q: lookupTerm, limit: "10" });
         if (!active || !Array.isArray(res)) return;
         const lowerCert = cert.toLowerCase();
@@ -553,6 +586,8 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
   }
 
   function processIngestFiles(imageFiles: File[], defaultLabel: string, source: "CAMERA" | "UPLOAD") {
+    // API-first image pipeline: skip destructive browser autoCrop.ts / harmonizeCropPair.
+    // Stage clean unclipped full-frame previews and evaluate non-blocking glare warnings only.
     if (!autoCropEnabled || !isAutoCropSupported()) {
       commitIngest(
         imageFiles.map((file) => ({ file, autoCropped: false, serverAutoCrop: autoCropEnabled })),
@@ -562,156 +597,28 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
       return;
     }
 
-    // Detect item edges and crop in the browser before staging, bounded to <= 2 concurrent decodes.
     setAutoCropPending((n) => n + imageFiles.length);
-    void (async () => {
-      const outcomes: Array<{ crop: AutoCropResult; glare: Awaited<ReturnType<typeof evaluateImageFileGlare>> }> =
-        new Array(imageFiles.length);
-      let cursor = 0;
-      const concurrency = Math.min(2, imageFiles.length);
-      await Promise.all(
-        Array.from({ length: concurrency }, async () => {
-          while (cursor < imageFiles.length) {
-            const idx = cursor++;
-            const file = imageFiles[idx];
-            const [crop, glare] = await Promise.all([
-              autoCropImageFile(file),
-              evaluateImageFileGlare(file),
-            ]);
-            outcomes[idx] = { crop, glare };
-          }
-        })
-      );
-      return outcomes;
-    })()
-      .then(async (outcomes) => {
+    void Promise.all(imageFiles.map((file) => evaluateImageFileGlare(file)))
+      .then((glares) => {
         if (!mountedRef.current) return;
-        const results = outcomes.map((o) => o.crop);
-        const croppedCount = results.filter((r) => r.applied).length;
-        setAutoCropNotice(
-          croppedCount === 0
-            ? null
-            : croppedCount === results.length
-              ? `Auto-cropped ${croppedCount === 1 ? "photo" : `${croppedCount} photos`} to the item's edges.`
-              : `Auto-cropped ${croppedCount} of ${results.length} photos. Others kept as taken (edges unclear).`
-        );
-        const prepared = outcomes.map(({ crop: r, glare }, i) => {
-          const qualityWarnings: string[] = [];
-          if (r.reason === "subject_clipped") {
-            qualityWarnings.push("Subject near edge — reframe for full border.");
-          }
-          if (glare.hasGlare) {
-            qualityWarnings.push("Glare detected — tilt item or diffuse light.");
-          }
-          return {
-            file: r.file,
-            originalFile: r.applied ? imageFiles[i] : undefined,
-            cropResult: r.applied ? r : undefined,
-            autoCropped: r.applied,
-            // Server performs authoritative vault trim/deskew/symmetry unless user overrides.
-            serverAutoCrop: true,
-            qualityWarnings: qualityWarnings.length > 0 ? qualityWarnings : undefined,
-          };
-        });
-        await commitIngestWithSymmetry(prepared, defaultLabel, source);
+        const prepared = imageFiles.map((file, i) => ({
+          file,
+          autoCropped: false,
+          serverAutoCrop: true,
+          qualityWarnings: glares[i]?.hasGlare
+            ? ["Glare detected — tilt item or diffuse light."]
+            : undefined,
+        }));
+        setAutoCropNotice(null);
+        commitIngest(prepared, defaultLabel, source);
       })
       .finally(() => {
         if (mountedRef.current) setAutoCropPending((n) => Math.max(0, n - imageFiles.length));
       });
   }
 
-  async function commitIngestWithSymmetry(
-    prepared: Array<
-      Pick<
-        StagedPhoto,
-        "file" | "originalFile" | "cropResult" | "autoCropped" | "serverAutoCrop" | "qualityWarnings"
-      >
-    >,
-    defaultLabel: string,
-    source: "CAMERA" | "UPLOAD"
-  ) {
-    const current = [...filesRef.current];
-    let hasObverseSoFar = current.some((f) => f.label === "OBVERSE");
-    let hasReverseSoFar = current.some((f) => f.label === "REVERSE");
-    const assigned = prepared.map((item, idx) => {
-      let autoLabel = defaultLabel;
-      if (defaultLabel === "OBVERSE") {
-        if (!hasObverseSoFar) {
-          autoLabel = "OBVERSE";
-          hasObverseSoFar = true;
-        } else if (!hasReverseSoFar) {
-          autoLabel = "REVERSE";
-          hasReverseSoFar = true;
-        } else {
-          autoLabel = idx % 2 === 0 ? "OBVERSE" : "REVERSE";
-        }
-      }
-      return { ...item, label: autoLabel };
-    });
-
-    // Harmonize each (OBVERSE, REVERSE) pair so front and back share the exact
-    // same aspect ratio and output dimensions when both sides were auto-cropped.
-    const combined: Array<Omit<StagedPhoto, "preview"> & { preview?: string }> = [
-      ...current,
-      ...assigned,
-    ];
-    for (let i = 0; i + 1 < combined.length; i += 2) {
-      const a = combined[i];
-      const b = combined[i + 1];
-      if (
-        a.label === "OBVERSE" &&
-        b.label === "REVERSE" &&
-        a.autoCropped &&
-        b.autoCropped &&
-        a.originalFile &&
-        b.originalFile &&
-        a.cropResult &&
-        b.cropResult
-      ) {
-        const harmonized = await harmonizeCropPair(
-          a.originalFile,
-          a.cropResult,
-          b.originalFile,
-          b.cropResult
-        );
-        if (!mountedRef.current) return;
-        if (harmonized) {
-          if (a.preview) URL.revokeObjectURL(a.preview);
-          if (b.preview) URL.revokeObjectURL(b.preview);
-          combined[i] = {
-            ...a,
-            file: harmonized.fileA,
-            preview: URL.createObjectURL(harmonized.fileA),
-            cropResult: { ...a.cropResult, cropRect: harmonized.rectA },
-          };
-          combined[i + 1] = {
-            ...b,
-            file: harmonized.fileB,
-            preview: URL.createObjectURL(harmonized.fileB),
-            cropResult: { ...b.cropResult, cropRect: harmonized.rectB },
-          };
-        }
-      }
-    }
-
-    const nextFiles: StagedPhoto[] = combined.map((item) => ({
-      ...item,
-      preview: item.preview || URL.createObjectURL(item.file),
-    }));
-    setFiles(nextFiles);
-
-    if (nextFiles.length >= 4 && nextFiles.length % 2 === 0) {
-      setBatchMode(true);
-      return;
-    }
-
-    if (canIdentifyFiles(nextFiles)) {
-      void runIdentify(nextFiles, source);
-    }
-  }
-
   function commitIngest(
-    prepared: Array<Pick<StagedPhoto, "file" | "originalFile" | "autoCropped" | "serverAutoCrop">>,
+    prepared: Array<Pick<StagedPhoto, "file" | "originalFile" | "autoCropped" | "serverAutoCrop" | "qualityWarnings">>,
     defaultLabel: string,
     source: "CAMERA" | "UPLOAD"
   ) {
@@ -808,12 +715,48 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
   }, [canEdit]);
 
   useEffect(() => {
+    if (!canEdit) return;
+    const onOnline = () => {
+      void replayScanOutbox(activeWorkspaceId).then((res) => {
+        if (res.synced > 0) {
+          toast.success(`Synced ${res.synced} queued offline scan${res.synced === 1 ? "" : "s"}.`);
+          qc.invalidateQueries({ queryKey: ["items"] });
+          qc.invalidateQueries({ queryKey: ["portfolio-summary"] });
+        }
+      });
+    };
+    window.addEventListener("online", onOnline);
+    if (typeof navigator === "undefined" || navigator.onLine !== false) {
+      onOnline();
+    }
+    return () => window.removeEventListener("online", onOnline);
+  }, [activeWorkspaceId, canEdit, qc, toast]);
+
+  useEffect(() => {
     if (!canEdit || (files.length === 0 && !form.title.trim())) return;
     const timer = window.setTimeout(() => {
       void saveScanDraft(activeWorkspaceId, { form, barcodeHint });
     }, 500);
     return () => window.clearTimeout(timer);
   }, [activeWorkspaceId, barcodeHint, canEdit, files.length, form]);
+
+  useEffect(() => {
+    if (!canEdit) return;
+    const onOnline = () => {
+      void replayScanOutbox(activeWorkspaceId).then((res) => {
+        if (res.synced > 0) {
+          toast.success(`Synced ${res.synced} queued offline scan${res.synced === 1 ? "" : "s"}.`);
+          qc.invalidateQueries({ queryKey: ["items"] });
+          qc.invalidateQueries({ queryKey: ["portfolio-summary"] });
+        }
+      });
+    };
+    window.addEventListener("online", onOnline);
+    if (typeof navigator === "undefined" || navigator.onLine !== false) {
+      onOnline();
+    }
+    return () => window.removeEventListener("online", onOnline);
+  }, [activeWorkspaceId, canEdit, qc, toast]);
 
   useEffect(() => {
     if (!canEdit || (files.length === 0 && !form.title.trim())) return;
@@ -912,9 +855,22 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
       if (controller.signal.aborted || seq !== identifySeqRef.current || !mountedRef.current) return;
       setLastGateDecision(res.gate_decision ?? null);
       setLastProviderUsed(res.provider_used ?? null);
+      setRecommendedShapeHint(res.recommended_shape_hint ?? null);
+      setApiRequiredFields(Array.isArray(res.required_fields) ? res.required_fields : []);
+      if (res.duplicate_match) {
+        setDuplicateMatch({
+          id: res.duplicate_match.id,
+          title: res.duplicate_match.title,
+          field: res.duplicate_match.matched_field === "cert_number" ? "cert_number" : "serial_number",
+          value: res.duplicate_match.matched_value,
+        });
+      }
       const status = res.verification_status === "FLAGGED" ? "FLAGGED" : "VERIFIED";
       setVerificationStatus(status);
-      setVerificationWarnings(res.verification_warnings || []);
+      const mergedWarnings = Array.from(
+        new Set([...(res.verification_warnings || []), ...(res.validation_warnings || [])])
+      );
+      setVerificationWarnings(mergedWarnings);
       setOverrideConfirmed(false);
       const c = res.candidate;
       setForm((f) => {
@@ -1027,11 +983,56 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
     }
   }
 
-  const geigerSerialRequired = isGeigerSilverBar(form) && !form.serial_number.trim();
+  const geigerSerialRequired =
+    (isGeigerSilverBar(form) || apiRequiredFields.includes("serial_number")) &&
+    !form.serial_number.trim();
   const hasReversePhoto = files.some((f) => f.label === "REVERSE");
 
-  async function handleSave(e: React.FormEvent) {
-    e.preventDefault();
+  function resetScanFormForNext() {
+    filesRef.current.forEach((f) => URL.revokeObjectURL(f.preview));
+    setFiles([]);
+    setBatchMode(false);
+    setSkipBack(false);
+    setAiNotice(null);
+    setVerificationStatus("NONE");
+    setVerificationWarnings([]);
+    setOverrideConfirmed(false);
+    setSpotChecks([]);
+    setRecommendedShapeHint(null);
+    setApiRequiredFields([]);
+    setDuplicateMatch(null);
+    setError(null);
+    setBarcodeHint("");
+    createdItemIdRef.current = null;
+    createdJobIdRef.current = null;
+    uploadedPhotoKeysRef.current.clear();
+    setForm((prev) => ({
+      ...prev,
+      category: "COIN",
+      title: "",
+      country: "",
+      year: "",
+      mint_or_refiner: "",
+      denomination: "",
+      series: "",
+      quantity: 1,
+      metal_type: "NONE",
+      weight_value: "0",
+      weight_unit: "OZ_T",
+      purity: "0.999000",
+      grading_service: "NONE",
+      cert_number: "",
+      grade: "",
+      slab_designation: "",
+      estimated_grade: "",
+      serial_number: "",
+      purchase_price: "",
+      market_value_unit: "0.00",
+      notes: "",
+    }));
+  }
+
+  async function saveItemCore(scanNext: boolean) {
     if (savingRef.current) return;
     if (missingRequiredSides) {
       setError(MISSING_SIDES_ERROR);
@@ -1049,30 +1050,83 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
     savingRef.current = true;
     setSaving(true);
     setError(null);
+    const tags = form.tagsText
+      .split(",")
+      .map((t) => t.trim())
+      .filter(Boolean);
+    const { slab_designation, tagsText, ...restForm } = form;
+    const effectiveVerificationStatus =
+      verificationStatus === "FLAGGED" && overrideConfirmed ? "OVERRIDDEN" : verificationStatus;
+    const createPayload = {
+      ...restForm,
+      container_id: form.container_id || null,
+      purchase_price: form.purchase_price || null,
+      purchase_date: form.purchase_date || null,
+      attributes: slab_designation.trim() ? { slab_designation: slab_designation.trim() } : {},
+      tags,
+      intake_source: files.length > 0 ? intakeSource : "MANUAL",
+      photo_verification_status: effectiveVerificationStatus,
+      photo_verification_notes: verificationWarnings,
+      ai_enrichment_pending: quotaDeferred,
+      // Canonical 3-step API-first lifecycle: defer appraisal until photos finish uploading.
+      auto_appraise: files.length === 0,
+    };
+
+    const queueOffline = async () => {
+      const id =
+        typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+          ? crypto.randomUUID()
+          : `outbox-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
+      const entry: ExtendedScanOutboxEntry = {
+        id,
+        workspaceId: activeWorkspaceId,
+        idempotencyKey: id,
+        payload: createPayload,
+        createdAt: new Date().toISOString(),
+        photos: files.map((f, i) => {
+          const opts = gradedSlabUploadOptions(
+            form.category,
+            form.grading_service,
+            f.label,
+            f.serverAutoCrop,
+            { grade: form.grade, certNumber: form.cert_number, recommendedShapeHint }
+          );
+          return {
+            blob: f.originalFile ?? f.file,
+            filename: f.file.name || `scan-${i}.jpg`,
+            label: f.label,
+            isPrimary: i === 0,
+            shapeHint: opts.shapeHint,
+            autoCrop: opts.autoCrop,
+            idempotencyKey: `${id}-photo-${i}`,
+          };
+        }),
+      };
+      await enqueueScanOutbox(entry);
+      await clearScanDraft(activeWorkspaceId);
+      toast.success("Saved offline — scan queued and will sync automatically when online.");
+      if (scanNext) {
+        resetScanFormForNext();
+        setGuidedModalOpen(true);
+      } else {
+        resetScanFormForNext();
+      }
+    };
+
     try {
+      if (
+        !createdItemIdRef.current &&
+        typeof navigator !== "undefined" &&
+        navigator.onLine === false
+      ) {
+        await queueOffline();
+        return;
+      }
+
       let itemId = createdItemIdRef.current;
       let jobId = createdJobIdRef.current;
       if (!itemId) {
-        const tags = form.tagsText
-          .split(",")
-          .map((t) => t.trim())
-          .filter(Boolean);
-        const { slab_designation, tagsText, ...restForm } = form;
-        const effectiveVerificationStatus =
-          verificationStatus === "FLAGGED" && overrideConfirmed ? "OVERRIDDEN" : verificationStatus;
-        const created = await api.createItem({
-          ...restForm,
-          container_id: form.container_id || null,
-          purchase_price: form.purchase_price || null,
-          purchase_date: form.purchase_date || null,
-          attributes: slab_designation.trim() ? { slab_designation: slab_designation.trim() } : {},
-          tags,
-          intake_source: files.length > 0 ? intakeSource : "MANUAL",
-          photo_verification_status: effectiveVerificationStatus,
-          photo_verification_notes: verificationWarnings,
-          ai_enrichment_pending: quotaDeferred,
-          auto_appraise: true,
-        });
+        const created = await api.createItem(createPayload);
         itemId = created.id;
         jobId = created.appraisal_job_id || null;
         notifyWantListMatches(toast, created.want_list_matches);
@@ -1080,43 +1134,80 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
         createdJobIdRef.current = jobId;
       }
 
-      for (let i = 0; i < files.length; i++) {
-        const photoKey = `${files[i].preview}:${files[i].label}:${i}`;
+      // Sequential upload: OBVERSE before REVERSE so server-side sibling alignment runs consistently.
+      const indexed = files.map((f, i) => ({ f, i }));
+      indexed.sort((a, b) => {
+        if (a.f.label === "OBVERSE" && b.f.label !== "OBVERSE") return -1;
+        if (b.f.label === "OBVERSE" && a.f.label !== "OBVERSE") return 1;
+        return a.i - b.i;
+      });
+      for (const { f, i } of indexed) {
+        const photoKey = `${f.preview}:${f.label}:${i}`;
         if (uploadedPhotoKeysRef.current.has(photoKey)) continue;
-        const sourceFile = files[i].originalFile ?? files[i].file;
+        const sourceFile = f.originalFile ?? f.file;
         const uploadFile = await normalizeImageFileForUpload(sourceFile, 2048, 0.92);
         await api.uploadPhoto(
           itemId,
           uploadFile,
-          files[i].label,
+          f.label,
           i === 0,
           gradedSlabUploadOptions(
             form.category,
             form.grading_service,
-            files[i].label,
-            files[i].serverAutoCrop
+            f.label,
+            f.serverAutoCrop,
+            { grade: form.grade, certNumber: form.cert_number, recommendedShapeHint }
           )
         );
         uploadedPhotoKeysRef.current.add(photoKey);
       }
+
+      if (files.length > 0 && typeof api.appraiseItem === "function") {
+        try {
+          const job = await api.appraiseItem(itemId);
+          if (job?.id) jobId = job.id;
+        } catch {
+          // Appraisal is best-effort after item + photos are stored.
+        }
+      }
+
       await clearScanDraft(activeWorkspaceId);
       createdItemIdRef.current = null;
       createdJobIdRef.current = null;
       uploadedPhotoKeysRef.current.clear();
       qc.invalidateQueries({ queryKey: ["items"] });
       qc.invalidateQueries({ queryKey: ["portfolio-summary"] });
-      navigate(
-        jobId
-          ? `/items/${itemId}?job=${encodeURIComponent(jobId)}`
-          : `/items/${itemId}`
-      );
+      if (scanNext) {
+        toast.success("Item saved to vault — ready for next scan.");
+        resetScanFormForNext();
+        setGuidedModalOpen(true);
+      } else {
+        navigate(
+          jobId
+            ? `/items/${itemId}?job=${encodeURIComponent(jobId)}`
+            : `/items/${itemId}`
+        );
+      }
     } catch (err) {
+      const isNet =
+        !createdItemIdRef.current &&
+        (err instanceof TypeError ||
+          (typeof navigator !== "undefined" && navigator.onLine === false));
+      if (isNet) {
+        await queueOffline();
+        return;
+      }
       setPlanLimitError(isPlanLimitError(err));
       setError(err instanceof Error ? err.message : "Failed to save item");
     } finally {
       savingRef.current = false;
       setSaving(false);
     }
+  }
+
+  async function handleSave(e: React.FormEvent) {
+    e.preventDefault();
+    await saveItemCore(false);
   }
 
   async function handleBatchCatalogAll() {
@@ -1180,7 +1271,7 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
             notes: candidate.notes || "",
             intake_source: "UPLOAD",
             ai_enrichment_pending: fastBulkMode ? (!candidate.title || quotaDeferredItem) : quotaDeferredItem,
-            auto_appraise: !fastBulkMode,
+            auto_appraise: false,
           });
           notifyWantListMatches(toast, created.want_list_matches);
           createdMeta = {
@@ -1210,6 +1301,13 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
             )
           );
           uploadedPhotoKeysRef.current.add(photoKey);
+        }
+        if (!fastBulkMode && typeof api.appraiseItem === "function") {
+          try {
+            await api.appraiseItem(createdMeta.itemId);
+          } catch {
+            // Appraisal is best-effort once photos are stored.
+          }
         }
       }
       batchCreatedItemsRef.current.clear();
@@ -1721,6 +1819,7 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
               flatContainers={flatContainers}
               saving={saving}
               onSubmit={handleSave}
+              onSaveAndScanNext={() => void saveItemCore(true)}
               geigerSerialRequired={geigerSerialRequired}
               hasReversePhoto={hasReversePhoto}
               spotChecks={spotChecks}
@@ -1765,31 +1864,29 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
         <GuidedCameraModal
           open={guidedModalOpen}
           onClose={() => setGuidedModalOpen(false)}
-          onComplete={({ frontFile, backFile, detectedShape, identifySession }) => {
+          onComplete={({ frontFile, backFile, detectedShape, prefilledCert, identifySession }) => {
             setGuidedModalOpen(false);
             setForm((prev) => {
-              const withShape = {
+              let withShape = {
                 ...prev,
                 category: applyGuidedShapeCategory(prev.category, detectedShape),
               };
+              if (prefilledCert?.cert_number) {
+                withShape = {
+                  ...withShape,
+                  cert_number: prefilledCert.cert_number,
+                  grading_service: prefilledCert.grading_service || withShape.grading_service,
+                  grade: prefilledCert.grade || withShape.grade,
+                };
+              }
               const { nextForm, matched } = mergeGuidedIdentifyFields(withShape, identifySession);
-              setDetailsOpen((open) => open || matched);
+              setDetailsOpen((open) => open || matched || Boolean(prefilledCert?.cert_number));
               return nextForm;
             });
             const captures = backFile ? [frontFile, backFile] : [frontFile];
             ingestFiles(captures, "OBVERSE", "CAMERA");
           }}
-          initialShape={
-            form.category === "COIN"
-              ? "coin"
-              : form.category === "CARD"
-                ? "card"
-                : form.category === "PAPER"
-                  ? "note"
-                  : form.category === "SLAB"
-                    ? "slab"
-                    : "auto"
-          }
+          initialShape="auto"
         />
       )}
       </div>

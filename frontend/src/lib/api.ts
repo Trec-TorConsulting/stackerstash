@@ -1307,6 +1307,45 @@ export interface VisionIdentifyResponse {
   gate_decision?: "LOCAL_PASS" | "ESCALATED_TEXT_LLM" | "ESCALATED_VISION" | "DEFERRED_OFFLINE" | string;
   local_confidence?: number;
   escalation_reasons?: string[];
+  recommended_shape_hint?: "coin" | "slab" | "bar" | "note" | "rect" | string;
+  required_fields?: string[];
+  validation_warnings?: string[];
+  duplicate_match?: {
+    id: string;
+    title: string;
+    matched_field: "cert_number" | "serial_number" | string;
+    matched_value: string;
+  } | null;
+}
+
+export interface DuplicateCheckPayload {
+  cert_number?: string;
+  serial_number?: string;
+  assay_serial?: string;
+  category?: string;
+  title?: string;
+  exclude_item_id?: string;
+}
+
+export interface DuplicateCheckResponse {
+  duplicate: boolean;
+  match: {
+    id: string;
+    title: string;
+    matched_field: "cert_number" | "serial_number" | string;
+    matched_value: string;
+  } | null;
+}
+
+export interface ParseCodeResponse {
+  parsed: {
+    grading_service: string | null;
+    cert_number: string;
+    barcode_format: string;
+    candidate_services: string[];
+    verification_url: string;
+    grade?: string;
+  } | null;
 }
 
 export interface ApiFetchOptions extends RequestInit {
@@ -2016,6 +2055,8 @@ export const api = {
       removeBackground?: boolean;
       cleanCutout?: boolean;
       shapeHint?: string;
+      replacePhotoId?: string;
+      idempotencyKey?: string;
     } = {}
   ) => {
     const form = new FormData();
@@ -2034,9 +2075,12 @@ export const api = {
     if (options.shapeHint) {
       form.append("shape_hint", options.shapeHint);
     }
+    if (options.replacePhotoId) {
+      form.append("replace_photo_id", options.replacePhotoId);
+    }
     // One key per logical upload: retries after a dropped connection return the first result
     // instead of creating a duplicate photo.
-    const idempotencyKey = newIdempotencyKey();
+    const idempotencyKey = options.idempotencyKey || newIdempotencyKey();
     return withUploadRetry(() =>
       apiFetch<ItemPhoto>(`/catalog/items/${encodePathSegment(itemId)}/photos`, {
         method: "POST",
@@ -2045,6 +2089,20 @@ export const api = {
       })
     );
   },
+  checkDuplicate: (payload: DuplicateCheckPayload) =>
+    apiFetch<DuplicateCheckResponse>("/catalog/items/check-duplicate", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+  parseCode: (rawCode: string, contextHint = "") =>
+    apiFetch<ParseCodeResponse>("/vision/parse-code", {
+      method: "POST",
+      body: JSON.stringify({ raw_code: rawCode, context_hint: contextHint }),
+    }),
+  getVerificationProfiles: () =>
+    apiFetch<{ schema_version: string; profiles: Array<Record<string, unknown>>; alloy_sg?: Record<string, unknown> }>(
+      "/catalog/reference/verification-profiles"
+    ),
   rotatePhoto: (itemId: string, photoId: string, degrees: number = 90) =>
     apiFetch<ItemPhoto>(
       `/catalog/items/${encodePathSegment(itemId)}/photos/${encodePathSegment(photoId)}/rotate`,

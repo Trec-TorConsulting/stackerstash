@@ -20,7 +20,20 @@ import {
   type FramingState,
   type SubjectBox,
 } from '../lib/cameraMetrics';
-import { evaluateFrameMetricsOffThread } from '../lib/visionWorkerClient';
+import { evaluateFrameMetricsOffThread, scanBarcodeOffThread } from '../lib/visionWorkerClient';
+import {
+  advanceGuidedLock,
+  createInitialGuidedLockState,
+  DEFAULT_GUIDED_LOCK_CONFIG,
+  REVERSE_ARM_MS,
+  REVERSE_LOCK_CONFIG,
+  shapeConfidenceForBox,
+  type GuidedLockConfig,
+  type ScanShapeMode,
+} from '../lib/guidedLock';
+import { nearestZoomPreset, recommendOpticalZoom } from '../lib/captureZoom';
+import { parseSlabBarcode, type ParsedSlabBarcode } from '../lib/certPatterns';
+import { useDeviceLevel } from '../hooks/useDeviceLevel';
 import {
   SUPPORTED_IMAGE_ACCEPT,
   canvasToOptimizedBlob,
@@ -44,10 +57,18 @@ const MAX_CAPTURE_DIM = 2048;
 const VIEWFINDER_ASPECT = 4 / 3;
 const BURST_FRAMES = 5;
 const BURST_INTERVAL_MS = 50;
-const AUTO_CAPTURE_TICKS = 3;
-const FLIP_COOLDOWN_MS = 1400;
-/** Soft-assist still sampling cadence (~5 Hz). Spec allows 2–4 Hz; slightly faster is OK. */
+/** Soft-assist still sampling cadence (~5 Hz). */
 const SOFT_ASSIST_INTERVAL_MS = 200;
+const FRONT_LOCK_CONFIG: GuidedLockConfig = {
+  ...DEFAULT_GUIDED_LOCK_CONFIG,
+  sampleHz: 1000 / SOFT_ASSIST_INTERVAL_MS,
+};
+const WEB_REVERSE_LOCK_CONFIG: GuidedLockConfig = {
+  ...REVERSE_LOCK_CONFIG,
+  sampleHz: 1000 / SOFT_ASSIST_INTERVAL_MS,
+};
+const BARCODE_SCAN_INTERVAL_MS = 500;
+const BARCODE_FORMATS = ['qr_code', 'code_128', 'code_39', 'data_matrix', 'pdf417', 'ean_13', 'upc_e'];
 
 export type ReticleMode = 'auto' | 'coin' | 'card' | 'slab' | 'note';
 
@@ -92,21 +113,15 @@ function drawNormalizedSource(
   srcH: number,
   zoom: number,
   applySoftwareZoom: boolean,
-  reticleMode: ReticleMode,
+  _reticleMode: ReticleMode,
   targetCanvas: HTMLCanvasElement,
   _subjectBox?: SubjectBox | null,
 ): boolean {
   const baseZoom = applySoftwareZoom && zoom > 1 ? zoom : 1;
-  // True WYSIWYG: match the exact centered viewfinder without destructive subject clipping
-  const targetAspect =
-    reticleMode === 'coin'
-      ? 1
-      : reticleMode === 'card' || reticleMode === 'slab'
-        ? 3 / 4
-        : reticleMode === 'note'
-          ? 16 / 9
-          : VIEWFINDER_ASPECT;
-  const { sx, sy, sw, sh } = computeCoverCropRect(srcW, srcH, targetAspect, baseZoom);
+  // Full-frame non-destructive capture: preserve the complete unclipped sensor frame
+  // so backend image processing receives full subject borders across all item types.
+  const fullAspect = srcH > 0 ? srcW / srcH : VIEWFINDER_ASPECT;
+  const { sx, sy, sw, sh } = computeCoverCropRect(srcW, srcH, fullAspect, baseZoom);
 
   const scale = Math.min(1, MAX_CAPTURE_DIM / Math.max(sw, sh));
   const outW = Math.max(1, Math.round(sw * scale));
@@ -231,6 +246,7 @@ export interface GuidedCameraResult {
   frontFile: File;
   backFile: File | null;
   detectedShape?: DetectedShape;
+  prefilledCert?: ParsedSlabBarcode | null;
   identifySession?: {
     front?: Record<string, unknown>;
     back?: Record<string, unknown>;
@@ -259,8 +275,13 @@ export function GuidedCameraModal({
   const prevLumaRef = useRef<Float32Array | null>(null);
   const prevSubjectBoxRef = useRef<SubjectBox | null>(null);
   const hardwareZoomSupportedRef = useRef(false);
-  const steadyTicksRef = useRef(0);
+  const lockStateRef = useRef(createInitialGuidedLockState());
+  const frontShapeRef = useRef<ScanShapeMode | null>(null);
+  const manualZoomRef = useRef(false);
   const flipCooldownUntilRef = useRef(0);
+  const lastBarcodeScanAtRef = useRef(0);
+  const lastBarcodeValueRef = useRef<{ value: string; at: number }>({ value: '', at: 0 });
+  const detectedCertRef = useRef<ParsedSlabBarcode | null>(null);
   const softAssistReadyRef = useRef(false);
   const onGreenSteadyRef = useRef(0);
   const onGreenBusyRef = useRef(false);
@@ -314,6 +335,9 @@ export function GuidedCameraModal({
   });
   const [softAssistReady, setSoftAssistReady] = useState(false);
   const [liveIdentifyChip, setLiveIdentifyChip] = useState<string | null>(null);
+  const [detectedCert, setDetectedCert] = useState<ParsedSlabBarcode | null>(null);
+  detectedCertRef.current = detectedCert;
+  const deviceLevel = useDeviceLevel(open && !pendingReviewFile);
 
   const activeShape: DetectedShape = reticleMode === 'auto' ? detectedShape : reticleMode;
 
@@ -365,8 +389,13 @@ export function GuidedCameraModal({
     setZoom(1);
     setTorchOn(false);
     setFlipNotice(null);
+    setDetectedCert(null);
+    detectedCertRef.current = null;
+    frontShapeRef.current = null;
+    manualZoomRef.current = false;
+    lockStateRef.current = createInitialGuidedLockState();
     flipCooldownUntilRef.current = 0;
-    steadyTicksRef.current = 0;
+    lastBarcodeScanAtRef.current = 0;
     prevLumaRef.current = null;
     setCameraError(null);
 
@@ -531,13 +560,16 @@ export function GuidedCameraModal({
   const handleCapturedFile = useCallback(
     async (file: File, isAutoSnap: boolean) => {
       if (isAutoSnap && expressMode) {
-        steadyTicksRef.current = 0;
+        lockStateRef.current = createInitialGuidedLockState();
         setLockProgress(0);
         if (step === 'front') {
+          frontShapeRef.current = activeShape;
           setFrontFile(file);
           setFrontPreview(URL.createObjectURL(file));
           if (requireBack) {
-            flipCooldownUntilRef.current = Date.now() + FLIP_COOLDOWN_MS;
+            manualZoomRef.current = false;
+            setZoom(1);
+            flipCooldownUntilRef.current = Date.now() + REVERSE_ARM_MS;
             setFlipNotice('Front saved! Flip item for Back');
             setStep('back');
           } else {
@@ -546,6 +578,7 @@ export function GuidedCameraModal({
               frontFile: file,
               backFile: null,
               detectedShape: activeShape,
+              prefilledCert: detectedCertRef.current,
               identifySession: identifySessionRef.current,
             });
             identifySessionRef.current = {};
@@ -557,14 +590,15 @@ export function GuidedCameraModal({
           const sameSide = await capturesAreSameSide(frontFile, file, 1500);
           if (sameSide) {
             setFlipNotice('That looks like the front — flip the item over for the back');
-            flipCooldownUntilRef.current = Date.now() + FLIP_COOLDOWN_MS;
+            flipCooldownUntilRef.current = Date.now() + REVERSE_ARM_MS;
             return;
           }
           stopStream();
           onComplete({
             frontFile,
             backFile: file,
-            detectedShape: activeShape,
+            detectedShape: frontShapeRef.current || activeShape,
+            prefilledCert: detectedCertRef.current,
             identifySession: identifySessionRef.current,
           });
           identifySessionRef.current = {};
@@ -661,10 +695,10 @@ export function GuidedCameraModal({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [open, cameraReady, pendingReviewFile, cameraError, captureCurrentFrame, stopStream, onClose]);
 
-  // Calm live frame metrics & optional Auto-Capture loop (every 200ms)
+  // Calm live frame metrics, guidedLock Auto-Snap, auto-zoom, and slab barcode loop (every 200ms)
   useEffect(() => {
     if (!open || !cameraReady || pendingReviewFile) {
-      steadyTicksRef.current = 0;
+      lockStateRef.current = createInitialGuidedLockState();
       prevSubjectBoxRef.current = null;
       setSubjectBox(null);
       setLockProgress(0);
@@ -834,35 +868,115 @@ export function GuidedCameraModal({
         setFlipNotice((prev) => (prev ? null : prev));
       }
 
-      if (
-        autoCapture &&
-        !inFlipCooldown &&
-        readiness.ready &&
-        metrics.framingState === 'locked' &&
-        !metrics.hasGlare &&
-        metrics.isSteady &&
-        !capturing
-      ) {
-        steadyTicksRef.current += 1;
-        const pct = Math.min(100, Math.round((steadyTicksRef.current / AUTO_CAPTURE_TICKS) * 100));
-        setLockProgress(pct);
-        if (steadyTicksRef.current >= AUTO_CAPTURE_TICKS) {
-          steadyTicksRef.current = 0;
-          setLockProgress(100);
-          try {
-            navigator.vibrate?.(35);
-          } catch {
-            // Ignore vibration errors on unsupported browsers
+      // Live slab barcode/QR detection (~2 Hz) via native BarcodeDetector or lazy jsqr worker
+      const nowMs = Date.now();
+      if (nowMs - lastBarcodeScanAtRef.current >= BARCODE_SCAN_INTERVAL_MS && !capturingRef.current) {
+        lastBarcodeScanAtRef.current = nowMs;
+        void (async () => {
+          let rawCode: string | null = null;
+          const DetectorCtor = (
+            globalThis as unknown as {
+              BarcodeDetector?: new (opts: { formats: string[] }) => {
+                detect: (src: CanvasImageSource | ImageData) => Promise<Array<{ rawValue?: string }>>;
+              };
+            }
+          ).BarcodeDetector;
+          if (typeof DetectorCtor === 'function') {
+            try {
+              const detector = new DetectorCtor({ formats: BARCODE_FORMATS });
+              const found = await detector.detect(canvas);
+              rawCode = found.find((b) => typeof b.rawValue === 'string' && b.rawValue.trim())?.rawValue?.trim() ?? null;
+            } catch {
+              rawCode = null;
+            }
+          } else {
+            rawCode = await scanBarcodeOffThread(data, sampleW, sampleH);
           }
-          void captureCurrentFrame(true);
-        }
+          if (!rawCode || sessionIdRef.current !== activeSession) return;
+          if (rawCode === lastBarcodeValueRef.current.value && Date.now() - lastBarcodeValueRef.current.at < 2500) {
+            return;
+          }
+          lastBarcodeValueRef.current = { value: rawCode, at: Date.now() };
+          const ctxHint = metrics.detectedShape === 'note' ? 'PAPER' : 'SLAB';
+          let parsed = parseSlabBarcode(rawCode, ctxHint);
+          try {
+            if (typeof api.parseCode === 'function') {
+              const remote = await api.parseCode(rawCode, ctxHint);
+              if (remote?.parsed) {
+                parsed = remote.parsed as ParsedSlabBarcode;
+              }
+            }
+          } catch {
+            // Keep instant local parse result when offline
+          }
+          if (parsed && sessionIdRef.current === activeSession) {
+            detectedCertRef.current = parsed;
+            setDetectedCert(parsed);
+          }
+        })();
+      }
+
+      const lockShape: ScanShapeMode =
+        stepRef.current === 'back'
+          ? frontShapeRef.current || metrics.detectedShape
+          : metrics.detectedShape;
+      const normalizedLuma = Math.max(0, Math.min(1, (metrics.subjectBox ? Math.max(metrics.innerLuma, metrics.meanLuma) : metrics.meanLuma) / 255));
+      const normalizedSharpness = Math.max(0, Math.min(1, metrics.innerEdge / 55));
+      const lockSample = {
+        timestampMs: nowMs,
+        box: metrics.subjectBox
+          ? {
+              x: metrics.subjectBox.x,
+              y: metrics.subjectBox.y,
+              width: metrics.subjectBox.width,
+              height: metrics.subjectBox.height,
+            }
+          : null,
+        previewBox: metrics.subjectBox
+          ? {
+              x: metrics.subjectBox.x,
+              y: metrics.subjectBox.y,
+              width: metrics.subjectBox.width,
+              height: metrics.subjectBox.height,
+            }
+          : null,
+        shapeConfidence: metrics.subjectBox ? shapeConfidenceForBox(lockShape, metrics.subjectBox) : 0,
+        sharpness: normalizedSharpness,
+        luma: normalizedLuma,
+        glareFraction: metrics.glareRatio,
+        hotspotFraction: metrics.hotspotFraction,
+        edgeClipped: metrics.framingState === 'edge_clipped',
+        handInFrame: Boolean(metrics.handInFrame),
+      };
+
+      if (inFlipCooldown) {
+        lockStateRef.current = createInitialGuidedLockState();
+        setLockProgress(0);
       } else {
-        steadyTicksRef.current = Math.max(0, steadyTicksRef.current - 1);
-        setLockProgress(
-          steadyTicksRef.current > 0
-            ? Math.min(100, Math.round((steadyTicksRef.current / AUTO_CAPTURE_TICKS) * 100))
-            : 0,
-        );
+        const cfg = stepRef.current === 'back' ? WEB_REVERSE_LOCK_CONFIG : FRONT_LOCK_CONFIG;
+        const nextLock = advanceGuidedLock(lockStateRef.current, lockSample, lockShape, cfg);
+        lockStateRef.current = nextLock.completed ? createInitialGuidedLockState() : nextLock;
+        const pct = Math.min(100, Math.round(nextLock.progress * 100));
+
+        if (autoCapture && !capturing) {
+          setLockProgress(pct);
+          if (nextLock.completed && readiness.ready) {
+            setLockProgress(100);
+            try {
+              navigator.vibrate?.(35);
+            } catch {
+              // Ignore vibration errors on unsupported browsers
+            }
+            void captureCurrentFrame(true);
+          } else if (!manualZoomRef.current && hardwareZoomSupportedRef.current) {
+            const nextZoom = recommendOpticalZoom(nearestZoomPreset(currentZoom), lockSample);
+            if (nextZoom != null && nextZoom !== nearestZoomPreset(currentZoom)) {
+              setZoom(nextZoom);
+            }
+          }
+        } else {
+          setLockProgress(0);
+        }
       }
         })
         .finally(() => {
@@ -878,12 +992,15 @@ export function GuidedCameraModal({
   const handleConfirmReviewedFile = async (confirmedFile: File) => {
     setPendingReviewFile(null);
     setShowCropper(false);
-    steadyTicksRef.current = 0;
+    lockStateRef.current = createInitialGuidedLockState();
     setLockProgress(0);
     if (step === 'front') {
+      frontShapeRef.current = activeShape;
       setFrontFile(confirmedFile);
       setFrontPreview(URL.createObjectURL(confirmedFile));
       if (requireBack) {
+        manualZoomRef.current = false;
+        setZoom(1);
         setStep('back');
       } else {
         stopStream();
@@ -891,6 +1008,7 @@ export function GuidedCameraModal({
           frontFile: confirmedFile,
           backFile: null,
           detectedShape: activeShape,
+          prefilledCert: detectedCertRef.current,
           identifySession: identifySessionRef.current,
         });
         identifySessionRef.current = {};
@@ -900,14 +1018,15 @@ export function GuidedCameraModal({
       const sameSide = await capturesAreSameSide(frontFile, confirmedFile, 1500);
       if (sameSide) {
         setFlipNotice('That looks like the front — flip the item over for the back');
-        flipCooldownUntilRef.current = Date.now() + FLIP_COOLDOWN_MS;
+        flipCooldownUntilRef.current = Date.now() + REVERSE_ARM_MS;
         return;
       }
       stopStream();
       onComplete({
         frontFile,
         backFile: confirmedFile,
-        detectedShape: activeShape,
+        detectedShape: frontShapeRef.current || activeShape,
+        prefilledCert: detectedCertRef.current,
         identifySession: identifySessionRef.current,
       });
       identifySessionRef.current = {};
@@ -940,7 +1059,8 @@ export function GuidedCameraModal({
     onComplete({
       frontFile: frontFile!,
       backFile: null,
-      detectedShape: activeShape,
+      detectedShape: frontShapeRef.current || activeShape,
+      prefilledCert: detectedCertRef.current,
       identifySession: identifySessionRef.current,
     });
     identifySessionRef.current = {};
@@ -1102,7 +1222,7 @@ export function GuidedCameraModal({
                   onClick={() => {
                     setPendingReviewFile(null);
                     setShowCropper(false);
-                    steadyTicksRef.current = 0;
+                    lockStateRef.current = createInitialGuidedLockState();
                     setLockProgress(0);
                   }}
                   className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 px-3 py-2 text-xs font-medium text-slate-200 hover:bg-slate-800"
@@ -1256,6 +1376,26 @@ export function GuidedCameraModal({
                           ? 'Ready — tap shutter'
                           : quality.label}
                   </span>
+                  {detectedCert && (
+                    <span
+                      data-testid="detected-cert-chip"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/90 px-3 py-1 text-xs font-semibold text-slate-950 ring-1 ring-amber-300"
+                    >
+                      {`${detectedCert.grading_service || 'CERT'} #${detectedCert.cert_number}`}
+                    </span>
+                  )}
+                  {deviceLevel.available && (
+                    <span
+                      data-testid="camera-level-indicator"
+                      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-medium backdrop-blur-md ${
+                        deviceLevel.isLevel
+                          ? 'bg-emerald-950/85 text-emerald-300 ring-1 ring-emerald-500/40'
+                          : 'bg-slate-950/80 text-amber-300 ring-1 ring-amber-500/40'
+                      }`}
+                    >
+                      {deviceLevel.hint}
+                    </span>
+                  )}
                   {liveIdentifyChip && (
                     <span
                       data-testid="on-green-identify-chip"
@@ -1285,7 +1425,10 @@ export function GuidedCameraModal({
                     <button
                       key={presetZoom}
                       type="button"
-                      onClick={() => setZoom(presetZoom)}
+                      onClick={() => {
+                        manualZoomRef.current = true;
+                        setZoom(presetZoom);
+                      }}
                       className={`rounded-full px-2.5 py-0.5 text-xs font-semibold transition ${
                         Math.abs(zoom - presetZoom) < 0.08
                           ? 'bg-amber-400 text-slate-950'
@@ -1418,7 +1561,10 @@ export function GuidedCameraModal({
                         setFrontPreview(null);
                         setFlipNotice(null);
                         flipCooldownUntilRef.current = 0;
-                        steadyTicksRef.current = 0;
+                        lockStateRef.current = createInitialGuidedLockState();
+                        frontShapeRef.current = null;
+                        manualZoomRef.current = false;
+                        setZoom(1);
                         setLockProgress(0);
                       }}
                       className="inline-flex items-center gap-1 rounded-xl border border-slate-700 px-2.5 py-2 text-xs font-medium text-slate-300 hover:bg-slate-800"

@@ -157,6 +157,20 @@ const CaptureSession: React.FC<CaptureScreenProps> = ({ navigation, route }) => 
     void Promise.resolve(
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success),
     ).catch(() => undefined);
+    // Opportunistically refine via canonical backend parser when online.
+    void (async () => {
+      try {
+        const { api } = await import('../../services/api');
+        if (typeof api.parseCode === 'function') {
+          const remote = await api.parseCode(rawValue, 'SLAB');
+          if (remote?.parsed && detectedCertRef.current?.cert_number === parsed.cert_number) {
+            setDetectedCert(remote.parsed as ParsedSlabBarcode);
+          }
+        }
+      } catch {
+        // Keep instant local parse when offline.
+      }
+    })();
   }, []);
 
   const handleNfcSlabTap = useCallback(async () => {

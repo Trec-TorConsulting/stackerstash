@@ -327,6 +327,8 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
     title: string;
     value: string;
   } | null>(null);
+  const [apiRecommendedShapeHint, setApiRecommendedShapeHint] = useState<string | null>(null);
+  const [apiRequiredFields, setApiRequiredFields] = useState<string[]>([]);
   const [visionBusy, setVisionBusy] = useState(false);
 
   const geigerBar = isGeigerSilverBar({
@@ -337,21 +339,43 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
     metal_type: metalType,
     category,
   });
-  const geigerSerialMissing = geigerBar && !serialNumber.trim();
+  const geigerSerialMissing =
+    (geigerBar || apiRequiredFields.includes('serial_number')) && !serialNumber.trim();
 
   useEffect(() => {
     const trimmed = serialNumber.trim();
     const targetNorm = normalizeSerialForCompare(trimmed);
-    if (!targetNorm || targetNorm.length < 3 || typeof api.getItems !== 'function') {
+    const trimmedCert = certNumber.trim();
+    if ((!targetNorm || targetNorm.length < 3) && trimmedCert.length < 4) {
       setDuplicateSerialMatch(null);
       return;
     }
     setDuplicateSerialMatch(null);
     let active = true;
     const timer = setTimeout(() => {
-      void api
-        .getItems({ q: trimmed })
-        .then((res) => {
+      void (async () => {
+        try {
+          if (typeof api.checkDuplicate === 'function') {
+            const check = await api.checkDuplicate({
+              cert_number: trimmedCert,
+              serial_number: trimmed,
+              category,
+              title: name,
+            });
+            if (!active) return;
+            setDuplicateSerialMatch(
+              check?.duplicate && check.match
+                ? {
+                    id: check.match.id,
+                    title: check.match.title || 'Existing Item',
+                    value: check.match.matched_value,
+                  }
+                : null,
+            );
+            return;
+          }
+          if (!targetNorm || typeof api.getItems !== 'function') return;
+          const res = await api.getItems({ q: trimmed });
           if (!active || !Array.isArray(res)) return;
           const lowerTitle = name.trim().toLowerCase();
           const match = res.find((item) => {
@@ -367,16 +391,16 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
           setDuplicateSerialMatch(
             match ? { id: match.id, title: match.title || 'Existing Item', value: trimmed } : null,
           );
-        })
-        .catch(() => {
+        } catch {
           // Non-blocking pre-check; backend enforces duplicate checks on save.
-        });
+        }
+      })();
     }, 350);
     return () => {
       active = false;
       clearTimeout(timer);
     };
-  }, [serialNumber, category, name, currentWorkspace?.id]);
+  }, [serialNumber, certNumber, category, name, currentWorkspace?.id]);
 
   const handlePickBackPhoto = async () => {
     try {
@@ -568,6 +592,15 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
       });
       setLastGateDecision(response.gate_decision ?? null);
       setLastProviderUsed(response.provider_used ?? null);
+      setApiRecommendedShapeHint(response.recommended_shape_hint ?? null);
+      setApiRequiredFields(Array.isArray(response.required_fields) ? response.required_fields : []);
+      if (response.duplicate_match) {
+        setDuplicateSerialMatch({
+          id: response.duplicate_match.id,
+          title: response.duplicate_match.title || 'Existing Item',
+          value: response.duplicate_match.matched_value,
+        });
+      }
       const candidates =
         response.candidates && response.candidates.length > 0
           ? response.candidates
@@ -788,6 +821,7 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
   };
 
   const computeShapeHint = (): string => {
+    if (apiRecommendedShapeHint) return apiRecommendedShapeHint;
     const resolvedCategory = normalizeIntakeCategory(category);
     const inferred =
       resolvedCategory === 'OTHER' || resolvedCategory === 'COIN'

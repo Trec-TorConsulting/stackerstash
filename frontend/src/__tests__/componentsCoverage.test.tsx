@@ -521,8 +521,8 @@ describe("GuidedCameraModal complete controls, lifecycle, and fallback coverage"
     Object.defineProperty(vid4, "videoWidth", { configurable: true, value: 1280 });
     Object.defineProperty(vid4, "videoHeight", { configurable: true, value: 960 });
 
-    // Wait for Front auto-snap -> notice flip cooldown is 1100ms, so Back auto-snap completes after
-    await waitFor(() => expect(dualComplete).toHaveBeenCalledTimes(1), { timeout: 4000 });
+    // Wait for Front auto-snap -> 4.0s reverse flip arm window, so Back auto-snap completes after
+    await waitFor(() => expect(dualComplete).toHaveBeenCalledTimes(1), { timeout: 8000 });
     expect(dualComplete.mock.calls[0][0].backFile).toBeTruthy();
     unmount4();
 

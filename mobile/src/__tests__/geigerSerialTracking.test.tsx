@@ -186,4 +186,79 @@ describe('Geiger Silver Bar serial number capture & duplicate tracking (mobile)'
       ),
     );
   });
+
+  it('uses centralized api.checkDuplicate and honors /vision/identify required_fields and recommended_shape_hint', async () => {
+    (api as any).checkDuplicate = jest.fn().mockResolvedValue({
+      duplicate: true,
+      match: {
+        id: 'dup-api-1',
+        title: 'API Matched Geiger Bar',
+        matched_field: 'serial_number',
+        matched_value: 'G5554443',
+      },
+    });
+    (api as any).identifyImages = jest.fn().mockResolvedValue({
+      provider_used: 'mock',
+      recommended_shape_hint: 'bar',
+      required_fields: ['serial_number'],
+      validation_warnings: [],
+      duplicate_match: null,
+      candidate: {
+        title: 'Custom Serialized Silver Bar',
+        category: 'BAR',
+        serial_number: '',
+      },
+    });
+    (api.createItem as jest.Mock).mockResolvedValue({ id: 'bar-api-ok' });
+
+    const { getByTestId, findByTestId } = await render(
+      wrap(
+        <ScanReviewScreen
+          route={{
+            params: {
+              captures: { obverseUri: 'file:///front.jpg', reverseUri: 'file:///back.jpg' },
+              shapeMode: 'coin',
+            },
+          }}
+          navigation={{ navigate: jest.fn(), goBack: jest.fn(), reset: jest.fn() }}
+        />,
+      ),
+    );
+
+    expect(await findByTestId('geiger-serial-required-banner')).toBeTruthy();
+
+    await fireEvent.changeText(getByTestId('serial-number-input'), 'G5554443');
+    await waitFor(
+      () =>
+        expect((api as any).checkDuplicate).toHaveBeenCalledWith(
+          expect.objectContaining({ serial_number: 'G5554443' }),
+        ),
+      { timeout: 2500 },
+    );
+    expect(await findByTestId('duplicate-serial-banner')).toBeTruthy();
+
+    // Clear duplicate and save — verify recommended_shape_hint ('bar') is sent on uploadPhoto
+    (api as any).checkDuplicate.mockResolvedValue({ duplicate: false, match: null });
+    await fireEvent.changeText(getByTestId('serial-number-input'), 'G7778889');
+    await waitFor(
+      () =>
+        expect((api as any).checkDuplicate).toHaveBeenCalledWith(
+          expect.objectContaining({ serial_number: 'G7778889' }),
+        ),
+      { timeout: 2500 },
+    );
+    await fireEvent.press(getByTestId('save-to-vault-btn'));
+    await waitFor(() =>
+      expect(api.uploadPhoto).toHaveBeenCalledWith(
+        'bar-api-ok',
+        expect.any(String),
+        'OBVERSE',
+        true,
+        'bar',
+        true,
+      ),
+    );
+    delete (api as any).checkDuplicate;
+    delete (api as any).identifyImages;
+  });
 });

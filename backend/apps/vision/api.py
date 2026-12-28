@@ -3,13 +3,20 @@ import re
 from typing import Literal
 
 from django.http import HttpResponse
-from ninja import File, Form, Router, UploadedFile
+from ninja import File, Form, Router, Schema, UploadedFile
 from ninja.errors import HttpError
 from PIL import Image
 
 from apps.accounts.auth import WorkspaceAuth, enforce_rate_limit, require_editor
+from apps.catalog.api import _PAPER_GRADING_SERVICES, find_duplicate_item
 from apps.catalog.image_io import safe_open_image, strip_image_metadata
+from apps.catalog.models import CollectionItem
+from apps.catalog.serial_rules import (
+    GEIGER_MISSING_SERIAL_WARNING,
+    is_geiger_silver_bar,
+)
 
+from .barcode_parser import parse_slab_barcode
 from .services import _infer_image_mime, identify_images
 
 vision_router = Router(tags=["Vision"], auth=WorkspaceAuth())
@@ -17,6 +24,110 @@ MAX_VISION_FILES = 4
 MAX_VISION_FILE_BYTES = 10 * 1024 * 1024
 _BARCODE_HINT_RE = re.compile(r"^[A-Za-z0-9._/-]{1,32}$")
 _SAFE_FILENAME_RE = re.compile(r"[^A-Za-z0-9_-]+")
+
+
+class ParseCodeIn(Schema):
+    raw_code: str = ""
+    context_hint: str = ""
+
+
+def _recommended_shape_hint(candidate: dict) -> str:
+    """Resolve canonical backend upload shape_hint from an identified candidate."""
+    category = str(candidate.get("category") or "COIN").strip().upper()
+    grading_service = str(candidate.get("grading_service") or "NONE").strip().upper()
+    grade = str(candidate.get("grade") or "").strip()
+    cert_number = str(candidate.get("cert_number") or "").strip()
+    tax_l = str(candidate.get("taxonomy_path") or "").strip().lower()
+    title_l = str(candidate.get("title") or "").strip().lower()
+
+    if "goldback" in tax_l or "silverback" in tax_l:
+        return "note"
+    if "/frack" in f"/{tax_l}" or tax_l.endswith("frack"):
+        return "rect"
+    if "flip-2x2" in tax_l or category == CollectionItem.Category.FLIPPER:
+        return "coin"
+    if category == CollectionItem.Category.BAR or tax_l.startswith("bars"):
+        return "bar"
+    if category == CollectionItem.Category.CARD or grading_service in CollectionItem.CARD_GRADING_SERVICES:
+        return "rect"
+    has_grade_or_cert = bool(grade or cert_number)
+    if category == CollectionItem.Category.SLAB or (
+        grading_service not in ("", CollectionItem.GradingService.NONE)
+        and grading_service not in _PAPER_GRADING_SERVICES
+        and grading_service not in CollectionItem.CARD_GRADING_SERVICES
+        and (
+            category not in (CollectionItem.Category.COIN, CollectionItem.Category.ROUND)
+            or has_grade_or_cert
+        )
+    ):
+        return "slab"
+    if category == CollectionItem.Category.PAPER or grading_service in _PAPER_GRADING_SERVICES:
+        return "note"
+    if (
+        tax_l.startswith("paper")
+        or "paper currency" in tax_l
+        or "banknote" in tax_l
+        or "goldback" in title_l
+        or "silverback" in title_l
+    ):
+        return "note"
+    if any(k in title_l for k in ("certificate of authenticity", "assay", "proof set")):
+        return "rect"
+    return "coin"
+
+
+def attach_api_first_identify_metadata(result: dict, workspace) -> dict:
+    """Enrich /vision/identify response with additive API-first metadata decisions."""
+    candidate = result.get("candidate")
+    if not isinstance(candidate, dict):
+        candidate = {}
+    shape_hint = _recommended_shape_hint(candidate)
+    serial = str(candidate.get("serial_number") or candidate.get("assay_serial") or "").strip()
+    required_fields: list[str] = []
+    warnings: list[str] = []
+    auth_block = candidate.get("authenticity")
+    if isinstance(auth_block, dict):
+        for w in auth_block.get("warnings") or []:
+            if isinstance(w, str) and w and w not in warnings:
+                warnings.append(w)
+
+    if (
+        is_geiger_silver_bar(
+            title=candidate.get("title"),
+            mint_or_refiner=candidate.get("mint_or_refiner"),
+            series=candidate.get("series"),
+            taxonomy_path=candidate.get("taxonomy_path") or result.get("taxonomy_path"),
+            metal_type=candidate.get("metal_type"),
+            category=candidate.get("category"),
+        )
+        and not serial
+    ):
+        required_fields.append("serial_number")
+        if GEIGER_MISSING_SERIAL_WARNING not in warnings:
+            warnings.append(GEIGER_MISSING_SERIAL_WARNING)
+
+    duplicate_match = find_duplicate_item(
+        workspace,
+        cert_number=str(candidate.get("cert_number") or ""),
+        serial_number=str(candidate.get("serial_number") or ""),
+        assay_serial=str(candidate.get("assay_serial") or ""),
+        category=str(candidate.get("category") or ""),
+        title=str(candidate.get("title") or ""),
+    )
+
+    result["recommended_shape_hint"] = shape_hint
+    result["required_fields"] = required_fields
+    result["validation_warnings"] = warnings
+    result["duplicate_match"] = duplicate_match
+    return result
+
+
+@vision_router.post("/parse-code")
+def parse_code(request, payload: ParseCodeIn):
+    """Canonical backend slab barcode / QR code parser across all supported grading services."""
+    require_editor(request)
+    enforce_rate_limit(request, "vision_parse_code", identifier=str(request.user.id), limit=60, window_seconds=60)
+    return {"parsed": parse_slab_barcode(payload.raw_code, payload.context_hint)}
 
 
 @vision_router.post("/convert-image")
@@ -96,6 +207,7 @@ def identify_item_from_photos(
     except Exception:
         record_vision_outcome("error")
         raise
+    result = attach_api_first_identify_metadata(result, request.workspace)
     outcome = "identified" if result.get("provider") else "fallback"
     record_vision_outcome(outcome)
     return result

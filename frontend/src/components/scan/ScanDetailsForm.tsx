@@ -100,6 +100,7 @@ interface ScanDetailsFormProps {
   flatContainers: Array<{ id: string; label: string }>;
   saving: boolean;
   onSubmit: (e: React.FormEvent) => void;
+  onSaveAndScanNext?: () => void;
   spotChecks?: SpotCheckItem[];
   onConfirmVariety?: (check: SpotCheckItem) => void;
   obversePreviewUrl?: string | null;
@@ -121,6 +122,7 @@ export function ScanDetailsForm({
   flatContainers,
   saving,
   onSubmit,
+  onSaveAndScanNext,
   spotChecks = [],
   onConfirmVariety,
   obversePreviewUrl,
@@ -1156,14 +1158,26 @@ export function ScanDetailsForm({
         </section>
       )}
 
-      {/* Primary Save CTA */}
-      <button
-        type="submit"
-        disabled={saving}
-        className="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm transition disabled:opacity-50 shadow-lg"
-      >
-        {saving ? "Saving to Vault..." : "Save Item to Vault"}
-      </button>
+      {/* Primary Save CTAs */}
+      <div className={onSaveAndScanNext ? "grid grid-cols-1 sm:grid-cols-2 gap-3" : ""}>
+        <button
+          type="submit"
+          disabled={saving}
+          className="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm transition disabled:opacity-50 shadow-lg"
+        >
+          {saving ? "Saving to Vault..." : "Save Item to Vault"}
+        </button>
+        {onSaveAndScanNext && (
+          <button
+            type="button"
+            disabled={saving}
+            onClick={onSaveAndScanNext}
+            className="w-full py-3.5 rounded-xl border border-amber-500/50 bg-amber-500/10 hover:bg-amber-500/20 text-amber-200 font-semibold text-sm transition disabled:opacity-50"
+          >
+            {saving ? "Saving..." : "Save & Scan Next"}
+          </button>
+        )}
+      </div>
     </form>
   );
 }

@@ -7,6 +7,7 @@ const mockEval = vi.hoisted(() => vi.fn());
 vi.mock("../lib/visionWorkerClient", () => ({
   evaluateFrameMetricsOffThread: (...args: unknown[]) => mockEval(...args),
   detectSubjectInRgbaOffThread: vi.fn(),
+  scanBarcodeOffThread: vi.fn(async () => null),
 }));
 vi.mock("../lib/sideDifference", async (importOriginal) => {
   const actual = await importOriginal<typeof import("../lib/sideDifference")>();
@@ -158,15 +159,29 @@ describe("GuidedCameraModal torch and same-side coverage", () => {
   it("warns when an automatic Back capture is the same side as the Front", async () => {
     useStream(false);
     stubCamera();
-    mockEval.mockImplementation(async () => metrics());
-    sameSide.mockResolvedValue(true);
-    const { onComplete } = await openCamera();
+    let fakeNow = 1_700_000_000_000;
+    const nowSpy = vi.spyOn(Date, "now").mockImplementation(() => fakeNow);
+    try {
+      mockEval.mockImplementation(async () =>
+        metrics({
+          subjectBox: { x: 0.26, y: 0.26, width: 0.48, height: 0.48 },
+          innerEdge: 22,
+          meanEdge: 22,
+        }),
+      );
+      sameSide.mockResolvedValue(true);
+      const { onComplete } = await openCamera();
 
-    const autoToggle = screen.getByRole("button", { name: /Auto-Capture/ });
-    if (autoToggle.textContent?.includes("Off")) fireEvent.click(autoToggle);
+      const autoToggle = screen.getByRole("button", { name: /Auto-Capture/ });
+      if (autoToggle.textContent?.includes("Off")) fireEvent.click(autoToggle);
 
-    expect(await screen.findByText("Front saved! Flip item for Back", {}, { timeout: 8000 })).toBeInTheDocument();
-    expect(await screen.findByText(SAME_SIDE_NOTICE, {}, { timeout: 8000 })).toBeInTheDocument();
-    expect(onComplete).not.toHaveBeenCalled();
+      expect(await screen.findByText("Front saved! Flip item for Back", {}, { timeout: 8000 })).toBeInTheDocument();
+      // Advance past the golden-standard 4.0s reverse flip arm window
+      fakeNow += 4500;
+      expect(await screen.findByText(SAME_SIDE_NOTICE, {}, { timeout: 8000 })).toBeInTheDocument();
+      expect(onComplete).not.toHaveBeenCalled();
+    } finally {
+      nowSpy.mockRestore();
+    }
   });
 });

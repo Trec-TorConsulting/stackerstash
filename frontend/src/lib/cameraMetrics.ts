@@ -56,6 +56,7 @@ export interface FrameMetricsResult {
   detectedShape: DetectedShape;
   quality: FrameQuality;
   recommendedZoom: number;
+  handInFrame?: boolean;
 }
 
 export const GLARE_LUMA_THRESHOLD = 244;
@@ -245,12 +246,42 @@ export function innerCoinRim(
   return { minCol: minC, maxCol: maxC, minRow: minRrow, maxRow: maxRrow };
 }
 
+/** A wide or tall band stuck to the frame edge is a wall, cable, or table lip. */
+function isEdgeSliver(c: Component2D, width: number, height: number): boolean {
+  const w = (c.maxX - c.minX + 1) / width;
+  const h = (c.maxY - c.minY + 1) / height;
+  const touchesTop = c.minY <= 1;
+  const touchesBottom = c.maxY >= height - 2;
+  const touchesLeft = c.minX <= 1;
+  const touchesRight = c.maxX >= width - 2;
+  if ((touchesTop || touchesBottom) && h <= 0.16 && w >= 0.4) return true;
+  if ((touchesLeft || touchesRight) && w <= 0.16 && h >= 0.4) return true;
+  return false;
+}
+
+/** A narrow reach in from the frame edge. A bill or card is too wide to be a finger. */
+function isFingerReach(c: Component2D, width: number, height: number): boolean {
+  if (!c.touchesBorder || isEdgeSliver(c, width, height)) return false;
+  const w = (c.maxX - c.minX + 1) / width;
+  const h = (c.maxY - c.minY + 1) / height;
+  const fromTop = c.minY <= 1;
+  const fromBottom = c.maxY >= height - 2;
+  const fromLeft = c.minX <= 1;
+  const fromRight = c.maxX >= width - 2;
+  if (fromTop && w <= 0.16 && h >= 0.14 && h <= 0.42 && c.maxY / height <= 0.40) return true;
+  if (fromBottom && w <= 0.16 && h >= 0.14 && h <= 0.42 && c.minY / height >= 0.60) return true;
+  if (fromLeft && h <= 0.16 && w >= 0.14 && w <= 0.32 && c.maxX / width <= 0.40) return true;
+  if (fromRight && h <= 0.16 && w >= 0.14 && w <= 0.32 && c.minX / width >= 0.60) return true;
+  return false;
+}
+
 export function detectSubjectBox(
   luma: Float32Array,
   width: number,
   height: number,
   rgbaData?: Uint8ClampedArray | null,
   viewfinderAspect = DEFAULT_VIEWFINDER_ASPECT,
+  hand?: { inFrame: boolean },
 ): SubjectBox | null {
   if (width < 12 || height < 12 || luma.length < width * height) {
     return null;
@@ -404,6 +435,13 @@ export function detectSubjectBox(
       bestScore = score;
       bestComp = c;
     }
+  }
+
+  if (hand) {
+    const fingerArea = Math.floor(((width - 2) * (height - 2)) * 0.025);
+    hand.inFrame = candidates.some(
+      (c) => c !== bestComp && c.area >= fingerArea && isFingerReach(c, width, height),
+    );
   }
 
   let minCol = bestComp.minX;
@@ -566,16 +604,16 @@ export function smoothSubjectBox(
 export function evaluateFramingState(subjectBox: SubjectBox | null): FramingState {
   if (!subjectBox) return 'none';
   const touchesEdge =
-    subjectBox.x <= 0.015 ||
-    subjectBox.y <= 0.015 ||
-    subjectBox.x + subjectBox.width >= 0.985 ||
-    subjectBox.y + subjectBox.height >= 0.985;
+    subjectBox.x <= 0.03 ||
+    subjectBox.y <= 0.03 ||
+    subjectBox.x + subjectBox.width >= 0.97 ||
+    subjectBox.y + subjectBox.height >= 0.97;
   if (touchesEdge) return 'edge_clipped';
   if (subjectBox.areaRatio < 0.04 || (subjectBox.width < 0.16 && subjectBox.height < 0.16)) {
     return 'too_small';
   }
   const centerOffset = Math.hypot(subjectBox.centerX - 0.5, subjectBox.centerY - 0.5);
-  if (centerOffset > 0.32) {
+  if (centerOffset > 0.28) {
     return 'off_center';
   }
   return 'locked';
@@ -639,7 +677,8 @@ export function evaluateFrameMetrics(
       ? sumDiff / totalPixels
       : Number.POSITIVE_INFINITY;
 
-  const rawSubjectBox = detectSubjectBox(luma, width, height, rgbaData, containerAspect);
+  const hand = { inFrame: false };
+  const rawSubjectBox = detectSubjectBox(luma, width, height, rgbaData, containerAspect, hand);
   const subjectBox = smoothSubjectBox(prevSubjectBox ?? null, rawSubjectBox);
   const hasSubject = subjectBox !== null;
   const framingState = evaluateFramingState(subjectBox);
@@ -659,6 +698,13 @@ export function evaluateFrameMetrics(
     ? Math.min(height - 2, Math.ceil((subjectBox.y + subjectBox.height) * height))
     : Math.ceil(height * 0.675);
 
+  const innerW = Math.max(1, innerX1 - innerX0);
+  const innerH = Math.max(1, innerY1 - innerY0);
+  const coreX0 = innerX0 + Math.floor(innerW * 0.28);
+  const coreX1 = innerX1 - Math.floor(innerW * 0.28);
+  const coreY0 = innerY0 + Math.floor(innerH * 0.28);
+  const coreY1 = innerY1 - Math.floor(innerH * 0.28);
+
   const outerX0 = Math.floor(width * 0.1);
   const outerX1 = Math.ceil(width * 0.9);
   const outerY0 = Math.floor(height * 0.1);
@@ -668,6 +714,8 @@ export function evaluateFrameMetrics(
   let edgeCount = 0;
   let innerEdgeSum = 0;
   let innerCount = 0;
+  let coreEdgeSum = 0;
+  let coreCount = 0;
   let innerLumaSum = 0;
   let ringEdgeSum = 0;
   let ringCount = 0;
@@ -689,6 +737,10 @@ export function evaluateFrameMetrics(
         innerEdgeSum += g;
         innerLumaSum += luma[p];
         innerCount++;
+        if (col >= coreX0 && col <= coreX1 && row >= coreY0 && row <= coreY1) {
+          coreEdgeSum += g;
+          coreCount++;
+        }
       } else if (col >= outerX0 && col <= outerX1 && row >= outerY0 && row <= outerY1) {
         ringEdgeSum += g;
         ringCount++;
@@ -698,6 +750,7 @@ export function evaluateFrameMetrics(
 
   const meanEdge = edgeCount > 0 ? edgeSum / edgeCount : 0;
   const innerEdge = innerCount > 0 ? innerEdgeSum / innerCount : 0;
+  const coreEdge = coreCount > 0 ? coreEdgeSum / coreCount : innerEdge;
   const innerLuma = innerCount > 0 ? innerLumaSum / innerCount : meanLuma;
   const { glareRatio, hotspotFraction, hasGlare } = computeGlareHotspot(
     luma,
@@ -720,8 +773,14 @@ export function evaluateFrameMetrics(
       : false;
   const isSteady = prevLuma !== null && meanFrameDiff < 22 && !boxMoved;
 
-  // Weight sharpness toward the subject inside the reticle
-  const effectiveEdge = Math.max(meanEdge, innerEdge * 0.75);
+  // Never let textured background desks (meanEdge) or outer capsule rims hide
+  // a blurry coin interior: use the inset core when a subject box is present.
+  const effectiveEdge =
+    subjectBox && coreCount >= 16
+      ? Math.min(innerEdge, coreEdge * 1.35)
+      : subjectBox && innerCount > 0
+        ? innerEdge
+        : Math.max(meanEdge, innerEdge * 0.75);
 
   let quality: FrameQuality;
   if (hasGlare) {
@@ -776,6 +835,7 @@ export function evaluateFrameMetrics(
     detectedShape,
     quality,
     recommendedZoom,
+    handInFrame: hand.inFrame,
   };
 }
 

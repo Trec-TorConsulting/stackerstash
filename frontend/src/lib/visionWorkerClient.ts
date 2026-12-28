@@ -169,3 +169,34 @@ export async function detectSubjectInRgbaOffThread(
     return detectSubjectInRgba(rgba, width, height);
   }
 }
+
+export async function scanBarcodeOffThread(
+  rgba: Uint8ClampedArray,
+  width: number,
+  height: number
+): Promise<string | null> {
+  if (typeof Worker === "undefined") {
+    try {
+      const mod = await import("jsqr");
+      const decoded = mod.default(rgba, width, height);
+      return decoded?.data ? decoded.data.trim() : null;
+    } catch {
+      return null;
+    }
+  }
+  try {
+    const rgbaCopy = new Uint8ClampedArray(rgba);
+    return await postWithTimeout<string | null>(
+      {
+        type: "scanBarcode",
+        rgba: rgbaCopy,
+        width,
+        height,
+      },
+      [rgbaCopy.buffer],
+      1000
+    );
+  } catch {
+    return null;
+  }
+}
