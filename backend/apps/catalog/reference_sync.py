@@ -224,9 +224,16 @@ def list_reference_pack_files(*, include_legacy: bool = True) -> list[dict[str, 
 def _upsert_json_array(path: Path, schema_cls: type[BaseModel], model_cls: type) -> int:
     if not path.exists():
         return 0
+    import re as _re
+
     items = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(items, list):
         raise ValueError(f"Fixture {path} must be a JSON array")
+    is_numismatic = model_cls is StaticNumismaticSpec
+    if is_numismatic:
+        from apps.catalog.reference_catalog import _is_distinctive_keyword
+
+        _bare_yr_re = _re.compile(r"^(?:17|18|19|20)\d{2}(?:[- ]?[A-Z]{1,2})?$")
     upserted = 0
     with transaction.atomic():
         for raw in items:
@@ -235,15 +242,24 @@ def _upsert_json_array(path: Path, schema_cls: type[BaseModel], model_cls: type)
             if not str(raw.get("source_name") or "").strip():
                 raw = {**raw, "source_name": "STATIC_SEED"}
             spec = schema_cls.model_validate(raw)
+            defaults = spec.model_dump(exclude={"ref_key"})
+            if is_numismatic and "keywords" in defaults and isinstance(defaults["keywords"], list):
+                defaults["keywords"] = [
+                    str(k).strip().upper()
+                    for k in defaults["keywords"]
+                    if len(str(k).strip()) >= 4
+                    and not _bare_yr_re.fullmatch(str(k).strip().upper())
+                    and _is_distinctive_keyword(str(k).strip().upper())
+                ]
             model_cls.objects.update_or_create(
                 ref_key=spec.ref_key,
-                defaults=spec.model_dump(exclude={"ref_key"}),
+                defaults=defaults,
             )
             upserted += 1
     return upserted
 
 
-def seed_static_reference_catalog(*, dry_run: bool = False) -> dict[str, Any]:
+def seed_static_reference_catalog(*, dry_run: bool = False, bump_cache: bool = True) -> dict[str, Any]:
     """Load bundled root fixtures + packs/ into static reference tables idempotently.
 
     Operator usage (dev + prod)::
@@ -341,7 +357,409 @@ def seed_static_reference_catalog(*, dry_run: bool = False) -> dict[str, Any]:
         counts["numismatics_survival_synced"] = cmc_updated
     except Exception as exc:
         logger.warning("Coin master catalog survival sync skipped: %s", exc)
-    return {**int_counts, "numismatics_survival_synced": counts.get("numismatics_survival_synced", 0), "domains": domain_counts}
+    try:
+        expanded = _sync_expanded_corpus_tables_to_db()
+        counts["expanded_corpus_synced"] = expanded
+    except Exception as exc:
+        logger.warning("Expanded corpus DB sync skipped: %s", exc)
+        counts["expanded_corpus_synced"] = {}
+    if bump_cache:
+        try:
+            cur_ver = int(cache.get("ref:match:version") or 1)
+            cache.set("ref:match:version", cur_ver + 1, timeout=None)
+        except Exception as exc:
+            logger.debug("ref:match:version bump skipped: %s", exc)
+    return {
+        **int_counts,
+        "numismatics_survival_synced": counts.get("numismatics_survival_synced", 0),
+        "expanded_corpus_synced": counts.get("expanded_corpus_synced", {}),
+        "domains": domain_counts,
+    }
+
+
+def _sync_expanded_corpus_tables_to_db() -> dict[str, int]:
+    """Upsert ALL compiled CSV chunks and tcg_packs into Postgres cleanly via bulk_create."""
+    import re as _re
+
+    from apps.catalog.reference_catalog import _is_distinctive_keyword
+
+    _bare_yr_re = _re.compile(r"^(?:17|18|19|20)\d{2}(?:[- ]?[A-Z]{1,2})?$")
+
+    def _clean_kws(raw_list: list[str], limit: int = 16) -> list[str]:
+        out: list[str] = []
+        seen_k: set[str] = set()
+        for raw in raw_list:
+            ku = str(raw or "").strip().upper()[:60]
+            if len(ku) < 4 or _bare_yr_re.fullmatch(ku) or not _is_distinctive_keyword(ku):
+                continue
+            if ku not in seen_k:
+                seen_k.add(ku)
+                out.append(ku)
+                if len(out) >= limit:
+                    break
+        return out
+
+    compiled_dir = _reference_fixtures_dir() / "compiled"
+    chunks_dir = compiled_dir / "chunks"
+    stats = {
+        "world_ancient": 0,
+        "banknotes": 0,
+        "bullion_refiners": 0,
+        "varieties_errors": 0,
+        "coin_master_catalog": 0,
+        "tcg_packs": 0,
+    }
+
+    def _safe_int(val: Any) -> int | None:
+        try:
+            s = str(val or "").strip()
+            if not s or not s.lstrip("-").isdigit():
+                return None
+            return int(s)
+        except (TypeError, ValueError):
+            return None
+
+    def _safe_dec(val: Any, default: Decimal | None = None, places: str = "0.0001") -> Decimal | None:
+        try:
+            s = str(val or "").strip()
+            if not s:
+                return default
+            return Decimal(s).quantize(Decimal(places))
+        except Exception:
+            return default
+
+    def _slug(s: str) -> str:
+        return _re.sub(r"[^a-z0-9]+", "_", (s or "").lower()).strip("_")
+
+    def _infer_metal(raw: str) -> str:
+        u = (raw or "").upper()
+        for tok, val in (
+            ("PLATINUM", "PLATINUM"),
+            ("PALLADIUM", "PALLADIUM"),
+            ("TITANIUM", "TITANIUM"),
+            ("GOLD", "GOLD"),
+            ("AU", "GOLD"),
+            ("SILVER", "SILVER"),
+            ("AG", "SILVER"),
+            ("COPPER", "COPPER"),
+            ("BRONZE", "COPPER"),
+        ):
+            if tok in u:
+                return val
+        return "NONE"
+
+    # 1. world_ancient.json -> StaticNumismaticSpec
+    wa_path = chunks_dir / "world_ancient.json"
+    if wa_path.exists():
+        rows = json.loads(wa_path.read_text(encoding="utf-8"))
+        objs: dict[str, StaticNumismaticSpec] = {}
+        for r in rows if isinstance(rows, list) else []:
+            cid = str(r.get("corpus_id") or r.get("ref_key") or "").strip()
+            if not cid:
+                continue
+            rk = f"wa_{_slug(cid)}"[:120]
+            country = str(r.get("issuing_authority") or r.get("country_or_era") or r.get("country") or "World").strip()[:100]
+            series = str(r.get("denomination_or_type") or r.get("series_or_type") or r.get("series") or cid).strip()[:120]
+            denom = str(r.get("denomination_or_type") or r.get("denomination") or "").strip()[:64]
+            era = str(r.get("region_era") or r.get("era") or "").upper()
+            is_ancient = any(k in era or k in country.upper() for k in ("ANCIENT", "ROMAN", "GREEK", "BYZANTINE", "MEDIEVAL"))
+            kws = _clean_kws([k for k in _re.split(r"[,;]+", str(r.get("ocr_keywords") or ""))], 16)
+            metal_raw = str(r.get("metal_alloy") or r.get("metal") or r.get("composition") or "")
+            objs[rk] = StaticNumismaticSpec(
+                ref_key=rk,
+                item_kind=StaticNumismaticSpec.ItemKind.ANCIENT if is_ancient else StaticNumismaticSpec.ItemKind.COIN,
+                title=f"{country} {series}".strip()[:200],
+                country=country,
+                series=series,
+                denomination=denom,
+                metal_type=_infer_metal(metal_raw),
+                composition=metal_raw[:120],
+                keywords=kws,
+                extra_specs={"source_id": cid, "diagnostics": str(r.get("diagnostics") or ""), "era": str(r.get("region_era") or r.get("era") or "")},
+                source_name="CORPUS_WORLD_ANCIENT",
+            )
+        if objs:
+            StaticNumismaticSpec.objects.bulk_create(
+                list(objs.values()),
+                batch_size=500,
+                update_conflicts=True,
+                unique_fields=["ref_key"],
+                update_fields=["item_kind", "title", "country", "series", "denomination", "metal_type", "composition", "keywords", "extra_specs", "source_name"],
+            )
+            stats["world_ancient"] = len(objs)
+
+    # 2. banknotes.json -> StaticBanknoteSpec
+    bn_path = chunks_dir / "banknotes.json"
+    if bn_path.exists():
+        rows = json.loads(bn_path.read_text(encoding="utf-8"))
+        bn_objs: dict[str, StaticBanknoteSpec] = {}
+        for r in rows if isinstance(rows, list) else []:
+            rid = str(r.get("record_id") or r.get("corpus_id") or r.get("rule_id") or r.get("ref_key") or "").strip()
+            if not rid:
+                continue
+            rk = f"bn_{_slug(rid)}"[:120]
+            title = str(r.get("note_or_series_type") or r.get("title") or rid).strip()[:200]
+            country = str(r.get("country_or_issuer") or r.get("country") or ("United States" if "u.s." in title.lower() or "federal reserve" in title.lower() else "World")).strip()[:100]
+            kws = [k.strip().upper()[:60] for k in _re.split(r"[,;]+", f"{country}, {title}") if k.strip()]
+            bn_objs[rk] = StaticBanknoteSpec(
+                ref_key=rk,
+                record_kind=StaticBanknoteSpec.RecordKind.BANKNOTE,
+                country=country,
+                title=title,
+                series=str(r.get("years_or_series") or r.get("series_years") or r.get("series") or "")[:64],
+                denomination=str(r.get("denomination") or "")[:64],
+                friedberg_number=str(r.get("friedberg_number") or "")[:32],
+                pick_number=str(r.get("pick_number") or "")[:32],
+                seal_color=str(r.get("seal_color") or "")[:32],
+                keywords=kws[:16],
+                extra_specs={
+                    "source_id": rid,
+                    "security_features": str(r.get("security_features") or r.get("local_id_guardrails") or ""),
+                    "demonetized": str(r.get("demonetized") or ""),
+                },
+                source_name="CORPUS_BANKNOTES",
+            )
+        if bn_objs:
+            StaticBanknoteSpec.objects.bulk_create(
+                list(bn_objs.values()),
+                batch_size=500,
+                update_conflicts=True,
+                unique_fields=["ref_key"],
+                update_fields=["record_kind", "country", "title", "series", "denomination", "friedberg_number", "pick_number", "seal_color", "keywords", "extra_specs", "source_name"],
+            )
+            stats["banknotes"] = len(bn_objs)
+
+    # 3. bullion_refiners.json -> StaticNumismaticSpec (VINTAGE_BAR / BULLION)
+    ref_path = chunks_dir / "bullion_refiners.json"
+    if ref_path.exists():
+        rows = json.loads(ref_path.read_text(encoding="utf-8"))
+        ref_objs: dict[str, StaticNumismaticSpec] = {}
+        for r in rows if isinstance(rows, list) else []:
+            rid = str(r.get("refiner_id") or r.get("corpus_id") or "").strip()
+            if not rid:
+                continue
+            rk = f"refiner_{_slug(rid)}"[:120]
+            rname = str(r.get("refiner_name") or rid).strip()
+            ptype = str(r.get("product_type") or "Bar").strip()
+            wv = _safe_dec(r.get("weight_value"), Decimal("0.000000"), "0.000001") or Decimal("0.000000")
+            wu_raw = str(r.get("weight_unit") or "OZ_T").upper().strip()
+            wu = "G" if wu_raw == "G" else ("KG" if wu_raw == "KG" else "OZ_T")
+            pur = _safe_dec(r.get("purity"), Decimal("0.999000"), "0.000001") or Decimal("0.999000")
+            if pur > Decimal("1"):
+                pur = Decimal("0.999000")
+            kws = _clean_kws([k for k in _re.split(r"[,;]+", str(r.get("ocr_keywords") or f"{rname}, {ptype}"))], 16)
+            ref_objs[rk] = StaticNumismaticSpec(
+                ref_key=rk,
+                item_kind=StaticNumismaticSpec.ItemKind.VINTAGE_BAR,
+                title=f"{rname} {r.get('weight_value') or ''} {r.get('weight_unit') or ''} {r.get('metal') or ''} {ptype}".replace("  ", " ").strip()[:200],
+                mint_or_refiner=rname[:120],
+                series=ptype[:120],
+                metal_type=_infer_metal(str(r.get("metal") or "")),
+                weight_value=wv,
+                weight_unit=wu,
+                purity=pur,
+                keywords=kws,
+                extra_specs={
+                    "refiner_id": rid,
+                    "accreditation": str(r.get("accreditation") or ""),
+                    "dimensions_mm": str(r.get("dimensions_mm") or ""),
+                    "assay_dimensions_mm": str(r.get("assay_dimensions_mm") or ""),
+                    "security_features": str(r.get("security_features") or ""),
+                },
+                source_name="CORPUS_REFINERS",
+            )
+        if ref_objs:
+            StaticNumismaticSpec.objects.bulk_create(
+                list(ref_objs.values()),
+                batch_size=500,
+                update_conflicts=True,
+                unique_fields=["ref_key"],
+                update_fields=["item_kind", "title", "mint_or_refiner", "series", "metal_type", "weight_value", "weight_unit", "purity", "keywords", "extra_specs", "source_name"],
+            )
+            stats["bullion_refiners"] = len(ref_objs)
+
+    # 4. varieties_errors.json -> StaticNumismaticSpec (VARIETY)
+    var_path = chunks_dir / "varieties_errors.json"
+    if var_path.exists():
+        rows = json.loads(var_path.read_text(encoding="utf-8"))
+        var_objs: dict[str, StaticNumismaticSpec] = {}
+        for r in rows if isinstance(rows, list) else []:
+            vid = str(r.get("variety_id") or r.get("corpus_id") or "").strip()
+            if not vid:
+                continue
+            rk = f"var_{_slug(vid)}"[:120]
+            series = str(r.get("series_name") or r.get("series") or "").strip()[:120]
+            code = str(r.get("attribution_code") or r.get("fs_number") or r.get("vam_number") or "").strip()
+            yr = _safe_int(r.get("year"))
+            mm = str(r.get("mint_mark") or "").strip().upper()
+            title = str(r.get("variety_title") or r.get("title") or f"{yr or ''} {series} {code}").strip()[:200]
+            kws = _clean_kws([k for k in _re.split(r"[,;]+", f"{series}, {code}, {title}")], 16)
+            var_objs[rk] = StaticNumismaticSpec(
+                ref_key=rk,
+                item_kind=StaticNumismaticSpec.ItemKind.VARIETY,
+                title=title,
+                country="United States",
+                series=series,
+                year_start=yr,
+                year_end=yr,
+                valid_mint_marks=[mm] if mm else [],
+                catalog_numbers={
+                    k: str(r.get(k) or "")
+                    for k in ("fs_number", "vam_number", "overton_number", "sheldon_number", "snow_number", "attribution_code")
+                    if r.get(k)
+                },
+                keywords=kws,
+                extra_specs={"variety_id": vid, "diagnostic_text": str(r.get("diagnostic_text") or r.get("genuine_die_markers") or ""), "rarity_tier": str(r.get("rarity_tier") or "")},
+                source_name="CORPUS_VARIETIES",
+            )
+        if var_objs:
+            StaticNumismaticSpec.objects.bulk_create(
+                list(var_objs.values()),
+                batch_size=500,
+                update_conflicts=True,
+                unique_fields=["ref_key"],
+                update_fields=["item_kind", "title", "country", "series", "year_start", "year_end", "valid_mint_marks", "catalog_numbers", "keywords", "extra_specs", "source_name"],
+            )
+            stats["varieties_errors"] = len(var_objs)
+
+    # 5. coin_master_catalog.json -> insert ONLY non-overlapping rows (never clobber curated us_* specs)
+    cmc_path = chunks_dir / "coin_master_catalog.json"
+    if cmc_path.exists():
+        rows = json.loads(cmc_path.read_text(encoding="utf-8"))
+
+        def _norm_s(s: str) -> str:
+            return "".join(ch for ch in (s or "").lower() if ch.isalnum())
+
+        existing_rks = set(StaticNumismaticSpec.objects.values_list("ref_key", flat=True))
+        existing_sym: set[tuple[str, int, str]] = set()
+        for ex_ser, ex_yr, ex_mms in StaticNumismaticSpec.objects.filter(
+            country__iexact="United States", year_start__isnull=False
+        ).values_list("series", "year_start", "valid_mint_marks"):
+            sn = _norm_s(ex_ser or "")
+            mms = ex_mms or [""]
+            mm0 = str(mms[0] or "").strip().upper()
+            if mm0 in ("PLAIN", "NONE"):
+                mm0 = ""
+            if sn and ex_yr:
+                existing_sym.add((sn, int(ex_yr), mm0))
+                if mm0 == "":
+                    existing_sym.add((sn, int(ex_yr), "P"))
+
+        cmc_objs: dict[str, StaticNumismaticSpec] = {}
+        cmc_total_seen = 0
+        for r in rows if isinstance(rows, list) else []:
+            rk_raw = str(r.get("ref_key") or r.get("corpus_id") or "").strip()
+            if not rk_raw:
+                continue
+            cmc_total_seen += 1
+            rk = _slug(rk_raw)[:120]
+            series = str(r.get("series_name") or "").strip()[:120]
+            yr = _safe_int(r.get("year"))
+            mm = str(r.get("mint_mark") or "").strip().upper()
+            if mm in ("PLAIN", "NONE"):
+                mm = ""
+            if rk in existing_rks or (yr and (_norm_s(series), yr, mm) in existing_sym):
+                continue
+            tier_raw = str(r.get("key_date_tier") or "COMMON").upper()
+            is_kd = tier_raw in ("KEY", "KEY_DATE")
+            tier = "KEY" if is_kd else (tier_raw if tier_raw in ("SEMI_KEY", "BETTER_DATE", "COMMON") else "COMMON")
+            title = f"{yr or ''} {series}{('-' + mm) if mm else ''} {r.get('denomination') or ''}".replace("  ", " ").strip()[:200]
+            kws = _clean_kws([f"{yr} {series}" if yr else "", f"{yr}-{mm} {series}" if yr and mm else ""], 12)
+            cmc_objs[rk] = StaticNumismaticSpec(
+                ref_key=rk,
+                item_kind=StaticNumismaticSpec.ItemKind.COIN,
+                title=title,
+                country=str(r.get("country") or "United States")[:100],
+                series=series,
+                denomination=str(r.get("denomination") or "")[:64],
+                year_start=yr,
+                year_end=yr,
+                valid_mint_marks=[mm] if mm else [],
+                mintage=_safe_int(r.get("original_mintage")),
+                survival_estimate_total=_safe_int(r.get("survival_estimate_total")),
+                survival_estimate_ms65=_safe_int(r.get("survival_estimate_ms")),
+                is_key_date=is_kd,
+                key_date_tier=tier,
+                keywords=kws,
+                extra_specs={"diagnostics": str(r.get("notes") or r.get("diagnostics") or ""), "strike_type": str(r.get("strike_type") or "")},
+                source_name="CORPUS_COIN_MASTER",
+            )
+        if cmc_objs:
+            StaticNumismaticSpec.objects.bulk_create(
+                list(cmc_objs.values()),
+                batch_size=500,
+                ignore_conflicts=True,
+            )
+        stats["coin_master_catalog"] = cmc_total_seen
+
+    # 6. compiled/tcg_packs/*.json -> StaticCardSpec
+    tcg_dir = compiled_dir / "tcg_packs"
+    manifest_path = tcg_dir / "manifest.json"
+    if manifest_path.exists():
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        card_objs: dict[str, StaticCardSpec] = {}
+        raw_packs = manifest.get("packs") or {}
+        pack_iter = list(raw_packs.values()) if isinstance(raw_packs, dict) else list(raw_packs)
+        for pack in pack_iter:
+            pid = str(pack.get("id") or "").strip()
+            pfile = str(pack.get("file") or f"{pid}.json").strip()
+            ppath = tcg_dir / pfile
+            if not ppath.exists():
+                continue
+            pdata = json.loads(ppath.read_text(encoding="utf-8"))
+            tuples = pdata.get("tuples") or pdata.get("cards") or (pdata if isinstance(pdata, list) else [])
+            game_label = str(pack.get("name") or pid).upper()[:64]
+            if "pokemon" in pid:
+                game_label = "POKEMON"
+            elif "mtg" in pid:
+                game_label = "MTG"
+            elif "yugioh" in pid:
+                game_label = "YUGIOH"
+            elif "nfl" in pid:
+                game_label = "FOOTBALL"
+            elif "mlb" in pid:
+                game_label = "BASEBALL"
+            elif "nba" in pid:
+                game_label = "BASKETBALL"
+            elif "nhl" in pid:
+                game_label = "HOCKEY"
+            elif "soccer" in pid:
+                game_label = "SOCCER"
+            for row in tuples:
+                if isinstance(row, list) and len(row) >= 4:
+                    sc, cn, cname, rarity = str(row[0]), str(row[1]), str(row[2]), str(row[3])
+                elif isinstance(row, dict):
+                    sc = str(row.get("set_code") or "")
+                    cn = str(row.get("card_number") or "")
+                    cname = str(row.get("card_name") or row.get("name") or "")
+                    rarity = str(row.get("rarity") or "")
+                else:
+                    continue
+                if not sc or not cn or not cname:
+                    continue
+                rk = f"card_{_slug(pid)}_{_slug(sc)}_{_slug(cn)}"[:120]
+                card_objs[rk] = StaticCardSpec(
+                    ref_key=rk,
+                    card_game=game_label,
+                    set_name=sc.upper()[:160],
+                    set_code=sc[:32],
+                    card_number=cn[:32],
+                    card_name=cname[:200],
+                    rarity=rarity[:64],
+                    keywords=[sc.upper()[:32], cname.upper()[:60], cn.upper()[:32]],
+                    source_name="COMPILED_TCG_PACK",
+                )
+        if card_objs:
+            StaticCardSpec.objects.bulk_create(
+                list(card_objs.values()),
+                batch_size=500,
+                update_conflicts=True,
+                unique_fields=["ref_key"],
+                update_fields=["card_game", "set_name", "set_code", "card_number", "card_name", "rarity", "keywords", "source_name"],
+            )
+            stats["tcg_packs"] = len(card_objs)
+
+    return stats
 
 
 def _sync_coin_master_catalog_to_specs() -> int:
@@ -710,7 +1128,7 @@ def run_weekly_static_sync(
 
     # Always re-sync bundled fixtures + packs first
     try:
-        seed_counts = seed_static_reference_catalog()
+        seed_counts = seed_static_reference_catalog(bump_cache=False)
         total_upserted += sum(int(v) for k, v in seed_counts.items() if k != "domains" and isinstance(v, (int, float)))
     except Exception as exc:
         logger.warning("Fixture seed failed during weekly sync: %s", exc)

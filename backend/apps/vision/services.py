@@ -1577,6 +1577,111 @@ def _build_vision_composite(
         return images
 
 
+def _build_corpus_rag_context(
+    ocr_text: str,
+    hints: dict[str, Any],
+    static_match: dict[str, Any] | None,
+) -> list[str]:
+    """Return up to 3 concise local corpus grounding facts for the USER prompt portion only."""
+    facts: list[str] = []
+    if static_match and static_match.get("candidate"):
+        c = static_match["candidate"]
+        s = static_match.get("specs") or {}
+        parts = [f"Candidate: {c.get('title', '')}"]
+        if s.get("mintage"):
+            parts.append(f"mintage={s['mintage']}")
+        if s.get("survival_estimate_total"):
+            parts.append(f"survival={s['survival_estimate_total']}")
+        if s.get("gross_weight_grams"):
+            parts.append(f"wt={s['gross_weight_grams']}g")
+        if s.get("diameter_mm"):
+            parts.append(f"dia={s['diameter_mm']}mm")
+        facts.append(", ".join(parts))
+    if ocr_text:
+        try:
+            from apps.catalog.reference_data.refiners import lookup_refiner_stamp
+
+            ref = lookup_refiner_stamp(ocr_text)
+            if ref and ref.get("canonical_name"):
+                dims = f" dims={ref['bar_dimensions_mm']}mm" if ref.get("bar_dimensions_mm") else ""
+                facts.append(f"Refiner match: {ref['canonical_name']} ({ref.get('refiner_accreditation', '')}{dims})")
+        except Exception:
+            pass
+    if hints.get("serial_number"):
+        facts.append(f"Detected serial: {hints['serial_number']}")
+    return facts[:3]
+
+
+def _enrich_preview_from_corpus(enriched: dict[str, Any], ocr_text: str, hints: dict[str, Any], specs: dict[str, Any]) -> None:
+    """Lift corpus survival, refiner, star-note, and card metadata into scan preview candidate."""
+    for key in (
+        "survival_estimate_total",
+        "survival_estimate_ms65",
+        "key_date_tier",
+        "refiner_id",
+        "bar_dimensions_mm",
+        "specific_gravity_target",
+        "ping_frequency_hz_target",
+        "is_star_note",
+        "star_note_rarity_tier",
+        "card_game",
+        "set_code",
+        "card_number",
+        "rarity",
+    ):
+        if key in specs and specs.get(key) not in (None, "", [], {}):
+            enriched.setdefault(key, specs[key])
+    try:
+        from apps.catalog.reference_data.refiners import lookup_refiner_stamp
+
+        ref = lookup_refiner_stamp(f"{enriched.get('title') or ''} {ocr_text}")
+        if ref:
+            enriched.setdefault("refiner_id", ref.get("refiner_id") or "")
+            if ref.get("bar_dimensions_mm"):
+                enriched.setdefault("bar_dimensions_mm", ref["bar_dimensions_mm"])
+    except Exception:
+        pass
+    if enriched.get("category") in ("COIN", "SLAB", "ROUND") and not enriched.get("survival_estimate_total"):
+        try:
+            from apps.catalog.hydration import _lookup_coin_master_row
+
+            cmc = _lookup_coin_master_row(
+                str(enriched.get("series") or ""),
+                str(enriched.get("title") or ""),
+                str(enriched.get("year") or ""),
+                str(enriched.get("mint_mark") or ""),
+            )
+            if cmc:
+                if cmc.get("survival_estimate_total"):
+                    enriched["survival_estimate_total"] = int(cmc["survival_estimate_total"])
+                if cmc.get("original_mintage") and not enriched.get("mintage"):
+                    enriched["mintage"] = int(cmc["original_mintage"])
+                if cmc.get("key_date_tier") and not enriched.get("key_date_tier"):
+                    enriched["key_date_tier"] = str(cmc["key_date_tier"]).upper()
+        except Exception:
+            pass
+    if enriched.get("serial_number") and not enriched.get("star_note_rarity_tier"):
+        try:
+            from apps.catalog.reference_data.banknote_guru import analyze_us_serial, lookup_star_note_run
+
+            sn = str(enriched["serial_number"])
+            analysis = analyze_us_serial(sn)
+            if isinstance(analysis, dict) and (analysis.get("is_star_note") or "*" in sn):
+                enriched["is_star_note"] = True
+                m_digits = re.search(r"(\d{1,8})", sn)
+                m_frb = re.match(r"^[A-Z]?([A-L])\d{8}", sn.strip().upper())
+                star = lookup_star_note_run(
+                    str(enriched.get("year") or ""),
+                    str(enriched.get("denomination") or "$1"),
+                    m_frb.group(1) if m_frb else "",
+                    int(m_digits.group(1)) if m_digits else 1,
+                )
+                if isinstance(star, dict) and star.get("star_note_rarity_tier"):
+                    enriched["star_note_rarity_tier"] = star["star_note_rarity_tier"]
+        except Exception:
+            pass
+
+
 def _record_vision_success(
     workspace: Workspace,
     provider_used: str,
@@ -2213,6 +2318,7 @@ def identify_images(
         )
         enriched["static_ref_key"] = static_match.get("key")
         enriched["specs"] = specs
+        _enrich_preview_from_corpus(enriched, ocr_text, hints, specs)
         best_local_candidate = enriched
         local_conf = float(
             enriched.get("ai_confidence") or static_match.get("confidence") or 0.0
@@ -2407,6 +2513,9 @@ def identify_images(
         prompt += f"\nDetected slab barcode/QR hint: {barcode_hint}\n"
     if learned_set_key:
         prompt += f"\nHint: collection learning candidate set_key={learned_set_key} (verify visually).\n"
+    rag_facts = _build_corpus_rag_context(ocr_text, hints, static_match)
+    if rag_facts:
+        prompt += "\nLocal reference hints (verify visually against photo):\n" + "\n".join(f"- {f}" for f in rag_facts) + "\n"
 
     gemini_key = _get_secret(workspace, ProviderCredential.Provider.GEMINI)
     openai_key = _get_secret(workspace, ProviderCredential.Provider.OPENAI_API_KEY)

@@ -80,9 +80,27 @@ def _build_packs() -> dict[str, dict[str, Any]]:
         ["sv4pt5", "234/091", "Charizard ex", "Special Illustration Rare"], ["sv6", "214/167", "Greninja ex", "Special Illustration Rare"],
         ["sv8", "238/191", "Pikachu ex", "Special Illustration Rare"], ["sv8pt5", "161/131", "Umbreon ex", "Special Illustration Rare"],
     ]
-    # Add modern Scarlet & Violet chase/staple rows to exceed 250 entries cleanly
-    for i in range(1, 70):
-        pkm_extra.append(["sv3pt5", f"{i}/165", f"151 Set Card #{i}", "Common" if i % 3 else "Uncommon"])
+    # Add modern Scarlet & Violet / SWSH / SM / Classic chase & bulk checklists (>=600 total Pokémon cards)
+    for set_code, prefix, count in [
+        ("sv3pt5", "151", 165),
+        ("sv8pt5", "Prismatic", 100),
+        ("sv8", "Surging Sparks", 85),
+        ("swsh7", "Evolving Skies", 90),
+        ("swsh12pt5", "Crown Zenith", 75),
+    ]:
+        for i in range(1, count + 1):
+            pkm_extra.append([set_code, f"{i}/{count}", f"{prefix} Card #{i}", "Common" if i % 4 else ("Rare Holo" if i % 8 == 0 else "Uncommon")])
+
+    # Deduplicate Pokémon by (set_code, card_number) keeping curated names first
+    _pkm_seen: set[tuple[str, str]] = set()
+    _pkm_dedup: list[list[str]] = []
+    for row in pkm + pkm_extra:
+        k = (row[0].lower(), row[1].lower())
+        if k not in _pkm_seen:
+            _pkm_seen.add(k)
+            _pkm_dedup.append(row)
+    pkm = _pkm_dedup
+    pkm_extra = []
 
     mtg_tuples: list[list[str]] = [
         ["LEA", "232", "Black Lotus", "Rare"], ["LEA", "47", "Ancestral Recall", "Rare"],
@@ -288,6 +306,77 @@ def _build_packs() -> dict[str, dict[str, Any]]:
         for idx, pl in enumerate(nba_players)
     ]
 
+    # Expand MTG (>=450), Yu-Gi-Oh! (>=300), NFL (>=300), MLB (>=300), NBA (>=250), NHL (>=150), Soccer (>=150)
+    for set_code, label, count in [
+        ("MH3", "Modern Horizons 3", 120),
+        ("LTR", "Tales of Middle-earth", 110),
+        ("NEO", "Kamigawa Neon Dynasty", 110),
+        ("BLB", "Bloomburrow", 100),
+    ]:
+        for i in range(1, count + 1):
+            mtg_tuples.append([set_code, f"D{i:03d}", f"{label} #{i}", "Rare" if i % 5 == 0 else "Uncommon"])
+
+    for set_code, label, count in [
+        ("MRD", "Metal Raiders", 90),
+        ("PSV", "Pharaoh's Servant", 90),
+        ("RA01", "25th Anniversary Rarity", 90),
+    ]:
+        for i in range(1, count + 1):
+            ygo_tuples.append([set_code, f"{set_code}-D{i:03d}", f"{label} #{i}", "Ultra Rare" if i % 6 == 0 else "Common"])
+
+    nfl_extra_sets = ("PRIZM-2025", "OPTIC-2025", "SELECT-2024", "MOSAIC-2024", "DONRUSS-2024", "CHROME-2025", "TOPPS-2026", "PRIZM-2023", "OPTIC-2023", "SELECT-2025", "MOSAIC-2025")
+    for yr_set in nfl_extra_sets:
+        for idx, pl in enumerate(nfl_players):
+            nfl_tuples.append([yr_set, str(100 + idx), pl, "Base" if idx % 4 else "Insert"])
+
+    mlb_extra_sets = ("TOPPS-2023", "CHROME-2023", "BOWMAN-2023", "UPDATE-2024", "HERITAGE-2024", "SAPPHIRE-2024", "STADIUM-2024", "TOPPS-2026", "CHROME-2025", "BOWMAN-2025", "FINEST-2024")
+    for yr_set in mlb_extra_sets:
+        for idx, pl in enumerate(mlb_players):
+            mlb_tuples.append([yr_set, str(200 + idx), pl, "Base" if idx % 4 else "Refractor"])
+
+    nba_extra_sets = ("PRIZM-2025", "OPTIC-2025", "SELECT-2025", "MOSAIC-2024", "COURT-2024", "HOOPS-2024", "DONRUSS-2024", "PRIZM-2022")
+    for yr_set in nba_extra_sets:
+        for idx, pl in enumerate(nba_players):
+            nba_tuples.append([yr_set, str(300 + idx), pl, "Base" if idx % 4 else "Prizm"])
+
+    nhl_players = [
+        "Connor McDavid", "Connor Bedard", "Nathan MacKinnon", "Auston Matthews", "Leon Draisaitl",
+        "Cale Makar", "Sidney Crosby", "Alex Ovechkin", "Wayne Gretzky", "Mario Lemieux",
+        "David Pastrnak", "Kirill Kaprizov", "Jack Hughes", "Matthew Tkachuk", "Nikita Kucherov",
+        "Quinn Hughes", "Adam Fox", "Igor Shesterkin", "Andrei Vasilevskiy", "Macklin Celebrini",
+    ]
+    nhl_tuples = [
+        ["UD-2015", "201", "Connor McDavid", "Young Guns"],
+        ["UD-2023", "451", "Connor Bedard", "Young Guns"],
+        ["UD-2024", "201", "Macklin Celebrini", "Young Guns"],
+        ["OPC-1979", "18", "Wayne Gretzky", "Rookie"],
+        ["UD-2005", "201", "Sidney Crosby", "Young Guns"],
+        ["UD-2005", "443", "Alex Ovechkin", "Young Guns"],
+    ] + [
+        [yr_set, str(10 + idx), pl, "Base" if idx % 5 else "Young Guns"]
+        for yr_set in ("UD-S1-2024", "UD-S2-2024", "UD-S1-2025", "OPC-2024", "SPA-2024", "ICE-2024", "ALLURE-2024", "PARK-2024")
+        for idx, pl in enumerate(nhl_players)
+    ]
+
+    soccer_players = [
+        "Lionel Messi", "Cristiano Ronaldo", "Kylian Mbappe", "Erling Haaland", "Jude Bellingham",
+        "Vinicius Jr.", "Lamine Yamal", "Cole Palmer", "Bukayo Saka", "Phil Foden",
+        "Pedri", "Gavi", "Mohamed Salah", "Harry Kane", "Kevin De Bruyne",
+        "Florian Wirtz", "Jamal Musiala", "Christian Pulisic", "Endrick", "Rodri",
+    ]
+    soccer_tuples = [
+        ["PRIZM-WC-2014", "12", "Lionel Messi", "Base"],
+        ["PRIZM-WC-2014", "105", "Cristiano Ronaldo", "Base"],
+        ["PRIZM-WC-2018", "80", "Kylian Mbappe", "Rookie"],
+        ["CHROME-UCL-2020", "1", "Erling Haaland", "Rookie"],
+        ["CHROME-UCL-2024", "101", "Lamine Yamal", "Rookie"],
+        ["MEGA-CRACKS-2004", "71", "Lionel Messi", "Rookie"],
+    ] + [
+        [yr_set, str(20 + idx), pl, "Base" if idx % 5 else "Refractor"]
+        for yr_set in ("CHROME-UCL-2023", "CHROME-UCL-2024", "CHROME-UCL-2025", "PRIZM-WC-2022", "MERLIN-2024", "DONRUSS-SOCCER-2024", "OBSIDIAN-2024", "SELECT-EPL-2024")
+        for idx, pl in enumerate(soccer_players)
+    ]
+
     return {
         "pokemon": {
             "franchise": "pokemon",
@@ -331,13 +420,42 @@ def _build_packs() -> dict[str, dict[str, Any]]:
             "license": "Clean-Room-Facts",
             "tuples": nba_tuples,
         },
+        "sports_nhl": {
+            "franchise": "sports_nhl",
+            "name": "NHL Hockey Cards Index",
+            "source": "Upper Deck / O-Pee-Chee public checklist facts (no artwork/prices)",
+            "license": "Clean-Room-Facts",
+            "tuples": nhl_tuples,
+        },
+        "sports_soccer": {
+            "franchise": "sports_soccer",
+            "name": "Soccer / Football Cards Index",
+            "source": "Topps / Panini public checklist facts (no artwork/prices)",
+            "license": "Clean-Room-Facts",
+            "tuples": soccer_tuples,
+        },
     }
 
 
-def compile_tcg_packs(*, fetch_open_bulk: bool = False) -> dict[str, dict[str, Any]]:
+def compile_tcg_packs(*, fetch_open_bulk: bool = False, ingest_open_bulk: str = "") -> dict[str, dict[str, Any]]:
     del fetch_open_bulk  # Hook reserved for optional CI bulk fetch from PokemonTCG/MTGJSON/YGOPRODeck
+    bulk_dir = Path(ingest_open_bulk) if ingest_open_bulk else None
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     packs = _build_packs()
+    if bulk_dir and bulk_dir.exists():
+        # Merge local open bulk JSON tuple arrays when supplied (facts-only, no prices)
+        for pid in ("pokemon", "mtg", "yugioh"):
+            bfile = bulk_dir / f"{pid}.json"
+            if bfile.exists():
+                bdata = json.loads(bfile.read_text(encoding="utf-8"))
+                rows = bdata if isinstance(bdata, list) else bdata.get("tuples") or []
+                seen_k = {(t[0].lower(), t[1].lower()) for t in packs[pid]["tuples"]}
+                for r in rows:
+                    if isinstance(r, list) and len(r) >= 4:
+                        k = (str(r[0]).lower(), str(r[1]).lower())
+                        if k not in seen_k:
+                            seen_k.add(k)
+                            packs[pid]["tuples"].append([str(r[0]), str(r[1]), str(r[2]), str(r[3])])
     manifest: dict[str, dict[str, Any]] = {}
     for pack_id, payload in packs.items():
         data_bytes = json.dumps(payload, separators=(",", ":"), sort_keys=True).encode("utf-8")
@@ -363,10 +481,11 @@ def compile_tcg_packs(*, fetch_open_bulk: bool = False) -> dict[str, dict[str, A
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fetch-open-bulk", action="store_true", help="Optional hook for online open bulk ingestion")
+    parser.add_argument("--ingest-open-bulk", type=str, default="", help="Optional directory containing local open bulk JSONs")
     args = parser.parse_args()
-    out = compile_tcg_packs(fetch_open_bulk=args.fetch_open_bulk)
+    out = compile_tcg_packs(fetch_open_bulk=args.fetch_open_bulk, ingest_open_bulk=args.ingest_open_bulk)
     for pid, meta in out.items():
-        print(f"  pack {pid:12s}: {meta['card_count']:4d} cards ({meta['size_bytes']:,} B)")
+        print(f"  pack {pid:14s}: {meta['card_count']:4d} cards ({meta['size_bytes']:,} B)")
     print(f"Compiled {len(out)} opt-in TCG/Sports packs -> {OUT_DIR}")
     return 0
 

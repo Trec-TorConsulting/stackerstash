@@ -21,7 +21,10 @@ import { ExperienceModeSwitcher } from '../../components/ExperienceModeSwitcher'
 import { formatBeginnerCallouts, normalizeExperienceMode, type ExperienceMode } from '../../utils/experienceMode';
 import { routeCatalogCodeToField, type AttributionPatch } from '../../utils/attribution';
 import { useAuth } from '../../context/AuthContext';
-import { getAskBeforeByokEscalation } from '../../services/offlineCorpus';
+import {
+  getAskBeforeByokEscalation,
+  runMobileOfflinePrecheck,
+} from '../../services/offlineCorpus';
 import { useWorkspacePermissions } from '../../hooks/useWorkspacePermissions';
 import { ViewOnlyNotice } from '../../components/ViewOnlyNotice';
 import { PhotoCropModal } from '../../components/PhotoCropModal';
@@ -384,6 +387,19 @@ const ScanReviewForm: React.FC<ScanReviewProps> = ({ route, navigation }) => {
       }
 
       const askBeforeByok = override?.forceVisionAi ? false : await getAskBeforeByokEscalation();
+      if (!override?.forceVisionAi && (name?.trim() || certNumber?.trim())) {
+        const pre = await runMobileOfflinePrecheck({
+          queryText: name?.trim() || '',
+          barcodeHint: certNumber?.trim() || '',
+        });
+        if (pre.matched && pre.candidate && askBeforeByok) {
+          setLastGateDecision('DEFERRED_OFFLINE');
+          setLastProviderUsed('LOCAL_OFFLINE_CORPUS');
+          applyCandidate(pre.candidate as any);
+          setAiNotice('Matched locally from offline corpus (0 network / AI tokens).');
+          return;
+        }
+      }
       const response = await api.identifyImages(uris, 'camera', {
         forceVisionAi: override?.forceVisionAi,
         allowAiEscalation: override?.forceVisionAi ? true : !askBeforeByok,

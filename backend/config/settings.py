@@ -464,6 +464,10 @@ CELERY_BEAT_SCHEDULE = {
         "task": "apps.dealer_desk.tasks.purge_expired_seller_ids_task",
         "schedule": crontab(minute=45, hour=3),
     },
+    "sync-cert-populations-daily": {
+        "task": "apps.catalog.tasks.sync_cert_populations_task",
+        "schedule": crontab(minute=30, hour=3),
+    },
     "capture-annual-tax-snapshots-jan-1-utc": {
         "task": "apps.tax.tasks.capture_annual_tax_snapshots_task",
         "schedule": crontab(minute=0, hour=0, day_of_month=1, month_of_year=1),

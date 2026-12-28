@@ -212,3 +212,13 @@ The native **iOS & Android** app (`mobile/`, React Native) is a full collection 
 - **BEP Star Notes & World Banknotes:** `651` BEP Star Note print-run rows (1928–2024 incl. `1957-B` Silver Certs & FRNs A–L) and `92` banknote rule rows.
 - **Bullion Refiners & Bar Dimensions:** `242` LBMA, sovereign, boutique, Element Bar (`CP Grade 1 Titanium 1kg`, Copper), Mount Everest Mint, and fractional assay card rows matched dynamically via `lookup_refiner_stamp()`.
 - **Varieties & Cert-Pop Sync:** `418` clean-room VAM/Overton/Sheldon/FS/Error-Ref rows, `37` die marker overlays, and rate-limited `manage.py sync_cert_populations` for graded slab population rollups.
+
+### Phase 0 Wiring & Domain 10 Corpus (`0.20.39`)
+- **Full Pipeline Wiring:** All compiled corpus tables (`world_ancient`, `banknotes`, `bullion_refiners`, `varieties_errors`, `coin_master_catalog`, `tcg_packs`) now sync directly into Postgres and power instant scan previews, immediate `create_item` enrichment, cached in-memory matcher snapshots, prompt-cache-safe RAG hints in Vision AI, daily Celery Beat cert-population sync (`sync-cert-populations-daily`), and live Web/Mobile offline prechecks.
+- **Expanded Domain 10 Coverage (Zero static USD prices):**
+  - **U.S. Coinage & Survival:** `5,277` rows spanning 1793–2026 classic series, commemoratives, pre-1933 gold, and modern bullion with survival estimates & key-date tiers.
+  - **Varieties, Errors & Overlays:** `766` FS/VAM/Overton/Sheldon/Snow/Error-Ref entries and `160` mirrored SVG die-marker overlays (Web & Mobile) plus multi-service pop sync (`PCGS`, `NGC`, `CACG`, `ANACS`).
+  - **BEP Star Notes & World Banknotes:** `1,450` BEP Star Note runs (`$1–$100`, 1928–2026) and `230` U.S. + 60+ world banknote security-feature rules.
+  - **Bullion Refiners & Acoustics:** `491` LBMA/sovereign/vintage pour/alternative-metal bar rows and `32` resonant acoustic ping frequency profiles.
+  - **World & Ancient Coinage:** `405` taxonomy rows across 60+ countries plus Greek, Roman Imperial, Byzantine, and Medieval coinage.
+  - **TCG & Sports Card Packs:** `8` opt-in facts-only packs totaling **`2,856` cards** (`pokemon`, `mtg`, `yugioh`, `sports_nfl`, `sports_mlb`, `sports_nba`, `sports_nhl`, `sports_soccer`), `163` OCR set rules, and `PSA`/`BGS`/`SGC`/`CGC`/`TAG` slab rules.

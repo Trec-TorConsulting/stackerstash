@@ -50,7 +50,7 @@ def test_tcg_and_sports_packs_manifest_and_api(client, user_a):
     res = client.get("/api/v1/catalog/reference/tcg-packs/manifest", **headers)
     assert res.status_code == 200
     packs = res.json()["packs"]
-    assert set(packs.keys()) == {"pokemon", "mtg", "yugioh", "sports_nfl", "sports_mlb", "sports_nba"}
+    assert set(packs.keys()) == {"pokemon", "mtg", "yugioh", "sports_nfl", "sports_mlb", "sports_nba", "sports_nhl", "sports_soccer"}
     assert packs["pokemon"]["card_count"] >= 200
     assert packs["mtg"]["card_count"] >= 100
     assert packs["yugioh"]["card_count"] >= 75

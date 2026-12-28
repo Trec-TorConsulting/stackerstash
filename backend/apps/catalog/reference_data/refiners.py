@@ -41,12 +41,39 @@ def _normalize_accreditation(raw: str) -> str:
 
 
 @lru_cache(maxsize=1)
-def load_refiner_rows() -> list[dict[str, str]]:
+def _load_compiled_refiner_index() -> list[dict[str, Any]]:
     path = _CANON_REFINERS_PATH if _CANON_REFINERS_PATH.exists() else _FALLBACK_REFINERS_PATH
     if not path.exists():
         return []
+    compiled: list[dict[str, Any]] = []
     with path.open(encoding="utf-8", newline="") as fh:
-        return list(csv.DictReader(fh))
+        for row in csv.DictReader(fh):
+            rname = (row.get("refiner_name") or "").lower()
+            brand_root = re.sub(r"[()]", " ", rname).strip()
+            brand_root_clean = re.sub(r"\s+", " ", brand_root)
+            brand_toks = tuple(
+                t
+                for t in re.split(r"[\s/-]+", brand_root_clean)
+                if len(t) >= 5 and t not in ("metal", "precious", "refining", "silver", "gold", "copper")
+            )
+            kws = tuple(k.strip().lower() for k in (row.get("ocr_keywords") or "").split(",") if len(k.strip()) >= 3)
+            compiled.append(
+                {
+                    "row": row,
+                    "brand_root_clean": brand_root_clean,
+                    "brand_toks": brand_toks,
+                    "kws": kws,
+                    "ptype": (row.get("product_type") or "").lower(),
+                    "row_metal": (row.get("metal") or "").lower(),
+                    "row_grams": _row_to_grams(row),
+                }
+            )
+    return compiled
+
+
+@lru_cache(maxsize=1)
+def load_refiner_rows() -> list[dict[str, str]]:
+    return [entry["row"] for entry in _load_compiled_refiner_index()]
 
 
 def _parse_weight_tokens(text: str) -> tuple[float | None, str]:
@@ -108,24 +135,21 @@ def lookup_refiner_stamp(text: str) -> dict[str, Any] | None:
             detected_metal = mtok
             break
 
-    # 1. Score ALL CSV rows dynamically by refiner_name, product_type, ocr_keywords, metal, and weight
+    # 1. Score ALL CSV rows dynamically using pre-tokenized in-memory index
     best_row: dict[str, str] | None = None
     best_score = 0.0
-    for row in load_refiner_rows():
-        rname = (row.get("refiner_name") or "").lower()
-        ptype = (row.get("product_type") or "").lower()
-        kws = [k.strip().lower() for k in (row.get("ocr_keywords") or "").split(",") if len(k.strip()) >= 3]
+    for entry in _load_compiled_refiner_index():
+        brand_root_clean = entry["brand_root_clean"]
+        brand_toks = entry["brand_toks"]
+        kws = entry["kws"]
+        ptype = entry["ptype"]
         score = 0.0
 
         # Direct brand/refiner name match (keep parenthetical descriptors like Titanium/Copper)
-        brand_root = re.sub(r"[()]", " ", rname).strip()
-        brand_root_clean = re.sub(r"\s+", " ", brand_root)
         if brand_root_clean and len(brand_root_clean) >= 4 and brand_root_clean in lower:
             score += 6.0
-        else:
-            brand_toks = [t for t in re.split(r"[\s/-]+", brand_root_clean) if len(t) >= 5 and t not in ("metal", "precious", "refining", "silver", "gold", "copper")]
-            if brand_toks and any(t in lower for t in brand_toks):
-                score += 4.5
+        elif brand_toks and any(t in lower for t in brand_toks):
+            score += 4.5
 
         kw_hits = sum(1 for kw in kws if kw in lower)
         score += min(kw_hits * 1.4, 5.6)
@@ -133,14 +157,14 @@ def lookup_refiner_stamp(text: str) -> dict[str, Any] | None:
         if score < 4.0:
             continue
 
-        row_metal = (row.get("metal") or "").lower()
+        row_metal = entry["row_metal"]
         if detected_metal and row_metal:
             if detected_metal in row_metal:
                 score += 2.0
             else:
                 score -= 2.5
 
-        rg = _row_to_grams(row)
+        rg = entry["row_grams"]
         if target_g is not None and rg is not None and rg > 0:
             rel_diff = abs(rg - target_g) / max(rg, target_g)
             if rel_diff <= 0.06:
@@ -156,7 +180,7 @@ def lookup_refiner_stamp(text: str) -> dict[str, Any] | None:
 
         if score > best_score:
             best_score = score
-            best_row = row
+            best_row = entry["row"]
 
     if best_row is not None and best_score >= 5.0:
         purity = (best_row.get("purity") or "0.999").strip()
