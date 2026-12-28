@@ -72,6 +72,31 @@ _CIRCULATING_DENOM_TOKENS = ("nickel", "cent", "dime", "quarter", "half dollar")
 _BULLION_SERIES_TOKENS = ("gold buffalo", "platinum", "palladium", "gold eagle", "silver eagle", "american buffalo")
 
 
+@functools.lru_cache(maxsize=1)
+def _load_year_indexed_chunks() -> dict[str, dict[Any, list[dict[str, Any]]]]:
+    """Index varieties_errors and key_dates by integer year (plus None bucket for yearless rows)."""
+    chunks = _load_compiled_chunks()
+    out: dict[str, dict[Any, list[dict[str, Any]]]] = {}
+    for key in ("varieties_errors", "key_dates"):
+        buckets: dict[Any, list[dict[str, Any]]] = {}
+        for row in chunks.get(key, []):
+            raw_yr = row.get("year") if "year" in row else row.get("Year")
+            s = str(raw_yr or "").strip()
+            if s.endswith(".0"):
+                s = s[:-2]
+            bk: Any = int(s) if s.isdigit() else None
+            buckets.setdefault(bk, []).append(row)
+        out[key] = buckets
+    return out
+
+
+def _rows_for_year(key: str, year: int | None) -> list[dict[str, Any]]:
+    idx = _load_year_indexed_chunks().get(key) or {}
+    if year is None:
+        return list(idx.get(None) or [])
+    return list(idx.get(year) or []) + list(idx.get(None) or [])
+
+
 def _has_token(text: str, token: str) -> bool:
     return bool(re.search(rf"\b{re.escape(token)}\b", text))
 
@@ -400,15 +425,15 @@ def build_spot_checks(
             )
 
     # 2. Compiled varieties_errors.json (normalized varieties_and_errors from data/corpus/)
-    for row in chunks.get("varieties_errors", []):
+    for row in _rows_for_year("varieties_errors", year):
         row_series = str(row.get("series_name") or row.get("Series_Name") or "")
         row_year = row.get("year") if "year" in row else row.get("Year")
         row_mint = row.get("mint_mark") or row.get("Mint_Mark") or "Any"
-        if not _series_matches(row_series, series, title):
-            continue
         if not _row_year_matches(row_year, year):
             continue
         if not _mint_matches(row_mint, mint):
+            continue
+        if not _series_matches(row_series, series, title):
             continue
         vtitle = str(row.get("variety_title") or row.get("Variety_or_Error_Title") or "")
         cp = str(row.get("diagnostic_checkpoint") or row.get("diagnostic_text") or "")
@@ -438,13 +463,13 @@ def build_spot_checks(
         )
 
     # 3. Key dates & survival estimates from Part 3
-    for row in chunks.get("key_dates", []):
+    for row in _rows_for_year("key_dates", year):
         row_series = str(row.get("series_name") or "")
-        if not _series_matches(row_series, series, title):
-            continue
         if not _row_year_matches(row.get("year"), year):
             continue
         if not _mint_matches(row.get("mint_mark") or "Any", mint):
+            continue
+        if not _series_matches(row_series, series, title):
             continue
         note = str(row.get("key_diagnostic_or_note") or "")
         surv_total = str(row.get("survival_estimate_total") or "").replace(".0", "")

@@ -1,0 +1,6 @@
+# Design: Inverted Token Index & Valuation Enrichment Parity
+
+1. **Snapshot Index Layout:** `_get_numismatic_snapshot()` caches `{"rows": snap, "postings": postings, "anchor_postings": anchor_postings, "always_check": always_check}` keyed by `ref:match:version`.
+2. **Selective Token Extraction:** For each usable keyword, extract `[A-Z]{2,}|[0-9]{2,}` tokens and pick the most selective token (longest alpha word preferred, plus concatenated hyphen-alpha forms like `THREELEGGED`). Rows without such tokens land in `always_check`. Series anchors (`_SERIES_ANCHORS`) are indexed separately in `anchor_postings`.
+3. **Precompiled Regexes & Parity:** Precompile `re.Pattern` objects once per keyword at snapshot build time. Query-time lookup unions `always_check`, token postings, and matching anchor postings, iterates `sorted(cand_idxs)` for identical tie-breaking, applies O(1) `query_year` range filtering, and runs the exact existing scoring and contradiction checks.
+4. **Enrichment Ordering:** In `valuation/services.py`, run `enrich_item_from_new_corpus_fields(item, save=False)` right after `_merge_enriched_specs(item, spec_candidates)` so `USER`/`STATIC`/`PCGS`/`NUMISTA` provenance always wins. In `recalibrate_vault_valuations.py`, run it right after `hydrate_from_static_match(item, match, save=False)`.

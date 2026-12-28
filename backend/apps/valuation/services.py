@@ -1431,6 +1431,7 @@ def appraise_item(
     from apps.catalog.hydration import (
         apply_cert_verification_to_item,
         build_query_for_item,
+        enrich_item_from_new_corpus_fields,
         hydrate_from_static_match,
     )
     from apps.catalog.reference_catalog import match_static_reference
@@ -1469,6 +1470,7 @@ def appraise_item(
     if numista_res and numista_res.get("specs"):
         spec_candidates.append(("NUMISTA", numista_res["specs"]))
     _merge_enriched_specs(item, spec_candidates)
+    enrich_item_from_new_corpus_fields(item, save=False)
 
     # Re-apply circulating / fractional catalog after AI specs, then refresh melt if needed.
     prior_melt = item.melt_value_unit or Decimal("0.00")

@@ -469,13 +469,8 @@ def _enrich_specs(
     return specs
 
 
-def _variety_candidates_for(num: Any) -> list[dict[str, Any]]:
+def _variety_candidates_for(num: Any, index_bundle: dict[str, Any] | None = None) -> list[dict[str, Any]]:
     """Load VARIETY rows linked to a parent date/mint (or self when already a variety)."""
-    try:
-        from apps.catalog.models import StaticNumismaticSpec
-    except Exception:
-        return []
-
     candidates: list[dict[str, Any]] = []
     parent_key = num.ref_key
     extra = num.extra_specs or {}
@@ -493,6 +488,23 @@ def _variety_candidates_for(num: Any) -> list[dict[str, Any]]:
             }
         )
         parent_key = str(extra.get("parent_ref_key") or parent_key)
+
+    if index_bundle is not None:
+        related = list((index_bundle.get("varieties_by_parent") or {}).get(parent_key) or [])[:25]
+        if not related and num.year_start is not None and num.year_end is not None and num.series:
+            skey = (str(num.series).lower(), int(num.year_start), int(num.year_end))
+            related = list((index_bundle.get("varieties_by_series_year") or {}).get(skey) or [])[:25]
+        seen = {c.get("ref_key") for c in candidates}
+        for vrec in related:
+            if vrec.get("ref_key") not in seen:
+                seen.add(vrec.get("ref_key"))
+                candidates.append(vrec)
+        return candidates
+
+    try:
+        from apps.catalog.models import StaticNumismaticSpec
+    except Exception:
+        return candidates
 
     qs = StaticNumismaticSpec.objects.filter(item_kind="VARIETY")
     related = list(qs.filter(extra_specs__parent_ref_key=parent_key)[:25])
@@ -919,13 +931,64 @@ def _ensure_snapshot_version() -> int:
     return ver
 
 
-def _get_numismatic_snapshot() -> list[dict[str, Any]]:
+_SERIES_ANCHORS: tuple[str, ...] = (
+    "MORGAN",
+    "PEACE DOLLAR",
+    "MERCURY",
+    "LINCOLN",
+    "BUFFALO",
+    "WALKING LIBERTY",
+    "FRANKLIN",
+    "KENNEDY",
+    "STANDING LIBERTY",
+    "BARBER",
+    "JEFFERSON",
+    "INDIAN HEAD",
+    "EISENHOWER",
+    "SACAGAWEA",
+    "MAPLE LEAF",
+    "LIBERTAD",
+    "KRUGERRAND",
+    "BRITANNIA",
+    "PHILHARMONIC",
+    "GOLDBACK",
+    "DOUBLE DIE",
+    "DOUBLED DIE",
+    "VDB",
+    "THREE-LEGGED",
+    "THREE LEGGED",
+)
+
+_INDEX_TOK_RE = re.compile(r"[A-Z]{2,}|[0-9]{2,}")
+_HYPHEN_ALPHA_RE = re.compile(r"([A-Z]+)-([A-Z]+)")
+
+
+def _compile_kw_regex(kw: str) -> re.Pattern[str]:
+    s = str(kw or "").strip().upper()
+    escaped = re.escape(s).replace(r"\-", r"[-\s]?").replace(r"\ ", r"\s+")
+    return re.compile(rf"(?<![A-Z0-9]){escaped}(?![A-Z0-9])")
+
+
+def _extract_index_tokens(text_upper: str) -> set[str]:
+    toks = set(_INDEX_TOK_RE.findall(text_upper))
+    for a, b in _HYPHEN_ALPHA_RE.findall(text_upper):
+        toks.add(a + b)
+    return toks
+
+
+def _get_numismatic_snapshot() -> dict[str, Any]:
     _ensure_snapshot_version()
     if _SNAPSHOT_CACHE["numismatics"] is not None:
         return _SNAPSHOT_CACHE["numismatics"]
     from apps.catalog.reference_models import StaticNumismaticSpec
 
     snap: list[dict[str, Any]] = []
+    postings: dict[str, list[int]] = {}
+    anchor_postings: dict[str, list[int]] = {a: [] for a in _SERIES_ANCHORS}
+    always_check: list[int] = []
+    varieties_by_parent: dict[str, list[dict[str, Any]]] = {}
+    varieties_by_series_year: dict[tuple[str, int, int], list[dict[str, Any]]] = {}
+
     for row in StaticNumismaticSpec.objects.values(
         "ref_key",
         "item_kind",
@@ -957,22 +1020,73 @@ def _get_numismatic_snapshot() -> list[dict[str, Any]]:
         "secondary_keywords",
         "extra_specs",
     ):
+        idx = len(snap)
         usable_kw = tuple(str(kw) for kw in (row.get("keywords") or []) if _is_distinctive_keyword(str(kw)))
         sec_kw = tuple(str(kw) for kw in (row.get("secondary_keywords") or []) if _is_distinctive_keyword(str(kw)))
+        usable_compiled = tuple((kw, _compile_kw_regex(kw)) for kw in usable_kw)
+        sec_compiled = tuple((kw, _compile_kw_regex(kw)) for kw in sec_kw)
+        series_u = (row.get("series") or "").upper()
+        title_u = (row.get("title") or "").upper()
         marks = tuple(str(m or "").upper() for m in (row.get("valid_mint_marks") or []))
         snap.append(
             {
                 **row,
                 "_usable_kw": usable_kw,
+                "_usable_compiled": usable_compiled,
                 "_sec_kw": sec_kw,
-                "_series_u": (row.get("series") or "").upper(),
-                "_title_u": (row.get("title") or "").upper(),
+                "_sec_compiled": sec_compiled,
+                "_series_u": series_u,
+                "_title_u": title_u,
                 "_marks_u": marks,
                 "_rk_u": (row.get("ref_key") or "").upper().replace("_", "-"),
             }
         )
-    _SNAPSHOT_CACHE["numismatics"] = snap
-    return snap
+        indexed_any = False
+        for kw in usable_kw:
+            kw_u = kw.upper()
+            toks = _INDEX_TOK_RE.findall(kw_u)
+            if toks:
+                alpha_toks = [t for t in toks if t.isalpha()]
+                sel_tok = max(alpha_toks, key=len) if alpha_toks else max(toks, key=len)
+                postings.setdefault(sel_tok, []).append(idx)
+                indexed_any = True
+                for a, b in _HYPHEN_ALPHA_RE.findall(kw_u):
+                    postings.setdefault(a + b, []).append(idx)
+        for anchor in _SERIES_ANCHORS:
+            if anchor in series_u or anchor in title_u:
+                anchor_postings[anchor].append(idx)
+                indexed_any = True
+        if not indexed_any and usable_kw:
+            always_check.append(idx)
+        if row.get("item_kind") == "VARIETY":
+            vextra = row.get("extra_specs") or {}
+            vrec = {
+                "ref_key": row["ref_key"],
+                "title": row["title"],
+                "catalog_numbers": row.get("catalog_numbers") or {},
+                "error_type": vextra.get("error_type") or "",
+                "diagnostics": vextra.get("diagnostics") or [],
+                "pmd_check": vextra.get("pmd_check") or "",
+                "key_tier": vextra.get("key_tier") or "",
+                "is_key_date": bool(row.get("is_key_date")),
+            }
+            prk = str(vextra.get("parent_ref_key") or "")
+            if prk:
+                varieties_by_parent.setdefault(prk, []).append(vrec)
+            if row.get("series") and row.get("year_start") is not None and row.get("year_end") is not None:
+                skey = (str(row["series"]).lower(), int(row["year_start"]), int(row["year_end"]))
+                varieties_by_series_year.setdefault(skey, []).append(vrec)
+
+    index_bundle = {
+        "rows": snap,
+        "postings": postings,
+        "anchor_postings": anchor_postings,
+        "always_check": always_check,
+        "varieties_by_parent": varieties_by_parent,
+        "varieties_by_series_year": varieties_by_series_year,
+    }
+    _SNAPSHOT_CACHE["numismatics"] = index_bundle
+    return index_bundle
 
 
 def _get_card_snapshot() -> tuple[dict[tuple[str, str], dict[str, Any]], dict[str, dict[str, Any]]]:
@@ -1156,46 +1270,38 @@ def _match_from_database(
                     },
                 }
 
-        # C. Numismatics: keyword score from version-keyed in-memory snapshot (0 DB queries on warm hit)
+        # C. Numismatics: inverted token/anchor index + precompiled regexes + O(1) year pre-filter
         best_num: dict[str, Any] | None = None
         best_score = 0
 
         query_year, query_mint, _ = _extract_ocr_year_and_mint(upper, hints)
-
-        _SERIES_ANCHORS = (
-            "MORGAN",
-            "PEACE DOLLAR",
-            "MERCURY",
-            "LINCOLN",
-            "BUFFALO",
-            "WALKING LIBERTY",
-            "FRANKLIN",
-            "KENNEDY",
-            "STANDING LIBERTY",
-            "BARBER",
-            "JEFFERSON",
-            "INDIAN HEAD",
-            "EISENHOWER",
-            "SACAGAWEA",
-            "MAPLE LEAF",
-            "LIBERTAD",
-            "KRUGERRAND",
-            "BRITANNIA",
-            "PHILHARMONIC",
-            "GOLDBACK",
-            "DOUBLE DIE",
-            "DOUBLED DIE",
-            "VDB",
-            "THREE-LEGGED",
-            "THREE LEGGED",
-        )
         query_anchors = [a for a in _SERIES_ANCHORS if a in upper]
         upper_dashed = upper.replace(" ", "-")
 
-        for num in _get_numismatic_snapshot():
-            usable_kw = num["_usable_kw"]
-            p_hits = sum(1 for kw in usable_kw if _keyword_in_text(kw, upper))
-            s_hits = sum(1 for kw in num["_sec_kw"] if _keyword_in_text(kw, upper))
+        index_bundle = _get_numismatic_snapshot()
+        snap_rows = index_bundle["rows"]
+        postings = index_bundle["postings"]
+        anchor_postings = index_bundle["anchor_postings"]
+        cand_idxs: set[int] = set(index_bundle["always_check"])
+        for tok in _extract_index_tokens(upper):
+            hits = postings.get(tok)
+            if hits:
+                cand_idxs.update(hits)
+        for anchor in query_anchors:
+            hits = anchor_postings.get(anchor)
+            if hits:
+                cand_idxs.update(hits)
+
+        for idx in sorted(cand_idxs):
+            num = snap_rows[idx]
+            ys = num["year_start"]
+            ye = num["year_end"]
+            if query_year is not None and ys is not None and ye is not None and not (ys <= query_year <= ye):
+                continue
+            usable_compiled = num["_usable_compiled"]
+            matched_usable = [kw for kw, pat in usable_compiled if pat.search(upper) is not None]
+            p_hits = len(matched_usable)
+            s_hits = sum(1 for _kw, pat in num["_sec_compiled"] if pat.search(upper) is not None)
             series_u = num["_series_u"]
             title_u = num["_title_u"]
             anchor_hits = 0
@@ -1214,8 +1320,8 @@ def _match_from_database(
                     country=num["country"] or "",
                     denomination=num["denomination"] or "",
                     metal_type=num["metal_type"] or "NONE",
-                    year_start=num["year_start"],
-                    year_end=num["year_end"],
+                    year_start=ys,
+                    year_end=ye,
                     valid_mint_marks=list(num["valid_mint_marks"] or []),
                     weight_value=num["weight_value"],
                     weight_unit=num["weight_unit"] or "OZ_T",
@@ -1223,7 +1329,7 @@ def _match_from_database(
                 ):
                     continue
                 sc = p_hits * 3 + s_hits
-                if query_year and num["year_start"] == query_year:
+                if query_year and ys == query_year:
                     sc += 5
                 marks = num["_marks_u"]
                 if query_mint:
@@ -1233,9 +1339,8 @@ def _match_from_database(
                         sc -= 6
                 elif marks and any(m and f"-{m}" in upper for m in marks):
                     sc += 4
-                for kw in usable_kw:
-                    if _keyword_in_text(kw, upper):
-                        sc += min(len(kw) // 8, 6)
+                for kw in matched_usable:
+                    sc += min(len(kw) // 8, 6)
                 if num["_rk_u"] and num["_rk_u"] in upper_dashed:
                     sc += 3
                 for anchor in query_anchors:
@@ -1275,7 +1380,7 @@ def _match_from_database(
             from types import SimpleNamespace
 
             best_obj = SimpleNamespace(**best_num)
-            variety_candidates = _variety_candidates_for(best_obj)
+            variety_candidates = _variety_candidates_for(best_obj, index_bundle=index_bundle)
             extra = best_num.get("extra_specs") or {}
             inline_varieties = extra.get("varieties") or []
             if inline_varieties and not variety_candidates:

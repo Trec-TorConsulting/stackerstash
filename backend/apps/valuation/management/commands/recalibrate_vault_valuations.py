@@ -17,6 +17,7 @@ from apps.accounts.models import ProviderCredential, Workspace, resolve_workspac
 from apps.catalog.fractional_metal import apply_fractional_specs_to_item
 from apps.catalog.hydration import (
     build_query_for_item,
+    enrich_item_from_new_corpus_fields,
     hydrate_from_static_match,
     hydrate_item_from_sources,
 )
@@ -288,6 +289,7 @@ def _apply_hydration(
         },
     )
     hydrate_from_static_match(item, match, save=False)
+    enrich_item_from_new_corpus_fields(item, save=False)
 
     if item.category == CollectionItem.Category.PAPER and item.serial_number:
         analysis = analyze_us_serial(item.serial_number)
