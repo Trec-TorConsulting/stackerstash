@@ -71,3 +71,10 @@ The system SHALL persist slab certification verification status, timestamp, sour
 #### Scenario: Workspace backfill confirms unverified slabs without blocking
 - **WHEN** workspace re-hydration runs on inventory containing slabs with valid `grading_service` and `cert_number` whose verification is missing or expired
 - **THEN** backfill confirms them through the authority registry respecting rate limits and `USER` locks, reporting updated item and field counts without failing the batch on individual `UNVERIFIED` or `NOT_FOUND` responses
+
+### Requirement: Valuation and Recalibration Corpus Enrichment Parity
+Both `backend/apps/valuation/services.py` and `recalibrate_vault_valuations.py` SHALL invoke `enrich_item_from_new_corpus_fields(item, save=False)` after static hydration so re-appraisals and CSV-imported items receive survival, refiner, physical auth, star-note, and card fields immediately without overwriting higher-priority provenance.
+
+#### Scenario: Recalibration hydration populates corpus fields immediately
+- **WHEN** `_apply_hydration()` runs on a bullion bar or coin item
+- **THEN** `enrich_item_from_new_corpus_fields()` populates applicable `refiner_id`, `bar_dimensions_mm`, or `survival_estimate_total` fields immediately
