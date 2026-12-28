@@ -554,3 +554,241 @@ def test_vision_services_comprehensive_branches(monkeypatch):
         assert v_none is None and raw_none["gemini_quota_hit"] is True
 
 
+@pytest.mark.django_db
+def test_identify_images_no_byok_no_platform_key_preserves_rich_ocr_catalog_fallback(
+    user_a, monkeypatch, settings
+):
+    from apps.vision.models import IdentificationJob
+
+    settings.PLATFORM_GEMINI_API_KEY = ""
+    _, ws, _ = user_a
+    rich_ocr = "2019 ONE CENT\nUNITED STATES OF AMERICA\nE PLURIBUS UNUM"
+    monkeypatch.setattr("apps.vision.cache.lookup_image_cache", lambda *a, **kw: None)
+    monkeypatch.setattr(services, "extract_text_from_images", lambda imgs, **kw: rich_ocr)
+    monkeypatch.setattr(
+        "apps.catalog.reference_catalog.match_static_reference", lambda *a, **kw: None
+    )
+
+    res = services.identify_images([(_make_jpeg(), "image/jpeg")], ws)
+    assert res["provider_used"] == "OCR_CATALOG"
+    assert res["candidate"]["year"] == "2019"
+    assert res["candidate"]["denomination"] == "1 Cent"
+    assert IdentificationJob.objects.filter(workspace=ws).count() == 1
+
+
+@pytest.mark.django_db
+def test_identify_images_no_byok_platform_gemini_succeeds_without_ghost_job(
+    user_a, monkeypatch, settings
+):
+    from apps.vision.models import IdentificationJob
+
+    settings.PLATFORM_GEMINI_API_KEY = "plat-test-key"
+    settings.BILLING_ENFORCE_TIERS = False
+    _, ws, _ = user_a
+    rich_ocr = "2019 ONE CENT\nUNITED STATES OF AMERICA\nE PLURIBUS UNUM"
+    monkeypatch.setattr("apps.vision.cache.lookup_image_cache", lambda *a, **kw: None)
+    monkeypatch.setattr(services, "extract_text_from_images", lambda imgs, **kw: rich_ocr)
+    monkeypatch.setattr(
+        "apps.catalog.reference_catalog.match_static_reference", lambda *a, **kw: None
+    )
+    monkeypatch.setattr(
+        services,
+        "_call_gemini_vision",
+        lambda *a, **kw: {
+            "parsed": {
+                "title": "2019 Lincoln Shield Cent",
+                "category": "COIN",
+                "year": "2019",
+                "ai_confidence": 0.92,
+            },
+            "raw": {},
+        },
+    )
+
+    res = services.identify_images([(_make_jpeg(), "image/jpeg")], ws)
+    assert res["provider_used"] == "PLATFORM_GEMINI"
+    assert IdentificationJob.objects.filter(workspace=ws).count() == 1
+
+
+@pytest.mark.django_db
+def test_identify_images_byok_text_and_vision_fail_falls_back_to_ocr_catalog_without_retry(
+    user_a, monkeypatch, settings
+):
+    from apps.vision.models import IdentificationJob
+
+    settings.PLATFORM_GEMINI_API_KEY = ""
+    _, ws, _ = user_a
+    ProviderCredential.objects.create(
+        workspace=ws,
+        provider=ProviderCredential.Provider.GROQ_API_KEY,
+        encrypted_value=encrypt_secret("fake-groq"),
+    )
+    rich_ocr = "2019 ONE CENT\nUNITED STATES OF AMERICA\nE PLURIBUS UNUM"
+    monkeypatch.setattr("apps.vision.cache.lookup_image_cache", lambda *a, **kw: None)
+    monkeypatch.setattr(services, "extract_text_from_images", lambda imgs, **kw: rich_ocr)
+    monkeypatch.setattr(
+        "apps.catalog.reference_catalog.match_static_reference", lambda *a, **kw: None
+    )
+
+    calls = {"text": 0, "vision": 0}
+
+    def fake_fail(url, key, model, prompt, images=None, **kwargs):
+        if images:
+            calls["vision"] += 1
+        else:
+            calls["text"] += 1
+        raise RuntimeError("groq down")
+
+    monkeypatch.setattr(services, "_call_openai_compat_chat", fake_fail)
+
+    res = services.identify_images([(_make_jpeg(), "image/jpeg")], ws)
+    assert res["provider_used"] == "OCR_CATALOG"
+    assert res["candidate"]["year"] == "2019"
+    assert calls["text"] == 1
+    assert calls["vision"] >= 1
+    assert IdentificationJob.objects.filter(workspace=ws).count() == 1
+
+
+@pytest.mark.django_db
+def test_identify_images_1d_pcgs_barcode_triggers_cert_lookup_without_ocr(
+    user_a, monkeypatch, settings
+):
+    import zxingcpp
+    from PIL import ImageOps
+
+    settings.PLATFORM_GEMINI_API_KEY = ""
+    _, ws, _ = user_a
+
+    barcode = zxingcpp.create_barcode("5875.64/53646429", zxingcpp.BarcodeFormat.Code128)
+    arr = zxingcpp.write_barcode_to_image(barcode, scale=4)
+    img = ImageOps.expand(Image.fromarray(arr).convert("RGB"), border=32, fill=(255, 255, 255))
+    buf = io.BytesIO()
+    img.save(buf, format="JPEG", quality=95)
+    barcode_jpeg = buf.getvalue()
+
+    monkeypatch.setattr("apps.vision.cache.lookup_image_cache", lambda *a, **kw: None)
+    monkeypatch.setattr("apps.vision.cache.lookup_cert_cache", lambda *a, **kw: None)
+    monkeypatch.setattr(services, "extract_text_from_images", lambda imgs, **kw: "")
+
+    def _fail_if_ai_called(*args, **kwargs):
+        raise AssertionError("AI must not be called when 1D PCGS barcode resolves via CERT_LOOKUP")
+
+    monkeypatch.setattr(services, "_call_gemini_vision", _fail_if_ai_called)
+    monkeypatch.setattr(services, "_call_openai_compat_chat", _fail_if_ai_called)
+    monkeypatch.setattr(
+        "apps.valuation.providers.lookup_cert_metadata",
+        lambda service, cert, **kw: {
+            "cert_verification_status": "VERIFIED",
+            "title": "1963-D Washington Quarter",
+            "grade": "MS64",
+            "year": "1963",
+            "denomination": "25 Cents",
+            "verification_url": f"https://www.pcgs.com/cert/{cert}",
+        },
+    )
+
+    res = services.identify_images([(barcode_jpeg, "image/jpeg")], ws)
+    assert res["provider_used"] == "CERT_LOOKUP"
+    assert res["candidate"]["grading_service"] == "PCGS"
+    assert res["candidate"]["cert_number"] == "53646429"
+
+
+@pytest.mark.django_db
+def test_identify_images_stage_2b_short_circuit_and_prompt_hints(
+    user_a, monkeypatch, settings
+):
+    from apps.accounts.models import PlatformVisionUsage
+    from apps.vision.prompt_prefix import split_instruction_prefix
+
+    settings.PLATFORM_GEMINI_API_KEY = "plat-test-key"
+    settings.PLATFORM_OLLAMA_URL = ""
+    settings.BILLING_ENFORCE_TIERS = True
+    user, ws, _ = user_a
+
+    # 1) High-sim + margin + grounded OCR instance fields -> short-circuits as VISUAL_EMBEDDING (0 VLM, 0 allowance)
+    monkeypatch.setattr("apps.vision.cache.lookup_image_cache", lambda *a, **kw: None)
+    monkeypatch.setattr(
+        "apps.catalog.reference_catalog.match_static_reference", lambda *a, **kw: None
+    )
+    monkeypatch.setattr(
+        services,
+        "extract_text_from_images",
+        lambda imgs, **kw: "1921 $1 MORGAN DOLLAR",
+    )
+    monkeypatch.setattr(
+        "apps.vision.embeddings.match_visual_embedding",
+        lambda imgs, **kw: {
+            "matches": [
+                {
+                    "reference_key": "morgan-dollar",
+                    "category": "COIN",
+                    "series": "Morgan Dollar",
+                    "title": "Morgan Silver Dollar",
+                    "similarity": 0.95,
+                },
+                {
+                    "reference_key": "peace-dollar",
+                    "category": "COIN",
+                    "series": "Peace Dollar",
+                    "title": "Peace Silver Dollar",
+                    "similarity": 0.72,
+                },
+            ],
+            "top1_similarity": 0.95,
+            "margin": 0.23,
+        },
+    )
+    monkeypatch.setattr(
+        services,
+        "_call_gemini_vision",
+        lambda *a, **kw: (_ for _ in ()).throw(AssertionError("VLM must not run on 2B short-circuit")),
+    )
+    res_sc = services.identify_images([(_make_jpeg(), "image/jpeg")], ws)
+    assert res_sc["provider_used"] == "VISUAL_EMBEDDING"
+    assert res_sc["gate_decision"] == "LOCAL_PASS"
+    assert not PlatformVisionUsage.objects.filter(user=user).exists()
+
+    # 2) Partial visual match injects hints ONLY into user prompt (system prefix stays byte-stable)
+    captured_prompts: list[str] = []
+
+    def fake_gem(images, api_key, prompt, **kw):
+        captured_prompts.append(prompt)
+        return {
+            "parsed": {
+                "title": "1889 Morgan Silver Dollar",
+                "category": "COIN",
+                "year": "1889",
+                "ai_confidence": 0.91,
+            },
+            "raw": {},
+        }
+
+    monkeypatch.setattr(services, "extract_text_from_images", lambda imgs, **kw: "")
+    monkeypatch.setattr(
+        "apps.vision.embeddings.match_visual_embedding",
+        lambda imgs, **kw: {
+            "matches": [
+                {
+                    "reference_key": "morgan-dollar",
+                    "category": "COIN",
+                    "series": "Morgan Dollar",
+                    "title": "Morgan Silver Dollar",
+                    "similarity": 0.82,
+                },
+            ],
+            "top1_similarity": 0.82,
+            "margin": 0.82,
+        },
+    )
+    monkeypatch.setattr(services, "_call_gemini_vision", fake_gem)
+    res_hint = services.identify_images([(_make_jpeg(), "image/jpeg")], ws)
+    assert res_hint["provider_used"] == "PLATFORM_GEMINI"
+    assert len(captured_prompts) == 1
+    sys_prefix, user_text = split_instruction_prefix(captured_prompts[0], services.IDENTIFICATION_PROMPT)
+    assert "Visual similarity hints" not in sys_prefix
+    assert "Visual similarity hints" in user_text
+    assert "Morgan Silver Dollar" in user_text
+
+
+
+

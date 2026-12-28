@@ -124,3 +124,35 @@ class PublicCertIdentity(models.Model):
             )
         ]
 
+
+class VisualReferenceEmbedding(models.Model):
+    """Deployment-wide visual reference embeddings (tenant-safe: no vault/user/photo/serial data)."""
+
+    class Side(models.TextChoices):
+        OBVERSE = "OBVERSE", "Obverse"
+        REVERSE = "REVERSE", "Reverse"
+        COMPOSITE = "COMPOSITE", "Composite"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    reference_key = models.CharField(max_length=128, db_index=True)
+    category = models.CharField(max_length=24, default="COIN")
+    series = models.CharField(max_length=120, blank=True, default="")
+    title = models.CharField(max_length=200)
+    side = models.CharField(max_length=16, choices=Side.choices, default=Side.OBVERSE)
+    model_version = models.CharField(max_length=64, db_index=True, default="siglip-base-v1")
+    embedding_dim = models.PositiveSmallIntegerField()
+    embedding_blob = models.BinaryField()
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["reference_key", "side", "model_version"],
+                name="uniq_visual_ref_key_side_model",
+            )
+        ]
+        indexes = [
+            models.Index(fields=["model_version", "category"], name="vis_refemb_model_cat_idx"),
+        ]
+        ordering = ["reference_key", "side"]
+

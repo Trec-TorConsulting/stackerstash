@@ -4,7 +4,12 @@ import io
 
 from PIL import Image
 
-from apps.vision.ocr import extract_barcode_hint, parse_ocr_numismatic_hints
+from apps.vision.ocr import (
+    _classify_barcode_payload,
+    extract_barcode_hint,
+    extract_barcode_payloads,
+    parse_ocr_numismatic_hints,
+)
 
 
 def test_parse_ocr_numismatic_hints_pcgs_slash_and_goldback():
@@ -63,3 +68,105 @@ def test_parse_ocr_bare_cent_line_prefers_circulating_cent():
     assert h["metal_type"] == "COPPER"
     assert "Lincoln" in (h.get("series") or "")
     assert parse_ocr_numismatic_hints("FIVE CENTS 2005")["denomination"] == "5 Cents"
+
+
+def _render_barcode_jpeg(payload: str, fmt_name: str, *, rotate: int = 0) -> bytes:
+    import zxingcpp
+    from PIL import ImageOps
+
+    fmt = getattr(zxingcpp.BarcodeFormat, fmt_name)
+    barcode = zxingcpp.create_barcode(payload, fmt)
+    arr = zxingcpp.write_barcode_to_image(barcode, scale=4)
+    img = Image.fromarray(arr).convert("RGB")
+    img = ImageOps.expand(img, border=32, fill=(255, 255, 255))
+    if rotate:
+        img = img.rotate(rotate, expand=True, fillcolor=(255, 255, 255))
+    buf = io.BytesIO()
+    img.save(buf, format="JPEG", quality=95)
+    return buf.getvalue()
+
+
+def test_zxing_1d_pcgs_composite_slab_barcode():
+    img_bytes = _render_barcode_jpeg("5875.64/53646429", "Code128")
+    meta = extract_barcode_payloads([(img_bytes, "image/jpeg")])
+    assert meta["grading_service"] == "PCGS"
+    assert meta["cert_number"] == "53646429"
+    assert meta["grade"] == "64"
+    assert meta["verification_url"] == "https://www.pcgs.com/cert/53646429"
+    assert meta["barcode_format"] == "CODE128"
+    assert extract_barcode_hint([(img_bytes, "image/jpeg")]) == "53646429"
+
+
+def test_zxing_rotated_1d_ngc_pmg_slab_barcode():
+    img_bytes = _render_barcode_jpeg("1234567-001", "Code128", rotate=90)
+    pmg = extract_barcode_payloads([(img_bytes, "image/jpeg")], context_hint="PMG banknote")
+    assert pmg["grading_service"] == "PMG"
+    assert pmg["cert_number"] == "1234567-001"
+
+    ngc = extract_barcode_payloads([(img_bytes, "image/jpeg")], context_hint="NGC coin")
+    assert ngc["grading_service"] == "NGC"
+    assert ngc["cert_number"] == "1234567-001"
+
+
+def test_zxing_1d_itf_slab_barcode():
+    img_bytes = _render_barcode_jpeg("87654321", "ITF")
+    meta = extract_barcode_payloads([(img_bytes, "image/jpeg")], context_hint="PSA 10")
+    assert meta["cert_number"] == "87654321"
+    assert meta["grading_service"] == "PSA"
+    assert meta["barcode_format"] == "ITF"
+
+
+def test_zxing_2d_qr_psa_slab_url():
+    img_bytes = _render_barcode_jpeg("https://www.psacard.com/cert/11223344", "QRCode")
+    meta = extract_barcode_payloads([(img_bytes, "image/jpeg")])
+    assert meta["grading_service"] == "PSA"
+    assert meta["cert_number"] == "11223344"
+    assert meta["barcode_format"] == "QRCODE"
+
+
+def test_zxing_assay_serial_vs_tag_disambiguation():
+    code128 = _render_barcode_jpeg("A1234567", "Code128")
+    dm = _render_barcode_jpeg("A1234567", "DataMatrix")
+
+    for img_bytes in (code128, dm):
+        assay = extract_barcode_payloads([(img_bytes, "image/jpeg")])
+        assert assay["serial_number"] == "A1234567"
+        assert assay["cert_number"] == ""
+        assert assay["grading_service"] == ""
+
+        tag = extract_barcode_payloads(
+            [(img_bytes, "image/jpeg")],
+            context_hint="TAG 10 Pokemon Card",
+        )
+        assert tag["grading_service"] == "TAG"
+        assert tag["cert_number"] == "A1234567"
+
+
+def test_zxing_upca_retail_packaging_barcode_never_pollutes_cert():
+    img_bytes = _render_barcode_jpeg("012345678905", "UPCA")
+    meta = extract_barcode_payloads([(img_bytes, "image/jpeg")])
+    assert meta["product_code"].endswith("012345678905")
+    assert meta["cert_number"] == ""
+    assert meta["grading_service"] == ""
+
+
+def test_zxing_allowlisted_coa_qr_url():
+    img_bytes = _render_barcode_jpeg("https://www.pamp.com/verify?serial=C012345", "QRCode")
+    meta = extract_barcode_payloads([(img_bytes, "image/jpeg")])
+    assert meta["coa_url"] == "https://www.pamp.com/verify?serial=C012345"
+    assert meta["serial_number"] == "C012345"
+    assert meta["cert_number"] == ""
+
+
+def test_barcode_security_rejects_injection_and_unknown_urls():
+    for evil in (
+        "../../etc/passwd",
+        "https://evil.example.com/pwn?id=12345678",
+        "RAW-BARCODE-ABC",
+    ):
+        qr = _render_barcode_jpeg(evil, "QRCode")
+        meta = extract_barcode_payloads([(qr, "image/jpeg")])
+        assert meta["cert_number"] == ""
+        assert meta["serial_number"] == ""
+        assert meta["coa_url"] == ""
+        assert _classify_barcode_payload(evil, "QRCODE") == {}
