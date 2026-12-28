@@ -1,3 +1,4 @@
+import jsQR from "jsqr";
 import { detectSubjectInRgba } from "./autoCrop";
 import {
   evaluateFrameMetrics,
@@ -44,11 +45,8 @@ export type VisionWorkerResponse =
     }
   | { id: number; ok: false; error: string };
 
-type JsQrFn = (data: Uint8ClampedArray, width: number, height: number) => { data: string } | null;
-let cachedJsQr: JsQrFn | null = null;
-
 if (typeof self !== "undefined") {
-  self.onmessage = async (event: MessageEvent<VisionWorkerRequest>) => {
+  self.onmessage = (event: MessageEvent<VisionWorkerRequest>) => {
     const msg = event.data;
     try {
       if (msg.type === "evaluateFrame") {
@@ -81,11 +79,7 @@ if (typeof self !== "undefined") {
         const result = detectSubjectInRgba(msg.rgba, msg.width, msg.height);
         self.postMessage({ id: msg.id, ok: true, result } satisfies VisionWorkerResponse);
       } else if (msg.type === "scanBarcode") {
-        if (!cachedJsQr) {
-          const mod = await import("jsqr");
-          cachedJsQr = mod.default as unknown as JsQrFn;
-        }
-        const decoded = cachedJsQr ? cachedJsQr(msg.rgba, msg.width, msg.height) : null;
+        const decoded = jsQR(msg.rgba, msg.width, msg.height);
         self.postMessage({
           id: msg.id,
           ok: true,
