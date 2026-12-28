@@ -5,6 +5,8 @@ import type { CollectionItem } from "../../lib/api";
 import {
   ATTRIBUTION_STATUS_LABELS,
   ERROR_CLASSIFICATION_LABELS,
+  findSpecificDieMarkerOverlay,
+  isEligibleForCoinTriage,
   PMD_TYPE_LABELS,
   type AttributionPatch,
 } from "../../lib/attribution";
@@ -238,6 +240,21 @@ export function NumismaticSpecsCard({ item, onSaveSpecs, isSaving }: NumismaticS
     { key: "designer", label: "Designer", value: item.designer || null },
   ];
 
+  const itemCatalogCode =
+    item.fs_number ||
+    item.vam_number ||
+    item.overton_number ||
+    item.sheldon_number ||
+    item.coneca_number;
+  const specificOverlay = findSpecificDieMarkerOverlay({
+    series: item.series,
+    title: item.title,
+    year: item.year,
+    mintMark: item.mint_mark,
+    catalogCode: itemCatalogCode,
+  });
+  const canTriage = Boolean(onSaveSpecs) && isEligibleForCoinTriage(item);
+
   return (
     <div className="rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -248,14 +265,16 @@ export function NumismaticSpecsCard({ item, onSaveSpecs, isSaving }: NumismaticS
           </h2>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setShowOverlay((v) => !v)}
-            className="inline-flex items-center gap-1 text-xs text-slate-400 hover:text-amber-300 transition"
-          >
-            <Compass className="h-3.5 w-3.5" /> {showOverlay ? "Hide Markers" : "Die Markers"}
-          </button>
-          {onSaveSpecs && (
+          {specificOverlay && (
+            <button
+              type="button"
+              onClick={() => setShowOverlay((v) => !v)}
+              className="inline-flex items-center gap-1 text-xs text-slate-400 hover:text-amber-300 transition"
+            >
+              <Compass className="h-3.5 w-3.5" /> {showOverlay ? "Hide Markers" : "Die Markers"}
+            </button>
+          )}
+          {canTriage && (
             <button
               type="button"
               onClick={() => setShowTriage((v) => !v)}
@@ -285,27 +304,24 @@ export function NumismaticSpecsCard({ item, onSaveSpecs, isSaving }: NumismaticS
         </div>
       </div>
 
-      {showOverlay && (
+      {showOverlay && specificOverlay && (
         <DieMarkerOverlay
+          overlay={specificOverlay}
           series={item.series}
           title={item.title}
           year={item.year}
           mintMark={item.mint_mark}
-          catalogCode={
-            item.fs_number ||
-            item.vam_number ||
-            item.overton_number ||
-            item.sheldon_number ||
-            item.coneca_number
-          }
+          catalogCode={itemCatalogCode}
           obverseImageUrl={item.photos?.find((p) => p.label === "OBVERSE")?.url || item.primary_photo_url}
           reverseImageUrl={item.photos?.find((p) => p.label === "REVERSE")?.url || null}
         />
       )}
 
-      {showTriage && onSaveSpecs && (
+      {showTriage && canTriage && (
         <PmdTriageWizard
           seriesHint={item.series || item.title}
+          itemTitle={item.title}
+          knownVarietyTitle={specificOverlay?.title || null}
           onApplyOutcome={handleApplyTriage}
           onClose={() => setShowTriage(false)}
         />

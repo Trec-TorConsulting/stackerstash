@@ -8,6 +8,8 @@ import { NumismaticSpecsCard } from "../components/valuation/NumismaticSpecsCard
 import type { CollectionItem } from "../lib/api";
 import {
   findDieMarkerOverlay,
+  findSpecificDieMarkerOverlay,
+  isEligibleForCoinTriage,
   normalizeAttributionCode,
   routeCatalogCodeToField,
 } from "../lib/attribution";
@@ -326,5 +328,76 @@ describe("NumismaticSpecsCard & ScanDetailsForm & CollectionFilterModal attribut
     expect(onFsChange).toHaveBeenCalledWith("FS-101");
     fireEvent.change(screen.getByLabelText("Sort items"), { target: { value: "fs_number" } });
     expect(onSortChange).toHaveBeenCalledWith("fs_number");
+  });
+
+  it("gates Die Markers and PMD Triage to relevant coin items and renders triage context", () => {
+    expect(
+      findSpecificDieMarkerOverlay({
+        title: "2024 US Mint 50c Clad Proof Set",
+        series: "Kennedy Half Dollar",
+        year: "2024",
+      })
+    ).toBeNull();
+    expect(
+      findSpecificDieMarkerOverlay({
+        title: "2024 Lincoln Shield Cent",
+        series: "Lincoln Cent",
+        year: "2024",
+      })
+    ).toBeNull();
+    expect(
+      findSpecificDieMarkerOverlay({
+        title: "1955 Lincoln Cent",
+        series: "Lincoln Cent",
+        year: "1955",
+      })?.id
+    ).toBe("lincoln_1955_ddo");
+
+    expect(
+      isEligibleForCoinTriage({
+        category: "COIN",
+        title: "2024 US Mint 50c Clad Proof Set",
+        series: "Kennedy Half Dollar",
+      })
+    ).toBe(false);
+    expect(
+      isEligibleForCoinTriage({
+        category: "COIN",
+        title: "2024 US Mint 50c Clad Proof Set",
+        series: "Kennedy Half Dollar",
+        error_type: "Broadstrike",
+      })
+    ).toBe(true);
+    expect(isEligibleForCoinTriage({ category: "PAPER", title: "$1 Note" })).toBe(false);
+    expect(isEligibleForCoinTriage({ category: "BAR", title: "1 oz Gold Bar" })).toBe(false);
+    expect(isEligibleForCoinTriage({ category: "CARD", title: "Pikachu" })).toBe(false);
+    expect(isEligibleForCoinTriage({ category: "COIN", title: "2024 Kennedy Half Dollar" })).toBe(true);
+
+    const proofSetItem = {
+      id: "proof-set-2024",
+      title: "2024 US Mint 50c Clad Proof Set",
+      category: "COIN",
+      series: "Kennedy Half Dollar",
+      year: "2024",
+      mint_mark: "S",
+      error_classification: "NONE",
+      pmd_type: "NONE",
+      attribution_status: "UNATTRIBUTED",
+      specs_provenance: {},
+    } as unknown as CollectionItem;
+
+    render(<NumismaticSpecsCard item={proofSetItem} onSaveSpecs={vi.fn()} />);
+    expect(screen.queryByRole("button", { name: /Die Markers/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /PMD Triage/i })).not.toBeInTheDocument();
+
+    render(
+      <PmdTriageWizard
+        itemTitle="2024 Kennedy Half Dollar"
+        knownVarietyTitle={null}
+        onApplyOutcome={vi.fn()}
+      />
+    );
+    expect(screen.getByText("Triaging: 2024 Kennedy Half Dollar")).toBeInTheDocument();
+    expect(screen.getByText(/No cataloged die varieties for this date/)).toBeInTheDocument();
   });
 });

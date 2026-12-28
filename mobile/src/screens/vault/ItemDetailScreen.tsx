@@ -39,6 +39,7 @@ import { VerificationLabCard } from '../../components/VerificationLabCard';
 import { EstimatedGradeCard } from '../../components/EstimatedGradeCard';
 import { ItemFormModal } from './ItemFormModal';
 import { buildSpecCards, formatVaultWeight } from '../../utils/itemSpecs';
+import { findSpecificDieMarkerOverlay, isEligibleForCoinTriage } from '../../utils/attribution';
 import {
   Trash2,
   Sparkles,
@@ -904,61 +905,88 @@ export const ItemDetailScreen: React.FC<{ route: any; navigation: any }> = ({
         </TouchableOpacity>
 
         {/* Die Marker Overlay & PMD Triage Controls */}
-        <View style={{ flexDirection: 'row', gap: 8, marginBottom: 12 }}>
-          <TouchableOpacity
-            style={styles.certButton}
-            onPress={() => setShowOverlay((v) => !v)}
-            accessibilityRole="button"
-            testID="toggle-die-markers-btn"
-          >
-            <Text style={styles.certButtonText}>{showOverlay ? 'Hide Die Markers' : 'Die Markers'}</Text>
-          </TouchableOpacity>
-          {canEdit ? (
-            <TouchableOpacity
-              style={styles.certButton}
-              onPress={() => setShowTriage((v) => !v)}
-              accessibilityRole="button"
-              testID="toggle-pmd-triage-btn"
-            >
-              <Text style={styles.certButtonText}>{showTriage ? 'Hide PMD Triage' : 'PMD Triage'}</Text>
-            </TouchableOpacity>
-          ) : null}
-        </View>
-        {showOverlay ? (
-          <View style={{ marginBottom: 12 }}>
-            <DieMarkerOverlay
-              series={item.series}
-              title={item.title}
-              year={item.year}
-              mintMark={item.mint_mark}
-              catalogCode={
-                item.fs_number ||
-                item.vam_number ||
-                item.overton_number ||
-                item.sheldon_number ||
-                item.coneca_number
-              }
-              obverseImageUrl={resolveMediaUrl(
-                item.photos?.find((p) => p.label === 'OBVERSE')?.image_url || item.primary_photo_url
-              )}
-              reverseImageUrl={resolveMediaUrl(
-                item.photos?.find((p) => p.label === 'REVERSE')?.image_url || null
-              )}
-            />
-          </View>
-        ) : null}
-        {showTriage && canEdit ? (
-          <View style={{ marginBottom: 12 }}>
-            <PmdTriageWizard
-              seriesHint={item.series || item.title || ''}
-              onApplyOutcome={(patch) => {
-                updateMutation.mutate(patch as Partial<CollectionItem>);
-                setShowTriage(false);
-              }}
-              onClose={() => setShowTriage(false)}
-            />
-          </View>
-        ) : null}
+        {(() => {
+          const itemCatalogCode =
+            item.fs_number ||
+            item.vam_number ||
+            item.overton_number ||
+            item.sheldon_number ||
+            item.coneca_number;
+          const specificOverlay = findSpecificDieMarkerOverlay({
+            series: item.series,
+            title: item.title,
+            year: item.year,
+            mintMark: item.mint_mark,
+            catalogCode: itemCatalogCode,
+          });
+          const showDieMarkersBtn = specificOverlay !== null;
+          const showPmdTriageBtn = canEdit && isEligibleForCoinTriage(item);
+
+          return (
+            <>
+              {showDieMarkersBtn || showPmdTriageBtn ? (
+                <View style={{ flexDirection: 'row', gap: 8, marginBottom: 12 }}>
+                  {showDieMarkersBtn ? (
+                    <TouchableOpacity
+                      style={styles.triageRowButton}
+                      onPress={() => setShowOverlay((v) => !v)}
+                      accessibilityRole="button"
+                      testID="toggle-die-markers-btn"
+                    >
+                      <Text style={styles.triageRowButtonText}>
+                        {showOverlay ? 'Hide Die Markers' : 'Die Markers'}
+                      </Text>
+                    </TouchableOpacity>
+                  ) : null}
+                  {showPmdTriageBtn ? (
+                    <TouchableOpacity
+                      style={styles.triageRowButton}
+                      onPress={() => setShowTriage((v) => !v)}
+                      accessibilityRole="button"
+                      testID="toggle-pmd-triage-btn"
+                    >
+                      <Text style={styles.triageRowButtonText}>
+                        {showTriage ? 'Hide PMD Triage' : 'PMD Triage'}
+                      </Text>
+                    </TouchableOpacity>
+                  ) : null}
+                </View>
+              ) : null}
+              {showOverlay && specificOverlay ? (
+                <View style={{ marginBottom: 12 }}>
+                  <DieMarkerOverlay
+                    overlay={specificOverlay}
+                    series={item.series}
+                    title={item.title}
+                    year={item.year}
+                    mintMark={item.mint_mark}
+                    catalogCode={itemCatalogCode}
+                    obverseImageUrl={resolveMediaUrl(
+                      item.photos?.find((p) => p.label === 'OBVERSE')?.image_url || item.primary_photo_url
+                    )}
+                    reverseImageUrl={resolveMediaUrl(
+                      item.photos?.find((p) => p.label === 'REVERSE')?.image_url || null
+                    )}
+                  />
+                </View>
+              ) : null}
+              {showTriage && showPmdTriageBtn ? (
+                <View style={{ marginBottom: 12 }}>
+                  <PmdTriageWizard
+                    seriesHint={item.series || item.title || ''}
+                    itemTitle={item.title || ''}
+                    knownVarietyTitle={specificOverlay?.title || null}
+                    onApplyOutcome={(patch) => {
+                      updateMutation.mutate(patch as Partial<CollectionItem>);
+                      setShowTriage(false);
+                    }}
+                    onClose={() => setShowTriage(false)}
+                  />
+                </View>
+              ) : null}
+            </>
+          );
+        })()}
 
         <View style={{ marginBottom: 12 }}>
           <EstimatedGradeCard
@@ -1359,6 +1387,19 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   certButtonText: { color: '#38BDF8', fontSize: 14, fontWeight: '700', flex: 1 },
+  triageRowButton: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    minHeight: 44,
+    paddingHorizontal: 12,
+    borderRadius: 10,
+    backgroundColor: '#38BDF815',
+    borderWidth: 1,
+    borderColor: '#38BDF840',
+  },
+  triageRowButtonText: { color: '#38BDF8', fontSize: 13, fontWeight: '700', textAlign: 'center' },
   sectionHeader: {
     color: '#94A3B8',
     fontSize: 12,

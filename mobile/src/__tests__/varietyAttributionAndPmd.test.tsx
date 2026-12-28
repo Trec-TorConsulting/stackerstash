@@ -5,6 +5,8 @@ import { PmdTriageWizard } from '../components/PmdTriageWizard';
 import { FilterModal } from '../screens/vault/FilterModal';
 import {
   findDieMarkerOverlay,
+  findSpecificDieMarkerOverlay,
+  isEligibleForCoinTriage,
   normalizeAttributionCode,
   routeCatalogCodeToField,
 } from '../utils/attribution';
@@ -85,5 +87,65 @@ describe('mobile DieMarkerOverlay & PmdTriageWizard & FilterModal', () => {
     await fireEvent.changeText(getByLabelText('Filter by FS number'), 'FS-101');
     await fireEvent.press(getByText('Apply Filters'));
     expect(onApply).toHaveBeenCalledWith(expect.objectContaining({ fsNumber: 'FS-101' }));
+  });
+
+  it('hides specific die markers and triage eligibility for 2024 Proof Set and non-coins', async () => {
+    expect(
+      findSpecificDieMarkerOverlay({
+        title: '2024 US Mint 50c Clad Proof Set',
+        series: 'Kennedy Half Dollar',
+        year: '2024',
+      })
+    ).toBeNull();
+    expect(
+      findSpecificDieMarkerOverlay({
+        title: '2024 Lincoln Shield Cent',
+        series: 'Lincoln Cent',
+        year: '2024',
+      })
+    ).toBeNull();
+    expect(
+      findSpecificDieMarkerOverlay({
+        title: '1955 Lincoln Cent',
+        series: 'Lincoln Cent',
+        year: '1955',
+      })?.id
+    ).toBe('lincoln_1955_ddo');
+
+    expect(
+      isEligibleForCoinTriage({
+        category: 'COIN',
+        title: '2024 US Mint 50c Clad Proof Set',
+        series: 'Kennedy Half Dollar',
+      })
+    ).toBe(false);
+    expect(
+      isEligibleForCoinTriage({
+        category: 'COIN',
+        title: '2024 US Mint 50c Clad Proof Set',
+        series: 'Kennedy Half Dollar',
+        error_type: 'Off-Center',
+      })
+    ).toBe(true);
+    expect(isEligibleForCoinTriage({ category: 'PAPER', title: '$1 Silver Cert' })).toBe(false);
+    expect(isEligibleForCoinTriage({ category: 'BAR', title: '10 oz Silver Bar' })).toBe(false);
+    expect(isEligibleForCoinTriage({ category: 'CARD', title: 'Charizard' })).toBe(false);
+    expect(isEligibleForCoinTriage({ category: 'COIN', title: '2024 Kennedy Half Dollar' })).toBe(true);
+
+    const { getByText } = await render(
+      <PmdTriageWizard itemTitle="2024 Kennedy Half Dollar" onApplyOutcome={jest.fn()} />
+    );
+    expect(getByText('Triaging: 2024 Kennedy Half Dollar')).toBeTruthy();
+    expect(getByText(/No cataloged die varieties for this date/)).toBeTruthy();
+
+    const { getByText: getKnownText } = await render(
+      <PmdTriageWizard
+        itemTitle="1955 Lincoln Cent"
+        knownVarietyTitle="1955 Doubled Die Obverse"
+        onApplyOutcome={jest.fn()}
+      />
+    );
+    expect(getKnownText('Triaging: 1955 Lincoln Cent')).toBeTruthy();
+    expect(getKnownText('Known variety: 1955 Doubled Die Obverse')).toBeTruthy();
   });
 });
