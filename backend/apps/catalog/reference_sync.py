@@ -336,7 +336,88 @@ def seed_static_reference_catalog(*, dry_run: bool = False) -> dict[str, Any]:
         seed_core_collection_packs()
     except Exception as exc:
         logger.warning("Collection pack seed after static seed skipped: %s", exc)
-    return {**int_counts, "domains": domain_counts}
+    try:
+        cmc_updated = _sync_coin_master_catalog_to_specs()
+        counts["numismatics_survival_synced"] = cmc_updated
+    except Exception as exc:
+        logger.warning("Coin master catalog survival sync skipped: %s", exc)
+    return {**int_counts, "numismatics_survival_synced": counts.get("numismatics_survival_synced", 0), "domains": domain_counts}
+
+
+def _sync_coin_master_catalog_to_specs() -> int:
+    """Sync compiled coin_master_catalog.json mintages + survival estimates onto StaticNumismaticSpec."""
+    cmc_path = _reference_fixtures_dir() / "compiled" / "chunks" / "coin_master_catalog.json"
+    if not cmc_path.exists():
+        return 0
+    rows = json.loads(cmc_path.read_text(encoding="utf-8"))
+    if not isinstance(rows, list):
+        return 0
+
+    def _norm(s: str) -> str:
+        return "".join(ch for ch in (s or "").lower() if ch.isalnum())
+
+    by_rk: dict[str, dict[str, Any]] = {}
+    by_sym: dict[tuple[str, int, str], dict[str, Any]] = {}
+    for r in rows:
+        rk = str(r.get("ref_key") or "").strip()
+        if rk:
+            by_rk[rk] = r
+        yr = r.get("year")
+        ser = _norm(str(r.get("series_name") or ""))
+        mm = str(r.get("mint_mark") or "").strip().upper()
+        if mm in ("PLAIN", "NONE"):
+            mm = ""
+        if ser and yr:
+            try:
+                by_sym[(ser, int(yr), mm)] = r
+                if mm == "P":
+                    by_sym.setdefault((ser, int(yr), ""), r)
+            except (TypeError, ValueError):
+                continue
+
+    updated = 0
+    to_update: list[StaticNumismaticSpec] = []
+    for spec in StaticNumismaticSpec.objects.filter(country__iexact="United States").iterator(chunk_size=500):
+        row = by_rk.get(spec.ref_key)
+        if row is None and spec.year_start:
+            ser_n = _norm(spec.series or "")
+            mints = spec.valid_mint_marks or [""]
+            mm = str(mints[0] or "").strip().upper()
+            row = by_sym.get((ser_n, int(spec.year_start), mm)) or by_sym.get((ser_n, int(spec.year_start), ""))
+        if not row:
+            continue
+        changed = False
+        om = row.get("original_mintage")
+        if om and int(om) > 0 and not spec.mintage:
+            spec.mintage = int(om)
+            changed = True
+        st = row.get("survival_estimate_total")
+        if st and int(st) > 0 and not spec.survival_estimate_total:
+            spec.survival_estimate_total = int(st)
+            changed = True
+        sm = row.get("survival_estimate_ms")
+        if sm and int(sm) > 0 and not spec.survival_estimate_ms65:
+            spec.survival_estimate_ms65 = int(sm)
+            changed = True
+        tier = str(row.get("key_date_tier") or "").upper()
+        if tier in ("KEY", "KEY_DATE") and not spec.is_key_date:
+            spec.is_key_date = True
+            changed = True
+        if changed:
+            to_update.append(spec)
+            updated += 1
+            if len(to_update) >= 500:
+                StaticNumismaticSpec.objects.bulk_update(
+                    to_update,
+                    ["mintage", "survival_estimate_total", "survival_estimate_ms65", "is_key_date"],
+                )
+                to_update.clear()
+    if to_update:
+        StaticNumismaticSpec.objects.bulk_update(
+            to_update,
+            ["mintage", "survival_estimate_total", "survival_estimate_ms65", "is_key_date"],
+        )
+    return updated
 
 def get_reference_coverage_status() -> dict[str, Any]:
     """Report per-domain row counts, completeness tier, and last sync provenance."""

@@ -3,11 +3,11 @@
   "schema_version": "2.0.0",
   "policy": "facts-only-no-static-usd-prices",
   "source_table_count": 16,
-  "total_rows": 725,
+  "total_rows": 2292,
   "license_summary": {
-    "CC-BY-SA-4.0": 21,
-    "Clean-Room-Facts": 550,
-    "Public-Domain": 154
+    "CC-BY-SA-4.0": 142,
+    "Clean-Room-Facts": 1018,
+    "Public-Domain": 1132
   },
   "chunks": {
     "metallurgy_specs": {
@@ -18,15 +18,15 @@
     },
     "coin_master_catalog": {
       "file": "chunks/coin_master_catalog.json",
-      "sha256": "bd9fbb468159ab48a3997f2ee2047d85245e05774df83aa10c216e83cc5ea1fd",
-      "bytes": 37377,
-      "row_count": 67
+      "sha256": "3bccddbc4d20a8502d4810486cfb901adf13e583204cda81ba396b9e1db1003d",
+      "bytes": 527830,
+      "row_count": 1040
     },
     "varieties_and_errors": {
       "file": "chunks/varieties_and_errors.json",
-      "sha256": "add691e211bf1217838e9a526d4efad0d0314ff6a3c50d0fea635e807714c301",
-      "bytes": 151493,
-      "row_count": 168
+      "sha256": "7b4e5a3fa926208a62c051313dc01a79d4399ac52e3f756881eb2c4fdd4e7239",
+      "bytes": 354490,
+      "row_count": 418
     },
     "slab_and_barcode_rules": {
       "file": "chunks/slab_and_barcode_rules.json",
@@ -60,27 +60,27 @@
     },
     "world_ancient": {
       "file": "chunks/world_ancient.json",
-      "sha256": "ea95ff72d22379caee5524d08d4c102b250b2a2a9e3c17cb0d59d96697c89550",
-      "bytes": 22343,
-      "row_count": 28
+      "sha256": "7512d8ea78d5efdb2b0695ed6073306eb6c575be799ce7abd59e31d727c1863f",
+      "bytes": 100994,
+      "row_count": 149
     },
     "banknotes": {
       "file": "chunks/banknotes.json",
-      "sha256": "382c6332024fab0d1ebe9b9cc86cbe3b0baaf0c347b95e9b2db06611a1e92442",
-      "bytes": 25056,
-      "row_count": 28
+      "sha256": "c6e7a4dac85483ef32bb41c93024211ebdafe385a9aa86f5e9b65cc3cdbc8fba",
+      "bytes": 75813,
+      "row_count": 92
     },
     "cards_ocr": {
       "file": "chunks/cards_ocr.json",
-      "sha256": "c437645726b797bc35a9c009873375f8040aad9fc6216890cbaa765e614d06d2",
-      "bytes": 23472,
-      "row_count": 28
+      "sha256": "774d8666b18a054c15bfd82e0862e145df39f8e3c0ac54802d599dcff2a78ffc",
+      "bytes": 25788,
+      "row_count": 31
     },
     "bullion_refiners": {
       "file": "chunks/bullion_refiners.json",
-      "sha256": "733d05bd017016cee26f271d64f396a3b63b331053cd92c4c8f01d0d23ed0eb1",
-      "bytes": 67616,
-      "row_count": 86
+      "sha256": "7f42407ec6b2304cb53449475d2ab9726cb2ec39fb7a8a902e1786d20f8ebc83",
+      "bytes": 167197,
+      "row_count": 242
     },
     "storage_fit": {
       "file": "chunks/storage_fit.json",
@@ -114,15 +114,15 @@
     },
     "key_dates": {
       "file": "chunks/key_dates.json",
-      "sha256": "bd9fbb468159ab48a3997f2ee2047d85245e05774df83aa10c216e83cc5ea1fd",
-      "bytes": 37377,
-      "row_count": 67
+      "sha256": "3bccddbc4d20a8502d4810486cfb901adf13e583204cda81ba396b9e1db1003d",
+      "bytes": 527830,
+      "row_count": 1040
     },
     "varieties_errors": {
       "file": "chunks/varieties_errors.json",
-      "sha256": "add691e211bf1217838e9a526d4efad0d0314ff6a3c50d0fea635e807714c301",
-      "bytes": 151493,
-      "row_count": 168
+      "sha256": "7b4e5a3fa926208a62c051313dc01a79d4399ac52e3f756881eb2c4fdd4e7239",
+      "bytes": 354490,
+      "row_count": 418
     }
   }
 }

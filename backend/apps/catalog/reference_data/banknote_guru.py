@@ -125,12 +125,26 @@ def lookup_star_note_run(
             serial_range_end__gte=serial_num,
         )
         if series:
-            qs = qs.filter(series__iexact=series.strip())
+            raw_s = series.strip().upper()
+            norm_s = raw_s.replace("-", "").replace(" ", "")
+            candidates = {raw_s, norm_s}
+            if len(norm_s) == 5 and norm_s[:4].isdigit() and norm_s[4].isalpha():
+                candidates.add(f"{norm_s[:4]}-{norm_s[4]}")
+            if norm_s[:4].isdigit():
+                candidates.add(norm_s[:4])
+            from django.db.models import Q
+
+            s_q = Q()
+            for cand in candidates:
+                s_q |= Q(series__iexact=cand)
+            qs = qs.filter(s_q)
         if denomination:
-            qs = qs.filter(denomination__icontains=denomination.strip().replace("$", ""))
+            denom_digits = denomination.strip().replace("$", "").split(".")[0]
+            if denom_digits:
+                qs = qs.filter(denomination__icontains=denom_digits)
         if frb_district:
             dist_norm = frb_district.strip().upper()
-            qs = qs.filter(frb_district__iexact=dist_norm) | qs.filter(frb_district__istartswith=dist_norm[:1])
+            qs = qs.filter(frb_district__iexact=dist_norm) | qs.filter(frb_district__istartswith=dist_norm[:1]) | qs.filter(frb_district="")
         row = qs.order_by("print_run_size").first()
         if row is None:
             return None

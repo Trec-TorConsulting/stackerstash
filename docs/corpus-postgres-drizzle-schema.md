@@ -289,3 +289,13 @@ Django routes map 1:1 to Cloudflare R2 / Vercel Blob CDN storage for `api-ts/` p
 | `GET /api/corpus/deltas/{from}..{to}.json` | `public, max-age=31536000, immutable` | Incremental `{ upserts, deletes, sha256 }` delta patch |
 
 Deterministic confidence gate (`backend/apps/vision/confidence_gate.py` & `mobile/src/services/offlineCorpus.ts`) requires `local_confidence >= 0.88` AND complete category identity fields before returning `LOCAL_PASS`; otherwise emits `ESCALATED_VISION` or `DEFERRED_OFFLINE` with `escalation_reasons[]`. `OCR_TEXT` outputs require `ai_confidence >= 0.70`.
+
+## 11. Knowledge Corpus Uplifts #1–#6 (`0.20.38`)
+
+- Compiled relational bundle (`scripts/compile_static_corpus.py`): **16 tables, 2,292 rows** (`stackerstash_corpus.sqlite.gz` ~210 KB).
+- `coin_master_catalog.csv`: `1,040` U.S. Mint rows synced onto `StaticNumismaticSpec` (`mintage`, `survival_estimate_total`, `survival_estimate_ms65`, `is_key_date`) via `_sync_coin_master_catalog_to_specs()`.
+- `tcg_packs/`: `6` facts-only opt-in packs (`pokemon`, `mtg`, `yugioh`, `sports_nfl`, `sports_mlb`, `sports_nba`).
+- `world_ancient_taxonomy.csv`: `149` rows; `us_star_runs.json`: `651` `StaticBanknoteSpec(STAR_RUN)` rows; `banknote_rules.csv`: `92` rows.
+- `bullion_refiners.csv`: `242` rows (synced to `backend/apps/catalog/reference_data/bullion_refiners.csv`, matched dynamically in `lookup_refiner_stamp()`).
+- `varieties_and_errors.csv`: `418` rows; `die_marker_overlays.json`: `37` overlays (mirrored in `frontend/src/data/` and `mobile/src/data/`).
+- Batch cert-population command: `backend/apps/catalog/management/commands/sync_cert_populations.py`.
