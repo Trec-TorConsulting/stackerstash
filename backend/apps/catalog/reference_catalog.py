@@ -886,47 +886,193 @@ def _candidate_contradicts_ocr(
     return False
 
 
+_SNAPSHOT_CACHE: dict[str, Any] = {
+    "version": None,
+    "numismatics": None,
+    "banknotes_by_cat": None,
+    "cards_by_set_num": None,
+    "cards_by_set": None,
+}
+
+
+def clear_static_reference_snapshot_cache() -> None:
+    """Clear in-memory DB reference snapshots (used by tests and after reseeding)."""
+    _SNAPSHOT_CACHE["version"] = None
+    _SNAPSHOT_CACHE["numismatics"] = None
+    _SNAPSHOT_CACHE["banknotes_by_cat"] = None
+    _SNAPSHOT_CACHE["cards_by_set_num"] = None
+    _SNAPSHOT_CACHE["cards_by_set"] = None
+
+
+def _current_ref_version() -> int:
+    try:
+        return int(cache.get("ref:match:version") or 1)
+    except Exception:
+        return 1
+
+
+def _ensure_snapshot_version() -> int:
+    ver = _current_ref_version()
+    if _SNAPSHOT_CACHE["version"] != ver:
+        clear_static_reference_snapshot_cache()
+        _SNAPSHOT_CACHE["version"] = ver
+    return ver
+
+
+def _get_numismatic_snapshot() -> list[dict[str, Any]]:
+    _ensure_snapshot_version()
+    if _SNAPSHOT_CACHE["numismatics"] is not None:
+        return _SNAPSHOT_CACHE["numismatics"]
+    from apps.catalog.reference_models import StaticNumismaticSpec
+
+    snap: list[dict[str, Any]] = []
+    for row in StaticNumismaticSpec.objects.values(
+        "ref_key",
+        "item_kind",
+        "title",
+        "country",
+        "series",
+        "denomination",
+        "year_start",
+        "year_end",
+        "mint_or_refiner",
+        "valid_mint_marks",
+        "metal_type",
+        "purity",
+        "weight_value",
+        "weight_unit",
+        "gross_weight_grams",
+        "diameter_mm",
+        "thickness_mm",
+        "edge_type",
+        "composition",
+        "mintage",
+        "is_key_date",
+        "key_date_tier",
+        "survival_estimate_total",
+        "survival_estimate_ms65",
+        "is_high_counterfeit_risk",
+        "catalog_numbers",
+        "keywords",
+        "secondary_keywords",
+        "extra_specs",
+    ):
+        usable_kw = tuple(str(kw) for kw in (row.get("keywords") or []) if _is_distinctive_keyword(str(kw)))
+        sec_kw = tuple(str(kw) for kw in (row.get("secondary_keywords") or []) if _is_distinctive_keyword(str(kw)))
+        marks = tuple(str(m or "").upper() for m in (row.get("valid_mint_marks") or []))
+        snap.append(
+            {
+                **row,
+                "_usable_kw": usable_kw,
+                "_sec_kw": sec_kw,
+                "_series_u": (row.get("series") or "").upper(),
+                "_title_u": (row.get("title") or "").upper(),
+                "_marks_u": marks,
+                "_rk_u": (row.get("ref_key") or "").upper().replace("_", "-"),
+            }
+        )
+    _SNAPSHOT_CACHE["numismatics"] = snap
+    return snap
+
+
+def _get_card_snapshot() -> tuple[dict[tuple[str, str], dict[str, Any]], dict[str, dict[str, Any]]]:
+    _ensure_snapshot_version()
+    if _SNAPSHOT_CACHE["cards_by_set_num"] is not None:
+        return _SNAPSHOT_CACHE["cards_by_set_num"], _SNAPSHOT_CACHE["cards_by_set"]
+    from apps.catalog.reference_models import StaticCardSpec
+
+    by_sn: dict[tuple[str, str], dict[str, Any]] = {}
+    by_s: dict[str, dict[str, Any]] = {}
+    for row in StaticCardSpec.objects.values(
+        "ref_key",
+        "card_game",
+        "set_name",
+        "set_code",
+        "card_number",
+        "card_name",
+        "release_year",
+        "rarity",
+        "card_finish",
+        "thickness_pt",
+        "external_ids",
+    ):
+        sc = (row.get("set_code") or "").strip().lower()
+        cn = (row.get("card_number") or "").strip().lower()
+        if sc and cn:
+            by_sn[(sc, cn)] = row
+        if sc:
+            if cn == "set_index" or sc not in by_s:
+                by_s[sc] = row
+    _SNAPSHOT_CACHE["cards_by_set_num"] = by_sn
+    _SNAPSHOT_CACHE["cards_by_set"] = by_s
+    return by_sn, by_s
+
+
+def _get_banknote_snapshot() -> dict[str, dict[str, Any]]:
+    _ensure_snapshot_version()
+    if _SNAPSHOT_CACHE["banknotes_by_cat"] is not None:
+        return _SNAPSHOT_CACHE["banknotes_by_cat"]
+    from apps.catalog.reference_models import StaticBanknoteSpec
+
+    by_cat: dict[str, dict[str, Any]] = {}
+    for row in StaticBanknoteSpec.objects.values(
+        "ref_key",
+        "record_kind",
+        "country",
+        "title",
+        "series",
+        "denomination",
+        "friedberg_number",
+        "pick_number",
+        "seal_color",
+        "size_class",
+        "signatures",
+        "print_run_size",
+        "is_scarce_run",
+        "extra_specs",
+    ):
+        for field in ("friedberg_number", "pick_number"):
+            val = (row.get(field) or "").strip()
+            if val:
+                compact = "".join(ch for ch in val.upper() if ch.isalnum())
+                if compact:
+                    by_cat.setdefault(compact, row)
+                by_cat.setdefault(val.lower(), row)
+    _SNAPSHOT_CACHE["banknotes_by_cat"] = by_cat
+    return by_cat
+
+
 def _match_from_database(
     upper: str,
     hints: dict[str, Any],
 ) -> dict[str, Any] | None:
     """Attempt match against StaticCardSpec, StaticBanknoteSpec, and StaticNumismaticSpec DB models."""
     try:
-        from django.db.models import Q
-
-        from apps.catalog.models import (
-            StaticBanknoteSpec,
-            StaticCardSpec,
-            StaticNumismaticSpec,
-        )
-        # A. Trading cards: check set_code+number, set-index stubs, or keywords
+        from apps.catalog.models import StaticNumismaticSpec
+        # A. Trading cards: check set_code+number, set-index stubs, or keywords via cached snapshot
         set_code = str(hints.get("set_code") or "").strip()
         card_num = str(hints.get("card_number") or "").strip()
         card = None
+        by_sn, by_s = _get_card_snapshot()
         if set_code and card_num:
-            card = StaticCardSpec.objects.filter(
-                set_code__iexact=set_code, card_number__iexact=card_num
-            ).first()
+            card = by_sn.get((set_code.lower(), card_num.lower()))
         if card is None and set_code and not card_num:
-            card = (
-                StaticCardSpec.objects.filter(set_code__iexact=set_code, card_number="SET_INDEX").first()
-                or StaticCardSpec.objects.filter(set_code__iexact=set_code).first()
-            )
+            card = by_sn.get((set_code.lower(), "set_index")) or by_s.get(set_code.lower())
         if card is not None:
-            cand_title = f"{card.release_year or ''} {card.card_game} {card.set_name} #{card.card_number} {card.card_name}".strip()
+            cand_title = f"{card.get('release_year') or ''} {card['card_game']} {card['set_name']} #{card['card_number']} {card['card_name']}".strip()
             return {
                 "matched": True,
-                "key": card.ref_key,
+                "key": card["ref_key"],
                 "confidence": 0.95,
                 "source": "STATIC_CATALOG",
                 "candidate": {
                     "category": "SLAB" if str(hints.get("grading_service") or "NONE").upper() != "NONE" else "CARD",
                     "title": cand_title,
                     "country": "",
-                    "year": str(card.release_year or ""),
+                    "year": str(card.get("release_year") or ""),
                     "mint_or_refiner": "",
                     "denomination": "",
-                    "series": f"{card.card_game} {card.set_name}".strip(),
+                    "series": f"{card['card_game']} {card['set_name']}".strip(),
                     "metal_type": "NONE",
                     "weight_value": "0.0000",
                     "weight_unit": "OZ_T",
@@ -938,21 +1084,21 @@ def _match_from_database(
                     "ai_confidence": 0.95,
                     "notes": "Matched from static trading card catalog.",
                     "catalog_matcher_version": CATALOG_MATCHER_VERSION,
-                    "card_game": card.card_game,
-                    "set_name": card.set_name,
-                    "set_code": card.set_code,
-                    "card_number": card.card_number,
-                    "rarity": card.rarity,
+                    "card_game": card["card_game"],
+                    "set_name": card["set_name"],
+                    "set_code": card["set_code"],
+                    "card_number": card["card_number"],
+                    "rarity": card["rarity"],
                 },
                 "specs": {
-                    "point_thickness": card.thickness_pt,
-                    "rarity": card.rarity,
-                    "finish": card.card_finish,
-                    "external_ids": card.external_ids or {},
-                    "is_set_index": card.card_number == "SET_INDEX",
+                    "point_thickness": card["thickness_pt"],
+                    "rarity": card["rarity"],
+                    "finish": card["card_finish"],
+                    "external_ids": card.get("external_ids") or {},
+                    "is_set_index": card["card_number"] == "SET_INDEX",
                 },
             }
-        # B. Banknotes: check catalog_number or keywords
+        # B. Banknotes: check catalog_number via cached snapshot
         cat_num = str(hints.get("catalog_number") or "").strip()
         if not cat_num:
             # Accept FR-1600 / Fr. 1600 style tokens embedded in OCR text
@@ -962,38 +1108,28 @@ def _match_from_database(
             if fr_m:
                 cat_num = f"Fr. {fr_m.group(1)}"
         if cat_num:
+            by_cat = _get_banknote_snapshot()
             cat_compact = "".join(ch for ch in cat_num.upper() if ch.isalnum())
-            bn = StaticBanknoteSpec.objects.filter(
-                Q(friedberg_number__iexact=cat_num) | Q(pick_number__iexact=cat_num)
-            ).first()
+            bn = by_cat.get(cat_num.lower()) or by_cat.get(cat_compact)
             if bn is None and cat_compact:
-                for candidate_bn in StaticBanknoteSpec.objects.exclude(friedberg_number="").iterator(
-                    chunk_size=200
-                ):
-                    fr_compact = "".join(ch for ch in (candidate_bn.friedberg_number or "").upper() if ch.isalnum())
-                    pk_compact = "".join(ch for ch in (candidate_bn.pick_number or "").upper() if ch.isalnum())
-                    if cat_compact in {fr_compact, pk_compact} or cat_compact.endswith(fr_compact.replace("FR", "")):
-                        # FR1600 matches Fr. 1600
-                        digits = "".join(ch for ch in cat_compact if ch.isdigit())
-                        fr_digits = "".join(ch for ch in fr_compact if ch.isdigit())
-                        if digits and digits == fr_digits:
-                            bn = candidate_bn
-                            break
+                digits = "".join(ch for ch in cat_compact if ch.isdigit())
+                if digits:
+                    bn = by_cat.get(f"FR{digits}")
             if bn:
-                cand_title = f"{bn.series} {bn.title} {bn.denomination}".strip()
+                cand_title = f"{bn['series']} {bn['title']} {bn['denomination']}".strip()
                 return {
                     "matched": True,
-                    "key": bn.ref_key,
+                    "key": bn["ref_key"],
                     "confidence": 0.93,
                     "source": "STATIC_CATALOG",
                     "candidate": {
                         "category": "SLAB" if str(hints.get("grading_service") or "NONE").upper() != "NONE" else "PAPER",
                         "title": cand_title,
-                        "country": bn.country,
-                        "year": bn.series,
+                        "country": bn["country"],
+                        "year": bn["series"],
                         "mint_or_refiner": "Bureau of Engraving and Printing",
-                        "denomination": bn.denomination,
-                        "series": bn.title,
+                        "denomination": bn["denomination"],
+                        "series": bn["title"],
                         "metal_type": "NONE",
                         "weight_value": "0.0000",
                         "weight_unit": "OZ_T",
@@ -1007,26 +1143,25 @@ def _match_from_database(
                         "catalog_matcher_version": CATALOG_MATCHER_VERSION,
                     },
                     "specs": {
-                        "catalog_number": bn.friedberg_number or bn.pick_number,
-                        "friedberg_number": bn.friedberg_number,
-                        "pick_number": bn.pick_number,
-                        "seal_color": bn.seal_color,
-                        "size_class": bn.size_class,
-                        "signatures": bn.signatures,
-                        "is_star_note_run": bn.is_scarce_run,
-                        "star_note_run_size": bn.print_run_size,
-                        "print_run_size": bn.print_run_size,
-                        "is_scarce_run": bn.is_scarce_run,
+                        "catalog_number": bn["friedberg_number"] or bn["pick_number"],
+                        "friedberg_number": bn["friedberg_number"],
+                        "pick_number": bn["pick_number"],
+                        "seal_color": bn["seal_color"],
+                        "size_class": bn["size_class"],
+                        "signatures": bn["signatures"],
+                        "is_star_note_run": bn["is_scarce_run"],
+                        "star_note_run_size": bn["print_run_size"],
+                        "print_run_size": bn["print_run_size"],
+                        "is_scarce_run": bn["is_scarce_run"],
                     },
                 }
 
-        # C. Numismatics: keyword score from DB (no [:200] truncation)
-        best_num: StaticNumismaticSpec | None = None
+        # C. Numismatics: keyword score from version-keyed in-memory snapshot (0 DB queries on warm hit)
+        best_num: dict[str, Any] | None = None
         best_score = 0
 
         query_year, query_mint, _ = _extract_ocr_year_and_mint(upper, hints)
 
-        # Unambiguous distinctive series tokens in the query — candidates missing them are penalized.
         _SERIES_ANCHORS = (
             "MORGAN",
             "PEACE DOLLAR",
@@ -1055,19 +1190,14 @@ def _match_from_database(
             "THREE LEGGED",
         )
         query_anchors = [a for a in _SERIES_ANCHORS if a in upper]
+        upper_dashed = upper.replace(" ", "-")
 
-        for num in StaticNumismaticSpec.objects.all().iterator(chunk_size=200):
-            # Ignore short, bare-year, or generic standalone keywords (too noisy at guru scale).
-            usable_kw = [kw for kw in (num.keywords or []) if _is_distinctive_keyword(str(kw))]
-            p_hits = sum(1 for kw in usable_kw if _keyword_in_text(str(kw), upper))
-            s_hits = sum(
-                1
-                for kw in (num.secondary_keywords or [])
-                if _is_distinctive_keyword(str(kw)) and _keyword_in_text(str(kw), upper)
-            )
-            # Series / title anchors count as primary evidence only when non-contradictory
-            series_u = (num.series or "").upper()
-            title_u = (num.title or "").upper()
+        for num in _get_numismatic_snapshot():
+            usable_kw = num["_usable_kw"]
+            p_hits = sum(1 for kw in usable_kw if _keyword_in_text(kw, upper))
+            s_hits = sum(1 for kw in num["_sec_kw"] if _keyword_in_text(kw, upper))
+            series_u = num["_series_u"]
+            title_u = num["_title_u"]
             anchor_hits = 0
             for anchor in query_anchors:
                 if anchor in series_u or anchor in title_u:
@@ -1079,47 +1209,41 @@ def _match_from_database(
                 if _candidate_contradicts_ocr(
                     upper,
                     hints,
-                    title=num.title or "",
-                    series=num.series or "",
-                    country=num.country or "",
-                    denomination=num.denomination or "",
-                    metal_type=num.metal_type or "NONE",
-                    year_start=num.year_start,
-                    year_end=num.year_end,
-                    valid_mint_marks=list(num.valid_mint_marks or []),
-                    weight_value=num.weight_value,
-                    weight_unit=num.weight_unit or "OZ_T",
-                    extra_specs=num.extra_specs or {},
+                    title=num["title"] or "",
+                    series=num["series"] or "",
+                    country=num["country"] or "",
+                    denomination=num["denomination"] or "",
+                    metal_type=num["metal_type"] or "NONE",
+                    year_start=num["year_start"],
+                    year_end=num["year_end"],
+                    valid_mint_marks=list(num["valid_mint_marks"] or []),
+                    weight_value=num["weight_value"],
+                    weight_unit=num["weight_unit"] or "OZ_T",
+                    extra_specs=num["extra_specs"] or {},
                 ):
                     continue
                 sc = p_hits * 3 + s_hits
-                # Prefer exact year + mint-mark alignment for date/mint corpus rows
-                if query_year and num.year_start == query_year:
+                if query_year and num["year_start"] == query_year:
                     sc += 5
-                marks = [str(m or "").upper() for m in (num.valid_mint_marks or [])]
+                marks = num["_marks_u"]
                 if query_mint:
-                    if query_mint in marks or (query_mint == "P" and marks == [""]):
+                    if query_mint in marks or (query_mint == "P" and marks == ("",)):
                         sc += 8
-                    elif marks and query_mint not in marks and marks != [""]:
+                    elif marks and query_mint not in marks and marks != ("",):
                         sc -= 6
                 elif marks and any(m and f"-{m}" in upper for m in marks):
                     sc += 4
-                # Prefer longer/more specific primary keyword hits (e.g. 1893-S vs 1893)
                 for kw in usable_kw:
-                    ku = str(kw).upper()
-                    if _keyword_in_text(ku, upper):
-                        sc += min(len(ku) // 8, 6)
-                if num.ref_key and num.ref_key.upper().replace("_", "-") in upper.replace(" ", "-"):
+                    if _keyword_in_text(kw, upper):
+                        sc += min(len(kw) // 8, 6)
+                if num["_rk_u"] and num["_rk_u"] in upper_dashed:
                     sc += 3
-                # Penalize when query names a series the candidate is not
                 for anchor in query_anchors:
                     if anchor not in series_u and anchor not in title_u:
-                        # Allow VARIETY parents / shared design words
-                        if num.item_kind == "VARIETY" and anchor in ("DOUBLE DIE", "DOUBLED DIE", "VDB"):
+                        if num["item_kind"] == "VARIETY" and anchor in ("DOUBLE DIE", "DOUBLED DIE", "VDB"):
                             continue
                         sc -= 12
-                # Prefer VARIETY rows when OCR clearly asks for a variety/error
-                if num.item_kind == "VARIETY" and any(
+                if num["item_kind"] == "VARIETY" and any(
                     t in upper for t in ("DOUBLED DIE", "DOUBLE DIE", "VARIETY", "ERROR", "VAM", "THREE-LEGGED")
                 ):
                     sc += 15
@@ -1129,53 +1253,57 @@ def _match_from_database(
 
         if best_num:
             yr = str(hints.get("year") or "")
-            if not yr and best_num.year_start:
-                yr = str(best_num.year_start)
-            t = best_num.title or (
-                f"{yr} {best_num.series} {best_num.denomination}".strip()
+            if not yr and best_num["year_start"]:
+                yr = str(best_num["year_start"])
+            t = best_num["title"] or (
+                f"{yr} {best_num['series']} {best_num['denomination']}".strip()
                 if yr
-                else f"{best_num.series} {best_num.denomination}".strip()
+                else f"{best_num['series']} {best_num['denomination']}".strip()
             )
             grading_service_val = str(hints.get("grading_service") or "NONE").upper()
             if grading_service_val != "NONE":
                 cat = "SLAB"
-            elif best_num.item_kind == StaticNumismaticSpec.ItemKind.VINTAGE_BAR:
+            elif best_num["item_kind"] == StaticNumismaticSpec.ItemKind.VINTAGE_BAR:
                 cat = "BAR"
-            elif best_num.item_kind in ("COIN", "BAR", "ROUND"):
-                cat = best_num.item_kind
-            elif best_num.item_kind == StaticNumismaticSpec.ItemKind.VARIETY:
+            elif best_num["item_kind"] in ("COIN", "BAR", "ROUND"):
+                cat = best_num["item_kind"]
+            elif best_num["item_kind"] == StaticNumismaticSpec.ItemKind.VARIETY:
                 cat = "COIN"
             else:
                 cat = "COIN"
 
-            variety_candidates = _variety_candidates_for(best_num)
-            inline_varieties = (best_num.extra_specs or {}).get("varieties") or []
+            from types import SimpleNamespace
+
+            best_obj = SimpleNamespace(**best_num)
+            variety_candidates = _variety_candidates_for(best_obj)
+            extra = best_num.get("extra_specs") or {}
+            inline_varieties = extra.get("varieties") or []
             if inline_varieties and not variety_candidates:
                 variety_candidates = inline_varieties
 
             mint_mark = ""
-            if best_num.valid_mint_marks:
-                marks = [m for m in best_num.valid_mint_marks if m is not None]
-                if len(marks) == 1:
-                    mint_mark = str(marks[0] or "")
+            if best_num["valid_mint_marks"]:
+                marks_list = [m for m in best_num["valid_mint_marks"] if m is not None]
+                if len(marks_list) == 1:
+                    mint_mark = str(marks_list[0] or "")
 
             return {
                 "matched": True,
-                "key": best_num.ref_key,
+                "key": best_num["ref_key"],
                 "confidence": 0.90,
                 "source": "STATIC_CATALOG",
                 "candidate": {
                     "category": cat,
                     "title": t,
-                    "country": best_num.country,
+                    "country": best_num["country"],
                     "year": yr,
-                    "mint_or_refiner": best_num.mint_or_refiner,
-                    "denomination": best_num.denomination,
-                    "series": best_num.series,
-                    "metal_type": best_num.metal_type,
-                    "weight_value": str(best_num.weight_value or "0.0000"),
-                    "weight_unit": best_num.weight_unit,
-                    "purity": str(best_num.purity or "0.000000"),
+                    "mint_or_refiner": best_num["mint_or_refiner"],
+                    "denomination": best_num["denomination"],
+                    "series": best_num["series"],
+                    "metal_type": best_num["metal_type"],
+                    "weight_value": str(best_num["weight_value"] or "0.0000"),
+                    "weight_unit": best_num["weight_unit"],
+                    "purity": str(best_num["purity"] or "0.000000"),
                     "grading_service": grading_service_val,
                     "cert_number": str(hints.get("cert_number") or ""),
                     "grade": str(hints.get("grade") or ""),
@@ -1183,24 +1311,32 @@ def _match_from_database(
                     "ai_confidence": 0.90,
                     "notes": "Matched from static numismatic reference database.",
                     "catalog_matcher_version": CATALOG_MATCHER_VERSION,
-                    "mintage": best_num.mintage,
+                    "mintage": best_num["mintage"],
                     "mint_mark": mint_mark,
-                    "composition": best_num.composition,
-                    "diameter_mm": str(best_num.diameter_mm) if best_num.diameter_mm else None,
-                    "is_key_date": best_num.is_key_date,
+                    "composition": best_num["composition"],
+                    "diameter_mm": str(best_num["diameter_mm"]) if best_num["diameter_mm"] else None,
+                    "is_key_date": best_num["is_key_date"],
+                    "key_date_tier": best_num.get("key_date_tier") or ("KEY" if best_num["is_key_date"] else "COMMON"),
+                    "survival_estimate_total": best_num.get("survival_estimate_total"),
+                    "survival_estimate_ms65": best_num.get("survival_estimate_ms65"),
                     "variety_candidates": variety_candidates,
                 },
                 "specs": {
-                    "diameter_mm": str(best_num.diameter_mm) if best_num.diameter_mm else None,
-                    "thickness_mm": str(best_num.thickness_mm) if best_num.thickness_mm else None,
-                    "gross_weight_grams": str(best_num.gross_weight_grams) if best_num.gross_weight_grams else None,
-                    "composition": best_num.composition,
-                    "edge_type": best_num.edge_type,
-                    "mintage": best_num.mintage,
+                    "diameter_mm": str(best_num["diameter_mm"]) if best_num["diameter_mm"] else None,
+                    "thickness_mm": str(best_num["thickness_mm"]) if best_num["thickness_mm"] else None,
+                    "gross_weight_grams": str(best_num["gross_weight_grams"]) if best_num["gross_weight_grams"] else None,
+                    "composition": best_num["composition"],
+                    "edge_type": best_num["edge_type"],
+                    "mintage": best_num["mintage"],
                     "mint_mark": mint_mark,
-                    "is_key_date": best_num.is_key_date,
-                    "is_high_counterfeit_risk": best_num.is_high_counterfeit_risk,
-                    "catalog_numbers": best_num.catalog_numbers or {},
+                    "is_key_date": best_num["is_key_date"],
+                    "key_date_tier": best_num.get("key_date_tier") or ("KEY" if best_num["is_key_date"] else "COMMON"),
+                    "survival_estimate_total": best_num.get("survival_estimate_total"),
+                    "survival_estimate_ms65": best_num.get("survival_estimate_ms65"),
+                    "bar_dimensions_mm": extra.get("dimensions_mm") or "",
+                    "refiner_id": extra.get("refiner_id") or "",
+                    "is_high_counterfeit_risk": best_num["is_high_counterfeit_risk"],
+                    "catalog_numbers": best_num["catalog_numbers"] or {},
                     "varieties": variety_candidates,
                     "variety_candidates": variety_candidates,
                 },

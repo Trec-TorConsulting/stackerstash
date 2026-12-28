@@ -856,6 +856,36 @@ export function ScanAddPage({ activeWorkspace }: { activeWorkspace?: UserWorkspa
       );
       if (controller.signal.aborted || seq !== identifySeqRef.current) return;
       const sanitizedHint = barcodeHint.trim().slice(0, 64) || undefined;
+      if (sanitizedHint || form.title.trim()) {
+        try {
+          const { runOfflineScanPrecheck } = await import("../lib/offlineReferenceCascade");
+          const pre = await runOfflineScanPrecheck({
+            queryText: form.title.trim(),
+            barcodeHint: sanitizedHint,
+          });
+          if (pre.matched && pre.candidate && pre.offlineOnly) {
+            if (controller.signal.aborted || seq !== identifySeqRef.current || !mountedRef.current) return;
+            setLastGateDecision("DEFERRED_OFFLINE");
+            setLastProviderUsed("LOCAL_OFFLINE_CORPUS");
+            const pc = pre.candidate;
+            setForm((f) => ({
+              ...f,
+              category: typeof pc?.category === "string" && pc.category ? pc.category : f.category,
+              title: typeof pc?.title === "string" && pc.title ? pc.title : f.title,
+              year: typeof pc?.year === "string" && pc.year ? pc.year : f.year,
+              mint_mark: typeof pc?.mint_mark === "string" && pc.mint_mark ? pc.mint_mark : f.mint_mark,
+              series: typeof pc?.series === "string" && pc.series ? pc.series : f.series,
+              grading_service: typeof pc?.grading_service === "string" && pc.grading_service ? pc.grading_service : f.grading_service,
+              cert_number: typeof pc?.cert_number === "string" && pc.cert_number ? pc.cert_number : f.cert_number,
+              serial_number: typeof pc?.serial_number === "string" && pc.serial_number ? pc.serial_number : f.serial_number,
+            }));
+            setAiNotice("Identified offline from cached static corpus (0 network / AI tokens).");
+            return;
+          }
+        } catch {
+          // Fail open to server identify
+        }
+      }
       const askBeforeByok =
         !opts?.forceVisionAi &&
         typeof window !== "undefined" &&

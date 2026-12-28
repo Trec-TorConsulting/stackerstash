@@ -1078,9 +1078,83 @@ def enrich_item_from_new_corpus_fields(
                 if brand.lower() in t_low:
                     _set("set_name", f"{item.year} {brand}", "CORPUS")
                     break
+        # Fallback lookup against compiled tcg_packs/*.json for cards
+        if not item.card_game or not item.card_rarity or not item.set_code:
+            tcg_hit = _lookup_compiled_tcg_card(item.set_code or "", item.card_number or "", item.title or "")
+            if tcg_hit:
+                _set("card_game", tcg_hit["card_game"], "TCG_PACK")
+                _set("set_code", tcg_hit["set_code"], "TCG_PACK")
+                _set("card_number", tcg_hit["card_number"], "TCG_PACK")
+                _set("card_rarity", tcg_hit["rarity"], "TCG_PACK")
+                if not item.set_name:
+                    _set("set_name", tcg_hit["set_code"].upper(), "TCG_PACK")
 
     item.specs_provenance = provenance
     item.attributes = attrs
     if save and updated:
         item.save()
     return {"updated_fields": sorted(set(updated)), "provenance": provenance}
+
+
+_TCG_PACK_CACHE: dict[str, Any] | None = None
+
+
+def _lookup_compiled_tcg_card(set_code: str, card_number: str, title: str) -> dict[str, str] | None:
+    import json
+    from pathlib import Path
+
+    global _TCG_PACK_CACHE
+    if _TCG_PACK_CACHE is None:
+        by_key: dict[tuple[str, str], dict[str, str]] = {}
+        by_name: list[tuple[str, dict[str, str]]] = []
+        packs_dir = Path(__file__).resolve().parent / "fixtures" / "reference" / "compiled" / "tcg_packs"
+        manifest_path = packs_dir / "manifest.json"
+        if manifest_path.exists():
+            try:
+                manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+                game_map = {
+                    "pokemon": "POKEMON",
+                    "mtg": "MTG",
+                    "yugioh": "YUGIOH",
+                    "sports_nfl": "FOOTBALL",
+                    "sports_mlb": "BASEBALL",
+                    "sports_nba": "BASKETBALL",
+                    "sports_nhl": "HOCKEY",
+                    "sports_soccer": "SOCCER",
+                }
+                raw_packs = manifest.get("packs") or {}
+                pack_iter = list(raw_packs.values()) if isinstance(raw_packs, dict) else list(raw_packs)
+                for pack in pack_iter:
+                    pid = str(pack.get("id") or "")
+                    game = game_map.get(pid, pid.upper())
+                    ppath = packs_dir / str(pack.get("file") or f"{pid}.json")
+                    if not ppath.exists():
+                        continue
+                    pdata = json.loads(ppath.read_text(encoding="utf-8"))
+                    for t in pdata.get("tuples") or []:
+                        if isinstance(t, list) and len(t) >= 4:
+                            rec = {
+                                "card_game": game,
+                                "set_code": str(t[0]),
+                                "card_number": str(t[1]),
+                                "card_name": str(t[2]),
+                                "rarity": str(t[3]),
+                            }
+                            by_key[(str(t[0]).lower(), str(t[1]).lower())] = rec
+                            cname_l = str(t[2]).lower().strip()
+                            if len(cname_l) >= 5:
+                                by_name.append((cname_l, rec))
+            except Exception as exc:
+                logger.debug("Compiled TCG pack load skipped: %s", exc)
+        _TCG_PACK_CACHE = {"by_key": by_key, "by_name": by_name}
+
+    sc_l = (set_code or "").strip().lower()
+    cn_l = (card_number or "").strip().lower()
+    if sc_l and cn_l and (sc_l, cn_l) in _TCG_PACK_CACHE["by_key"]:
+        return _TCG_PACK_CACHE["by_key"][(sc_l, cn_l)]
+    t_l = (title or "").lower()
+    if t_l:
+        for cname_l, rec in _TCG_PACK_CACHE["by_name"]:
+            if cname_l in t_l:
+                return rec
+    return None

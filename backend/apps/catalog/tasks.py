@@ -123,6 +123,21 @@ def hourly_spot_melt_if_open_task() -> dict[str, Any]:
     return res
 
 
+@shared_task(name="apps.catalog.tasks.sync_cert_populations_task", **_CELERY_TASK_KW)
+def sync_cert_populations_task(limit: int = 25, dry_run: bool = False) -> dict[str, Any]:
+    """Daily rate-limited multi-service slab cert-population sync (PCGS/NGC/CACG/ANACS)."""
+    from django.core.cache import cache
+
+    from apps.catalog.management.commands.sync_cert_populations import sync_slab_cert_populations
+
+    if not cache.add("lock:catalog:sync_cert_populations", True, timeout=900):
+        return {"skipped": "locked"}
+    try:
+        return sync_slab_cert_populations(limit=limit, dry_run=dry_run)
+    finally:
+        cache.delete("lock:catalog:sync_cert_populations")
+
+
 @shared_task(name="apps.catalog.tasks.appraise_csv_batch_task", **_CELERY_TASK_KW)
 def appraise_csv_batch_task(item_ids: list[str], workspace_id: str) -> int:
     """Celery task: appraise items created during CSV import without spawning daemon threads."""

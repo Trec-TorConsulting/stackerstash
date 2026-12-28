@@ -539,12 +539,13 @@ def _build_sqlite(
 
 
 def _sync_world_ancient_pack(packs_dir: Path, world_rows: list[dict[str, Any]]) -> None:
-    """Keep corpus_world_and_ancient.json synchronized with repaired Part 8 keywords & diagnostics."""
+    """Keep corpus_world_and_ancient.json synchronized with ALL rows of world_ancient_taxonomy.csv."""
     pack_path = packs_dir / "numismatics" / "corpus_world_and_ancient.json"
     if not pack_path.exists():
         return
-    by_id = {str(r.get("corpus_id") or "").strip(): r for r in world_rows}
+    by_id = {str(r.get("corpus_id") or "").strip(): r for r in world_rows if str(r.get("corpus_id") or "").strip()}
     existing = json.loads(pack_path.read_text(encoding="utf-8"))
+    seen_src_ids: set[str] = set()
     updated = False
     for row in existing:
         src_id = str((row.get("extra_specs") or {}).get("source_id") or "").strip()
@@ -554,6 +555,8 @@ def _sync_world_ancient_pack(packs_dir: Path, world_rows: list[dict[str, Any]]) 
                 if cid.lower().replace("-", "_") in rk:
                     src_id = cid
                     break
+        if src_id:
+            seen_src_ids.add(src_id)
         match = by_id.get(src_id)
         if not match:
             continue
@@ -568,19 +571,59 @@ def _sync_world_ancient_pack(packs_dir: Path, world_rows: list[dict[str, Any]]) 
                 extra["diagnostics"] = diag
                 row["extra_specs"] = extra
                 updated = True
+    for cid, match in by_id.items():
+        if cid in seen_src_ids:
+            continue
+        rk = f"wa_{re.sub(r'[^a-z0-9]+', '_', cid.lower()).strip('_')}"
+        country = str(match.get("issuing_authority") or match.get("country_or_era") or match.get("country") or "World").strip()
+        series = str(match.get("denomination_or_type") or match.get("series_or_type") or match.get("series") or cid).strip()
+        denom = str(match.get("denomination_or_type") or match.get("denomination") or "").strip()
+        metal_raw = str(match.get("metal_alloy") or match.get("metal") or match.get("composition") or "").upper()
+        metal_type = "SILVER" if "SILVER" in metal_raw or "AG" in metal_raw else (
+            "GOLD" if "GOLD" in metal_raw or "AU" in metal_raw else (
+                "PLATINUM" if "PLATINUM" in metal_raw else (
+                    "COPPER" if "COPPER" in metal_raw or "BRONZE" in metal_raw else "NONE"
+                )
+            )
+        )
+        kws = [k.strip().upper() for k in re.split(r"[,;]+", str(match.get("ocr_keywords") or "")) if k.strip()]
+        if not kws:
+            kws = [series.upper()[:40]]
+        existing.append({
+            "ref_key": rk[:100],
+            "item_kind": "COIN",
+            "title": f"{country} {series}".strip()[:180],
+            "series": series[:120],
+            "country": country[:80],
+            "denomination": denom[:60],
+            "metal_type": metal_type,
+            "composition": str(match.get("metal_alloy") or match.get("composition") or match.get("metal") or "")[:120],
+            "keywords": kws[:16],
+            "extra_specs": {
+                "source_id": cid,
+                "diagnostics": str(match.get("diagnostics") or "").strip(),
+                "era": str(match.get("region_era") or match.get("era") or "").strip(),
+                "nomisma_concept": str(match.get("nomisma_concept") or "").strip(),
+            },
+        })
+        updated = True
     if updated:
         pack_path.write_text(json.dumps(existing, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 def _sync_banknote_pack(packs_dir: Path, bn_rows: list[dict[str, Any]]) -> None:
-    """Keep NOTE-GB-001 (1/2 Goldback = 0.0005 ozt) accurate inside corpus_banknote_rules.json."""
+    """Keep corpus_banknote_rules.json synchronized with ALL banknote_rules.csv rows and Goldback accuracy."""
     pack_path = packs_dir / "banknotes" / "corpus_banknote_rules.json"
     if not pack_path.exists():
         return
     existing = json.loads(pack_path.read_text(encoding="utf-8"))
+    seen_ids: set[str] = set()
     updated = False
     for row in existing:
         rk = str(row.get("ref_key") or "").lower()
+        src_id = str((row.get("extra_specs") or {}).get("source_id") or "").strip()
+        if src_id:
+            seen_ids.add(src_id)
         if "note_gb_001" in rk or (
             "1/2" in str(row.get("title") or "") and "goldback" in str(row.get("title") or "").lower()
         ):
@@ -589,6 +632,33 @@ def _sync_banknote_pack(packs_dir: Path, bn_rows: list[dict[str, Any]]) -> None:
                 extra["gold_or_silver_backing"] = "0.0005 ozt (0.01555 g) .9999 Au"
                 row["extra_specs"] = extra
                 updated = True
+    for r in bn_rows:
+        rid = str(r.get("record_id") or r.get("corpus_id") or r.get("rule_id") or "").strip()
+        if not rid or rid in seen_ids:
+            continue
+        rk = f"bn_{re.sub(r'[^a-z0-9]+', '_', rid.lower()).strip('_')}"
+        if any(str(e.get("ref_key") or "").lower() == rk for e in existing):
+            continue
+        title = str(r.get("note_or_series_type") or r.get("title") or rid).strip()
+        country = str(r.get("country_or_issuer") or r.get("country") or ("United States" if "u.s." in title.lower() or "us " in title.lower() else "World")).strip()
+        existing.append({
+            "ref_key": rk[:100],
+            "record_kind": "BANKNOTE",
+            "title": title[:180],
+            "country": country[:80],
+            "denomination": str(r.get("denomination") or "")[:40],
+            "series": str(r.get("years_or_series") or r.get("series_years") or "")[:60],
+            "seal_color": str(r.get("seal_color") or "")[:30],
+            "pick_number": str(r.get("pick_number") or "")[:40],
+            "friedberg_number": str(r.get("friedberg_number") or "")[:40],
+            "keywords": [k.strip().upper() for k in re.split(r"[,;]+", f"{country}, {title}") if k.strip()][:12],
+            "extra_specs": {
+                "source_id": rid,
+                "security_features": str(r.get("security_features") or r.get("local_id_guardrails") or "").strip(),
+                "demonetized": str(r.get("demonetized") or "").strip(),
+            },
+        })
+        updated = True
     if updated:
         pack_path.write_text(json.dumps(existing, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 

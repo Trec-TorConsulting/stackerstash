@@ -175,3 +175,101 @@ export async function evaluateLocalConfidenceGate(params: {
     escalation_reasons: reasons,
   };
 }
+
+export interface MobileOfflinePrecheckResult {
+  matched: boolean;
+  confidence: number;
+  stage: 'SLAB_CERT' | 'BANKNOTE' | 'TCG_PACK' | 'NONE';
+  candidate: Record<string, unknown> | null;
+  spotChecks: Array<{ title: string; detail: string }>;
+}
+
+/**
+ * Offline mobile precheck against cached AsyncStorage corpus chunks and installed TCG/Sports packs.
+ */
+export async function runMobileOfflinePrecheck(params: {
+  queryText: string;
+  barcodeHint?: string;
+}): Promise<MobileOfflinePrecheckResult> {
+  const combined = `${params.barcodeHint || ''} ${params.queryText || ''}`.trim();
+  const upper = combined.toUpperCase();
+  if (!combined) {
+    return { matched: false, confidence: 0, stage: 'NONE', candidate: null, spotChecks: [] };
+  }
+
+  // 1. Slab cert regex check from cached slab rules
+  const slabRows = await getOfflineChunk('pmd_and_slab_rules');
+  for (const row of slabRows) {
+    if (String(row.table_type ?? '').toLowerCase() !== 'slab_rule') continue;
+    const issuer = String(row.series_or_issuer ?? '').toUpperCase();
+    const pattern = String(row.attribution_code ?? '');
+    if (issuer && upper.includes(issuer) && pattern) {
+      try {
+        const re = new RegExp(pattern.replace(/^\^/, '').replace(/\$$/, ''));
+        const m = upper.match(re);
+        if (m) {
+          return {
+            matched: true,
+            confidence: 0.92,
+            stage: 'SLAB_CERT',
+            candidate: { category: 'SLAB', grading_service: issuer, cert_number: m[0] },
+            spotChecks: [
+              {
+                title: `${issuer} Cert Format`,
+                detail: String(row.diagnostic_prompt_or_rule ?? `Matched ${issuer} ${m[0]}`),
+              },
+            ],
+          };
+        }
+      } catch {
+        // ignore invalid regex
+      }
+    }
+  }
+
+  // 2. Installed TCG/Sports packs lookup
+  try {
+    const { lookupCardInInstalledPacks } = await import('../utils/tcgPacks');
+    const m = combined.match(/\b([A-Za-z0-9]{2,12})[\s#-]+(\d{1,5}[A-Za-z]?)\b/);
+    if (m) {
+      const card = await lookupCardInInstalledPacks(m[1], m[2]);
+      if (card) {
+        return {
+          matched: true,
+          confidence: 0.9,
+          stage: 'TCG_PACK',
+          candidate: {
+            category: 'CARD',
+            title: `${card.set_code.toUpperCase()} #${card.card_number} ${card.card_name}`,
+            series: card.set_code.toUpperCase(),
+            card_number: card.card_number,
+            set_code: card.set_code,
+          },
+          spotChecks: [],
+        };
+      }
+    }
+  } catch {
+    // fail open
+  }
+
+  // 3. Banknote serial check
+  const frnMatch = upper.match(/\b([A-L])\s*(\d{8})\s*([A-Z*])\b/);
+  if (frnMatch) {
+    const serial = `${frnMatch[1]}${frnMatch[2]}${frnMatch[3]}`;
+    return {
+      matched: true,
+      confidence: 0.85,
+      stage: 'BANKNOTE',
+      candidate: { category: 'PAPER', title: 'Federal Reserve Note', serial_number: serial },
+      spotChecks: [
+        {
+          title: 'Serial Check',
+          detail: serial.endsWith('*') ? 'Star note detected — verify BEP run rarity.' : `FRB district ${frnMatch[1]} serial.`,
+        },
+      ],
+    };
+  }
+
+  return { matched: false, confidence: 0, stage: 'NONE', candidate: null, spotChecks: [] };
+}

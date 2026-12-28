@@ -489,3 +489,97 @@ export function runLocalReferenceCascade(
     fallbackToVisionAi: true,
   };
 }
+
+/**
+ * Load the cached offline IndexedDB corpus bundle without triggering network requests.
+ */
+export async function getCachedOfflineBundle(): Promise<OfflineCorpusBundle | null> {
+  const db = await openCorpusDb();
+  if (!db) return null;
+  try {
+    const manifest = (await idbGet<OfflineReferenceManifest>(db, "manifest")) ?? null;
+    if (!manifest?.version || !manifest.chunks) return null;
+    const chunks: Record<string, Array<Record<string, unknown>>> = {};
+    for (const name of Object.keys(manifest.chunks)) {
+      const data = await idbGet<Array<Record<string, unknown>>>(db, `chunk:${name}`);
+      if (Array.isArray(data)) chunks[name] = data;
+    }
+    return { version: manifest.version, chunks };
+  } catch {
+    return null;
+  }
+}
+
+export interface OfflineScanPrecheckResult extends LocalCascadeResult {
+  offlineOnly: boolean;
+}
+
+/**
+ * Run instant local corpus + installed TCG/Sports pack precheck prior to network Vision AI.
+ * Fails open with matched=false when offline cache is empty.
+ */
+export async function runOfflineScanPrecheck(params: {
+  queryText: string;
+  barcodeHint?: string;
+}): Promise<OfflineScanPrecheckResult> {
+  const combined = `${params.barcodeHint || ""} ${params.queryText || ""}`.trim();
+  const isOffline = typeof navigator !== "undefined" && navigator.onLine === false;
+  if (!combined) {
+    return {
+      matched: false,
+      confidence: 0,
+      stage: "NONE",
+      candidate: null,
+      spotChecks: [],
+      pmdAlerts: [],
+      setMatches: [],
+      fallbackToVisionAi: true,
+      offlineOnly: isOffline,
+    };
+  }
+  const bundle = await getCachedOfflineBundle();
+  if (bundle) {
+    const res = runLocalReferenceCascade(combined, bundle);
+    if (res.matched) {
+      return { ...res, offlineOnly: isOffline };
+    }
+  }
+  // Check installed opt-in TCG/Sports packs via simple "<set_code> <number>" pattern
+  try {
+    const { lookupCardInInstalledPacks } = await import("./tcgPacks");
+    const m = combined.match(/\b([A-Za-z0-9]{2,12})[\s#-]+(\d{1,5}[A-Za-z]?)\b/);
+    if (m) {
+      const card = lookupCardInInstalledPacks(m[1], m[2]);
+      if (card) {
+        return {
+          matched: true,
+          confidence: 0.9,
+          stage: "US_COIN_SERIES",
+          candidate: {
+            category: "CARD",
+            title: `${card.set_code.toUpperCase()} #${card.card_number} ${card.card_name}`,
+            series: card.set_code.toUpperCase(),
+          },
+          spotChecks: [],
+          pmdAlerts: [],
+          setMatches: [],
+          fallbackToVisionAi: false,
+          offlineOnly: isOffline,
+        };
+      }
+    }
+  } catch {
+    // Fail open when localStorage unavailable
+  }
+  return {
+    matched: false,
+    confidence: 0,
+    stage: "NONE",
+    candidate: null,
+    spotChecks: [],
+    pmdAlerts: [],
+    setMatches: [],
+    fallbackToVisionAi: true,
+    offlineOnly: isOffline,
+  };
+}

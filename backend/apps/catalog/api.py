@@ -1865,7 +1865,11 @@ def create_item(request, payload: ItemIn):
     apply_published_silverback_weight(item)
 
     # Hydrate empty factual fields from local static reference + candidate specs
-    from apps.catalog.hydration import hydrate_from_static_match, hydrate_item_from_sources
+    from apps.catalog.hydration import (
+        enrich_item_from_new_corpus_fields,
+        hydrate_from_static_match,
+        hydrate_item_from_sources,
+    )
     from apps.catalog.reference_catalog import match_static_reference
 
     candidate_specs = {
@@ -1972,6 +1976,7 @@ def create_item(request, payload: ItemIn):
         explicit_numeric_grade=data.get("numeric_grade"),
         has_explicit_numeric=data.get("numeric_grade") is not None,
     )
+    enrich_item_from_new_corpus_fields(item, save=False)
     item.save()
     refresh_item_melt_from_latest_spot(item)
 

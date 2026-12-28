@@ -248,6 +248,12 @@ Migrations `catalog.0035_mintage_survival_transitions_and_slot_tier`, `catalog.0
 | `collectionitem.survival_estimate_ms65` | `bigint` unsigned | `NULL` | `(workspace_id, survival_estimate_ms65)` (`cat_item_ws_surv_ms65_idx`) |
 | `collectionitem.cert_population` | `integer` unsigned | `NULL` | — |
 | `collectionitem.cert_population_higher` | `integer` unsigned | `NULL` | — |
+
+## 8. Phase 0 Wiring & Domain 10 Corpus Metrics (`0.20.39`)
+
+- **Compiled Static Corpus (`build/corpus/`):** `16` relational SQLite tables / **`7,652` rows** (`stackerstash_corpus.sqlite` `2,957,312 B`, gzipped `463,384 B`).
+- **Postgres Sync (`seed_static_reference_catalog()`):** Upserts all rows from `coin_master_catalog` (`5,277`), `varieties_errors` (`766`), `bullion_refiners` (`491`), `world_ancient` (`405`), `banknotes` (`230`), `us_star_runs` (`1,450`), and `tcg_packs` (`2,856` cards across `8` packs) via `bulk_create(..., update_conflicts=True)` and increments `ref:match:version`.
+- **Snapshot Matcher & Offline Prechecks:** `match_static_reference()` reads version-keyed in-memory snapshots (zero full-table ORM scans on warm hits); `create_item` runs `enrich_item_from_new_corpus_fields()` before save; `sync-cert-populations-daily` runs at `03:30 UTC` in Celery Beat; Web (`runOfflineScanPrecheck`) and Mobile (`runMobileOfflinePrecheck`) combine cached corpus chunks with installed TCG/Sports packs.
 | `collectionitem.transition_variant` | `varchar(48)` | `""` | — |
 | `staticnumismaticspec.key_date_tier` | `varchar(20)` | `'COMMON'` | — |
 | `staticnumismaticspec.survival_estimate_total` | `bigint` unsigned | `NULL` | — |
