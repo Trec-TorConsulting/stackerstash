@@ -116,3 +116,28 @@ The static corpus SHALL include a normalized bullion refiner registry covering L
 #### Scenario: Refiner alias normalizes OCR bar stamp locally
 - **WHEN** OCR reads `"PAMP SUISSE 100g 999.9 FINE GOLD"`
 - **THEN** local lookup resolves `refiner_id = pamp_suisse`, `refiner_accreditation = LBMA_GD`, standard purity `0.9999`, and assay card dimensions
+
+### Requirement: Expanded U.S. date/mint mintage and survival catalog synced to Postgres
+The static corpus SHALL include at least 900 U.S. Mint date/mint rows in `coin_master_catalog.csv` with `original_mintage`, `survival_estimate_total`, `survival_estimate_ms`, and `key_date_tier` (covering classic through 2026 Semiquincentennial releases), and `seed_static_reference_catalog()` SHALL sync those values onto `StaticNumismaticSpec`.
+
+#### Scenario: Seeding populates mintage and survival counts on StaticNumismaticSpec
+- **WHEN** `seed_static_reference_catalog()` runs
+- **THEN** matching U.S. `StaticNumismaticSpec` records receive non-null `mintage` and `survival_estimate_total` values from `coin_master_catalog.csv`
+
+#### Scenario: Vault enrichment resolves survival counts even without static_ref_key
+- **WHEN** `enrich_item_from_new_corpus_fields()` runs on a `1921-D Morgan Dollar` without `static_ref_key`
+- **THEN** the item receives `mintage`, `survival_estimate_total`, and `key_date_tier` from the compiled `coin_master_catalog.json` index
+
+### Requirement: Expanded world and ancient coinage taxonomy
+`data/corpus/world_ancient_taxonomy.csv` SHALL contain at least 120 clean-room rows spanning at least 20 countries and ancient empires (including 1.5 oz Austrian Silver Philharmonic, Mexico 1957–1967 Peso, Greece Drachma, and pre/post-2016 Chinese Pandas), compiled cleanly into `corpus_world_and_ancient.json` and seeded into `StaticNumismaticSpec`.
+
+#### Scenario: World coinage lookup resolves Austria Philharmonic and Greece Drachma
+- **WHEN** `compile_static_corpus.py` compiles `world_ancient_taxonomy.csv`
+- **THEN** the compiled `world_ancient` chunk and `corpus_world_and_ancient.json` contain at least 120 rows including Austria 1.5 oz Philharmonic, Mexico Peso, and Greece Drachma entries
+
+### Requirement: Expanded bullion refiner registry and dynamic CSV matching
+`data/corpus/bullion_refiners.csv` SHALL contain at least 200 refiner and bar-size rows with `dimensions_mm`, `purity`, and `ocr_keywords` (including Geiger Edelmetalle squares, Valcambi CombiBars, Element Bars CP Grade 1 Titanium 1kg, Mount Everest Mint, and fractional gold assay cards), and `lookup_refiner_stamp()` SHALL match dynamically across all CSV rows.
+
+#### Scenario: Dynamic lookup resolves Titanium 1kg bar and Geiger 50g dimensions
+- **WHEN** `lookup_refiner_stamp("1000g Titanium Bar, Cp Grade 1")` or `lookup_refiner_stamp("Geiger Edelmetalle 50g Silver Bar")` is called
+- **THEN** it returns the matching `refiner_id`, `canonical_name`, `refiner_accreditation`, and non-empty `bar_dimensions_mm`
