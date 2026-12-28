@@ -37,7 +37,46 @@ export interface CounterfeitDiagnosticCard {
   diagnostics: string[];
 }
 
-export const CANONICAL_PROFILES = canonicalData.profiles as PhysicalProfile[];
+export let CANONICAL_PROFILES = canonicalData.profiles as PhysicalProfile[];
+
+const CACHED_PROFILES_KEY = 'stackerstash_canonical_verification_profiles_v1';
+
+export function setCanonicalProfiles(profiles: PhysicalProfile[]): void {
+  if (Array.isArray(profiles) && profiles.length > 0) {
+    CANONICAL_PROFILES = profiles;
+  }
+}
+
+/**
+ * Sync canonical acoustic ping and tolerance profiles from the backend API,
+ * caching them in AsyncStorage so bundled JSON serves only as a cold-start seed.
+ */
+export async function syncPhysicalProfilesFromApi(
+  fetcher: () => Promise<{ profiles?: PhysicalProfile[] }>,
+): Promise<PhysicalProfile[]> {
+  try {
+    const res = await fetcher();
+    if (Array.isArray(res?.profiles) && res.profiles.length > 0) {
+      setCanonicalProfiles(res.profiles);
+      await AsyncStorage.setItem(CACHED_PROFILES_KEY, JSON.stringify(res.profiles));
+      return CANONICAL_PROFILES;
+    }
+  } catch {
+    // Offline fallback: try cached copy before falling back to bundled seed.
+  }
+  try {
+    const cached = await AsyncStorage.getItem(CACHED_PROFILES_KEY);
+    if (cached) {
+      const parsed = JSON.parse(cached);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        setCanonicalProfiles(parsed as PhysicalProfile[]);
+      }
+    }
+  } catch {
+    // Keep bundled cold-start seed.
+  }
+  return CANONICAL_PROFILES;
+}
 
 const COUNTERFEIT_RULES: Array<{ pattern: RegExp; card: CounterfeitDiagnosticCard }> = [
   {

@@ -27,14 +27,28 @@ export type VisionWorkerRequest =
       rgba: Uint8ClampedArray;
       width: number;
       height: number;
+    }
+  | {
+      id: number;
+      type: "scanBarcode";
+      rgba: Uint8ClampedArray;
+      width: number;
+      height: number;
     };
 
 export type VisionWorkerResponse =
-  | { id: number; ok: true; result: FrameMetricsResult | ReturnType<typeof detectSubjectInRgba> }
+  | {
+      id: number;
+      ok: true;
+      result: FrameMetricsResult | ReturnType<typeof detectSubjectInRgba> | string | null;
+    }
   | { id: number; ok: false; error: string };
 
+type JsQrFn = (data: Uint8ClampedArray, width: number, height: number) => { data: string } | null;
+let cachedJsQr: JsQrFn | null = null;
+
 if (typeof self !== "undefined") {
-  self.onmessage = (event: MessageEvent<VisionWorkerRequest>) => {
+  self.onmessage = async (event: MessageEvent<VisionWorkerRequest>) => {
     const msg = event.data;
     try {
       if (msg.type === "evaluateFrame") {
@@ -66,6 +80,17 @@ if (typeof self !== "undefined") {
       } else if (msg.type === "detectSubject") {
         const result = detectSubjectInRgba(msg.rgba, msg.width, msg.height);
         self.postMessage({ id: msg.id, ok: true, result } satisfies VisionWorkerResponse);
+      } else if (msg.type === "scanBarcode") {
+        if (!cachedJsQr) {
+          const mod = await import("jsqr");
+          cachedJsQr = mod.default as unknown as JsQrFn;
+        }
+        const decoded = cachedJsQr ? cachedJsQr(msg.rgba, msg.width, msg.height) : null;
+        self.postMessage({
+          id: msg.id,
+          ok: true,
+          result: decoded?.data ? decoded.data.trim() : null,
+        } satisfies VisionWorkerResponse);
       }
     } catch (err) {
       self.postMessage({

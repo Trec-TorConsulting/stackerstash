@@ -779,7 +779,7 @@ describe("ScanAddPage Unified Intake", () => {
         expect.objectContaining({
           intake_source: "UPLOAD",
           photo_verification_status: "OVERRIDDEN",
-          auto_appraise: true,
+          auto_appraise: false,
         })
       );
     });

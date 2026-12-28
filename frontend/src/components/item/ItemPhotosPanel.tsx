@@ -1,4 +1,4 @@
-import { Camera, Lock, Maximize2, RotateCcw, RotateCw, Star, Trash2, Unlock, Upload } from "lucide-react";
+import { Camera, Crop, Lock, Maximize2, RotateCcw, RotateCw, Star, Trash2, Unlock, Upload } from "lucide-react";
 import type { ChangeEvent } from "react";
 import { SignedImage } from "../SignedImage";
 import type { CollectionItem, ItemPhoto } from "../../lib/api";
@@ -26,6 +26,7 @@ interface ItemPhotosPanelProps {
   uploadLabel: string;
   onSelectPhoto: (photoId: string) => void;
   onOpenLightbox: (index: number) => void;
+  onCropPhoto?: (photoId: string) => void;
   onRotatePhoto: (photoId: string) => void;
   onTogglePhotoLock?: (photoId: string, nextLocked: boolean) => void;
   onRevertPhoto?: (photoId: string) => void;
@@ -50,6 +51,7 @@ export function ItemPhotosPanel({
   uploadLabel,
   onSelectPhoto,
   onOpenLightbox,
+  onCropPhoto,
   onRotatePhoto,
   onTogglePhotoLock,
   onRevertPhoto,
@@ -127,6 +129,22 @@ export function ItemPhotosPanel({
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 Revert to Original
+              </button>
+            )}
+            {onCropPhoto && (
+              <button
+                type="button"
+                disabled={isRotating}
+                title="Crop photo in-place"
+                aria-label="Crop photo"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onCropPhoto(activePhoto.id);
+                }}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-slate-950/85 hover:bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-xs text-slate-200 transition disabled:opacity-50"
+              >
+                <Crop className="h-3.5 w-3.5" />
+                Crop
               </button>
             )}
             <button

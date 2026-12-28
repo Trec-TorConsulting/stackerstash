@@ -7,6 +7,8 @@ import {
   evaluatePhysicalChecks,
   getCounterfeitDiagnosticForItem,
   resolveMobilePhysicalProfile,
+  syncPhysicalProfilesFromApi,
+  CANONICAL_PROFILES,
 } from '../utils/physicalAuth';
 
 describe('mobile physical auth & pcm fft', () => {
@@ -60,5 +62,28 @@ describe('mobile physical auth & pcm fft', () => {
     await fireEvent.press(getByText('Suspended'));
     await fireEvent.press(getByText('Strong'));
     expect(getByText(/FAILED/)).toBeTruthy();
+  });
+
+  it('syncs canonical verification profiles from the backend API with AsyncStorage caching', async () => {
+    const AsyncStorage = require('@react-native-async-storage/async-storage');
+    const customProfile = {
+      ...CANONICAL_PROFILES[0],
+      key: 'API_SYNCED_TEST_PROFILE',
+      title: 'API Synced Silver Eagle',
+    };
+    const original = [...CANONICAL_PROFILES];
+    try {
+      const updated = await syncPhysicalProfilesFromApi(async () => ({
+        profiles: [customProfile],
+      }));
+      expect(updated.some((p) => p.key === 'API_SYNCED_TEST_PROFILE')).toBe(true);
+      expect(AsyncStorage.setItem).toHaveBeenCalledWith(
+        'stackerstash_canonical_verification_profiles_v1',
+        JSON.stringify([customProfile]),
+      );
+    } finally {
+      const { setCanonicalProfiles } = require('../utils/physicalAuth');
+      setCanonicalProfiles(original);
+    }
   });
 });

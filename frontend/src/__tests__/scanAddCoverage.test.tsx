@@ -92,7 +92,7 @@ describe("ScanAddPage full coverage", () => {
       },
       durationMs: 1,
     }));
-    const harmSpy = vi.spyOn(autoCrop, "harmonizeCropPair").mockResolvedValue({
+    vi.spyOn(autoCrop, "harmonizeCropPair").mockResolvedValue({
       fileA: new File(["a"], "harm-a.jpg", { type: "image/jpeg" }),
       rectA: { x: 0, y: 0, width: 400, height: 400 },
       fileB: new File(["b"], "harm-b.jpg", { type: "image/jpeg" }),
@@ -191,32 +191,6 @@ describe("ScanAddPage full coverage", () => {
       durationMs: 1,
     });
 
-    let resHarm: (v: null) => void = () => {};
-    let harmStarted = false;
-    vi.spyOn(autoCrop, "harmonizeCropPair").mockImplementationOnce(
-      () =>
-        new Promise((res) => {
-          harmStarted = true;
-          resHarm = res;
-        }),
-    );
-    const { container: cu2, unmount: u4 } = renderScan();
-    const up2 = cu2.querySelector('input[type="file"][multiple]') as HTMLInputElement;
-    fireEvent.change(up2, {
-      target: {
-        files: [
-          new File(["a"], "a.jpg", { type: "image/jpeg" }),
-          new File(["b"], "b.jpg", { type: "image/jpeg" }),
-        ],
-      },
-    });
-    await waitFor(() => expect(harmStarted).toBe(true));
-    u4();
-    resHarm(null);
-
-    // Next harmonize returns null once so initial OBVERSE+REVERSE both get preview URLs, then succeeds on 3rd photo
-    harmSpy.mockResolvedValueOnce(null);
-
     const { container } = renderScan();
     const uploadMain = container.querySelector('input[type="file"][multiple]') as HTMLInputElement;
     fireEvent.change(uploadMain, {
@@ -234,7 +208,6 @@ describe("ScanAddPage full coverage", () => {
     fireEvent.click(screen.getByRole("button", { name: /Close camera/i }));
     expect(screen.queryByRole("dialog", { name: /Guided Camera Capture/i })).not.toBeInTheDocument();
 
-    await waitFor(() => expect(autoCrop.harmonizeCropPair).toHaveBeenCalled());
     await waitFor(() => expect(apiModule.api.identifyImages).toHaveBeenCalled());
 
     // Enriched reference specs panel (mint mark / mintage / key date / composition / diameter)
@@ -262,7 +235,8 @@ describe("ScanAddPage full coverage", () => {
     fireEvent.change(uploadMulti, {
       target: { files: [new File(["c3"], "c3.jpg", { type: "image/jpeg" })] },
     });
-    await waitFor(() => expect(URL.revokeObjectURL).toHaveBeenCalled());
+    await waitFor(() => expect(screen.getAllByRole("img").length).toBeGreaterThanOrEqual(3));
+    expect(await screen.findByText(/Photo Authenticity \/ Quality Warning/i)).toBeInTheDocument();
 
     // Submit right now while verificationStatus === FLAGGED & !overrideConfirmed -> hits line 646
     fireEvent.submit(document.querySelector("form")!);

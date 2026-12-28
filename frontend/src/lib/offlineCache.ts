@@ -264,6 +264,26 @@ export async function enqueueScanOutbox(entry: ScanOutboxEntry): Promise<void> {
   });
 }
 
+export async function listScanOutbox(workspaceId?: string): Promise<ScanOutboxEntry[]> {
+  const db = await openDb();
+  let entries: ScanOutboxEntry[];
+  if (!db) {
+    entries = Array.from(memoryOutbox.values());
+  } else {
+    entries = await new Promise<ScanOutboxEntry[]>((resolve) => {
+      try {
+        const tx = db.transaction(SCAN_OUTBOX_STORE, "readonly");
+        const req = tx.objectStore(SCAN_OUTBOX_STORE).getAll();
+        req.onsuccess = () => resolve((req.result as ScanOutboxEntry[]) || Array.from(memoryOutbox.values()));
+        req.onerror = () => resolve(Array.from(memoryOutbox.values()));
+      } catch {
+        resolve(Array.from(memoryOutbox.values()));
+      }
+    });
+  }
+  return workspaceId ? entries.filter((e) => e.workspaceId === workspaceId) : entries;
+}
+
 export async function removeScanOutbox(entryId: string): Promise<void> {
   memoryOutbox.delete(entryId);
   const db = await openDb();

@@ -20,6 +20,7 @@ import { useEffect, useId, useState } from "react";
 import { Modal } from "../components/Modal";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { ConfirmDialog } from "../components/ConfirmDialog";
+import { PhotoCropRotateView } from "../components/PhotoCropRotateView";
 import { GetQuotesModal } from "../components/liquidity/GetQuotesModal";
 import { RecordSaleModal } from "../components/tax/RecordSaleModal";
 import { VerificationLabPanel } from "../components/VerificationLabPanel";
@@ -116,6 +117,7 @@ function ItemDetailContent({
   const [isQuotesOpen, setIsQuotesOpen] = useState(false);
   const [pendingDeletePhoto, setPendingDeletePhoto] = useState<ItemPhoto | null>(null);
   const [isRotating, setIsRotating] = useState(false);
+  const [cropPhotoTarget, setCropPhotoTarget] = useState<{ photo: ItemPhoto; file: File } | null>(null);
   const [isEditing, setIsEditing] = useState(false);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
@@ -334,6 +336,25 @@ function ItemDetailContent({
       toast.error(err.message || "Failed to delete photo.");
     },
   });
+
+  async function handleStartCropPhoto(photoId: string) {
+    const target = item?.photos?.find((p) => p.id === photoId);
+    if (!target?.url) return;
+    setIsRotating(true);
+    try {
+      const resp = await fetch(target.url);
+      if (!resp.ok) throw new Error("Failed to load photo for cropping.");
+      const blob = await resp.blob();
+      const file = new File([blob], `${target.label.toLowerCase()}.jpg`, {
+        type: blob.type || "image/jpeg",
+      });
+      setCropPhotoTarget({ photo: target, file });
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Could not open photo cropper.");
+    } finally {
+      setIsRotating(false);
+    }
+  }
 
   async function handleAddPhoto(e: React.ChangeEvent<HTMLInputElement>) {
     const rawFile = e.target.files?.[0];
@@ -768,6 +789,7 @@ function ItemDetailContent({
               setLightboxZoom(1);
               setIsLightboxOpen(true);
             }}
+            onCropPhoto={(photoId) => void handleStartCropPhoto(photoId)}
             onRotatePhoto={async (photoId) => {
               setIsRotating(true);
               try {
@@ -835,6 +857,7 @@ function ItemDetailContent({
             setLightboxZoom(1);
             setIsLightboxOpen(true);
           }}
+          onCropPhoto={(photoId) => void handleStartCropPhoto(photoId)}
           onRotatePhoto={async (photoId) => {
             setIsRotating(true);
             try {
@@ -2071,6 +2094,52 @@ function ItemDetailContent({
           </Modal>
         );
       })()}
+
+      {cropPhotoTarget && item && (
+        <Modal
+          open={Boolean(cropPhotoTarget)}
+          onClose={() => setCropPhotoTarget(null)}
+          ariaLabel="Crop Photo"
+          backdropClassName="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/90 p-4 backdrop-blur-sm"
+          panelClassName="flex w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 shadow-2xl"
+        >
+          <PhotoCropRotateView
+            imageFile={cropPhotoTarget.file}
+            title={`Crop ${cropPhotoTarget.photo.label}`}
+            initialPreset={item.category === "COIN" ? "coin" : item.category === "PAPER" ? "note" : "slab"}
+            confirmLabel="Save Cropped Photo"
+            cancelLabel="Cancel"
+            onCancel={() => setCropPhotoTarget(null)}
+            onConfirm={async (croppedFile) => {
+              const target = cropPhotoTarget.photo;
+              setCropPhotoTarget(null);
+              setIsRotating(true);
+              try {
+                const updated = await api.uploadPhoto(
+                  item.id,
+                  croppedFile,
+                  target.label,
+                  target.is_primary,
+                  {
+                    autoCrop: false,
+                    removeBackground: false,
+                    cleanCutout: false,
+                    replacePhotoId: target.id,
+                  }
+                );
+                setActivePhotoId(updated.id);
+                toast.success("Photo cropped in-place.");
+                qc.invalidateQueries({ queryKey: ["item", activeWorkspaceId, id] });
+                qc.invalidateQueries({ queryKey: ["items"] });
+              } catch (err) {
+                toast.error(err instanceof Error ? err.message : "Failed to save cropped photo.");
+              } finally {
+                setIsRotating(false);
+              }
+            }}
+          />
+        </Modal>
+      )}
     </div>
   );
 }

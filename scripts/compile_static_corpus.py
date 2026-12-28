@@ -774,6 +774,20 @@ def compile_corpus(
             "row_count": len(rows),
         }
 
+    # Include canonical acoustic ping & physical tolerance profiles for offline sync
+    ping_profiles_src = ROOT / "backend" / "apps" / "catalog" / "reference_data" / "acoustic_ping_profiles.json"
+    if ping_profiles_src.exists():
+        ping_data = json.loads(ping_profiles_src.read_text(encoding="utf-8"))
+        ping_rows = ping_data.get("profiles") or []
+        ping_payload = json.dumps(ping_rows, indent=2, ensure_ascii=False).encode("utf-8")
+        (rt_chunks_dir / "verification_profiles.json").write_bytes(ping_payload)
+        rt_chunks_manifest["verification_profiles"] = {
+            "file": "chunks/verification_profiles.json",
+            "sha256": _sha256_bytes(ping_payload),
+            "bytes": len(ping_payload),
+            "row_count": len(ping_rows),
+        }
+
     rt_manifest = {
         "version": meta["bundle_version"],
         "schema_version": meta["schema_version"],

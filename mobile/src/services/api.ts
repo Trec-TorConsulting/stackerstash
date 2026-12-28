@@ -513,6 +513,15 @@ export interface VisionIdentifyResponse {
   local_confidence?: number;
   escalation_reasons?: string[];
   quota_deferred?: boolean;
+  recommended_shape_hint?: 'coin' | 'slab' | 'bar' | 'note' | 'rect' | string;
+  required_fields?: string[];
+  validation_warnings?: string[];
+  duplicate_match?: {
+    id: string;
+    title: string;
+    matched_field: 'cert_number' | 'serial_number' | string;
+    matched_value: string;
+  } | null;
 }
 
 export interface ContainerNode {
@@ -909,6 +918,49 @@ export const api = {
     apiFetch<void>(`/catalog/items/${itemId}/photos/${photoId}`, {
       method: 'DELETE',
     }),
+
+  checkDuplicate: (payload: {
+    cert_number?: string;
+    serial_number?: string;
+    assay_serial?: string;
+    category?: string;
+    title?: string;
+    exclude_item_id?: string;
+  }) =>
+    apiFetch<{
+      duplicate: boolean;
+      match: {
+        id: string;
+        title: string;
+        matched_field: 'cert_number' | 'serial_number' | string;
+        matched_value: string;
+      } | null;
+    }>('/catalog/items/check-duplicate', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  parseCode: (rawCode: string, contextHint = '') =>
+    apiFetch<{
+      parsed: {
+        grading_service: string | null;
+        cert_number: string;
+        barcode_format: string;
+        candidate_services: string[];
+        verification_url: string;
+        grade?: string;
+      } | null;
+    }>('/vision/parse-code', {
+      method: 'POST',
+      body: JSON.stringify({ raw_code: rawCode, context_hint: contextHint }),
+    }),
+
+  getVerificationProfiles: () =>
+    apiFetch<{
+      schema_version: string;
+      profiles: Array<Record<string, unknown>>;
+      alloy_sg?: Record<string, unknown>;
+    }>('/catalog/reference/verification-profiles'),
 
   duplicateItem: (id: string) =>
     apiFetch<CollectionItem>(`/catalog/items/${id}/duplicate`, { method: 'POST' }),

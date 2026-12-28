@@ -6,11 +6,11 @@ Provides a CoinSnap-style live camera viewfinder with alignment reticles, zoom c
 ## Requirements
 
 ### Requirement: Live alignment reticle and zoom controls
-The system (PWA and native mobile clients) SHALL provide a live camera viewfinder with alignment reticles and hardware zoom controls (1x, 2x, 3x presets and continuous zoom fallback). The **PWA** SHALL use category-adaptive reticles (circular for coins/rounds, 5:7 rounded rectangle for trading cards, vertical rectangle for slabs/bars, and wide rectangle for paper currency). The **native mobile** Scan Capture screen SHALL use corner brackets that track the detected subject when one is present (CoinSnap-style hold-still framing), fall back to a centered search guide when none is detected, and SHALL NOT show a Coin / Note / Slab / Card shape-mode switcher. When the frame stream detects a subject, the native overlay SHALL follow that subject's geometry (circle, card, slab, or note), and auto-zoom SHALL enlarge a too-small subject of any shape so the user is not required to walk the phone closer. Torch and step controls SHALL remain tappable.
+The system (Web PWA, iOS Native, and Android Native) SHALL provide a zero-friction live camera viewfinder that opens by default in **Auto-Detect** mode with **Auto-Snap ON** and hardware/digital zoom controls (`1x`, `1.5x`, `2x`, `3x`). All platforms SHALL use tracking corner brackets that follow the detected subject (circle, card, slab, bar, or note) with a centered fallback search guide when no subject is detected, SHALL NOT force a locked circular coin reticle on open, and SHALL capture the full unclipped sensor frame (typically `4:3`) rather than pre-cropping to `1:1`, `3:4`, or `16:9` inside the client. Auto-zoom SHALL smoothly ease a too-small subject toward `2x` where supported by the device camera, and users MAY optionally override reticle mode or zoom manually. Torch and step controls SHALL remain tappable when supported by hardware.
 
 #### Scenario: Opening guided camera for a coin
 - **WHEN** a user selects "Take Photo" or "Guided Scan" for a coin
-- **THEN** the live viewfinder opens with a centered circular reticle, zoom slider/presets, and torch toggle (when supported by device hardware)
+- **THEN** the live viewfinder opens in Auto-Detect mode with tracking brackets, zoom slider/presets, and torch toggle (when supported by device hardware)
 
 #### Scenario: Native tracking reticle without mode pills
 - **WHEN** a user opens native Scan Capture with no subject
@@ -24,6 +24,14 @@ The system (PWA and native mobile clients) SHALL provide a live camera viewfinde
 - **WHEN** native Scan Capture sees a centered or mildly off-center card or note that fills too little of the frame
 - **THEN** the camera eases toward 2x on its own so the user does not need to move closer
 
+#### Scenario: Opening guided camera defaults to Auto-Detect and Auto-Snap ON across platforms
+- **WHEN** a user opens Guided Scan on Web PWA, iOS Native, or Android Native
+- **THEN** the viewfinder starts in Auto-Detect mode with Auto-Snap enabled, shows tracking corner brackets without forcing a circular coin lock, and leaves torch, zoom, and manual shutter controls accessible
+
+#### Scenario: Full-frame capture preserves subject borders
+- **WHEN** a user captures a coin, slab, bar, card, or note in Guided Scan on Web PWA, iOS Native, or Android Native
+- **THEN** the client captures the full unclipped camera frame without browser-side `1:1`, `3:4`, or `16:9` hard-cropping so backend isolation receives the complete subject border
+
 #### Scenario: User switches zoom level in viewfinder
 - **WHEN** a user taps the 2x zoom button in the viewfinder
 - **THEN** the camera viewfinder applies 2x zoom smoothly without shifting reticle center, and automatic zoom stays off for the rest of that side (Front or Back)
@@ -32,8 +40,12 @@ The system (PWA and native mobile clients) SHALL provide a live camera viewfinde
 - **WHEN** native Scan Capture finishes the front photo and advances to the back
 - **THEN** optical zoom resets to 1x, a manual zoom pin from the front does not carry over, and auto-zoom may step in again on the back the same way it does on the front
 
+#### Scenario: Back capture resets zoom to 1x
+- **WHEN** Guided Scan completes the front photo and advances to the back
+- **THEN** zoom resets to `1x`, any manual zoom pin from the front is cleared, and auto-zoom may step in again on the back
+
 #### Scenario: Native green lock on the back takes the photo
-- **WHEN** Auto-Snap is on and the back guide turns green after the post-front flip pause
+- **WHEN** Auto-Snap is on and the back guide completes lock after the post-front flip pause
 - **THEN** the app takes the still without another focus-lock wait, without requiring the live shape label to rematch the front, and without holding the shutter for a same-side compare longer than a short bound (the compare fails open)
 
 #### Scenario: Camera zooms in for a small or soft coin
@@ -53,8 +65,8 @@ The system (PWA and native mobile clients) SHALL provide a live camera viewfinde
 - **THEN** the camera holds its zoom, does not capture, and tells the user to move back
 
 #### Scenario: Category-adaptive shape hints sent to intake
-- **WHEN** photos are captured under circular (coin), card/slab (rect), or currency (note) geometries
-- **THEN** the mobile client sends the specific `shape_hint` to the photo upload API with `remove_background=true` so server-side precision cutout activates automatically
+- **WHEN** photos are captured under circular (coin), card/slab (rect/slab), bar (bar), or currency (note) geometries
+- **THEN** the client sends the specific `shape_hint` to the photo upload API with `remove_background=true` and `clean_cutout=true` so server-side precision cutout activates automatically
 
 ### Requirement: Real-time framing, sharpness, and lighting guidance
 The viewfinder SHALL analyze video frames client-side before capture and display live guidance pills for subject centering, focus sharpness, and lighting exposure.
@@ -127,7 +139,7 @@ The subject detector SHALL isolate foreground collectibles using 2D connected-co
 - **THEN** hole-filling and connected component analysis treat the coin as a unified circular subject rather than fragmented edge pieces
 
 ### Requirement: Reliable Auto-Snap for shiny collectibles
-On guided cameras with a frame stream, including native Scan Capture, the system SHALL treat Auto-Snap as a subject-aware lock, not a wall-clock countdown. Lock progress SHALL advance only while a collectible is detected, shape-compatible, sufficiently centered, acceptably sharp, free of severe motion, and not blocked by severe underexposure or subject-obscuring glare. Auto-Snap SHALL trigger capture when lock reaches completion under those gates. Native Auto-Snap SHALL be on by default and SHALL be turnable off without disabling the manual shutter. Native Auto-Snap SHALL pause briefly after the front photo before arming the back photo.
+On Web PWA, iOS Native, and Android Native guided cameras, Auto-Snap SHALL use the shared subject-aware `guidedLock` state machine rather than a blind timer or short tick counter. Lock progress SHALL advance only while a subject is detected, shape-compatible, centered within `0.28` normalized radius of frame center (`cx/cy` within `0.24..0.76`, edge cutoff margin `0.03`, centered inset `0.34..0.66`), sharp inside the subject's inset core (`coreEdge`, preventing textured desk mats from masking blurry coins), free of fingers/hands reaching into the frame (`handInFrame`), steady across consecutive frames, and free of severe underexposure or localized specular glare. After the front photo, Auto-Snap SHALL wait **4.0 seconds** before arming the back step, lock the front shape across the flip, and require full lock completion on the back before firing. Auto-Snap SHALL be ON by default and toggleable off without disabling the manual shutter.
 
 #### Scenario: Steady locked item triggers Auto-Snap (PWA)
 - **WHEN** Auto-Snap is enabled and a collectible remains detected, shape-locked, centered, sharp, and steady across the lock window without severe glare
@@ -144,6 +156,14 @@ On guided cameras with a frame stream, including native Scan Capture, the system
 #### Scenario: Subject motion resets lock
 - **WHEN** the detected subject moves substantially between evaluation ticks or leaves the frame while Auto-Snap is enabled
 - **THEN** lock progress decays or resets and auto-capture is withheld until the subject is re-acquired and steadied
+
+#### Scenario: Off-center corner subject or textured mat glare never fires Auto-Snap
+- **WHEN** a collectible sits in a frame corner or a blurry coin rests on a high-contrast carbon-fiber desk mat on Web PWA, iOS, or Android
+- **THEN** Auto-Snap withholds capture, keeps the guide amber, and displays actionable guidance ("Center the item in the frame" or "Hold steady — sharpening")
+
+#### Scenario: Back capture enforces 4-second flip window and full lock completion
+- **WHEN** Auto-Snap captures the Front photo on Web PWA, iOS Native, or Android Native
+- **THEN** Auto-Snap waits 4.0 seconds before arming the Back step, preserves the front shape lock during the flip, and waits for full lock completion before auto-capturing the Back photo
 
 #### Scenario: Native Expo CameraView has no Guided still autosnap
 - **WHEN** a user opens native Scan Capture
@@ -201,29 +221,6 @@ The client capture, auto-crop, and upload normalization pipeline SHALL cap outpu
 #### Scenario: Upload normalization compresses medium-sized picker photos
 - **WHEN** a user selects a JPEG, PNG, or WebP photo larger than `350,000` bytes
 - **THEN** the client normalizes and compresses it to at most `2048` pixels before upload
-
-### Requirement: Preview-only client auto-crop with server-authoritative upload
-When auto-crop is enabled during intake, the client SHALL treat client-side edge-detection cropping as a non-destructive local preview and AI identification input while uploading the normalized uncropped original with `auto_crop=true` (sequentially with `OBVERSE` before `REVERSE` per item), and SHALL send `auto_crop=false` only when the user manually crops/rotates, clicks Undo Auto, or disables auto-crop.
-
-#### Scenario: Client auto-crop succeeds during intake staging
-- **WHEN** the user captures or selects an item photo with auto-crop enabled and does not manually adjust or undo the crop
-- **THEN** the staging UI displays the client auto-cropped preview (and uses it for AI identification), while saving the item uploads the normalized uncropped original with `auto_crop=true` so the server performs category-aware trimming, deskewing, and Obverse/Reverse size alignment
-
-#### Scenario: Batch cataloging preserves preview identification and sequential server symmetry
-- **WHEN** the user runs Batch Catalog on paired items with auto-crop enabled
-- **THEN** AI identification runs on the staged preview images, and photo uploads send each photo's normalized uncropped original with `auto_crop=true` sequentially (`OBVERSE` before `REVERSE` per item) so server-side sibling size alignment runs
-
-#### Scenario: User opens manual crop/rotate on a preview-cropped photo
-- **WHEN** the user opens the manual crop/rotate editor on a staged photo that had a client auto-crop preview applied and confirms custom framing
-- **THEN** the editor loads the uncropped original (when available) so any edge clipped in the preview can be recovered, and saving uploads the user-framed image with `auto_crop=false`
-
-#### Scenario: User clicks Undo Auto on a preview-cropped photo
-- **WHEN** the user clicks Undo Auto on a staged photo
-- **THEN** the client restores the uncropped original for preview and uploads it with `auto_crop=false` so the server respects the user's explicit request to keep the full frame uncropped
-
-#### Scenario: User disables auto-crop
-- **WHEN** the user toggles auto-crop off during intake
-- **THEN** the client skips client-side auto-crop preview and uploads the normalized uncropped image with `auto_crop=false`
 
 ### Requirement: Unobstructed camera viewfinder presentation and explicit activation
 The intake camera experience SHALL initialize video streaming only upon explicit user activation, provide an unobstructed live video preview without opaque darkening overlays or overlapping primary action controls, and support dedicated full-screen guided modal scanning.
@@ -459,3 +456,43 @@ On PWA and native guided scan, a coin or round centered in a near-square 2x2 fli
 #### Scenario: Printed coin on a trading card stays a card
 - **WHEN** the outer subject matches a trading-card aspect and only prints a coin
 - **THEN** the overlay stays on the outer card
+
+### Requirement: Server-only image processing on intake
+Clients (Web PWA, iOS Native, and Android Native) SHALL display normalized full-frame previews during intake without running destructive client-side automatic cropping (`autoCrop.ts` or `harmonizeCropPair`). Uploads SHALL send `auto_crop=true`, `clean_cutout=true`, `remove_background=true`, and the resolved `shape_hint` so the backend produces the single authoritative vault image across all platforms. Clients SHALL send `auto_crop=false` and `clean_cutout=false` only when the user explicitly confirms a manual crop/rotate adjustment.
+
+#### Scenario: Intake staging previews full frame and delegates cutout to backend
+- **WHEN** a user captures or uploads item photos on Web PWA, iOS Native, or Android Native without manual crop edits
+- **THEN** the staging UI displays the unclipped full-frame preview and uploads it to the backend with `auto_crop=true`, `clean_cutout=true`, `remove_background=true`, and `shape_hint`
+
+#### Scenario: Manual crop adjustment overrides backend auto-crop
+- **WHEN** a user opens the manual crop/rotate editor on a staged photo and confirms custom framing
+- **THEN** the client displays the user-framed preview and uploads it with `auto_crop=false` and `clean_cutout=false`
+
+### Requirement: Live slab barcode and QR detection across platforms
+Guided Scan on Web PWA, iOS Native, and Android Native SHALL continuously inspect live frames for slab QR codes and linear barcodes (`qr`, `code-128`, `code-39`, `data-matrix`, `pdf-417`, `ean-13`, `upc-e`). Web PWA SHALL use the native `BarcodeDetector` API when available and lazily fall back to a lightweight JS decoder on Safari/WebKit without blocking the main thread. Detected codes SHALL resolve through `POST /api/v1/vision/parse-code` and pre-fill cert metadata on review.
+
+#### Scenario: Chrome/Android/iOS detects slab barcode during capture
+- **WHEN** a user holds a graded slab barcode or QR code in front of the Guided Scan camera
+- **THEN** the client detects the code without blocking capture, resolves canonical cert fields via the backend parser, and pre-fills grading service and cert number on the review step
+
+#### Scenario: Safari/WebKit uses lazy fallback decoder
+- **WHEN** a user runs Web PWA Guided Scan on Safari or another browser without `BarcodeDetector`
+- **THEN** a lightweight JS decoder scans downsampled analysis frames lazily and pre-fills cert metadata when a valid code is found
+
+### Requirement: Zero-friction post-save Scan Next loop
+After successfully saving a scanned item on Web PWA, iOS Native, or Android Native, the client SHALL offer an immediate one-tap **Save & Scan Next** (or **Scan Next**) action that clears staged state and returns directly to a fresh Front Guided Scan camera view.
+
+#### Scenario: Collector scans multiple items sequentially on Web PWA
+- **WHEN** a user clicks **Save & Scan Next** after reviewing a scanned item on `/scan`
+- **THEN** the item saves, staged photos and form fields reset cleanly, and the live Guided Scan modal opens immediately at Step 1 (Front)
+
+### Requirement: Overhead camera level assist (progressive enhancement)
+On mobile/tablet devices with orientation sensors, Guided Scan SHALL display a subtle overhead level indicator (using native accelerometer on iOS/Android and `DeviceOrientationEvent` on mobile browsers). Desktop browsers or denied sensor permissions SHALL omit the indicator cleanly without blocking capture.
+
+#### Scenario: Mobile device displays tilt guidance
+- **WHEN** a user holds an iPhone, Android device, or tablet above a collectible
+- **THEN** the viewfinder displays a subtle level bubble that highlights when held nearly parallel to the surface
+
+#### Scenario: Desktop browser omits level indicator
+- **WHEN** a user opens Web PWA Guided Scan on a desktop webcam without orientation sensors
+- **THEN** no broken indicator or permission error appears and capture proceeds normally

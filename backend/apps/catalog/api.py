@@ -1442,20 +1442,71 @@ def list_items(
     return page_items
 
 
+def find_duplicate_item(
+    workspace,
+    *,
+    cert_number: str = "",
+    serial_number: str = "",
+    assay_serial: str = "",
+    category: str | None = None,
+    title: str | None = None,
+    exclude_item_id: UUID | None = None,
+) -> dict[str, str] | None:
+    """Return canonical duplicate match dict across cert_number, serial_number, and assay_serial."""
+    from apps.catalog.serial_rules import normalize_serial_for_compare
+
+    cleaned_cert = (cert_number or "").strip()
+    if cleaned_cert:
+        cert_qs = CollectionItem.objects.filter(workspace=workspace, cert_number__iexact=cleaned_cert)
+        if exclude_item_id is not None:
+            cert_qs = cert_qs.exclude(id=exclude_item_id)
+        existing = cert_qs.only("id", "title", "cert_number").first()
+        if existing is not None:
+            return {
+                "id": str(existing.id),
+                "title": existing.title,
+                "matched_field": "cert_number",
+                "matched_value": cleaned_cert,
+            }
+
+    effective_serial = (serial_number or "").strip() or (assay_serial or "").strip()
+    target_norm = normalize_serial_for_compare(effective_serial)
+    if target_norm:
+        qs = CollectionItem.objects.filter(workspace=workspace).exclude(
+            Q(serial_number="") & Q(assay_serial="")
+        )
+        if exclude_item_id is not None:
+            qs = qs.exclude(id=exclude_item_id)
+        if (category or "").upper() == CollectionItem.Category.CARD:
+            qs = qs.filter(category=CollectionItem.Category.CARD, title__iexact=(title or "").strip())
+        else:
+            qs = qs.exclude(category=CollectionItem.Category.CARD)
+        for row in qs.only("id", "title", "serial_number", "assay_serial"):
+            if (
+                normalize_serial_for_compare(row.serial_number) == target_norm
+                or normalize_serial_for_compare(row.assay_serial) == target_norm
+            ):
+                return {
+                    "id": str(row.id),
+                    "title": row.title,
+                    "matched_field": "serial_number",
+                    "matched_value": effective_serial,
+                }
+    return None
+
+
 def _check_duplicate_cert_number(
     workspace, cert_number: str, exclude_item_id: UUID | None = None
 ) -> None:
-    cleaned = (cert_number or "").strip()
-    if not cleaned:
-        return
-    qs = CollectionItem.objects.filter(workspace=workspace, cert_number__iexact=cleaned)
-    if exclude_item_id is not None:
-        qs = qs.exclude(id=exclude_item_id)
-    existing = qs.first()
-    if existing is not None:
+    match = find_duplicate_item(
+        workspace,
+        cert_number=cert_number,
+        exclude_item_id=exclude_item_id,
+    )
+    if match is not None and match["matched_field"] == "cert_number":
         raise HttpError(
             409,
-            f"A slab with cert/barcode '{cleaned}' already exists in this workspace ({existing.title}).",
+            f"A slab with cert/barcode '{match['matched_value']}' already exists in this workspace ({match['title']}).",
         )
 
 
@@ -1466,30 +1517,32 @@ def _check_duplicate_serial_number(
     title: str | None = None,
     exclude_item_id: UUID | None = None,
 ) -> None:
-    from apps.catalog.serial_rules import normalize_serial_for_compare
-
-    cleaned = (serial_number or "").strip()
-    target_norm = normalize_serial_for_compare(cleaned)
-    if not target_norm:
-        return
-    qs = CollectionItem.objects.filter(workspace=workspace).exclude(
-        Q(serial_number="") & Q(assay_serial="")
+    match = find_duplicate_item(
+        workspace,
+        serial_number=serial_number,
+        category=category,
+        title=title,
+        exclude_item_id=exclude_item_id,
     )
-    if exclude_item_id is not None:
-        qs = qs.exclude(id=exclude_item_id)
-    if (category or "").upper() == CollectionItem.Category.CARD:
-        qs = qs.filter(category=CollectionItem.Category.CARD, title__iexact=(title or "").strip())
-    else:
-        qs = qs.exclude(category=CollectionItem.Category.CARD)
-    for row in qs.only("id", "title", "serial_number", "assay_serial"):
-        if (
-            normalize_serial_for_compare(row.serial_number) == target_norm
-            or normalize_serial_for_compare(row.assay_serial) == target_norm
-        ):
-            raise HttpError(
-                409,
-                f"An item with serial number '{cleaned}' already exists in this workspace ({row.title}).",
-            )
+    if match is not None and match["matched_field"] == "serial_number":
+        raise HttpError(
+            409,
+            f"An item with serial number '{match['matched_value']}' already exists in this workspace ({match['title']}).",
+        )
+
+
+class CheckDuplicateIn(Schema):
+    cert_number: str = ""
+    serial_number: str = ""
+    assay_serial: str = ""
+    category: str = ""
+    title: str = ""
+    exclude_item_id: UUID | None = None
+
+
+class CheckDuplicateOut(Schema):
+    duplicate: bool
+    match: dict[str, str] | None = None
 
 
 _EDITABLE_ITEM_FIELDS = {
@@ -2169,6 +2222,22 @@ def resort_workspace_items(request):
     require_editor(request)
     queued = enqueue_workspace_resort(request.workspace.id)
     return ResortOut(queued_count=queued)
+
+
+@catalog_router.post("/items/check-duplicate", response=CheckDuplicateOut)
+def check_duplicate_item(request, payload: CheckDuplicateIn):
+    """Canonical workspace-scoped duplicate check for cert_number, serial_number, and assay_serial."""
+    require_editor(request)
+    match = find_duplicate_item(
+        request.workspace,
+        cert_number=payload.cert_number,
+        serial_number=payload.serial_number,
+        assay_serial=payload.assay_serial,
+        category=payload.category,
+        title=payload.title,
+        exclude_item_id=payload.exclude_item_id,
+    )
+    return {"duplicate": match is not None, "match": match}
 
 
 @catalog_router.get("/items/{item_id}", response=ItemOut)
