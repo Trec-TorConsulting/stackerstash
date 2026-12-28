@@ -1,4 +1,4 @@
-export const WHATS_NEW_VERSION = "2026.12.18.2";
+export const WHATS_NEW_VERSION = "0.21.0";
 
 export interface WhatsNewEntry {
   title: string;
@@ -7,19 +7,19 @@ export interface WhatsNewEntry {
 
 export const WHATS_NEW_ENTRIES: WhatsNewEntry[] = [
   {
-    title: "Streamlined Scan & Add Flow",
+    title: "API-First Scan & Cross-Platform Parity",
     description:
-      "iOS-inspired 2-path capture (Guided Scan + Upload Photos), clean Front/Back photo review cards with one-tap Swap, and progressive-disclosure item details.",
+      "Unified guided camera auto-capture, server-side cutout processing, barcode/QR cert lookup, and offline scan outbox across Web PWA and Mobile.",
   },
   {
-    title: "Tabbed Item Detail & Vault Filter Sheet",
+    title: "iOS Native SDK Uplift & Geiger Serial Tracking",
     description:
-      "Item Detail now organizes Overview, Photos, Specs & Grading, and Verification into clean tabs with a More Actions menu; Collection Vault features a dedicated Filter & Sort modal.",
+      "On-device Vision OCR, acoustic coin ping FFT, Core NFC slab tags, BLE scale/label support, Face ID lock, and Geiger bar back-serial duplicate protection.",
   },
   {
-    title: "Focused Navigation & Dashboard Skeletons",
+    title: "Expanded Numismatic Corpus & Valuation Enrichment",
     description:
-      "Everyday destinations stay front-and-center in Core navigation while specialized tools live neatly under Tools, paired with smoother Portfolio loading states.",
+      "2,292+ reference rows, offline delta sync, Photograde plates, variety/error triage, and faster inverted-index matching.",
   },
 ];
 

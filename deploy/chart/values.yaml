@@ -24,7 +24,7 @@ networkPolicy:
   enabled: true
 
 backend:
-  image: registry.homelab.local/stackerstash-backend:0.1.0
+  image: registry.homelab.local/stackerstash-backend:0.21.0
   replicas: 2
   port: 8000
   resources:
@@ -51,7 +51,7 @@ worker:
       memory: 2Gi
 
 frontend:
-  image: registry.homelab.local/stackerstash-frontend:0.1.0
+  image: registry.homelab.local/stackerstash-frontend:0.21.0
   replicas: 2
   port: 8080
   appleTeamId: ""

@@ -85,9 +85,9 @@ describe("polish-collector-web-experience", () => {
   it("shows What's New once per version key and stays dismissed after reload", () => {
     const { unmount } = render(<WhatsNewDialog version="2026.12.18.2" />);
     expect(screen.getByText(/What's New in Stacker Stash/i)).toBeInTheDocument();
-    expect(screen.getByText(/Streamlined Scan & Add Flow/i)).toBeInTheDocument();
-    expect(screen.getByText(/Tabbed Item Detail & Vault Filter Sheet/i)).toBeInTheDocument();
-    expect(screen.getByText(/Focused Navigation & Dashboard Skeletons/i)).toBeInTheDocument();
+    expect(screen.getByText(/API-First Scan & Cross-Platform Parity/i)).toBeInTheDocument();
+    expect(screen.getByText(/iOS Native SDK Uplift & Geiger Serial Tracking/i)).toBeInTheDocument();
+    expect(screen.getByText(/Expanded Numismatic Corpus & Valuation Enrichment/i)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /Got it/i }));
     expect(screen.queryByText(/What's New in Stacker Stash/i)).not.toBeInTheDocument();
     unmount();
