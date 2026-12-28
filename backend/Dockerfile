@@ -1,4 +1,4 @@
-FROM python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS builder
+FROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76 AS builder
 
 WORKDIR /app
 RUN pip install --no-cache-dir uv==0.7.12
@@ -9,7 +9,7 @@ RUN uv venv /app/.venv \
     && uv pip uninstall --python /app/.venv/bin/python opencv-python \
     && uv pip install --python /app/.venv/bin/python opencv-python-headless
 
-FROM python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+FROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
