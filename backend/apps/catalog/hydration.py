@@ -670,6 +670,64 @@ def _infer_sg_target(item: CollectionItem) -> Decimal | None:
     return None
 
 
+_CMC_INDEX_CACHE: dict[tuple[str, int, str], dict[str, Any]] | None = None
+
+
+def _load_coin_master_index() -> dict[tuple[str, int, str], dict[str, Any]]:
+    global _CMC_INDEX_CACHE
+    if _CMC_INDEX_CACHE is not None:
+        return _CMC_INDEX_CACHE
+    import json
+    from pathlib import Path
+
+    idx: dict[tuple[str, int, str], dict[str, Any]] = {}
+    cmc_path = Path(__file__).resolve().parent / "fixtures" / "reference" / "compiled" / "chunks" / "coin_master_catalog.json"
+    if cmc_path.exists():
+        try:
+            for r in json.loads(cmc_path.read_text(encoding="utf-8")):
+                ser = "".join(ch for ch in str(r.get("series_name") or "").lower() if ch.isalnum())
+                yr = r.get("year")
+                mm = str(r.get("mint_mark") or "").strip().upper()
+                if mm in ("PLAIN", "NONE"):
+                    mm = ""
+                if ser and yr and str(yr).strip().isdigit():
+                    yi = int(str(yr).strip())
+                    idx[(ser, yi, mm)] = r
+                    if mm == "P":
+                        idx.setdefault((ser, yi, ""), r)
+        except Exception as exc:
+            logger.debug("Failed loading coin_master_catalog index: %s", exc)
+    _CMC_INDEX_CACHE = idx
+    return idx
+
+
+def _lookup_coin_master_row(series: str, title: str, year: str, mint_mark: str) -> dict[str, Any] | None:
+    import re
+
+    m_yr = re.search(r"\b(1[7-9]\d{2}|20[0-2]\d)\b", str(year or title or ""))
+    if not m_yr:
+        return None
+    yi = int(m_yr.group(1))
+    mm = (mint_mark or "").strip().upper()
+    if mm in ("PLAIN", "NONE"):
+        mm = ""
+    idx = _load_coin_master_index()
+    ser_norm = "".join(ch for ch in (series or "").lower() if ch.isalnum())
+    if ser_norm:
+        hit = idx.get((ser_norm, yi, mm)) or idx.get((ser_norm, yi, "P")) or idx.get((ser_norm, yi, ""))
+        if hit:
+            return hit
+    t_norm = "".join(ch for ch in (title or "").lower() if ch.isalnum())
+    for (s_key, s_yr, s_mm), row in idx.items():
+        if s_yr != yi:
+            continue
+        if mm and s_mm and s_mm != mm:
+            continue
+        if s_key and s_key in t_norm:
+            return row
+    return None
+
+
 def enrich_item_from_new_corpus_fields(
     item: CollectionItem,
     *,
@@ -814,7 +872,28 @@ def enrich_item_from_new_corpus_fields(
             except Exception as exc:
                 logger.debug("Static spec enrichment skipped for %s: %s", item.id, exc)
 
-        # Key-date tier heuristic from mintage / is_key_date
+        # Key-date tier heuristic & compiled coin_master_catalog fallback (mintage + survival)
+        if not item.mintage or not item.survival_estimate_total or item.key_date_tier in ("", "COMMON", None):
+            cmc_row = _lookup_coin_master_row(item.series or "", item.title or "", item.year or "", item.mint_mark or "")
+            if cmc_row:
+                om = cmc_row.get("original_mintage")
+                if om and int(om) > 0 and not item.mintage:
+                    _set("mintage", int(om), "CMC")
+                st = cmc_row.get("survival_estimate_total")
+                if st and int(st) > 0 and not item.survival_estimate_total:
+                    _set("survival_estimate_total", int(st), "CMC")
+                sm = cmc_row.get("survival_estimate_ms")
+                if sm and int(sm) > 0 and not item.survival_estimate_ms65:
+                    _set("survival_estimate_ms65", int(sm), "CMC")
+                tier = str(cmc_row.get("key_date_tier") or "").upper()
+                if tier in ("KEY", "KEY_DATE"):
+                    _set("is_key_date", True, "CMC")
+                    _set("key_date_tier", "KEY", "CMC", allow_replace_default=True)
+                elif tier == "SEMI_KEY":
+                    _set("key_date_tier", "SEMI_KEY", "CMC", allow_replace_default=True)
+                elif tier == "BETTER_DATE":
+                    _set("key_date_tier", "BETTER_DATE", "CMC", allow_replace_default=True)
+
         if item.is_key_date and item.key_date_tier in ("", "COMMON", None):
             _set("key_date_tier", "KEY", "CORPUS", allow_replace_default=True)
 
@@ -923,14 +1002,26 @@ def enrich_item_from_new_corpus_fields(
 
                 analysis = analyze_us_serial(item.serial_number)
                 if isinstance(analysis, dict):
-                    if analysis.get("is_star_note") or "*" in (item.serial_number or "") or "star" in (item.title or "").lower():
-                        _set("is_star_note", True, "BEP")
-                        star = lookup_star_note_run(item.year or item.series_year or "", item.denomination or "", item.serial_number)
-                        if isinstance(star, dict) and star.get("rarity_tier"):
-                            _set("star_note_rarity_tier", star["rarity_tier"], "BEP", allow_replace_default=True)
                     m_frb = re.match(r"^[A-Z]?([A-L])\d{8}", (item.serial_number or "").strip().upper())
+                    dist_code = m_frb.group(1) if m_frb else (item.frb_district or "")
                     if m_frb:
                         _set("frb_district", m_frb.group(1), "BEP")
+                    if analysis.get("is_star_note") or "*" in (item.serial_number or "") or "star" in (item.title or "").lower():
+                        _set("is_star_note", True, "BEP")
+                        digits_m = re.search(r"(\d{1,8})", item.serial_number or "")
+                        serial_int = int(digits_m.group(1)) if digits_m else 1
+                        series_cand = item.series_year or item.year or ""
+                        m_sy = re.search(r"\b(19\d{2}[-\s]?[A-H]|20\d{2}[-\s]?[A-H]?)\b", item.title or "", re.I)
+                        if m_sy:
+                            series_cand = m_sy.group(1).replace(" ", "")
+                        star = lookup_star_note_run(
+                            series_cand,
+                            item.denomination or "$1",
+                            dist_code,
+                            serial_int,
+                        )
+                        if isinstance(star, dict) and star.get("star_note_rarity_tier"):
+                            _set("star_note_rarity_tier", star["star_note_rarity_tier"], "BEP", allow_replace_default=True)
             except Exception as exc:
                 logger.debug("Banknote serial enrichment skipped for %s: %s", item.id, exc)
         if item.year and not item.series_year:

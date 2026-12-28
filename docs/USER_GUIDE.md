@@ -203,3 +203,12 @@ The native **iOS & Android** app (`mobile/`, React Native) is a full collection 
 
 - Static numismatic, banknote, refiner, and variety reference data is served from public, immutable, CDN-cacheable endpoints (`/api/corpus/manifest.json`, content-addressed chunks, compressed `.sqlite.gz`, and incremental delta patches) completely isolated from private user vault caches.
 - Local/OCR identification short-circuits before Vision AI **only** when confidence is `>= 88%` and required identity fields (e.g., series + year + denomination/mintmark) are resolved. Low-confidence or incomplete matches automatically escalate (or pause offline with a one-tap **Escalate to Vision AI anyway** option when BYOK confirmation guardrails are enabled).
+
+## Static Knowledge Corpus Uplifts #1–#6 (`0.20.38`)
+
+- **U.S. Mintages & Survival Estimates:** `1,040` rows in `coin_master_catalog.csv` (incl. 2025–2026 Semiquincentennial releases) synced directly into `StaticNumismaticSpec` and fallback vault enrichment.
+- **Opt-In TCG & Sports Card Packs:** `6` facts-only offline packs (`pokemon` 258, `mtg` 124, `yugioh` 87, `sports_nfl` 104, `sports_mlb` 100, `sports_nba` 95) served at `/api/v1/catalog/reference/tcg-packs/`.
+- **World & Ancient Coinage:** `149` clean-room entries spanning 25+ countries and ancient empires (incl. 1.5 oz Austrian Silver Philharmonic, Mexico Peso/Libertad, Greece Drachma, pre/post-2016 Chinese Pandas).
+- **BEP Star Notes & World Banknotes:** `651` BEP Star Note print-run rows (1928–2024 incl. `1957-B` Silver Certs & FRNs A–L) and `92` banknote rule rows.
+- **Bullion Refiners & Bar Dimensions:** `242` LBMA, sovereign, boutique, Element Bar (`CP Grade 1 Titanium 1kg`, Copper), Mount Everest Mint, and fractional assay card rows matched dynamically via `lookup_refiner_stamp()`.
+- **Varieties & Cert-Pop Sync:** `418` clean-room VAM/Overton/Sheldon/FS/Error-Ref rows, `37` die marker overlays, and rate-limited `manage.py sync_cert_populations` for graded slab population rollups.

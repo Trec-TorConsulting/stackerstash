@@ -1,14 +1,14 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "packs": {
     "pokemon": {
       "id": "pokemon",
       "name": "Pok\u00e9mon TCG Index",
       "file": "pokemon.json",
-      "sha256": "aba078690946dfa7c195c12bdb44ed01f246a41011e896a2f48e1308fb339a17",
-      "size_bytes": 540,
-      "card_count": 8,
-      "source": "PokemonTCG/pokemon-tcg-data (facts-only)",
+      "sha256": "1483aa7b28ca6abbbab9dba72b37e3eb0b8ef91992c0386737b7c2f343de4399",
+      "size_bytes": 11853,
+      "card_count": 258,
+      "source": "PokemonTCG/pokemon-tcg-data + curated Base Set (facts-only)",
       "license": "Open factual catalog identifiers (no artwork/prices)",
       "schema": [
         "set_code",
@@ -21,9 +21,9 @@
       "id": "mtg",
       "name": "Magic: The Gathering Index",
       "file": "mtg.json",
-      "sha256": "9fdc34c72b8fd70e009ad5386e11eb2804d6ab1ada46e00efa2a6cb66a9ae17c",
-      "size_bytes": 441,
-      "card_count": 7,
+      "sha256": "76ef26a00bc4872dbbe1608d9c1745bb9c1ad4dd2c4baef1e5f4a790e2c51d65",
+      "size_bytes": 5128,
+      "card_count": 124,
       "source": "MTGJSON / Scryfall Bulk (facts-only)",
       "license": "Open factual catalog identifiers (no artwork/prices)",
       "schema": [
@@ -37,11 +37,59 @@
       "id": "yugioh",
       "name": "Yu-Gi-Oh! TCG Index",
       "file": "yugioh.json",
-      "sha256": "f30634466c49c7e69b2e9f57d3de8358e15adb82f636889f6ca54746dd86d93c",
-      "size_bytes": 454,
-      "card_count": 5,
+      "sha256": "6b156dc0651cc946e9fb98011f1c881c14ede34ea58eccda38e167c4822873f6",
+      "size_bytes": 5055,
+      "card_count": 87,
       "source": "YGOPRODeck Open Bulk (facts-only)",
       "license": "Open factual catalog identifiers (no artwork/prices)",
+      "schema": [
+        "set_code",
+        "card_number",
+        "card_name",
+        "rarity"
+      ]
+    },
+    "sports_nfl": {
+      "id": "sports_nfl",
+      "name": "NFL Football Cards Index",
+      "file": "sports_nfl.json",
+      "sha256": "35ca4e52742c5657c2ecf0b7fed18b12e1ef2950c406d80c0638730fbe85c378",
+      "size_bytes": 4658,
+      "card_count": 104,
+      "source": "Topps / Panini public checklist facts (no artwork/prices)",
+      "license": "Clean-Room-Facts",
+      "schema": [
+        "set_code",
+        "card_number",
+        "card_name",
+        "rarity"
+      ]
+    },
+    "sports_mlb": {
+      "id": "sports_mlb",
+      "name": "MLB Baseball Cards Index",
+      "file": "sports_mlb.json",
+      "sha256": "b8cc634ca475be54de6ab5e4e05abe08caf21cc6b45f5c9c41d3e44418ee36a0",
+      "size_bytes": 4636,
+      "card_count": 100,
+      "source": "Topps / Bowman / Panini public checklist facts (no artwork/prices)",
+      "license": "Clean-Room-Facts",
+      "schema": [
+        "set_code",
+        "card_number",
+        "card_name",
+        "rarity"
+      ]
+    },
+    "sports_nba": {
+      "id": "sports_nba",
+      "name": "NBA Basketball Cards Index",
+      "file": "sports_nba.json",
+      "sha256": "db1fccbabd88308f1c10add8bc33888f3dd93ac497bc335da5d0987dc0ec8bcb",
+      "size_bytes": 4391,
+      "card_count": 95,
+      "source": "Panini / Topps / Fleer public checklist facts (no artwork/prices)",
+      "license": "Clean-Room-Facts",
       "schema": [
         "set_code",
         "card_number",
