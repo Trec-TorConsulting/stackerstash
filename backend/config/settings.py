@@ -340,6 +340,26 @@ BILLING_ENFORCE_TIERS = os.getenv("BILLING_ENFORCE_TIERS", "true").lower() in {
 # Server-only platform Gemini for vaults with no vision BYOK. Never return or log this key.
 PLATFORM_GEMINI_API_KEY = os.getenv("PLATFORM_GEMINI_API_KEY", "").strip()
 PLATFORM_GEMINI_MODEL = os.getenv("PLATFORM_GEMINI_MODEL", "").strip()
+
+# Stage 2B: optional CPU ONNX visual embedding narrowing (disabled when path is empty)
+VISUAL_EMBEDDING_MODEL_PATH = os.getenv("VISUAL_EMBEDDING_MODEL_PATH", "").strip()
+VISUAL_EMBEDDING_MODEL_VERSION = (
+    os.getenv("VISUAL_EMBEDDING_MODEL_VERSION", "siglip-base-v1").strip() or "siglip-base-v1"
+)
+VISUAL_EMBEDDING_USE_PGVECTOR = os.getenv("VISUAL_EMBEDDING_USE_PGVECTOR", "false").lower() in {
+    "1",
+    "true",
+    "yes",
+}
+
+# Stage 2C: optional server-side self-hosted Ollama VLM before metered Platform Gemini
+PLATFORM_OLLAMA_URL = os.getenv("PLATFORM_OLLAMA_URL", "").strip()
+PLATFORM_OLLAMA_VISION_MODEL = (
+    os.getenv("PLATFORM_OLLAMA_VISION_MODEL", "qwen2.5vl:7b").strip() or "qwen2.5vl:7b"
+)
+PLATFORM_OLLAMA_TIMEOUT_SECONDS = float(os.getenv("PLATFORM_OLLAMA_TIMEOUT_SECONDS", "18.0"))
+PLATFORM_OLLAMA_MIN_CONFIDENCE = float(os.getenv("PLATFORM_OLLAMA_MIN_CONFIDENCE", "0.70"))
+PLATFORM_OLLAMA_COOLDOWN_SECONDS = int(os.getenv("PLATFORM_OLLAMA_COOLDOWN_SECONDS", "60"))
 PLATFORM_PCGS_API_TOKEN = os.getenv("PLATFORM_PCGS_API_TOKEN", "").strip()
 PLATFORM_PSA_API_TOKEN = os.getenv("PLATFORM_PSA_API_TOKEN", "").strip()
 PLATFORM_NGC_API_TOKEN = os.getenv("PLATFORM_NGC_API_TOKEN", "").strip()

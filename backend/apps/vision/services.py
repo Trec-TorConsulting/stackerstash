@@ -26,7 +26,12 @@ from apps.accounts.models import (
 from apps.catalog.models import CollectionItem
 
 from .models import IdentificationJob
-from .ocr import extract_barcode_hint, extract_text_from_images, parse_ocr_numismatic_hints
+from .ocr import (
+    extract_barcode_hint,
+    extract_barcode_payloads,
+    extract_text_from_images,
+    parse_ocr_numismatic_hints,
+)
 
 register_heif_opener()
 
@@ -1373,6 +1378,8 @@ def _attempt_ocr_fallback(
     precomputed_hints: dict[str, Any] | None = None,
     openai_key: str = "",
     anthropic_key: str = "",
+    require_text_llm: bool = False,
+    skip_text_llm: bool = False,
 ) -> dict[str, Any] | None:
     """Run local OCR, optional text-only LLM structuring, and deterministic catalog enrichment."""
     if deadline is not None and deadline - time.monotonic() < 12.0:
@@ -1402,83 +1409,87 @@ def _attempt_ocr_fallback(
 
     # Try text-only LLM structuring (zero image tokens)
     text_attempts: list[tuple[str, Any]] = []
-    if groq_key:
-        text_attempts.append(
-            (
-                "Groq-Text",
-                lambda: _call_openai_compat_chat(
-                    GROQ_CHAT_URL,
-                    groq_key,
-                    GROQ_TEXT_MODEL,
-                    ocr_prompt,
-                    images=None,
-                    timeout=_text_timeout(),
-                ),
+    if not skip_text_llm:
+        if groq_key:
+            text_attempts.append(
+                (
+                    "Groq-Text",
+                    lambda: _call_openai_compat_chat(
+                        GROQ_CHAT_URL,
+                        groq_key,
+                        GROQ_TEXT_MODEL,
+                        ocr_prompt,
+                        images=None,
+                        timeout=_text_timeout(),
+                    ),
+                )
             )
-        )
-    if openrouter_key:
-        text_attempts.append(
-            (
-                "OpenRouter-Text",
-                lambda: _call_openai_compat_chat(
-                    OPENROUTER_CHAT_URL,
-                    openrouter_key,
-                    OPENROUTER_TEXT_MODEL,
-                    ocr_prompt,
-                    images=None,
-                    extra_headers={
-                        "HTTP-Referer": "https://stackerstash.com",
-                        "X-Title": "Stacker Stash",
-                    },
-                    timeout=_text_timeout(),
-                ),
+        if openrouter_key:
+            text_attempts.append(
+                (
+                    "OpenRouter-Text",
+                    lambda: _call_openai_compat_chat(
+                        OPENROUTER_CHAT_URL,
+                        openrouter_key,
+                        OPENROUTER_TEXT_MODEL,
+                        ocr_prompt,
+                        images=None,
+                        extra_headers={
+                            "HTTP-Referer": "https://stackerstash.com",
+                            "X-Title": "Stacker Stash",
+                        },
+                        timeout=_text_timeout(),
+                    ),
+                )
             )
-        )
-    if gemini_key and not skip_gemini:
-        text_attempts.append(
-            (
-                "Gemini-Text",
-                lambda: _call_gemini_vision_model(
-                    [], gemini_key, ocr_prompt, "gemini-2.5-flash-lite", timeout=_text_timeout()
-                ),
+        if gemini_key and not skip_gemini:
+            text_attempts.append(
+                (
+                    "Gemini-Text",
+                    lambda: _call_gemini_vision_model(
+                        [], gemini_key, ocr_prompt, "gemini-2.5-flash-lite", timeout=_text_timeout()
+                    ),
+                )
             )
-        )
-    if openai_key:
-        text_attempts.append(
-            (
-                "OpenAI-Text",
-                lambda: _call_openai_compat_chat(
-                    OPENAI_CHAT_URL,
-                    openai_key,
-                    OPENAI_TEXT_MODEL,
-                    ocr_prompt,
-                    images=None,
-                    timeout=_text_timeout(),
-                ),
+        if openai_key:
+            text_attempts.append(
+                (
+                    "OpenAI-Text",
+                    lambda: _call_openai_compat_chat(
+                        OPENAI_CHAT_URL,
+                        openai_key,
+                        OPENAI_TEXT_MODEL,
+                        ocr_prompt,
+                        images=None,
+                        timeout=_text_timeout(),
+                    ),
+                )
             )
-        )
-    if anthropic_key:
-        text_attempts.append(
-            (
-                "Claude-Text",
-                lambda: _call_anthropic_messages(
-                    anthropic_key,
-                    ANTHROPIC_TEXT_MODEL,
-                    ocr_prompt,
-                    images=None,
-                    timeout=_text_timeout(),
-                ),
+        if anthropic_key:
+            text_attempts.append(
+                (
+                    "Claude-Text",
+                    lambda: _call_anthropic_messages(
+                        anthropic_key,
+                        ANTHROPIC_TEXT_MODEL,
+                        ocr_prompt,
+                        images=None,
+                        timeout=_text_timeout(),
+                    ),
+                )
             )
-        )
-    if ollama_url and not skip_ollama_text:
-        text_attempts.append(
-            (
-                "Ollama-Text",
-                lambda: _call_ollama_vision(
-                    [], ollama_url, ollama_model, ocr_prompt, timeout=_text_timeout()
-                ),
+        if ollama_url and not skip_ollama_text:
+            text_attempts.append(
+                (
+                    "Ollama-Text",
+                    lambda: _call_ollama_vision(
+                        [], ollama_url, ollama_model, ocr_prompt, timeout=_text_timeout()
+                    ),
+                )
             )
-        )
+
+    if require_text_llm and not text_attempts:
+        return None
 
     for label, fn in text_attempts:
         if deadline is not None and deadline - time.monotonic() < 5.0:
@@ -1489,6 +1500,9 @@ def _attempt_ocr_fallback(
             break
         except Exception as exc:
             logger.debug("OCR text-only LLM (%s) failed: %s", label, _sanitize_error_message(str(exc)))
+
+    if require_text_llm and parsed_res is None:
+        return None
 
     raw_parsed = parsed_res["parsed"] if parsed_res else hints
     candidate = _normalize_candidate(raw_parsed, barcode_hint, ocr_text=ocr_text)
@@ -1625,8 +1639,8 @@ def _build_corpus_rag_context(
             if ref and ref.get("canonical_name"):
                 dims = f" dims={ref['bar_dimensions_mm']}mm" if ref.get("bar_dimensions_mm") else ""
                 facts.append(f"Refiner match: {ref['canonical_name']} ({ref.get('refiner_accreditation', '')}{dims})")
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("Refiner stamp RAG lookup skipped: %s", exc)
     if hints.get("serial_number"):
         facts.append(f"Detected serial: {hints['serial_number']}")
     return facts[:3]
@@ -1659,8 +1673,8 @@ def _enrich_preview_from_corpus(enriched: dict[str, Any], ocr_text: str, hints: 
             enriched.setdefault("refiner_id", ref.get("refiner_id") or "")
             if ref.get("bar_dimensions_mm"):
                 enriched.setdefault("bar_dimensions_mm", ref["bar_dimensions_mm"])
-    except Exception:
-        pass
+    except Exception as exc:
+        logger.debug("Refiner stamp preview enrichment skipped: %s", exc)
     if enriched.get("category") in ("COIN", "SLAB", "ROUND") and not enriched.get("survival_estimate_total"):
         try:
             from apps.catalog.hydration import _lookup_coin_master_row
@@ -1678,8 +1692,8 @@ def _enrich_preview_from_corpus(enriched: dict[str, Any], ocr_text: str, hints: 
                     enriched["mintage"] = int(cmc["original_mintage"])
                 if cmc.get("key_date_tier") and not enriched.get("key_date_tier"):
                     enriched["key_date_tier"] = str(cmc["key_date_tier"]).upper()
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("Coin master row preview enrichment skipped: %s", exc)
     if enriched.get("serial_number") and not enriched.get("star_note_rarity_tier"):
         try:
             from apps.catalog.reference_data.banknote_guru import analyze_us_serial, lookup_star_note_run
@@ -1698,8 +1712,8 @@ def _enrich_preview_from_corpus(enriched: dict[str, Any], ocr_text: str, hints: 
                 )
                 if isinstance(star, dict) and star.get("star_note_rarity_tier"):
                     enriched["star_note_rarity_tier"] = star["star_note_rarity_tier"]
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("Star note preview enrichment skipped: %s", exc)
 
 
 def _record_vision_success(
@@ -2041,6 +2055,120 @@ def _confirm_slab_candidate_with_authority(
     return candidate
 
 
+_PLATFORM_OLLAMA_COOLDOWN_KEY = "vision:platform_ollama:cooldown"
+
+
+def _is_platform_ollama_in_cooldown() -> bool:
+    try:
+        return bool(cache.get(_PLATFORM_OLLAMA_COOLDOWN_KEY))
+    except Exception:
+        return False
+
+
+def _mark_platform_ollama_cooldown() -> None:
+    ttl = max(1, int(getattr(settings, "PLATFORM_OLLAMA_COOLDOWN_SECONDS", 60)))
+    try:
+        cache.set(_PLATFORM_OLLAMA_COOLDOWN_KEY, 1, timeout=ttl)
+    except Exception as exc:
+        logger.debug("Could not persist platform Ollama cooldown: %s", exc)
+
+
+def _identify_with_platform_ollama(
+    *,
+    workspace: Workspace,
+    images: list[tuple[bytes, str]],
+    prompt: str,
+    barcode_hint: str | None,
+    intake_mode: str,
+    deadline: float,
+    provider_errors: list[str],
+    cache_result: bool = True,
+    ocr_text: str = "",
+    ocr_hints: dict[str, Any] | None = None,
+    stage_a_checked: set[tuple[str, str]] | None = None,
+) -> dict[str, Any] | None:
+    """Unmetered server-side self-hosted Ollama VLM tier (Stage 2C) before Platform Gemini."""
+    from apps.accounts.platform_vision import platform_gemini_api_key
+
+    platform_url = str(getattr(settings, "PLATFORM_OLLAMA_URL", "") or "").strip()
+    if not platform_url:
+        return None
+    if _is_platform_ollama_in_cooldown():
+        provider_errors.append("Platform Ollama: Skipped (circuit-breaker cooldown active)")
+        return None
+
+    has_cloud_fallback = bool(platform_gemini_api_key())
+    remaining = deadline - time.monotonic()
+    if has_cloud_fallback and remaining < 10.0:
+        provider_errors.append("Platform Ollama: Skipped (reserving budget for Platform Gemini)")
+        return None
+    if not has_cloud_fallback and remaining < 5.0:
+        provider_errors.append("Platform Ollama: Skipped (request time budget exhausted)")
+        return None
+
+    max_timeout = float(getattr(settings, "PLATFORM_OLLAMA_TIMEOUT_SECONDS", 18.0))
+    timeout = (
+        min(max_timeout, remaining - 8.0)
+        if has_cloud_fallback
+        else min(max_timeout, max(5.0, remaining - 2.0))
+    )
+    model_name = (
+        str(getattr(settings, "PLATFORM_OLLAMA_VISION_MODEL", "qwen2.5vl:7b") or "").strip()
+        or "qwen2.5vl:7b"
+    )
+    min_conf = float(getattr(settings, "PLATFORM_OLLAMA_MIN_CONFIDENCE", 0.70))
+    try:
+        ollama_images = _prepare_images_for_vision(images, max_dimension=768)
+        res = _call_ollama_vision(
+            ollama_images,
+            platform_url,
+            model_name,
+            prompt,
+            timeout=max(3.0, timeout),
+        )
+        parsed = dict(res.get("parsed") or {})
+        if ocr_hints and ocr_hints.get("has_usable_hints"):
+            parsed = _merge_ocr_hints_into_parsed(parsed, ocr_hints)
+            res["parsed"] = parsed
+        title = str(parsed.get("title") or "").strip()
+        try:
+            conf = float(parsed.get("ai_confidence") or 0.0)
+        except (TypeError, ValueError):
+            conf = 0.0
+        if (not title or conf < min_conf) and has_cloud_fallback:
+            provider_errors.append(
+                "Platform Ollama: low confidence or empty title; escalating to Platform Gemini"
+            )
+            return None
+        if not title:
+            provider_errors.append("Platform Ollama: returned empty title")
+            return None
+        logger.info(
+            "platform_ollama identify user_id=%s workspace_id=%s model=%s",
+            workspace.owner_id,
+            workspace.id,
+            model_name,
+        )
+        return _record_vision_success(
+            workspace,
+            "PLATFORM_OLLAMA",
+            res,
+            images,
+            barcode_hint,
+            intake_mode,
+            cache_result=cache_result,
+            ocr_text=ocr_text,
+            deadline=deadline,
+            stage_a_checked=stage_a_checked,
+        )
+    except Exception as exc:
+        _mark_platform_ollama_cooldown()
+        err_msg = _sanitize_error_message(str(exc))
+        logger.warning("Platform Ollama vision failed: %s", err_msg)
+        provider_errors.append(f"Platform Ollama: {err_msg}")
+        return None
+
+
 def _identify_with_platform_gemini(
     *,
     workspace: Workspace,
@@ -2272,6 +2400,67 @@ def identify_images(
     except Exception as exc:
         logger.debug("Pre-vision OCR pass skipped: %s", exc)
 
+    barcode_meta: dict[str, Any] = {}
+    try:
+        barcode_meta = extract_barcode_payloads(images, context_hint=ocr_text) or {}
+    except Exception as exc:
+        logger.debug("Structured barcode decode skipped: %s", exc)
+
+    if barcode_hint and not barcode_meta.get("grading_service"):
+        try:
+            from .barcode_parser import parse_slab_barcode
+
+            parsed_hint = parse_slab_barcode(barcode_hint, context_hint=ocr_text)
+            if isinstance(parsed_hint, dict):
+                if parsed_hint.get("grading_service") and not barcode_meta.get("grading_service"):
+                    barcode_meta["grading_service"] = str(parsed_hint["grading_service"])
+                if parsed_hint.get("cert_number") and not barcode_meta.get("cert_number"):
+                    barcode_meta["cert_number"] = str(parsed_hint["cert_number"])
+                if parsed_hint.get("grade") and not barcode_meta.get("grade"):
+                    barcode_meta["grade"] = str(parsed_hint["grade"])
+                if parsed_hint.get("verification_url") and not barcode_meta.get("verification_url"):
+                    barcode_meta["verification_url"] = str(parsed_hint["verification_url"])
+        except Exception as exc:
+            logger.debug("Barcode hint parse skipped: %s", exc)
+
+    if not barcode_hint and barcode_meta.get("cert_number"):
+        barcode_hint = str(barcode_meta["cert_number"])
+
+    if not hints and (
+        barcode_hint or barcode_meta.get("serial_number") or barcode_meta.get("grading_service")
+    ):
+        try:
+            hints = parse_ocr_numismatic_hints(ocr_text, barcode_hint=barcode_hint)
+        except Exception as exc:
+            logger.debug("Post-barcode hint parse skipped: %s", exc)
+            hints = {}
+
+    if barcode_meta:
+        if barcode_meta.get("cert_number") and not hints.get("cert_number"):
+            hints["cert_number"] = str(barcode_meta["cert_number"])
+            hints["has_usable_hints"] = True
+        bc_svc = str(barcode_meta.get("grading_service") or "").strip().upper()
+        if bc_svc and hints.get("grading_service") in (None, "", "NONE"):
+            hints["grading_service"] = bc_svc
+            hints["looks_like_slab"] = True
+            hints["has_usable_hints"] = True
+            if hints.get("category") in (None, "", "COIN"):
+                if bc_svc in {"PSA", "BGS", "CGC", "SGC", "TAG"} and not hints.get("denomination"):
+                    hints["category"] = "CARD"
+                else:
+                    hints["category"] = "SLAB"
+        if barcode_meta.get("grade") and not hints.get("grade"):
+            hints["grade"] = str(barcode_meta["grade"])
+        if barcode_meta.get("verification_url") and not hints.get("verification_url"):
+            hints["verification_url"] = str(barcode_meta["verification_url"])
+        if barcode_meta.get("serial_number") and not hints.get("serial_number"):
+            hints["serial_number"] = str(barcode_meta["serial_number"])
+            hints["has_usable_hints"] = True
+        if barcode_meta.get("product_code"):
+            hints["barcode_product_code"] = str(barcode_meta["product_code"])
+        if barcode_meta.get("coa_url"):
+            hints["coa_verification_url"] = str(barcode_meta["coa_url"])
+
     if hints.get("grading_service") not in (None, "", "NONE") and hints.get("cert_number"):
         cert_cached = lookup_cert_cache(hints["grading_service"], hints["cert_number"], workspace=workspace)
         if cert_cached:
@@ -2454,6 +2643,70 @@ def identify_images(
     except Exception as exc:
         logger.debug("Collection learning lookup skipped: %s", exc)
 
+    # Stage 2B: CPU ONNX visual embedding narrowing / short-circuit (0 LLM cost, tenant-safe)
+    visual_hints: list[str] = []
+    if identify_mode != "fast_local":
+        try:
+            from apps.vision.embeddings import (
+                VISUAL_SHORT_CIRCUIT_MIN_MARGIN,
+                VISUAL_SHORT_CIRCUIT_MIN_SIM,
+                format_visual_hints,
+                match_visual_embedding,
+            )
+
+            visual_match = match_visual_embedding(vision_images)
+            visual_matches = list(visual_match.get("matches") or [])
+            visual_hints = format_visual_hints(visual_matches)
+            if (
+                not force_vision_ai
+                and not incomplete_slab
+                and visual_matches
+                and float(visual_match.get("top1_similarity") or 0.0) >= VISUAL_SHORT_CIRCUIT_MIN_SIM
+                and float(visual_match.get("margin") or 0.0) >= VISUAL_SHORT_CIRCUIT_MIN_MARGIN
+            ):
+                top1 = visual_matches[0]
+                merged_vis = dict(hints)
+                merged_vis.update(
+                    {
+                        "category": merged_vis.get("category") or top1.get("category") or "COIN",
+                        "series": merged_vis.get("series") or top1.get("series") or "",
+                        "title": merged_vis.get("title") or top1.get("title") or "",
+                        "ai_confidence": float(top1.get("similarity") or 0.0),
+                        "visual_ref_key": top1.get("reference_key") or "",
+                    }
+                )
+                enriched_vis = _enrich_candidate_from_catalog(
+                    _normalize_candidate(merged_vis, barcode_hint, ocr_text=ocr_text),
+                    workspace,
+                )
+                enriched_vis["visual_ref_key"] = top1.get("reference_key") or ""
+                vis_gate = evaluate_confidence_gate(
+                    local_confidence=float(top1.get("similarity") or 0.0),
+                    candidate=enriched_vis,
+                    category=str(enriched_vis.get("category") or "COIN"),
+                    force_vision_ai=force_vision_ai,
+                    allow_ai_escalation=allow_ai_escalation,
+                    incomplete_slab=incomplete_slab,
+                )
+                if vis_gate["should_short_circuit"]:
+                    return _record_vision_success(
+                        workspace,
+                        "VISUAL_EMBEDDING",
+                        {"parsed": enriched_vis, "raw": {"visual_matches": visual_matches}},
+                        images,
+                        barcode_hint,
+                        intake_mode,
+                        warning="Identified locally via visual embedding index (0 AI tokens).",
+                        gate_decision="LOCAL_PASS",
+                        local_confidence=vis_gate["local_confidence"],
+                        escalation_reasons=[],
+                    )
+                if vis_gate["gate_decision"] == "DEFERRED_OFFLINE":
+                    best_local_candidate = best_local_candidate or enriched_vis
+                    last_gate = vis_gate
+        except Exception as exc:
+            logger.debug("Visual embedding lookup skipped: %s", exc)
+
     if identify_mode == "fast_local":
         if hints.get("has_usable_hints"):
             return _record_vision_success(
@@ -2531,11 +2784,21 @@ def identify_images(
     prompt = IDENTIFICATION_PROMPT
     if barcode_hint:
         prompt += f"\nDetected slab barcode/QR hint: {barcode_hint}\n"
+    if hints.get("barcode_product_code"):
+        prompt += f"\nDetected packaging UPC/EAN barcode: {hints['barcode_product_code']}\n"
+    if hints.get("coa_verification_url"):
+        prompt += f"\nDetected COA verification URL: {hints['coa_verification_url']}\n"
     if learned_set_key:
         prompt += f"\nHint: collection learning candidate set_key={learned_set_key} (verify visually).\n"
     rag_facts = _build_corpus_rag_context(ocr_text, hints, static_match)
     if rag_facts:
         prompt += "\nLocal reference hints (verify visually against photo):\n" + "\n".join(f"- {f}" for f in rag_facts) + "\n"
+    if visual_hints:
+        prompt += (
+            "\nVisual similarity hints (verify visually against photo):\n"
+            + "\n".join(f"- {h}" for h in visual_hints)
+            + "\n"
+        )
 
     gemini_key = _get_secret(workspace, ProviderCredential.Provider.GEMINI)
     openai_key = _get_secret(workspace, ProviderCredential.Provider.OPENAI_API_KEY)
@@ -2552,6 +2815,8 @@ def identify_images(
     ollama_failed = False
     gemini_quota_hit = False
     ocr_text_attempted = False
+    ocr_text_llm_tried = False
+    ocr_catalog_fallback: dict[str, Any] | None = None
 
     # 3. Text-only LLM tier when OCR extracted rich text (avoids sending image tokens)
     if (
@@ -2561,7 +2826,7 @@ def identify_images(
         and len(ocr_text.strip()) >= 25
         and hints.get("has_usable_hints")
     ):
-        ocr_text_attempted = True
+        ocr_text_llm_tried = True
         ocr_text_res = _attempt_ocr_fallback(
             workspace=workspace,
             images=images,
@@ -2581,54 +2846,55 @@ def identify_images(
             precomputed_hints=hints,
             openai_key=openai_key,
             anthropic_key=anthropic_key,
+            require_text_llm=True,
         )
-        if (
-            ocr_text_res is not None
-            and ocr_text_res.get("provider_used") == "OCR_TEXT"
-            and (ocr_text_res.get("candidate", {}).get("title") or "").strip()
-        ):
-            ocr_ai_conf = (ocr_text_res.get("candidate") or {}).get("ai_confidence")
-            if not is_ocr_text_confident(ocr_ai_conf):
-                provider_errors.append(
-                    "OCR_TEXT: confidence below 0.70; escalating to Vision"
-                )
-            elif _ocr_text_candidate_is_grounded(ocr_text, hints, ocr_text_res.get("candidate")):
-                confirmed_cand = _confirm_slab_candidate_with_authority(
-                    ocr_text_res["candidate"],
-                    workspace=workspace,
-                    deadline=deadline,
-                    stage_a_checked=stage_a_checked,
-                )
-                ocr_text_res["candidate"] = confirmed_cand
-                ocr_text_res["cert_verification_status"] = str(confirmed_cand.get("cert_verification_status") or "")
-                ocr_text_res["cert_verification_source"] = str(confirmed_cand.get("cert_verification_source") or "")
-                ocr_text_res["cert_verification_url"] = str(
-                    confirmed_cand.get("cert_verification_url") or confirmed_cand.get("verification_url") or ""
-                )
-                ocr_text_res["cert_warnings"] = list(confirmed_cand.get("cert_warnings") or [])
-                ocr_text_res["gate_decision"] = "ESCALATED_TEXT_LLM"
-                ocr_text_res["local_confidence"] = (
-                    (last_gate or {}).get("local_confidence")
-                    if last_gate
-                    else round(float(ocr_ai_conf or 0.0), 4)
-                )
-                ocr_text_res["escalation_reasons"] = list((last_gate or {}).get("escalation_reasons") or [])
-                try:
-                    from apps.vision.cache import store_image_cache
+        if ocr_text_res is not None and ocr_text_res.get("provider_used") == "OCR_CATALOG":
+            ocr_catalog_fallback = ocr_text_res
+        elif ocr_text_res is not None and ocr_text_res.get("provider_used") == "OCR_TEXT":
+            ocr_text_attempted = True
+            if (ocr_text_res.get("candidate", {}).get("title") or "").strip():
+                ocr_ai_conf = (ocr_text_res.get("candidate") or {}).get("ai_confidence")
+                if not is_ocr_text_confident(ocr_ai_conf):
+                    provider_errors.append(
+                        "OCR_TEXT: confidence below 0.70; escalating to Vision"
+                    )
+                elif _ocr_text_candidate_is_grounded(ocr_text, hints, ocr_text_res.get("candidate")):
+                    confirmed_cand = _confirm_slab_candidate_with_authority(
+                        ocr_text_res["candidate"],
+                        workspace=workspace,
+                        deadline=deadline,
+                        stage_a_checked=stage_a_checked,
+                    )
+                    ocr_text_res["candidate"] = confirmed_cand
+                    ocr_text_res["cert_verification_status"] = str(confirmed_cand.get("cert_verification_status") or "")
+                    ocr_text_res["cert_verification_source"] = str(confirmed_cand.get("cert_verification_source") or "")
+                    ocr_text_res["cert_verification_url"] = str(
+                        confirmed_cand.get("cert_verification_url") or confirmed_cand.get("verification_url") or ""
+                    )
+                    ocr_text_res["cert_warnings"] = list(confirmed_cand.get("cert_warnings") or [])
+                    ocr_text_res["gate_decision"] = "ESCALATED_TEXT_LLM"
+                    ocr_text_res["local_confidence"] = (
+                        (last_gate or {}).get("local_confidence")
+                        if last_gate
+                        else round(float(ocr_ai_conf or 0.0), 4)
+                    )
+                    ocr_text_res["escalation_reasons"] = list((last_gate or {}).get("escalation_reasons") or [])
+                    try:
+                        from apps.vision.cache import store_image_cache
 
-                    store_image_cache(workspace, images, "OCR_TEXT", ocr_text_res["candidate"])
-                except Exception as exc:
-                    logger.debug("Skipped OCR text image cache store: %s", exc)
-                ocr_text_res["warning"] = "Identified via OCR + text-only LLM (zero image tokens)."
-                return ocr_text_res
-            else:
-                provider_errors.append(
-                    "OCR_TEXT: rejected ungrounded candidate; escalating to Vision"
-                )
-                logger.info(
-                    "OCR_TEXT grounding failed for title=%s; continuing to Vision",
-                    (ocr_text_res.get("candidate") or {}).get("title"),
-                )
+                        store_image_cache(workspace, images, "OCR_TEXT", ocr_text_res["candidate"])
+                    except Exception as exc:
+                        logger.debug("Skipped OCR text image cache store: %s", exc)
+                    ocr_text_res["warning"] = "Identified via OCR + text-only LLM (zero image tokens)."
+                    return ocr_text_res
+                else:
+                    provider_errors.append(
+                        "OCR_TEXT: rejected ungrounded candidate; escalating to Vision"
+                    )
+                    logger.info(
+                        "OCR_TEXT grounding failed for title=%s; continuing to Vision",
+                        (ocr_text_res.get("candidate") or {}).get("title"),
+                    )
 
     if not allow_ai_escalation and not force_vision_ai:
         deferred_cand = _normalize_candidate(
@@ -2667,6 +2933,23 @@ def identify_images(
         gemini_key or openai_key or anthropic_key or groq_key or openrouter_key or ollama_url
     )
     if not has_byok:
+        # Stage 2C: unmetered self-hosted Platform Ollama VLM before metered cloud Gemini
+        platform_ollama_hit = _identify_with_platform_ollama(
+            workspace=workspace,
+            images=images,
+            prompt=prompt,
+            barcode_hint=barcode_hint,
+            intake_mode=intake_mode,
+            deadline=deadline,
+            provider_errors=provider_errors,
+            cache_result=not any_severely_blurry,
+            ocr_text=ocr_text,
+            ocr_hints=hints,
+            stage_a_checked=stage_a_checked,
+        )
+        if platform_ollama_hit is not None:
+            return platform_ollama_hit
+        # Stage 2A: metered cloud Platform Gemini strictly as last-resort platform VLM
         platform_hit = _identify_with_platform_gemini(
             workspace=workspace,
             images=images,
@@ -2916,7 +3199,17 @@ def identify_images(
                 logger.warning("Ollama vision failed: %s", err_msg)
                 provider_errors.append(f"Ollama: {err_msg}")
 
-    if not force_vision_ai and not ocr_text_attempted and deadline - time.monotonic() >= 12.0:
+    if not force_vision_ai and ocr_catalog_fallback is not None:
+        ocr_catalog_fallback["provider_errors"] = list(provider_errors)
+        ocr_catalog_fallback["quota_deferred"] = bool(
+            gemini_quota_hit or any(_is_quota_error(e) for e in provider_errors)
+        )
+        ocr_catalog_fallback["warning"] = _sanitize_identify_user_warning(
+            "Vision AI unavailable; pre-filled using local OCR fallback (OCR_CATALOG).",
+            provider_errors,
+        )
+        return ocr_catalog_fallback
+    elif not force_vision_ai and not ocr_text_attempted and deadline - time.monotonic() >= 12.0:
         ocr_result = _attempt_ocr_fallback(
             workspace=workspace,
             images=images,
@@ -2936,6 +3229,7 @@ def identify_images(
             precomputed_hints=hints if hints.get("has_usable_hints") else None,
             openai_key=openai_key,
             anthropic_key=anthropic_key,
+            skip_text_llm=ocr_text_llm_tried,
         )
         if ocr_result is not None:
             if ocr_result.get("provider_used") == "OCR_TEXT" and not _ocr_text_candidate_is_grounded(

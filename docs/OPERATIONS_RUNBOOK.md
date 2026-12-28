@@ -69,3 +69,30 @@ Local DEBUG remains exempt. `manage.py` / container startup fails when `DJANGO_D
 - **Seed Collection Completeness Packs:** `python manage.py seed_collection_packs` populates/updates static set checklists for Collection Completeness reports.
 - **Local Pricing Registry Sync:** Celery Beat runs the daily local pricing sync; operators can also trigger `python manage.py sync_local_pricing` manually.
 - **Vault Valuation Recalibration:** `python manage.py recalibrate_vault_valuations` re-runs completeness, photo weight/identity checks, and spec-guarded valuation recalibration across vaults.
+
+## 8. Tiered Visual Identification Cascade (Stage 2B → 2C → 2A)
+For vaults with no vision BYOK credentials, identification runs deterministic tiers (`CACHE`, `zxing-cpp` 1D/2D barcodes, `RapidOCR`, `CERT_LOOKUP`, `LOCAL_CATALOG`, `COLLECTION_LEARNING`) followed by:
+1. **Stage 2B — Local CPU Visual Embeddings (`VISUAL_EMBEDDING`, \$0, unmetered):**
+   - `VISUAL_EMBEDDING_MODEL_PATH`: path to quantized ONNX encoder (e.g., SigLIP/DINOv2). Leave empty to disable cleanly.
+   - `VISUAL_EMBEDDING_MODEL_VERSION`: embedding schema version (default `siglip-base-v1`).
+   - `VISUAL_EMBEDDING_USE_PGVECTOR`: `true` on Postgres with `pgvector` installed; defaults to `false` (NumPy cosine fallback with full SQLite/Postgres parity).
+   - Build/refresh index: `python manage.py build_visual_reference_index --manifest /path/to/manifest.json` (optional `--include-public-certs` for opted-in `PublicCertIdentity.official_images`).
+2. **Stage 2C — Platform Self-Hosted Ollama VLM (`PLATFORM_OLLAMA`, \$0, unmetered):**
+   - `OLLAMA_ALLOWED_HOSTS=ollama.ollama.svc.cluster.local` (required by SSRF allowlist in production).
+   - `PLATFORM_OLLAMA_URL=http://ollama.ollama.svc.cluster.local:11434` (leave empty to disable).
+   - `PLATFORM_OLLAMA_VISION_MODEL=qwen2.5vl:7b`
+   - `PLATFORM_OLLAMA_TIMEOUT_SECONDS=18.0` (automatically reserves `>= 8.0s` for Stage 2A when `PLATFORM_GEMINI_API_KEY` is configured).
+   - `PLATFORM_OLLAMA_MIN_CONFIDENCE=0.70` (lower confidence escalates to Stage 2A).
+   - `PLATFORM_OLLAMA_COOLDOWN_SECONDS=60` (Redis circuit-breaker TTL on timeout/connection/5xx failures).
+3. **Stage 2A — Metered Cloud Platform Gemini (`PLATFORM_GEMINI`, last resort):**
+   - `PLATFORM_GEMINI_API_KEY`: server-only secret held in `stackerstash-secrets`; only invoked and metered when 2B and 2C do not resolve.
+
+### Enabling on HomeLab K3S
+Configure non-secret env vars in `stackerstash-secrets` or chart values (`~/Projects/Personal/HomeLab-Redo/stackerstash/values.yaml`), never `deploy/chart/`, and roll out backend/worker pods:
+
+```bash
+kubectl patch secret stackerstash-secrets -n stackerstash --type merge -p '{"stringData":{"OLLAMA_ALLOWED_HOSTS":"ollama.ollama.svc.cluster.local","PLATFORM_OLLAMA_URL":"http://ollama.ollama.svc.cluster.local:11434","PLATFORM_OLLAMA_VISION_MODEL":"qwen2.5vl:7b"}}'
+kubectl rollout restart deployment/stackerstash-backend deployment/stackerstash-worker -n stackerstash
+```
+
+To roll back instantly, remove/blank `PLATFORM_OLLAMA_URL` and/or `VISUAL_EMBEDDING_MODEL_PATH` and restart deployments.

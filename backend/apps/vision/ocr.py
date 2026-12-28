@@ -7,6 +7,7 @@ import re
 import threading
 import time
 from typing import Any
+from urllib.parse import parse_qs, urlparse
 
 from PIL import Image, ImageOps
 
@@ -105,35 +106,258 @@ def extract_text_from_images(
     return "\n".join(lines)[:max_chars]
 
 
-def extract_barcode_hint(images: list[tuple[bytes, str]]) -> str:
-    """
-    Decode QR codes from uploaded images (e.g. PCGS/NGC/PMG slab QR codes)
-    and extract any embedded certification number. Returns empty string if none found.
-    """
+_RETAIL_BARCODE_FORMATS = frozenset({"UPCA", "UPCE", "EAN13", "EAN8"})
+_SAFE_TOKEN_RE = re.compile(r"^[A-Za-z0-9-]{4,24}$")
+_PURE_CERT_DIGITS_RE = re.compile(r"^\d{7,10}$")
+_PURE_HYPHEN_CERT_RE = re.compile(r"^\d{7,8}-\d{3}$")
+_PURE_PRODUCT_CODE_RE = re.compile(r"^\d{8,14}$")
+_ASSAY_SERIAL_RE = re.compile(r"^[A-Z]{1,3}-?\d{5,10}$")
+_LABELED_SERIAL_RE = re.compile(
+    r"^(?:S/?N|SERIAL(?:\s*NO\.?)?)\s*[:#-]?\s*([A-Za-z0-9-]{4,24})$",
+    re.I,
+)
+_TAG_CONTEXT_RE = re.compile(
+    r"\b(?:TAG|CARD|POK[EÉ]MON|TOPPS|PANINI|BOWMAN|UPPER\s+DECK|MAGIC|MTG|YU-?GI-?OH|LORCANA|ONE\s+PIECE|SPORTS)\b",
+    re.I,
+)
+_ALLOWLISTED_COA_HOSTS: tuple[str, ...] = (
+    "pamp.com",
+    "veriscan.com",
+    "geiger-edelmetalle.de",
+    "geiger-edelmetalle.com",
+    "valcambi.com",
+    "perthmint.com",
+    "mint.ca",
+    "usmint.gov",
+    "royalmint.com",
+    "heraeus.com",
+    "argor-heraeus.com",
+    "scottsdalemint.com",
+    "sunshinemint.com",
+    "asahirefining.com",
+    "goldback.com",
+    "apmex.com",
+    "jmbullion.com",
+)
+
+
+def _decode_barcodes_from_image(img: Image.Image) -> list[tuple[str, str]]:
+    """Decode 1D/2D barcodes and QR codes from a PIL RGB image using zxing-cpp with OpenCV QR fallback."""
+    found: list[tuple[str, str]] = []
+    seen: set[tuple[str, str]] = set()
+
+    try:
+        import zxingcpp
+
+        results = zxingcpp.read_barcodes(
+            img,
+            try_rotate=True,
+            try_downscale=True,
+            try_invert=True,
+        )
+        for res in results:
+            if not getattr(res, "valid", True):
+                continue
+            txt = str(getattr(res, "text", "") or "").strip()
+            fmt = re.sub(r"[^A-Za-z0-9]", "", str(getattr(res, "format", "") or "")).upper()
+            if txt and (txt, fmt) not in seen:
+                seen.add((txt, fmt))
+                found.append((txt, fmt))
+    except Exception as exc:
+        logger.debug("zxing-cpp barcode decode skipped/failed: %s", exc)
+
+    if found:
+        return found
+
     try:
         import cv2
         import numpy as np
-    except Exception:
-        return ""
 
-    detector = cv2.QRCodeDetector()
+        detector = cv2.QRCodeDetector()
+        arr = cv2.cvtColor(np.array(img), cv2.COLOR_RGB2BGR)
+        data, _, _ = detector.detectAndDecode(arr)
+        txt = (data or "").strip()
+        if txt:
+            found.append((txt, "QRCODE"))
+    except Exception as exc:
+        logger.debug("QR barcode OpenCV fallback failed: %s", exc)
+
+    return found
+
+
+def _classify_barcode_payload(
+    raw_text: str,
+    barcode_format: str,
+    *,
+    context_hint: str = "",
+) -> dict[str, Any]:
+    """Validate and classify a decoded 1D/2D barcode payload into slab, serial, product code, or COA URL."""
+    clean = (raw_text or "").strip()
+    if not clean or len(clean) > 512 or ".." in clean or any(ch in clean for ch in ("\r", "\n", "\x00")):
+        return {}
+
+    fmt = re.sub(r"[^A-Za-z0-9]", "", barcode_format or "").upper()
+
+    # Retail packaging barcode (UPC/EAN on mint boxes / COAs) — never treat as slab cert_number.
+    if fmt in _RETAIL_BARCODE_FORMATS and _PURE_PRODUCT_CODE_RE.fullmatch(clean):
+        return {"kind": "product_code", "product_code": clean, "barcode_format": fmt}
+
+    from .barcode_parser import parse_slab_barcode
+
+    parsed = parse_slab_barcode(clean, context_hint=context_hint)
+    if parsed is not None:
+        bf = parsed.get("barcode_format")
+        cert = str(parsed.get("cert_number") or "").strip()
+        if bf == "URL" and _SAFE_TOKEN_RE.fullmatch(cert):
+            return {
+                "kind": "slab",
+                "cert_number": cert,
+                "grading_service": str(parsed.get("grading_service") or ""),
+                "grade": str(parsed.get("grade") or ""),
+                "verification_url": str(parsed.get("verification_url") or ""),
+                "barcode_format": fmt,
+            }
+        if bf == "PCGS_COMPOSITE" and _SAFE_TOKEN_RE.fullmatch(cert):
+            return {
+                "kind": "slab",
+                "cert_number": cert,
+                "grading_service": "PCGS",
+                "grade": str(parsed.get("grade") or ""),
+                "verification_url": str(parsed.get("verification_url") or ""),
+                "barcode_format": fmt,
+            }
+        if bf == "HYPHENATED_NGC_PMG" and _PURE_HYPHEN_CERT_RE.fullmatch(clean):
+            return {
+                "kind": "slab",
+                "cert_number": cert,
+                "grading_service": str(parsed.get("grading_service") or ""),
+                "grade": "",
+                "verification_url": str(parsed.get("verification_url") or ""),
+                "barcode_format": fmt,
+            }
+        if bf == "TAG_ALNUM" and _SAFE_TOKEN_RE.fullmatch(cert):
+            # Disambiguate TAG graded card cert vs bullion/COA assay serial (e.g. Geiger A1234567, PAMP C012345).
+            if _TAG_CONTEXT_RE.search(context_hint or ""):
+                return {
+                    "kind": "slab",
+                    "cert_number": cert,
+                    "grading_service": "TAG",
+                    "grade": "",
+                    "verification_url": str(parsed.get("verification_url") or ""),
+                    "barcode_format": fmt,
+                }
+            if _ASSAY_SERIAL_RE.fullmatch(clean.upper()):
+                return {"kind": "serial", "serial_number": clean.upper(), "barcode_format": fmt}
+            return {}
+        if bf == "NUMERIC_6" and parsed.get("grading_service") and _SAFE_TOKEN_RE.fullmatch(cert):
+            return {
+                "kind": "slab",
+                "cert_number": cert,
+                "grading_service": str(parsed["grading_service"]),
+                "grade": "",
+                "verification_url": str(parsed.get("verification_url") or ""),
+                "barcode_format": fmt,
+            }
+        if bf == "NUMERIC_AMBIGUOUS" and _PURE_CERT_DIGITS_RE.fullmatch(clean):
+            return {
+                "kind": "slab",
+                "cert_number": cert,
+                "grading_service": str(parsed.get("grading_service") or ""),
+                "grade": "",
+                "verification_url": str(parsed.get("verification_url") or ""),
+                "barcode_format": fmt,
+            }
+
+    # Explicitly labeled or bullion COA / assay serial barcode.
+    labeled_serial = _LABELED_SERIAL_RE.fullmatch(clean)
+    if labeled_serial:
+        return {
+            "kind": "serial",
+            "serial_number": labeled_serial.group(1).upper(),
+            "barcode_format": fmt,
+        }
+    if _ASSAY_SERIAL_RE.fullmatch(clean.upper()):
+        return {"kind": "serial", "serial_number": clean.upper(), "barcode_format": fmt}
+
+    # Allowlisted mint / refiner HTTPS COA verification QR URL.
+    parsed_url = urlparse(clean)
+    hostname = (parsed_url.hostname or "").lower()
+    if parsed_url.scheme.lower() == "https" and hostname and any(
+        hostname == allowed or hostname.endswith(f".{allowed}") for allowed in _ALLOWLISTED_COA_HOSTS
+    ):
+        query_params = parse_qs(parsed_url.query)
+        serial_found = ""
+        for param_name in ("serial", "sn", "cert", "code", "id"):
+            values = query_params.get(param_name)
+            if not values:
+                continue
+            cand = str(values[0] or "").strip()
+            if _SAFE_TOKEN_RE.fullmatch(cand):
+                serial_found = cand.upper()
+                break
+        return {
+            "kind": "coa_url",
+            "coa_url": clean,
+            "serial_number": serial_found,
+            "barcode_format": fmt,
+        }
+
+    return {}
+
+
+def extract_barcode_payloads(
+    images: list[tuple[bytes, str]],
+    *,
+    context_hint: str = "",
+) -> dict[str, Any]:
+    """Decode 1D/2D barcodes and QR codes across images and aggregate validated slab/COA metadata."""
+    aggregated: dict[str, Any] = {
+        "cert_number": "",
+        "grading_service": "",
+        "grade": "",
+        "verification_url": "",
+        "serial_number": "",
+        "product_code": "",
+        "coa_url": "",
+        "barcode_format": "",
+    }
     for img_bytes, _ in images:
         try:
-            img, _ = safe_open_image(img_bytes, draft_max_dimension=1200)
+            img, _ = safe_open_image(img_bytes, draft_max_dimension=1600)
             img = img.convert("RGB")
-            if max(img.size) > 1200:
-                img.thumbnail((1200, 1200), Image.Resampling.LANCZOS)
-            arr = cv2.cvtColor(np.array(img), cv2.COLOR_RGB2BGR)
-            data, _, _ = detector.detectAndDecode(arr)
-            if not data:
-                continue
-            m = re.search(r"(\d{7,10}(?:-\d{3})?)", data)
-            if m:
-                return m.group(1)
+            if max(img.size) > 1600:
+                img.thumbnail((1600, 1600), Image.Resampling.LANCZOS)
+            decoded = _decode_barcodes_from_image(img)
         except Exception as exc:
-            logger.debug("QR barcode rotation variant decode failed: %s", exc)
+            logger.debug("Barcode extraction skipped for image: %s", exc)
             continue
-    return ""
+
+        for raw_text, fmt in decoded:
+            classified = _classify_barcode_payload(raw_text, fmt, context_hint=context_hint)
+            if not classified:
+                continue
+            if not aggregated["barcode_format"] and classified.get("barcode_format"):
+                aggregated["barcode_format"] = classified["barcode_format"]
+            for field in (
+                "cert_number",
+                "grading_service",
+                "grade",
+                "verification_url",
+                "serial_number",
+                "product_code",
+                "coa_url",
+            ):
+                if not aggregated[field] and classified.get(field):
+                    aggregated[field] = classified[field]
+    return aggregated
+
+
+def extract_barcode_hint(images: list[tuple[bytes, str]]) -> str:
+    """
+    Decode 1D/2D barcodes and QR codes from uploaded images (e.g. PCGS/NGC/PMG/PSA slab codes)
+    and return any validated certification number. Returns empty string if none found.
+    """
+    return str(extract_barcode_payloads(images).get("cert_number") or "")
 
 
 _WORD_DENOM_MAP: list[tuple[re.Pattern[str], str]] = [
