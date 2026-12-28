@@ -790,5 +790,60 @@ def test_identify_images_stage_2b_short_circuit_and_prompt_hints(
     assert "Morgan Silver Dollar" in user_text
 
 
+@pytest.mark.django_db
+def test_build_ollama_prompt_and_single_composite_for_platform_ollama(
+    user_a, monkeypatch, settings
+):
+    from django.core.cache import cache
+
+    # _build_ollama_prompt shrinks IDENTIFICATION_PROMPT and keeps dynamic hints safely bounded
+    assert services._build_ollama_prompt(services.IDENTIFICATION_PROMPT) == (
+        services.OLLAMA_IDENTIFICATION_PROMPT
+    )
+    tail = "\nDetected slab barcode/QR hint: 53646429\nVisual similarity hints: Morgan\n" + ("x" * 2500)
+    compact = services._build_ollama_prompt(services.IDENTIFICATION_PROMPT + tail, max_tail_chars=200)
+    assert compact.startswith(services.OLLAMA_IDENTIFICATION_PROMPT)
+    assert "53646429" in compact
+    assert len(compact) <= len(services.OLLAMA_IDENTIFICATION_PROMPT) + 210
+    assert len(services._build_ollama_prompt("A" * 5000, max_tail_chars=100)) == (
+        len(services.OLLAMA_IDENTIFICATION_PROMPT) + 100
+    )
+
+    # _identify_with_platform_ollama sends a single 768px composite even for 2 input photos
+    settings.PLATFORM_OLLAMA_URL = "http://ollama.ollama.svc.cluster.local:11434"
+    settings.PLATFORM_OLLAMA_VISION_MODEL = "qwen3-vl:4b"
+    settings.PLATFORM_GEMINI_API_KEY = ""
+    cache.delete(services._PLATFORM_OLLAMA_COOLDOWN_KEY)
+    _, ws, _ = user_a
+
+    captured: dict = {}
+
+    def fake_ollama(imgs, url, model, prompt, timeout=25.0):
+        captured["num_images"] = len(imgs)
+        captured["prompt"] = prompt
+        captured["model"] = model
+        return {
+            "parsed": {"title": "1921 Morgan Dollar", "category": "COIN", "ai_confidence": 0.9},
+            "raw": {},
+        }
+
+    monkeypatch.setattr(services, "_call_ollama_vision", fake_ollama)
+    res = services._identify_with_platform_ollama(
+        workspace=ws,
+        images=[(_make_jpeg((800, 600), (80, 80, 80)), "image/jpeg"), (_make_jpeg((800, 600), (120, 120, 120)), "image/jpeg")],
+        prompt=services.IDENTIFICATION_PROMPT + "\nLocal OCR text: 1921 MORGAN\n",
+        barcode_hint=None,
+        intake_mode="camera",
+        deadline=services.time.monotonic() + 30.0,
+        provider_errors=[],
+    )
+    assert res is not None and res["provider_used"] == "PLATFORM_OLLAMA"
+    assert captured["num_images"] == 1
+    assert captured["model"] == "qwen3-vl:4b"
+    assert captured["prompt"].startswith(services.OLLAMA_IDENTIFICATION_PROMPT)
+    assert "1921 MORGAN" in captured["prompt"]
+
+
+
 
 
