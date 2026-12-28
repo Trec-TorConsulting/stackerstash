@@ -149,3 +149,72 @@ def test_phase0_full_seed_and_snapshot_cache_and_preview_enrichment() -> None:
     sync_res = sync_slab_cert_populations(limit=5, dry_run=True)
     assert sync_res["dry_run"] is True
     assert set(sync_res["services"]) == {"PCGS", "NGC", "CACG", "ANACS"}
+
+
+@pytest.mark.django_db
+def test_inverted_token_index_speed_and_parity() -> None:
+    import time
+
+    seed_static_reference_catalog()
+    clear_static_reference_snapshot_cache()
+    # Warm snapshot once
+    warm = match_static_reference("1921 MORGAN DOLLAR", {"year": "1921"})
+    assert warm is not None and warm["matched"] is True
+
+    # Verify exact parity on canonical precision items
+    expected = [
+        ("1916-D MERCURY DIME", {"year": "1916", "mint_mark": "D"}, "us_mercury_1916_d"),
+        ("1960-D LINCOLN MEMORIAL CENT", {"year": "1960", "mint_mark": "D"}, "us_lincoln_mem_1960_d"),
+        ("2026-D JEFFERSON NICKEL", {"year": "2026", "mint_mark": "D"}, "us_jefferson_2026_d"),
+    ]
+    for q, h, want in expected:
+        res = match_static_reference(q, h)
+        assert res is not None and res["key"] == want, f"{q}: expected {want}, got {res and res.get('key')}"
+
+    # Benchmark 300 distinct queries bypassing Redis cache via unique trailing tokens
+    base_queries = [
+        ("1893-S MORGAN SILVER DOLLAR", {"year": "1893", "mint_mark": "S"}),
+        ("1955 LINCOLN CENT DOUBLED DIE", {"year": "1955"}),
+        ("1937-D BUFFALO NICKEL", {"year": "1937", "mint_mark": "D"}),
+        ("2024 AMERICAN SILVER EAGLE", {"year": "2024"}),
+        ("PAMP SUISSE 10 OZ SILVER BAR", {}),
+        ("GEIGER EDELMETALLE 100G SILVER BAR", {}),
+        ("CANADIAN SILVER MAPLE LEAF 1 OZ", {}),
+        ("SOUTH AFRICAN KRUGERRAND 1 OZ", {}),
+        ("AUSTRALIAN SILVER KANGAROO 1 OZ", {}),
+        ("1921 PEACE DOLLAR", {"year": "1921"}),
+    ]
+    t0 = time.monotonic()
+    for i in range(300):
+        q, h = base_queries[i % len(base_queries)]
+        match_static_reference(f"{q} QIDX{i}", h)
+    elapsed = time.monotonic() - t0
+    assert elapsed < 2.0, f"Inverted index took too long for 300 cold-cache queries: {elapsed:.2f}s"
+
+
+@pytest.mark.django_db
+def test_recalibrate_hydration_runs_corpus_enrichment(user_a) -> None:
+    from apps.catalog.models import CollectionItem
+    from apps.valuation.management.commands.recalibrate_vault_valuations import _apply_hydration
+
+    _user, ws, _tok = user_a
+    seed_static_reference_catalog()
+    bar = CollectionItem.objects.create(
+        workspace=ws,
+        category="BAR",
+        title="Geiger Edelmetalle 50g Silver Bar",
+    )
+    _apply_hydration(bar, pcgs_token="", numista_key="")
+    assert bar.refiner_id
+    assert bar.bar_dimensions_mm
+
+    coin = CollectionItem.objects.create(
+        workspace=ws,
+        category="COIN",
+        title="1921-D Morgan Dollar",
+        series="Morgan Dollar",
+        year="1921",
+        mint_mark="D",
+    )
+    _apply_hydration(coin, pcgs_token="", numista_key="")
+    assert coin.survival_estimate_total is not None and coin.survival_estimate_total > 0
