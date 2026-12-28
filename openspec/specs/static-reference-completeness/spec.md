@@ -141,3 +141,32 @@ The static corpus SHALL include at least 900 U.S. Mint date/mint rows in `coin_m
 #### Scenario: Dynamic lookup resolves Titanium 1kg bar and Geiger 50g dimensions
 - **WHEN** `lookup_refiner_stamp("1000g Titanium Bar, Cp Grade 1")` or `lookup_refiner_stamp("Geiger Edelmetalle 50g Silver Bar")` is called
 - **THEN** it returns the matching `refiner_id`, `canonical_name`, `refiner_accreditation`, and non-empty `bar_dimensions_mm`
+
+### Requirement: Full Compiled Corpus Sync Into Postgres
+The static reference seeder SHALL upsert all rows from compiled `coin_master_catalog`, `world_ancient`, `banknotes`, `bullion_refiners`, `varieties_errors`, and `tcg_packs` datasets into Postgres and bump `ref:match:version` without introducing any static USD price fields.
+
+#### Scenario: Expanded corpus rows are persisted on seed
+- **WHEN** `seed_static_reference_catalog()` runs after corpus compilation
+- **THEN** Postgres contains all rows from world/ancient, banknotes, bullion refiners, varieties, U.S. coin master catalog, and compiled TCG/Sports packs
+- **AND** `ref:match:version` is incremented so cached snapshots refresh automatically
+
+### Requirement: Comprehensive U.S. Coinage Date and Survival Matrix
+`data/corpus/coin_master_catalog.csv` SHALL contain at least 2,600 clean-room U.S. coinage and modern bullion rows spanning 1793–2026 with `original_mintage`, `survival_estimate_total`, `survival_estimate_ms`, and `key_date_tier` fields and zero USD price columns.
+
+#### Scenario: Complete U.S. series coverage compiles cleanly
+- **WHEN** `scripts/compile_static_corpus.py` compiles `coin_master_catalog.csv`
+- **THEN** the output chunk contains at least 2,600 rows spanning classic silver/copper, pre-1933 gold, commemoratives, and modern bullion releases
+
+### Requirement: Comprehensive Bullion Refiner and Assay Dimension Registry
+`data/corpus/bullion_refiners.csv` (mirrored to `backend/apps/catalog/reference_data/bullion_refiners.csv`) SHALL contain at least 450 rows covering LBMA active/former refiners, sovereign mints, vintage pours, and alternative metals with dimensions and security-feature metadata.
+
+#### Scenario: Refiner lookup resolves dimensions and security metadata
+- **WHEN** `lookup_refiner_stamp()` runs against major LBMA, sovereign, vintage pour, or Element metal bars
+- **THEN** it returns canonical `refiner_id`, accreditation, standard purity, and `bar_dimensions_mm`
+
+### Requirement: Expanded World and Ancient Taxonomy Corpus
+`data/corpus/world_ancient_taxonomy.csv` SHALL contain at least 400 clean-room rows spanning 60+ world countries/regions and ancient Greek, Roman, Byzantine, and Medieval coinage aligned with open numismatic concepts.
+
+#### Scenario: World and ancient taxonomy compiles and syncs to Postgres
+- **WHEN** `compile_static_corpus.py` and `seed_static_reference_catalog()` execute
+- **THEN** at least 400 world and ancient taxonomy rows are compiled and indexed in `StaticNumismaticSpec`

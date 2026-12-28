@@ -41,3 +41,10 @@ The system SHALL expose editable attribution inputs (`fs_number`, `vam_number`, 
 #### Scenario: Expanded varieties compile with valid catalog indices
 - **WHEN** `compile_static_corpus.py` runs
 - **THEN** `varieties_and_errors` contains at least 400 rows including expanded VAM, Overton, Sheldon, and FS codes with zero static USD prices
+
+### Requirement: Expanded Varieties Taxonomy and 150+ Die Marker Overlays
+The corpus SHALL include at least 750 clean-room variety and error rows in `varieties_and_errors.csv` (leaving `year` blank for generic errors) and at least 150 SVG die marker overlays mirrored identically to frontend and mobile data bundles.
+
+#### Scenario: Web and Mobile overlay bundles stay synchronized
+- **WHEN** die marker overlays are expanded and compiled
+- **THEN** `data/corpus/die_marker_overlays.json`, `frontend/src/data/dieMarkerOverlays.json`, and `mobile/src/data/dieMarkerOverlays.json` contain identical content with at least 150 entries
