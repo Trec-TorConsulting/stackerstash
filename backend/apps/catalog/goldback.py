@@ -22,6 +22,7 @@ GOLDBACK_DENOMINATION_WEIGHTS: dict[str, Decimal] = {
     "1/2": Decimal("0.000500"),
     "1": Decimal("0.001000"),
     "2": Decimal("0.002000"),
+    "3": Decimal("0.003000"),
     "5": Decimal("0.005000"),
     "10": Decimal("0.010000"),
     "25": Decimal("0.025000"),
@@ -61,13 +62,13 @@ _WORD_TO_DENOM: tuple[tuple[re.Pattern[str], str], ...] = (
 )
 
 _NUM_BEFORE_GOLDBACK_RE = re.compile(
-    r"\b(1/4|1/2|100|50|25|10|5|2|1)\s*[-]?\s*goldbacks?\b", re.I
+    r"\b(1/4|1/2|100|50|25|10|5|3|2|1)\s*[-]?\s*goldbacks?\b", re.I
 )
 _FRAC_AFTER_GOLDBACK_RE = re.compile(
     r"\bgoldbacks?\b[\w\s,.-]{0,24}?(?<![/\d.])(1/4|1/2|1/4000|1/2000|1/1000|1/500|1/200|1/100|1/40|1/20|1/10)\b",
     re.I,
 )
-_EXACT_DENOM_RE = re.compile(r"^\s*(1/4|1/2|100|50|25|10|5|2|1)(?:\s+goldbacks?)?\s*$", re.I)
+_EXACT_DENOM_RE = re.compile(r"^\s*(1/4|1/2|100|50|25|10|5|3|2|1)(?:\s+goldbacks?)?\s*$", re.I)
 
 
 _NON_GOLDBACK_NOVELTY_RE = re.compile(

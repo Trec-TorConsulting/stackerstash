@@ -253,7 +253,7 @@ The system SHALL present an interactive crop, zoom, and 90-degree rotation revie
 - **THEN** the user can open the interactive crop and rotate editor on any draft photo before saving the item
 
 ### Requirement: Goldback denomination, weight, and taxonomy normalization
-The system SHALL recognize Goldback Aurum 24K gold foil currency notes across all official denominations (`1/4`, `1/2`, `1`, `2`, `5`, `10`, `25`, `50`, `100`) and US state/local series, and SHALL deterministically normalize their category (`PAPER`), country (`United States`), metal (`GOLD`), purity (`0.9999`), weight unit (`OZ_T`), and exact troy-ounce gold weight (`denomination / 1000`).
+The system SHALL recognize Goldback Aurum 24K gold foil currency notes across all official denominations (`1/4`, `1/2`, `1`, `2`, `3`, `5`, `10`, `25`, `50`, `100`) and US state/local series, and SHALL deterministically normalize their category (`PAPER`), country (`United States`), metal (`GOLD`), purity (`0.9999`), weight unit (`OZ_T`), and exact troy-ounce gold weight (`denomination / 1000`).
 
 #### Scenario: Identify a fractional or multi-unit Goldback note
 - **WHEN** Vision AI or OCR identifies a Goldback note of denomination `1/4`, `1/2`, `1`, `2`, `5`, `10`, `25`, `50`, or `100`

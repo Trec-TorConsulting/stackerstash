@@ -99,7 +99,7 @@ The engine SHALL support coins (date/mint), slabs resolving to the same identity
 - **THEN** the result includes separate rows for each with their own missing lists
 
 ### Requirement: Unified canonical set-template loader with slot tiers
-`CollectionPack` and `RegistryTemplate` SHALL be seeded from a single canonical set-template source with no duplicate or conflicting definitions, `CollectionPackSlot` SHALL store `slot_tier` (`KEY_DATE` | `SEMI_KEY` | `COMMON` | `VARIETY`), all repaired collector set definitions (including `2000-P` Cheerios Dollar) SHALL load without column-shifted metadata, and Goldback completeness packs SHALL use official denominations (`1/4`, `1/2`, `1`, `2`, `5`, `10`, `25`, `50`, `100`) — never `20`.
+`CollectionPack` and `RegistryTemplate` SHALL be seeded from a single canonical set-template source with no duplicate or conflicting definitions, `CollectionPackSlot` SHALL store `slot_tier` (`KEY_DATE` | `SEMI_KEY` | `COMMON` | `VARIETY`), all repaired collector set definitions (including `2000-P` Cheerios Dollar) SHALL load without column-shifted metadata, and Goldback completeness packs SHALL use official denominations (`1/4`, `1/2`, `1`, `2`, `3`, `5`, `10`, `25`, `50`, `100`) — never `20`.
 
 #### Scenario: Goldback completeness pack uses 25 instead of 20
 - **WHEN** the Goldback collection pack is generated or seeded

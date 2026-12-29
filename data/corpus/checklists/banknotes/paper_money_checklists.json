@@ -1,0 +1,6 @@
+{
+  "bep_monthly_star_reports": {"status": "importer_ready_pending_bep_files"},
+  "goldback_denominations": ["1/4", "1/2", "1", "2", "3", "5", "10", "25", "50", "100"],
+  "series_prefix_years": ["1928", "1934", "1950", "1963", "1969", "1974", "1977", "1981", "1985", "1988", "1990", "1993", "1995", "1996", "1999", "2001", "2003", "2004", "2006", "2009", "2013", "2017", "2021", "2025"],
+  "world_note_countries_scope": ["Canada", "United Kingdom", "Eurozone", "Mexico", "Japan", "Switzerland"]
+}
