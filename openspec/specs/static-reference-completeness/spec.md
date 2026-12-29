@@ -97,7 +97,7 @@ The build SHALL emit typed relational tables with references and indexes, a comp
 - **THEN** issues, specifications, varieties and certification rules are typed tables with indexed join keys
 
 ### Requirement: LBMA Good Delivery and sovereign bullion refiner registry
-The static corpus SHALL include a normalized bullion refiner registry covering LBMA Good Delivery refiners (`PAMP Suisse`, `Valcambi`, `Perth Mint`, `Argor-Heraeus`, `Metalor`), sovereign mints, and major boutique refiners (`Engelhard`, `Johnson Matthey`, `Geiger`, `Sunshine Minting`) with standard bar dimensions, assay card dimensions, purities (`995.0`–`999.9`), and accreditation tier for offline OCR normalization.
+The static corpus SHALL include a normalized bullion refiner registry covering LBMA Good Delivery refiners (`PAMP Suisse`, `Valcambi`, `Perth Mint`, `Argor-Heraeus`, `Metalor`), sovereign mints, and major boutique refiners (`Engelhard`, `Johnson Matthey`, `Geiger`, `Sunshine Minting`) with purities, accreditation history, and bar and assay card dimensions where published for offline OCR normalization.
 
 #### Scenario: Refiner alias normalizes OCR bar stamp locally
 - **WHEN** OCR reads `"PAMP SUISSE 100g 999.9 FINE GOLD"`
