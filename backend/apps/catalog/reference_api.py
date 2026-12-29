@@ -440,3 +440,195 @@ def reference_tcg_pack_download(request: Any, pack_id: str) -> dict[str, Any]:
     if not str(pack_path).startswith(str(packs_dir.resolve())) or not pack_path.exists():
         raise HttpError(404, f"TCG pack file missing: {pack_id}")
     return json.loads(pack_path.read_text(encoding="utf-8"))
+
+
+# ---------------------------------------------------------------------------
+# Knowledge Base Browser & Stewardship Endpoints (kb-foundation-6)
+# ---------------------------------------------------------------------------
+def _require_operator(request: Any) -> None:
+    user = getattr(request, "user", None)
+    if not (getattr(user, "is_staff", False) or getattr(user, "is_superuser", False)):
+        raise HttpError(403, "Operator access required.")
+
+
+@reference_router.get("/knowledge/search")
+def knowledge_search(
+    request: Any,
+    q: str = "",
+    category: str = "",
+    issuer: str = "",
+    year: int | None = None,
+    metal: str = "",
+    page: int = 1,
+    page_size: int = 20,
+) -> dict[str, Any]:
+    _rl(request, "knowledge_search")
+    from .knowledge_service import search_knowledge
+
+    return search_knowledge(
+        q=q, category=category, issuer=issuer, year=year, metal=metal, page=page, page_size=page_size
+    )
+
+
+@reference_router.get("/knowledge/browse")
+def knowledge_browse(
+    request: Any,
+    category: str = "",
+    issuer_id: str = "",
+    type_id: str = "",
+) -> dict[str, Any]:
+    _rl(request, "knowledge_browse")
+    from .knowledge_service import browse_knowledge
+
+    return browse_knowledge(category=category, issuer_id=issuer_id, type_id=type_id)
+
+
+@reference_router.get("/knowledge/issues/{issue_id}")
+def knowledge_issue_detail(request: Any, issue_id: str) -> dict[str, Any]:
+    _rl(request, "knowledge_issue_detail")
+    from .knowledge_service import get_issue_detail
+
+    detail = get_issue_detail(issue_id, workspace=request.workspace)
+    if detail is None:
+        raise HttpError(404, "Issue not found.")
+    return detail
+
+
+@reference_router.get("/knowledge/glossary")
+def knowledge_glossary(request: Any, q: str = "", domain: str = "") -> dict[str, Any]:
+    _rl(request, "knowledge_glossary")
+    from .knowledge_service import load_glossary
+
+    return {"items": load_glossary(query=q, domain=domain)}
+
+
+@reference_router.get("/knowledge/care-guides")
+def knowledge_care_guides(request: Any, category: str = "", metal: str = "") -> dict[str, Any]:
+    _rl(request, "knowledge_care_guides")
+    from .knowledge_service import load_care_guides
+
+    return {"items": load_care_guides(category=category, metal=metal)}
+
+
+class _StewardshipReportIn(Schema):
+    record_id: str
+    description: str
+    record_type: str = "ISSUE"
+    field_name: str = ""
+    source_url: str = ""
+
+
+class _StewardshipReviewIn(Schema):
+    decision: str
+    note: str = ""
+
+
+class _StewardshipSuppressionIn(Schema):
+    record_id: str
+    reason: str
+    record_type: str = "ISSUE"
+    field_name: str = ""
+
+
+@reference_router.post("/stewardship/reports")
+def stewardship_submit_report(request: Any, payload: _StewardshipReportIn) -> dict[str, Any]:
+    _rl(request, "stewardship_submit_report")
+    from .knowledge_service import submit_correction_report
+
+    record_id = payload.record_id.strip()
+    description = payload.description.strip()
+    if not record_id or not description:
+        raise HttpError(400, "record_id and description are required.")
+    try:
+        report = submit_correction_report(
+            reporter=request.user,
+            record_id=record_id,
+            description=description,
+            record_type=payload.record_type,
+            field_name=payload.field_name,
+            source_url=payload.source_url,
+        )
+    except ValueError as exc:
+        raise HttpError(429, str(exc)) from exc
+    return {"id": str(report.id), "status": report.status, "record_id": report.record_id}
+
+
+@reference_router.get("/stewardship/reports")
+def stewardship_list_reports(request: Any) -> dict[str, Any]:
+    _rl(request, "stewardship_list_reports")
+    from .stewardship_models import CorpusCorrectionReport
+
+    qs = CorpusCorrectionReport.objects.all()
+    if not (getattr(request.user, "is_staff", False) or getattr(request.user, "is_superuser", False)):
+        qs = qs.filter(reporter=request.user)
+    return {
+        "items": [
+            {
+                "id": str(r.id),
+                "record_type": r.record_type,
+                "record_id": r.record_id,
+                "field_name": r.field_name,
+                "description": r.description,
+                "status": r.status,
+                "reviewer_note": r.reviewer_note,
+            }
+            for r in qs[:100]
+        ]
+    }
+
+
+@reference_router.post("/stewardship/reports/{report_id}/review")
+def stewardship_review_report(request: Any, report_id: str, payload: _StewardshipReviewIn) -> dict[str, Any]:
+    _require_operator(request)
+    from .knowledge_service import review_correction_report
+    from .stewardship_models import CorpusCorrectionReport
+
+    report = CorpusCorrectionReport.objects.filter(id=report_id).first()
+    if report is None:
+        raise HttpError(404, "Report not found.")
+    try:
+        review_correction_report(
+            report,
+            reviewer=request.user,
+            decision=payload.decision,
+            note=payload.note,
+        )
+    except ValueError as exc:
+        raise HttpError(400, str(exc)) from exc
+    return {"id": str(report.id), "status": report.status}
+
+
+@reference_router.get("/stewardship/proposals/export")
+def stewardship_export_proposals(request: Any) -> dict[str, Any]:
+    _require_operator(request)
+    from .knowledge_service import export_approved_proposals
+
+    return {"items": export_approved_proposals()}
+
+
+@reference_router.post("/stewardship/suppressions")
+def stewardship_create_suppression(request: Any, payload: _StewardshipSuppressionIn) -> dict[str, Any]:
+    _require_operator(request)
+    from .stewardship_models import CorpusSuppression
+
+    record_id = payload.record_id.strip()
+    reason = payload.reason.strip()
+    if not record_id or not reason:
+        raise HttpError(400, "record_id and reason are required.")
+    sup = CorpusSuppression.objects.create(
+        record_type=payload.record_type.upper()[:40],
+        record_id=record_id[:128],
+        field_name=payload.field_name[:80],
+        reason=reason,
+        suppressed_by=request.user,
+        active=True,
+    )
+    return {"id": str(sup.id), "record_id": sup.record_id, "field_name": sup.field_name, "active": sup.active}
+
+
+@reference_router.get("/stewardship/feeds/overdue")
+def stewardship_overdue_feeds(request: Any) -> dict[str, Any]:
+    _require_operator(request)
+    from .knowledge_service import list_overdue_feeds
+
+    return {"items": list_overdue_feeds()}

@@ -60,16 +60,16 @@ The system SHALL maintain factual collection/set definition packs (set key, slot
 - **WHEN** completeness or identify resolves a Lincoln Memorial Cent series against local packs
 - **THEN** date/mint slots are available without an AI call
 
-### Requirement: Auto-promote trusted global learnings into static packs
-When a global learning cache entry for a set checklist or item→set membership meets configured confidence and reuse thresholds, the system SHALL upsert those factual slots into the static collection corpus with provenance marking the learning source name (not any vault or user). Failed or low-confidence AI payloads SHALL NOT promote.
+### Requirement: Learned checklists are proposed for review
+When a global learning entry meets confidence and reuse thresholds, the system SHALL propose it to the review queue without vault or user data. It SHALL enter static data only after acceptance.
 
-#### Scenario: High-reuse learning becomes static
-- **WHEN** a cached set checklist has been successfully reused across multiple vaults above the promote threshold and passes validation
-- **THEN** the slots are upserted into the static collection pack domain with non-vault provenance
+#### Scenario: Proposed
+- **WHEN** a frequently reused checklist passes validation
+- **THEN** a proposal appears in the review queue and static data is unchanged
 
-#### Scenario: Low-confidence learning is not promoted
-- **WHEN** a learning entry is below the confidence floor or failed validation
-- **THEN** it remains cache-only or is discarded and is not written into static CORE packs
+#### Scenario: Low confidence
+- **WHEN** an entry is below the threshold
+- **THEN** nothing is proposed
 
 ### Requirement: Collection packs appear in coverage status
 Operator reference coverage status SHALL include a `collection_packs` domain with pack count, slot count, completeness tier, and checklist results so demo-only sample packs cannot mark the domain complete.

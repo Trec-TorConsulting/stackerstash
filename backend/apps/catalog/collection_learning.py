@@ -10,7 +10,7 @@ from typing import Any
 from django.db import transaction
 from django.utils import timezone
 
-from apps.catalog.collection_models import CollectionLearning, CollectionPack, CollectionPackSlot
+from apps.catalog.collection_models import CollectionLearning, CollectionPack
 
 logger = logging.getLogger(__name__)
 
@@ -199,40 +199,41 @@ def _valid_set_payload(payload: dict[str, Any] | None) -> bool:
     return isinstance(slots, list) and len(slots) > 0
 
 
-def maybe_promote(row: CollectionLearning) -> CollectionPack | None:
+def maybe_promote(row: CollectionLearning):
+    """Propose a validated high-reuse learned checklist for operator review.
+
+    Per kb-foundation-6, unreviewed AI output never enters static CollectionPack
+    tables automatically; it enters CorpusChangeProposal with tenant-free payload.
+    """
+    from apps.catalog.knowledge_service import sanitize_proposal_payload
+    from apps.catalog.stewardship_models import CorpusChangeProposal
+
     if row.kind != CollectionLearning.Kind.SET:
         return None
     if row.promoted_at:
-        return CollectionPack.objects.filter(set_key=row.set_key).first()
+        return CorpusChangeProposal.objects.filter(
+            proposal_kind=CorpusChangeProposal.Kind.LEARNED_CHECKLIST,
+            source_ref=row.set_key,
+        ).first()
     if row.confidence < PROMOTE_MIN_CONFIDENCE:
         return None
     if (row.distinct_vault_hits or 0) < PROMOTE_MIN_VAULT_HITS:
         return None
     if not _valid_set_payload(row.payload_json):
         return None
-    payload = row.payload_json
-    pack, _ = CollectionPack.objects.update_or_create(
-        set_key=row.set_key,
+    clean_payload = sanitize_proposal_payload(row.payload_json or {})
+    clean_payload.setdefault("set_key", row.set_key)
+    proposal, _ = CorpusChangeProposal.objects.update_or_create(
+        proposal_kind=CorpusChangeProposal.Kind.LEARNED_CHECKLIST,
+        source_ref=row.set_key,
         defaults={
-            "name": payload.get("name") or row.set_key.replace("-", " ").title(),
-            "category": payload.get("category") or CollectionPack.Category.COIN,
-            "coverage_tier": CollectionPack.CoverageTier.CORE,
-            "provenance": CollectionPack.Provenance.PROMOTED,
-            "match_criteria_json": payload.get("match_criteria") or {},
+            "payload_json": clean_payload,
+            "status": CorpusChangeProposal.Status.PENDING,
         },
     )
-    pack.slots.all().delete()
-    for i, slot in enumerate(payload.get("slots") or []):
-        CollectionPackSlot.objects.create(
-            pack=pack,
-            position=i + 1,
-            slot_key=re.sub(r"[^a-z0-9-]+", "-", str(slot.get("slot_key") or f"slot-{i}")).strip("-")[:120],
-            label=str(slot.get("label") or f"Slot {i + 1}")[:200],
-            match_criteria_json=slot.get("match_criteria") or {},
-        )
     row.promoted_at = timezone.now()
     row.save(update_fields=["promoted_at", "updated_at"])
-    return pack
+    return proposal
 
 
 def lookup_identity_from_learnings(identity: dict[str, Any]) -> dict[str, Any] | None:
