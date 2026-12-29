@@ -1,0 +1,18 @@
+{
+  "core_2026_quarters": [
+    "Mayflower Compact",
+    "Revolutionary War",
+    "Declaration of Independence",
+    "U.S. Constitution",
+    "Gettysburg Address"
+  ],
+  "cent_circulating_cutoff_year": 2025,
+  "expansion_scopes": {
+    "classic_commemoratives": {"half_dollar_issues": 144, "status": "requires_us_mint_table_import"},
+    "modern_commemoratives": {"status": "requires_us_mint_program_feed"},
+    "annual_sets": {"status": "computed_metal_content_engine_ready"},
+    "colonial_and_territorial_gold": {"rights": "FACTUAL_NON_COPYRIGHTABLE", "status": "scope_checklist_registered"},
+    "hawaiian_and_us_philippine": {"rights": "FACTUAL_NON_COPYRIGHTABLE", "status": "scope_checklist_registered"},
+    "patterns_tokens_medals": {"rights": "FACTUAL_NON_COPYRIGHTABLE", "status": "scope_checklist_registered"}
+  }
+}
