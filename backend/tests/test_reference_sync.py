@@ -46,7 +46,9 @@ def test_seed_static_reference_catalog():
 
     # Re-running seed is idempotent
     re_counts = seed_static_reference_catalog()
-    assert re_counts == counts
+    for k in ("numismatics", "banknotes", "cards", "grading", "packs_loaded", "domains"):
+        assert re_counts[k] == counts[k]
+    assert re_counts["pruned"] == {"numismatics": 0, "banknotes": 0, "cards": 0, "grading": 0}
 
 
 @pytest.mark.django_db

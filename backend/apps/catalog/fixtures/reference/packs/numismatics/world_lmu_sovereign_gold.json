@@ -23,7 +23,10 @@
     "secondary_keywords": [
       "BRITISH SOVEREIGN"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "GOLD",
@@ -35,7 +38,9 @@
     "diameter_mm": "22.05",
     "thickness_mm": "1.52",
     "edge_type": "Reeded",
-    "composition": "91.67% Gold (22K Crown Gold)"
+    "composition": "91.67% Gold (22K Crown Gold)",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_gold_half_sovereign",
@@ -61,7 +66,10 @@
     "secondary_keywords": [
       "BRITISH HALF SOVEREIGN"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "GOLD",
@@ -73,7 +81,9 @@
     "diameter_mm": "19.30",
     "thickness_mm": "1.00",
     "edge_type": "Reeded",
-    "composition": "91.67% Gold (22K Crown Gold)"
+    "composition": "91.67% Gold (22K Crown Gold)",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "lmu_gold_20_francs",
@@ -101,7 +111,10 @@
     "secondary_keywords": [
       "LMU 20 FRANCS GOLD"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "Numista",
+      "citation_locator": "https://en.numista.com/catalogue/"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "GOLD",
@@ -113,7 +126,9 @@
     "diameter_mm": "21.00",
     "thickness_mm": "1.30",
     "edge_type": "Lettered",
-    "composition": "90% Gold, 10% Copper"
+    "composition": "90% Gold, 10% Copper",
+    "citation_publisher": "Numista",
+    "citation_locator": "https://en.numista.com/catalogue/"
   },
   {
     "ref_key": "mx_gold_50_pesos",
@@ -140,7 +155,10 @@
     "secondary_keywords": [
       "MEXICAN CENTENARIO"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "Casa de Moneda de México",
+      "citation_locator": "https://www.gob.mx/cmm"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "GOLD",
@@ -152,7 +170,9 @@
     "diameter_mm": "37.00",
     "thickness_mm": "2.80",
     "edge_type": "Lettered",
-    "composition": "90% Gold, 10% Copper"
+    "composition": "90% Gold, 10% Copper",
+    "citation_publisher": "Casa de Moneda de México",
+    "citation_locator": "https://www.gob.mx/cmm"
   },
   {
     "ref_key": "at_gold_100_corona",
@@ -178,7 +198,10 @@
     "secondary_keywords": [
       "AUSTRIAN 100 CORONA"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "Münze Österreich",
+      "citation_locator": "https://www.muenzeoesterreich.at/eng/"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "GOLD",
@@ -190,7 +213,9 @@
     "diameter_mm": "37.00",
     "thickness_mm": "2.20",
     "edge_type": "Lettered",
-    "composition": "90% Gold, 10% Copper"
+    "composition": "90% Gold, 10% Copper",
+    "citation_publisher": "Münze Österreich",
+    "citation_locator": "https://www.muenzeoesterreich.at/eng/"
   },
   {
     "ref_key": "at_gold_1_ducat",
@@ -216,7 +241,10 @@
     "secondary_keywords": [
       "AUSTRIAN DUCAT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "Münze Österreich",
+      "citation_locator": "https://www.muenzeoesterreich.at/eng/"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "GOLD",
@@ -228,6 +256,8 @@
     "diameter_mm": "20.00",
     "thickness_mm": "0.75",
     "edge_type": "Reeded",
-    "composition": "98.6% Gold"
+    "composition": "98.6% Gold",
+    "citation_publisher": "Münze Österreich",
+    "citation_locator": "https://www.muenzeoesterreich.at/eng/"
   }
 ]

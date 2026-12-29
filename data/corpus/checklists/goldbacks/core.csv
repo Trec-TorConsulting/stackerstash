@@ -1,0 +1,6 @@
+# tier: required
+# domain: goldbacks
+# source: banknotes
+# description: Core Goldback rules with non-BEP issuer attribution
+entry_id,match_json,expected_json,citation_publisher,citation_locator
+goldback_half,"{""record_id"":""NOTE-GB-001""}","{""source_name"":""GOLDBACK_PUBLISHED""}",Goldback Inc.,https://www.goldback.com/

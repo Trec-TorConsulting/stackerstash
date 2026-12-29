@@ -15,15 +15,16 @@
     },
     "FSB": {
       "label": "Full Split Bands (FSB)",
-      "eligible_series_label": "Mercury/Roosevelt Dimes",
+      "eligible_series_label": "Mercury/Roosevelt Dimes (ANACS)",
       "series_patterns": ["mercury", "winged liberty", "roosevelt", "roosie"],
       "proof_only": false
     },
     "FBL": {
       "label": "Full Bell Lines (FBL)",
-      "eligible_series_label": "Franklin Half Dollars",
+      "eligible_series_label": "Franklin Half Dollars (business strikes only)",
       "series_patterns": ["franklin"],
-      "proof_only": false
+      "proof_only": false,
+      "exclude_proofs": true
     },
     "FH": {
       "label": "Full Head (FH)",
@@ -45,9 +46,10 @@
     },
     "PL": {
       "label": "Prooflike (PL)",
-      "eligible_series_label": "Morgan/Peace Dollars & eligible classic silver/gold",
-      "series_patterns": ["morgan", "peace", "silver eagle", "ase", "trade dollar", "saint-gaudens", "liberty head", "gold eagle", "seated liberty", "bust"],
-      "proof_only": false
+      "eligible_series_label": "Mint State coinage (all series)",
+      "series_patterns": [],
+      "proof_only": false,
+      "mint_state_only": true
     },
     "CAM": {
       "label": "Cameo (CAM)",
@@ -71,18 +73,22 @@
   "color": {
     "RD": {
       "label": "Red (RD)",
-      "eligible_series_label": "Copper/bronze coinage (Half Cent, Large Cent, Flying Eagle, Indian Head, Lincoln Cent, Two Cent)",
-      "series_patterns": ["half cent", "large cent", "flying eagle", "indian head cent", "indian cent", "lincoln", "wheat cent", "memorial cent", "shield cent", "two cent", "2 cent", "bronze", "copper"]
+      "eligible_series_label": "Copper/bronze coinage (MS/PF only; excludes copper-nickel Flying Eagle and 1943 steel cents)",
+      "series_patterns": ["half cent", "large cent", "indian head cent", "indian cent", "lincoln", "wheat cent", "memorial cent", "shield cent", "two cent", "2 cent", "bronze", "copper"],
+      "exclude_series_patterns": ["flying eagle", "1943 steel", "steel cent"],
+      "mint_state_or_proof_only": true
     },
     "RB": {
       "label": "Red-Brown (RB)",
-      "eligible_series_label": "Copper/bronze coinage (Half Cent, Large Cent, Flying Eagle, Indian Head, Lincoln Cent, Two Cent)",
-      "series_patterns": ["half cent", "large cent", "flying eagle", "indian head cent", "indian cent", "lincoln", "wheat cent", "memorial cent", "shield cent", "two cent", "2 cent", "bronze", "copper"]
+      "eligible_series_label": "Copper/bronze coinage (excludes copper-nickel Flying Eagle and 1943 steel cents)",
+      "series_patterns": ["half cent", "large cent", "indian head cent", "indian cent", "lincoln", "wheat cent", "memorial cent", "shield cent", "two cent", "2 cent", "bronze", "copper"],
+      "exclude_series_patterns": ["flying eagle", "1943 steel", "steel cent"]
     },
     "BN": {
       "label": "Brown (BN)",
-      "eligible_series_label": "Copper/bronze coinage (Half Cent, Large Cent, Flying Eagle, Indian Head, Lincoln Cent, Two Cent)",
-      "series_patterns": ["half cent", "large cent", "flying eagle", "indian head cent", "indian cent", "lincoln", "wheat cent", "memorial cent", "shield cent", "two cent", "2 cent", "bronze", "copper"]
+      "eligible_series_label": "Copper/bronze coinage (excludes copper-nickel Flying Eagle and 1943 steel cents)",
+      "series_patterns": ["half cent", "large cent", "indian head cent", "indian cent", "lincoln", "wheat cent", "memorial cent", "shield cent", "two cent", "2 cent", "bronze", "copper"],
+      "exclude_series_patterns": ["flying eagle", "1943 steel", "steel cent"]
     }
   },
   "surface_problems": [

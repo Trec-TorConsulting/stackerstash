@@ -1,0 +1,13 @@
+# tier: required
+# domain: grading
+# source: slab_and_barcode_rules
+# description: Core grading services required in slab_and_barcode_rules
+entry_id,match_json,expected_json,citation_publisher,citation_locator
+grader_pcgs,"{""service_code"":""PCGS""}",{},PCGS,https://www.pcgs.com/cert
+grader_ngc,"{""service_code"":""NGC""}",{},NGC,https://www.ngccoin.com/certlookup/
+grader_pmg,"{""service_code"":""PMG""}",{},PMG,https://www.pmgnotes.com/certlookup/
+grader_psa,"{""service_code"":""PSA""}",{},PSA,https://www.psacard.com/cert
+grader_bgs,"{""service_code"":""BGS""}",{},BGS,https://www.beckett.com/grading/card-lookup
+grader_cgc,"{""service_code"":""CGC""}",{},CGC,https://www.cgccards.com/certlookup/
+grader_sgc,"{""service_code"":""SGC""}",{},SGC,https://www.gosgc.com/cert-code-lookup
+grader_tag,"{""service_code"":""TAG""}",{},TAG,https://my.taggrading.com/

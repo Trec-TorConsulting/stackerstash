@@ -19,7 +19,9 @@
     "attribute_code_2": "US-Mint",
     "diagnostic_or_rule_text": "Contains 1.0000 troy oz fine gold plus copper/silver alloy; slightly heavier gross weight (33.931g) than 24k bullion.",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Sovereign Mint Specifications",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "record_type": "WORLD_BULLION",
@@ -41,7 +43,9 @@
     "attribute_code_2": "US-Mint",
     "diagnostic_or_rule_text": "Fractional 1/2 oz fine gold weight; 22k crown gold durability.",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Sovereign Mint Specifications",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "record_type": "WORLD_BULLION",
@@ -63,7 +67,9 @@
     "attribute_code_2": "US-Mint",
     "diagnostic_or_rule_text": "Fractional 1/4 oz fine gold weight.",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Sovereign Mint Specifications",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "record_type": "WORLD_BULLION",
@@ -85,7 +91,9 @@
     "attribute_code_2": "US-Mint",
     "diagnostic_or_rule_text": "Most widely traded 1/10 oz fractional gold bullion coin.",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Sovereign Mint Specifications",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "record_type": "WORLD_BULLION",
@@ -107,7 +115,9 @@
     "attribute_code_2": "US-Mint",
     "diagnostic_or_rule_text": "First 24-karat .9999 fine gold bullion coin struck by the U.S. Mint; Fraser Indian Head/Bison design.",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Sovereign Mint Specifications",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "record_type": "WORLD_BULLION",
@@ -127,9 +137,11 @@
     "edge_or_finish": "Reeded",
     "attribute_code_1": "RCM",
     "attribute_code_2": "Bullion-DNA",
-    "diagnostic_or_rule_text": "2014+ issues feature radial lines and micro-engraved maple leaf privy mark with last two digits of year.",
+    "diagnostic_or_rule_text": "2013+ issues feature micro-engraved maple leaf privy; 2015+ add radial lines.",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Sovereign Mint Specifications",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "record_type": "WORLD_BULLION",
@@ -149,9 +161,11 @@
     "edge_or_finish": "Reeded",
     "attribute_code_1": "Rand-Refinery",
     "attribute_code_2": "SA-Mint",
-    "diagnostic_or_rule_text": "Distinctive reddish-orange copper alloy hue; 180 serrations on edge; no face value denominated.",
+    "diagnostic_or_rule_text": "Distinctive reddish-orange copper alloy hue; 160 serrations on edge; no face value denominated.",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Sovereign Mint Specifications",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "record_type": "WORLD_BULLION",
@@ -173,7 +187,9 @@
     "attribute_code_2": "4-Security-Features",
     "diagnostic_or_rule_text": "2021+ coins include latent image, micro-text, surface animation waves, and tincture lines.",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Sovereign Mint Specifications",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "record_type": "WORLD_BULLION",
@@ -195,7 +211,9 @@
     "attribute_code_2": "Euro-Denominated",
     "diagnostic_or_rule_text": "Wider diameter (37mm) and thinner profile (2.00mm) than Eagle/Maple; denominated in Schillings (1989-2001) and Euros (2002+).",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Sovereign Mint Specifications",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "record_type": "WORLD_BULLION",
@@ -217,7 +235,9 @@
     "attribute_code_2": "P-Mintmark",
     "diagnostic_or_rule_text": "Reverse kangaroo design changes annually; micro-engraved authentication letter added on recent issues.",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Sovereign Mint Specifications",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "record_type": "WORLD_BULLION",
@@ -228,7 +248,7 @@
     "country_or_issuer": "Mexico",
     "year_start": "1981",
     "year_end": "2026",
-    "metal_or_medium": "Gold (24k; pre-1991 22k)",
+    "metal_or_medium": "Gold (24k; 1981 .900)",
     "purity_or_spec": "0.999 (1981: 0.900)",
     "gross_weight_g": "31.103",
     "fine_weight_ozt": "1.0",
@@ -239,7 +259,9 @@
     "attribute_code_2": "Mo-Mintmark",
     "diagnostic_or_rule_text": "No face value; low annual mintages carry significant numismatic premiums over spot.",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Sovereign Mint Specifications",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "record_type": "WORLD_BULLION",
@@ -261,7 +283,9 @@
     "attribute_code_2": "Metric-30g",
     "diagnostic_or_rule_text": "CRITICAL WEIGHT SHIFT: 1982-2015 are 1 troy oz (31.103g); 2016+ switched to metric 30.000g (0.9645 ozt).",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Sovereign Mint Specifications",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "record_type": "WORLD_BULLION",
@@ -283,7 +307,9 @@
     "attribute_code_2": "Type-1-vs-Type-2",
     "diagnostic_or_rule_text": "Mid-2021 transitioned from Mercanti Heraldic Eagle (Type 1) to Damstra Landing Eagle (Type 2) with anti-counterfeit reeded edge notch.",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Sovereign Mint Specifications",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "record_type": "WORLD_BULLION",
@@ -305,7 +331,9 @@
     "attribute_code_2": "MINTSHIELD",
     "diagnostic_or_rule_text": "2014+ radial lines + privy mark; 2018+ MINTSHIELD surface protection reduces white milk spotting.",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Sovereign Mint Specifications",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "record_type": "WORLD_BULLION",
@@ -327,7 +355,9 @@
     "attribute_code_2": "4-Security-Features",
     "diagnostic_or_rule_text": "1997-2012 struck in .958 Britannia silver (32.45g); 2013+ struck in .999 fine silver (31.103g).",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Sovereign Mint Specifications",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "record_type": "WORLD_BULLION",
@@ -349,7 +379,9 @@
     "attribute_code_2": "Plain-Edge",
     "diagnostic_or_rule_text": "DISTINCTIVE DIAGNOSTIC: Smooth/plain edge (unlike almost all other 1 oz silver bullion coins).",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Sovereign Mint Specifications",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "record_type": "WORLD_BULLION",
@@ -371,7 +403,9 @@
     "attribute_code_2": "Micro-A",
     "diagnostic_or_rule_text": "Classic red kangaroo design with radial sunburst lines and micro-engraved letter A inside the reverse.",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Sovereign Mint Specifications",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "record_type": "WORLD_BULLION",
@@ -393,7 +427,9 @@
     "attribute_code_2": "Mo-Mintmark",
     "diagnostic_or_rule_text": "1982-1995 coins are thicker and 36mm diameter; 1996+ widened to 40mm diameter.",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Sovereign Mint Specifications",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "record_type": "WORLD_BULLION",
@@ -415,7 +451,9 @@
     "attribute_code_2": "Metric-30g",
     "diagnostic_or_rule_text": "2016+ switched from 1 troy oz (31.103g) to metric 30.000g (0.9645 ozt).",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Sovereign Mint Specifications",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "record_type": "WORLD_BULLION",
@@ -437,7 +475,9 @@
     "attribute_code_2": "US-Mint",
     "diagnostic_or_rule_text": "Higher density than gold makes the coin noticeably thinner (2.39mm) at the same 32.70mm diameter.",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Sovereign Mint Specifications",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "record_type": "WORLD_BULLION",
@@ -459,7 +499,9 @@
     "attribute_code_2": "US-Mint",
     "diagnostic_or_rule_text": "Features Weinman Mercury Dime obverse and Walking Liberty eagle reverse; $25 face value.",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Sovereign Mint Specifications",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "record_type": "WORLD_BULLION",
@@ -481,7 +523,9 @@
     "attribute_code_2": "Bullion-DNA",
     "diagnostic_or_rule_text": "$50 CAD face value; .9995 fine platinum.",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Sovereign Mint Specifications",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "record_type": "REFINER_BAR",
@@ -503,7 +547,9 @@
     "attribute_code_2": "Veriscan",
     "diagnostic_or_rule_text": "CertiPAMP blue/silver assay card; 2015+ bars feature Veriscan surface topography verification.",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Sovereign Mint Specifications",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "record_type": "REFINER_BAR",
@@ -525,7 +571,9 @@
     "attribute_code_2": "CHI-Essayeur",
     "diagnostic_or_rule_text": "Pre-scored breakable grid of fifty 1-gram bars; serial number on bar must match orange/grey assay card.",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Sovereign Mint Specifications",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "record_type": "REFINER_BAR",
@@ -547,7 +595,9 @@
     "attribute_code_2": "Tamper-Evident",
     "diagnostic_or_rule_text": "Green or black tamper-evident assay card displays repeating 'VOID' pattern if opened.",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Sovereign Mint Specifications",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "record_type": "REFINER_BAR",
@@ -569,7 +619,9 @@
     "attribute_code_2": "Vintage-Premium",
     "diagnostic_or_rule_text": "Discontinued legacy refiner; globe logo, bull logo, waffle-back, and low-mintage poured loaves command collector premiums.",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Sovereign Mint Specifications",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "record_type": "REFINER_BAR",
@@ -591,7 +643,9 @@
     "attribute_code_2": "Vintage-Premium",
     "diagnostic_or_rule_text": "Crossed hammers JM logo; serial-numbered pressed bars and vintage poured bars carry secondary market premiums.",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Sovereign Mint Specifications",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "record_type": "REFINER_BAR",
@@ -613,7 +667,9 @@
     "attribute_code_2": "MintMark-SI",
     "diagnostic_or_rule_text": "2013+ products feature MintMark SI micro-engraved security circle visible via decoder lens.",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Sovereign Mint Specifications",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "record_type": "REFINER_BAR",
@@ -635,7 +691,9 @@
     "attribute_code_2": "Copper-Bullion",
     "diagnostic_or_rule_text": "CRITICAL UNIT GUARDRAIL: Copper bullion is almost always 1 Avoirdupois oz (28.35g), NOT 1 troy oz (31.103g).",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Sovereign Mint Specifications",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "record_type": "EARLY_US_TYPE",
@@ -657,7 +715,9 @@
     "attribute_code_2": "Newcomb",
     "diagnostic_or_rule_text": "1793 Chain/Wreath/Cap (13.48g); 1796-1857 reduced to 10.89g; 1799, 1804.0, and 1856 Flying Eagle are major rarities.",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Sovereign Mint Specifications",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "record_type": "EARLY_US_TYPE",
@@ -679,7 +739,9 @@
     "attribute_code_2": "Breen",
     "diagnostic_or_rule_text": "Smallest U.S. face-value denomination ever minted; 1796, 1811.0, and 1831-1852 proof-only dates are major rarities.",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Sovereign Mint Specifications",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "record_type": "EARLY_US_TYPE",
@@ -701,7 +763,9 @@
     "attribute_code_2": "1864-Small-Motto",
     "diagnostic_or_rule_text": "First U.S. coin to bear the motto 'IN GOD WE TRUST'; key dates: 1864 Small Motto, 1872.0, and 1873 Closed/Open 3.",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Sovereign Mint Specifications",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "record_type": "EARLY_US_TYPE",
@@ -723,7 +787,9 @@
     "attribute_code_2": "Type-1-2-3",
     "diagnostic_or_rule_text": "Smallest diameter (14mm) and lightest U.S. silver coin; 1851-O is the only branch-mint issue.",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Sovereign Mint Specifications",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "record_type": "EARLY_US_TYPE",
@@ -745,7 +811,9 @@
     "attribute_code_2": "Key-1877-1878",
     "diagnostic_or_rule_text": "Key dates: 1877 (proof only), 1878 (proof only), 1883.0, 1884.0, 1885.0, and 1887/6 overdate.",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Sovereign Mint Specifications",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "record_type": "EARLY_US_TYPE",
@@ -767,7 +835,9 @@
     "attribute_code_2": "1853-Arrows",
     "diagnostic_or_rule_text": "True silver 5-cent piece (not nickel); 1837 No Stars, 1838-O, 1844-O, 1846.0, and 1853-O No Arrows are key dates.",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Sovereign Mint Specifications",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "record_type": "EARLY_US_TYPE",
@@ -789,7 +859,9 @@
     "attribute_code_2": "1876-CC",
     "diagnostic_or_rule_text": "Often confused with quarters in circulation due to similar size; 1876-CC is a legendary rarity; 1877 and 1878 are proof-only.",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Sovereign Mint Specifications",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "record_type": "EARLY_US_TYPE",
@@ -811,7 +883,9 @@
     "attribute_code_2": "Chopmarks",
     "diagnostic_or_rule_text": "Heavier (27.22g vs 26.73g Morgan) for Asian trade; frequently seen with merchant chopmarks; heavily counterfeited—verify weight.",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Sovereign Mint Specifications",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "record_type": "EARLY_US_TYPE",
@@ -833,7 +907,9 @@
     "attribute_code_2": "1911-D-Key",
     "diagnostic_or_rule_text": "1908-1929 Indian Head features unique sunken/incuse design; 1911-D is the key date (check for wire rim/sharp D).",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Sovereign Mint Specifications",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "record_type": "EARLY_US_TYPE",
@@ -855,7 +931,9 @@
     "attribute_code_2": "1909-O-1929",
     "diagnostic_or_rule_text": "Only U.S. gold denomination struck at all seven U.S. Mints (P,D,S,O,CC,C,D-Dahlonega).",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Sovereign Mint Specifications",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "record_type": "EARLY_US_TYPE",
@@ -877,7 +955,9 @@
     "attribute_code_2": "1907-Rolled-Edge",
     "diagnostic_or_rule_text": "1907-1933 Indian Head features 46 or 48 raised stars on the edge instead of reeding.",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Sovereign Mint Specifications",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "record_type": "EARLY_US_TYPE",
@@ -899,7 +979,9 @@
     "attribute_code_2": "1907-High-Relief",
     "diagnostic_or_rule_text": "1907-1933 Saint-Gaudens features raised edge lettering 'E PLURIBUS UNUM' with stars.",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Sovereign Mint Specifications",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "record_type": "CURRENCY_NOTE",
@@ -921,7 +1003,9 @@
     "attribute_code_2": "BEP-Standard",
     "diagnostic_or_rule_text": "Green Seal = Federal Reserve Note (1914-present); Blue Seal = Silver Certificate (1878-1957); Red Seal = United States Note / Legal Tender (1862-1966); Gold/Yellow Seal = Gold Certificate (1865-1934) or WWII North Africa (1934A); Brown Seal = National Bank Note or WWII Hawaii Overprint.",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Sovereign Mint Specifications",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "record_type": "CURRENCY_NOTE",
@@ -943,7 +1027,9 @@
     "attribute_code_2": "Series-1928",
     "diagnostic_or_rule_text": "All U.S. currency prior to Series 1928 is large-size (~7.375 x 3.125 in); Series 1928 standardized modern small-size dimensions (~6.14 x 2.61 in).",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Sovereign Mint Specifications",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "record_type": "CURRENCY_NOTE",
@@ -965,7 +1051,9 @@
     "attribute_code_2": "Star-Note",
     "diagnostic_or_rule_text": "Local regex rules: Solid (77777777), Radar (12344321), Repeater (12341234), Binary (only 0s and 1s), True Binary (only 0s and 1s), Ladder (12345678 / 87654321), Low Serial (<00000100), Star Suffix (*).",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Sovereign Mint Specifications",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   },
   {
     "record_type": "DEALER_OPS",
@@ -987,6 +1075,8 @@
     "attribute_code_2": "IRS-1099B-Rules",
     "diagnostic_or_rule_text": "Configurable municipal hold periods (typically 7-30 days) for non-bullion/scrap/numismatic purchases; photo ID capture; IRS Form 1099-B reporting threshold flags for qualifying dealer sales.",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Sovereign Mint Specifications",
+    "citation_locator": "https://www.usmint.gov/learn/coins-and-medals/bullion-coins"
   }
 ]

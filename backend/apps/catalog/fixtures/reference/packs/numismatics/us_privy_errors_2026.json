@@ -9,7 +9,12 @@
     "year_start": 2026,
     "year_end": 2026,
     "mint_or_refiner": "U.S. Mint",
-    "valid_mint_marks": ["", "P", "D", "S"],
+    "valid_mint_marks": [
+      "",
+      "P",
+      "D",
+      "S"
+    ],
     "mintage": null,
     "is_key_date": false,
     "is_high_counterfeit_risk": false,
@@ -27,7 +32,9 @@
     ],
     "extra_specs": {
       "design_theme": "Semiquincentennial (1776-2026) — Passing the Torch",
-      "mintage_note": "2026 circulating & collector Semiquincentennial Half Dollar release (also struck in S 99.9% Silver Proof sets)."
+      "mintage_note": "2026 circulating & collector Semiquincentennial Half Dollar release (also struck in S 99.9% Silver Proof sets).",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -40,7 +47,9 @@
     "diameter_mm": "30.61",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "Copper-Nickel Clad (91.67% Cu, 8.33% Ni)"
+    "composition": "Copper-Nickel Clad (91.67% Cu, 8.33% Ni)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_2026_native_american_dollar_oneida",
@@ -52,7 +61,12 @@
     "year_start": 2026,
     "year_end": 2026,
     "mint_or_refiner": "U.S. Mint",
-    "valid_mint_marks": ["", "P", "D", "S"],
+    "valid_mint_marks": [
+      "",
+      "P",
+      "D",
+      "S"
+    ],
     "mintage": null,
     "is_key_date": false,
     "is_high_counterfeit_risk": false,
@@ -70,7 +84,9 @@
     ],
     "extra_specs": {
       "reverse_theme": "Oneida Allies at Valley Forge",
-      "edge_lettering": "E PLURIBUS UNUM, year, and mint mark incused on edge"
+      "edge_lettering": "E PLURIBUS UNUM, year, and mint mark incused on edge",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -83,7 +99,9 @@
     "diameter_mm": "26.49",
     "thickness_mm": "2.00",
     "edge_type": "Lettered",
-    "composition": "Manganese-Brass Clad Copper (88.5% Cu, 6% Zn, 3.5% Mn, 2% Ni)"
+    "composition": "Manganese-Brass Clad Copper (88.5% Cu, 6% Zn, 3.5% Mn, 2% Ni)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_2026_ase_liberty_bell_privy",
@@ -95,7 +113,12 @@
     "year_start": 2026,
     "year_end": 2026,
     "mint_or_refiner": "U.S. Mint",
-    "valid_mint_marks": ["", "W", "S", "P"],
+    "valid_mint_marks": [
+      "",
+      "W",
+      "S",
+      "P"
+    ],
     "mintage": null,
     "is_key_date": false,
     "is_high_counterfeit_risk": false,
@@ -112,7 +135,11 @@
     ],
     "extra_specs": {
       "privy_mark": "250th Anniversary Liberty Bell Privy",
-      "varieties": ["250th Anniversary Liberty Bell Privy"]
+      "varieties": [
+        "250th Anniversary Liberty Bell Privy"
+      ],
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -125,7 +152,9 @@
     "diameter_mm": "40.60",
     "thickness_mm": "2.98",
     "edge_type": "Reeded",
-    "composition": "99.9% Silver"
+    "composition": "99.9% Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_2024_ase_star_privy",
@@ -137,7 +166,10 @@
     "year_start": 2024,
     "year_end": 2024,
     "mint_or_refiner": "U.S. Mint",
-    "valid_mint_marks": ["", "P"],
+    "valid_mint_marks": [
+      "",
+      "P"
+    ],
     "mintage": 500000,
     "is_key_date": false,
     "is_high_counterfeit_risk": false,
@@ -154,7 +186,11 @@
     ],
     "extra_specs": {
       "privy_mark": "Star Privy",
-      "varieties": ["Eight-Pointed Star Privy"]
+      "varieties": [
+        "Eight-Pointed Star Privy"
+      ],
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -167,7 +203,9 @@
     "diameter_mm": "40.60",
     "thickness_mm": "2.98",
     "edge_type": "Reeded",
-    "composition": "99.9% Silver"
+    "composition": "99.9% Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_2025_ase_eagle_privy",
@@ -179,7 +217,10 @@
     "year_start": 2025,
     "year_end": 2025,
     "mint_or_refiner": "U.S. Mint",
-    "valid_mint_marks": ["", "P"],
+    "valid_mint_marks": [
+      "",
+      "P"
+    ],
     "mintage": 500000,
     "is_key_date": false,
     "is_high_counterfeit_risk": false,
@@ -195,7 +236,11 @@
     ],
     "extra_specs": {
       "privy_mark": "Eagle Privy",
-      "varieties": ["Eagle Privy"]
+      "varieties": [
+        "Eagle Privy"
+      ],
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -208,7 +253,9 @@
     "diameter_mm": "40.60",
     "thickness_mm": "2.98",
     "edge_type": "Reeded",
-    "composition": "99.9% Silver"
+    "composition": "99.9% Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_2020_w_ase_v75_privy",
@@ -220,7 +267,9 @@
     "year_start": 2020,
     "year_end": 2020,
     "mint_or_refiner": "U.S. Mint (West Point)",
-    "valid_mint_marks": ["W"],
+    "valid_mint_marks": [
+      "W"
+    ],
     "mintage": 75000,
     "is_key_date": true,
     "is_high_counterfeit_risk": true,
@@ -237,7 +286,11 @@
     ],
     "extra_specs": {
       "privy_mark": "V75 WWII 75th Anniversary Privy",
-      "varieties": ["V75 Privy Proof"]
+      "varieties": [
+        "V75 Privy Proof"
+      ],
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -250,7 +303,9 @@
     "diameter_mm": "40.60",
     "thickness_mm": "2.98",
     "edge_type": "Reeded",
-    "composition": "99.9% Silver"
+    "composition": "99.9% Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_2021_morgan_o_privy",
@@ -262,7 +317,10 @@
     "year_start": 2021,
     "year_end": 2021,
     "mint_or_refiner": "U.S. Mint (Philadelphia)",
-    "valid_mint_marks": ["", "O"],
+    "valid_mint_marks": [
+      "",
+      "O"
+    ],
     "mintage": 175000,
     "is_key_date": true,
     "is_high_counterfeit_risk": false,
@@ -278,7 +336,11 @@
     ],
     "extra_specs": {
       "privy_mark": "New Orleans 'O' Privy",
-      "varieties": ["2021 O Privy Mark"]
+      "varieties": [
+        "2021 O Privy Mark"
+      ],
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -291,7 +353,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "99.9% Silver (2021 Anniversary)"
+    "composition": "99.9% Silver (2021 Anniversary)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_2021_morgan_cc_privy",
@@ -303,7 +367,10 @@
     "year_start": 2021,
     "year_end": 2021,
     "mint_or_refiner": "U.S. Mint (Philadelphia)",
-    "valid_mint_marks": ["", "CC"],
+    "valid_mint_marks": [
+      "",
+      "CC"
+    ],
     "mintage": 175000,
     "is_key_date": true,
     "is_high_counterfeit_risk": false,
@@ -319,7 +386,11 @@
     ],
     "extra_specs": {
       "privy_mark": "Carson City 'CC' Privy",
-      "varieties": ["2021 CC Privy Mark"]
+      "varieties": [
+        "2021 CC Privy Mark"
+      ],
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -332,7 +403,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "99.9% Silver (2021 Anniversary)"
+    "composition": "99.9% Silver (2021 Anniversary)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_2007_presidential_missing_edge_lettering",
@@ -344,11 +417,16 @@
     "year_start": 2007,
     "year_end": 2007,
     "mint_or_refiner": "U.S. Mint (Philadelphia)",
-    "valid_mint_marks": ["P", ""],
+    "valid_mint_marks": [
+      "P",
+      ""
+    ],
     "mintage": null,
     "is_key_date": true,
     "is_high_counterfeit_risk": true,
-    "catalog_numbers": {"FS": "FS-401"},
+    "catalog_numbers": {
+      "FS": "FS-401"
+    },
     "keywords": [
       "MISSING EDGE LETTERING PRESIDENTIAL",
       "GODLESS DOLLAR 2007"
@@ -360,7 +438,11 @@
     ],
     "extra_specs": {
       "error_type": "missing_edge_lettering",
-      "varieties": ["Missing Edge Lettering"]
+      "varieties": [
+        "Missing Edge Lettering"
+      ],
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -373,7 +455,9 @@
     "diameter_mm": "26.49",
     "thickness_mm": "2.00",
     "edge_type": "Plain (Error)",
-    "composition": "Manganese-Brass Clad Copper"
+    "composition": "Manganese-Brass Clad Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_2000_p_sacagawea_wounded_eagle",
@@ -385,11 +469,16 @@
     "year_start": 2000,
     "year_end": 2000,
     "mint_or_refiner": "U.S. Mint (Philadelphia)",
-    "valid_mint_marks": ["P", ""],
+    "valid_mint_marks": [
+      "P",
+      ""
+    ],
     "mintage": null,
     "is_key_date": true,
     "is_high_counterfeit_risk": true,
-    "catalog_numbers": {"FS": "FS-901"},
+    "catalog_numbers": {
+      "FS": "FS-901"
+    },
     "keywords": [
       "2000-P WOUNDED EAGLE",
       "SACAGAWEA WOUNDED EAGLE"
@@ -401,7 +490,11 @@
     ],
     "extra_specs": {
       "error_type": "die_gouge_variety",
-      "varieties": ["Wounded Eagle FS-901"]
+      "varieties": [
+        "Wounded Eagle FS-901"
+      ],
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -414,7 +507,9 @@
     "diameter_mm": "26.50",
     "thickness_mm": "2.00",
     "edge_type": "Plain",
-    "composition": "Manganese-Brass Clad Copper"
+    "composition": "Manganese-Brass Clad Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "bullion_1kg_silver_bar",
@@ -426,7 +521,9 @@
     "year_start": null,
     "year_end": null,
     "mint_or_refiner": "",
-    "valid_mint_marks": [""],
+    "valid_mint_marks": [
+      ""
+    ],
     "mintage": null,
     "is_key_date": false,
     "is_high_counterfeit_risk": true,
@@ -445,7 +542,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "weight_class": "1_KG"
+      "weight_class": "1_KG",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -458,7 +557,9 @@
     "diameter_mm": null,
     "thickness_mm": null,
     "edge_type": "",
-    "composition": "99.9% Fine Silver"
+    "composition": "99.9% Fine Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "bullion_1kg_copper_bar",
@@ -470,7 +571,9 @@
     "year_start": null,
     "year_end": null,
     "mint_or_refiner": "",
-    "valid_mint_marks": [""],
+    "valid_mint_marks": [
+      ""
+    ],
     "mintage": null,
     "is_key_date": false,
     "is_high_counterfeit_risk": false,
@@ -489,7 +592,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "weight_class": "1_KG"
+      "weight_class": "1_KG",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -502,7 +607,9 @@
     "diameter_mm": null,
     "thickness_mm": null,
     "edge_type": "",
-    "composition": "99.9% Fine Copper"
+    "composition": "99.9% Fine Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "bullion_1lb_copper_bar",
@@ -514,7 +621,9 @@
     "year_start": null,
     "year_end": null,
     "mint_or_refiner": "",
-    "valid_mint_marks": [""],
+    "valid_mint_marks": [
+      ""
+    ],
     "mintage": null,
     "is_key_date": false,
     "is_high_counterfeit_risk": false,
@@ -531,7 +640,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "weight_class": "1_LB"
+      "weight_class": "1_LB",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -544,7 +655,9 @@
     "diameter_mm": null,
     "thickness_mm": null,
     "edge_type": "",
-    "composition": "99.9% Fine Copper"
+    "composition": "99.9% Fine Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "bullion_1oz_avdp_copper_round",
@@ -556,7 +669,9 @@
     "year_start": null,
     "year_end": null,
     "mint_or_refiner": "",
-    "valid_mint_marks": [""],
+    "valid_mint_marks": [
+      ""
+    ],
     "mintage": null,
     "is_key_date": false,
     "is_high_counterfeit_risk": false,
@@ -573,7 +688,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "weight_class": "1_OZ_AVDP"
+      "weight_class": "1_OZ_AVDP",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -586,6 +703,8 @@
     "diameter_mm": "39.00",
     "thickness_mm": "3.00",
     "edge_type": "Reeded",
-    "composition": "99.9% Fine Copper"
+    "composition": "99.9% Fine Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   }
 ]

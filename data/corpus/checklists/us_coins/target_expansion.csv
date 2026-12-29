@@ -1,0 +1,8 @@
+# tier: target
+# domain: us_coins
+# source: coin_master_catalog
+# description: Target U.S. expansion entries for kb-content-us-coins-core
+entry_id,match_json,expected_json,citation_publisher,citation_locator
+barber_half_1892_s,"{""ref_key"":""us_barber_half_1892_s""}","{""original_mintage"":""1029028""}",Wikipedia,https://en.wikipedia.org/wiki/United_States_half_dollar_mintage_figures
+barber_half_1897_s,"{""ref_key"":""us_barber_half_1897_s""}","{""original_mintage"":""933900""}",NGC,https://www.ngccoin.com/redirects/coin-explorer/16479/
+ase_2022,"{""ref_key"":""us_ase_2022""}","{""original_mintage"":""16000000""}",U.S. Mint,https://www.usmint.gov/about/production-sales-figures/bullion-sales

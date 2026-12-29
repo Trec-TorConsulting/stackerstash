@@ -1,0 +1,8 @@
+# tier: required
+# domain: collection_packs
+# source: collection_packs
+# description: Core collection completeness packs seeded in DB
+entry_id,match_json,expected_json,citation_publisher,citation_locator
+pack_lincoln_wheat,"{""set_key"":""lincoln-wheat-cents""}",{},U.S. Mint,https://www.usmint.gov/learn/collecting-basics
+pack_morgan_dollars,"{""set_key"":""morgan-dollars""}",{},U.S. Mint,https://www.usmint.gov/learn/collecting-basics
+pack_goldbacks,"{""set_key"":""goldbacks""}",{},Goldback Inc.,https://www.goldback.com/

@@ -10,7 +10,9 @@
     "disambiguation_priority": "10",
     "notes": "Composite CoinNumber.Grade/CertNumber (e.g. 7226.64/12345678) uniquely identifies PCGS; plain 7-9 digit barcodes are ambiguous.",
     "source_name": "PCGS_PUBLIC_VERIFY",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "PCGS / NGC / PMG / PSA / CGC / SGC / BGS / TAG",
+    "citation_locator": "https://www.pcgs.com/cert"
   },
   {
     "service_code": "NGC",
@@ -23,7 +25,9 @@
     "disambiguation_priority": "20",
     "notes": "Hyphenated 7-8 digit submission + 3-digit line (1234567-001) overlaps PMG; disambiguate via URL or label OCR context.",
     "source_name": "NGC_PUBLIC_VERIFY",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "PCGS / NGC / PMG / PSA / CGC / SGC / BGS / TAG",
+    "citation_locator": "https://www.pcgs.com/cert"
   },
   {
     "service_code": "PMG",
@@ -36,7 +40,9 @@
     "disambiguation_priority": "21",
     "notes": "Uses CCG hyphenated format shared with NGC; disambiguate to PMG when banknote/paper/PMG context is present.",
     "source_name": "PMG_PUBLIC_VERIFY",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "PCGS / NGC / PMG / PSA / CGC / SGC / BGS / TAG",
+    "citation_locator": "https://www.pcgs.com/cert"
   },
   {
     "service_code": "PCGS_BANKNOTE",
@@ -49,7 +55,9 @@
     "disambiguation_priority": "25",
     "notes": "PCGS Banknote URL uniquely identifies service; numeric certs require label OCR context.",
     "source_name": "PCGS_PUBLIC_VERIFY",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "PCGS / NGC / PMG / PSA / CGC / SGC / BGS / TAG",
+    "citation_locator": "https://www.pcgs.com/cert"
   },
   {
     "service_code": "CACG",
@@ -62,7 +70,9 @@
     "disambiguation_priority": "30",
     "notes": "CAC Grading standalone slab (typically 9-digit cert with reverse QR); numeric barcodes require context.",
     "source_name": "CACG_PUBLIC_VERIFY",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "PCGS / NGC / PMG / PSA / CGC / SGC / BGS / TAG",
+    "citation_locator": "https://www.pcgs.com/cert"
   },
   {
     "service_code": "CAC",
@@ -75,7 +85,9 @@
     "disambiguation_priority": "31",
     "notes": "CAC stickering verification on PCGS/NGC slabs.",
     "source_name": "CAC_PUBLIC_VERIFY",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "PCGS / NGC / PMG / PSA / CGC / SGC / BGS / TAG",
+    "citation_locator": "https://www.pcgs.com/cert"
   },
   {
     "service_code": "ANACS",
@@ -88,7 +100,9 @@
     "disambiguation_priority": "40",
     "notes": "Includes legacy 6-digit Soapbox and modern 7-8 digit numeric certs; numeric barcodes overlap ICG and other graders.",
     "source_name": "ANACS_PUBLIC_VERIFY",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "PCGS / NGC / PMG / PSA / CGC / SGC / BGS / TAG",
+    "citation_locator": "https://www.pcgs.com/cert"
   },
   {
     "service_code": "ICG",
@@ -101,7 +115,9 @@
     "disambiguation_priority": "45",
     "notes": "Numeric cert format overlaps ANACS/PCGS/PSA; disambiguate via URL or label OCR context.",
     "source_name": "ICG_PUBLIC_VERIFY",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "PCGS / NGC / PMG / PSA / CGC / SGC / BGS / TAG",
+    "citation_locator": "https://www.pcgs.com/cert"
   },
   {
     "service_code": "PSA",
@@ -114,7 +130,9 @@
     "disambiguation_priority": "50",
     "notes": "7-10 digit Code 128 barcode; plain numeric scans MUST return candidate_services rather than assuming PSA.",
     "source_name": "PSA_PUBLIC_VERIFY",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "PCGS / NGC / PMG / PSA / CGC / SGC / BGS / TAG",
+    "citation_locator": "https://www.pcgs.com/cert"
   },
   {
     "service_code": "BGS",
@@ -127,7 +145,9 @@
     "disambiguation_priority": "55",
     "notes": "Beckett Grading Services numeric cert (typically 9-10 digits) with 4 sub-grades.",
     "source_name": "BGS_PUBLIC_VERIFY",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "PCGS / NGC / PMG / PSA / CGC / SGC / BGS / TAG",
+    "citation_locator": "https://www.pcgs.com/cert"
   },
   {
     "service_code": "CGC",
@@ -140,7 +160,9 @@
     "disambiguation_priority": "60",
     "notes": "CGC Cards numeric cert barcode (typically 9-10 digits).",
     "source_name": "CGC_PUBLIC_VERIFY",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "PCGS / NGC / PMG / PSA / CGC / SGC / BGS / TAG",
+    "citation_locator": "https://www.pcgs.com/cert"
   },
   {
     "service_code": "SGC",
@@ -153,7 +175,9 @@
     "disambiguation_priority": "65",
     "notes": "SGC tuxedo-insert card slab numeric cert (typically 7 digits).",
     "source_name": "SGC_PUBLIC_VERIFY",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "PCGS / NGC / PMG / PSA / CGC / SGC / BGS / TAG",
+    "citation_locator": "https://www.pcgs.com/cert"
   },
   {
     "service_code": "TAG",
@@ -166,6 +190,8 @@
     "disambiguation_priority": "70",
     "notes": "Alphanumeric 8-char ID (must contain at least 1 letter) linking to DIG photometric report.",
     "source_name": "TAG_PUBLIC_VERIFY",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "PCGS / NGC / PMG / PSA / CGC / SGC / BGS / TAG",
+    "citation_locator": "https://www.pcgs.com/cert"
   }
 ]

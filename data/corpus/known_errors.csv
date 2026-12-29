@@ -1,0 +1,96 @@
+dataset,record_key,field,wrong_value,correct_value,citation_publisher,citation_locator,note
+coin_master_catalog,us_gold_20_1850_cc,__record__,EXISTS,ABSENT,US Mint / NGC,https://www.usmint.gov/learn/collecting-basics/mint-marks,Carson City struck 1870-1893
+coin_master_catalog,us_ase_2009_w,__record__,EXISTS,ABSENT,US Mint / NGC,https://www.usmint.gov/learn/collecting-basics/mint-marks,No 2009-W ASE struck
+coin_master_catalog,us_jefferson_1950_s,__record__,EXISTS,ABSENT,US Mint / NGC,https://www.usmint.gov/learn/collecting-basics/mint-marks,No 1950-S Jefferson nickel exists
+coin_master_catalog,us_ike_1975,__record__,EXISTS,ABSENT,US Mint / NGC,https://www.usmint.gov/learn/collecting-basics/mint-marks,No 1975-dated Eisenhower dollar
+coin_master_catalog,us_ike_1975_d,__record__,EXISTS,ABSENT,US Mint / NGC,https://www.usmint.gov/learn/collecting-basics/mint-marks,No 1975-dated Eisenhower dollar
+coin_master_catalog,us_ike_1975_s,__record__,EXISTS,ABSENT,US Mint / NGC,https://www.usmint.gov/learn/collecting-basics/mint-marks,No 1975-dated Eisenhower dollar
+coin_master_catalog,us_pres_2016_carter_p,__record__,EXISTS,ABSENT,US Mint / NGC,https://www.usmint.gov/learn/collecting-basics/mint-marks,"Reagan was 2016, not Carter"
+coin_master_catalog,us_pres_2016_carter_d,__record__,EXISTS,ABSENT,US Mint / NGC,https://www.usmint.gov/learn/collecting-basics/mint-marks,"Reagan was 2016, not Carter"
+coin_master_catalog,us_pres_2016_carter_s,__record__,EXISTS,ABSENT,US Mint / NGC,https://www.usmint.gov/learn/collecting-basics/mint-marks,"Reagan was 2016, not Carter"
+coin_master_catalog,kd_indian_1877,original_mintage,68600000,852500,NGC,https://www.ngccoin.com/redirects/coin-explorer/12127/,1877 Indian cent mintage
+coin_master_catalog,kd_trade_1885,original_mintage,1706599,5,NGC,https://www.ngccoin.com/redirects/coin-explorer/17065/,1885 Trade dollar mintage
+coin_master_catalog,kd_two_cent_1873,original_mintage,3433500,1100,NGC,https://www.ngccoin.com/redirects/coin-explorer/13651/,1873 Two Cent proof mintage
+coin_master_catalog,us_lincoln_mem_1970_s,original_mintage,350280000,690560004,Wikipedia,https://en.wikipedia.org/wiki/Lincoln_cent_mintage_figures,1970-S cent mintage
+coin_master_catalog,us_jefferson_1938_d,original_mintage,5340000,5376000,NGC,https://www.ngccoin.com/redirects/coin-explorer/14001/,1938-D nickel mintage
+coin_master_catalog,us_jefferson_1939_s,original_mintage,6527000,6630000,NGC,https://www.ngccoin.com/redirects/coin-explorer/14006/,1939-S nickel mintage
+coin_master_catalog,kd_slq_1916_p,original_mintage,3988800,52000,NGC,https://www.ngccoin.com/redirects/coin-explorer/15704/,1916 SLQ mintage
+coin_master_catalog,us_ase_1996,original_mintage,32393499,3603386,Wikipedia,https://en.wikipedia.org/wiki/American_Silver_Eagle_mintage_figures,1996 ASE mintage
+coin_master_catalog,us_lincoln_mem_1995,key_date_tier,KEY_DATE,,Wikipedia,https://en.wikipedia.org/wiki/Lincoln_cent_mintage_figures,6.4B mintage cent is not a key date
+coin_master_catalog,kd_roosevelt_dime_1949_s,original_mintage,1351,13510000,NGC,https://www.ngccoin.com/redirects/coin-explorer/15093/,1949-S Roosevelt dime mintage
+coin_master_catalog,us_barber_dime_1894_s,original_mintage,10023000,24,NGC,https://www.ngccoin.com/redirects/coin-explorer/14805/,1894-S Barber dime mintage
+coin_master_catalog,us_lincoln_mem_1995,original_mintage,641421000,6411440000,Wikipedia,https://en.wikipedia.org/wiki/Lincoln_cent_mintage_figures,1995 cent mintage
+coin_master_catalog,us_barber_half_1892_s,original_mintage,1160000,1029028,Wikipedia,https://en.wikipedia.org/wiki/United_States_half_dollar_mintage_figures,1892-S Barber half mintage
+coin_master_catalog,us_barber_half_1897_s,original_mintage,933000,933900,NGC,https://www.ngccoin.com/redirects/coin-explorer/16479/,1897-S Barber half mintage
+coin_master_catalog,us_roosevelt_dime_2021_p,original_mintage,1425750000,1349250000,CoinNews,https://www.coinnews.net/2022/01/21/u-s-mint-produced-nearly-14-5-billion-coins-for-circulation-in-2021/,2021-P dime mintage
+coin_master_catalog,us_roosevelt_dime_2021_d,original_mintage,1397250000,1481000000,CoinNews,https://www.coinnews.net/2022/01/21/u-s-mint-produced-nearly-14-5-billion-coins-for-circulation-in-2021/,2021-D dime mintage
+coin_master_catalog,us_lincoln_mod_2022_p,original_mintage,3199200000,3129200000,CoinNews,https://www.coinnews.net/2023/01/25/u-s-mint-produced-13-6-billion-coins-circulation-2022/,2022-P cent mintage
+coin_master_catalog,us_lincoln_mod_2022_d,original_mintage,3160000000,3230400000,CoinNews,https://www.coinnews.net/2023/01/25/u-s-mint-produced-13-6-billion-coins-circulation-2022/,2022-D cent mintage
+coin_master_catalog,us_kennedy_half_2023_p,original_mintage,26800000,30200000,CoinNews,https://www.coinnews.net/2024/01/19/u-s-mint-produces-11-38-billion-coins-for-circulation-in-2023-lowest-since-2012/,2023-P half mintage
+coin_master_catalog,us_jefferson_nickel_2024_p,original_mintage,112000000,79920000,CoinNews,https://www.coinnews.net/2025/01/14/u-s-mint-coin-production-in-2024-lowest-level-since-great-recession/,2024-P nickel mintage
+coin_master_catalog,us_jefferson_nickel_2024_d,original_mintage,104000000,32880000,CoinNews,https://www.coinnews.net/2025/01/14/u-s-mint-coin-production-in-2024-lowest-level-since-great-recession/,2024-D nickel mintage
+coin_master_catalog,us_lincoln_mod_2024_p,original_mintage,1600000000,1712000000,CoinNews,https://www.coinnews.net/2025/01/14/u-s-mint-coin-production-in-2024-lowest-level-since-great-recession/,2024-P cent mintage
+coin_master_catalog,us_lincoln_mod_2024_d,original_mintage,1622000000,1513200000,CoinNews,https://www.coinnews.net/2025/01/14/u-s-mint-coin-production-in-2024-lowest-level-since-great-recession/,2024-D cent mintage
+coin_master_catalog,us_kennedy_half_2024_p,original_mintage,18000000,15700000,CoinNews,https://www.coinnews.net/2025/01/14/u-s-mint-coin-production-in-2024-lowest-level-since-great-recession/,2024-P half mintage
+coin_master_catalog,us_lincoln_2025_d,original_mintage,1400000000,645200000,CoinNews,https://www.coinnews.net/2026/01/26/us-mint-coin-production-2025/,2025-D cent mintage
+coin_master_catalog,us_ase_2022,original_mintage,15963500,16000000,US Mint,https://www.usmint.gov/about/production-sales-figures/bullion-sales,2022 ASE bullion sales
+coin_master_catalog,us_ase_2026_w_ms,original_mintage,8500000,,US Mint,https://www.usmint.gov/american-eagle-2026-one-ounce-silver-proof-coin-26EA.html,"2026-W ASE MS mintage cleared (proof limit 500k, enhanced 125k)"
+coin_master_catalog,us_seated_dollar_1870_s,original_mintage,12,,NGC,https://www.ngccoin.com/redirects/coin-explorer/16965/,1870-S dollar mintage unreported; 9 confirmed
+world_ancient,WLD-AT-002,__record__,EXISTS,ABSENT,Wikipedia,https://en.wikipedia.org/wiki/Vienna_Philharmonic_(coin),1.5 oz Silver Philharmonic does not exist; only 1 oz with EUR 1.50 face
+world_ancient,WLD-ZA-KR-2016,__record__,EXISTS,ABSENT,Wikipedia,https://en.wikipedia.org/wiki/Krugerrand,Silver Krugerrand began in 2017
+world_ancient,WLD-CL-001,metal_alloy,50% Silver,90% Gold,Numista,https://en.numista.com/34941,1968 Chile 100 pesos is 20.34 g .900 gold
+world_ancient,WLD-DE-001,metal_alloy,50% Silver (1924-1939),50% Silver (1924-1933); 5 RM .900 / 2 RM .625 (1933-1939),Wikipedia,https://de.wikipedia.org/wiki/Reichsmark,Third Reich silver fineness
+world_ancient,WLD-PH-001,mintmarks_or_mints,S/P/M,S/P,Wikipedia,https://en.wikipedia.org/wiki/Coins_of_the_Philippine_peso,Manila mint reopened 1920
+counterfeit_diagnostics,DIAG_KEY_1921_WALKER,genuine_die_markers,mintmark on obverse,mintmark on reverse (lower left near rim),Wikipedia,https://en.wikipedia.org/wiki/Walking_Liberty_half_dollar,Mint mark moved to reverse in 1917
+counterfeit_diagnostics,DIAG_BUL_MAPLE_AU,genuine_die_markers,2013+: radial lines,2013+: micro-engraved maple leaf privy; 2015+: radial lines,Wikipedia,https://en.wikipedia.org/wiki/Canadian_Gold_Maple_Leaf,Radial lines on gold Maple began 2015
+counterfeit_diagnostics,DIAG_BUL_KRUGERRAND_AU,genuine_die_markers,180 reeds,160 reeds,TaxFreeGold,https://taxfreegold.co.uk/krugerrandmisinformation.html,Usual Krugerrand reed count is ~160
+counterfeit_diagnostics,DIAG_BUL_PAMP_BAR,expected_thickness_mm,2.2,1.66,Elemetal,https://www.elemetal.com/bullion/1-oz-pamp-fortuna,1 oz PAMP Fortuna thickness ~1.66 mm
+counterfeit_diagnostics,DIAG_BUL_GEIGER_BAR,expected_diameter_mm,29.5,33.5,Geiger Edelmetalle,https://www.geiger-edelmetalle.de/en/silver-bar-geiger-original-1-oz-.999-square-in-capsule-1123659.html,1 oz Geiger square silver bar 33.5 mm
+bullion_refiners,REF-ENG-001,accreditation,Ceased 1988,Former LBMA Good Delivery (into late 1990s),LBMA,https://www.lbma.org.uk/good-delivery/gold-former-list,Engelhard listings continued into late 1990s
+bullion_refiners,REF-VAL-001,product_type,50x1g,100x1g,Valcambi,https://valcambi.com/product/combibar/,Valcambi lists silver CombiBar only at 100 g
+storage_fit,STOR-012,holder_code,X65,Z5,Bold Precious Metals,https://www.boldpreciousmetals.com/product/3193/air-tite-model-z-direct-fit-z5-capsule-76-2mm,ATB 5 oz coin is 76.2 mm (Air-Tite Z5)
+banknote_rules,NOTE-US-003,district_or_code_rules,M=2017A,"F=2004A,G=2006,H=2006A,I=2006,J=2009,L=2009A,M=2013,N=2017,P=2017A,Q=2021",BEP,https://www.bep.gov/currency/serial-numbers/,BEP series prefix letters from F onward
+banknote_rules,NOTE-US-GC-01,fancy_serial_or_rarity_rules,verify watermark,no watermark on US small-size notes,BEP,https://www.bep.gov/currency/,1928 gold certificate has no watermark
+banknote_rules,NOTE-WLD-001,fancy_serial_or_rarity_rules,1935 bilingual,1935 unilingual,Bank of Canada,https://www.bankofcanada.ca/banknotes/,1935 Canadian notes were unilingual; $1/$2/$25/$500/$1000 demonetized 2021
+banknote_rules,NOTE-WLD-005,local_id_guardrails,"Verify security thread, watermark",Verify security thread and serial font (no watermark on 100 Trillion note),Wikipedia,https://en.wikipedia.org/wiki/Zimbabwean_one_hundred_trillion_dollar_note,100 Trillion note has no watermark
+collector_sets,SET-CUR-SIL-CERT,key_slots,1928E $1 (Vinson/Julian),1928E $1 (Julian/Morgenthau),BEP,https://www.bep.gov/currency/history/,1928E signatures are Julian/Morgenthau
+modern_bullion,P6-BULL-002,thickness_mm,2.15,2.24,Wikipedia,https://en.wikipedia.org/wiki/American_Gold_Eagle,1/2 oz AGE thickness 2.24 mm
+modern_bullion,P6-BULL-003,thickness_mm,1.78,1.83,Wikipedia,https://en.wikipedia.org/wiki/American_Gold_Eagle,1/4 oz AGE thickness 1.83 mm
+modern_bullion,P6-COMM-002,composition,99.99% Au (2019-present),90% Au / 10% Cu (1986-present),NGC,https://www.ngccoin.com/redirects/coin-explorer/619614/,$5 gold commemoratives began 1986 and remained 90% gold in 2024/2026
+dealer_rules,CML-1OZ,diagnostic_or_rule_text,2014+ issues feature radial lines,2013+ micro-engraved privy; 2015+ radial lines,Wikipedia,https://en.wikipedia.org/wiki/Canadian_Gold_Maple_Leaf,Gold Maple radial lines began 2015
+dealer_rules,KRUG-1OZ,diagnostic_or_rule_text,180 serrations,160 serrations,TaxFreeGold,https://taxfreegold.co.uk/krugerrandmisinformation.html,Standard Krugerrand reed count ~160
+dealer_rules,LIB-AU-1OZ,metal_or_medium,Gold (24k; pre-1991 22k),Gold (24k; pre-1991 .900),Wikipedia,https://en.wikipedia.org/wiki/Libertad_(coin),1981 gold Libertad was .900
+us_series,GOLD_1_TYPE2,local_id_rules,1856-D is Type 2,1856-D is Type 3 (only 1856-S is Type 2),Wikipedia,https://en.wikipedia.org/wiki/Gold_dollar,1856-D gold dollar is Type 3
+varieties_and_errors,var_fs_401_1916_p,catalog_code,FS-401,FS-101,Variety Vista,http://varietyvista.com/03%20Buffalo%20Nickels/DDO%201916.htm,Audit fix for var_fs_401_1916_p
+varieties_and_errors,var_fs_buffalo_ni_1938_fs_501,catalog_code,FS-501,FS-511,Variety Vista,http://varietyvista.com/03%20Buffalo%20Nickels/OMMs%201938-D.htm,Audit fix for var_fs_buffalo_ni_1938_fs_501
+varieties_and_errors,var_fs_franklin_h_1955_fs_801,catalog_code,FS-801,FS-401,NGC,https://www.ngccoin.com/variety-plus/united-states/half-dollars/franklin-half-dollars-1948-1963/816740/,Audit fix for var_fs_franklin_h_1955_fs_801
+varieties_and_errors,var_fs_jefferson__1943_fs_106,catalog_code,FS-106,FS-101,Variety Vista,http://varietyvista.com/04a%20JN%20DD%20Vol%201/DDOs%201943-P.htm,Audit fix for var_fs_jefferson__1943_fs_106
+varieties_and_errors,var_fs_lincoln_ce_1955_fs_102,variety_title,1955 Poor Man's Die Crack,1955 DDO FS-102,Variety Vista,http://varietyvista.com/01a%20LC%20DD%20Vol%201/DDO%201955.htm,FS-102 is a genuine doubled die
+varieties_and_errors,var_fs_101_1970_s,variety_title,Small Date / High 7,Large Date DDO,NGC,https://www.ngccoin.com/variety-plus/united-states/cents/lincoln-cents-memorial-reverse-1959-2008/815716/,Audit fix for var_fs_101_1970_s
+varieties_and_errors,var_fs_washington_1950_fs_501,catalog_code,FS-501,FS-601,NGC,https://www.ngccoin.com/variety-plus/united-states/quarters/washington-quarters-1932-1998/817148/,Audit fix for var_fs_washington_1950_fs_501
+varieties_and_errors,var_fs_washington_1964_fs_801,variety_title,1964 Type B Reverse,1964 DDR,NGC,https://www.ngccoin.com/variety-plus/united-states/quarters/washington-quarters-1932-1998/817164/,Audit fix for var_fs_washington_1964_fs_801
+varieties_and_errors,VAR-1C-1909SVDB,catalog_code,FS-1101,N/A,NGC,https://www.ngccoin.com/variety-plus/united-states/cents/lincoln-cents-wheat-reverse-1909-1958/815509/,Audit fix for VAR-1C-1909SVDB
+varieties_and_errors,var_ov_o_101_1807,series_name,Capped Bust Half Dollar,Draped Bust Half Dollar,NGC,https://www.ngccoin.com/variety-plus/united-states/half-dollars/draped-bust-half-dollars-1796-1807/817408/,Audit fix for var_ov_o_101_1807
+varieties_and_errors,var_ov_o_102_1817,catalog_code,O-102,O-103,NGC,https://www.ngccoin.com/variety-plus/united-states/half-dollars/capped-bust-lettered-edge-half-dollars-1807-1836/817611/,Audit fix for var_ov_o_102_1817
+varieties_and_errors,var_ov_o_101_1832,variety_title,Small Letters,Large Letters,NGC,https://www.ngccoin.com/variety-plus/united-states/half-dollars/capped-bust-lettered-edge-half-dollars-1807-1836/818013/,Audit fix for var_ov_o_101_1832
+varieties_and_errors,var_sh_s_93_1796,catalog_code,S-93,S-103,NGC,https://www.ngccoin.com/variety-plus/united-states/cents/draped-bust-cents-1796-1807/812353/,Audit fix for var_sh_s_93_1796
+varieties_and_errors,var_sh_s_131_1797,variety_title,Stems Wreath,No Stem Wreath,NGC,https://www.ngccoin.com/variety-plus/united-states/cents/draped-bust-cents-1796-1807/812482/,Audit fix for var_sh_s_131_1797
+varieties_and_errors,var_vam_14_11_1878_p,variety_title,7/8 Tail Feathers Doubled Wreath,8TF Eye Spikes,NGC,https://www.ngccoin.com/variety-plus/united-states/dollars/morgan-dollars-1878-1921/77011/,Audit fix for var_vam_14_11_1878_p
+varieties_and_errors,var_vam_6_1878_s,variety_title,Long Nock,DDO Rib,NGC,https://www.ngccoin.com/variety-plus/united-states/dollars/morgan-dollars-1878-1921/77133/,Audit fix for var_vam_6_1878_s
+varieties_and_errors,var_vam_5_1880_cc,variety_title,8/7 Low 7,8/7 High 7,NGC,https://www.ngccoin.com/variety-plus/united-states/dollars/morgan-dollars-1878-1921/77271/,Audit fix for var_vam_5_1880_cc
+varieties_and_errors,var_vam_12_1887_p,variety_title,87/86 Overdate,Gator Eye,NGC,https://www.ngccoin.com/variety-plus/united-states/dollars/morgan-dollars-1878-1921/77586/,Audit fix for var_vam_12_1887_p
+varieties_and_errors,var_vam_1a_1887_p,catalog_code,VAM-1A,VAM-25A,NGC,https://www.ngccoin.com/variety-plus/united-states/dollars/morgan-dollars-1878-1921/77561/,Audit fix for var_vam_1a_1887_p
+varieties_and_errors,var_vam_1b_1887_p,catalog_code,VAM-1B,VAM-25A,NGC,https://www.ngccoin.com/variety-plus/united-states/dollars/morgan-dollars-1878-1921/77561/,Audit fix for var_vam_1b_1887_p
+varieties_and_errors,var_vam_2_1887_p,variety_title,Alligator Eye,1887/6 Overdate,NGC,https://www.ngccoin.com/variety-plus/united-states/dollars/morgan-dollars-1878-1921/77570/,Audit fix for var_vam_2_1887_p
+varieties_and_errors,var_peace_vam_1f_1922_p,catalog_code,VAM-1F,VAM-12A,NGC,https://www.ngccoin.com/variety-plus/united-states/dollars/peace-dollars-1921-1935/77428/,Audit fix for var_peace_vam_1f_1922_p
+varieties_and_errors,var_peace_vam_1a_1924_p,variety_title,Wing Break,Bar D,NGC,https://www.ngccoin.com/variety-plus/united-states/dollars/peace-dollars-1921-1935/217620/,Audit fix for var_peace_vam_1a_1924_p
+us_friedberg_core,us_fr_237_1899_silver_cert,friedberg_number,Fr. 237,Fr. 226,GreatCollections,https://www.greatcollections.com/Coin/2278657/Fr-226-1899-1-Silver-Certificate-Note-Note-Lyons-Roberts-PMG-Superb-Gem-Unc-67-EPQ,1899 $1 Lyons-Roberts Black Eagle is Fr. 226
+iconic_seeds,mtg_alpha_black_lotus,external_ids.scryfall_id,d060060c-3493-4757-99d0-43883c42c40c,b0faa7f2-b547-42c4-a810-839da50dadfe,Scryfall,https://scryfall.com/card/lea/232/black-lotus,Valid Black Lotus Alpha scryfall_id
+iconic_seeds,mtg_alpha_ancestral_recall,card_number,48,47,Scryfall,https://scryfall.com/card/lea/47/ancestral-recall,Alpha Ancestral Recall is #47
+set_index_seeds,set_index_pokemon_base2,set_name,Base Set 2,Jungle,TCGdex,https://api.tcgdex.net/v2/en/sets/base2,"base2 is Jungle, not Base Set 2"
+set_index_seeds,set_index_pokemon_base3,set_name,Jungle,Fossil,TCGdex,https://api.tcgdex.net/v2/en/sets/base3,"base3 is Fossil, not Jungle"
+varieties_major,us_variety_morgan_1878_8tf,catalog_numbers.VAM,8TF,VAM-14.11,NGC,https://www.ngccoin.com/variety-plus/united-states/dollars/morgan-dollars-1878-1921/77011/,"8TF is a type name, not a VAM number"
+bullion_and_hallmarks,ca_gold_maple_1_2oz,year_start,1979,1986,Wikipedia,https://en.wikipedia.org/wiki/Canadian_Gold_Maple_Leaf,Fractional gold Maple start year
+bullion_and_hallmarks,ca_gold_maple_1_4oz,year_start,1979,1982,Wikipedia,https://en.wikipedia.org/wiki/Canadian_Gold_Maple_Leaf,Fractional gold Maple start year
+bullion_and_hallmarks,ca_gold_maple_1_10oz,year_start,1979,1982,Wikipedia,https://en.wikipedia.org/wiki/Canadian_Gold_Maple_Leaf,Fractional gold Maple start year
+bullion_and_hallmarks,ca_gold_maple_1_20oz,year_start,1979,1993,Wikipedia,https://en.wikipedia.org/wiki/Canadian_Gold_Maple_Leaf,Fractional gold Maple start year

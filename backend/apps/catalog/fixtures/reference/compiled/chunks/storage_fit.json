@@ -11,7 +11,9 @@
     "reticle_crop_rule": "CIRCLE_INNER_RIM",
     "notes": "Direct fit with no foam ring; crop to coin rim inside clear acrylic",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Air-Tite Holders",
+    "citation_locator": "https://air-tites.com/pages/coin-size-guide"
   },
   {
     "record_id": "STOR-002",
@@ -25,7 +27,9 @@
     "reticle_crop_rule": "CIRCLE_INNER_RIM",
     "notes": "Direct fit 17.91mm; fits classic and modern dimes",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Air-Tite Holders",
+    "citation_locator": "https://air-tites.com/pages/coin-size-guide"
   },
   {
     "record_id": "STOR-003",
@@ -39,7 +43,9 @@
     "reticle_crop_rule": "CIRCLE_INNER_RIM",
     "notes": "Direct fit 19.05mm; standard US penny capsule",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Air-Tite Holders",
+    "citation_locator": "https://air-tites.com/pages/coin-size-guide"
   },
   {
     "record_id": "STOR-004",
@@ -53,7 +59,9 @@
     "reticle_crop_rule": "CIRCLE_INNER_RIM",
     "notes": "Direct fit 21.21mm; fits US nickels and standard 22mm-under 1/4 oz gold",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Air-Tite Holders",
+    "citation_locator": "https://air-tites.com/pages/coin-size-guide"
   },
   {
     "record_id": "STOR-005",
@@ -67,7 +75,9 @@
     "reticle_crop_rule": "CIRCLE_INNER_RIM",
     "notes": "Direct fit 24.26mm; fits US quarters",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Air-Tite Holders",
+    "citation_locator": "https://air-tites.com/pages/coin-size-guide"
   },
   {
     "record_id": "STOR-006",
@@ -81,7 +91,9 @@
     "reticle_crop_rule": "CIRCLE_INNER_RIM",
     "notes": "Direct fit 30.61mm; standard US half dollar capsule",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Air-Tite Holders",
+    "citation_locator": "https://air-tites.com/pages/coin-size-guide"
   },
   {
     "record_id": "STOR-007",
@@ -95,7 +107,9 @@
     "reticle_crop_rule": "CIRCLE_INNER_RIM",
     "notes": "Direct fit 32.70mm; universal 1 oz gold bullion capsule",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Air-Tite Holders",
+    "citation_locator": "https://air-tites.com/pages/coin-size-guide"
   },
   {
     "record_id": "STOR-008",
@@ -109,7 +123,9 @@
     "reticle_crop_rule": "CIRCLE_INNER_RIM",
     "notes": "Direct fit 38.10mm; classic US silver dollar standard",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Air-Tite Holders",
+    "citation_locator": "https://air-tites.com/pages/coin-size-guide"
   },
   {
     "record_id": "STOR-009",
@@ -123,7 +139,9 @@
     "reticle_crop_rule": "CIRCLE_INNER_RIM",
     "notes": "Direct fit 39.00mm; most common 1 oz generic round capsule",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Air-Tite Holders",
+    "citation_locator": "https://air-tites.com/pages/coin-size-guide"
   },
   {
     "record_id": "STOR-010",
@@ -137,7 +155,9 @@
     "reticle_crop_rule": "CIRCLE_INNER_RIM",
     "notes": "Direct fit 40.60mm; essential for 40.6mm ASE and modern 40mm silver",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Air-Tite Holders",
+    "citation_locator": "https://air-tites.com/pages/coin-size-guide"
   },
   {
     "record_id": "STOR-011",
@@ -151,21 +171,25 @@
     "reticle_crop_rule": "CIRCLE_INNER_RIM",
     "notes": "Oversized 41.6mm direct fit for Perth Mint 1 oz silver",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Air-Tite Holders",
+    "citation_locator": "https://air-tites.com/pages/coin-size-guide"
   },
   {
     "record_id": "STOR-012",
     "storage_category": "Capsule",
     "product_family": "Air-Tite Direct Fit",
-    "holder_code": "X65",
-    "inner_fit_mm": "65.0",
+    "holder_code": "Z5",
+    "inner_fit_mm": "76.2",
     "outer_dims_mm": "71.37",
     "capacity_count": "1.0",
     "compatible_items": "5 oz America the Beautiful (ATB) Quarter; 5 oz Silver Libertad",
     "reticle_crop_rule": "CIRCLE_INNER_RIM",
     "notes": "Oversized 3-inch ATB 5 oz puck capsule",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Bold Precious Metals",
+    "citation_locator": "https://www.boldpreciousmetals.com/product/3193/air-tite-model-z-direct-fit-z5-capsule-76-2mm"
   },
   {
     "record_id": "STOR-013",
@@ -179,7 +203,9 @@
     "reticle_crop_rule": "CIRCLE_INNER_RIM",
     "notes": "Uses black or white inert polyethylene ring; outer diameter stays 30.94mm for A-tubes",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Air-Tite Holders",
+    "citation_locator": "https://air-tites.com/pages/coin-size-guide"
   },
   {
     "record_id": "STOR-014",
@@ -193,7 +219,9 @@
     "reticle_crop_rule": "CIRCLE_INNER_RIM",
     "notes": "Uses black or white inert ring; outer diameter stays 36.50mm for T-tubes",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Air-Tite Holders",
+    "citation_locator": "https://air-tites.com/pages/coin-size-guide"
   },
   {
     "record_id": "STOR-015",
@@ -207,7 +235,9 @@
     "reticle_crop_rule": "CIRCLE_INNER_RIM",
     "notes": "34mm ring fits $20 Double Eagles; outer diameter stays 44.45mm for H-tubes",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Air-Tite Holders",
+    "citation_locator": "https://air-tites.com/pages/coin-size-guide"
   },
   {
     "record_id": "STOR-016",
@@ -221,7 +251,9 @@
     "reticle_crop_rule": "CIRCLE_INNER_RIM",
     "notes": "Deep I-capsules fit thick 2 oz high-relief rounds up to 6.5mm thick",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Air-Tite Holders",
+    "citation_locator": "https://air-tites.com/pages/coin-size-guide"
   },
   {
     "record_id": "STOR-017",
@@ -235,7 +267,9 @@
     "reticle_crop_rule": "RECT_INNER_RIM",
     "notes": "Internal depth 2.49mm; does not fit extra-thick poured bars",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Air-Tite Holders",
+    "citation_locator": "https://air-tites.com/pages/coin-size-guide"
   },
   {
     "record_id": "STOR-018",
@@ -249,7 +283,9 @@
     "reticle_crop_rule": "RECT_INNER_RIM",
     "notes": "Internal depth 7.92mm for standard 5 oz stamped bars",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Air-Tite Holders",
+    "citation_locator": "https://air-tites.com/pages/coin-size-guide"
   },
   {
     "record_id": "STOR-019",
@@ -263,7 +299,9 @@
     "reticle_crop_rule": "RECT_INNER_RIM",
     "notes": "Internal depth 7.92mm; verify thickness on chunky cast 10 oz bars",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Air-Tite Holders",
+    "citation_locator": "https://air-tites.com/pages/coin-size-guide"
   },
   {
     "record_id": "STOR-020",
@@ -277,7 +315,9 @@
     "reticle_crop_rule": "RECT_SQUARE_RIM",
     "notes": "Proprietary square capsules; crop to square inner rim",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Air-Tite Holders",
+    "citation_locator": "https://air-tites.com/pages/coin-size-guide"
   },
   {
     "record_id": "STOR-021",
@@ -291,7 +331,9 @@
     "reticle_crop_rule": "CIRCLE_INSIDE_2X2",
     "notes": "Frame inner circle to coin rim; ignore handwritten cardboard margin text during visual crop",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Air-Tite Holders",
+    "citation_locator": "https://air-tites.com/pages/coin-size-guide"
   },
   {
     "record_id": "STOR-022",
@@ -305,7 +347,9 @@
     "reticle_crop_rule": "SQUARE_INNER_POCKET",
     "notes": "2.5x2.5 non-PVC Mylar flips required for third-party grading submissions",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Air-Tite Holders",
+    "citation_locator": "https://air-tites.com/pages/coin-size-guide"
   },
   {
     "record_id": "STOR-023",
@@ -319,7 +363,9 @@
     "reticle_crop_rule": "CONTAINER_BULK",
     "notes": "Official US Mint green-lid tube; holds 20 ASEs; 25 tubes = 1 Monster Box (500 ozt)",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Air-Tite Holders",
+    "citation_locator": "https://air-tites.com/pages/coin-size-guide"
   },
   {
     "record_id": "STOR-024",
@@ -333,7 +379,9 @@
     "reticle_crop_rule": "CONTAINER_BULK",
     "notes": "Official US Mint tube; holds 20 x 1 oz gold coins (20 ozt)",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Air-Tite Holders",
+    "citation_locator": "https://air-tites.com/pages/coin-size-guide"
   },
   {
     "record_id": "STOR-025",
@@ -347,7 +395,9 @@
     "reticle_crop_rule": "CONTAINER_BULK",
     "notes": "Royal Canadian Mint tube holds 25 coins; 20 tubes = 1 RCM Monster Box (500 ozt)",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Air-Tite Holders",
+    "citation_locator": "https://air-tites.com/pages/coin-size-guide"
   },
   {
     "record_id": "STOR-026",
@@ -361,7 +411,9 @@
     "reticle_crop_rule": "CONTAINER_BULK",
     "notes": "Standard square/round tube holds 20 x 39mm rounds",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Air-Tite Holders",
+    "citation_locator": "https://air-tites.com/pages/coin-size-guide"
   },
   {
     "record_id": "STOR-027",
@@ -375,7 +427,9 @@
     "reticle_crop_rule": "CONTAINER_BULK",
     "notes": "Holds 20 unencapsulated 1 oz stamped bars; 25 tubes = 500 oz box",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Air-Tite Holders",
+    "citation_locator": "https://air-tites.com/pages/coin-size-guide"
   },
   {
     "record_id": "STOR-028",
@@ -389,7 +443,9 @@
     "reticle_crop_rule": "CONTAINER_BULK",
     "notes": "Holds 20 Air-Tite capsules vertically; red or black cap",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Air-Tite Holders",
+    "citation_locator": "https://air-tites.com/pages/coin-size-guide"
   },
   {
     "record_id": "STOR-029",
@@ -403,7 +459,9 @@
     "reticle_crop_rule": "CONTAINER_BULK",
     "notes": "Standard bank roll counts: 50c/40n/50d/40q/20h/20d",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Air-Tite Holders",
+    "citation_locator": "https://air-tites.com/pages/coin-size-guide"
   },
   {
     "record_id": "STOR-030",
@@ -417,7 +475,9 @@
     "reticle_crop_rule": "CONTAINER_BULK",
     "notes": "Compartmentalized boxes for 1g loose/capsuled silver bars and Geiger squares",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Air-Tite Holders",
+    "citation_locator": "https://air-tites.com/pages/coin-size-guide"
   },
   {
     "record_id": "STOR-031",
@@ -431,7 +491,9 @@
     "reticle_crop_rule": "CONTAINER_BULK",
     "notes": "Standard 20-slot single-row slab box; PSA/BGS card slabs are taller (135mm) and require TCG slab boxes",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Air-Tite Holders",
+    "citation_locator": "https://air-tites.com/pages/coin-size-guide"
   },
   {
     "record_id": "STOR-032",
@@ -445,7 +507,9 @@
     "reticle_crop_rule": "RECT_POCKET",
     "notes": "Archival polypropylene 3-pocket binder sheets; 100 Goldback requires 2-pocket large currency page",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Air-Tite Holders",
+    "citation_locator": "https://air-tites.com/pages/coin-size-guide"
   },
   {
     "record_id": "STOR-033",
@@ -459,6 +523,8 @@
     "reticle_crop_rule": "CARD_3X4_POCKET",
     "notes": "Standard 9-pocket page fits 2.5x3.5 in cards; 4-pocket pages fit 3x4 in rigid toploaders",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "Air-Tite Holders",
+    "citation_locator": "https://air-tites.com/pages/coin-size-guide"
   }
 ]

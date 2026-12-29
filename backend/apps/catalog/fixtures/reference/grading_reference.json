@@ -9,9 +9,13 @@
     "max_declared_value_usd": "300.00",
     "shipping_buffer_usd": "18.00",
     "turnaround_days": 35,
-    "extra_specs": {"valid_years": "Pre-1965 or modern with limit"},
+    "extra_specs": {
+      "valid_years": "Pre-1965 or modern with limit"
+    },
     "sync_tier": "STATIC",
-    "source_name": "STATIC_SEED"
+    "source_name": "STATIC_SEED",
+    "citation_publisher": "PCGS / NGC / PMG / PSA / BGS / CGC / SGC",
+    "citation_locator": "https://www.pcgs.com/servicesandfees"
   },
   {
     "ref_key": "fee_pcgs_regular",
@@ -23,9 +27,13 @@
     "max_declared_value_usd": "1500.00",
     "shipping_buffer_usd": "22.00",
     "turnaround_days": 20,
-    "extra_specs": {"valid_years": "All years"},
+    "extra_specs": {
+      "valid_years": "All years"
+    },
     "sync_tier": "STATIC",
-    "source_name": "STATIC_SEED"
+    "source_name": "STATIC_SEED",
+    "citation_publisher": "PCGS / NGC / PMG / PSA / BGS / CGC / SGC",
+    "citation_locator": "https://www.pcgs.com/servicesandfees"
   },
   {
     "ref_key": "fee_ngc_economy",
@@ -37,9 +45,13 @@
     "max_declared_value_usd": "300.00",
     "shipping_buffer_usd": "18.00",
     "turnaround_days": 35,
-    "extra_specs": {"valid_years": "Pre-1965"},
+    "extra_specs": {
+      "valid_years": "Pre-1965"
+    },
     "sync_tier": "STATIC",
-    "source_name": "STATIC_SEED"
+    "source_name": "STATIC_SEED",
+    "citation_publisher": "PCGS / NGC / PMG / PSA / BGS / CGC / SGC",
+    "citation_locator": "https://www.pcgs.com/servicesandfees"
   },
   {
     "ref_key": "fee_pmg_economy",
@@ -51,9 +63,13 @@
     "max_declared_value_usd": "300.00",
     "shipping_buffer_usd": "20.00",
     "turnaround_days": 30,
-    "extra_specs": {"valid_years": "World & US paper"},
+    "extra_specs": {
+      "valid_years": "World & US paper"
+    },
     "sync_tier": "STATIC",
-    "source_name": "STATIC_SEED"
+    "source_name": "STATIC_SEED",
+    "citation_publisher": "PCGS / NGC / PMG / PSA / BGS / CGC / SGC",
+    "citation_locator": "https://www.pcgs.com/servicesandfees"
   },
   {
     "ref_key": "fee_psa_value",
@@ -65,9 +81,13 @@
     "max_declared_value_usd": "500.00",
     "shipping_buffer_usd": "15.00",
     "turnaround_days": 45,
-    "extra_specs": {"valid_years": "1980 to present"},
+    "extra_specs": {
+      "valid_years": "1980 to present"
+    },
     "sync_tier": "STATIC",
-    "source_name": "STATIC_SEED"
+    "source_name": "STATIC_SEED",
+    "citation_publisher": "PCGS / NGC / PMG / PSA / BGS / CGC / SGC",
+    "citation_locator": "https://www.pcgs.com/servicesandfees"
   },
   {
     "ref_key": "fee_bgs_standard",
@@ -79,9 +99,13 @@
     "max_declared_value_usd": "400.00",
     "shipping_buffer_usd": "18.00",
     "turnaround_days": 30,
-    "extra_specs": {"subgrades_included": true},
+    "extra_specs": {
+      "subgrades_included": true
+    },
     "sync_tier": "STATIC",
-    "source_name": "STATIC_SEED"
+    "source_name": "STATIC_SEED",
+    "citation_publisher": "PCGS / NGC / PMG / PSA / BGS / CGC / SGC",
+    "citation_locator": "https://www.pcgs.com/servicesandfees"
   },
   {
     "ref_key": "fee_cgc_economy",
@@ -93,9 +117,13 @@
     "max_declared_value_usd": "250.00",
     "shipping_buffer_usd": "15.00",
     "turnaround_days": 25,
-    "extra_specs": {"subgrades": false},
+    "extra_specs": {
+      "subgrades": false
+    },
     "sync_tier": "STATIC",
-    "source_name": "STATIC_SEED"
+    "source_name": "STATIC_SEED",
+    "citation_publisher": "PCGS / NGC / PMG / PSA / BGS / CGC / SGC",
+    "citation_locator": "https://www.pcgs.com/servicesandfees"
   },
   {
     "ref_key": "fee_tag_regular",
@@ -107,8 +135,13 @@
     "max_declared_value_usd": "500.00",
     "shipping_buffer_usd": "14.00",
     "turnaround_days": 20,
-    "extra_specs": {"photogrammetry": true, "dig_report": true},
+    "extra_specs": {
+      "photogrammetry": true,
+      "dig_report": true
+    },
     "sync_tier": "STATIC",
-    "source_name": "STATIC_SEED"
+    "source_name": "STATIC_SEED",
+    "citation_publisher": "PCGS / NGC / PMG / PSA / BGS / CGC / SGC",
+    "citation_locator": "https://www.pcgs.com/servicesandfees"
   }
 ]

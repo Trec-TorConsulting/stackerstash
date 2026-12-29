@@ -25,7 +25,10 @@
     "secondary_keywords": [
       "CLASSIC SILVER COMMEMORATIVE"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -37,7 +40,9 @@
     "diameter_mm": "30.61",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "90% Silver"
+    "composition": "90% Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_commem_1915_panpac_50c",
@@ -65,7 +70,10 @@
     "secondary_keywords": [
       "CLASSIC SILVER COMMEMORATIVE"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -77,7 +85,9 @@
     "diameter_mm": "30.61",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "90% Silver"
+    "composition": "90% Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_commem_1926_oregon",
@@ -105,7 +115,10 @@
     "secondary_keywords": [
       "CLASSIC SILVER COMMEMORATIVE"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -117,7 +130,9 @@
     "diameter_mm": "30.61",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "90% Silver"
+    "composition": "90% Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_commem_1934_texas",
@@ -145,7 +160,10 @@
     "secondary_keywords": [
       "CLASSIC SILVER COMMEMORATIVE"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -157,7 +175,9 @@
     "diameter_mm": "30.61",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "90% Silver"
+    "composition": "90% Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_commem_1946_btw",
@@ -185,7 +205,10 @@
     "secondary_keywords": [
       "CLASSIC SILVER COMMEMORATIVE"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -197,7 +220,9 @@
     "diameter_mm": "30.61",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "90% Silver"
+    "composition": "90% Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_commem_1951_carver",
@@ -225,7 +250,10 @@
     "secondary_keywords": [
       "CLASSIC SILVER COMMEMORATIVE"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -237,7 +265,9 @@
     "diameter_mm": "30.61",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "90% Silver"
+    "composition": "90% Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_commem_1915_panpac_50g",
@@ -265,7 +295,10 @@
     "secondary_keywords": [
       "CLASSIC GOLD COMMEMORATIVE"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "GOLD",
@@ -277,6 +310,8 @@
     "diameter_mm": "44.00",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "90% Gold"
+    "composition": "90% Gold",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   }
 ]

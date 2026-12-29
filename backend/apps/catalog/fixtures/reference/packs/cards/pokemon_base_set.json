@@ -27,10 +27,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_2",
@@ -60,10 +64,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_3",
@@ -93,10 +101,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_4",
@@ -126,10 +138,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_5",
@@ -159,10 +175,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_6",
@@ -192,10 +212,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_7",
@@ -225,10 +249,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_8",
@@ -258,10 +286,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_9",
@@ -291,10 +323,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_10",
@@ -324,10 +360,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_11",
@@ -357,10 +397,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_12",
@@ -390,10 +434,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_13",
@@ -423,10 +471,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_14",
@@ -456,10 +508,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_15",
@@ -489,10 +545,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_16",
@@ -522,10 +582,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_17",
@@ -555,10 +619,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_18",
@@ -588,10 +656,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_19",
@@ -621,10 +693,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_20",
@@ -654,10 +730,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_21",
@@ -687,10 +767,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_22",
@@ -720,10 +804,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_23",
@@ -753,10 +841,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_24",
@@ -786,10 +878,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_25",
@@ -819,10 +915,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_26",
@@ -852,10 +952,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_27",
@@ -885,10 +989,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_28",
@@ -918,10 +1026,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_29",
@@ -951,10 +1063,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_30",
@@ -984,10 +1100,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_31",
@@ -1017,10 +1137,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_32",
@@ -1050,10 +1174,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_33",
@@ -1083,10 +1211,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_34",
@@ -1116,10 +1248,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_35",
@@ -1149,10 +1285,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_36",
@@ -1182,10 +1322,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_37",
@@ -1215,10 +1359,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_38",
@@ -1248,10 +1396,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_39",
@@ -1281,10 +1433,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_40",
@@ -1314,10 +1470,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_41",
@@ -1347,10 +1507,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_42",
@@ -1380,10 +1544,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_43",
@@ -1413,10 +1581,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_44",
@@ -1446,10 +1618,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_45",
@@ -1479,10 +1655,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_46",
@@ -1512,10 +1692,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_47",
@@ -1545,10 +1729,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_48",
@@ -1578,10 +1766,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_49",
@@ -1611,10 +1803,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_50",
@@ -1644,10 +1840,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_51",
@@ -1677,10 +1877,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_52",
@@ -1710,10 +1914,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_53",
@@ -1743,10 +1951,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_54",
@@ -1776,10 +1988,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_55",
@@ -1809,10 +2025,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_56",
@@ -1842,10 +2062,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_57",
@@ -1875,10 +2099,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_58",
@@ -1908,10 +2136,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_59",
@@ -1941,10 +2173,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_60",
@@ -1974,10 +2210,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_61",
@@ -2007,10 +2247,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_62",
@@ -2040,10 +2284,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_63",
@@ -2073,10 +2321,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_64",
@@ -2106,10 +2358,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_65",
@@ -2139,10 +2395,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_66",
@@ -2172,10 +2432,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_67",
@@ -2205,10 +2469,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_68",
@@ -2238,10 +2506,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_69",
@@ -2271,10 +2543,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_70",
@@ -2304,10 +2580,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_71",
@@ -2337,10 +2617,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_72",
@@ -2370,10 +2654,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_73",
@@ -2403,10 +2691,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_74",
@@ -2436,10 +2728,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_75",
@@ -2469,10 +2765,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_76",
@@ -2502,10 +2802,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_77",
@@ -2535,10 +2839,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_78",
@@ -2568,10 +2876,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_79",
@@ -2601,10 +2913,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_80",
@@ -2634,10 +2950,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_81",
@@ -2667,10 +2987,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_82",
@@ -2700,10 +3024,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_83",
@@ -2733,10 +3061,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_84",
@@ -2766,10 +3098,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_85",
@@ -2799,10 +3135,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_86",
@@ -2832,10 +3172,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_87",
@@ -2865,10 +3209,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_88",
@@ -2898,10 +3246,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_89",
@@ -2931,10 +3283,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_90",
@@ -2964,10 +3320,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_91",
@@ -2997,10 +3357,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_92",
@@ -3030,10 +3394,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_93",
@@ -3063,10 +3431,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_94",
@@ -3096,10 +3468,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_95",
@@ -3129,10 +3505,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_96",
@@ -3162,10 +3542,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_97",
@@ -3195,10 +3579,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_98",
@@ -3228,10 +3616,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_99",
@@ -3261,10 +3653,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_100",
@@ -3294,10 +3690,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_101",
@@ -3327,10 +3727,14 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "pokemon_base1_102",
@@ -3360,9 +3764,13 @@
     ],
     "extra_specs": {
       "flagship_checklist": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   }
 ]

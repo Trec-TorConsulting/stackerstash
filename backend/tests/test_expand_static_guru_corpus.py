@@ -75,7 +75,8 @@ def test_completeness_full_wheat_gaps(user_a):
 def test_coverage_includes_collection_packs_domain():
     status = get_reference_coverage_status()
     assert "collection_packs" in status["domains"]
-    assert status["domains"]["collection_packs"]["min_rows"] >= 15
+    assert "min_rows" not in status["domains"]["collection_packs"]
+    assert status["domains"]["collection_packs"]["checklists"]
     seed_static_reference_catalog()
     status2 = get_reference_coverage_status()
     assert status2["domains"]["collection_packs"]["complete"] is True

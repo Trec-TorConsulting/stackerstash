@@ -72,7 +72,9 @@ TABLE_SPECS: list[dict[str, Any]] = [
                 diagnostic_prompt TEXT,
                 rarity_or_tier TEXT,
                 source_name TEXT NOT NULL,
-                license TEXT NOT NULL
+                license TEXT NOT NULL,
+                citation_publisher TEXT NOT NULL,
+                citation_locator TEXT NOT NULL
             )
         """,
         "indexes": [
@@ -99,7 +101,9 @@ TABLE_SPECS: list[dict[str, Any]] = [
                 key_diagnostic_or_note TEXT,
                 spec_id TEXT REFERENCES metallurgy_specs(spec_id) ON DELETE SET NULL,
                 source_name TEXT NOT NULL,
-                license TEXT NOT NULL
+                license TEXT NOT NULL,
+                citation_publisher TEXT NOT NULL,
+                citation_locator TEXT NOT NULL
             )
         """,
         "indexes": [
@@ -134,7 +138,9 @@ TABLE_SPECS: list[dict[str, Any]] = [
                 diagnostic_text TEXT,
                 pmd_check TEXT,
                 source_name TEXT NOT NULL,
-                license TEXT NOT NULL
+                license TEXT NOT NULL,
+                citation_publisher TEXT NOT NULL,
+                citation_locator TEXT NOT NULL
             )
         """,
         "indexes": [
@@ -161,7 +167,9 @@ TABLE_SPECS: list[dict[str, Any]] = [
                 disambiguation_priority INTEGER NOT NULL,
                 notes TEXT,
                 source_name TEXT NOT NULL,
-                license TEXT NOT NULL
+                license TEXT NOT NULL,
+                citation_publisher TEXT NOT NULL,
+                citation_locator TEXT NOT NULL
             )
         """,
         "indexes": [
@@ -182,7 +190,9 @@ TABLE_SPECS: list[dict[str, Any]] = [
                 edge_clue TEXT,
                 tier TEXT,
                 source_name TEXT NOT NULL,
-                license TEXT NOT NULL
+                license TEXT NOT NULL,
+                citation_publisher TEXT NOT NULL,
+                citation_locator TEXT NOT NULL
             )
         """,
         "indexes": [],
@@ -458,6 +468,309 @@ def _validate_corpus(tables: dict[str, tuple[list[str], list[dict[str, Any]]]]) 
         raise ValueError(f"[slab_and_barcode_rules] Missing grading services: {sorted(missing_graders)}")
 
 
+def _get_nested(obj: dict[str, Any], dotted_key: str) -> Any:
+    cur: Any = obj
+    for part in dotted_key.split("."):
+        if isinstance(cur, dict) and part in cur:
+            cur = cur[part]
+        else:
+            return None
+    return cur
+
+
+def _load_pack_records(packs_dir: Path) -> dict[str, list[dict[str, Any]]]:
+    out: dict[str, list[dict[str, Any]]] = {}
+    if not packs_dir.exists():
+        return out
+    for p in sorted(packs_dir.rglob("*.json")):
+        if p.name == "manifest.json":
+            continue
+        data = json.loads(p.read_text(encoding="utf-8"))
+        if isinstance(data, list):
+            out[str(p.relative_to(packs_dir))] = [r for r in data if isinstance(r, dict)]
+    return out
+
+
+def _validate_citations(
+    tables: dict[str, tuple[list[str], list[dict[str, Any]]]],
+    packs_dir: Path,
+) -> None:
+    """Reject missing citations and misattributed publisher labels across CSVs and packs."""
+    bep_re = re.compile(r"\bbep\b|bureau of engraving", re.I)
+    ans_re = re.compile(r"\bans\b|nomisma", re.I)
+    usmint_re = re.compile(r"\bu\.?\s*s\.?\s*mint\b|\bus_mint\b", re.I)
+
+    for tname, (_, rows) in tables.items():
+        for idx, r in enumerate(rows, start=2):
+            pub = str(r.get("citation_publisher") or "").strip()
+            loc = str(r.get("citation_locator") or "").strip()
+            sn = str(r.get("source_name") or "").strip()
+            if not pub or not loc:
+                raise ValueError(f"[{tname}] Row {idx} missing citation_publisher or citation_locator: {r}")
+            if tname == "banknotes":
+                ac = str(r.get("asset_class") or "").upper()
+                ci = str(r.get("country_or_issuer") or "").lower()
+                is_non_us = ac in {"GOLDBACK", "WORLD_BANKNOTE"} or (
+                    ci and not any(tok in ci for tok in ("united states", "u.s.", "federal reserve"))
+                )
+                if is_non_us and (bep_re.search(pub) or bep_re.search(sn)):
+                    raise ValueError(f"[{tname}] Misattributed BEP citation on non-US/Goldback row {r.get('record_id')}")
+            elif tname == "world_ancient":
+                era = str(r.get("region_era") or "").upper()
+                ac = str(r.get("asset_class") or "").upper()
+                cid = str(r.get("corpus_id") or "").upper()
+                is_ancient = any(t in era or t in ac or t in cid for t in ("ANCIENT", "ROMAN", "GREEK", "BYZANTINE", "MEDIEVAL", "PARTHIA", "ISLAMIC", "ANC-"))
+                if (not is_ancient or "MODERN" in era or "BULLION" in ac) and (ans_re.search(pub) or ans_re.search(sn)):
+                    raise ValueError(f"[{tname}] Misattributed ANS/Nomisma citation on modern row {r.get('corpus_id')}")
+                if usmint_re.search(pub) and "philippine" not in str(r.get("issuing_authority") or "").lower():
+                    raise ValueError(f"[{tname}] Misattributed US Mint citation on world row {r.get('corpus_id')}")
+            elif tname == "cards_ocr" and usmint_re.search(pub):
+                raise ValueError(f"[{tname}] Misattributed US Mint citation on card row {r.get('record_id')}")
+
+    for rel, rows in _load_pack_records(packs_dir).items():
+        for r in rows:
+            rk = str(r.get("ref_key") or "?")
+            pub = str(r.get("citation_publisher") or "").strip()
+            loc = str(r.get("citation_locator") or "").strip()
+            sn = str(r.get("source_name") or "").strip()
+            if not pub or not loc:
+                raise ValueError(f"[pack:{rel}] Record {rk} missing citation_publisher or citation_locator")
+            if ("goldbacks" in rel or r.get("record_kind") == "GOLDBACK") and (bep_re.search(pub) or bep_re.search(sn)):
+                raise ValueError(f"[pack:{rel}] Misattributed BEP citation on Goldback {rk}")
+            if "banknotes/" in rel:
+                country = str(r.get("country") or "").lower()
+                is_us_note = not country or any(
+                    tok in country for tok in ("united states", "u.s.", "federal reserve")
+                )
+                if not is_us_note and (bep_re.search(pub) or bep_re.search(sn)):
+                    raise ValueError(f"[pack:{rel}] Misattributed BEP citation on foreign note {rk}")
+            if "cards/" in rel and usmint_re.search(pub):
+                raise ValueError(f"[pack:{rel}] Misattributed US Mint citation on card {rk}")
+
+
+def _validate_known_errors(
+    tables: dict[str, tuple[list[str], list[dict[str, Any]]]],
+    packs_dir: Path,
+    known_errors_path: Path,
+) -> None:
+    """Fail compilation if any record listed in known_errors.csv reintroduces a wrong value."""
+    if not known_errors_path.exists():
+        return
+    _, errors = _read_csv(known_errors_path)
+    pk_map = {spec["name"]: spec["pk"] for spec in TABLE_SPECS}
+    pk_map.setdefault("us_series", "series_id")
+    pk_map.setdefault("modern_bullion", "corpus_id")
+    pk_map.setdefault("storage_fit", "record_id")
+    pk_map.setdefault("dealer_rules", "item_code")
+    pack_map = {Path(rel).stem: rows for rel, rows in _load_pack_records(packs_dir).items()}
+
+    for err in errors:
+        ds = str(err.get("dataset") or "").strip()
+        rk = str(err.get("record_key") or "").strip()
+        field = str(err.get("field") or "").strip()
+        wrong = str(err.get("wrong_value") or "").strip()
+        correct = str(err.get("correct_value") or "").strip()
+        if not ds or not rk or not field:
+            continue
+
+        candidates: list[dict[str, Any]] = []
+        if ds in tables:
+            pk = pk_map.get(ds) or "ref_key"
+            candidates = [r for r in tables[ds][1] if str(r.get(pk) or "").strip() == rk]
+        elif ds in pack_map:
+            candidates = [r for r in pack_map[ds] if str(r.get("ref_key") or "").strip() == rk]
+        else:
+            continue
+
+        if field == "__record__" and correct.upper() == "ABSENT":
+            if candidates:
+                raise ValueError(f"[known_errors] Retracted nonexistent record resurrected: {ds}:{rk}")
+            continue
+
+        for rec in candidates:
+            actual_val = _get_nested(rec, field)
+            if actual_val is None:
+                continue
+            actual_str = str(actual_val).strip()
+            if wrong and (actual_str == wrong or (len(wrong) >= 8 and wrong.lower() in actual_str.lower())):
+                raise ValueError(
+                    f"[known_errors] Known wrong value reintroduced for {ds}:{rk}.{field} "
+                    f"(got {actual_str!r}, matches wrong {wrong!r}; expected {correct!r})"
+                )
+
+
+def _validate_sample_reviews(
+    tables: dict[str, tuple[list[str], list[dict[str, Any]]]],
+    checklists_dir: Path,
+) -> None:
+    """Require every published dataset to have a passing sample or individual review."""
+    review_path = checklists_dir / "sample_reviews.json"
+    if not review_path.exists():
+        raise ValueError(f"Missing sample review record file: {review_path}")
+    data = json.loads(review_path.read_text(encoding="utf-8"))
+    reviews = data.get("reviews") or {}
+    default_max = float(data.get("max_error_rate", 0.05))
+    for tname in tables:
+        entry = reviews.get(tname)
+        if not isinstance(entry, dict):
+            raise ValueError(f"[sample_reviews] Missing review entry for published dataset: {tname}")
+        status = str(entry.get("status") or "").lower()
+        mode = str(entry.get("review_mode") or "sample").lower()
+        max_rate = float(entry.get("max_error_rate", default_max))
+        err_rate = float(entry.get("error_rate", 1.0))
+        if status != "passed":
+            raise ValueError(f"[sample_reviews] Dataset {tname} review did not pass (status={status!r})")
+        if mode != "individual" and err_rate > max_rate:
+            raise ValueError(
+                f"[sample_reviews] Dataset {tname} error rate {err_rate:.3f} exceeds max {max_rate:.3f}"
+            )
+
+
+def _parse_checklist_file(path: Path) -> dict[str, Any]:
+    meta: dict[str, str] = {"tier": "target", "domain": path.parent.name, "source": "", "description": ""}
+    body_lines: list[str] = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        s = line.strip()
+        if s.startswith("#") and not body_lines:
+            m = re.match(r"^#\s*([a-z_]+)\s*:\s*(.*)$", s, re.I)
+            if m:
+                meta[m.group(1).lower()] = m.group(2).strip()
+            continue
+        if s:
+            body_lines.append(line)
+    reader = csv.DictReader(body_lines)
+    entries = []
+    for r in reader:
+        eid = str(r.get("entry_id") or "").strip()
+        if not eid:
+            continue
+        entries.append({
+            "entry_id": eid,
+            "match": json.loads(r.get("match_json") or "{}"),
+            "expected": json.loads(r.get("expected_json") or "{}"),
+            "citation_publisher": str(r.get("citation_publisher") or "").strip(),
+            "citation_locator": str(r.get("citation_locator") or "").strip(),
+        })
+    return {
+        "name": path.stem,
+        "tier": meta["tier"].lower(),
+        "domain": meta["domain"],
+        "source": meta["source"],
+        "description": meta["description"],
+        "entries": entries,
+    }
+
+
+def _load_tcg_compiled_cards(tcg_packs_dir: Path) -> list[dict[str, Any]]:
+    manifest_path = tcg_packs_dir / "manifest.json"
+    cards: list[dict[str, Any]] = []
+    if manifest_path.exists():
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        for meta in (manifest.get("packs") or {}).values():
+            pf = tcg_packs_dir / str(meta.get("file") or "")
+            if not pf.exists():
+                continue
+            pdata = json.loads(pf.read_text(encoding="utf-8"))
+            for c in pdata.get("cards") or []:
+                if isinstance(c, dict):
+                    cards.append(c)
+        return cards
+    if tcg_packs_dir.exists():
+        for pf in sorted(tcg_packs_dir.glob("*.json")):
+            pdata = json.loads(pf.read_text(encoding="utf-8"))
+            for c in pdata.get("cards") or []:
+                if isinstance(c, dict):
+                    cards.append(c)
+    return cards
+
+
+def evaluate_checklists(
+    tables: dict[str, tuple[list[str], list[dict[str, Any]]]],
+    checklists_dir: Path,
+    *,
+    packs_dir: Path | None = None,
+    tcg_packs_dir: Path | None = None,
+    fail_on_required: bool = True,
+) -> dict[str, Any]:
+    """Evaluate versioned checklists under checklists_dir/<domain>/*.csv."""
+    results_by_domain: dict[str, list[dict[str, Any]]] = {}
+    pack_cache = _load_pack_records(packs_dir) if packs_dir else {}
+    tcg_cards = _load_tcg_compiled_cards(tcg_packs_dir) if tcg_packs_dir else []
+    required_failures: list[str] = []
+
+    for cpath in sorted(checklists_dir.rglob("*.csv")) if checklists_dir.exists() else []:
+        chk = _parse_checklist_file(cpath)
+        source = chk["source"]
+        if source == "collection_packs":
+            # DB-only domain; evaluated against CollectionPack inside Django coverage status.
+            continue
+        if source in tables:
+            pool = tables[source][1]
+        elif source == "tcg_packs":
+            pool = tcg_cards
+        elif source.startswith("packs:"):
+            pool = pack_cache.get(source.split(":", 1)[1], [])
+        else:
+            pool = []
+
+        covered = 0
+        missing_ids: list[str] = []
+        failing_entries: list[dict[str, Any]] = []
+        for entry in chk["entries"]:
+            eid = entry["entry_id"]
+            match_dict = entry["match"]
+            matched = next(
+                (r for r in pool if all(str(_get_nested(r, k) if _get_nested(r, k) is not None else "").strip() == str(v).strip() for k, v in match_dict.items())),
+                None,
+            )
+            if matched is None:
+                missing_ids.append(eid)
+                continue
+            bad = False
+            for ek, ev in entry["expected"].items():
+                av = _get_nested(matched, ek)
+                actual_str = "" if av is None else str(av).strip()
+                if actual_str != str(ev).strip():
+                    failing_entries.append({
+                        "entry_id": eid,
+                        "field": ek,
+                        "expected": str(ev),
+                        "actual": actual_str,
+                    })
+                    bad = True
+            if not bad:
+                covered += 1
+
+        passed = not missing_ids and not failing_entries
+        summary = {
+            "name": chk["name"],
+            "domain": chk["domain"],
+            "tier": chk["tier"],
+            "source": source,
+            "expected": len(chk["entries"]),
+            "covered": covered,
+            "missing": len(missing_ids),
+            "failing": len(failing_entries),
+            "missing_ids": missing_ids,
+            "failing_entries": failing_entries,
+            "passed": passed,
+        }
+        results_by_domain.setdefault(chk["domain"], []).append(summary)
+        if not passed and chk["tier"] == "required":
+            required_failures.append(
+                f"{chk['domain']}/{chk['name']}: missing={missing_ids}, failing={failing_entries}"
+            )
+
+    if fail_on_required and required_failures:
+        raise ValueError("Required corpus checklist(s) failed: " + "; ".join(required_failures))
+
+    return {
+        "complete": len(required_failures) == 0,
+        "required_failures": required_failures,
+        "domains": results_by_domain,
+    }
+
+
 def _build_sqlite(
     sqlite_path: Path,
     tables: dict[str, tuple[list[str], list[dict[str, Any]]]],
@@ -545,6 +858,7 @@ def _sync_world_ancient_pack(packs_dir: Path, world_rows: list[dict[str, Any]]) 
         return
     by_id = {str(r.get("corpus_id") or "").strip(): r for r in world_rows if str(r.get("corpus_id") or "").strip()}
     existing = json.loads(pack_path.read_text(encoding="utf-8"))
+    kept: list[dict[str, Any]] = []
     seen_src_ids: set[str] = set()
     updated = False
     for row in existing:
@@ -555,22 +869,40 @@ def _sync_world_ancient_pack(packs_dir: Path, world_rows: list[dict[str, Any]]) 
                 if cid.lower().replace("-", "_") in rk:
                     src_id = cid
                     break
+        if src_id and src_id not in by_id:
+            updated = True
+            continue
+        if not src_id and str(row.get("ref_key") or "").startswith("wa_"):
+            updated = True
+            continue
         if src_id:
             seen_src_ids.add(src_id)
         match = by_id.get(src_id)
-        if not match:
-            continue
-        kws = [k.strip().upper() for k in re.split(r"[,;]+", str(match.get("ocr_keywords") or "")) if k.strip()]
-        diag = str(match.get("diagnostics") or "").strip()
-        if kws and not row.get("keywords"):
-            row["keywords"] = kws
-            updated = True
-        if diag:
-            extra = dict(row.get("extra_specs") or {})
-            if not extra.get("diagnostics"):
-                extra["diagnostics"] = diag
-                row["extra_specs"] = extra
+        if match:
+            kws = [k.strip().upper() for k in re.split(r"[,;]+", str(match.get("ocr_keywords") or "")) if k.strip()]
+            diag = str(match.get("diagnostics") or "").strip()
+            if kws and not row.get("keywords"):
+                row["keywords"] = kws
                 updated = True
+            extra = dict(row.get("extra_specs") or {})
+            if diag and extra.get("diagnostics") != diag:
+                extra["diagnostics"] = diag
+                updated = True
+            if match.get("citation_publisher") and extra.get("citation_publisher") != match["citation_publisher"]:
+                extra["citation_publisher"] = match["citation_publisher"]
+                updated = True
+            if match.get("citation_locator") and extra.get("citation_locator") != match["citation_locator"]:
+                extra["citation_locator"] = match["citation_locator"]
+                updated = True
+            row["extra_specs"] = extra
+            if match.get("citation_publisher") and row.get("citation_publisher") != match["citation_publisher"]:
+                row["citation_publisher"] = match["citation_publisher"]
+                updated = True
+            if match.get("citation_locator") and row.get("citation_locator") != match["citation_locator"]:
+                row["citation_locator"] = match["citation_locator"]
+                updated = True
+        kept.append(row)
+    existing = kept
     for cid, match in by_id.items():
         if cid in seen_src_ids:
             continue
@@ -599,11 +931,16 @@ def _sync_world_ancient_pack(packs_dir: Path, world_rows: list[dict[str, Any]]) 
             "metal_type": metal_type,
             "composition": str(match.get("metal_alloy") or match.get("composition") or match.get("metal") or "")[:120],
             "keywords": kws[:16],
+            "source_name": str(match.get("source_name") or "CORPUS_WORLD_ANCIENT").strip(),
+            "citation_publisher": str(match.get("citation_publisher") or "").strip(),
+            "citation_locator": str(match.get("citation_locator") or "").strip(),
             "extra_specs": {
                 "source_id": cid,
                 "diagnostics": str(match.get("diagnostics") or "").strip(),
                 "era": str(match.get("region_era") or match.get("era") or "").strip(),
                 "nomisma_concept": str(match.get("nomisma_concept") or "").strip(),
+                "citation_publisher": str(match.get("citation_publisher") or "").strip(),
+                "citation_locator": str(match.get("citation_locator") or "").strip(),
             },
         })
         updated = True
@@ -616,14 +953,41 @@ def _sync_banknote_pack(packs_dir: Path, bn_rows: list[dict[str, Any]]) -> None:
     pack_path = packs_dir / "banknotes" / "corpus_banknote_rules.json"
     if not pack_path.exists():
         return
+    by_id = {
+        str(r.get("record_id") or r.get("corpus_id") or r.get("rule_id") or "").strip(): r
+        for r in bn_rows
+        if str(r.get("record_id") or r.get("corpus_id") or r.get("rule_id") or "").strip()
+    }
     existing = json.loads(pack_path.read_text(encoding="utf-8"))
+    kept: list[dict[str, Any]] = []
     seen_ids: set[str] = set()
     updated = False
     for row in existing:
         rk = str(row.get("ref_key") or "").lower()
         src_id = str((row.get("extra_specs") or {}).get("source_id") or "").strip()
+        if src_id and src_id not in by_id:
+            updated = True
+            continue
+        if not src_id and rk.startswith("bn_"):
+            updated = True
+            continue
         if src_id:
             seen_ids.add(src_id)
+        match = by_id.get(src_id)
+        if match:
+            extra = dict(row.get("extra_specs") or {})
+            if match.get("source_name") and row.get("source_name") != match["source_name"]:
+                row["source_name"] = match["source_name"]
+                updated = True
+            if match.get("citation_publisher") and row.get("citation_publisher") != match["citation_publisher"]:
+                row["citation_publisher"] = match["citation_publisher"]
+                extra["citation_publisher"] = match["citation_publisher"]
+                updated = True
+            if match.get("citation_locator") and row.get("citation_locator") != match["citation_locator"]:
+                row["citation_locator"] = match["citation_locator"]
+                extra["citation_locator"] = match["citation_locator"]
+                updated = True
+            row["extra_specs"] = extra
         if "note_gb_001" in rk or (
             "1/2" in str(row.get("title") or "") and "goldback" in str(row.get("title") or "").lower()
         ):
@@ -632,9 +996,10 @@ def _sync_banknote_pack(packs_dir: Path, bn_rows: list[dict[str, Any]]) -> None:
                 extra["gold_or_silver_backing"] = "0.0005 ozt (0.01555 g) .9999 Au"
                 row["extra_specs"] = extra
                 updated = True
-    for r in bn_rows:
-        rid = str(r.get("record_id") or r.get("corpus_id") or r.get("rule_id") or "").strip()
-        if not rid or rid in seen_ids:
+        kept.append(row)
+    existing = kept
+    for rid, r in by_id.items():
+        if rid in seen_ids:
             continue
         rk = f"bn_{re.sub(r'[^a-z0-9]+', '_', rid.lower()).strip('_')}"
         if any(str(e.get("ref_key") or "").lower() == rk for e in existing):
@@ -652,10 +1017,15 @@ def _sync_banknote_pack(packs_dir: Path, bn_rows: list[dict[str, Any]]) -> None:
             "pick_number": str(r.get("pick_number") or "")[:40],
             "friedberg_number": str(r.get("friedberg_number") or "")[:40],
             "keywords": [k.strip().upper() for k in re.split(r"[,;]+", f"{country}, {title}") if k.strip()][:12],
+            "source_name": str(r.get("source_name") or "CORPUS_BANKNOTES").strip(),
+            "citation_publisher": str(r.get("citation_publisher") or "").strip(),
+            "citation_locator": str(r.get("citation_locator") or "").strip(),
             "extra_specs": {
                 "source_id": rid,
                 "security_features": str(r.get("security_features") or r.get("local_id_guardrails") or "").strip(),
                 "demonetized": str(r.get("demonetized") or "").strip(),
+                "citation_publisher": str(r.get("citation_publisher") or "").strip(),
+                "citation_locator": str(r.get("citation_locator") or "").strip(),
             },
         })
         updated = True
@@ -687,6 +1057,20 @@ def compile_corpus(
         tables[tname] = (headers, rows)
 
     _validate_corpus(tables)
+    _validate_citations(tables, packs_dir)
+    _validate_known_errors(tables, packs_dir, corpus_dir / "known_errors.csv")
+    checklists_dir = corpus_dir / "checklists"
+    _validate_sample_reviews(tables, checklists_dir)
+    tcg_packs_dir = compiled_dir / "tcg_packs"
+    if not (tcg_packs_dir / "manifest.json").exists():
+        tcg_packs_dir = corpus_dir / "tcg_packs"
+    checklist_report = evaluate_checklists(
+        tables,
+        checklists_dir,
+        packs_dir=packs_dir,
+        tcg_packs_dir=tcg_packs_dir,
+        fail_on_required=True,
+    )
 
     # 1. Build artifact dir (build/corpus/ — gitignored): relational SQLite + .sqlite.gz + content-addressed chunks
     build_chunks_dir = build_dir / "chunks"
@@ -740,6 +1124,7 @@ def compile_corpus(
             "gzip_bytes": len(sqlite_gz_bytes),
         },
         "chunks": build_chunks_manifest,
+        "checklists": checklist_report,
     }
     (build_dir / "manifest.json").write_text(
         json.dumps(build_manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
@@ -796,6 +1181,7 @@ def compile_corpus(
         "total_rows": total_rows,
         "license_summary": dict(sorted(license_summary.items())),
         "chunks": rt_chunks_manifest,
+        "checklists": checklist_report,
     }
     (compiled_dir / "manifest.json").write_text(
         json.dumps(rt_manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"

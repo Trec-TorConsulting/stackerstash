@@ -97,12 +97,15 @@ export function DieMarkerOverlay({
     [explicitOverlay, series, title, year, mintMark, catalogCode]
   );
 
-  const hasObverse = overlay.zones.some((z) => z.side === "OBVERSE");
-  const hasReverse = overlay.zones.some((z) => z.side === "REVERSE");
+  const zones = overlay ? overlay.zones : [];
+  const hasObverse = zones.some((z) => z.side === "OBVERSE");
+  const hasReverse = zones.some((z) => z.side === "REVERSE");
   const [side, setSide] = useState<"OBVERSE" | "REVERSE">(hasObverse ? "OBVERSE" : "REVERSE");
   const [zoom, setZoom] = useState(2);
 
-  const activeZones = overlay.zones.filter((z) => z.side === side);
+  if (!overlay) return null;
+
+  const activeZones = zones.filter((z) => z.side === side);
   const photoUrl = side === "OBVERSE" ? obverseImageUrl : reverseImageUrl;
 
   return (

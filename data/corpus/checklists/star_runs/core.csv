@@ -1,0 +1,7 @@
+# tier: required
+# domain: star_runs
+# source: packs:banknotes/us_star_runs.json
+# description: Core verified BEP star note run entries
+entry_id,match_json,expected_json,citation_publisher,citation_locator
+star_2013_1_b,"{""ref_key"":""us_star_run_2013_1_b_scarce""}","{""frb_district"":""B""}",Bureau of Engraving and Printing,https://www.bep.gov/currency/production-figures/monthly-production-reports
+star_2003a_2_f,"{""ref_key"":""us_star_2003a_2_frn""}","{""frb_district"":""F""}",Bureau of Engraving and Printing,https://www.bep.gov/currency/serial-numbers/

@@ -17,11 +17,11 @@ In `BEGINNER` mode, Web PWA and Native Mobile SHALL translate raw metallurgy, mi
 - **THEN** the UI surfaces the Top-10 PMD false-alarm checklist (machine doubling, dryer coins, vise jobs, plating blisters) before encouraging error attribution
 
 ### Requirement: Advanced and Dealer Mode speed and attribution UX
-In `ADVANCED` and `DEALER` modes, Web PWA and Native Mobile SHALL expose inline searchable `FS`/`VAM`/`Overton`/`Sheldon`/`CONECA` pickers filtered dynamically by `static_ref_key`, series-validated strike/color designation chips, and conditional-rarity indicators comparing `survival_estimate_ms65` against original `mintage`.
+In `ADVANCED` and `DEALER` modes, Web PWA and Native Mobile SHALL expose inline searchable `FS`/`VAM`/`Overton`/`Sheldon`/`CONECA` pickers filtered dynamically by `static_ref_key`, series-validated strike/color designation chips, and, when a sourced estimate exists, conditional-rarity indicators comparing `survival_estimate_ms65` against original `mintage`.
 
 #### Scenario: Dealer opens a 1921-D Morgan Dollar
 - **WHEN** a user in `DEALER` mode opens a `1921-D Morgan Dollar`
-- **THEN** the UI exposes searchable `VAM` attribution pickers filtered to `1921-D Morgan Dollar`, eligible `DMPL`/`PL` chips, and survival-vs-mintage conditional-rarity metrics inline
+- **THEN** the UI exposes searchable `VAM` attribution pickers filtered to `1921-D Morgan Dollar`, eligible `DMPL`/`PL` chips, and, when a sourced estimate exists, survival-vs-mintage conditional-rarity metrics inline
 
 ### Requirement: Mode switching is non-destructive and decoupled from billing
 Switching between `BEGINNER`, `ADVANCED`, and `DEALER` modes SHALL be available on all subscription tiers without altering `PlanTier.DEALER_PRO` commercial entitlements, and SHALL never delete, clear, or mutate any stored field on a `CollectionItem`.

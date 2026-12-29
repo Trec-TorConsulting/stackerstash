@@ -1,0 +1,99 @@
+{
+  "franchise": "sports_nba",
+  "name": "NBA Basketball Cards Index",
+  "source": "Panini / Topps / Fleer public checklist facts (no artwork/prices)",
+  "license": "Clean-Room-Facts",
+  "tuples": [
+    [
+      "FLEER-1986",
+      "57",
+      "Michael Jordan",
+      "Rookie"
+    ],
+    [
+      "TOPPS-2003",
+      "221",
+      "LeBron James",
+      "Rookie"
+    ],
+    [
+      "CHROME-2003",
+      "111",
+      "LeBron James",
+      "Rookie"
+    ],
+    [
+      "TOPPS-1996",
+      "138",
+      "Kobe Bryant",
+      "Rookie"
+    ],
+    [
+      "TOPPS-2009",
+      "321",
+      "Stephen Curry",
+      "Rookie"
+    ],
+    [
+      "PRIZM-2013",
+      "290",
+      "Giannis Antetokounmpo",
+      "Rookie"
+    ],
+    [
+      "PRIZM-2018",
+      "280",
+      "Luka Doncic",
+      "Rookie"
+    ],
+    [
+      "PRIZM-2019",
+      "248",
+      "Zion Williamson",
+      "Rookie"
+    ],
+    [
+      "PRIZM-2019",
+      "249",
+      "Ja Morant",
+      "Rookie"
+    ],
+    [
+      "PRIZM-2023",
+      "136",
+      "Victor Wembanyama",
+      "Rookie"
+    ],
+    [
+      "PRIZM-2012",
+      "236",
+      "Anthony Davis",
+      "Rookie"
+    ],
+    [
+      "PRIZM-2017",
+      "16",
+      "Jayson Tatum",
+      "Rookie"
+    ],
+    [
+      "PRIZM-2018",
+      "184",
+      "Shai Gilgeous-Alexander",
+      "Rookie"
+    ],
+    [
+      "PRIZM-2020",
+      "258",
+      "Anthony Edwards",
+      "Rookie"
+    ],
+    [
+      "PRIZM-2015",
+      "303",
+      "Nikola Jokic",
+      "Rookie"
+    ]
+  ],
+  "quarantine_reason": "Unreviewed sports card checklist; awaiting licensed/verified source review"
+}

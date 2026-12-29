@@ -1,0 +1,135 @@
+{
+  "franchise": "sports_nfl",
+  "name": "NFL Football Cards Index",
+  "source": "Topps / Panini public checklist facts (no artwork/prices)",
+  "license": "Clean-Room-Facts",
+  "tuples": [
+    [
+      "TOPPS-2026",
+      "167",
+      "Jalen Hurts",
+      "Base"
+    ],
+    [
+      "PRIZM-2020",
+      "343",
+      "Jalen Hurts",
+      "Rookie"
+    ],
+    [
+      "PRIZM-2020",
+      "325",
+      "Justin Herbert",
+      "Rookie"
+    ],
+    [
+      "PRIZM-2020",
+      "307",
+      "Joe Burrow",
+      "Rookie"
+    ],
+    [
+      "PRIZM-2020",
+      "398",
+      "Justin Jefferson",
+      "Rookie"
+    ],
+    [
+      "PRIZM-2017",
+      "269",
+      "Patrick Mahomes II",
+      "Rookie"
+    ],
+    [
+      "PRIZM-2018",
+      "205",
+      "Josh Allen",
+      "Rookie"
+    ],
+    [
+      "PRIZM-2018",
+      "212",
+      "Lamar Jackson",
+      "Rookie"
+    ],
+    [
+      "PRIZM-2024",
+      "347",
+      "Jayden Daniels",
+      "Rookie"
+    ],
+    [
+      "PRIZM-2024",
+      "301",
+      "Caleb Williams",
+      "Rookie"
+    ],
+    [
+      "PRIZM-2024",
+      "329",
+      "Drake Maye",
+      "Rookie"
+    ],
+    [
+      "PRIZM-2024",
+      "309",
+      "Bo Nix",
+      "Rookie"
+    ],
+    [
+      "PRIZM-2023",
+      "339",
+      "C.J. Stroud",
+      "Rookie"
+    ],
+    [
+      "OPTIC-2020",
+      "164",
+      "Jalen Hurts",
+      "Rated Rookie"
+    ],
+    [
+      "OPTIC-2017",
+      "177",
+      "Patrick Mahomes II",
+      "Rated Rookie"
+    ],
+    [
+      "SELECT-2020",
+      "150",
+      "Jalen Hurts",
+      "Rookie"
+    ],
+    [
+      "BOWMAN-2000",
+      "236",
+      "Tom Brady",
+      "Rookie"
+    ],
+    [
+      "TOPPS-2000",
+      "134",
+      "Tom Brady",
+      "Rookie"
+    ],
+    [
+      "TOPPS-1986",
+      "161",
+      "Jerry Rice",
+      "Rookie"
+    ],
+    [
+      "TOPPS-1981",
+      "216",
+      "Joe Montana",
+      "Rookie"
+    ],
+    [
+      "TOPPS-1976",
+      "148",
+      "Walter Payton",
+      "Rookie"
+    ]
+  ],
+  "quarantine_reason": "Unreviewed sports card checklist; awaiting licensed/verified source review"
+}

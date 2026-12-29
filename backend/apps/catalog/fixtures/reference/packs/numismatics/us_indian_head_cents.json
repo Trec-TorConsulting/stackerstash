@@ -23,20 +23,24 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "copper_nickel": true
+      "copper_nickel": true,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
-    "purity": "0.950000",
-    "weight_value": "0.099990",
+    "purity": "0.880000",
+    "weight_value": "0.150140",
     "weight_unit": "OZ_T",
-    "fine_troy_oz": "0.094990",
-    "gross_weight_grams": "3.1100",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "4.6700",
     "diameter_mm": "19.05",
-    "thickness_mm": "1.52",
+    "thickness_mm": "1.80",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "88% Copper, 12% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1860",
@@ -62,20 +66,24 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "copper_nickel": true
+      "copper_nickel": true,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
-    "purity": "0.950000",
-    "weight_value": "0.099990",
+    "purity": "0.880000",
+    "weight_value": "0.150140",
     "weight_unit": "OZ_T",
-    "fine_troy_oz": "0.094990",
-    "gross_weight_grams": "3.1100",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "4.6700",
     "diameter_mm": "19.05",
-    "thickness_mm": "1.52",
+    "thickness_mm": "1.80",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "88% Copper, 12% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1861",
@@ -101,20 +109,24 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "copper_nickel": true
+      "copper_nickel": true,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
-    "purity": "0.950000",
-    "weight_value": "0.099990",
+    "purity": "0.880000",
+    "weight_value": "0.150140",
     "weight_unit": "OZ_T",
-    "fine_troy_oz": "0.094990",
-    "gross_weight_grams": "3.1100",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "4.6700",
     "diameter_mm": "19.05",
-    "thickness_mm": "1.52",
+    "thickness_mm": "1.80",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "88% Copper, 12% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1862",
@@ -140,20 +152,24 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "copper_nickel": true
+      "copper_nickel": true,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
-    "purity": "0.950000",
-    "weight_value": "0.099990",
+    "purity": "0.880000",
+    "weight_value": "0.150140",
     "weight_unit": "OZ_T",
-    "fine_troy_oz": "0.094990",
-    "gross_weight_grams": "3.1100",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "4.6700",
     "diameter_mm": "19.05",
-    "thickness_mm": "1.52",
+    "thickness_mm": "1.80",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "88% Copper, 12% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1863",
@@ -179,20 +195,24 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "copper_nickel": true
+      "copper_nickel": true,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
-    "purity": "0.950000",
-    "weight_value": "0.099990",
+    "purity": "0.880000",
+    "weight_value": "0.150140",
     "weight_unit": "OZ_T",
-    "fine_troy_oz": "0.094990",
-    "gross_weight_grams": "3.1100",
+    "fine_troy_oz": "0.000000",
+    "gross_weight_grams": "4.6700",
     "diameter_mm": "19.05",
-    "thickness_mm": "1.52",
+    "thickness_mm": "1.80",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "88% Copper, 12% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1864",
@@ -218,7 +238,9 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "bronze_from": 1864
+      "bronze_from": 1864,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -231,7 +253,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1865",
@@ -257,7 +281,9 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "bronze_from": 1864
+      "bronze_from": 1864,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -270,7 +296,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1866",
@@ -296,7 +324,9 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "bronze_from": 1864
+      "bronze_from": 1864,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -309,7 +339,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1867",
@@ -335,7 +367,9 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "bronze_from": 1864
+      "bronze_from": 1864,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -348,7 +382,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1868",
@@ -374,7 +410,9 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "bronze_from": 1864
+      "bronze_from": 1864,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -387,7 +425,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1869",
@@ -413,7 +453,9 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "bronze_from": 1864
+      "bronze_from": 1864,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -426,7 +468,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1870",
@@ -452,7 +496,9 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "bronze_from": 1864
+      "bronze_from": 1864,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -465,7 +511,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1871",
@@ -491,7 +539,9 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "bronze_from": 1864
+      "bronze_from": 1864,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -504,7 +554,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1872",
@@ -530,7 +582,9 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "bronze_from": 1864
+      "bronze_from": 1864,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -543,7 +597,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1873",
@@ -569,7 +625,9 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "bronze_from": 1864
+      "bronze_from": 1864,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -582,7 +640,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1874",
@@ -608,7 +668,9 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "bronze_from": 1864
+      "bronze_from": 1864,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -621,7 +683,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1875",
@@ -647,7 +711,9 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "bronze_from": 1864
+      "bronze_from": 1864,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -660,7 +726,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1876",
@@ -686,7 +754,9 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "bronze_from": 1864
+      "bronze_from": 1864,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -699,7 +769,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1877",
@@ -725,7 +797,9 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "bronze_from": 1864
+      "bronze_from": 1864,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -738,7 +812,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1878",
@@ -764,7 +840,9 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "bronze_from": 1864
+      "bronze_from": 1864,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -777,7 +855,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1879",
@@ -803,7 +883,9 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "bronze_from": 1864
+      "bronze_from": 1864,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -816,7 +898,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1880",
@@ -842,7 +926,9 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "bronze_from": 1864
+      "bronze_from": 1864,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -855,7 +941,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1881",
@@ -881,7 +969,9 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "bronze_from": 1864
+      "bronze_from": 1864,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -894,7 +984,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1882",
@@ -920,7 +1012,9 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "bronze_from": 1864
+      "bronze_from": 1864,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -933,7 +1027,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1883",
@@ -959,7 +1055,9 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "bronze_from": 1864
+      "bronze_from": 1864,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -972,7 +1070,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1884",
@@ -998,7 +1098,9 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "bronze_from": 1864
+      "bronze_from": 1864,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1011,7 +1113,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1885",
@@ -1037,7 +1141,9 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "bronze_from": 1864
+      "bronze_from": 1864,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1050,7 +1156,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1886",
@@ -1076,7 +1184,9 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "bronze_from": 1864
+      "bronze_from": 1864,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1089,7 +1199,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1887",
@@ -1115,7 +1227,9 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "bronze_from": 1864
+      "bronze_from": 1864,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1128,7 +1242,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1888",
@@ -1154,7 +1270,9 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "bronze_from": 1864
+      "bronze_from": 1864,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1167,7 +1285,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1889",
@@ -1193,7 +1313,9 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "bronze_from": 1864
+      "bronze_from": 1864,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1206,7 +1328,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1890",
@@ -1232,7 +1356,9 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "bronze_from": 1864
+      "bronze_from": 1864,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1245,7 +1371,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1891",
@@ -1271,7 +1399,9 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "bronze_from": 1864
+      "bronze_from": 1864,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1284,7 +1414,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1892",
@@ -1310,7 +1442,9 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "bronze_from": 1864
+      "bronze_from": 1864,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1323,7 +1457,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1893",
@@ -1349,7 +1485,9 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "bronze_from": 1864
+      "bronze_from": 1864,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1362,7 +1500,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1894",
@@ -1388,7 +1528,9 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "bronze_from": 1864
+      "bronze_from": 1864,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1401,7 +1543,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1895",
@@ -1427,7 +1571,9 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "bronze_from": 1864
+      "bronze_from": 1864,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1440,7 +1586,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1896",
@@ -1466,7 +1614,9 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "bronze_from": 1864
+      "bronze_from": 1864,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1479,7 +1629,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1897",
@@ -1505,7 +1657,9 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "bronze_from": 1864
+      "bronze_from": 1864,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1518,7 +1672,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1898",
@@ -1544,7 +1700,9 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "bronze_from": 1864
+      "bronze_from": 1864,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1557,7 +1715,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1899",
@@ -1583,7 +1743,9 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "bronze_from": 1864
+      "bronze_from": 1864,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1596,7 +1758,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1900",
@@ -1622,7 +1786,9 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "bronze_from": 1864
+      "bronze_from": 1864,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1635,7 +1801,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1901",
@@ -1661,7 +1829,9 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "bronze_from": 1864
+      "bronze_from": 1864,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1674,7 +1844,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1902",
@@ -1700,7 +1872,9 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "bronze_from": 1864
+      "bronze_from": 1864,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1713,7 +1887,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1903",
@@ -1739,7 +1915,9 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "bronze_from": 1864
+      "bronze_from": 1864,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1752,7 +1930,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1904",
@@ -1778,7 +1958,9 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "bronze_from": 1864
+      "bronze_from": 1864,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1791,7 +1973,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1905",
@@ -1817,7 +2001,9 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "bronze_from": 1864
+      "bronze_from": 1864,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1830,7 +2016,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1906",
@@ -1856,7 +2044,9 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "bronze_from": 1864
+      "bronze_from": 1864,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1869,7 +2059,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1907",
@@ -1895,7 +2087,9 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "bronze_from": 1864
+      "bronze_from": 1864,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1908,7 +2102,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1908",
@@ -1934,7 +2130,9 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "bronze_from": 1864
+      "bronze_from": 1864,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1947,7 +2145,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1908_s",
@@ -1974,7 +2174,9 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "bronze_from": 1864
+      "bronze_from": 1864,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1987,7 +2189,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1909",
@@ -2013,7 +2217,9 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "bronze_from": 1864
+      "bronze_from": 1864,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -2026,7 +2232,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_indian_1909_s",
@@ -2053,7 +2261,9 @@
       "INDIAN HEAD CENT"
     ],
     "extra_specs": {
-      "bronze_from": 1864
+      "bronze_from": 1864,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2066,6 +2276,8 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   }
 ]

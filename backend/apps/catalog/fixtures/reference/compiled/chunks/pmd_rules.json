@@ -7,7 +7,9 @@
     "edge_clue": "Rolled/Flattened",
     "tier": "False Alarm",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "CONECA / NGC",
+    "citation_locator": "https://www.ngccoin.com/coin-grading/details-grading/"
   },
   {
     "rule_id": "PMD-VISE",
@@ -17,7 +19,9 @@
     "edge_clue": "Deformed",
     "tier": "False Alarm",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "CONECA / NGC",
+    "citation_locator": "https://www.ngccoin.com/coin-grading/details-grading/"
   },
   {
     "rule_id": "PMD-MD",
@@ -27,7 +31,9 @@
     "edge_clue": "Standard",
     "tier": "False Alarm",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "CONECA / NGC",
+    "citation_locator": "https://www.ngccoin.com/coin-grading/details-grading/"
   },
   {
     "rule_id": "PMD-PLATE",
@@ -37,6 +43,8 @@
     "edge_clue": "Standard",
     "tier": "False Alarm",
     "source_name": "STACKER_STASH_CLEAN_ROOM",
-    "license": "Clean-Room-Facts"
+    "license": "Clean-Room-Facts",
+    "citation_publisher": "CONECA / NGC",
+    "citation_locator": "https://www.ngccoin.com/coin-grading/details-grading/"
   }
 ]

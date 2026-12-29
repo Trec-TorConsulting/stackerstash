@@ -1,0 +1,84 @@
+{
+  "source_commit": "0ab3c3c",
+  "retracted_on": "2026-12-29",
+  "datasets": {
+    "coin_master_catalog": {
+      "retracted": 4193,
+      "audit_estimate": 4193,
+      "by_generator": {
+        "expand_domain_10_corpus": 4193
+      },
+      "note": ""
+    },
+    "varieties_and_errors": {
+      "retracted": 328,
+      "audit_estimate": 328,
+      "by_generator": {
+        "expand_domain_10_corpus": 328
+      },
+      "note": ""
+    },
+    "world_ancient": {
+      "retracted": 310,
+      "audit_estimate": 256,
+      "by_generator": {
+        "expand_domain_10_corpus": 256,
+        "expand_corpus_uplifts": 54
+      },
+      "note": "Also withdraws 54 per-year clones from expand_corpus_uplifts."
+    },
+    "bullion_refiners": {
+      "retracted": 397,
+      "audit_estimate": 392,
+      "by_generator": {
+        "expand_corpus_uplifts": 148,
+        "expand_domain_10_corpus": 249
+      },
+      "note": "Also withdraws 5 CLEAN_ROOM_D10 element bars built from the same template."
+    },
+    "banknotes": {
+      "retracted": 197,
+      "audit_estimate": 138,
+      "by_generator": {
+        "expand_corpus_uplifts": 59,
+        "expand_domain_10_corpus": 138
+      },
+      "note": "Also withdraws 59 templated per-denomination world rows from expand_corpus_uplifts."
+    },
+    "cards_ocr": {
+      "retracted": 132,
+      "audit_estimate": 132,
+      "by_generator": {
+        "expand_domain_10_corpus": 132
+      },
+      "note": ""
+    },
+    "us_star_runs": {
+      "retracted": 1438,
+      "audit_estimate": 1423,
+      "by_generator": {
+        "expand_corpus_uplifts": 639,
+        "expand_domain_10_corpus": 799
+      },
+      "note": "Also withdraws 15 us_star_sc_* silver certificate runs, whose ranges all start at 1 with round modern run sizes and include the four unsupported 1957B runs."
+    },
+    "die_marker_overlays": {
+      "retracted": 144,
+      "audit_estimate": 143,
+      "by_generator": {
+        "expand_corpus_uplifts": 19,
+        "expand_domain_10_corpus": 124,
+        "baseline": 1
+      },
+      "note": "Also withdraws generic_variety_fallback as a shared placeholder."
+    },
+    "tcg_packs": {
+      "retracted": 2449,
+      "audit_estimate": 2449,
+      "by_generator": {
+        "compile_tcg_packs": 2449
+      },
+      "note": ""
+    }
+  }
+}

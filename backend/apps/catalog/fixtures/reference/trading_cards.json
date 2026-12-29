@@ -19,15 +19,28 @@
       "pokemon_tcg_id": "base1-4",
       "pricecharting_id": "pokemon-base-set-charizard-4"
     },
-    "keywords": ["CHARIZARD 4/102", "BASE SET CHARIZARD", "1ST EDITION CHARIZARD"],
+    "keywords": [
+      "CHARIZARD 4/102",
+      "BASE SET CHARIZARD",
+      "1ST EDITION CHARIZARD"
+    ],
     "extra_specs": {
       "is_high_counterfeit_risk": true,
-      "print_runs": ["1st Edition", "Shadowless", "Unlimited", "1999-2000 UK 4th Print"],
+      "print_runs": [
+        "1st Edition",
+        "Shadowless",
+        "Unlimited",
+        "1999-2000 UK 4th Print"
+      ],
       "hp": 120,
-      "sub_types": ["Stage 2"]
+      "sub_types": [
+        "Stage 2"
+      ]
     },
     "sync_tier": "STATIC",
-    "source_name": "STATIC_SEED"
+    "source_name": "STATIC_SEED",
+    "citation_publisher": "Scryfall / TCGdex",
+    "citation_locator": "https://scryfall.com/docs/api"
   },
   {
     "ref_key": "mtg_alpha_black_lotus",
@@ -49,7 +62,11 @@
       "scryfall_id": "d060060c-3493-4757-99d0-43883c42c40c",
       "pricecharting_id": "magic-limited-edition-alpha-black-lotus"
     },
-    "keywords": ["BLACK LOTUS", "ALPHA BLACK LOTUS", "LEA BLACK LOTUS"],
+    "keywords": [
+      "BLACK LOTUS",
+      "ALPHA BLACK LOTUS",
+      "LEA BLACK LOTUS"
+    ],
     "extra_specs": {
       "is_high_counterfeit_risk": true,
       "power_nine": true,
@@ -57,7 +74,9 @@
       "type_line": "Artifact"
     },
     "sync_tier": "STATIC",
-    "source_name": "STATIC_SEED"
+    "source_name": "STATIC_SEED",
+    "citation_publisher": "Scryfall / TCGdex",
+    "citation_locator": "https://scryfall.com/docs/api"
   },
   {
     "ref_key": "yugioh_lob_001_blue_eyes",
@@ -78,7 +97,11 @@
     "external_ids": {
       "ygoprodeck_id": "89631139"
     },
-    "keywords": ["BLUE-EYES WHITE DRAGON", "LOB-001", "LEGEND OF BLUE EYES"],
+    "keywords": [
+      "BLUE-EYES WHITE DRAGON",
+      "LOB-001",
+      "LEGEND OF BLUE EYES"
+    ],
     "extra_specs": {
       "japanese_size": true,
       "attack": 3000,
@@ -86,7 +109,9 @@
       "level": 8
     },
     "sync_tier": "STATIC",
-    "source_name": "STATIC_SEED"
+    "source_name": "STATIC_SEED",
+    "citation_publisher": "Scryfall / TCGdex",
+    "citation_locator": "https://scryfall.com/docs/api"
   },
   {
     "ref_key": "lorcana_tfc_214_elsa",
@@ -107,13 +132,19 @@
     "external_ids": {
       "pricecharting_id": "lorcana-the-first-chapter-elsa-spirit-of-winter-enchanted"
     },
-    "keywords": ["ELSA SPIRIT OF WINTER", "ELSA ENCHANTED", "TFC 214/204"],
+    "keywords": [
+      "ELSA SPIRIT OF WINTER",
+      "ELSA ENCHANTED",
+      "TFC 214/204"
+    ],
     "extra_specs": {
       "ink_cost": 8,
       "enchanted_case_hit": true
     },
     "sync_tier": "STATIC",
-    "source_name": "STATIC_SEED"
+    "source_name": "STATIC_SEED",
+    "citation_publisher": "Scryfall / TCGdex",
+    "citation_locator": "https://scryfall.com/docs/api"
   },
   {
     "ref_key": "sports_topps_chrome_2011_trout",
@@ -134,12 +165,18 @@
     "external_ids": {
       "pricecharting_id": "baseball-2011-topps-update-mike-trout-us175"
     },
-    "keywords": ["MIKE TROUT US175", "2011 TOPPS UPDATE TROUT", "TROUT ROOKIE"],
+    "keywords": [
+      "MIKE TROUT US175",
+      "2011 TOPPS UPDATE TROUT",
+      "TROUT ROOKIE"
+    ],
     "extra_specs": {
       "rookie_card": true,
       "is_high_counterfeit_risk": true
     },
     "sync_tier": "STATIC",
-    "source_name": "STATIC_SEED"
+    "source_name": "STATIC_SEED",
+    "citation_publisher": "Scryfall / TCGdex",
+    "citation_locator": "https://scryfall.com/docs/api"
   }
 ]

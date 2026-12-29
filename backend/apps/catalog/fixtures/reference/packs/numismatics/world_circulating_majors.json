@@ -22,7 +22,9 @@
       "CANADIAN SILVER DOLLAR"
     ],
     "extra_specs": {
-      "silver_80": true
+      "silver_80": true,
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_CANADIAN_MINT",
@@ -35,7 +37,9 @@
     "diameter_mm": "36.00",
     "thickness_mm": "2.84",
     "edge_type": "Reeded",
-    "composition": "80% Silver, 20% Copper"
+    "composition": "80% Silver, 20% Copper",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "ca_dollar_1936",
@@ -60,7 +64,9 @@
       "CANADIAN SILVER DOLLAR"
     ],
     "extra_specs": {
-      "silver_80": true
+      "silver_80": true,
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_CANADIAN_MINT",
@@ -73,7 +79,9 @@
     "diameter_mm": "36.00",
     "thickness_mm": "2.84",
     "edge_type": "Reeded",
-    "composition": "80% Silver, 20% Copper"
+    "composition": "80% Silver, 20% Copper",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "ca_dollar_1937",
@@ -98,7 +106,9 @@
       "CANADIAN SILVER DOLLAR"
     ],
     "extra_specs": {
-      "silver_80": true
+      "silver_80": true,
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_CANADIAN_MINT",
@@ -111,7 +121,9 @@
     "diameter_mm": "36.00",
     "thickness_mm": "2.84",
     "edge_type": "Reeded",
-    "composition": "80% Silver, 20% Copper"
+    "composition": "80% Silver, 20% Copper",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "ca_dollar_1938",
@@ -136,7 +148,9 @@
       "CANADIAN SILVER DOLLAR"
     ],
     "extra_specs": {
-      "silver_80": true
+      "silver_80": true,
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_CANADIAN_MINT",
@@ -149,7 +163,9 @@
     "diameter_mm": "36.00",
     "thickness_mm": "2.84",
     "edge_type": "Reeded",
-    "composition": "80% Silver, 20% Copper"
+    "composition": "80% Silver, 20% Copper",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "ca_dollar_1939",
@@ -174,7 +190,9 @@
       "CANADIAN SILVER DOLLAR"
     ],
     "extra_specs": {
-      "silver_80": true
+      "silver_80": true,
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_CANADIAN_MINT",
@@ -187,7 +205,9 @@
     "diameter_mm": "36.00",
     "thickness_mm": "2.84",
     "edge_type": "Reeded",
-    "composition": "80% Silver, 20% Copper"
+    "composition": "80% Silver, 20% Copper",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "ca_dollar_1940",
@@ -212,7 +232,9 @@
       "CANADIAN SILVER DOLLAR"
     ],
     "extra_specs": {
-      "silver_80": true
+      "silver_80": true,
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_CANADIAN_MINT",
@@ -225,7 +247,9 @@
     "diameter_mm": "36.00",
     "thickness_mm": "2.84",
     "edge_type": "Reeded",
-    "composition": "80% Silver, 20% Copper"
+    "composition": "80% Silver, 20% Copper",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "ca_dollar_1941",
@@ -250,7 +274,9 @@
       "CANADIAN SILVER DOLLAR"
     ],
     "extra_specs": {
-      "silver_80": true
+      "silver_80": true,
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_CANADIAN_MINT",
@@ -263,7 +289,9 @@
     "diameter_mm": "36.00",
     "thickness_mm": "2.84",
     "edge_type": "Reeded",
-    "composition": "80% Silver, 20% Copper"
+    "composition": "80% Silver, 20% Copper",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "ca_dollar_1942",
@@ -288,7 +316,9 @@
       "CANADIAN SILVER DOLLAR"
     ],
     "extra_specs": {
-      "silver_80": true
+      "silver_80": true,
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_CANADIAN_MINT",
@@ -301,7 +331,9 @@
     "diameter_mm": "36.00",
     "thickness_mm": "2.84",
     "edge_type": "Reeded",
-    "composition": "80% Silver, 20% Copper"
+    "composition": "80% Silver, 20% Copper",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "ca_dollar_1943",
@@ -326,7 +358,9 @@
       "CANADIAN SILVER DOLLAR"
     ],
     "extra_specs": {
-      "silver_80": true
+      "silver_80": true,
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_CANADIAN_MINT",
@@ -339,7 +373,9 @@
     "diameter_mm": "36.00",
     "thickness_mm": "2.84",
     "edge_type": "Reeded",
-    "composition": "80% Silver, 20% Copper"
+    "composition": "80% Silver, 20% Copper",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "ca_dollar_1944",
@@ -364,7 +400,9 @@
       "CANADIAN SILVER DOLLAR"
     ],
     "extra_specs": {
-      "silver_80": true
+      "silver_80": true,
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_CANADIAN_MINT",
@@ -377,7 +415,9 @@
     "diameter_mm": "36.00",
     "thickness_mm": "2.84",
     "edge_type": "Reeded",
-    "composition": "80% Silver, 20% Copper"
+    "composition": "80% Silver, 20% Copper",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "ca_dollar_1945",
@@ -402,7 +442,9 @@
       "CANADIAN SILVER DOLLAR"
     ],
     "extra_specs": {
-      "silver_80": true
+      "silver_80": true,
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_CANADIAN_MINT",
@@ -415,7 +457,9 @@
     "diameter_mm": "36.00",
     "thickness_mm": "2.84",
     "edge_type": "Reeded",
-    "composition": "80% Silver, 20% Copper"
+    "composition": "80% Silver, 20% Copper",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "ca_dollar_1946",
@@ -440,7 +484,9 @@
       "CANADIAN SILVER DOLLAR"
     ],
     "extra_specs": {
-      "silver_80": true
+      "silver_80": true,
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_CANADIAN_MINT",
@@ -453,7 +499,9 @@
     "diameter_mm": "36.00",
     "thickness_mm": "2.84",
     "edge_type": "Reeded",
-    "composition": "80% Silver, 20% Copper"
+    "composition": "80% Silver, 20% Copper",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "ca_dollar_1947",
@@ -478,7 +526,9 @@
       "CANADIAN SILVER DOLLAR"
     ],
     "extra_specs": {
-      "silver_80": true
+      "silver_80": true,
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_CANADIAN_MINT",
@@ -491,7 +541,9 @@
     "diameter_mm": "36.00",
     "thickness_mm": "2.84",
     "edge_type": "Reeded",
-    "composition": "80% Silver, 20% Copper"
+    "composition": "80% Silver, 20% Copper",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "ca_dollar_1948",
@@ -516,7 +568,9 @@
       "CANADIAN SILVER DOLLAR"
     ],
     "extra_specs": {
-      "silver_80": true
+      "silver_80": true,
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_CANADIAN_MINT",
@@ -529,7 +583,9 @@
     "diameter_mm": "36.00",
     "thickness_mm": "2.84",
     "edge_type": "Reeded",
-    "composition": "80% Silver, 20% Copper"
+    "composition": "80% Silver, 20% Copper",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "ca_dollar_1949",
@@ -554,7 +610,9 @@
       "CANADIAN SILVER DOLLAR"
     ],
     "extra_specs": {
-      "silver_80": true
+      "silver_80": true,
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_CANADIAN_MINT",
@@ -567,7 +625,9 @@
     "diameter_mm": "36.00",
     "thickness_mm": "2.84",
     "edge_type": "Reeded",
-    "composition": "80% Silver, 20% Copper"
+    "composition": "80% Silver, 20% Copper",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "ca_dollar_1950",
@@ -592,7 +652,9 @@
       "CANADIAN SILVER DOLLAR"
     ],
     "extra_specs": {
-      "silver_80": true
+      "silver_80": true,
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_CANADIAN_MINT",
@@ -605,7 +667,9 @@
     "diameter_mm": "36.00",
     "thickness_mm": "2.84",
     "edge_type": "Reeded",
-    "composition": "80% Silver, 20% Copper"
+    "composition": "80% Silver, 20% Copper",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "ca_dollar_1951",
@@ -630,7 +694,9 @@
       "CANADIAN SILVER DOLLAR"
     ],
     "extra_specs": {
-      "silver_80": true
+      "silver_80": true,
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_CANADIAN_MINT",
@@ -643,7 +709,9 @@
     "diameter_mm": "36.00",
     "thickness_mm": "2.84",
     "edge_type": "Reeded",
-    "composition": "80% Silver, 20% Copper"
+    "composition": "80% Silver, 20% Copper",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "ca_dollar_1952",
@@ -668,7 +736,9 @@
       "CANADIAN SILVER DOLLAR"
     ],
     "extra_specs": {
-      "silver_80": true
+      "silver_80": true,
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_CANADIAN_MINT",
@@ -681,7 +751,9 @@
     "diameter_mm": "36.00",
     "thickness_mm": "2.84",
     "edge_type": "Reeded",
-    "composition": "80% Silver, 20% Copper"
+    "composition": "80% Silver, 20% Copper",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "ca_dollar_1953",
@@ -706,7 +778,9 @@
       "CANADIAN SILVER DOLLAR"
     ],
     "extra_specs": {
-      "silver_80": true
+      "silver_80": true,
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_CANADIAN_MINT",
@@ -719,7 +793,9 @@
     "diameter_mm": "36.00",
     "thickness_mm": "2.84",
     "edge_type": "Reeded",
-    "composition": "80% Silver, 20% Copper"
+    "composition": "80% Silver, 20% Copper",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "ca_dollar_1954",
@@ -744,7 +820,9 @@
       "CANADIAN SILVER DOLLAR"
     ],
     "extra_specs": {
-      "silver_80": true
+      "silver_80": true,
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_CANADIAN_MINT",
@@ -757,7 +835,9 @@
     "diameter_mm": "36.00",
     "thickness_mm": "2.84",
     "edge_type": "Reeded",
-    "composition": "80% Silver, 20% Copper"
+    "composition": "80% Silver, 20% Copper",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "ca_dollar_1955",
@@ -782,7 +862,9 @@
       "CANADIAN SILVER DOLLAR"
     ],
     "extra_specs": {
-      "silver_80": true
+      "silver_80": true,
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_CANADIAN_MINT",
@@ -795,7 +877,9 @@
     "diameter_mm": "36.00",
     "thickness_mm": "2.84",
     "edge_type": "Reeded",
-    "composition": "80% Silver, 20% Copper"
+    "composition": "80% Silver, 20% Copper",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "ca_dollar_1956",
@@ -820,7 +904,9 @@
       "CANADIAN SILVER DOLLAR"
     ],
     "extra_specs": {
-      "silver_80": true
+      "silver_80": true,
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_CANADIAN_MINT",
@@ -833,7 +919,9 @@
     "diameter_mm": "36.00",
     "thickness_mm": "2.84",
     "edge_type": "Reeded",
-    "composition": "80% Silver, 20% Copper"
+    "composition": "80% Silver, 20% Copper",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "ca_dollar_1957",
@@ -858,7 +946,9 @@
       "CANADIAN SILVER DOLLAR"
     ],
     "extra_specs": {
-      "silver_80": true
+      "silver_80": true,
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_CANADIAN_MINT",
@@ -871,7 +961,9 @@
     "diameter_mm": "36.00",
     "thickness_mm": "2.84",
     "edge_type": "Reeded",
-    "composition": "80% Silver, 20% Copper"
+    "composition": "80% Silver, 20% Copper",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "ca_dollar_1958",
@@ -896,7 +988,9 @@
       "CANADIAN SILVER DOLLAR"
     ],
     "extra_specs": {
-      "silver_80": true
+      "silver_80": true,
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_CANADIAN_MINT",
@@ -909,7 +1003,9 @@
     "diameter_mm": "36.00",
     "thickness_mm": "2.84",
     "edge_type": "Reeded",
-    "composition": "80% Silver, 20% Copper"
+    "composition": "80% Silver, 20% Copper",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "ca_dollar_1959",
@@ -934,7 +1030,9 @@
       "CANADIAN SILVER DOLLAR"
     ],
     "extra_specs": {
-      "silver_80": true
+      "silver_80": true,
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_CANADIAN_MINT",
@@ -947,7 +1045,9 @@
     "diameter_mm": "36.00",
     "thickness_mm": "2.84",
     "edge_type": "Reeded",
-    "composition": "80% Silver, 20% Copper"
+    "composition": "80% Silver, 20% Copper",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "ca_dollar_1960",
@@ -972,7 +1072,9 @@
       "CANADIAN SILVER DOLLAR"
     ],
     "extra_specs": {
-      "silver_80": true
+      "silver_80": true,
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_CANADIAN_MINT",
@@ -985,7 +1087,9 @@
     "diameter_mm": "36.00",
     "thickness_mm": "2.84",
     "edge_type": "Reeded",
-    "composition": "80% Silver, 20% Copper"
+    "composition": "80% Silver, 20% Copper",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "ca_dollar_1961",
@@ -1010,7 +1114,9 @@
       "CANADIAN SILVER DOLLAR"
     ],
     "extra_specs": {
-      "silver_80": true
+      "silver_80": true,
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_CANADIAN_MINT",
@@ -1023,7 +1129,9 @@
     "diameter_mm": "36.00",
     "thickness_mm": "2.84",
     "edge_type": "Reeded",
-    "composition": "80% Silver, 20% Copper"
+    "composition": "80% Silver, 20% Copper",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "ca_dollar_1962",
@@ -1048,7 +1156,9 @@
       "CANADIAN SILVER DOLLAR"
     ],
     "extra_specs": {
-      "silver_80": true
+      "silver_80": true,
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_CANADIAN_MINT",
@@ -1061,7 +1171,9 @@
     "diameter_mm": "36.00",
     "thickness_mm": "2.84",
     "edge_type": "Reeded",
-    "composition": "80% Silver, 20% Copper"
+    "composition": "80% Silver, 20% Copper",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "ca_dollar_1963",
@@ -1086,7 +1198,9 @@
       "CANADIAN SILVER DOLLAR"
     ],
     "extra_specs": {
-      "silver_80": true
+      "silver_80": true,
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_CANADIAN_MINT",
@@ -1099,7 +1213,9 @@
     "diameter_mm": "36.00",
     "thickness_mm": "2.84",
     "edge_type": "Reeded",
-    "composition": "80% Silver, 20% Copper"
+    "composition": "80% Silver, 20% Copper",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "ca_dollar_1964",
@@ -1124,7 +1240,9 @@
       "CANADIAN SILVER DOLLAR"
     ],
     "extra_specs": {
-      "silver_80": true
+      "silver_80": true,
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_CANADIAN_MINT",
@@ -1137,7 +1255,9 @@
     "diameter_mm": "36.00",
     "thickness_mm": "2.84",
     "edge_type": "Reeded",
-    "composition": "80% Silver, 20% Copper"
+    "composition": "80% Silver, 20% Copper",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "ca_dollar_1965",
@@ -1162,7 +1282,9 @@
       "CANADIAN SILVER DOLLAR"
     ],
     "extra_specs": {
-      "silver_80": true
+      "silver_80": true,
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_CANADIAN_MINT",
@@ -1175,7 +1297,9 @@
     "diameter_mm": "36.00",
     "thickness_mm": "2.84",
     "edge_type": "Reeded",
-    "composition": "80% Silver, 20% Copper"
+    "composition": "80% Silver, 20% Copper",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "ca_dollar_1966",
@@ -1200,7 +1324,9 @@
       "CANADIAN SILVER DOLLAR"
     ],
     "extra_specs": {
-      "silver_80": true
+      "silver_80": true,
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_CANADIAN_MINT",
@@ -1213,7 +1339,9 @@
     "diameter_mm": "36.00",
     "thickness_mm": "2.84",
     "edge_type": "Reeded",
-    "composition": "80% Silver, 20% Copper"
+    "composition": "80% Silver, 20% Copper",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "ca_dollar_1967",
@@ -1238,7 +1366,9 @@
       "CANADIAN SILVER DOLLAR"
     ],
     "extra_specs": {
-      "silver_80": true
+      "silver_80": true,
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_CANADIAN_MINT",
@@ -1251,7 +1381,9 @@
     "diameter_mm": "36.00",
     "thickness_mm": "2.84",
     "edge_type": "Reeded",
-    "composition": "80% Silver, 20% Copper"
+    "composition": "80% Silver, 20% Copper",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "ca_dime80_type",
@@ -1277,20 +1409,24 @@
     ],
     "extra_specs": {
       "type_row": true,
-      "fine_oz_per_dollar_fv": "0.60"
+      "fine_oz_per_dollar_fv": "0.60",
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_CANADIAN_MINT",
     "metal_type": "SILVER",
     "purity": "0.800000",
-    "weight_value": "0.600000",
+    "weight_value": "0.060000",
     "weight_unit": "OZ_T",
-    "fine_troy_oz": "0.600000",
-    "gross_weight_grams": "23.3300",
-    "diameter_mm": "36.00",
-    "thickness_mm": "2.84",
+    "fine_troy_oz": "0.060000",
+    "gross_weight_grams": "2.3300",
+    "diameter_mm": "18.03",
+    "thickness_mm": "1.22",
     "edge_type": "Reeded",
-    "composition": "80% Silver, 20% Copper"
+    "composition": "80% Silver, 20% Copper",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "ca_quarter80_type",
@@ -1316,20 +1452,24 @@
     ],
     "extra_specs": {
       "type_row": true,
-      "fine_oz_per_dollar_fv": "0.60"
+      "fine_oz_per_dollar_fv": "0.60",
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_CANADIAN_MINT",
     "metal_type": "SILVER",
     "purity": "0.800000",
-    "weight_value": "0.600000",
+    "weight_value": "0.150000",
     "weight_unit": "OZ_T",
-    "fine_troy_oz": "0.600000",
-    "gross_weight_grams": "23.3300",
-    "diameter_mm": "36.00",
-    "thickness_mm": "2.84",
+    "fine_troy_oz": "0.150000",
+    "gross_weight_grams": "5.8300",
+    "diameter_mm": "23.88",
+    "thickness_mm": "1.58",
     "edge_type": "Reeded",
-    "composition": "80% Silver, 20% Copper"
+    "composition": "80% Silver, 20% Copper",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "ca_half80_type",
@@ -1355,20 +1495,24 @@
     ],
     "extra_specs": {
       "type_row": true,
-      "fine_oz_per_dollar_fv": "0.60"
+      "fine_oz_per_dollar_fv": "0.60",
+      "citation_publisher": "Royal Canadian Mint",
+      "citation_locator": "https://www.mint.ca/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_CANADIAN_MINT",
     "metal_type": "SILVER",
     "purity": "0.800000",
-    "weight_value": "0.600000",
+    "weight_value": "0.300000",
     "weight_unit": "OZ_T",
-    "fine_troy_oz": "0.600000",
-    "gross_weight_grams": "23.3300",
-    "diameter_mm": "36.00",
-    "thickness_mm": "2.84",
+    "fine_troy_oz": "0.300000",
+    "gross_weight_grams": "11.6600",
+    "diameter_mm": "29.72",
+    "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "80% Silver, 20% Copper"
+    "composition": "80% Silver, 20% Copper",
+    "citation_publisher": "Royal Canadian Mint",
+    "citation_locator": "https://www.mint.ca/"
   },
   {
     "ref_key": "uk_shilling_925_type",
@@ -1394,20 +1538,24 @@
     ],
     "extra_specs": {
       "type_row": true,
-      "cupronickel_from": 1947
+      "cupronickel_from": 1947,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
     "metal_type": "SILVER",
     "purity": "0.925000",
-    "weight_value": "0.841000",
+    "weight_value": "0.168200",
     "weight_unit": "OZ_T",
-    "fine_troy_oz": "0.841000",
-    "gross_weight_grams": "28.2800",
-    "diameter_mm": "38.61",
-    "thickness_mm": "2.50",
+    "fine_troy_oz": "0.168200",
+    "gross_weight_grams": "5.6600",
+    "diameter_mm": "23.60",
+    "thickness_mm": "1.73",
     "edge_type": "Reeded",
-    "composition": "Sterling silver (92.5% Ag)"
+    "composition": "Sterling silver (92.5% Ag) pre-1920; .500 Ag 1920-1946",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_florin_925_type",
@@ -1433,20 +1581,24 @@
     ],
     "extra_specs": {
       "type_row": true,
-      "cupronickel_from": 1947
+      "cupronickel_from": 1947,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
     "metal_type": "SILVER",
     "purity": "0.925000",
-    "weight_value": "0.841000",
+    "weight_value": "0.336400",
     "weight_unit": "OZ_T",
-    "fine_troy_oz": "0.841000",
-    "gross_weight_grams": "28.2800",
-    "diameter_mm": "38.61",
-    "thickness_mm": "2.50",
+    "fine_troy_oz": "0.336400",
+    "gross_weight_grams": "11.3100",
+    "diameter_mm": "28.50",
+    "thickness_mm": "2.03",
     "edge_type": "Reeded",
-    "composition": "Sterling silver (92.5% Ag)"
+    "composition": "Sterling silver (92.5% Ag) pre-1920; .500 Ag 1920-1946",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_halfcrown_925_type",
@@ -1472,20 +1624,24 @@
     ],
     "extra_specs": {
       "type_row": true,
-      "cupronickel_from": 1947
+      "cupronickel_from": 1947,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
     "metal_type": "SILVER",
     "purity": "0.925000",
-    "weight_value": "0.841000",
+    "weight_value": "0.420500",
     "weight_unit": "OZ_T",
-    "fine_troy_oz": "0.841000",
-    "gross_weight_grams": "28.2800",
-    "diameter_mm": "38.61",
-    "thickness_mm": "2.50",
+    "fine_troy_oz": "0.420500",
+    "gross_weight_grams": "14.1400",
+    "diameter_mm": "32.30",
+    "thickness_mm": "2.20",
     "edge_type": "Reeded",
-    "composition": "Sterling silver (92.5% Ag)"
+    "composition": "Sterling silver (92.5% Ag) pre-1920; .500 Ag 1920-1946",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_crown_925_type",
@@ -1511,7 +1667,9 @@
     ],
     "extra_specs": {
       "type_row": true,
-      "cupronickel_from": 1947
+      "cupronickel_from": 1947,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -1524,7 +1682,9 @@
     "diameter_mm": "38.61",
     "thickness_mm": "2.50",
     "edge_type": "Reeded",
-    "composition": "Sterling silver (92.5% Ag)"
+    "composition": "Sterling silver (92.5% Ag)",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_pound_1983",
@@ -1549,7 +1709,9 @@
       "UK ONE POUND"
     ],
     "extra_specs": {
-      "round_pound": true
+      "round_pound": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -1562,7 +1724,9 @@
     "diameter_mm": "26.50",
     "thickness_mm": "2.00",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_pound_1984",
@@ -1587,7 +1751,9 @@
       "UK ONE POUND"
     ],
     "extra_specs": {
-      "round_pound": true
+      "round_pound": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -1600,7 +1766,9 @@
     "diameter_mm": "26.50",
     "thickness_mm": "2.00",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_pound_1985",
@@ -1625,7 +1793,9 @@
       "UK ONE POUND"
     ],
     "extra_specs": {
-      "round_pound": true
+      "round_pound": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -1638,7 +1808,9 @@
     "diameter_mm": "26.50",
     "thickness_mm": "2.00",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_pound_1986",
@@ -1663,7 +1835,9 @@
       "UK ONE POUND"
     ],
     "extra_specs": {
-      "round_pound": true
+      "round_pound": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -1676,7 +1850,9 @@
     "diameter_mm": "26.50",
     "thickness_mm": "2.00",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_pound_1987",
@@ -1701,7 +1877,9 @@
       "UK ONE POUND"
     ],
     "extra_specs": {
-      "round_pound": true
+      "round_pound": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -1714,7 +1892,9 @@
     "diameter_mm": "26.50",
     "thickness_mm": "2.00",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_pound_1988",
@@ -1739,7 +1919,9 @@
       "UK ONE POUND"
     ],
     "extra_specs": {
-      "round_pound": true
+      "round_pound": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -1752,7 +1934,9 @@
     "diameter_mm": "26.50",
     "thickness_mm": "2.00",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_pound_1989",
@@ -1777,7 +1961,9 @@
       "UK ONE POUND"
     ],
     "extra_specs": {
-      "round_pound": true
+      "round_pound": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -1790,7 +1976,9 @@
     "diameter_mm": "26.50",
     "thickness_mm": "2.00",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_pound_1990",
@@ -1815,7 +2003,9 @@
       "UK ONE POUND"
     ],
     "extra_specs": {
-      "round_pound": true
+      "round_pound": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -1828,7 +2018,9 @@
     "diameter_mm": "26.50",
     "thickness_mm": "2.00",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_pound_1991",
@@ -1853,7 +2045,9 @@
       "UK ONE POUND"
     ],
     "extra_specs": {
-      "round_pound": true
+      "round_pound": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -1866,7 +2060,9 @@
     "diameter_mm": "26.50",
     "thickness_mm": "2.00",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_pound_1992",
@@ -1891,7 +2087,9 @@
       "UK ONE POUND"
     ],
     "extra_specs": {
-      "round_pound": true
+      "round_pound": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -1904,7 +2102,9 @@
     "diameter_mm": "26.50",
     "thickness_mm": "2.00",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_pound_1993",
@@ -1929,7 +2129,9 @@
       "UK ONE POUND"
     ],
     "extra_specs": {
-      "round_pound": true
+      "round_pound": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -1942,7 +2144,9 @@
     "diameter_mm": "26.50",
     "thickness_mm": "2.00",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_pound_1994",
@@ -1967,7 +2171,9 @@
       "UK ONE POUND"
     ],
     "extra_specs": {
-      "round_pound": true
+      "round_pound": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -1980,7 +2186,9 @@
     "diameter_mm": "26.50",
     "thickness_mm": "2.00",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_pound_1995",
@@ -2005,7 +2213,9 @@
       "UK ONE POUND"
     ],
     "extra_specs": {
-      "round_pound": true
+      "round_pound": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -2018,7 +2228,9 @@
     "diameter_mm": "26.50",
     "thickness_mm": "2.00",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_pound_1996",
@@ -2043,7 +2255,9 @@
       "UK ONE POUND"
     ],
     "extra_specs": {
-      "round_pound": true
+      "round_pound": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -2056,7 +2270,9 @@
     "diameter_mm": "26.50",
     "thickness_mm": "2.00",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_pound_1997",
@@ -2081,7 +2297,9 @@
       "UK ONE POUND"
     ],
     "extra_specs": {
-      "round_pound": true
+      "round_pound": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -2094,7 +2312,9 @@
     "diameter_mm": "26.50",
     "thickness_mm": "2.00",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_pound_1998",
@@ -2119,7 +2339,9 @@
       "UK ONE POUND"
     ],
     "extra_specs": {
-      "round_pound": true
+      "round_pound": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -2132,7 +2354,9 @@
     "diameter_mm": "26.50",
     "thickness_mm": "2.00",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_pound_1999",
@@ -2157,7 +2381,9 @@
       "UK ONE POUND"
     ],
     "extra_specs": {
-      "round_pound": true
+      "round_pound": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -2170,7 +2396,9 @@
     "diameter_mm": "26.50",
     "thickness_mm": "2.00",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_pound_2000",
@@ -2195,7 +2423,9 @@
       "UK ONE POUND"
     ],
     "extra_specs": {
-      "round_pound": true
+      "round_pound": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -2208,7 +2438,9 @@
     "diameter_mm": "26.50",
     "thickness_mm": "2.00",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_pound_2001",
@@ -2233,7 +2465,9 @@
       "UK ONE POUND"
     ],
     "extra_specs": {
-      "round_pound": true
+      "round_pound": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -2246,7 +2480,9 @@
     "diameter_mm": "26.50",
     "thickness_mm": "2.00",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_pound_2002",
@@ -2271,7 +2507,9 @@
       "UK ONE POUND"
     ],
     "extra_specs": {
-      "round_pound": true
+      "round_pound": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -2284,7 +2522,9 @@
     "diameter_mm": "26.50",
     "thickness_mm": "2.00",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_pound_2003",
@@ -2309,7 +2549,9 @@
       "UK ONE POUND"
     ],
     "extra_specs": {
-      "round_pound": true
+      "round_pound": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -2322,7 +2564,9 @@
     "diameter_mm": "26.50",
     "thickness_mm": "2.00",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_pound_2004",
@@ -2347,7 +2591,9 @@
       "UK ONE POUND"
     ],
     "extra_specs": {
-      "round_pound": true
+      "round_pound": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -2360,7 +2606,9 @@
     "diameter_mm": "26.50",
     "thickness_mm": "2.00",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_pound_2005",
@@ -2385,7 +2633,9 @@
       "UK ONE POUND"
     ],
     "extra_specs": {
-      "round_pound": true
+      "round_pound": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -2398,7 +2648,9 @@
     "diameter_mm": "26.50",
     "thickness_mm": "2.00",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_pound_2006",
@@ -2423,7 +2675,9 @@
       "UK ONE POUND"
     ],
     "extra_specs": {
-      "round_pound": true
+      "round_pound": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -2436,7 +2690,9 @@
     "diameter_mm": "26.50",
     "thickness_mm": "2.00",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_pound_2007",
@@ -2461,7 +2717,9 @@
       "UK ONE POUND"
     ],
     "extra_specs": {
-      "round_pound": true
+      "round_pound": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -2474,7 +2732,9 @@
     "diameter_mm": "26.50",
     "thickness_mm": "2.00",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_pound_2008",
@@ -2499,7 +2759,9 @@
       "UK ONE POUND"
     ],
     "extra_specs": {
-      "round_pound": true
+      "round_pound": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -2512,7 +2774,9 @@
     "diameter_mm": "26.50",
     "thickness_mm": "2.00",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_pound_2009",
@@ -2537,7 +2801,9 @@
       "UK ONE POUND"
     ],
     "extra_specs": {
-      "round_pound": true
+      "round_pound": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -2550,7 +2816,9 @@
     "diameter_mm": "26.50",
     "thickness_mm": "2.00",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_pound_2010",
@@ -2575,7 +2843,9 @@
       "UK ONE POUND"
     ],
     "extra_specs": {
-      "round_pound": true
+      "round_pound": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -2588,7 +2858,9 @@
     "diameter_mm": "26.50",
     "thickness_mm": "2.00",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_pound_2011",
@@ -2613,7 +2885,9 @@
       "UK ONE POUND"
     ],
     "extra_specs": {
-      "round_pound": true
+      "round_pound": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -2626,7 +2900,9 @@
     "diameter_mm": "26.50",
     "thickness_mm": "2.00",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_pound_2012",
@@ -2651,7 +2927,9 @@
       "UK ONE POUND"
     ],
     "extra_specs": {
-      "round_pound": true
+      "round_pound": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -2664,7 +2942,9 @@
     "diameter_mm": "26.50",
     "thickness_mm": "2.00",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_pound_2013",
@@ -2689,7 +2969,9 @@
       "UK ONE POUND"
     ],
     "extra_specs": {
-      "round_pound": true
+      "round_pound": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -2702,7 +2984,9 @@
     "diameter_mm": "26.50",
     "thickness_mm": "2.00",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_pound_2014",
@@ -2727,7 +3011,9 @@
       "UK ONE POUND"
     ],
     "extra_specs": {
-      "round_pound": true
+      "round_pound": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -2740,7 +3026,9 @@
     "diameter_mm": "26.50",
     "thickness_mm": "2.00",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_pound_2015",
@@ -2765,7 +3053,9 @@
       "UK ONE POUND"
     ],
     "extra_specs": {
-      "round_pound": true
+      "round_pound": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -2778,7 +3068,9 @@
     "diameter_mm": "26.50",
     "thickness_mm": "2.00",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_pound_2016",
@@ -2803,7 +3095,9 @@
       "UK ONE POUND"
     ],
     "extra_specs": {
-      "round_pound": true
+      "round_pound": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -2816,7 +3110,9 @@
     "diameter_mm": "26.50",
     "thickness_mm": "2.00",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_pound_12side_2017",
@@ -2842,7 +3138,9 @@
     ],
     "extra_specs": {
       "bimetallic": true,
-      "sides": 12
+      "sides": 12,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -2855,7 +3153,9 @@
     "diameter_mm": "26.50",
     "thickness_mm": "2.00",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_pound_12side_2018",
@@ -2881,7 +3181,9 @@
     ],
     "extra_specs": {
       "bimetallic": true,
-      "sides": 12
+      "sides": 12,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -2894,7 +3196,9 @@
     "diameter_mm": "26.50",
     "thickness_mm": "2.00",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_pound_12side_2019",
@@ -2920,7 +3224,9 @@
     ],
     "extra_specs": {
       "bimetallic": true,
-      "sides": 12
+      "sides": 12,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -2933,7 +3239,9 @@
     "diameter_mm": "26.50",
     "thickness_mm": "2.00",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_pound_12side_2020",
@@ -2959,7 +3267,9 @@
     ],
     "extra_specs": {
       "bimetallic": true,
-      "sides": 12
+      "sides": 12,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -2972,7 +3282,9 @@
     "diameter_mm": "26.50",
     "thickness_mm": "2.00",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_pound_12side_2021",
@@ -2998,7 +3310,9 @@
     ],
     "extra_specs": {
       "bimetallic": true,
-      "sides": 12
+      "sides": 12,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -3011,7 +3325,9 @@
     "diameter_mm": "26.50",
     "thickness_mm": "2.00",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_pound_12side_2022",
@@ -3037,7 +3353,9 @@
     ],
     "extra_specs": {
       "bimetallic": true,
-      "sides": 12
+      "sides": 12,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -3050,7 +3368,9 @@
     "diameter_mm": "26.50",
     "thickness_mm": "2.00",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_pound_12side_2023",
@@ -3076,7 +3396,9 @@
     ],
     "extra_specs": {
       "bimetallic": true,
-      "sides": 12
+      "sides": 12,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -3089,7 +3411,9 @@
     "diameter_mm": "26.50",
     "thickness_mm": "2.00",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_pound_12side_2024",
@@ -3115,7 +3439,9 @@
     ],
     "extra_specs": {
       "bimetallic": true,
-      "sides": 12
+      "sides": 12,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -3128,7 +3454,9 @@
     "diameter_mm": "26.50",
     "thickness_mm": "2.00",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_pound_12side_2025",
@@ -3154,7 +3482,9 @@
     ],
     "extra_specs": {
       "bimetallic": true,
-      "sides": 12
+      "sides": 12,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -3167,7 +3497,9 @@
     "diameter_mm": "26.50",
     "thickness_mm": "2.00",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_pound_12side_2026",
@@ -3193,7 +3525,9 @@
     ],
     "extra_specs": {
       "bimetallic": true,
-      "sides": 12
+      "sides": 12,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -3206,7 +3540,9 @@
     "diameter_mm": "26.50",
     "thickness_mm": "2.00",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_2pound_1997",
@@ -3230,7 +3566,9 @@
       "UK TWO POUND"
     ],
     "extra_specs": {
-      "bimetallic": true
+      "bimetallic": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -3239,11 +3577,13 @@
     "weight_value": "0.000000",
     "weight_unit": "OZ_T",
     "fine_troy_oz": "0.000000",
-    "gross_weight_grams": "8.1000",
-    "diameter_mm": "26.50",
-    "thickness_mm": "2.00",
-    "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "gross_weight_grams": "12.0000",
+    "diameter_mm": "28.40",
+    "thickness_mm": "2.50",
+    "edge_type": "Milled with incuse lettering",
+    "composition": "Bimetallic: Cu-Ni center, Nickel-brass ring",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_2pound_1998",
@@ -3267,7 +3607,9 @@
       "UK TWO POUND"
     ],
     "extra_specs": {
-      "bimetallic": true
+      "bimetallic": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -3276,11 +3618,13 @@
     "weight_value": "0.000000",
     "weight_unit": "OZ_T",
     "fine_troy_oz": "0.000000",
-    "gross_weight_grams": "8.1000",
-    "diameter_mm": "26.50",
-    "thickness_mm": "2.00",
-    "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "gross_weight_grams": "12.0000",
+    "diameter_mm": "28.40",
+    "thickness_mm": "2.50",
+    "edge_type": "Milled with incuse lettering",
+    "composition": "Bimetallic: Cu-Ni center, Nickel-brass ring",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_2pound_1999",
@@ -3304,7 +3648,9 @@
       "UK TWO POUND"
     ],
     "extra_specs": {
-      "bimetallic": true
+      "bimetallic": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -3313,11 +3659,13 @@
     "weight_value": "0.000000",
     "weight_unit": "OZ_T",
     "fine_troy_oz": "0.000000",
-    "gross_weight_grams": "8.1000",
-    "diameter_mm": "26.50",
-    "thickness_mm": "2.00",
-    "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "gross_weight_grams": "12.0000",
+    "diameter_mm": "28.40",
+    "thickness_mm": "2.50",
+    "edge_type": "Milled with incuse lettering",
+    "composition": "Bimetallic: Cu-Ni center, Nickel-brass ring",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_2pound_2000",
@@ -3341,7 +3689,9 @@
       "UK TWO POUND"
     ],
     "extra_specs": {
-      "bimetallic": true
+      "bimetallic": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -3350,11 +3700,13 @@
     "weight_value": "0.000000",
     "weight_unit": "OZ_T",
     "fine_troy_oz": "0.000000",
-    "gross_weight_grams": "8.1000",
-    "diameter_mm": "26.50",
-    "thickness_mm": "2.00",
-    "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "gross_weight_grams": "12.0000",
+    "diameter_mm": "28.40",
+    "thickness_mm": "2.50",
+    "edge_type": "Milled with incuse lettering",
+    "composition": "Bimetallic: Cu-Ni center, Nickel-brass ring",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_2pound_2001",
@@ -3378,7 +3730,9 @@
       "UK TWO POUND"
     ],
     "extra_specs": {
-      "bimetallic": true
+      "bimetallic": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -3387,11 +3741,13 @@
     "weight_value": "0.000000",
     "weight_unit": "OZ_T",
     "fine_troy_oz": "0.000000",
-    "gross_weight_grams": "8.1000",
-    "diameter_mm": "26.50",
-    "thickness_mm": "2.00",
-    "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "gross_weight_grams": "12.0000",
+    "diameter_mm": "28.40",
+    "thickness_mm": "2.50",
+    "edge_type": "Milled with incuse lettering",
+    "composition": "Bimetallic: Cu-Ni center, Nickel-brass ring",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_2pound_2002",
@@ -3415,7 +3771,9 @@
       "UK TWO POUND"
     ],
     "extra_specs": {
-      "bimetallic": true
+      "bimetallic": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -3424,11 +3782,13 @@
     "weight_value": "0.000000",
     "weight_unit": "OZ_T",
     "fine_troy_oz": "0.000000",
-    "gross_weight_grams": "8.1000",
-    "diameter_mm": "26.50",
-    "thickness_mm": "2.00",
-    "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "gross_weight_grams": "12.0000",
+    "diameter_mm": "28.40",
+    "thickness_mm": "2.50",
+    "edge_type": "Milled with incuse lettering",
+    "composition": "Bimetallic: Cu-Ni center, Nickel-brass ring",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_2pound_2003",
@@ -3452,7 +3812,9 @@
       "UK TWO POUND"
     ],
     "extra_specs": {
-      "bimetallic": true
+      "bimetallic": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -3461,11 +3823,13 @@
     "weight_value": "0.000000",
     "weight_unit": "OZ_T",
     "fine_troy_oz": "0.000000",
-    "gross_weight_grams": "8.1000",
-    "diameter_mm": "26.50",
-    "thickness_mm": "2.00",
-    "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "gross_weight_grams": "12.0000",
+    "diameter_mm": "28.40",
+    "thickness_mm": "2.50",
+    "edge_type": "Milled with incuse lettering",
+    "composition": "Bimetallic: Cu-Ni center, Nickel-brass ring",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_2pound_2004",
@@ -3489,7 +3853,9 @@
       "UK TWO POUND"
     ],
     "extra_specs": {
-      "bimetallic": true
+      "bimetallic": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -3498,11 +3864,13 @@
     "weight_value": "0.000000",
     "weight_unit": "OZ_T",
     "fine_troy_oz": "0.000000",
-    "gross_weight_grams": "8.1000",
-    "diameter_mm": "26.50",
-    "thickness_mm": "2.00",
-    "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "gross_weight_grams": "12.0000",
+    "diameter_mm": "28.40",
+    "thickness_mm": "2.50",
+    "edge_type": "Milled with incuse lettering",
+    "composition": "Bimetallic: Cu-Ni center, Nickel-brass ring",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_2pound_2005",
@@ -3526,7 +3894,9 @@
       "UK TWO POUND"
     ],
     "extra_specs": {
-      "bimetallic": true
+      "bimetallic": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -3535,11 +3905,13 @@
     "weight_value": "0.000000",
     "weight_unit": "OZ_T",
     "fine_troy_oz": "0.000000",
-    "gross_weight_grams": "8.1000",
-    "diameter_mm": "26.50",
-    "thickness_mm": "2.00",
-    "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "gross_weight_grams": "12.0000",
+    "diameter_mm": "28.40",
+    "thickness_mm": "2.50",
+    "edge_type": "Milled with incuse lettering",
+    "composition": "Bimetallic: Cu-Ni center, Nickel-brass ring",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_2pound_2006",
@@ -3563,7 +3935,9 @@
       "UK TWO POUND"
     ],
     "extra_specs": {
-      "bimetallic": true
+      "bimetallic": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -3572,11 +3946,13 @@
     "weight_value": "0.000000",
     "weight_unit": "OZ_T",
     "fine_troy_oz": "0.000000",
-    "gross_weight_grams": "8.1000",
-    "diameter_mm": "26.50",
-    "thickness_mm": "2.00",
-    "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "gross_weight_grams": "12.0000",
+    "diameter_mm": "28.40",
+    "thickness_mm": "2.50",
+    "edge_type": "Milled with incuse lettering",
+    "composition": "Bimetallic: Cu-Ni center, Nickel-brass ring",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_2pound_2007",
@@ -3600,7 +3976,9 @@
       "UK TWO POUND"
     ],
     "extra_specs": {
-      "bimetallic": true
+      "bimetallic": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -3609,11 +3987,13 @@
     "weight_value": "0.000000",
     "weight_unit": "OZ_T",
     "fine_troy_oz": "0.000000",
-    "gross_weight_grams": "8.1000",
-    "diameter_mm": "26.50",
-    "thickness_mm": "2.00",
-    "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "gross_weight_grams": "12.0000",
+    "diameter_mm": "28.40",
+    "thickness_mm": "2.50",
+    "edge_type": "Milled with incuse lettering",
+    "composition": "Bimetallic: Cu-Ni center, Nickel-brass ring",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_2pound_2008",
@@ -3637,7 +4017,9 @@
       "UK TWO POUND"
     ],
     "extra_specs": {
-      "bimetallic": true
+      "bimetallic": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -3646,11 +4028,13 @@
     "weight_value": "0.000000",
     "weight_unit": "OZ_T",
     "fine_troy_oz": "0.000000",
-    "gross_weight_grams": "8.1000",
-    "diameter_mm": "26.50",
-    "thickness_mm": "2.00",
-    "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "gross_weight_grams": "12.0000",
+    "diameter_mm": "28.40",
+    "thickness_mm": "2.50",
+    "edge_type": "Milled with incuse lettering",
+    "composition": "Bimetallic: Cu-Ni center, Nickel-brass ring",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_2pound_2009",
@@ -3674,7 +4058,9 @@
       "UK TWO POUND"
     ],
     "extra_specs": {
-      "bimetallic": true
+      "bimetallic": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -3683,11 +4069,13 @@
     "weight_value": "0.000000",
     "weight_unit": "OZ_T",
     "fine_troy_oz": "0.000000",
-    "gross_weight_grams": "8.1000",
-    "diameter_mm": "26.50",
-    "thickness_mm": "2.00",
-    "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "gross_weight_grams": "12.0000",
+    "diameter_mm": "28.40",
+    "thickness_mm": "2.50",
+    "edge_type": "Milled with incuse lettering",
+    "composition": "Bimetallic: Cu-Ni center, Nickel-brass ring",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_2pound_2010",
@@ -3711,7 +4099,9 @@
       "UK TWO POUND"
     ],
     "extra_specs": {
-      "bimetallic": true
+      "bimetallic": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -3720,11 +4110,13 @@
     "weight_value": "0.000000",
     "weight_unit": "OZ_T",
     "fine_troy_oz": "0.000000",
-    "gross_weight_grams": "8.1000",
-    "diameter_mm": "26.50",
-    "thickness_mm": "2.00",
-    "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "gross_weight_grams": "12.0000",
+    "diameter_mm": "28.40",
+    "thickness_mm": "2.50",
+    "edge_type": "Milled with incuse lettering",
+    "composition": "Bimetallic: Cu-Ni center, Nickel-brass ring",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_2pound_2011",
@@ -3748,7 +4140,9 @@
       "UK TWO POUND"
     ],
     "extra_specs": {
-      "bimetallic": true
+      "bimetallic": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -3757,11 +4151,13 @@
     "weight_value": "0.000000",
     "weight_unit": "OZ_T",
     "fine_troy_oz": "0.000000",
-    "gross_weight_grams": "8.1000",
-    "diameter_mm": "26.50",
-    "thickness_mm": "2.00",
-    "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "gross_weight_grams": "12.0000",
+    "diameter_mm": "28.40",
+    "thickness_mm": "2.50",
+    "edge_type": "Milled with incuse lettering",
+    "composition": "Bimetallic: Cu-Ni center, Nickel-brass ring",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_2pound_2012",
@@ -3785,7 +4181,9 @@
       "UK TWO POUND"
     ],
     "extra_specs": {
-      "bimetallic": true
+      "bimetallic": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -3794,11 +4192,13 @@
     "weight_value": "0.000000",
     "weight_unit": "OZ_T",
     "fine_troy_oz": "0.000000",
-    "gross_weight_grams": "8.1000",
-    "diameter_mm": "26.50",
-    "thickness_mm": "2.00",
-    "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "gross_weight_grams": "12.0000",
+    "diameter_mm": "28.40",
+    "thickness_mm": "2.50",
+    "edge_type": "Milled with incuse lettering",
+    "composition": "Bimetallic: Cu-Ni center, Nickel-brass ring",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_2pound_2013",
@@ -3822,7 +4222,9 @@
       "UK TWO POUND"
     ],
     "extra_specs": {
-      "bimetallic": true
+      "bimetallic": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -3831,11 +4233,13 @@
     "weight_value": "0.000000",
     "weight_unit": "OZ_T",
     "fine_troy_oz": "0.000000",
-    "gross_weight_grams": "8.1000",
-    "diameter_mm": "26.50",
-    "thickness_mm": "2.00",
-    "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "gross_weight_grams": "12.0000",
+    "diameter_mm": "28.40",
+    "thickness_mm": "2.50",
+    "edge_type": "Milled with incuse lettering",
+    "composition": "Bimetallic: Cu-Ni center, Nickel-brass ring",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_2pound_2014",
@@ -3859,7 +4263,9 @@
       "UK TWO POUND"
     ],
     "extra_specs": {
-      "bimetallic": true
+      "bimetallic": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -3868,11 +4274,13 @@
     "weight_value": "0.000000",
     "weight_unit": "OZ_T",
     "fine_troy_oz": "0.000000",
-    "gross_weight_grams": "8.1000",
-    "diameter_mm": "26.50",
-    "thickness_mm": "2.00",
-    "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "gross_weight_grams": "12.0000",
+    "diameter_mm": "28.40",
+    "thickness_mm": "2.50",
+    "edge_type": "Milled with incuse lettering",
+    "composition": "Bimetallic: Cu-Ni center, Nickel-brass ring",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_2pound_2015",
@@ -3896,7 +4304,9 @@
       "UK TWO POUND"
     ],
     "extra_specs": {
-      "bimetallic": true
+      "bimetallic": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -3905,11 +4315,13 @@
     "weight_value": "0.000000",
     "weight_unit": "OZ_T",
     "fine_troy_oz": "0.000000",
-    "gross_weight_grams": "8.1000",
-    "diameter_mm": "26.50",
-    "thickness_mm": "2.00",
-    "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "gross_weight_grams": "12.0000",
+    "diameter_mm": "28.40",
+    "thickness_mm": "2.50",
+    "edge_type": "Milled with incuse lettering",
+    "composition": "Bimetallic: Cu-Ni center, Nickel-brass ring",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_2pound_2016",
@@ -3933,7 +4345,9 @@
       "UK TWO POUND"
     ],
     "extra_specs": {
-      "bimetallic": true
+      "bimetallic": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -3942,11 +4356,13 @@
     "weight_value": "0.000000",
     "weight_unit": "OZ_T",
     "fine_troy_oz": "0.000000",
-    "gross_weight_grams": "8.1000",
-    "diameter_mm": "26.50",
-    "thickness_mm": "2.00",
-    "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "gross_weight_grams": "12.0000",
+    "diameter_mm": "28.40",
+    "thickness_mm": "2.50",
+    "edge_type": "Milled with incuse lettering",
+    "composition": "Bimetallic: Cu-Ni center, Nickel-brass ring",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_2pound_2017",
@@ -3970,7 +4386,9 @@
       "UK TWO POUND"
     ],
     "extra_specs": {
-      "bimetallic": true
+      "bimetallic": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -3979,11 +4397,13 @@
     "weight_value": "0.000000",
     "weight_unit": "OZ_T",
     "fine_troy_oz": "0.000000",
-    "gross_weight_grams": "8.1000",
-    "diameter_mm": "26.50",
-    "thickness_mm": "2.00",
-    "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "gross_weight_grams": "12.0000",
+    "diameter_mm": "28.40",
+    "thickness_mm": "2.50",
+    "edge_type": "Milled with incuse lettering",
+    "composition": "Bimetallic: Cu-Ni center, Nickel-brass ring",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_2pound_2018",
@@ -4007,7 +4427,9 @@
       "UK TWO POUND"
     ],
     "extra_specs": {
-      "bimetallic": true
+      "bimetallic": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -4016,11 +4438,13 @@
     "weight_value": "0.000000",
     "weight_unit": "OZ_T",
     "fine_troy_oz": "0.000000",
-    "gross_weight_grams": "8.1000",
-    "diameter_mm": "26.50",
-    "thickness_mm": "2.00",
-    "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "gross_weight_grams": "12.0000",
+    "diameter_mm": "28.40",
+    "thickness_mm": "2.50",
+    "edge_type": "Milled with incuse lettering",
+    "composition": "Bimetallic: Cu-Ni center, Nickel-brass ring",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_2pound_2019",
@@ -4044,7 +4468,9 @@
       "UK TWO POUND"
     ],
     "extra_specs": {
-      "bimetallic": true
+      "bimetallic": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -4053,11 +4479,13 @@
     "weight_value": "0.000000",
     "weight_unit": "OZ_T",
     "fine_troy_oz": "0.000000",
-    "gross_weight_grams": "8.1000",
-    "diameter_mm": "26.50",
-    "thickness_mm": "2.00",
-    "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "gross_weight_grams": "12.0000",
+    "diameter_mm": "28.40",
+    "thickness_mm": "2.50",
+    "edge_type": "Milled with incuse lettering",
+    "composition": "Bimetallic: Cu-Ni center, Nickel-brass ring",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_2pound_2020",
@@ -4081,7 +4509,9 @@
       "UK TWO POUND"
     ],
     "extra_specs": {
-      "bimetallic": true
+      "bimetallic": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -4090,11 +4520,13 @@
     "weight_value": "0.000000",
     "weight_unit": "OZ_T",
     "fine_troy_oz": "0.000000",
-    "gross_weight_grams": "8.1000",
-    "diameter_mm": "26.50",
-    "thickness_mm": "2.00",
-    "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "gross_weight_grams": "12.0000",
+    "diameter_mm": "28.40",
+    "thickness_mm": "2.50",
+    "edge_type": "Milled with incuse lettering",
+    "composition": "Bimetallic: Cu-Ni center, Nickel-brass ring",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_2pound_2021",
@@ -4118,7 +4550,9 @@
       "UK TWO POUND"
     ],
     "extra_specs": {
-      "bimetallic": true
+      "bimetallic": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -4127,11 +4561,13 @@
     "weight_value": "0.000000",
     "weight_unit": "OZ_T",
     "fine_troy_oz": "0.000000",
-    "gross_weight_grams": "8.1000",
-    "diameter_mm": "26.50",
-    "thickness_mm": "2.00",
-    "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "gross_weight_grams": "12.0000",
+    "diameter_mm": "28.40",
+    "thickness_mm": "2.50",
+    "edge_type": "Milled with incuse lettering",
+    "composition": "Bimetallic: Cu-Ni center, Nickel-brass ring",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_2pound_2022",
@@ -4155,7 +4591,9 @@
       "UK TWO POUND"
     ],
     "extra_specs": {
-      "bimetallic": true
+      "bimetallic": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -4164,11 +4602,13 @@
     "weight_value": "0.000000",
     "weight_unit": "OZ_T",
     "fine_troy_oz": "0.000000",
-    "gross_weight_grams": "8.1000",
-    "diameter_mm": "26.50",
-    "thickness_mm": "2.00",
-    "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "gross_weight_grams": "12.0000",
+    "diameter_mm": "28.40",
+    "thickness_mm": "2.50",
+    "edge_type": "Milled with incuse lettering",
+    "composition": "Bimetallic: Cu-Ni center, Nickel-brass ring",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_2pound_2023",
@@ -4192,7 +4632,9 @@
       "UK TWO POUND"
     ],
     "extra_specs": {
-      "bimetallic": true
+      "bimetallic": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -4201,11 +4643,13 @@
     "weight_value": "0.000000",
     "weight_unit": "OZ_T",
     "fine_troy_oz": "0.000000",
-    "gross_weight_grams": "8.1000",
-    "diameter_mm": "26.50",
-    "thickness_mm": "2.00",
-    "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "gross_weight_grams": "12.0000",
+    "diameter_mm": "28.40",
+    "thickness_mm": "2.50",
+    "edge_type": "Milled with incuse lettering",
+    "composition": "Bimetallic: Cu-Ni center, Nickel-brass ring",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_2pound_2024",
@@ -4229,7 +4673,9 @@
       "UK TWO POUND"
     ],
     "extra_specs": {
-      "bimetallic": true
+      "bimetallic": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -4238,11 +4684,13 @@
     "weight_value": "0.000000",
     "weight_unit": "OZ_T",
     "fine_troy_oz": "0.000000",
-    "gross_weight_grams": "8.1000",
-    "diameter_mm": "26.50",
-    "thickness_mm": "2.00",
-    "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "gross_weight_grams": "12.0000",
+    "diameter_mm": "28.40",
+    "thickness_mm": "2.50",
+    "edge_type": "Milled with incuse lettering",
+    "composition": "Bimetallic: Cu-Ni center, Nickel-brass ring",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_2pound_2025",
@@ -4266,7 +4714,9 @@
       "UK TWO POUND"
     ],
     "extra_specs": {
-      "bimetallic": true
+      "bimetallic": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -4275,11 +4725,13 @@
     "weight_value": "0.000000",
     "weight_unit": "OZ_T",
     "fine_troy_oz": "0.000000",
-    "gross_weight_grams": "8.1000",
-    "diameter_mm": "26.50",
-    "thickness_mm": "2.00",
-    "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "gross_weight_grams": "12.0000",
+    "diameter_mm": "28.40",
+    "thickness_mm": "2.50",
+    "edge_type": "Milled with incuse lettering",
+    "composition": "Bimetallic: Cu-Ni center, Nickel-brass ring",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "uk_2pound_2026",
@@ -4303,7 +4755,9 @@
       "UK TWO POUND"
     ],
     "extra_specs": {
-      "bimetallic": true
+      "bimetallic": true,
+      "citation_publisher": "The Royal Mint",
+      "citation_locator": "https://www.royalmint.com/"
     },
     "sync_tier": "STATIC",
     "source_name": "ROYAL_MINT_UK",
@@ -4312,11 +4766,13 @@
     "weight_value": "0.000000",
     "weight_unit": "OZ_T",
     "fine_troy_oz": "0.000000",
-    "gross_weight_grams": "8.1000",
-    "diameter_mm": "26.50",
-    "thickness_mm": "2.00",
-    "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "gross_weight_grams": "12.0000",
+    "diameter_mm": "28.40",
+    "thickness_mm": "2.50",
+    "edge_type": "Milled with incuse lettering",
+    "composition": "Bimetallic: Cu-Ni center, Nickel-brass ring",
+    "citation_publisher": "The Royal Mint",
+    "citation_locator": "https://www.royalmint.com/"
   },
   {
     "ref_key": "mx_peso_silver_type",
@@ -4341,7 +4797,9 @@
       "MEXICAN SILVER PESO"
     ],
     "extra_specs": {
-      "type_row": true
+      "type_row": true,
+      "citation_publisher": "Casa de Moneda de México",
+      "citation_locator": "https://www.gob.mx/cmm"
     },
     "sync_tier": "STATIC",
     "source_name": "BANXICO",
@@ -4354,6 +4812,8 @@
     "diameter_mm": "34.00",
     "thickness_mm": "3.00",
     "edge_type": "Reeded",
-    "composition": "72% Silver, 28% Copper"
+    "composition": "72% Silver, 28% Copper",
+    "citation_publisher": "Casa de Moneda de México",
+    "citation_locator": "https://www.gob.mx/cmm"
   }
 ]

@@ -24,7 +24,9 @@
       "WALKING LIBERTY HALF"
     ],
     "extra_specs": {
-      "key_tier": "KEY_DATE"
+      "key_tier": "KEY_DATE",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -37,7 +39,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1916_d",
@@ -66,7 +70,9 @@
       "WALKING LIBERTY HALF"
     ],
     "extra_specs": {
-      "key_tier": "SEMI_KEY"
+      "key_tier": "SEMI_KEY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -79,7 +85,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1916_s",
@@ -109,7 +117,9 @@
     ],
     "extra_specs": {
       "key_tier": "KEY_DATE",
-      "counterfeit_target": true
+      "counterfeit_target": true,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -122,7 +132,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1917",
@@ -149,7 +161,9 @@
       "WALKING LIBERTY HALF"
     ],
     "extra_specs": {
-      "mintmark_location": "Philadelphia coins have no mint mark. 1917 branch-mint coins exist with the mark on the obverse and, later, on the reverse."
+      "mintmark_location": "Philadelphia coins have no mint mark. 1917 branch-mint coins exist with the mark on the obverse and, later, on the reverse.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -162,7 +176,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1917_d_obverse",
@@ -191,7 +207,9 @@
       "WALKING LIBERTY HALF"
     ],
     "extra_specs": {
-      "key_tier": "SEMI_KEY"
+      "key_tier": "SEMI_KEY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -204,7 +222,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1917_s_obverse",
@@ -233,7 +253,9 @@
       "WALKING LIBERTY HALF"
     ],
     "extra_specs": {
-      "key_tier": "SEMI_KEY"
+      "key_tier": "SEMI_KEY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -246,7 +268,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1917_d_reverse",
@@ -274,7 +298,10 @@
     "secondary_keywords": [
       "WALKING LIBERTY HALF"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -286,7 +313,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1917_s_reverse",
@@ -314,7 +343,10 @@
     "secondary_keywords": [
       "WALKING LIBERTY HALF"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -326,7 +358,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1918",
@@ -352,7 +386,10 @@
     "secondary_keywords": [
       "WALKING LIBERTY HALF"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -364,7 +401,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1918_d",
@@ -392,7 +431,10 @@
     "secondary_keywords": [
       "WALKING LIBERTY HALF"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -404,7 +446,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1918_s",
@@ -432,7 +476,10 @@
     "secondary_keywords": [
       "WALKING LIBERTY HALF"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -444,7 +491,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1919",
@@ -471,7 +520,9 @@
       "WALKING LIBERTY HALF"
     ],
     "extra_specs": {
-      "key_tier": "SEMI_KEY"
+      "key_tier": "SEMI_KEY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -484,7 +535,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1919_d",
@@ -513,7 +566,9 @@
       "WALKING LIBERTY HALF"
     ],
     "extra_specs": {
-      "key_tier": "SEMI_KEY"
+      "key_tier": "SEMI_KEY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -526,7 +581,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1919_s",
@@ -555,7 +612,9 @@
       "WALKING LIBERTY HALF"
     ],
     "extra_specs": {
-      "key_tier": "SEMI_KEY"
+      "key_tier": "SEMI_KEY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -568,7 +627,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1920",
@@ -594,7 +655,10 @@
     "secondary_keywords": [
       "WALKING LIBERTY HALF"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -606,7 +670,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1920_d",
@@ -635,7 +701,9 @@
       "WALKING LIBERTY HALF"
     ],
     "extra_specs": {
-      "key_tier": "SEMI_KEY"
+      "key_tier": "SEMI_KEY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -648,7 +716,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1920_s",
@@ -676,7 +746,10 @@
     "secondary_keywords": [
       "WALKING LIBERTY HALF"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -688,7 +761,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1921",
@@ -715,7 +790,9 @@
       "WALKING LIBERTY HALF"
     ],
     "extra_specs": {
-      "key_tier": "KEY_DATE"
+      "key_tier": "KEY_DATE",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -728,7 +805,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1921_d",
@@ -758,7 +837,9 @@
     ],
     "extra_specs": {
       "key_tier": "KEY_DATE",
-      "counterfeit_target": true
+      "counterfeit_target": true,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -771,7 +852,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1921_s",
@@ -800,7 +883,9 @@
       "WALKING LIBERTY HALF"
     ],
     "extra_specs": {
-      "key_tier": "KEY_DATE"
+      "key_tier": "KEY_DATE",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -813,7 +898,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1923_s",
@@ -841,7 +928,10 @@
     "secondary_keywords": [
       "WALKING LIBERTY HALF"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -853,7 +943,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1927_s",
@@ -881,7 +973,10 @@
     "secondary_keywords": [
       "WALKING LIBERTY HALF"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -893,7 +988,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1928_s",
@@ -921,7 +1018,10 @@
     "secondary_keywords": [
       "WALKING LIBERTY HALF"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -933,7 +1033,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1929_d",
@@ -962,7 +1064,9 @@
       "WALKING LIBERTY HALF"
     ],
     "extra_specs": {
-      "key_tier": "SEMI_KEY"
+      "key_tier": "SEMI_KEY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -975,7 +1079,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1929_s",
@@ -1003,7 +1109,10 @@
     "secondary_keywords": [
       "WALKING LIBERTY HALF"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -1015,7 +1124,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1933_s",
@@ -1044,7 +1155,9 @@
       "WALKING LIBERTY HALF"
     ],
     "extra_specs": {
-      "key_tier": "SEMI_KEY"
+      "key_tier": "SEMI_KEY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1057,7 +1170,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1934",
@@ -1083,7 +1198,10 @@
     "secondary_keywords": [
       "WALKING LIBERTY HALF"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -1095,7 +1213,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1934_d",
@@ -1123,7 +1243,10 @@
     "secondary_keywords": [
       "WALKING LIBERTY HALF"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -1135,7 +1258,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1934_s",
@@ -1163,7 +1288,10 @@
     "secondary_keywords": [
       "WALKING LIBERTY HALF"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -1175,7 +1303,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1935",
@@ -1201,7 +1331,10 @@
     "secondary_keywords": [
       "WALKING LIBERTY HALF"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -1213,7 +1346,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1935_d",
@@ -1241,7 +1376,10 @@
     "secondary_keywords": [
       "WALKING LIBERTY HALF"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -1253,7 +1391,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1935_s",
@@ -1281,7 +1421,10 @@
     "secondary_keywords": [
       "WALKING LIBERTY HALF"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -1293,7 +1436,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1936",
@@ -1320,7 +1465,9 @@
       "WALKING LIBERTY HALF"
     ],
     "extra_specs": {
-      "proof_mintage": 3901
+      "proof_mintage": 3901,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1333,7 +1480,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1936_d",
@@ -1361,7 +1510,10 @@
     "secondary_keywords": [
       "WALKING LIBERTY HALF"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -1373,7 +1525,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1936_s",
@@ -1401,7 +1555,10 @@
     "secondary_keywords": [
       "WALKING LIBERTY HALF"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -1413,7 +1570,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1937",
@@ -1440,7 +1599,9 @@
       "WALKING LIBERTY HALF"
     ],
     "extra_specs": {
-      "proof_mintage": 5728
+      "proof_mintage": 5728,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1453,7 +1614,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1937_d",
@@ -1481,7 +1644,10 @@
     "secondary_keywords": [
       "WALKING LIBERTY HALF"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -1493,7 +1659,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1937_s",
@@ -1521,7 +1689,10 @@
     "secondary_keywords": [
       "WALKING LIBERTY HALF"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -1533,7 +1704,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1938",
@@ -1560,7 +1733,9 @@
       "WALKING LIBERTY HALF"
     ],
     "extra_specs": {
-      "proof_mintage": 8152
+      "proof_mintage": 8152,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1573,7 +1748,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1938_d",
@@ -1603,7 +1780,9 @@
     ],
     "extra_specs": {
       "key_tier": "KEY_DATE",
-      "counterfeit_target": true
+      "counterfeit_target": true,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1616,7 +1795,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1939",
@@ -1643,7 +1824,9 @@
       "WALKING LIBERTY HALF"
     ],
     "extra_specs": {
-      "proof_mintage": 8808
+      "proof_mintage": 8808,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1656,7 +1839,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1939_d",
@@ -1684,7 +1869,10 @@
     "secondary_keywords": [
       "WALKING LIBERTY HALF"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -1696,7 +1884,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1939_s",
@@ -1724,7 +1914,10 @@
     "secondary_keywords": [
       "WALKING LIBERTY HALF"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -1736,7 +1929,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1940",
@@ -1763,7 +1958,9 @@
       "WALKING LIBERTY HALF"
     ],
     "extra_specs": {
-      "proof_mintage": 11279
+      "proof_mintage": 11279,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1776,7 +1973,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1940_s",
@@ -1804,7 +2003,10 @@
     "secondary_keywords": [
       "WALKING LIBERTY HALF"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -1816,7 +2018,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1941",
@@ -1843,7 +2047,9 @@
       "WALKING LIBERTY HALF"
     ],
     "extra_specs": {
-      "proof_mintage": 15412
+      "proof_mintage": 15412,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1856,7 +2062,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1941_d",
@@ -1884,7 +2092,10 @@
     "secondary_keywords": [
       "WALKING LIBERTY HALF"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -1896,7 +2107,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1941_s",
@@ -1924,7 +2137,10 @@
     "secondary_keywords": [
       "WALKING LIBERTY HALF"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -1936,7 +2152,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1942",
@@ -1963,7 +2181,9 @@
       "WALKING LIBERTY HALF"
     ],
     "extra_specs": {
-      "proof_mintage": 21120
+      "proof_mintage": 21120,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1976,7 +2196,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1942_d",
@@ -2004,7 +2226,10 @@
     "secondary_keywords": [
       "WALKING LIBERTY HALF"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -2016,7 +2241,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1942_s",
@@ -2044,7 +2271,10 @@
     "secondary_keywords": [
       "WALKING LIBERTY HALF"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -2056,7 +2286,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1943",
@@ -2082,7 +2314,10 @@
     "secondary_keywords": [
       "WALKING LIBERTY HALF"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -2094,7 +2329,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1943_d",
@@ -2122,7 +2359,10 @@
     "secondary_keywords": [
       "WALKING LIBERTY HALF"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -2134,7 +2374,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1943_s",
@@ -2162,7 +2404,10 @@
     "secondary_keywords": [
       "WALKING LIBERTY HALF"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -2174,7 +2419,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1944",
@@ -2200,7 +2447,10 @@
     "secondary_keywords": [
       "WALKING LIBERTY HALF"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -2212,7 +2462,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1944_d",
@@ -2240,7 +2492,10 @@
     "secondary_keywords": [
       "WALKING LIBERTY HALF"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -2252,7 +2507,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1944_s",
@@ -2280,7 +2537,10 @@
     "secondary_keywords": [
       "WALKING LIBERTY HALF"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -2292,7 +2552,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1945",
@@ -2318,7 +2580,10 @@
     "secondary_keywords": [
       "WALKING LIBERTY HALF"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -2330,7 +2595,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1945_d",
@@ -2358,7 +2625,10 @@
     "secondary_keywords": [
       "WALKING LIBERTY HALF"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -2370,7 +2640,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1945_s",
@@ -2398,7 +2670,10 @@
     "secondary_keywords": [
       "WALKING LIBERTY HALF"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -2410,7 +2685,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1946",
@@ -2436,7 +2713,10 @@
     "secondary_keywords": [
       "WALKING LIBERTY HALF"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -2448,7 +2728,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1946_d",
@@ -2476,7 +2758,10 @@
     "secondary_keywords": [
       "WALKING LIBERTY HALF"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -2488,7 +2773,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1946_s",
@@ -2516,7 +2803,10 @@
     "secondary_keywords": [
       "WALKING LIBERTY HALF"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -2528,7 +2818,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1947",
@@ -2554,7 +2846,10 @@
     "secondary_keywords": [
       "WALKING LIBERTY HALF"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -2566,7 +2861,9 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_walking_1947_d",
@@ -2594,7 +2891,10 @@
     "secondary_keywords": [
       "WALKING LIBERTY HALF"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -2606,6 +2906,8 @@
     "diameter_mm": "30.60",
     "thickness_mm": "1.80",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   }
 ]

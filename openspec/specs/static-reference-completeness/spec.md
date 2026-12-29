@@ -13,7 +13,7 @@ The system SHALL maintain a published completeness model for local reference dat
 - **THEN** the response includes per-domain record counts (US coins by series, varieties, banknotes, Goldbacks, bullion, cards), completeness tier for each domain, `last_synced_at`, and `source_name` without exposing third-party API secrets
 
 #### Scenario: CORE tier is insufficient when only demo seeds exist
-- **WHEN** a domain’s local corpus contains only demo/seed rows below the CORE coverage threshold for that domain
+- **WHEN** a domain’s local corpus contains only demo/seed rows that do not satisfy the domain's required coverage checklist
 - **THEN** coverage status marks that domain as incomplete and weekly/static sync continues to treat the domain as needing corpus expansion
 
 ### Requirement: Facts-only local corpus (no commercial price-guide recreation)
@@ -28,11 +28,11 @@ The system SHALL store and sync factual collectible metadata suitable for identi
 - **THEN** valuation continues to use existing live/BYOK/comps/spot paths rather than a locally stored commercial price guide
 
 ### Requirement: Licensed-safe and attributable public sources
-The system SHALL prefer public-domain, government, mint-published, and explicitly licensed or terms-compliant open datasets for bulk factual rows, record `source_name` / provenance on every static record, and SHALL NOT scrape copyrighted guidebook prose or proprietary price tables into the corpus.
+The system SHALL prefer public-domain, government, mint-published, and explicitly licensed or terms-compliant open datasets for bulk factual rows, record `source_name` and a citation to the originating publisher on every static record, and SHALL NOT scrape copyrighted guidebook prose or proprietary price tables into the corpus.
 
 #### Scenario: Each static row carries provenance
 - **WHEN** a static numismatic, banknote, or card reference row is upserted
-- **THEN** it stores a non-empty `source_name` (or equivalent provenance) identifying the curated fixture pack or permitted public feed
+- **THEN** it stores a non-empty `source_name` and a citation identifying the originating publisher or permitted public feed
 
 #### Scenario: Copyrighted guidebook text is not ingested
 - **WHEN** a sync or seed job is configured for the factual corpus
@@ -72,25 +72,11 @@ When a global learning cache entry for a set checklist or item→set membership 
 - **THEN** it remains cache-only or is discarded and is not written into static CORE packs
 
 ### Requirement: Collection packs appear in coverage status
-Operator reference coverage status SHALL include a `collection_packs` domain with pack count, slot count, completeness tier, and min-row gate so demo-only sample packs cannot mark the domain complete.
+Operator reference coverage status SHALL include a `collection_packs` domain with pack count, slot count, completeness tier, and checklist results so demo-only sample packs cannot mark the domain complete.
 
 #### Scenario: Coverage lists collection packs
 - **WHEN** an authenticated operator requests reference coverage status after CORE pack seed
-- **THEN** the response includes `collection_packs` with counts and `complete` based on configured thresholds
-
-### Requirement: Raised CORE coverage floors after guru load
-After guru corpus load, CORE domains for `us_coins`, `bullion`, and `cards` SHALL use min_row thresholds that exceed prior demo-era floors so incomplete installs remain marked incomplete.
-
-#### Scenario: Demo-only DB still incomplete
-- **WHEN** only legacy root demo fixtures are loaded
-- **THEN** coverage status reports incomplete for us_coins and/or collection_packs
-
-### Requirement: Coverage thresholds for expanded US Mint, fractional, and world bullion packs
-The system SHALL register all new US Mint (1793–present), fractional manufacturer, Silver Proof Set, OGP, and World LMU/Sovereign packs in `manifest.json` and enforce pack schema integrity and minimum row thresholds in completeness tests.
-
-#### Scenario: Validating expanded pack manifest and row counts
-- **WHEN** the static reference completeness check or `seed_static_reference` runs
-- **THEN** every pack listed in `manifest.json` loads without duplicate `ref_key` collisions and satisfies the updated US Mint, fractional, and world bullion coverage thresholds
+- **THEN** the response includes `collection_packs` with counts and `complete` based on the domain's required checklist
 
 ### Requirement: Version-controlled clean-room CSV/YAML corpus source of truth
 The repository SHALL maintain human-readable, facts-only CSV/YAML source files under `data/corpus/` with per-table `source_name` and `license` provenance, zero copyrighted prose, zero static USD price columns, and all previously corrupted Part 7, 8, 9, 14, 15, and Extended rows repaired.
@@ -117,56 +103,9 @@ The static corpus SHALL include a normalized bullion refiner registry covering L
 - **WHEN** OCR reads `"PAMP SUISSE 100g 999.9 FINE GOLD"`
 - **THEN** local lookup resolves `refiner_id = pamp_suisse`, `refiner_accreditation = LBMA_GD`, standard purity `0.9999`, and assay card dimensions
 
-### Requirement: Expanded U.S. date/mint mintage and survival catalog synced to Postgres
-The static corpus SHALL include at least 900 U.S. Mint date/mint rows in `coin_master_catalog.csv` with `original_mintage`, `survival_estimate_total`, `survival_estimate_ms`, and `key_date_tier` (covering classic through 2026 Semiquincentennial releases), and `seed_static_reference_catalog()` SHALL sync those values onto `StaticNumismaticSpec`.
+### Requirement: Compiled corpus syncs into serving stores
+Seeding SHALL load every published corpus dataset that the server serves from its database, SHALL remove corpus-owned records no longer published, SHALL invalidate match caches, and SHALL NOT store static prices.
 
-#### Scenario: Seeding populates mintage and survival counts on StaticNumismaticSpec
-- **WHEN** `seed_static_reference_catalog()` runs
-- **THEN** matching U.S. `StaticNumismaticSpec` records receive non-null `mintage` and `survival_estimate_total` values from `coin_master_catalog.csv`
-
-#### Scenario: Vault enrichment resolves survival counts even without static_ref_key
-- **WHEN** `enrich_item_from_new_corpus_fields()` runs on a `1921-D Morgan Dollar` without `static_ref_key`
-- **THEN** the item receives `mintage`, `survival_estimate_total`, and `key_date_tier` from the compiled `coin_master_catalog.json` index
-
-### Requirement: Expanded world and ancient coinage taxonomy
-`data/corpus/world_ancient_taxonomy.csv` SHALL contain at least 120 clean-room rows spanning at least 20 countries and ancient empires (including 1.5 oz Austrian Silver Philharmonic, Mexico 1957–1967 Peso, Greece Drachma, and pre/post-2016 Chinese Pandas), compiled cleanly into `corpus_world_and_ancient.json` and seeded into `StaticNumismaticSpec`.
-
-#### Scenario: World coinage lookup resolves Austria Philharmonic and Greece Drachma
-- **WHEN** `compile_static_corpus.py` compiles `world_ancient_taxonomy.csv`
-- **THEN** the compiled `world_ancient` chunk and `corpus_world_and_ancient.json` contain at least 120 rows including Austria 1.5 oz Philharmonic, Mexico Peso, and Greece Drachma entries
-
-### Requirement: Expanded bullion refiner registry and dynamic CSV matching
-`data/corpus/bullion_refiners.csv` SHALL contain at least 200 refiner and bar-size rows with `dimensions_mm`, `purity`, and `ocr_keywords` (including Geiger Edelmetalle squares, Valcambi CombiBars, Element Bars CP Grade 1 Titanium 1kg, Mount Everest Mint, and fractional gold assay cards), and `lookup_refiner_stamp()` SHALL match dynamically across all CSV rows.
-
-#### Scenario: Dynamic lookup resolves Titanium 1kg bar and Geiger 50g dimensions
-- **WHEN** `lookup_refiner_stamp("1000g Titanium Bar, Cp Grade 1")` or `lookup_refiner_stamp("Geiger Edelmetalle 50g Silver Bar")` is called
-- **THEN** it returns the matching `refiner_id`, `canonical_name`, `refiner_accreditation`, and non-empty `bar_dimensions_mm`
-
-### Requirement: Full Compiled Corpus Sync Into Postgres
-The static reference seeder SHALL upsert all rows from compiled `coin_master_catalog`, `world_ancient`, `banknotes`, `bullion_refiners`, `varieties_errors`, and `tcg_packs` datasets into Postgres and bump `ref:match:version` without introducing any static USD price fields.
-
-#### Scenario: Expanded corpus rows are persisted on seed
-- **WHEN** `seed_static_reference_catalog()` runs after corpus compilation
-- **THEN** Postgres contains all rows from world/ancient, banknotes, bullion refiners, varieties, U.S. coin master catalog, and compiled TCG/Sports packs
-- **AND** `ref:match:version` is incremented so cached snapshots refresh automatically
-
-### Requirement: Comprehensive U.S. Coinage Date and Survival Matrix
-`data/corpus/coin_master_catalog.csv` SHALL contain at least 2,600 clean-room U.S. coinage and modern bullion rows spanning 1793–2026 with `original_mintage`, `survival_estimate_total`, `survival_estimate_ms`, and `key_date_tier` fields and zero USD price columns.
-
-#### Scenario: Complete U.S. series coverage compiles cleanly
-- **WHEN** `scripts/compile_static_corpus.py` compiles `coin_master_catalog.csv`
-- **THEN** the output chunk contains at least 2,600 rows spanning classic silver/copper, pre-1933 gold, commemoratives, and modern bullion releases
-
-### Requirement: Comprehensive Bullion Refiner and Assay Dimension Registry
-`data/corpus/bullion_refiners.csv` (mirrored to `backend/apps/catalog/reference_data/bullion_refiners.csv`) SHALL contain at least 450 rows covering LBMA active/former refiners, sovereign mints, vintage pours, and alternative metals with dimensions and security-feature metadata.
-
-#### Scenario: Refiner lookup resolves dimensions and security metadata
-- **WHEN** `lookup_refiner_stamp()` runs against major LBMA, sovereign, vintage pour, or Element metal bars
-- **THEN** it returns canonical `refiner_id`, accreditation, standard purity, and `bar_dimensions_mm`
-
-### Requirement: Expanded World and Ancient Taxonomy Corpus
-`data/corpus/world_ancient_taxonomy.csv` SHALL contain at least 400 clean-room rows spanning 60+ world countries/regions and ancient Greek, Roman, Byzantine, and Medieval coinage aligned with open numismatic concepts.
-
-#### Scenario: World and ancient taxonomy compiles and syncs to Postgres
-- **WHEN** `compile_static_corpus.py` and `seed_static_reference_catalog()` execute
-- **THEN** at least 400 world and ancient taxonomy rows are compiled and indexed in `StaticNumismaticSpec`
+#### Scenario: Seed
+- **WHEN** seeding runs after a corpus build
+- **THEN** every published record of those datasets is present and match caches are invalidated

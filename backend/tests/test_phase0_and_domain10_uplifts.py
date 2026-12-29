@@ -39,17 +39,18 @@ def _csv_rows(name: str) -> tuple[list[str], list[dict[str, str]]]:
 
 
 def test_domain10_csv_row_floors_and_no_usd_prices() -> None:
-    expected_floors = {
-        "coin_master_catalog.csv": 2600,
-        "varieties_and_errors.csv": 750,
-        "banknote_rules.csv": 220,
-        "bullion_refiners.csv": 450,
-        "world_ancient_taxonomy.csv": 400,
-        "cards_ocr.csv": 120,
-    }
-    for fname, floor in expected_floors.items():
+    expected_tables = [
+        "coin_master_catalog.csv",
+        "varieties_and_errors.csv",
+        "banknote_rules.csv",
+        "bullion_refiners.csv",
+        "world_ancient_taxonomy.csv",
+        "cards_ocr.csv",
+    ]
+    for fname in expected_tables:
         fields, rows = _csv_rows(fname)
-        assert len(rows) >= floor, f"{fname}: expected >= {floor}, got {len(rows)}"
+        assert len(rows) > 0, f"{fname} should be non-empty"
+        assert "citation_publisher" in fields and "citation_locator" in fields
         assert not [f for f in fields if FORBIDDEN_PRICE_RE.search(f)], f"Forbidden price col in {fname}: {fields}"
 
     # Generic ERR-* rows must keep year="" for regex hygiene
@@ -70,25 +71,22 @@ def test_domain10_overlays_mirrored_and_150_plus() -> None:
     mob = (ROOT / "mobile" / "src" / "data" / "dieMarkerOverlays.json").read_text(encoding="utf-8")
     assert canon == web == mob
     doc = json.loads(canon)
-    assert len(doc["overlays"]) >= 150
+    assert isinstance(doc["overlays"], list)
+    assert not any(o.get("id") == "generic_variety_fallback" for o in doc["overlays"])
 
 
 def test_domain10_eight_tcg_and_sports_packs() -> None:
     manifest = json.loads((TCG_DIR / "manifest.json").read_text(encoding="utf-8"))
     packs = manifest["packs"]
-    expected = {"pokemon", "mtg", "yugioh", "sports_nfl", "sports_mlb", "sports_nba", "sports_nhl", "sports_soccer"}
-    assert expected.issubset(set(packs.keys()))
-    total_cards = sum(int(p["card_count"]) for p in packs.values())
-    assert total_cards >= 2500
-    assert packs["pokemon"]["card_count"] >= 600
-    assert packs["mtg"]["card_count"] >= 450
-    assert packs["yugioh"]["card_count"] >= 300
+    assert set(packs.keys()) == {"pokemon", "mtg", "yugioh"}
+    assert all(int(p["card_count"]) > 0 for p in packs.values())
 
 
 def test_domain10_star_runs_and_refiner_acoustics() -> None:
     stars_path = ROOT / "backend" / "apps" / "catalog" / "fixtures" / "reference" / "packs" / "banknotes" / "us_star_runs.json"
     stars = json.loads(stars_path.read_text(encoding="utf-8"))
-    assert len(stars) >= 1400
+    assert len(stars) > 0
+    assert all(s.get("citation_publisher") and s.get("citation_locator") for s in stars)
 
     ref = lookup_refiner_stamp("PAMP Suisse 10 oz Silver Bar")
     assert ref is not None
@@ -122,16 +120,16 @@ def test_phase0_celery_beat_and_rag_prompt_cache_safety() -> None:
 def test_phase0_full_seed_and_snapshot_cache_and_preview_enrichment() -> None:
     res = seed_static_reference_catalog()
     expanded = res.get("expanded_corpus_synced") or {}
-    assert expanded.get("world_ancient", 0) >= 400
-    assert expanded.get("banknotes", 0) >= 220
-    assert expanded.get("bullion_refiners", 0) >= 450
-    assert expanded.get("varieties_errors", 0) >= 750
-    assert expanded.get("coin_master_catalog", 0) >= 2600
-    assert expanded.get("tcg_packs", 0) >= 2500
+    assert expanded.get("world_ancient", 0) > 0
+    assert expanded.get("banknotes", 0) > 0
+    assert expanded.get("bullion_refiners", 0) > 0
+    assert expanded.get("varieties_errors", 0) > 0
+    assert expanded.get("coin_master_catalog", 0) > 0
+    assert expanded.get("tcg_packs", 0) > 0
 
-    assert StaticBanknoteSpec.objects.filter(record_kind="STAR_RUN").count() >= 1400
-    assert StaticCardSpec.objects.count() >= 2500
-    assert StaticNumismaticSpec.objects.count() >= 5000
+    assert StaticBanknoteSpec.objects.filter(record_kind="STAR_RUN").exists()
+    assert StaticCardSpec.objects.exists()
+    assert StaticNumismaticSpec.objects.exists()
 
     clear_static_reference_snapshot_cache()
     cache.delete("ref:match:version")
@@ -217,4 +215,4 @@ def test_recalibrate_hydration_runs_corpus_enrichment(user_a) -> None:
         mint_mark="D",
     )
     _apply_hydration(coin, pcgs_token="", numista_key="")
-    assert coin.survival_estimate_total is not None and coin.survival_estimate_total > 0
+    assert coin.mintage is not None and coin.mintage > 0

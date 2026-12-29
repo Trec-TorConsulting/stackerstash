@@ -35,10 +35,14 @@
       "ROOSEVELT DIME"
     ],
     "extra_specs": {
-      "notes": "Host date for 1982 No P error."
+      "notes": "Host date for 1982 No P error.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1996_w",
@@ -77,10 +81,14 @@
     ],
     "extra_specs": {
       "key_tier": "KEY_DATE",
-      "notes": "Mint Set only 50th anniversary West Point issue."
+      "notes": "Mint Set only 50th anniversary West Point issue.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1968_s_proof",
@@ -118,10 +126,14 @@
       "ROOSEVELT DIME"
     ],
     "extra_specs": {
-      "notes": "Host date for 1968 No S Proof error."
+      "notes": "Host date for 1968 No S Proof error.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1970_s_proof",
@@ -159,10 +171,14 @@
       "ROOSEVELT DIME"
     ],
     "extra_specs": {
-      "notes": "Host date for 1970 No S Proof error."
+      "notes": "Host date for 1970 No S Proof error.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1975_s_proof",
@@ -200,10 +216,14 @@
       "ROOSEVELT DIME"
     ],
     "extra_specs": {
-      "notes": "Host date for ultra-rare 1975 No S Proof error."
+      "notes": "Host date for ultra-rare 1975 No S Proof error.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1983_s_proof",
@@ -241,10 +261,14 @@
       "ROOSEVELT DIME"
     ],
     "extra_specs": {
-      "notes": "Host date for 1983 No S Proof error."
+      "notes": "Host date for 1983 No S Proof error.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_atb_2019_w",
@@ -283,10 +307,14 @@
     ],
     "extra_specs": {
       "key_tier": "SEMI_KEY",
-      "notes": "Low-mintage (2M per design) West Point circulation release."
+      "notes": "Low-mintage (2M per design) West Point circulation release.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_atb_2020_w",
@@ -325,10 +353,14 @@
     ],
     "extra_specs": {
       "key_tier": "SEMI_KEY",
-      "notes": "Low-mintage (2M per design) West Point circulation release with V75 privy mark."
+      "notes": "Low-mintage (2M per design) West Point circulation release with V75 privy mark.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_kennedy_1972_d",
@@ -366,10 +398,14 @@
       "KENNEDY HALF DOLLAR"
     ],
     "extra_specs": {
-      "notes": "Host date for 1972-D No FG variety."
+      "notes": "Host date for 1972-D No FG variety.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_kennedy_1974_d",
@@ -407,10 +443,14 @@
       "KENNEDY HALF DOLLAR"
     ],
     "extra_specs": {
-      "notes": "Host date for 1974-D Doubled Die Obverse."
+      "notes": "Host date for 1974-D Doubled Die Obverse.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_kennedy_1982_p",
@@ -448,10 +488,14 @@
       "KENNEDY HALF DOLLAR"
     ],
     "extra_specs": {
-      "notes": "Host date for 1982-P No FG variety."
+      "notes": "Host date for 1982-P No FG variety.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_kennedy_1987_p",
@@ -490,10 +534,14 @@
     ],
     "extra_specs": {
       "key_tier": "SEMI_KEY",
-      "notes": "Mint Set only release; not issued for circulation."
+      "notes": "Mint Set only release; not issued for circulation.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_kennedy_1987_d",
@@ -532,10 +580,14 @@
     ],
     "extra_specs": {
       "key_tier": "SEMI_KEY",
-      "notes": "Mint Set only release; not issued for circulation."
+      "notes": "Mint Set only release; not issued for circulation.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_kennedy_1998_s_matte",
@@ -574,10 +626,14 @@
     ],
     "extra_specs": {
       "key_tier": "KEY_DATE",
-      "notes": "Issued in 2-coin Kennedy Collector's Set; sandblasted matte finish."
+      "notes": "Issued in 2-coin Kennedy Collector's Set; sandblasted matte finish.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_spot_lincoln_1944_steel",
@@ -620,10 +676,14 @@
       ],
       "error_type": "wrong_planchet",
       "pmd_check": "Plated copper cents weigh ~3.11 g and are non-magnetic.",
-      "key_tier": "KEY_DATE"
+      "key_tier": "KEY_DATE",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_spot_lincoln_1944_d_steel",
@@ -669,10 +729,14 @@
       ],
       "error_type": "wrong_planchet",
       "pmd_check": "Aftermarket plated 1944-D cents fail the magnet and weight test.",
-      "key_tier": "KEY_DATE"
+      "key_tier": "KEY_DATE",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_spot_lincoln_1944_s_steel",
@@ -718,10 +782,14 @@
       ],
       "error_type": "wrong_planchet",
       "pmd_check": "Plated normal bronze cents weigh ~3.11 g and are non-magnetic.",
-      "key_tier": "KEY_DATE"
+      "key_tier": "KEY_DATE",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_spot_lincoln_1969_s_ddo",
@@ -769,10 +837,14 @@
       ],
       "error_type": "doubled_die_obverse",
       "pmd_check": "Machine doubling appears flat and shelf-like, often affecting the S mint mark too.",
-      "key_tier": "KEY_DATE"
+      "key_tier": "KEY_DATE",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_spot_lincoln_1982_d_small_date_copper",
@@ -818,10 +890,14 @@
       ],
       "error_type": "wrong_planchet",
       "pmd_check": "Normal 1982-D Large Date copper weighs 3.11 g; normal 1982-D Small Date zinc weighs 2.50 g.",
-      "key_tier": "KEY_DATE"
+      "key_tier": "KEY_DATE",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_spot_lincoln_1983_ddr",
@@ -866,10 +942,14 @@
       ],
       "error_type": "doubled_die_reverse",
       "pmd_check": "Obverse doubling on 1983 cents is typically minor machine doubling.",
-      "key_tier": "SEMI_KEY"
+      "key_tier": "SEMI_KEY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_spot_lincoln_1984_doubled_ear",
@@ -914,10 +994,14 @@
       ],
       "error_type": "doubled_die_obverse",
       "pmd_check": "Plating bubbles near the ear can mimic doubling but look blistered or uneven.",
-      "key_tier": "SEMI_KEY"
+      "key_tier": "SEMI_KEY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_spot_lincoln_1992_close_am",
@@ -962,10 +1046,14 @@
       ],
       "error_type": "reverse_die_variety",
       "pmd_check": "Die wear can narrow the gap slightly; confirm FG spacing from the memorial base.",
-      "key_tier": "KEY_DATE"
+      "key_tier": "KEY_DATE",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_spot_lincoln_1992_d_close_am",
@@ -1013,10 +1101,14 @@
       ],
       "error_type": "reverse_die_variety",
       "pmd_check": "Verify both touching AM spacing and wider FG-to-memorial gap.",
-      "key_tier": "KEY_DATE"
+      "key_tier": "KEY_DATE",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_spot_lincoln_1995_ddo",
@@ -1061,10 +1153,14 @@
       ],
       "error_type": "doubled_die_obverse",
       "pmd_check": "Machine doubling creates flat, recessed shelves rather than rounded doubled letters.",
-      "key_tier": "SEMI_KEY"
+      "key_tier": "SEMI_KEY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_spot_lincoln_1998_wide_am",
@@ -1109,10 +1205,14 @@
       ],
       "error_type": "reverse_die_variety",
       "pmd_check": "Check Philadelphia business strike only (no mint mark).",
-      "key_tier": "SEMI_KEY"
+      "key_tier": "SEMI_KEY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_spot_lincoln_1999_wide_am",
@@ -1157,10 +1257,14 @@
       ],
       "error_type": "reverse_die_variety",
       "pmd_check": "Verify no S mint mark (1999-S proofs normally use Wide AM).",
-      "key_tier": "KEY_DATE"
+      "key_tier": "KEY_DATE",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_spot_lincoln_2000_wide_am",
@@ -1205,10 +1309,14 @@
       ],
       "error_type": "reverse_die_variety",
       "pmd_check": "Check Philadelphia business strike only; 2000-S proofs normally use Wide AM.",
-      "key_tier": "SEMI_KEY"
+      "key_tier": "SEMI_KEY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_spot_jefferson_1939_doubled_monticello",
@@ -1253,10 +1361,14 @@
       ],
       "error_type": "doubled_die_reverse",
       "pmd_check": "Distinct from flat mechanical doubling; rounded raised secondary letters.",
-      "key_tier": "SEMI_KEY"
+      "key_tier": "SEMI_KEY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_spot_jefferson_1942_d_horiz_d",
@@ -1304,10 +1416,14 @@
       ],
       "error_type": "repunched_mint_mark",
       "pmd_check": "Non-silver copper-nickel issue only (mint mark right of Monticello, not above dome).",
-      "key_tier": "KEY_DATE"
+      "key_tier": "KEY_DATE",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_spot_jefferson_1943_p_3_over_2",
@@ -1354,10 +1470,14 @@
       ],
       "error_type": "overdate",
       "pmd_check": "Die scratches around the 3 are straight/incuse rather than a curved raised loop.",
-      "key_tier": "SEMI_KEY"
+      "key_tier": "SEMI_KEY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_spot_jefferson_1949_d_over_s",
@@ -1404,10 +1524,14 @@
       ],
       "error_type": "over_mint_mark",
       "pmd_check": "Heavy wear or contact marks can flatten mint marks.",
-      "key_tier": "SEMI_KEY"
+      "key_tier": "SEMI_KEY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_spot_jefferson_1954_s_over_d",
@@ -1454,10 +1578,14 @@
       ],
       "error_type": "over_mint_mark",
       "pmd_check": "Requires 10x magnification; confirm raised metal over-punch.",
-      "key_tier": "SEMI_KEY"
+      "key_tier": "SEMI_KEY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_spot_jefferson_1971_no_s_proof",
@@ -1503,10 +1631,14 @@
       ],
       "error_type": "missing_mint_mark",
       "pmd_check": "Regular 1971 Philadelphia circulation nickels normally have no mint mark and are common.",
-      "key_tier": "KEY_DATE"
+      "key_tier": "KEY_DATE",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_spot_jefferson_2005_d_speared_bison",
@@ -1551,10 +1683,14 @@
         "Must be a raised line of metal (die gouge), not a depressed post-mint scratch."
       ],
       "error_type": "die_gouge",
-      "pmd_check": "Scratches cut into the surface post-mint are incuse rather than raised."
+      "pmd_check": "Scratches cut into the surface post-mint are incuse rather than raised.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_spot_roosevelt_1982_no_p",
@@ -1599,10 +1735,14 @@
       ],
       "error_type": "missing_mint_mark",
       "pmd_check": "Tooling/polishing to remove P leaves flattened or scratched metal above the date.",
-      "key_tier": "KEY_DATE"
+      "key_tier": "KEY_DATE",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_spot_roosevelt_1968_no_s_proof",
@@ -1647,10 +1787,14 @@
       ],
       "error_type": "missing_mint_mark",
       "pmd_check": "Business-strike 1968 Philadelphia dimes naturally lack a mint mark and are common.",
-      "key_tier": "KEY_DATE"
+      "key_tier": "KEY_DATE",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_spot_roosevelt_1970_no_s_proof",
@@ -1695,10 +1839,14 @@
       ],
       "error_type": "missing_mint_mark",
       "pmd_check": "Regular 1970 Philadelphia business strikes normally lack a mint mark.",
-      "key_tier": "KEY_DATE"
+      "key_tier": "KEY_DATE",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_spot_roosevelt_1975_no_s_proof",
@@ -1743,10 +1891,14 @@
       ],
       "error_type": "missing_mint_mark",
       "pmd_check": "Circulation 1975 Philadelphia dimes normally have no mint mark.",
-      "key_tier": "KEY_DATE"
+      "key_tier": "KEY_DATE",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_spot_roosevelt_1983_no_s_proof",
@@ -1791,10 +1943,14 @@
       ],
       "error_type": "missing_mint_mark",
       "pmd_check": "1983-P circulation dimes correctly carry a P mint mark.",
-      "key_tier": "SEMI_KEY"
+      "key_tier": "SEMI_KEY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_spot_sq_1999_p_delaware_spitting_horse",
@@ -1837,10 +1993,14 @@
         "Raised die crack/gouge extending downward from the mouth of Caesar Rodney's horse toward the lettering."
       ],
       "error_type": "die_crack",
-      "pmd_check": "Confirm the line is raised metal from a cracked die, not a scratched groove."
+      "pmd_check": "Confirm the line is raised metal from a cracked die, not a scratched groove.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_spot_sq_2004_d_wi_extra_leaf_high",
@@ -1888,10 +2048,14 @@
       ],
       "error_type": "die_gouge",
       "pmd_check": "Post-mint scratches are recessed; true Extra Leaf is raised and rounded.",
-      "key_tier": "SEMI_KEY"
+      "key_tier": "SEMI_KEY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_spot_sq_2004_d_wi_extra_leaf_low",
@@ -1939,10 +2103,14 @@
       ],
       "error_type": "die_gouge",
       "pmd_check": "Check under 10x loupe to verify raised curved leaf rather than contact mark.",
-      "key_tier": "SEMI_KEY"
+      "key_tier": "SEMI_KEY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_spot_sq_2005_p_kansas_in_god_we_rust",
@@ -1986,10 +2154,14 @@
         "Found on Philadelphia (P) strikes; surface where T belongs is smooth and undisturbed."
       ],
       "error_type": "struck_through_grease",
-      "pmd_check": "Acid or filed alterations leave pitted/scratched metal where the T was removed."
+      "pmd_check": "Acid or filed alterations leave pitted/scratched metal where the T was removed.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_spot_sq_2005_p_mn_extra_tree",
@@ -2032,10 +2204,14 @@
         "Extra tree silhouette appears inside or just right of the treeline beside the state outline on reverse."
       ],
       "error_type": "doubled_die_reverse",
-      "pmd_check": "Compare tree spacing against normal 2005-P Minnesota reverse."
+      "pmd_check": "Compare tree spacing against normal 2005-P Minnesota reverse.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_spot_sq_2005_d_mn_extra_tree",
@@ -2079,10 +2255,14 @@
         "Extra tree element appears inside the treeline beside the state outline on reverse."
       ],
       "error_type": "doubled_die_reverse",
-      "pmd_check": "Verify raised doubled tree impression vs die chip/bag mark."
+      "pmd_check": "Verify raised doubled tree impression vs die chip/bag mark.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_spot_kennedy_1964_accented_hair",
@@ -2127,10 +2307,14 @@
       ],
       "error_type": "design_variety",
       "pmd_check": "Applies to 1964 Proof strikes only, not business strikes.",
-      "key_tier": "SEMI_KEY"
+      "key_tier": "SEMI_KEY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_spot_kennedy_1966_no_fg",
@@ -2172,10 +2356,14 @@
       ],
       "error_type": "abraded_die",
       "pmd_check": "Verify zero trace of FG under 10x angled light; heavily worn/weakly struck coins often retain faint remnants.",
-      "key_tier": "SEMI_KEY"
+      "key_tier": "SEMI_KEY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_spot_kennedy_1972_d_no_fg",
@@ -2220,10 +2408,14 @@
       ],
       "error_type": "abraded_die",
       "pmd_check": "Tilt under 10x loupe; any partial ghost of F or G disqualifies strict No FG attribution.",
-      "key_tier": "SEMI_KEY"
+      "key_tier": "SEMI_KEY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_spot_kennedy_1974_d_ddo",
@@ -2270,10 +2462,14 @@
       ],
       "error_type": "doubled_die_obverse",
       "pmd_check": "Check rounded hub doubling vs flat mechanical doubling.",
-      "key_tier": "SEMI_KEY"
+      "key_tier": "SEMI_KEY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_spot_kennedy_1982_p_no_fg",
@@ -2319,10 +2515,14 @@
       ],
       "error_type": "abraded_die",
       "pmd_check": "Strict grading requires zero trace of FG under 5x-10x angled lighting.",
-      "key_tier": "SEMI_KEY"
+      "key_tier": "SEMI_KEY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_vam_1a_morgan_dollar_1878_p_7_8_tail_feathers_strong",
@@ -2371,10 +2571,14 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Normal 7 tail feathers reverse",
-      "rarity_tier": "Top 100 VAM"
+      "rarity_tier": "Top 100 VAM",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_vam_4_morgan_dollar_1878_p_8_tail_feathers_doubled_libe",
@@ -2423,10 +2627,14 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Normal 8 tail feathers without profile doubling",
-      "rarity_tier": "Top 100 VAM"
+      "rarity_tier": "Top 100 VAM",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_vam_14_1_morgan_dollar_1878_p_7_tail_feathers_doubled_star",
@@ -2475,10 +2683,14 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Machine doubling on stars",
-      "rarity_tier": "Top 100 VAM"
+      "rarity_tier": "Top 100 VAM",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_vam_3_morgan_dollar_1878_cc_spitting_eagle",
@@ -2528,10 +2740,14 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Bag mark or scratch across field",
-      "rarity_tier": "Top 100 VAM"
+      "rarity_tier": "Top 100 VAM",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_vam_11_morgan_dollar_1878_cc_lines_in_wing",
@@ -2581,10 +2797,14 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Normal die polish outside wing",
-      "rarity_tier": "Top 100 VAM"
+      "rarity_tier": "Top 100 VAM",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_vam_27_morgan_dollar_1878_cc_doubled_78",
@@ -2634,10 +2854,14 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Flat shelf-like mechanical doubling",
-      "rarity_tier": "Top 100 VAM"
+      "rarity_tier": "Top 100 VAM",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_vam_2_morgan_dollar_1879_s_reverse_of_1878",
@@ -2687,10 +2911,14 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Rounded 1879 eagle breast with slanted arrow feather",
-      "rarity_tier": "Top 100 VAM"
+      "rarity_tier": "Top 100 VAM",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_vam_3_morgan_dollar_1880_o_80_79_overdate_micro_o",
@@ -2740,10 +2968,14 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Normal large O mintmark",
-      "rarity_tier": "Top 100 VAM"
+      "rarity_tier": "Top 100 VAM",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_vam_4_morgan_dollar_1880_o_80_79_overdate_oval_o",
@@ -2793,10 +3025,14 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Flat shelf doubling on date",
-      "rarity_tier": "Top 100 VAM"
+      "rarity_tier": "Top 100 VAM",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_vam_11_morgan_dollar_1880_s_80_79_overdate",
@@ -2846,10 +3082,14 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Die chip inside 0",
-      "rarity_tier": "Top 100 VAM"
+      "rarity_tier": "Top 100 VAM",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_vam_1b_morgan_dollar_1882_o_o_s_recessed",
@@ -2899,10 +3139,14 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Die chip or rust inside O",
-      "rarity_tier": "Top 100 VAM"
+      "rarity_tier": "Top 100 VAM",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_vam_3_morgan_dollar_1882_o_o_s_flush",
@@ -2952,10 +3196,14 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Bag mark distorting mintmark",
-      "rarity_tier": "Top 100 VAM"
+      "rarity_tier": "Top 100 VAM",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_vam_4_morgan_dollar_1882_o_o_s_broken",
@@ -3005,10 +3253,14 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Weak strike on normal O",
-      "rarity_tier": "Top 100 VAM"
+      "rarity_tier": "Top 100 VAM",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_vam_1c_morgan_dollar_1883_o_o_o_repunched_mintmark",
@@ -3058,10 +3310,14 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Die erosion doubling",
-      "rarity_tier": "Top 100 VAM"
+      "rarity_tier": "Top 100 VAM",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_vam_2a_morgan_dollar_1884_o_o_o_repunched_mintmark",
@@ -3111,10 +3367,14 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Flat shelf strike doubling",
-      "rarity_tier": "Top 100 VAM"
+      "rarity_tier": "Top 100 VAM",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_vam_1a_morgan_dollar_1886_p_line_in_6_3_2_clashed_dies",
@@ -3163,10 +3423,14 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Scratch across date",
-      "rarity_tier": "Top 100 VAM"
+      "rarity_tier": "Top 100 VAM",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_vam_1b_morgan_dollar_1887_p_donkey_tail",
@@ -3215,10 +3479,14 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Bag mark near tail",
-      "rarity_tier": "Top 100 VAM"
+      "rarity_tier": "Top 100 VAM",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_vam_2_morgan_dollar_1887_p_alligator_eye",
@@ -3267,10 +3535,14 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Wear flattening eyelid",
-      "rarity_tier": "Top 100 VAM"
+      "rarity_tier": "Top 100 VAM",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_vam_12_morgan_dollar_1887_p_87_86_overdate",
@@ -3319,10 +3591,14 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Die chip under 7",
-      "rarity_tier": "Top 100 VAM"
+      "rarity_tier": "Top 100 VAM",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_vam_1b_morgan_dollar_1888_o_scarface",
@@ -3372,10 +3648,14 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Deep post-mint scratch (incuse vs raised)",
-      "rarity_tier": "Top 100 VAM"
+      "rarity_tier": "Top 100 VAM",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_vam_4_morgan_dollar_1888_o_hot_lips_doubled_die_obverse",
@@ -3425,10 +3705,14 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Strike doubling on profile",
-      "rarity_tier": "Top 100 VAM"
+      "rarity_tier": "Top 100 VAM",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_vam_15_morgan_dollar_1888_o_oval_o_doubled_reverse",
@@ -3478,10 +3762,14 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Normal round O mintmark",
-      "rarity_tier": "Top 100 VAM"
+      "rarity_tier": "Top 100 VAM",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_vam_5a_morgan_dollar_1891_p_doubled_ear_mustache",
@@ -3530,10 +3818,14 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Bag mark on cheek/lip",
-      "rarity_tier": "Top 100 VAM"
+      "rarity_tier": "Top 100 VAM",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_vam_3_morgan_dollar_1891_cc_spitting_eagle",
@@ -3583,10 +3875,14 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Incuse scratch in field",
-      "rarity_tier": "Top 100 VAM"
+      "rarity_tier": "Top 100 VAM",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_vam_4_morgan_dollar_1896_o_micro_o_contemporary_counter",
@@ -3636,10 +3932,14 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Normal large O mintmark",
-      "rarity_tier": "Top 100 VAM"
+      "rarity_tier": "Top 100 VAM",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_vam_6a_morgan_dollar_1897_p_pitted_reverse",
@@ -3688,10 +3988,14 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Environmental corrosion (pitted incuse)",
-      "rarity_tier": "Top 100 VAM"
+      "rarity_tier": "Top 100 VAM",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_vam_1f_morgan_dollar_1900_o_o_cc_overmintmark",
@@ -3741,10 +4045,14 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Die chip inside O",
-      "rarity_tier": "Top 100 VAM"
+      "rarity_tier": "Top 100 VAM",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_vam_3_morgan_dollar_1901_p_shifted_eagle_doubled_die_re",
@@ -3793,10 +4101,14 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Flat mechanical doubling",
-      "rarity_tier": "Top 100 VAM"
+      "rarity_tier": "Top 100 VAM",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_vam_4_morgan_dollar_1902_o_micro_o",
@@ -3846,10 +4158,14 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Normal full-size O mintmark",
-      "rarity_tier": "Top 100 VAM"
+      "rarity_tier": "Top 100 VAM",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_vam_1b_morgan_dollar_1921_d_capped_r_die_breaks",
@@ -3899,10 +4215,14 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Post-mint rim ding",
-      "rarity_tier": "Top 100 VAM"
+      "rarity_tier": "Top 100 VAM",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_vam_1h_peace_dollar_1921_p_satin_finish_ray_break",
@@ -3951,10 +4271,14 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Cleaned/whizzed surface",
-      "rarity_tier": "Top 50 Peace VAM"
+      "rarity_tier": "Top 50 Peace VAM",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_vam_2a_peace_dollar_1922_p_ear_ring_die_break",
@@ -4003,10 +4327,14 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Bag mark on ear",
-      "rarity_tier": "Top 50 Peace VAM"
+      "rarity_tier": "Top 50 Peace VAM",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_vam_5a_peace_dollar_1922_p_wing_break",
@@ -4055,10 +4383,14 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Scratch across wing",
-      "rarity_tier": "Top 50 Peace VAM"
+      "rarity_tier": "Top 50 Peace VAM",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_vam_1d_peace_dollar_1923_p_whisker_jaw",
@@ -4107,10 +4439,14 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Hairline cleaning scratches",
-      "rarity_tier": "Top 50 Peace VAM"
+      "rarity_tier": "Top 50 Peace VAM",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_vam_1f_peace_dollar_1923_p_broken_wing",
@@ -4159,10 +4495,14 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Circulation nick",
-      "rarity_tier": "Top 50 Peace VAM"
+      "rarity_tier": "Top 50 Peace VAM",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_vam_1a_peace_dollar_1924_p_wing_break",
@@ -4211,10 +4551,14 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Bag mark",
-      "rarity_tier": "Top 50 Peace VAM"
+      "rarity_tier": "Top 50 Peace VAM",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_vam_5_peace_dollar_1925_p_missing_ray",
@@ -4263,10 +4607,14 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Weak strike from grease",
-      "rarity_tier": "Top 50 Peace VAM"
+      "rarity_tier": "Top 50 Peace VAM",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_vam_3_peace_dollar_1928_s_doubled_tiara",
@@ -4316,10 +4664,14 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Strike doubling",
-      "rarity_tier": "Top 50 Peace VAM"
+      "rarity_tier": "Top 50 Peace VAM",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_vam_3_peace_dollar_1934_d_doubled_die_obverse",
@@ -4369,10 +4721,14 @@
       ],
       "error_type": "vam_variety",
       "pmd_check": "Flat mechanical doubling",
-      "rarity_tier": "Top 50 Peace VAM"
+      "rarity_tier": "Top 50 Peace VAM",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_101_lincoln_cent_1909_p_1909_vdb_doubled_die_obverse",
@@ -4421,10 +4777,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Machine doubling on date",
-      "rarity_tier": "Cherrypicker Key"
+      "rarity_tier": "Cherrypicker Key",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_1102_lincoln_cent_1909_s_s_horizontal_s_overmintmark",
@@ -4474,10 +4834,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Die chip or wear on S",
-      "rarity_tier": "Cherrypicker Key"
+      "rarity_tier": "Cherrypicker Key",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_101_lincoln_cent_1917_p_doubled_die_obverse",
@@ -4526,10 +4890,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Circulation wear flattening letters",
-      "rarity_tier": "Cherrypicker Key"
+      "rarity_tier": "Cherrypicker Key",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_101_lincoln_cent_1936_p_doubled_die_obverse",
@@ -4578,10 +4946,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Flat shelf doubling",
-      "rarity_tier": "Cherrypicker Key"
+      "rarity_tier": "Cherrypicker Key",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_101_lincoln_cent_1941_p_doubled_die_obverse",
@@ -4630,10 +5002,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Minor die deterioration",
-      "rarity_tier": "Cherrypicker Key"
+      "rarity_tier": "Cherrypicker Key",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_101_lincoln_cent_1955_p_doubled_die_obverse_major",
@@ -4682,10 +5058,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "1955 Poor Man's doubled die (die wear on last 5)",
-      "rarity_tier": "Cherrypicker Iconic"
+      "rarity_tier": "Cherrypicker Iconic",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_101_lincoln_cent_1969_s_doubled_die_obverse_major",
@@ -4735,10 +5115,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Common machine doubling (also doubles mintmark)",
-      "rarity_tier": "Cherrypicker Iconic"
+      "rarity_tier": "Cherrypicker Iconic",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_101_lincoln_cent_1970_s_small_date_high_7",
@@ -4788,10 +5172,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Large Date (7 sits lower than 0; sharp LIBERTY)",
-      "rarity_tier": "Cherrypicker Key"
+      "rarity_tier": "Cherrypicker Key",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_101_lincoln_cent_1971_p_doubled_die_obverse",
@@ -4840,10 +5228,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Die deterioration doubling",
-      "rarity_tier": "Cherrypicker Key"
+      "rarity_tier": "Cherrypicker Key",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_101_lincoln_cent_1972_p_doubled_die_obverse_die_1",
@@ -4892,10 +5284,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Minor dies 2-9 or machine doubling",
-      "rarity_tier": "Cherrypicker Iconic"
+      "rarity_tier": "Cherrypicker Iconic",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_101_lincoln_cent_1983_p_doubled_die_reverse",
@@ -4944,10 +5340,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Plating split doubling on zinc cents",
-      "rarity_tier": "Cherrypicker Iconic"
+      "rarity_tier": "Cherrypicker Iconic",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_101_lincoln_cent_1984_p_doubled_ear_ddo",
@@ -4996,10 +5396,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Zinc plating bubble near ear",
-      "rarity_tier": "Cherrypicker Iconic"
+      "rarity_tier": "Cherrypicker Iconic",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_901_lincoln_cent_1992_p_close_am_reverse",
@@ -5048,10 +5452,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Normal Wide AM (clear gap between A and M)",
-      "rarity_tier": "Cherrypicker Key"
+      "rarity_tier": "Cherrypicker Key",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_901_lincoln_cent_1992_d_close_am_reverse",
@@ -5101,10 +5509,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Normal Wide AM",
-      "rarity_tier": "Cherrypicker Key"
+      "rarity_tier": "Cherrypicker Key",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_101_lincoln_cent_1995_p_doubled_die_obverse",
@@ -5153,10 +5565,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Flat mechanical doubling",
-      "rarity_tier": "Cherrypicker Iconic"
+      "rarity_tier": "Cherrypicker Iconic",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_901_lincoln_cent_1998_p_wide_am_reverse",
@@ -5205,10 +5621,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Normal Close AM (A and M touching)",
-      "rarity_tier": "Cherrypicker Key"
+      "rarity_tier": "Cherrypicker Key",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_901_lincoln_cent_1999_p_wide_am_reverse",
@@ -5257,10 +5677,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Normal Close AM",
-      "rarity_tier": "Cherrypicker Key"
+      "rarity_tier": "Cherrypicker Key",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_901_lincoln_cent_2000_p_wide_am_reverse",
@@ -5309,10 +5733,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Normal Close AM",
-      "rarity_tier": "Cherrypicker Key"
+      "rarity_tier": "Cherrypicker Key",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_401_buffalo_nickel_1916_p_doubled_die_obverse",
@@ -5361,10 +5789,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Heavy wear obscuring date",
-      "rarity_tier": "Cherrypicker Iconic"
+      "rarity_tier": "Cherrypicker Iconic",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_101_buffalo_nickel_1918_d_1918_7_d_overdate",
@@ -5414,10 +5846,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Corrosion or wear on date",
-      "rarity_tier": "Cherrypicker Iconic"
+      "rarity_tier": "Cherrypicker Iconic",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_101_buffalo_nickel_1935_p_doubled_die_reverse",
@@ -5466,10 +5902,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Wear on reverse lettering",
-      "rarity_tier": "Cherrypicker Key"
+      "rarity_tier": "Cherrypicker Key",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_901_buffalo_nickel_1937_d_3_legged_buffalo",
@@ -5519,10 +5959,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Altered coin with leg filed off (check die markers)",
-      "rarity_tier": "Cherrypicker Iconic"
+      "rarity_tier": "Cherrypicker Iconic",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_801_jefferson_nickel_1939_p_doubled_monticello_ddr",
@@ -5571,10 +6015,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Flat strike doubling",
-      "rarity_tier": "Cherrypicker Iconic"
+      "rarity_tier": "Cherrypicker Iconic",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_501_jefferson_nickel_1942_d_d_over_horizontal_d",
@@ -5624,10 +6072,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Die chip near mintmark",
-      "rarity_tier": "Cherrypicker Iconic"
+      "rarity_tier": "Cherrypicker Iconic",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_101_jefferson_nickel_1943_p_1943_2_overdate",
@@ -5676,10 +6128,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Die chip in 3",
-      "rarity_tier": "Cherrypicker Key"
+      "rarity_tier": "Cherrypicker Key",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_101_jefferson_nickel_1943_p_doubled_eye_ddo",
@@ -5728,10 +6184,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Bag mark on eye",
-      "rarity_tier": "Cherrypicker Key"
+      "rarity_tier": "Cherrypicker Key",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_501_jefferson_nickel_1949_d_d_s_overmintmark",
@@ -5781,10 +6241,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Die deterioration",
-      "rarity_tier": "Cherrypicker Key"
+      "rarity_tier": "Cherrypicker Key",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_501_jefferson_nickel_1954_s_s_d_overmintmark",
@@ -5834,10 +6298,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Die chip in S",
-      "rarity_tier": "Cherrypicker Key"
+      "rarity_tier": "Cherrypicker Key",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_501_jefferson_nickel_1955_d_d_s_overmintmark",
@@ -5887,10 +6355,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Die chip in D",
-      "rarity_tier": "Cherrypicker Key"
+      "rarity_tier": "Cherrypicker Key",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_901_jefferson_nickel_2005_d_speared_bison",
@@ -5940,10 +6412,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Incuse scratch across bison",
-      "rarity_tier": "Cherrypicker Modern"
+      "rarity_tier": "Cherrypicker Modern",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_101_mercury_dime_1942_p_1942_41_overdate",
@@ -5992,10 +6468,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Circulation scratch on 2",
-      "rarity_tier": "Cherrypicker Iconic"
+      "rarity_tier": "Cherrypicker Iconic",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_101_mercury_dime_1942_d_1942_41_d_overdate",
@@ -6045,10 +6525,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Wear or bag mark on date",
-      "rarity_tier": "Cherrypicker Iconic"
+      "rarity_tier": "Cherrypicker Iconic",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_501_mercury_dime_1945_s_micro_s",
@@ -6098,10 +6582,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Normal full-size S mintmark",
-      "rarity_tier": "Cherrypicker Key"
+      "rarity_tier": "Cherrypicker Key",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_801_roosevelt_dime_1964_d_doubled_die_reverse",
@@ -6151,10 +6639,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Machine doubling",
-      "rarity_tier": "Cherrypicker Key"
+      "rarity_tier": "Cherrypicker Key",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_501_roosevelt_dime_1982_p_no_mintmark_strong_weak",
@@ -6203,10 +6695,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "1982-S Proof with S removed",
-      "rarity_tier": "Cherrypicker Key"
+      "rarity_tier": "Cherrypicker Key",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_101_washington_quarter_1934_p_doubled_die_obverse",
@@ -6255,10 +6751,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Light Motto vs Heavy Motto normal hub difference",
-      "rarity_tier": "Cherrypicker Key"
+      "rarity_tier": "Cherrypicker Key",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_101_washington_quarter_1937_p_doubled_die_obverse",
@@ -6307,10 +6807,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Mechanical doubling",
-      "rarity_tier": "Cherrypicker Key"
+      "rarity_tier": "Cherrypicker Key",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_101_washington_quarter_1942_d_doubled_die_obverse",
@@ -6360,10 +6864,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Strike doubling",
-      "rarity_tier": "Cherrypicker Key"
+      "rarity_tier": "Cherrypicker Key",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_101_washington_quarter_1943_p_doubled_die_obverse",
@@ -6412,10 +6920,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Mechanical doubling",
-      "rarity_tier": "Cherrypicker Key"
+      "rarity_tier": "Cherrypicker Key",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_501_washington_quarter_1950_d_d_s_overmintmark",
@@ -6465,10 +6977,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Die chip in D",
-      "rarity_tier": "Cherrypicker Key"
+      "rarity_tier": "Cherrypicker Key",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_501_washington_quarter_1950_s_s_d_overmintmark",
@@ -6518,10 +7034,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Die chip in S",
-      "rarity_tier": "Cherrypicker Key"
+      "rarity_tier": "Cherrypicker Key",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_901_state_quarter_wisconsin_2004_d_extra_leaf_high",
@@ -6571,10 +7091,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Die gouge or scratch near corn",
-      "rarity_tier": "Cherrypicker Modern"
+      "rarity_tier": "Cherrypicker Modern",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_902_state_quarter_wisconsin_2004_d_extra_leaf_low",
@@ -6624,10 +7148,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Bag mark near husk",
-      "rarity_tier": "Cherrypicker Modern"
+      "rarity_tier": "Cherrypicker Modern",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_901_state_quarter_kansas_2005_p_in_god_we_rust",
@@ -6676,10 +7204,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Circulation wear on motto",
-      "rarity_tier": "Cherrypicker Modern"
+      "rarity_tier": "Cherrypicker Modern",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_801_state_quarter_minnesota_2005_d_extra_tree",
@@ -6729,10 +7261,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Die chip in tree line",
-      "rarity_tier": "Cherrypicker Modern"
+      "rarity_tier": "Cherrypicker Modern",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_101_walking_liberty_half_1936_p_doubled_die_obverse",
@@ -6781,10 +7317,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Wear flattening motto",
-      "rarity_tier": "Cherrypicker Key"
+      "rarity_tier": "Cherrypicker Key",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_101_walking_liberty_half_1942_p_doubled_die_obverse",
@@ -6833,10 +7373,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Machine doubling",
-      "rarity_tier": "Cherrypicker Key"
+      "rarity_tier": "Cherrypicker Key",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_101_walking_liberty_half_1946_p_doubled_die_reverse",
@@ -6885,10 +7429,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Strike doubling",
-      "rarity_tier": "Cherrypicker Key"
+      "rarity_tier": "Cherrypicker Key",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_401_franklin_half_dollar_1955_p_bugs_bunny_die_clash",
@@ -6937,10 +7485,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Scratch on lip",
-      "rarity_tier": "Cherrypicker Iconic"
+      "rarity_tier": "Cherrypicker Iconic",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_101_franklin_half_dollar_1961_p_doubled_die_reverse_proof",
@@ -6989,10 +7541,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Strike doubling",
-      "rarity_tier": "Cherrypicker Iconic"
+      "rarity_tier": "Cherrypicker Iconic",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_101_kennedy_half_dollar_1964_p_accented_hair_proof",
@@ -7041,10 +7597,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Normal 1964 Proof hair",
-      "rarity_tier": "Cherrypicker Iconic"
+      "rarity_tier": "Cherrypicker Iconic",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_101_kennedy_half_dollar_1974_d_doubled_die_obverse",
@@ -7094,10 +7654,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Flat mechanical doubling",
-      "rarity_tier": "Cherrypicker Iconic"
+      "rarity_tier": "Cherrypicker Iconic",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_fs_901_kennedy_half_dollar_1982_p_no_fg_missing_designer_initi",
@@ -7146,10 +7710,14 @@
       ],
       "error_type": "fs_variety",
       "pmd_check": "Weak strike with faint trace of FG still visible",
-      "rarity_tier": "Cherrypicker Key"
+      "rarity_tier": "Cherrypicker Key",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_err_01_all_us_denominations_any_any_off_center_strike_5_to_50",
@@ -7196,10 +7764,14 @@
       ],
       "error_type": "mint_error",
       "pmd_check": "Clipped planchet (missing metal vs blank unstruck metal)",
-      "rarity_tier": "Error Tier 1"
+      "rarity_tier": "Error Tier 1",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_err_02_all_us_denominations_any_any_broadstrike_uncollared_strik",
@@ -7246,10 +7818,14 @@
       ],
       "error_type": "mint_error",
       "pmd_check": "Hammered/spooned edge (thickened raised rim)",
-      "rarity_tier": "Error Tier 1"
+      "rarity_tier": "Error Tier 1",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_err_03_all_us_denominations_any_any_wrong_planchet_off_metal_str",
@@ -7296,10 +7872,14 @@
       ],
       "error_type": "mint_error",
       "pmd_check": "Plated coin (weight matches standard coin)",
-      "rarity_tier": "Error Tier 1"
+      "rarity_tier": "Error Tier 1",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_err_04_all_us_denominations_any_any_double_denomination_overstri",
@@ -7346,10 +7926,14 @@
       ],
       "error_type": "mint_error",
       "pmd_check": "Vise job (mirror-image incuse impression)",
-      "rarity_tier": "Error Tier 1"
+      "rarity_tier": "Error Tier 1",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_err_05_all_us_denominations_any_any_capped_die_brockage",
@@ -7396,10 +7980,14 @@
       ],
       "error_type": "mint_error",
       "pmd_check": "Vise/hammer sandwich impression",
-      "rarity_tier": "Error Tier 1"
+      "rarity_tier": "Error Tier 1",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_err_06_all_us_denominations_any_any_curved_straight_planchet_cli",
@@ -7446,10 +8034,14 @@
       ],
       "error_type": "mint_error",
       "pmd_check": "Snipped/cut coin (sharp sheared metal with no Blakesley weakness)",
-      "rarity_tier": "Error Tier 2"
+      "rarity_tier": "Error Tier 2",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_err_07_all_us_denominations_any_any_rotated_die_error_45_to_180_",
@@ -7496,10 +8088,14 @@
       ],
       "error_type": "mint_error",
       "pmd_check": "Magician two-headed/two-tailed hollowed coin (visible seam)",
-      "rarity_tier": "Error Tier 2"
+      "rarity_tier": "Error Tier 2",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_err_08_all_us_denominations_any_any_lamination_peel_planchet_spl",
@@ -7546,10 +8142,14 @@
       ],
       "error_type": "mint_error",
       "pmd_check": "Acid damage or glue/epoxy residue on surface",
-      "rarity_tier": "Error Tier 2"
+      "rarity_tier": "Error Tier 2",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_err_09_all_us_denominations_any_any_struck_through_grease_foreig",
@@ -7596,10 +8196,14 @@
       ],
       "error_type": "mint_error",
       "pmd_check": "Post-mint wear or filing",
-      "rarity_tier": "Error Tier 2"
+      "rarity_tier": "Error Tier 2",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "corpus_p4_err_10_all_us_denominations_any_any_shattered_die_rim_cud",
@@ -7646,9 +8250,13 @@
       ],
       "error_type": "mint_error",
       "pmd_check": "Solder blob or weld damage",
-      "rarity_tier": "Error Tier 2"
+      "rarity_tier": "Error Tier 2",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
-    "source_name": "STACKER_STASH_CURATED"
+    "source_name": "STACKER_STASH_CURATED",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   }
 ]

@@ -24,7 +24,10 @@
       "ROOSEVELT DIME",
       "SILVER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -36,7 +39,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1946_d",
@@ -65,7 +70,10 @@
       "ROOSEVELT DIME",
       "SILVER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -77,7 +85,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1946_s",
@@ -106,7 +116,10 @@
       "ROOSEVELT DIME",
       "SILVER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -118,7 +131,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1947",
@@ -145,7 +160,10 @@
       "ROOSEVELT DIME",
       "SILVER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -157,7 +175,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1947_d",
@@ -186,7 +206,10 @@
       "ROOSEVELT DIME",
       "SILVER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -198,7 +221,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1947_s",
@@ -227,7 +252,10 @@
       "ROOSEVELT DIME",
       "SILVER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -239,7 +267,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1948",
@@ -266,7 +296,10 @@
       "ROOSEVELT DIME",
       "SILVER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -278,7 +311,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1948_d",
@@ -307,7 +342,10 @@
       "ROOSEVELT DIME",
       "SILVER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -319,7 +357,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1948_s",
@@ -348,7 +388,10 @@
       "ROOSEVELT DIME",
       "SILVER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -360,7 +403,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1949",
@@ -387,7 +432,10 @@
       "ROOSEVELT DIME",
       "SILVER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -399,7 +447,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1949_d",
@@ -428,7 +478,10 @@
       "ROOSEVELT DIME",
       "SILVER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -440,7 +493,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1949_s",
@@ -470,7 +525,9 @@
       "SILVER DIME"
     ],
     "extra_specs": {
-      "key_tier": "SEMI_KEY"
+      "key_tier": "SEMI_KEY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -483,7 +540,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1950",
@@ -510,7 +569,10 @@
       "ROOSEVELT DIME",
       "SILVER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -522,7 +584,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1950_d",
@@ -551,7 +615,10 @@
       "ROOSEVELT DIME",
       "SILVER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -563,7 +630,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1950_s",
@@ -592,7 +661,10 @@
       "ROOSEVELT DIME",
       "SILVER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -604,7 +676,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1951",
@@ -631,7 +705,10 @@
       "ROOSEVELT DIME",
       "SILVER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -643,7 +720,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1951_d",
@@ -672,7 +751,10 @@
       "ROOSEVELT DIME",
       "SILVER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -684,7 +766,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1951_s",
@@ -713,7 +797,10 @@
       "ROOSEVELT DIME",
       "SILVER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -725,7 +812,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1952",
@@ -752,7 +841,10 @@
       "ROOSEVELT DIME",
       "SILVER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -764,7 +856,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1952_d",
@@ -793,7 +887,10 @@
       "ROOSEVELT DIME",
       "SILVER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -805,7 +902,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1952_s",
@@ -834,7 +933,10 @@
       "ROOSEVELT DIME",
       "SILVER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -846,7 +948,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1953",
@@ -873,7 +977,10 @@
       "ROOSEVELT DIME",
       "SILVER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -885,7 +992,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1953_d",
@@ -914,7 +1023,10 @@
       "ROOSEVELT DIME",
       "SILVER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -926,7 +1038,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1953_s",
@@ -955,7 +1069,10 @@
       "ROOSEVELT DIME",
       "SILVER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -967,7 +1084,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1954",
@@ -994,7 +1113,10 @@
       "ROOSEVELT DIME",
       "SILVER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -1006,7 +1128,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1954_d",
@@ -1035,7 +1159,10 @@
       "ROOSEVELT DIME",
       "SILVER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -1047,7 +1174,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1954_s",
@@ -1076,7 +1205,10 @@
       "ROOSEVELT DIME",
       "SILVER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -1088,7 +1220,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1955",
@@ -1116,7 +1250,9 @@
       "SILVER DIME"
     ],
     "extra_specs": {
-      "key_tier": "SEMI_KEY"
+      "key_tier": "SEMI_KEY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1129,7 +1265,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1955_d",
@@ -1158,7 +1296,10 @@
       "ROOSEVELT DIME",
       "SILVER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -1170,7 +1311,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1955_s",
@@ -1199,7 +1342,10 @@
       "ROOSEVELT DIME",
       "SILVER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -1211,7 +1357,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1956",
@@ -1238,7 +1386,10 @@
       "ROOSEVELT DIME",
       "SILVER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -1250,7 +1401,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1956_d",
@@ -1279,7 +1432,10 @@
       "ROOSEVELT DIME",
       "SILVER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -1291,7 +1447,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1957",
@@ -1318,7 +1476,10 @@
       "ROOSEVELT DIME",
       "SILVER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -1330,7 +1491,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1957_d",
@@ -1359,7 +1522,10 @@
       "ROOSEVELT DIME",
       "SILVER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -1371,7 +1537,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1958",
@@ -1398,7 +1566,10 @@
       "ROOSEVELT DIME",
       "SILVER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -1410,7 +1581,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1958_d",
@@ -1439,7 +1612,10 @@
       "ROOSEVELT DIME",
       "SILVER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -1451,7 +1627,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1959",
@@ -1478,7 +1656,10 @@
       "ROOSEVELT DIME",
       "SILVER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -1490,7 +1671,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1959_d",
@@ -1519,7 +1702,10 @@
       "ROOSEVELT DIME",
       "SILVER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -1531,7 +1717,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1960",
@@ -1558,7 +1746,10 @@
       "ROOSEVELT DIME",
       "SILVER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -1570,7 +1761,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1960_d",
@@ -1599,7 +1792,10 @@
       "ROOSEVELT DIME",
       "SILVER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -1611,7 +1807,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1961",
@@ -1638,7 +1836,10 @@
       "ROOSEVELT DIME",
       "SILVER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -1650,7 +1851,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1961_d",
@@ -1679,7 +1882,10 @@
       "ROOSEVELT DIME",
       "SILVER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -1691,7 +1897,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1962",
@@ -1718,7 +1926,10 @@
       "ROOSEVELT DIME",
       "SILVER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -1730,7 +1941,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1962_d",
@@ -1759,7 +1972,10 @@
       "ROOSEVELT DIME",
       "SILVER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -1771,7 +1987,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1963",
@@ -1798,7 +2016,10 @@
       "ROOSEVELT DIME",
       "SILVER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -1810,7 +2031,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1963_d",
@@ -1839,7 +2062,10 @@
       "ROOSEVELT DIME",
       "SILVER DIME"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -1851,7 +2077,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1964",
@@ -1882,7 +2110,9 @@
       "proof_mintage": 3950762,
       "mintage_basis": "coins_bearing_the_date",
       "alternate_calendar_1964_figure": 242720762,
-      "mintage_note": "929,360,000 business strikes bearing the date, including pieces struck in 1965-1966. A 1964 calendar-year pamphlet cell is 242,720,762. 933,310,762 dated coins including 3,950,762 proofs minus those proofs is 929,360,000."
+      "mintage_note": "929,360,000 business strikes bearing the date, including pieces struck in 1965-1966. A 1964 calendar-year pamphlet cell is 242,720,762. 933,310,762 dated coins including 3,950,762 proofs minus those proofs is 929,360,000.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1895,7 +2125,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_1964_d",
@@ -1927,7 +2159,9 @@
     "extra_specs": {
       "mintage_basis": "coins_bearing_the_date",
       "alternate_calendar_1964_figure": 572154430,
-      "mintage_note": "1,357,517,180 coins bearing the 1964-D date. A smaller calendar-year cell of 572,154,430 is also published."
+      "mintage_note": "1,357,517,180 coins bearing the 1964-D date. A smaller calendar-year cell of 572,154,430 is also published.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1940,7 +2174,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.30",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_roosevelt_clad",
@@ -1970,7 +2206,9 @@
       "ROOSEVELT DIME"
     ],
     "extra_specs": {
-      "composition_role": "Clad dime after the 1946-1964 silver years."
+      "composition_role": "Clad dime after the 1946-1964 silver years.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1983,6 +2221,8 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.35",
     "edge_type": "Reeded",
-    "composition": "Copper-nickel clad"
+    "composition": "Copper-nickel clad",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   }
 ]

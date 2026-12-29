@@ -124,17 +124,3 @@ All backend, Web, and Mobile modules SHALL share `goldback.py`'s canonical state
 #### Scenario: 1/2 Goldback resolves to 0.0005 ozt everywhere
 - **WHEN** a `1/2 Goldback` is parsed, saved, or compiled across backend, Web, or Mobile
 - **THEN** its fine gold weight is exactly `0.0005 ozt` (`1/2000 ozt`, `0.01555 g`) and `1 Goldback` is `0.001 ozt` (`1/1000 ozt`)
-
-### Requirement: Comprehensive BEP Star Note print-run matrix and expanded banknote rules
-`us_star_runs.json` SHALL contain at least 250 public BEP Star Note records covering 1928–2024 U.S. Silver Certificates (including `1957-B`) and Federal Reserve Notes, `banknote_rules.csv` SHALL contain at least 75 rows including major world banknotes, and `lookup_star_note_run()` SHALL normalize series-year hyphens and denomination symbols.
-
-#### Scenario: 1957-B Silver Certificate Star Note resolves print-run rarity tier
-- **WHEN** `lookup_star_note_run("1957-B", "$1", "", 123456)` is called against seeded `StaticBanknoteSpec`
-- **THEN** it returns the matching print run size and `star_note_rarity_tier`
-
-### Requirement: Complete BEP Star Note and World Banknote Security Matrix
-The banknote corpus SHALL contain at least 1,400 BEP Star Note runs covering `$1–$100` (1928–2026, districts A–L) and at least 220 rows in `banknote_rules.csv` covering U.S. classes plus 60+ world countries with security diagnostics and demonetization flags.
-
-#### Scenario: Star note and world banknote rules sync cleanly
-- **WHEN** `compile_static_corpus.py` and `seed_static_reference_catalog()` execute
-- **THEN** Postgres stores at least 1,400 `STAR_RUN` records and at least 220 banknote rule records

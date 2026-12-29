@@ -20,7 +20,9 @@
     "extra_specs": {
       "index_only": true,
       "no_price_grid": true,
-      "also_known_as": "BS"
+      "also_known_as": "BS",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -29,7 +31,9 @@
     "set_name": "Base Set",
     "set_code": "base1",
     "card_number": "SET_INDEX",
-    "card_name": "Base Set"
+    "card_name": "Base Set",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "release_year": 2000,
@@ -51,16 +55,20 @@
     ],
     "extra_specs": {
       "index_only": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "ref_key": "set_index_pokemon_base2",
     "card_game": "Pokémon",
-    "set_name": "Base Set 2",
+    "set_name": "Jungle",
     "set_code": "base2",
     "card_number": "SET_INDEX",
-    "card_name": "Base Set 2"
+    "card_name": "Jungle",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "release_year": 1999,
@@ -83,16 +91,20 @@
     "extra_specs": {
       "index_only": true,
       "no_price_grid": true,
-      "also_known_as": "JU"
+      "also_known_as": "JU",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
-    "ref_key": "set_index_pokemon_jungle",
+    "ref_key": "set_index_pokemon_base3",
     "card_game": "Pokémon",
-    "set_name": "Jungle",
+    "set_name": "Fossil",
     "set_code": "base3",
     "card_number": "SET_INDEX",
-    "card_name": "Jungle"
+    "card_name": "Fossil",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "release_year": 1993,
@@ -114,7 +126,9 @@
     ],
     "extra_specs": {
       "index_only": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "Scryfall",
+      "citation_locator": "https://scryfall.com/docs/api"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -123,7 +137,9 @@
     "set_name": "Limited Edition Alpha",
     "set_code": "lea",
     "card_number": "SET_INDEX",
-    "card_name": "Limited Edition Alpha"
+    "card_name": "Limited Edition Alpha",
+    "citation_publisher": "Scryfall",
+    "citation_locator": "https://scryfall.com/docs/api"
   },
   {
     "release_year": 1993,
@@ -145,7 +161,9 @@
     ],
     "extra_specs": {
       "index_only": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "Scryfall",
+      "citation_locator": "https://scryfall.com/docs/api"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -154,7 +172,9 @@
     "set_name": "Limited Edition Beta",
     "set_code": "leb",
     "card_number": "SET_INDEX",
-    "card_name": "Limited Edition Beta"
+    "card_name": "Limited Edition Beta",
+    "citation_publisher": "Scryfall",
+    "citation_locator": "https://scryfall.com/docs/api"
   },
   {
     "release_year": 1993,
@@ -176,7 +196,9 @@
     ],
     "extra_specs": {
       "index_only": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "Scryfall",
+      "citation_locator": "https://scryfall.com/docs/api"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -185,7 +207,9 @@
     "set_name": "Unlimited Edition",
     "set_code": "2ed",
     "card_number": "SET_INDEX",
-    "card_name": "Unlimited Edition"
+    "card_name": "Unlimited Edition",
+    "citation_publisher": "Scryfall",
+    "citation_locator": "https://scryfall.com/docs/api"
   },
   {
     "release_year": 1994,
@@ -207,7 +231,9 @@
     ],
     "extra_specs": {
       "index_only": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "Scryfall",
+      "citation_locator": "https://scryfall.com/docs/api"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -216,7 +242,9 @@
     "set_name": "Revised Edition",
     "set_code": "3ed",
     "card_number": "SET_INDEX",
-    "card_name": "Revised Edition"
+    "card_name": "Revised Edition",
+    "citation_publisher": "Scryfall",
+    "citation_locator": "https://scryfall.com/docs/api"
   },
   {
     "release_year": 2002,
@@ -238,7 +266,9 @@
     ],
     "extra_specs": {
       "index_only": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -247,7 +277,9 @@
     "set_name": "Legend of Blue Eyes White Dragon",
     "set_code": "LOB",
     "card_number": "SET_INDEX",
-    "card_name": "Legend of Blue Eyes White Dragon"
+    "card_name": "Legend of Blue Eyes White Dragon",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "release_year": 2023,
@@ -269,7 +301,9 @@
     ],
     "extra_specs": {
       "index_only": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -278,7 +312,9 @@
     "set_name": "The First Chapter",
     "set_code": "TFC",
     "card_number": "SET_INDEX",
-    "card_name": "The First Chapter"
+    "card_name": "The First Chapter",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "release_year": 1952,
@@ -300,7 +336,9 @@
     ],
     "extra_specs": {
       "index_only": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -309,7 +347,9 @@
     "set_name": "1952 Topps",
     "set_code": "1952T",
     "card_number": "SET_INDEX",
-    "card_name": "1952 Topps"
+    "card_name": "1952 Topps",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "release_year": 1986,
@@ -331,7 +371,9 @@
     ],
     "extra_specs": {
       "index_only": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -340,7 +382,9 @@
     "set_name": "1986-87 Fleer",
     "set_code": "1986F",
     "card_number": "SET_INDEX",
-    "card_name": "1986-87 Fleer"
+    "card_name": "1986-87 Fleer",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "release_year": 2011,
@@ -362,7 +406,9 @@
     ],
     "extra_specs": {
       "index_only": true,
-      "no_price_grid": true
+      "no_price_grid": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -371,6 +417,8 @@
     "set_name": "2011 Topps Update",
     "set_code": "2011TU",
     "card_number": "SET_INDEX",
-    "card_name": "2011 Topps Update"
+    "card_name": "2011 Topps Update",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   }
 ]

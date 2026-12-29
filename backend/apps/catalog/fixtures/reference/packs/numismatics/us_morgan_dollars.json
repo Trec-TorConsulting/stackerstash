@@ -34,7 +34,9 @@
       "varieties": [
         "us_variety_morgan_1878_8tf"
       ],
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -47,7 +49,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1878_s",
@@ -77,7 +81,9 @@
       "ONE DOLLAR"
     ],
     "extra_specs": {
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -90,7 +96,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1878_cc",
@@ -120,7 +128,9 @@
       "ONE DOLLAR"
     ],
     "extra_specs": {
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -133,7 +143,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1879",
@@ -162,7 +174,9 @@
     ],
     "extra_specs": {
       "proof_mintage": 1100,
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -175,7 +189,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1879_s",
@@ -205,7 +221,9 @@
       "ONE DOLLAR"
     ],
     "extra_specs": {
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -218,7 +236,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1879_o",
@@ -248,7 +268,9 @@
       "ONE DOLLAR"
     ],
     "extra_specs": {
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -261,7 +283,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1879_cc",
@@ -292,7 +316,9 @@
     ],
     "extra_specs": {
       "key_tier": "SEMI_KEY",
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -305,7 +331,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1880",
@@ -334,7 +362,9 @@
     ],
     "extra_specs": {
       "proof_mintage": 1355,
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -347,7 +377,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1880_s",
@@ -377,7 +409,9 @@
       "ONE DOLLAR"
     ],
     "extra_specs": {
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -390,7 +424,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1880_o",
@@ -420,7 +456,9 @@
       "ONE DOLLAR"
     ],
     "extra_specs": {
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -433,7 +471,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1880_cc",
@@ -464,7 +504,9 @@
     ],
     "extra_specs": {
       "key_tier": "SEMI_KEY",
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -477,7 +519,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1881",
@@ -506,7 +550,9 @@
     ],
     "extra_specs": {
       "proof_mintage": 984,
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -519,7 +565,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1881_s",
@@ -549,7 +597,9 @@
       "ONE DOLLAR"
     ],
     "extra_specs": {
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -562,7 +612,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1881_o",
@@ -592,7 +644,9 @@
       "ONE DOLLAR"
     ],
     "extra_specs": {
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -605,7 +659,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1881_cc",
@@ -636,7 +692,9 @@
     ],
     "extra_specs": {
       "key_tier": "KEY_DATE",
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -649,7 +707,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1882",
@@ -678,7 +738,9 @@
     ],
     "extra_specs": {
       "proof_mintage": 1100,
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -691,7 +753,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1882_s",
@@ -721,7 +785,9 @@
       "ONE DOLLAR"
     ],
     "extra_specs": {
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -734,7 +800,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1882_o",
@@ -764,7 +832,9 @@
       "ONE DOLLAR"
     ],
     "extra_specs": {
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -777,7 +847,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1882_cc",
@@ -807,7 +879,9 @@
       "ONE DOLLAR"
     ],
     "extra_specs": {
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -820,7 +894,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1883",
@@ -849,7 +925,9 @@
     ],
     "extra_specs": {
       "proof_mintage": 1039,
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -862,7 +940,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1883_s",
@@ -892,7 +972,9 @@
       "ONE DOLLAR"
     ],
     "extra_specs": {
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -905,7 +987,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1883_o",
@@ -935,7 +1019,9 @@
       "ONE DOLLAR"
     ],
     "extra_specs": {
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -948,7 +1034,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1883_cc",
@@ -978,7 +1066,9 @@
       "ONE DOLLAR"
     ],
     "extra_specs": {
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -991,7 +1081,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1884",
@@ -1020,7 +1112,9 @@
     ],
     "extra_specs": {
       "proof_mintage": 875,
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1033,7 +1127,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1884_s",
@@ -1066,7 +1162,9 @@
       "key_tier": "SEMI_KEY",
       "key_reason": "Condition rarity: common in low grades, scarce in Mint State.",
       "counterfeit_target": true,
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1079,7 +1177,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1884_o",
@@ -1109,7 +1209,9 @@
       "ONE DOLLAR"
     ],
     "extra_specs": {
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1122,7 +1224,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1884_cc",
@@ -1152,7 +1256,9 @@
       "ONE DOLLAR"
     ],
     "extra_specs": {
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1165,7 +1271,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1885",
@@ -1194,7 +1302,9 @@
     ],
     "extra_specs": {
       "proof_mintage": 930,
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1207,7 +1317,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1885_s",
@@ -1237,7 +1349,9 @@
       "ONE DOLLAR"
     ],
     "extra_specs": {
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1250,7 +1364,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1885_o",
@@ -1280,7 +1396,9 @@
       "ONE DOLLAR"
     ],
     "extra_specs": {
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1293,7 +1411,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1885_cc",
@@ -1325,7 +1445,9 @@
     "extra_specs": {
       "key_tier": "KEY_DATE",
       "survival_note": "Many survived in Treasury bags, so Mint State coins are more available than the mintage suggests.",
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1338,7 +1460,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1886",
@@ -1367,7 +1491,9 @@
     ],
     "extra_specs": {
       "proof_mintage": 886,
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1380,7 +1506,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1886_s",
@@ -1411,7 +1539,9 @@
     ],
     "extra_specs": {
       "key_tier": "SEMI_KEY",
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1424,7 +1554,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1886_o",
@@ -1456,7 +1588,9 @@
     "extra_specs": {
       "key_tier": "SEMI_KEY",
       "key_reason": "Condition rarity: common in low grades, scarce in Mint State.",
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1469,7 +1603,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1887",
@@ -1498,7 +1634,9 @@
     ],
     "extra_specs": {
       "proof_mintage": 710,
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1511,7 +1649,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1887_s",
@@ -1541,7 +1681,9 @@
       "ONE DOLLAR"
     ],
     "extra_specs": {
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1554,7 +1696,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1887_o",
@@ -1584,7 +1728,9 @@
       "ONE DOLLAR"
     ],
     "extra_specs": {
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1597,7 +1743,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1888",
@@ -1626,7 +1774,9 @@
     ],
     "extra_specs": {
       "proof_mintage": 833,
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1639,7 +1789,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1888_s",
@@ -1670,7 +1822,9 @@
     ],
     "extra_specs": {
       "key_tier": "SEMI_KEY",
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1683,7 +1837,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1888_o",
@@ -1713,7 +1869,9 @@
       "ONE DOLLAR"
     ],
     "extra_specs": {
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1726,7 +1884,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1889",
@@ -1755,7 +1915,9 @@
     ],
     "extra_specs": {
       "proof_mintage": 811,
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1768,7 +1930,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1889_s",
@@ -1799,7 +1963,9 @@
     ],
     "extra_specs": {
       "key_tier": "SEMI_KEY",
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1812,7 +1978,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1889_o",
@@ -1842,7 +2010,9 @@
       "ONE DOLLAR"
     ],
     "extra_specs": {
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1855,7 +2025,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1889_cc",
@@ -1887,7 +2059,9 @@
     "extra_specs": {
       "key_tier": "KEY_DATE",
       "counterfeit_target": true,
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1900,7 +2074,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1890",
@@ -1929,7 +2105,9 @@
     ],
     "extra_specs": {
       "proof_mintage": 590,
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1942,7 +2120,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1890_s",
@@ -1972,7 +2152,9 @@
       "ONE DOLLAR"
     ],
     "extra_specs": {
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1985,7 +2167,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1890_o",
@@ -2015,7 +2199,9 @@
       "ONE DOLLAR"
     ],
     "extra_specs": {
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2028,7 +2214,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1890_cc",
@@ -2058,7 +2246,9 @@
       "ONE DOLLAR"
     ],
     "extra_specs": {
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2071,7 +2261,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1891",
@@ -2100,7 +2292,9 @@
     ],
     "extra_specs": {
       "proof_mintage": 650,
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2113,7 +2307,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1891_s",
@@ -2143,7 +2339,9 @@
       "ONE DOLLAR"
     ],
     "extra_specs": {
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2156,7 +2354,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1891_o",
@@ -2186,7 +2386,9 @@
       "ONE DOLLAR"
     ],
     "extra_specs": {
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2199,7 +2401,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1891_cc",
@@ -2229,7 +2433,9 @@
       "ONE DOLLAR"
     ],
     "extra_specs": {
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2242,7 +2448,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1892",
@@ -2272,7 +2480,9 @@
     "extra_specs": {
       "proof_mintage": 1245,
       "key_tier": "SEMI_KEY",
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2285,7 +2495,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1892_s",
@@ -2317,7 +2529,9 @@
     "extra_specs": {
       "key_tier": "SEMI_KEY",
       "key_reason": "Condition rarity: common in low grades, scarce in Mint State.",
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2330,7 +2544,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1892_o",
@@ -2360,7 +2576,9 @@
       "ONE DOLLAR"
     ],
     "extra_specs": {
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2373,7 +2591,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1892_cc",
@@ -2404,7 +2624,9 @@
     ],
     "extra_specs": {
       "key_tier": "SEMI_KEY",
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2417,7 +2639,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1893",
@@ -2447,7 +2671,9 @@
     "extra_specs": {
       "proof_mintage": 792,
       "key_tier": "KEY_DATE",
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2460,7 +2686,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1893_s",
@@ -2504,7 +2732,9 @@
         "Die scratch in T of LIBERTY"
       ],
       "counterfeit_target": true,
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2517,7 +2747,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1893_o",
@@ -2548,7 +2780,9 @@
     ],
     "extra_specs": {
       "key_tier": "KEY_DATE",
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2561,7 +2795,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1893_cc",
@@ -2593,7 +2829,9 @@
     "extra_specs": {
       "key_tier": "KEY_DATE",
       "counterfeit_target": true,
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2606,7 +2844,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1894",
@@ -2637,7 +2877,9 @@
       "proof_mintage": 972,
       "key_tier": "KEY_DATE",
       "counterfeit_target": true,
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2650,7 +2892,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1894_s",
@@ -2680,7 +2924,9 @@
       "ONE DOLLAR"
     ],
     "extra_specs": {
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2693,7 +2939,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1894_o",
@@ -2723,7 +2971,9 @@
       "ONE DOLLAR"
     ],
     "extra_specs": {
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2736,7 +2986,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1895",
@@ -2769,7 +3021,9 @@
       "proof_only": true,
       "circulation_strike_note": "Mint records have been cited for 12,000 1895 Philadelphia circulation strikes. None are confirmed. The collectible 1895 Philadelphia dollar is the proof.",
       "counterfeit_target": true,
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2782,7 +3036,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1895_s",
@@ -2813,7 +3069,9 @@
     ],
     "extra_specs": {
       "key_tier": "SEMI_KEY",
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2826,7 +3084,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1895_o",
@@ -2857,7 +3117,9 @@
     ],
     "extra_specs": {
       "key_tier": "SEMI_KEY",
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2870,7 +3132,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1896",
@@ -2899,7 +3163,9 @@
     ],
     "extra_specs": {
       "proof_mintage": 762,
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2912,7 +3178,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1896_s",
@@ -2942,7 +3210,9 @@
       "ONE DOLLAR"
     ],
     "extra_specs": {
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2955,7 +3225,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1896_o",
@@ -2985,7 +3257,9 @@
       "ONE DOLLAR"
     ],
     "extra_specs": {
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2998,7 +3272,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1897",
@@ -3027,7 +3303,9 @@
     ],
     "extra_specs": {
       "proof_mintage": 731,
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3040,7 +3318,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1897_s",
@@ -3070,7 +3350,9 @@
       "ONE DOLLAR"
     ],
     "extra_specs": {
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3083,7 +3365,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1897_o",
@@ -3113,7 +3397,9 @@
       "ONE DOLLAR"
     ],
     "extra_specs": {
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3126,7 +3412,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1898",
@@ -3155,7 +3443,9 @@
     ],
     "extra_specs": {
       "proof_mintage": 735,
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3168,7 +3458,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1898_s",
@@ -3198,7 +3490,9 @@
       "ONE DOLLAR"
     ],
     "extra_specs": {
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3211,7 +3505,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1898_o",
@@ -3241,7 +3537,9 @@
       "ONE DOLLAR"
     ],
     "extra_specs": {
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3254,7 +3552,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1899",
@@ -3284,7 +3584,9 @@
     "extra_specs": {
       "proof_mintage": 846,
       "key_tier": "SEMI_KEY",
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3297,7 +3599,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1899_s",
@@ -3327,7 +3631,9 @@
       "ONE DOLLAR"
     ],
     "extra_specs": {
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3340,7 +3646,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1899_o",
@@ -3370,7 +3678,9 @@
       "ONE DOLLAR"
     ],
     "extra_specs": {
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3383,7 +3693,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1900",
@@ -3412,7 +3724,9 @@
     ],
     "extra_specs": {
       "proof_mintage": 912,
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3425,7 +3739,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1900_s",
@@ -3455,7 +3771,9 @@
       "ONE DOLLAR"
     ],
     "extra_specs": {
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3468,7 +3786,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1900_o",
@@ -3498,7 +3818,9 @@
       "ONE DOLLAR"
     ],
     "extra_specs": {
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3511,7 +3833,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1901",
@@ -3543,7 +3867,9 @@
       "key_tier": "SEMI_KEY",
       "key_reason": "Condition rarity: common in low grades, scarce in Mint State.",
       "counterfeit_target": true,
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3556,7 +3882,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1901_s",
@@ -3586,7 +3914,9 @@
       "ONE DOLLAR"
     ],
     "extra_specs": {
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3599,7 +3929,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1901_o",
@@ -3629,7 +3961,9 @@
       "ONE DOLLAR"
     ],
     "extra_specs": {
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3642,7 +3976,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1902",
@@ -3671,7 +4007,9 @@
     ],
     "extra_specs": {
       "proof_mintage": 777,
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3684,7 +4022,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1902_s",
@@ -3714,7 +4054,9 @@
       "ONE DOLLAR"
     ],
     "extra_specs": {
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3727,7 +4069,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1902_o",
@@ -3757,7 +4101,9 @@
       "ONE DOLLAR"
     ],
     "extra_specs": {
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3770,7 +4116,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1903",
@@ -3799,7 +4147,9 @@
     ],
     "extra_specs": {
       "proof_mintage": 755,
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3812,7 +4162,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1903_s",
@@ -3844,7 +4196,9 @@
     "extra_specs": {
       "key_tier": "SEMI_KEY",
       "key_reason": "Condition rarity: common in low grades, scarce in Mint State.",
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3857,7 +4211,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1903_o",
@@ -3887,7 +4243,9 @@
       "ONE DOLLAR"
     ],
     "extra_specs": {
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3900,7 +4258,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1904",
@@ -3929,7 +4289,9 @@
     ],
     "extra_specs": {
       "proof_mintage": 650,
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3942,7 +4304,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1904_s",
@@ -3974,7 +4338,9 @@
     "extra_specs": {
       "key_tier": "SEMI_KEY",
       "key_reason": "Condition rarity: common in low grades, scarce in Mint State.",
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3987,7 +4353,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1904_o",
@@ -4017,7 +4385,9 @@
       "ONE DOLLAR"
     ],
     "extra_specs": {
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4030,7 +4400,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1921",
@@ -4059,7 +4431,9 @@
     ],
     "extra_specs": {
       "mintage_note": "Morgan-only count. The 1921 Mint dollar totals mix Morgan and Peace production.",
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4072,7 +4446,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1921_d",
@@ -4103,7 +4479,9 @@
     ],
     "extra_specs": {
       "mintage_note": "Morgan-only count. The 1921 Mint dollar totals mix Morgan and Peace production.",
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4116,7 +4494,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_1921_s",
@@ -4147,7 +4527,9 @@
     ],
     "extra_specs": {
       "mintage_note": "Morgan-only count. The 1921 Mint dollar totals mix Morgan and Peace production.",
-      "designer": "George T. Morgan"
+      "designer": "George T. Morgan",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4160,7 +4542,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_2021",
@@ -4190,7 +4574,9 @@
     ],
     "extra_specs": {
       "product_limit": 175000,
-      "mintage_note": "2021 Morgan dollar product authorization of 175,000 per finish/privy. .999 fine silver at the traditional 26.73 g gross weight."
+      "mintage_note": "2021 Morgan dollar product authorization of 175,000 per finish/privy. .999 fine silver at the traditional 26.73 g gross weight.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4203,7 +4589,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "99.9% Silver"
+    "composition": "99.9% Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_2021_d",
@@ -4235,7 +4623,9 @@
     ],
     "extra_specs": {
       "product_limit": 175000,
-      "mintage_note": "2021 Morgan dollar product authorization of 175,000 per finish/privy. .999 fine silver at the traditional 26.73 g gross weight."
+      "mintage_note": "2021 Morgan dollar product authorization of 175,000 per finish/privy. .999 fine silver at the traditional 26.73 g gross weight.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4248,7 +4638,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "99.9% Silver"
+    "composition": "99.9% Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_2021_s",
@@ -4280,7 +4672,9 @@
     ],
     "extra_specs": {
       "product_limit": 175000,
-      "mintage_note": "2021 Morgan dollar product authorization of 175,000 per finish/privy. .999 fine silver at the traditional 26.73 g gross weight."
+      "mintage_note": "2021 Morgan dollar product authorization of 175,000 per finish/privy. .999 fine silver at the traditional 26.73 g gross weight.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4293,7 +4687,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "99.9% Silver"
+    "composition": "99.9% Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_2021_cc_privy",
@@ -4327,7 +4723,9 @@
       "product_limit": 175000,
       "mintage_note": "2021 Morgan dollar product authorization of 175,000 per finish/privy. .999 fine silver at the traditional 26.73 g gross weight.",
       "privy_mark": "CC",
-      "struck_at": "Philadelphia"
+      "struck_at": "Philadelphia",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4340,7 +4738,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "99.9% Silver"
+    "composition": "99.9% Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_2021_o_privy",
@@ -4374,7 +4774,9 @@
       "product_limit": 175000,
       "mintage_note": "2021 Morgan dollar product authorization of 175,000 per finish/privy. .999 fine silver at the traditional 26.73 g gross weight.",
       "privy_mark": "O",
-      "struck_at": "Philadelphia"
+      "struck_at": "Philadelphia",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4387,6 +4789,8 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "99.9% Silver"
+    "composition": "99.9% Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   }
 ]

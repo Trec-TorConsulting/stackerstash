@@ -1,0 +1,1488 @@
+{
+  "franchise": "pokemon",
+  "name": "Pokémon TCG Index",
+  "source": "TCGDEX_PUBLIC (facts-only)",
+  "license": "Open factual catalog identifiers (no artwork/prices)",
+  "cards": [
+    {
+      "set_code": "base1",
+      "card_number": "1/102",
+      "card_name": "Alakazam",
+      "rarity": "Holo Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-1"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "2/102",
+      "card_name": "Blastoise",
+      "rarity": "Holo Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-2"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "3/102",
+      "card_name": "Chansey",
+      "rarity": "Holo Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-3"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "4/102",
+      "card_name": "Charizard",
+      "rarity": "Holo Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-4"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "5/102",
+      "card_name": "Clefairy",
+      "rarity": "Holo Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-5"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "6/102",
+      "card_name": "Gyarados",
+      "rarity": "Holo Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-6"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "7/102",
+      "card_name": "Hitmonchan",
+      "rarity": "Holo Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-7"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "8/102",
+      "card_name": "Machamp",
+      "rarity": "Holo Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-8"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "9/102",
+      "card_name": "Magneton",
+      "rarity": "Holo Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-9"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "10/102",
+      "card_name": "Mewtwo",
+      "rarity": "Holo Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-10"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "11/102",
+      "card_name": "Nidoking",
+      "rarity": "Holo Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-11"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "12/102",
+      "card_name": "Ninetales",
+      "rarity": "Holo Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-12"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "13/102",
+      "card_name": "Poliwrath",
+      "rarity": "Holo Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-13"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "14/102",
+      "card_name": "Raichu",
+      "rarity": "Holo Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-14"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "15/102",
+      "card_name": "Venusaur",
+      "rarity": "Holo Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-15"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "16/102",
+      "card_name": "Zapdos",
+      "rarity": "Holo Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-16"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "17/102",
+      "card_name": "Beedrill",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-17"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "18/102",
+      "card_name": "Dragonair",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-18"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "19/102",
+      "card_name": "Dugtrio",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-19"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "20/102",
+      "card_name": "Electabuzz",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-20"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "21/102",
+      "card_name": "Electrode",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-21"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "22/102",
+      "card_name": "Pidgeotto",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-22"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "23/102",
+      "card_name": "Arcanine",
+      "rarity": "Uncommon",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-23"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "24/102",
+      "card_name": "Charmeleon",
+      "rarity": "Uncommon",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-24"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "25/102",
+      "card_name": "Dewgong",
+      "rarity": "Uncommon",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-25"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "26/102",
+      "card_name": "Dratini",
+      "rarity": "Uncommon",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-26"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "27/102",
+      "card_name": "Farfetch'd",
+      "rarity": "Uncommon",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-27"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "28/102",
+      "card_name": "Growlithe",
+      "rarity": "Uncommon",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-28"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "29/102",
+      "card_name": "Haunter",
+      "rarity": "Uncommon",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-29"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "30/102",
+      "card_name": "Ivysaur",
+      "rarity": "Uncommon",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-30"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "31/102",
+      "card_name": "Jynx",
+      "rarity": "Uncommon",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-31"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "32/102",
+      "card_name": "Kadabra",
+      "rarity": "Uncommon",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-32"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "33/102",
+      "card_name": "Kakuna",
+      "rarity": "Uncommon",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-33"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "34/102",
+      "card_name": "Machoke",
+      "rarity": "Uncommon",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-34"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "35/102",
+      "card_name": "Magikarp",
+      "rarity": "Uncommon",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-35"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "36/102",
+      "card_name": "Magmar",
+      "rarity": "Uncommon",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-36"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "37/102",
+      "card_name": "Nidorino",
+      "rarity": "Uncommon",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-37"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "38/102",
+      "card_name": "Poliwhirl",
+      "rarity": "Uncommon",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-38"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "39/102",
+      "card_name": "Porygon",
+      "rarity": "Uncommon",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-39"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "40/102",
+      "card_name": "Raticate",
+      "rarity": "Uncommon",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-40"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "41/102",
+      "card_name": "Seel",
+      "rarity": "Uncommon",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-41"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "42/102",
+      "card_name": "Wartortle",
+      "rarity": "Uncommon",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-42"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "43/102",
+      "card_name": "Abra",
+      "rarity": "Common",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-43"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "44/102",
+      "card_name": "Bulbasaur",
+      "rarity": "Common",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-44"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "45/102",
+      "card_name": "Caterpie",
+      "rarity": "Common",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-45"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "46/102",
+      "card_name": "Charmander",
+      "rarity": "Common",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-46"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "47/102",
+      "card_name": "Diglett",
+      "rarity": "Common",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-47"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "48/102",
+      "card_name": "Doduo",
+      "rarity": "Common",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-48"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "49/102",
+      "card_name": "Drowzee",
+      "rarity": "Common",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-49"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "50/102",
+      "card_name": "Gastly",
+      "rarity": "Common",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-50"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "51/102",
+      "card_name": "Koffing",
+      "rarity": "Common",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-51"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "52/102",
+      "card_name": "Machop",
+      "rarity": "Common",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-52"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "53/102",
+      "card_name": "Magnemite",
+      "rarity": "Common",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-53"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "54/102",
+      "card_name": "Metapod",
+      "rarity": "Common",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-54"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "55/102",
+      "card_name": "Nidoran♂",
+      "rarity": "Common",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-55"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "56/102",
+      "card_name": "Onix",
+      "rarity": "Common",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-56"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "57/102",
+      "card_name": "Pidgey",
+      "rarity": "Common",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-57"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "58/102",
+      "card_name": "Pikachu",
+      "rarity": "Common",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-58"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "59/102",
+      "card_name": "Poliwag",
+      "rarity": "Common",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-59"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "60/102",
+      "card_name": "Ponyta",
+      "rarity": "Common",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-60"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "61/102",
+      "card_name": "Rattata",
+      "rarity": "Common",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-61"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "62/102",
+      "card_name": "Sandshrew",
+      "rarity": "Common",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-62"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "63/102",
+      "card_name": "Squirtle",
+      "rarity": "Common",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-63"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "64/102",
+      "card_name": "Starmie",
+      "rarity": "Common",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-64"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "65/102",
+      "card_name": "Staryu",
+      "rarity": "Common",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-65"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "66/102",
+      "card_name": "Tangela",
+      "rarity": "Common",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-66"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "67/102",
+      "card_name": "Voltorb",
+      "rarity": "Common",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-67"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "68/102",
+      "card_name": "Vulpix",
+      "rarity": "Common",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-68"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "69/102",
+      "card_name": "Weedle",
+      "rarity": "Common",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-69"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "70/102",
+      "card_name": "Clefairy Doll",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-70"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "71/102",
+      "card_name": "Computer Search",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-71"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "72/102",
+      "card_name": "Devolution Spray",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-72"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "73/102",
+      "card_name": "Impostor Professor Oak",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-73"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "74/102",
+      "card_name": "Item Finder",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-74"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "75/102",
+      "card_name": "Lass",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-75"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "76/102",
+      "card_name": "Pokémon Breeder",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-76"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "77/102",
+      "card_name": "Pokémon Trader",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-77"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "78/102",
+      "card_name": "Scoop Up",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-78"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "79/102",
+      "card_name": "Super Energy Removal",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-79"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "80/102",
+      "card_name": "Defender",
+      "rarity": "Uncommon",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-80"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "81/102",
+      "card_name": "Energy Retrieval",
+      "rarity": "Uncommon",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-81"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "82/102",
+      "card_name": "Full Heal",
+      "rarity": "Uncommon",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-82"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "83/102",
+      "card_name": "Maintenance",
+      "rarity": "Uncommon",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-83"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "84/102",
+      "card_name": "PlusPower",
+      "rarity": "Uncommon",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-84"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "85/102",
+      "card_name": "Pokémon Center",
+      "rarity": "Uncommon",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-85"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "86/102",
+      "card_name": "Pokémon Flute",
+      "rarity": "Uncommon",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-86"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "87/102",
+      "card_name": "Pokédex",
+      "rarity": "Uncommon",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-87"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "88/102",
+      "card_name": "Professor Oak",
+      "rarity": "Uncommon",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-88"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "89/102",
+      "card_name": "Revive",
+      "rarity": "Uncommon",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-89"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "90/102",
+      "card_name": "Super Potion",
+      "rarity": "Uncommon",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-90"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "91/102",
+      "card_name": "Bill",
+      "rarity": "Common",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-91"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "92/102",
+      "card_name": "Energy Removal",
+      "rarity": "Common",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-92"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "93/102",
+      "card_name": "Gust of Wind",
+      "rarity": "Common",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-93"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "94/102",
+      "card_name": "Potion",
+      "rarity": "Common",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-94"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "95/102",
+      "card_name": "Switch",
+      "rarity": "Common",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-95"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "96/102",
+      "card_name": "Double Colorless Energy",
+      "rarity": "Uncommon",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-96"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "97/102",
+      "card_name": "Fighting Energy",
+      "rarity": "Common",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-97"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "98/102",
+      "card_name": "Fire Energy",
+      "rarity": "Common",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-98"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "99/102",
+      "card_name": "Grass Energy",
+      "rarity": "Common",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-99"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "100/102",
+      "card_name": "Lightning Energy",
+      "rarity": "Common",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-100"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "101/102",
+      "card_name": "Psychic Energy",
+      "rarity": "Common",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-101"
+    },
+    {
+      "set_code": "base1",
+      "card_number": "102/102",
+      "card_name": "Water Energy",
+      "rarity": "Common",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base1-102"
+    },
+    {
+      "set_code": "jungle",
+      "card_number": "1/64",
+      "card_name": "Clefable",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base2-1"
+    },
+    {
+      "set_code": "jungle",
+      "card_number": "2/64",
+      "card_name": "Electrode",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base2-2"
+    },
+    {
+      "set_code": "jungle",
+      "card_number": "3/64",
+      "card_name": "Flareon",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base2-3"
+    },
+    {
+      "set_code": "jungle",
+      "card_number": "4/64",
+      "card_name": "Jolteon",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base2-4"
+    },
+    {
+      "set_code": "jungle",
+      "card_number": "5/64",
+      "card_name": "Kangaskhan",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base2-5"
+    },
+    {
+      "set_code": "jungle",
+      "card_number": "6/64",
+      "card_name": "Mr. Mime",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base2-6"
+    },
+    {
+      "set_code": "jungle",
+      "card_number": "7/64",
+      "card_name": "Nidoqueen",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base2-7"
+    },
+    {
+      "set_code": "jungle",
+      "card_number": "8/64",
+      "card_name": "Pidgeot",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base2-8"
+    },
+    {
+      "set_code": "jungle",
+      "card_number": "9/64",
+      "card_name": "Pinsir",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base2-9"
+    },
+    {
+      "set_code": "jungle",
+      "card_number": "10/64",
+      "card_name": "Scyther",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base2-10"
+    },
+    {
+      "set_code": "jungle",
+      "card_number": "11/64",
+      "card_name": "Snorlax",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base2-11"
+    },
+    {
+      "set_code": "jungle",
+      "card_number": "12/64",
+      "card_name": "Vaporeon",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base2-12"
+    },
+    {
+      "set_code": "jungle",
+      "card_number": "13/64",
+      "card_name": "Venomoth",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base2-13"
+    },
+    {
+      "set_code": "jungle",
+      "card_number": "14/64",
+      "card_name": "Victreebel",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base2-14"
+    },
+    {
+      "set_code": "jungle",
+      "card_number": "15/64",
+      "card_name": "Vileplume",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base2-15"
+    },
+    {
+      "set_code": "jungle",
+      "card_number": "16/64",
+      "card_name": "Wigglytuff",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base2-16"
+    },
+    {
+      "set_code": "jungle",
+      "card_number": "60/64",
+      "card_name": "Pikachu",
+      "rarity": "Common",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base2-60"
+    },
+    {
+      "set_code": "jungle",
+      "card_number": "51/64",
+      "card_name": "Eevee",
+      "rarity": "Common",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base2-51"
+    },
+    {
+      "set_code": "fossil",
+      "card_number": "1/62",
+      "card_name": "Aerodactyl",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base3-1"
+    },
+    {
+      "set_code": "fossil",
+      "card_number": "2/62",
+      "card_name": "Articuno",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base3-2"
+    },
+    {
+      "set_code": "fossil",
+      "card_number": "3/62",
+      "card_name": "Ditto",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base3-3"
+    },
+    {
+      "set_code": "fossil",
+      "card_number": "4/62",
+      "card_name": "Dragonite",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base3-4"
+    },
+    {
+      "set_code": "fossil",
+      "card_number": "5/62",
+      "card_name": "Gengar",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base3-5"
+    },
+    {
+      "set_code": "fossil",
+      "card_number": "6/62",
+      "card_name": "Haunter",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base3-6"
+    },
+    {
+      "set_code": "fossil",
+      "card_number": "7/62",
+      "card_name": "Hitmonlee",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base3-7"
+    },
+    {
+      "set_code": "fossil",
+      "card_number": "8/62",
+      "card_name": "Hypno",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base3-8"
+    },
+    {
+      "set_code": "fossil",
+      "card_number": "9/62",
+      "card_name": "Kabutops",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base3-9"
+    },
+    {
+      "set_code": "fossil",
+      "card_number": "10/62",
+      "card_name": "Lapras",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base3-10"
+    },
+    {
+      "set_code": "fossil",
+      "card_number": "11/62",
+      "card_name": "Magneton",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base3-11"
+    },
+    {
+      "set_code": "fossil",
+      "card_number": "12/62",
+      "card_name": "Moltres",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base3-12"
+    },
+    {
+      "set_code": "fossil",
+      "card_number": "13/62",
+      "card_name": "Muk",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base3-13"
+    },
+    {
+      "set_code": "fossil",
+      "card_number": "14/62",
+      "card_name": "Raichu",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base3-14"
+    },
+    {
+      "set_code": "fossil",
+      "card_number": "15/62",
+      "card_name": "Zapdos",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base3-15"
+    },
+    {
+      "set_code": "teamrocket",
+      "card_number": "1/82",
+      "card_name": "Dark Alakazam",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base5-1"
+    },
+    {
+      "set_code": "teamrocket",
+      "card_number": "2/82",
+      "card_name": "Dark Arbok",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base5-2"
+    },
+    {
+      "set_code": "teamrocket",
+      "card_number": "3/82",
+      "card_name": "Dark Blastoise",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base5-3"
+    },
+    {
+      "set_code": "teamrocket",
+      "card_number": "4/82",
+      "card_name": "Dark Charizard",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base5-4"
+    },
+    {
+      "set_code": "teamrocket",
+      "card_number": "5/82",
+      "card_name": "Dark Dragonite",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base5-5"
+    },
+    {
+      "set_code": "teamrocket",
+      "card_number": "6/82",
+      "card_name": "Dark Dugtrio",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base5-6"
+    },
+    {
+      "set_code": "teamrocket",
+      "card_number": "7/82",
+      "card_name": "Dark Golbat",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base5-7"
+    },
+    {
+      "set_code": "teamrocket",
+      "card_number": "8/82",
+      "card_name": "Dark Gyarados",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base5-8"
+    },
+    {
+      "set_code": "teamrocket",
+      "card_number": "9/82",
+      "card_name": "Dark Hypno",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base5-9"
+    },
+    {
+      "set_code": "teamrocket",
+      "card_number": "10/82",
+      "card_name": "Dark Machamp",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base5-10"
+    },
+    {
+      "set_code": "teamrocket",
+      "card_number": "11/82",
+      "card_name": "Dark Magneton",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base5-11"
+    },
+    {
+      "set_code": "teamrocket",
+      "card_number": "12/82",
+      "card_name": "Dark Slowbro",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base5-12"
+    },
+    {
+      "set_code": "teamrocket",
+      "card_number": "13/82",
+      "card_name": "Dark Vileplume",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base5-13"
+    },
+    {
+      "set_code": "teamrocket",
+      "card_number": "14/82",
+      "card_name": "Dark Weezing",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base5-14"
+    },
+    {
+      "set_code": "teamrocket",
+      "card_number": "83/82",
+      "card_name": "Dark Raichu",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/base5-83"
+    },
+    {
+      "set_code": "neo1",
+      "card_number": "9/111",
+      "card_name": "Lugia",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/neo1-9"
+    },
+    {
+      "set_code": "neo1",
+      "card_number": "17/111",
+      "card_name": "Typhlosion",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/neo1-17"
+    },
+    {
+      "set_code": "neo1",
+      "card_number": "18/111",
+      "card_name": "Typhlosion",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/neo1-18"
+    },
+    {
+      "set_code": "neo2",
+      "card_number": "1/75",
+      "card_name": "Espeon",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/neo2-1"
+    },
+    {
+      "set_code": "neo2",
+      "card_number": "13/75",
+      "card_name": "Umbreon",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/neo2-13"
+    },
+    {
+      "set_code": "neo3",
+      "card_number": "65/64",
+      "card_name": "Shining Gyarados",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/neo3-65"
+    },
+    {
+      "set_code": "neo4",
+      "card_number": "107/105",
+      "card_name": "Shining Charizard",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/neo4-107"
+    },
+    {
+      "set_code": "neo4",
+      "card_number": "109/105",
+      "card_name": "Shining Mewtwo",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/neo4-109"
+    },
+    {
+      "set_code": "ex16",
+      "card_number": "6/108",
+      "card_name": "Charizard",
+      "rarity": "Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/ex16-6"
+    },
+    {
+      "set_code": "swsh7",
+      "card_number": "215/203",
+      "card_name": "Umbreon VMAX",
+      "rarity": "Secret Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/swsh7-215"
+    },
+    {
+      "set_code": "swsh7",
+      "card_number": "218/203",
+      "card_name": "Rayquaza VMAX",
+      "rarity": "Secret Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/swsh7-218"
+    },
+    {
+      "set_code": "swsh7",
+      "card_number": "212/203",
+      "card_name": "Sylveon VMAX",
+      "rarity": "Secret Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/swsh7-212"
+    },
+    {
+      "set_code": "swsh7",
+      "card_number": "205/203",
+      "card_name": "Leafeon VMAX",
+      "rarity": "Secret Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/swsh7-205"
+    },
+    {
+      "set_code": "swsh7",
+      "card_number": "209/203",
+      "card_name": "Glaceon VMAX",
+      "rarity": "Secret Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/swsh7-209"
+    },
+    {
+      "set_code": "swsh8",
+      "card_number": "271/264",
+      "card_name": "Gengar VMAX",
+      "rarity": "Secret Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/swsh8-271"
+    },
+    {
+      "set_code": "swsh8",
+      "card_number": "270/264",
+      "card_name": "Espeon VMAX",
+      "rarity": "Secret Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/swsh8-270"
+    },
+    {
+      "set_code": "swsh11",
+      "card_number": "186/196",
+      "card_name": "Giratina V",
+      "rarity": "Ultra Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/swsh11-186"
+    },
+    {
+      "set_code": "swsh12",
+      "card_number": "186/195",
+      "card_name": "Lugia V",
+      "rarity": "Ultra Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/swsh12-186"
+    },
+    {
+      "set_code": "swsh12pt5",
+      "card_number": "GG70/GG70",
+      "card_name": "Arceus VSTAR",
+      "rarity": "Secret Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/swsh12.5gg-GG70"
+    },
+    {
+      "set_code": "swsh12pt5",
+      "card_number": "GG69/GG70",
+      "card_name": "Giratina VSTAR",
+      "rarity": "Secret Rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/swsh12.5gg-GG69"
+    },
+    {
+      "set_code": "sv1",
+      "card_number": "251/198",
+      "card_name": "Miriam",
+      "rarity": "Special illustration rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/sv01-251"
+    },
+    {
+      "set_code": "sv2",
+      "card_number": "203/193",
+      "card_name": "Magikarp",
+      "rarity": "Illustration rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/sv02-203"
+    },
+    {
+      "set_code": "sv2",
+      "card_number": "269/193",
+      "card_name": "Iono",
+      "rarity": "Special illustration rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/sv02-269"
+    },
+    {
+      "set_code": "sv3",
+      "card_number": "223/197",
+      "card_name": "Charizard ex",
+      "rarity": "Special illustration rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/sv03-223"
+    },
+    {
+      "set_code": "sv3pt5",
+      "card_number": "199/165",
+      "card_name": "Charizard ex",
+      "rarity": "Special illustration rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/sv03.5-199"
+    },
+    {
+      "set_code": "sv3pt5",
+      "card_number": "200/165",
+      "card_name": "Blastoise ex",
+      "rarity": "Special illustration rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/sv03.5-200"
+    },
+    {
+      "set_code": "sv3pt5",
+      "card_number": "198/165",
+      "card_name": "Venusaur ex",
+      "rarity": "Special illustration rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/sv03.5-198"
+    },
+    {
+      "set_code": "sv3pt5",
+      "card_number": "173/165",
+      "card_name": "Pikachu",
+      "rarity": "Illustration rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/sv03.5-173"
+    },
+    {
+      "set_code": "sv3pt5",
+      "card_number": "201/165",
+      "card_name": "Alakazam ex",
+      "rarity": "Special illustration rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/sv03.5-201"
+    },
+    {
+      "set_code": "sv3pt5",
+      "card_number": "202/165",
+      "card_name": "Zapdos ex",
+      "rarity": "Special illustration rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/sv03.5-202"
+    },
+    {
+      "set_code": "sv4pt5",
+      "card_number": "232/091",
+      "card_name": "Mew ex",
+      "rarity": "Special illustration rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/sv04.5-232"
+    },
+    {
+      "set_code": "sv4pt5",
+      "card_number": "234/091",
+      "card_name": "Charizard ex",
+      "rarity": "Special illustration rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/sv04.5-234"
+    },
+    {
+      "set_code": "sv6",
+      "card_number": "214/167",
+      "card_name": "Greninja ex",
+      "rarity": "Special illustration rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/sv06-214"
+    },
+    {
+      "set_code": "sv8",
+      "card_number": "238/191",
+      "card_name": "Pikachu ex",
+      "rarity": "Special illustration rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/sv08-238"
+    },
+    {
+      "set_code": "sv8pt5",
+      "card_number": "161/131",
+      "card_name": "Umbreon ex",
+      "rarity": "Special illustration rare",
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://api.tcgdex.net/v2/en/cards/sv08.5-161"
+    }
+  ]
+}

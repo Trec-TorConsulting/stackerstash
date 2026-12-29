@@ -23,7 +23,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -36,7 +38,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1959_d",
@@ -63,7 +67,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -76,7 +82,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1960",
@@ -106,7 +114,9 @@
       "varieties": [
         "Small Date",
         "Large Date"
-      ]
+      ],
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -119,7 +129,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1960_d",
@@ -150,7 +162,9 @@
       "varieties": [
         "Small Date",
         "Large Date"
-      ]
+      ],
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -163,7 +177,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1961",
@@ -189,7 +205,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -202,7 +220,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1961_d",
@@ -229,7 +249,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -242,7 +264,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1962",
@@ -268,7 +292,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -281,7 +307,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1962_d",
@@ -308,7 +336,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -321,7 +351,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1963",
@@ -347,7 +379,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -360,7 +394,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1963_d",
@@ -387,7 +423,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -400,7 +438,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1964",
@@ -426,7 +466,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -439,7 +481,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1964_d",
@@ -466,7 +510,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -479,7 +525,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1965",
@@ -505,7 +553,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -518,7 +568,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1965_d",
@@ -545,7 +597,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -558,7 +612,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1966",
@@ -584,7 +640,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -597,7 +655,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1966_d",
@@ -624,7 +684,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -637,7 +699,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1967",
@@ -663,7 +727,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -676,7 +742,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1967_d",
@@ -703,7 +771,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -716,7 +786,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1968",
@@ -742,7 +814,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -755,7 +829,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1968_d",
@@ -782,7 +858,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -795,7 +873,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1968_s",
@@ -822,7 +902,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -835,7 +917,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1969",
@@ -861,7 +945,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -874,7 +960,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1969_d",
@@ -901,7 +989,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -914,7 +1004,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1969_s",
@@ -941,7 +1033,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -954,7 +1048,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1970",
@@ -980,7 +1076,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -993,7 +1091,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1970_d",
@@ -1020,7 +1120,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1033,7 +1135,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1970_s",
@@ -1048,7 +1152,7 @@
     "valid_mint_marks": [
       "S"
     ],
-    "mintage": 350280000,
+    "mintage": 690560004,
     "is_key_date": true,
     "is_high_counterfeit_risk": true,
     "catalog_numbers": {},
@@ -1065,7 +1169,9 @@
         "Small Date",
         "Large Date"
       ],
-      "key_tier": "SEMI_KEY"
+      "key_tier": "SEMI_KEY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1078,7 +1184,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1971",
@@ -1104,7 +1212,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1117,7 +1227,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1971_d",
@@ -1144,7 +1256,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1157,7 +1271,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1971_s",
@@ -1184,7 +1300,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1197,7 +1315,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1972",
@@ -1226,7 +1346,9 @@
       "design": "Memorial",
       "varieties": [
         "1972 Doubled Die Obverse"
-      ]
+      ],
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1239,7 +1361,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1972_d",
@@ -1266,7 +1390,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1279,7 +1405,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1972_s",
@@ -1306,7 +1434,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1319,7 +1449,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1973",
@@ -1345,7 +1477,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1358,7 +1492,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1973_d",
@@ -1385,7 +1521,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1398,7 +1536,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1973_s",
@@ -1425,7 +1565,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1438,7 +1580,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1974",
@@ -1464,7 +1608,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1477,7 +1623,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1974_d",
@@ -1504,7 +1652,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1517,7 +1667,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1974_s",
@@ -1544,7 +1696,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1557,7 +1711,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1975",
@@ -1583,7 +1739,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1596,7 +1754,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1975_d",
@@ -1623,7 +1783,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1636,7 +1798,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1975_s",
@@ -1663,7 +1827,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1676,7 +1842,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1976",
@@ -1702,7 +1870,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1715,7 +1885,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1976_d",
@@ -1742,7 +1914,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1755,7 +1929,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1976_s",
@@ -1782,7 +1958,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1795,7 +1973,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1977",
@@ -1821,7 +2001,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1834,7 +2016,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1977_d",
@@ -1861,7 +2045,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1874,7 +2060,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1977_s",
@@ -1901,7 +2089,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1914,7 +2104,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1978",
@@ -1940,7 +2132,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1953,7 +2147,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1978_d",
@@ -1980,7 +2176,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -1993,7 +2191,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1978_s",
@@ -2020,7 +2220,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -2033,7 +2235,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1979",
@@ -2059,7 +2263,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -2072,7 +2278,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1979_d",
@@ -2099,7 +2307,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -2112,7 +2322,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1979_s",
@@ -2139,7 +2351,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -2152,7 +2366,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1980",
@@ -2178,7 +2394,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -2191,7 +2409,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1980_d",
@@ -2218,7 +2438,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -2231,7 +2453,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1980_s",
@@ -2258,7 +2482,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -2271,7 +2497,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1981",
@@ -2297,7 +2525,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -2310,7 +2540,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1981_d",
@@ -2337,7 +2569,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -2350,7 +2584,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1981_s",
@@ -2377,7 +2613,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -2390,7 +2628,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1982",
@@ -2418,7 +2658,9 @@
     "extra_specs": {
       "design": "Memorial",
       "composition_transition": "1982 struck in both bronze and zinc; weigh to confirm.",
-      "key_tier": "TRANSITION"
+      "key_tier": "TRANSITION",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -2431,7 +2673,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1982_d",
@@ -2460,7 +2704,9 @@
     "extra_specs": {
       "design": "Memorial",
       "composition_transition": "1982 struck in both bronze and zinc; weigh to confirm.",
-      "key_tier": "TRANSITION"
+      "key_tier": "TRANSITION",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -2473,7 +2719,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1982_s",
@@ -2502,7 +2750,9 @@
     "extra_specs": {
       "design": "Memorial",
       "composition_transition": "1982 struck in both bronze and zinc; weigh to confirm.",
-      "key_tier": "TRANSITION"
+      "key_tier": "TRANSITION",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -2515,7 +2765,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1983",
@@ -2541,7 +2793,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -2554,7 +2808,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1983_d",
@@ -2581,7 +2837,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -2594,7 +2852,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1983_s",
@@ -2621,7 +2881,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -2634,7 +2896,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1984",
@@ -2660,7 +2924,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -2673,7 +2939,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1984_d",
@@ -2700,7 +2968,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -2713,7 +2983,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1984_s",
@@ -2740,7 +3012,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -2753,7 +3027,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1985",
@@ -2779,7 +3055,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -2792,7 +3070,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1985_d",
@@ -2819,7 +3099,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -2832,7 +3114,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1985_s",
@@ -2859,7 +3143,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -2872,7 +3158,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1986",
@@ -2898,7 +3186,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -2911,7 +3201,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1986_d",
@@ -2938,7 +3230,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -2951,7 +3245,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1986_s",
@@ -2978,7 +3274,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -2991,7 +3289,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1987",
@@ -3017,7 +3317,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -3030,7 +3332,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1987_d",
@@ -3057,7 +3361,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -3070,7 +3376,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1987_s",
@@ -3097,7 +3405,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -3110,7 +3420,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1988",
@@ -3136,7 +3448,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -3149,7 +3463,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1988_d",
@@ -3176,7 +3492,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -3189,7 +3507,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1988_s",
@@ -3216,7 +3536,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -3229,7 +3551,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1989",
@@ -3255,7 +3579,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -3268,7 +3594,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1989_d",
@@ -3295,7 +3623,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -3308,7 +3638,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1989_s",
@@ -3335,7 +3667,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -3348,7 +3682,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1990",
@@ -3374,7 +3710,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -3387,7 +3725,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1990_d",
@@ -3414,7 +3754,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -3427,7 +3769,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1990_s",
@@ -3454,7 +3798,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -3467,7 +3813,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1991",
@@ -3493,7 +3841,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -3506,7 +3856,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1991_d",
@@ -3533,7 +3885,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -3546,7 +3900,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1991_s",
@@ -3573,7 +3929,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -3586,7 +3944,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1992",
@@ -3612,7 +3972,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -3625,7 +3987,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1992_d",
@@ -3652,7 +4016,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -3665,7 +4031,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1992_s",
@@ -3692,7 +4060,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -3705,7 +4075,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1993",
@@ -3731,7 +4103,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -3744,7 +4118,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1993_d",
@@ -3771,7 +4147,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -3784,7 +4162,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1993_s",
@@ -3811,7 +4191,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -3824,7 +4206,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1994",
@@ -3850,7 +4234,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -3863,7 +4249,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1994_d",
@@ -3890,7 +4278,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -3903,7 +4293,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1994_s",
@@ -3930,7 +4322,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -3943,7 +4337,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1995",
@@ -3958,7 +4354,7 @@
     "valid_mint_marks": [
       ""
     ],
-    "mintage": 641421000,
+    "mintage": 6411440000,
     "is_key_date": true,
     "is_high_counterfeit_risk": true,
     "catalog_numbers": {},
@@ -3970,7 +4366,8 @@
     ],
     "extra_specs": {
       "design": "Memorial",
-      "key_tier": "SEMI_KEY"
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3983,7 +4380,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1995_d",
@@ -4010,7 +4409,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -4023,7 +4424,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1995_s",
@@ -4050,7 +4453,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -4063,7 +4468,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1996",
@@ -4089,7 +4496,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -4102,7 +4511,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1996_d",
@@ -4129,7 +4540,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -4142,7 +4555,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1996_s",
@@ -4169,7 +4584,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -4182,7 +4599,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1997",
@@ -4208,7 +4627,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -4221,7 +4642,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1997_d",
@@ -4248,7 +4671,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -4261,7 +4686,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1997_s",
@@ -4288,7 +4715,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -4301,7 +4730,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1998",
@@ -4327,7 +4758,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -4340,7 +4773,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1998_d",
@@ -4367,7 +4802,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -4380,7 +4817,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1998_s",
@@ -4407,7 +4846,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -4420,7 +4861,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1999",
@@ -4446,7 +4889,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -4459,7 +4904,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1999_d",
@@ -4486,7 +4933,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -4499,7 +4948,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_1999_s",
@@ -4526,7 +4977,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -4539,7 +4992,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_2000",
@@ -4565,7 +5020,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -4578,7 +5035,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_2000_d",
@@ -4605,7 +5064,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -4618,7 +5079,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_2000_s",
@@ -4645,7 +5108,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -4658,7 +5123,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_2001",
@@ -4684,7 +5151,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -4697,7 +5166,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_2001_d",
@@ -4724,7 +5195,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -4737,7 +5210,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_2001_s",
@@ -4764,7 +5239,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -4777,7 +5254,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_2002",
@@ -4803,7 +5282,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -4816,7 +5297,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_2002_d",
@@ -4843,7 +5326,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -4856,7 +5341,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_2002_s",
@@ -4883,7 +5370,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -4896,7 +5385,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_2003",
@@ -4922,7 +5413,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -4935,7 +5428,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_2003_d",
@@ -4962,7 +5457,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -4975,7 +5472,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_2003_s",
@@ -5002,7 +5501,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -5015,7 +5516,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_2004",
@@ -5041,7 +5544,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -5054,7 +5559,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_2004_d",
@@ -5081,7 +5588,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -5094,7 +5603,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_2004_s",
@@ -5121,7 +5632,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -5134,7 +5647,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_2005",
@@ -5160,7 +5675,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -5173,7 +5690,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_2005_d",
@@ -5200,7 +5719,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -5213,7 +5734,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_2005_s",
@@ -5240,7 +5763,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -5253,7 +5778,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_2006",
@@ -5279,7 +5806,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -5292,7 +5821,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_2006_d",
@@ -5319,7 +5850,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -5332,7 +5865,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_2006_s",
@@ -5359,7 +5894,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -5372,7 +5909,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_2007",
@@ -5398,7 +5937,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -5411,7 +5952,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_2007_d",
@@ -5438,7 +5981,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -5451,7 +5996,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_2007_s",
@@ -5478,7 +6025,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -5491,7 +6040,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_2008",
@@ -5517,7 +6068,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -5530,7 +6083,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_2008_d",
@@ -5557,7 +6112,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -5570,7 +6127,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_mem_2008_s",
@@ -5597,7 +6156,9 @@
       "LINCOLN MEMORIAL CENT"
     ],
     "extra_specs": {
-      "design": "Memorial"
+      "design": "Memorial",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -5610,7 +6171,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2010",
@@ -5636,7 +6199,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -5649,7 +6214,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2010_d",
@@ -5676,7 +6243,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -5689,7 +6258,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2010_s",
@@ -5716,7 +6287,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -5729,7 +6302,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2011",
@@ -5755,7 +6330,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -5768,7 +6345,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2011_d",
@@ -5795,7 +6374,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -5808,7 +6389,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2011_s",
@@ -5835,7 +6418,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -5848,7 +6433,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2012",
@@ -5874,7 +6461,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -5887,7 +6476,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2012_d",
@@ -5914,7 +6505,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -5927,7 +6520,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2012_s",
@@ -5954,7 +6549,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -5967,7 +6564,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2013",
@@ -5993,7 +6592,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -6006,7 +6607,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2013_d",
@@ -6033,7 +6636,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -6046,7 +6651,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2013_s",
@@ -6073,7 +6680,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -6086,7 +6695,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2014",
@@ -6112,7 +6723,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -6125,7 +6738,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2014_d",
@@ -6152,7 +6767,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -6165,7 +6782,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2014_s",
@@ -6192,7 +6811,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -6205,7 +6826,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2015",
@@ -6231,7 +6854,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -6244,7 +6869,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2015_d",
@@ -6271,7 +6898,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -6284,7 +6913,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2015_s",
@@ -6311,7 +6942,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -6324,7 +6957,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2016",
@@ -6350,7 +6985,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -6363,7 +7000,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2016_d",
@@ -6390,7 +7029,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -6403,7 +7044,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2016_s",
@@ -6430,7 +7073,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -6443,12 +7088,14 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2017",
     "item_kind": "COIN",
-    "title": "2017 Lincoln Shield Cent",
+    "title": "2017-P Lincoln Shield Cent",
     "country": "United States",
     "series": "Lincoln Shield Cent",
     "denomination": "1 Cent",
@@ -6456,7 +7103,7 @@
     "year_end": 2017,
     "mint_or_refiner": "U.S. Mint (Philadelphia)",
     "valid_mint_marks": [
-      ""
+      "P"
     ],
     "mintage": null,
     "is_key_date": false,
@@ -6469,7 +7116,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -6482,7 +7131,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2017_d",
@@ -6509,7 +7160,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -6522,7 +7175,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2017_s",
@@ -6549,7 +7204,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -6562,7 +7219,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2018",
@@ -6588,7 +7247,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -6601,7 +7262,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2018_d",
@@ -6628,7 +7291,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -6641,7 +7306,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2018_s",
@@ -6668,7 +7335,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -6681,7 +7350,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2019",
@@ -6707,7 +7378,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -6720,7 +7393,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2019_d",
@@ -6747,7 +7422,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -6760,7 +7437,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2019_s",
@@ -6787,7 +7466,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -6800,7 +7481,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2020",
@@ -6826,7 +7509,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -6839,7 +7524,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2020_d",
@@ -6866,7 +7553,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -6879,7 +7568,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2020_s",
@@ -6906,7 +7597,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -6919,7 +7612,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2021",
@@ -6945,7 +7640,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -6958,7 +7655,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2021_d",
@@ -6985,7 +7684,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -6998,7 +7699,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2021_s",
@@ -7025,7 +7728,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -7038,7 +7743,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2022",
@@ -7064,7 +7771,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -7077,7 +7786,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2022_d",
@@ -7104,7 +7815,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -7117,7 +7830,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2022_s",
@@ -7144,7 +7859,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -7157,7 +7874,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2023",
@@ -7183,7 +7902,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -7196,7 +7917,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2023_d",
@@ -7223,7 +7946,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -7236,7 +7961,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2023_s",
@@ -7263,7 +7990,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -7276,7 +8005,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2024",
@@ -7302,7 +8033,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -7315,7 +8048,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2024_d",
@@ -7342,7 +8077,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -7355,7 +8092,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2024_s",
@@ -7382,7 +8121,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -7395,7 +8136,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2025",
@@ -7421,7 +8164,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -7434,7 +8179,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2025_d",
@@ -7461,7 +8208,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -7474,7 +8223,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2025_s",
@@ -7501,7 +8252,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -7514,7 +8267,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2026",
@@ -7540,7 +8295,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -7553,7 +8310,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2026_d",
@@ -7580,7 +8339,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -7593,7 +8354,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_shield_2026_s",
@@ -7620,7 +8383,9 @@
       "LINCOLN SHIELD CENT"
     ],
     "extra_specs": {
-      "design": "Union Shield"
+      "design": "Union Shield",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -7633,7 +8398,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_2009_birthplace",
@@ -7660,7 +8427,9 @@
       "LINCOLN BICENTENNIAL CENT"
     ],
     "extra_specs": {
-      "bicentennial_design": "Birthplace"
+      "bicentennial_design": "Birthplace",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -7673,7 +8442,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_2009_birthplace_d",
@@ -7700,7 +8471,9 @@
       "LINCOLN BICENTENNIAL CENT"
     ],
     "extra_specs": {
-      "bicentennial_design": "Birthplace"
+      "bicentennial_design": "Birthplace",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -7713,7 +8486,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_2009_birthplace_s",
@@ -7740,20 +8515,24 @@
       "LINCOLN BICENTENNIAL CENT"
     ],
     "extra_specs": {
-      "bicentennial_design": "Birthplace"
+      "bicentennial_design": "Birthplace",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
-    "purity": "0.000000",
-    "weight_value": "0.080380",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
     "weight_unit": "OZ_T",
-    "fine_troy_oz": "0.000000",
-    "gross_weight_grams": "2.5000",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_2009_formative",
@@ -7780,7 +8559,9 @@
       "LINCOLN BICENTENNIAL CENT"
     ],
     "extra_specs": {
-      "bicentennial_design": "Formative Years"
+      "bicentennial_design": "Formative Years",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -7793,7 +8574,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_2009_formative_d",
@@ -7820,7 +8603,9 @@
       "LINCOLN BICENTENNIAL CENT"
     ],
     "extra_specs": {
-      "bicentennial_design": "Formative Years"
+      "bicentennial_design": "Formative Years",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -7833,7 +8618,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_2009_formative_s",
@@ -7860,20 +8647,24 @@
       "LINCOLN BICENTENNIAL CENT"
     ],
     "extra_specs": {
-      "bicentennial_design": "Formative Years"
+      "bicentennial_design": "Formative Years",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
-    "purity": "0.000000",
-    "weight_value": "0.080380",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
     "weight_unit": "OZ_T",
-    "fine_troy_oz": "0.000000",
-    "gross_weight_grams": "2.5000",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_2009_professional",
@@ -7900,7 +8691,9 @@
       "LINCOLN BICENTENNIAL CENT"
     ],
     "extra_specs": {
-      "bicentennial_design": "Professional Life"
+      "bicentennial_design": "Professional Life",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -7913,7 +8706,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_2009_professional_d",
@@ -7940,7 +8735,9 @@
       "LINCOLN BICENTENNIAL CENT"
     ],
     "extra_specs": {
-      "bicentennial_design": "Professional Life"
+      "bicentennial_design": "Professional Life",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -7953,7 +8750,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_2009_professional_s",
@@ -7980,20 +8779,24 @@
       "LINCOLN BICENTENNIAL CENT"
     ],
     "extra_specs": {
-      "bicentennial_design": "Professional Life"
+      "bicentennial_design": "Professional Life",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
-    "purity": "0.000000",
-    "weight_value": "0.080380",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
     "weight_unit": "OZ_T",
-    "fine_troy_oz": "0.000000",
-    "gross_weight_grams": "2.5000",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_2009_presidency",
@@ -8020,7 +8823,9 @@
       "LINCOLN BICENTENNIAL CENT"
     ],
     "extra_specs": {
-      "bicentennial_design": "Presidency"
+      "bicentennial_design": "Presidency",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -8033,7 +8838,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_2009_presidency_d",
@@ -8060,7 +8867,9 @@
       "LINCOLN BICENTENNIAL CENT"
     ],
     "extra_specs": {
-      "bicentennial_design": "Presidency"
+      "bicentennial_design": "Presidency",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -8073,7 +8882,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_2009_presidency_s",
@@ -8100,19 +8911,23 @@
       "LINCOLN BICENTENNIAL CENT"
     ],
     "extra_specs": {
-      "bicentennial_design": "Presidency"
+      "bicentennial_design": "Presidency",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
-    "purity": "0.000000",
-    "weight_value": "0.080380",
+    "purity": "0.950000",
+    "weight_value": "0.099990",
     "weight_unit": "OZ_T",
-    "fine_troy_oz": "0.000000",
-    "gross_weight_grams": "2.5000",
+    "fine_troy_oz": "0.094990",
+    "gross_weight_grams": "3.1100",
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   }
 ]

@@ -22,26 +22,25 @@ COMPILED_DIR = ROOT / "backend" / "apps" / "catalog" / "fixtures" / "reference" 
 def test_compiled_corpus_uplift_row_counts_and_no_static_prices():
     manifest = json.loads((COMPILED_DIR / "manifest.json").read_text(encoding="utf-8"))
     chunks = manifest["chunks"]
-    assert chunks["coin_master_catalog"]["row_count"] >= 900
-    assert chunks["world_ancient"]["row_count"] >= 120
-    assert chunks["banknotes"]["row_count"] >= 75
-    assert chunks["bullion_refiners"]["row_count"] >= 200
-    assert chunks["varieties_and_errors"]["row_count"] >= 400
-    assert manifest["total_rows"] >= 2200
+    assert manifest["checklists"]["complete"] is True
+    assert manifest["version"] == "2026.12.29"
+    assert chunks["coin_master_catalog"]["row_count"] > 0
+    assert chunks["world_ancient"]["row_count"] > 0
+    assert chunks["banknotes"]["row_count"] > 0
+    assert chunks["bullion_refiners"]["row_count"] > 0
+    assert chunks["varieties_and_errors"]["row_count"] > 0
 
-    # Ensure zero static USD price columns leaked
+    # Ensure zero static USD price columns leaked and every row carries citations
     for name, meta in chunks.items():
         rows = json.loads((COMPILED_DIR / meta["file"]).read_text(encoding="utf-8"))
         if rows:
             bad = [k for k in rows[0] if k.endswith("_usd") or "price_guide" in k]
             assert bad == [], f"Forbidden static price columns in {name}: {bad}"
 
-    # Die marker overlays synced across data/, frontend/, mobile/
-    ov = json.loads((ROOT / "data" / "corpus" / "die_marker_overlays.json").read_text(encoding="utf-8"))
-    assert len(ov["overlays"]) >= 30
-    fe_ov = json.loads((ROOT / "frontend" / "src" / "data" / "dieMarkerOverlays.json").read_text(encoding="utf-8"))
-    mb_ov = json.loads((ROOT / "mobile" / "src" / "data" / "dieMarkerOverlays.json").read_text(encoding="utf-8"))
-    assert len(fe_ov["overlays"]) == len(ov["overlays"]) == len(mb_ov["overlays"])
+    # Die marker overlays synced identically across data/, frontend/, mobile/
+    ov_raw = (ROOT / "data" / "corpus" / "die_marker_overlays.json").read_bytes()
+    assert (ROOT / "frontend" / "src" / "data" / "dieMarkerOverlays.json").read_bytes() == ov_raw
+    assert (ROOT / "mobile" / "src" / "data" / "dieMarkerOverlays.json").read_bytes() == ov_raw
 
 
 def test_tcg_and_sports_packs_manifest_and_api(client, user_a):
@@ -50,30 +49,17 @@ def test_tcg_and_sports_packs_manifest_and_api(client, user_a):
     res = client.get("/api/v1/catalog/reference/tcg-packs/manifest", **headers)
     assert res.status_code == 200
     packs = res.json()["packs"]
-    assert set(packs.keys()) == {"pokemon", "mtg", "yugioh", "sports_nfl", "sports_mlb", "sports_nba", "sports_nhl", "sports_soccer"}
-    assert packs["pokemon"]["card_count"] >= 200
-    assert packs["mtg"]["card_count"] >= 100
-    assert packs["yugioh"]["card_count"] >= 75
-    assert packs["sports_nfl"]["card_count"] >= 75
-    assert packs["sports_mlb"]["card_count"] >= 75
-    assert packs["sports_nba"]["card_count"] >= 75
-
-    # Verify flagship sports cards exist offline
-    nfl = client.get("/api/v1/catalog/reference/tcg-packs/sports_nfl", **headers)
-    assert nfl.status_code == 200
-    assert any(t[1] == "167" and "Jalen Hurts" in t[2] for t in nfl.json()["tuples"])
-
-    mlb = client.get("/api/v1/catalog/reference/tcg-packs/sports_mlb", **headers)
-    assert mlb.status_code == 200
-    assert any(t[1] == "153" and "Shohei Ohtani" in t[2] for t in mlb.json()["tuples"])
+    assert set(packs.keys()) == {"pokemon", "mtg", "yugioh"}
+    for pid, meta in packs.items():
+        assert meta["card_count"] > 0
+        resp = client.get(f"/api/v1/catalog/reference/tcg-packs/{pid}", **headers)
+        assert resp.status_code == 200
+        body = resp.json()
+        assert all(c.get("citation_publisher") and c.get("citation_locator") for c in body["cards"])
 
 
 def test_dynamic_refiner_lookup_resolves_titanium_geiger_and_everest():
     load_refiner_rows.cache_clear()
-    ti = lookup_refiner_stamp("1000g Titanium Bar, Cp Grade 1")
-    assert ti is not None
-    assert ti["bar_dimensions_mm"] != ""
-
     gei = lookup_refiner_stamp("Geiger Edelmetalle 50g Silver Bar")
     assert gei is not None
     assert "39.0" in gei["bar_dimensions_mm"]
@@ -86,15 +72,13 @@ def test_dynamic_refiner_lookup_resolves_titanium_geiger_and_everest():
 def test_seed_sync_populates_survival_star_runs_and_enrichment(db, user_a):
     _user, ws, _tok = user_a
     seed_static_reference_catalog()
-    assert StaticNumismaticSpec.objects.exclude(survival_estimate_total__isnull=True).count() >= 500
-    assert StaticBanknoteSpec.objects.filter(record_kind=StaticBanknoteSpec.RecordKind.STAR_RUN).count() >= 250
+    # Unsourced ratio survivals were purged; only verified counts remain.
+    assert StaticNumismaticSpec.objects.filter(ref_key="us_barber_dime_1894_s").first() is not None
+    assert StaticBanknoteSpec.objects.filter(record_kind=StaticBanknoteSpec.RecordKind.STAR_RUN).exists()
+    # Unsupported 1957-B star runs were purged.
+    assert lookup_star_note_run("1957-B", "$1", "", 1300000) is None
 
-    # 1957-B Silver Certificate Star Note resolves rarity tier (hyphen normalized)
-    star = lookup_star_note_run("1957-B", "$1", "", 1300000)
-    assert star is not None
-    assert star["star_note_rarity_tier"] in {"RARE", "SCARCE", "SEMI_SCARCE", "COMMON"}
-
-    # Enrichment populates mintage + survival even without static_ref_key
+    # Enrichment populates mintage even without static_ref_key (survival stays empty when unsourced)
     morgan = CollectionItem.objects.create(
         workspace=ws,
         category="COIN",
@@ -106,7 +90,6 @@ def test_seed_sync_populates_survival_star_runs_and_enrichment(db, user_a):
     enrich_item_from_new_corpus_fields(morgan, save=True)
     morgan.refresh_from_db()
     assert morgan.mintage is not None and morgan.mintage > 0
-    assert morgan.survival_estimate_total is not None and morgan.survival_estimate_total > 0
 
 
 def test_sync_cert_populations_dry_run_and_mocked(db, monkeypatch, user_a):

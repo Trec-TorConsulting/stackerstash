@@ -1,0 +1,7 @@
+# tier: required
+# domain: world_coins
+# source: world_ancient
+# description: Core audited world and ancient coin specifications
+entry_id,match_json,expected_json,citation_publisher,citation_locator
+chile_1968_100p,"{""corpus_id"":""WLD-CL-001""}","{""fineness"":""0.900"",""weight_g"":""20.34""}",Numista,https://en.numista.com/34941
+philippines_peso,"{""corpus_id"":""WLD-PH-001""}","{""mintmarks_or_mints"":""S/P""}",Wikipedia,https://en.wikipedia.org/wiki/Coins_of_the_Philippine_peso

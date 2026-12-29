@@ -166,46 +166,11 @@ export function routeCatalogCodeToField(
   return {};
 }
 
-export function findDieMarkerOverlay(opts: {
-  series?: string;
-  title?: string;
-  year?: string | number | null;
-  mintMark?: string;
-  catalogCode?: string;
-}): DieMarkerOverlayDef {
-  const overlays = (overlayData.overlays || []) as DieMarkerOverlayDef[];
-  const yearNum = opts.year ? parseInt(String(opts.year), 10) : NaN;
-  const mm = (opts.mintMark || "").trim().toUpperCase();
-  const seriesBlob = `${opts.series || ""} ${opts.title || ""}`.toLowerCase();
-  const code = (opts.catalogCode || "").trim().toUpperCase();
-
-  const exact = overlays.find((o) => {
-    if (o.series === "*") return false;
-    const sMatch = seriesBlob.includes(o.series.toLowerCase()) ||
-      (o.series.toLowerCase().includes("wisconsin") && seriesBlob.includes("wisconsin")) ||
-      (o.series.toLowerCase().includes("lincoln") && seriesBlob.includes("lincoln")) ||
-      (o.series.toLowerCase().includes("buffalo") && seriesBlob.includes("buffalo") && seriesBlob.includes("nickel")) ||
-      (o.series.toLowerCase().includes("capped bust") && seriesBlob.includes("bust")) ||
-      (o.series.toLowerCase().includes("large cent") && seriesBlob.includes("large cent"));
-    if (!sMatch) return false;
-    if (o.year && !Number.isNaN(yearNum) && o.year !== yearNum) return false;
-    if (o.mint_mark && mm && o.mint_mark !== mm) return false;
-    if (o.catalog_code && code && o.catalog_code === code) return true;
-    return Boolean(o.year && !Number.isNaN(yearNum) && o.year === yearNum);
-  });
-
-  if (exact) return exact;
-
-  const bySeries = overlays.find((o) => {
-    if (o.series === "*" || o.year) return false;
-    return seriesBlob.includes(o.series.toLowerCase()) ||
-      (o.series.toLowerCase().includes("capped bust") && seriesBlob.includes("bust")) ||
-      (o.series.toLowerCase().includes("large cent") && seriesBlob.includes("large cent"));
-  });
-
-  if (bySeries) return bySeries;
-
-  return overlays[overlays.length - 1];
+// No fallback: callers hide the overlay when nothing matches.
+export function findDieMarkerOverlay(
+  opts: Parameters<typeof findSpecificDieMarkerOverlay>[0]
+): DieMarkerOverlayDef | null {
+  return findSpecificDieMarkerOverlay(opts);
 }
 
 const PROOF_OR_MINT_SET_RE = /\b(?:proof|mint|prestige|premier)\s+set\b/i;

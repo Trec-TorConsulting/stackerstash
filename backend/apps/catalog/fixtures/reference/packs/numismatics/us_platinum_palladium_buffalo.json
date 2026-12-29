@@ -25,7 +25,10 @@
     "secondary_keywords": [
       "AMERICAN PLATINUM EAGLE"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "PLATINUM",
@@ -37,7 +40,9 @@
     "diameter_mm": "32.70",
     "thickness_mm": "2.39",
     "edge_type": "Reeded",
-    "composition": "99.95% Platinum"
+    "composition": "99.95% Platinum",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_ape_1_2oz",
@@ -64,7 +69,10 @@
     "secondary_keywords": [
       "AMERICAN PLATINUM EAGLE"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "PLATINUM",
@@ -76,7 +84,9 @@
     "diameter_mm": "27.00",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "99.95% Platinum"
+    "composition": "99.95% Platinum",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_ape_1_4oz",
@@ -103,7 +113,10 @@
     "secondary_keywords": [
       "AMERICAN PLATINUM EAGLE"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "PLATINUM",
@@ -115,7 +128,9 @@
     "diameter_mm": "22.00",
     "thickness_mm": "1.32",
     "edge_type": "Reeded",
-    "composition": "99.95% Platinum"
+    "composition": "99.95% Platinum",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_ape_1_10oz",
@@ -142,7 +157,10 @@
     "secondary_keywords": [
       "AMERICAN PLATINUM EAGLE"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "PLATINUM",
@@ -154,7 +172,9 @@
     "diameter_mm": "16.50",
     "thickness_mm": "0.95",
     "edge_type": "Reeded",
-    "composition": "99.95% Platinum"
+    "composition": "99.95% Platinum",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_apde_1oz",
@@ -181,7 +201,10 @@
     "secondary_keywords": [
       "AMERICAN PALLADIUM EAGLE"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "PALLADIUM",
@@ -193,7 +216,9 @@
     "diameter_mm": "34.00",
     "thickness_mm": "2.80",
     "edge_type": "Reeded",
-    "composition": "99.95% Palladium"
+    "composition": "99.95% Palladium",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_morgan_modern_2023_plus",
@@ -221,7 +246,10 @@
     "secondary_keywords": [
       "MORGAN DOLLAR (MODERN)"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -233,7 +261,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "99.9% Fine Silver"
+    "composition": "99.9% Fine Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_peace_modern_2023_plus",
@@ -261,7 +291,10 @@
     "secondary_keywords": [
       "PEACE DOLLAR (MODERN)"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "SILVER",
@@ -273,6 +306,8 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "99.9% Fine Silver"
+    "composition": "99.9% Fine Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   }
 ]

@@ -36,7 +36,7 @@ Every date designated as key or semi-key in the standard table SHALL carry `is_k
 - **THEN** each has `is_key_date = true` and a non-empty `key_tier`
 
 ### Requirement: Matcher returns prioritized spot checks
-`match_static_reference` SHALL return a deduplicated, priority-ordered `spot_checks` list from variety, key-date/survival, transition-year, counterfeit, and banknote notes, SHALL omit hardcoded USD price ranges (`estimated_raw_value_range_usd`), SHALL include all curated `us_spot_` varieties without a DB match, and SHALL match series strictly on token boundaries (e.g., `Buffalo Nickel` vs. `Gold Buffalo`).
+`match_static_reference` SHALL return a deduplicated, priority-ordered `spot_checks` list from variety, key-date/survival, transition-year, counterfeit, and banknote notes, SHALL omit hardcoded USD price ranges (`estimated_raw_value_range_usd`), SHALL include all reviewed `us_spot_` varieties without a DB match, and SHALL match series strictly on token boundaries (e.g., `Buffalo Nickel` vs. `Gold Buffalo`).
 
 #### Scenario: 1944 cent gets magnet and weight check
 - **WHEN** a 1944 Lincoln cent is matched
@@ -76,9 +76,9 @@ The frontend SHALL provide a SHA-256-synced IndexedDB offline cascade (`runLocal
 - **WHEN** a user views the "Check your coin" panel and clicks "Confirm variety" on a variety check
 - **THEN** the form updates `variety`, `error_type`, and catalog number (`fs_number` or `vam_number`), and submitting the item omits `spot_checks` from the `createItem` payload
 
-### Requirement: Clean integer years and Overton/Sheldon starter coverage in varieties corpus
-The compiled `varieties_errors` table SHALL store normalized integer `year` values (never Excel float strings such as `"1878.0"`), SHALL include starter clean-room rows for Overton (`O-*`) Capped Bust Half Dollars and Sheldon (`S-*`) Early Large Cents, and SHALL include every curated `us_spot_` variety row with structured `error_classification` and `pmd_type` hints.
+### Requirement: Reviewed varieties corpus with integer years
+The compiled varieties table SHALL store populated years as strict four-digit integers, SHALL omit static price ranges, and SHALL publish only reviewed variety rows, each with a structured error classification.
 
-#### Scenario: No float-formatted years or missing spotter rows
-- **WHEN** the compiled `varieties_errors` dataset is validated
-- **THEN** every populated `year` parses as a strict 4-digit integer, zero rows contain `estimated_raw_value_range_usd`, Overton and Sheldon attribution rows are present, and all 36 `us_spot_` varieties are present
+#### Scenario: Validated varieties
+- **WHEN** the compiled varieties dataset is validated
+- **THEN** every populated year is a four-digit integer, no row has a price range, and every published spotter row has a citation and an error classification

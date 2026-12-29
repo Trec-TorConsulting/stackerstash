@@ -25,7 +25,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -38,7 +40,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1909_vdb",
@@ -68,7 +72,9 @@
     ],
     "extra_specs": {
       "initials": "V.D.B. on the reverse rim",
-      "mintage_note": "Collector-standard split of the 1909 cent. The Mint did not publish VDB and non-VDB as separate lines."
+      "mintage_note": "Collector-standard split of the 1909 cent. The Mint did not publish VDB and non-VDB as separate lines.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -81,7 +87,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1909_s",
@@ -112,7 +120,9 @@
     ],
     "extra_specs": {
       "key_tier": "KEY_DATE",
-      "counterfeit_target": true
+      "counterfeit_target": true,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -125,7 +135,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1909_s_vdb",
@@ -165,7 +177,9 @@
       "key_tier": "KEY_DATE",
       "counterfeit_target": true,
       "initials": "V.D.B. on the reverse rim",
-      "mintage_note": "Collector-standard split of the 1909 cent. The Mint did not publish VDB and non-VDB as separate lines."
+      "mintage_note": "Collector-standard split of the 1909 cent. The Mint did not publish VDB and non-VDB as separate lines.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -178,7 +192,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1910",
@@ -206,7 +222,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -219,7 +237,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1910_s",
@@ -248,7 +268,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -260,7 +283,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1911",
@@ -288,7 +313,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -301,7 +328,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1911_d",
@@ -330,7 +359,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -342,7 +374,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1911_s",
@@ -372,7 +406,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "key_tier": "SEMI_KEY"
+      "key_tier": "SEMI_KEY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -385,7 +421,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1912",
@@ -413,7 +451,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -426,7 +466,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1912_d",
@@ -455,7 +497,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -467,7 +512,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1912_s",
@@ -497,7 +544,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "key_tier": "SEMI_KEY"
+      "key_tier": "SEMI_KEY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -510,7 +559,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1913",
@@ -538,7 +589,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -551,7 +604,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1913_d",
@@ -580,7 +635,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -592,7 +650,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1913_s",
@@ -621,7 +681,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -633,7 +696,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1914",
@@ -661,7 +726,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -674,7 +741,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1914_d",
@@ -705,7 +774,9 @@
     ],
     "extra_specs": {
       "key_tier": "KEY_DATE",
-      "counterfeit_target": true
+      "counterfeit_target": true,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -718,7 +789,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1914_s",
@@ -748,7 +821,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "key_tier": "SEMI_KEY"
+      "key_tier": "SEMI_KEY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -761,7 +836,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1915",
@@ -789,7 +866,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -802,7 +881,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1915_d",
@@ -831,7 +912,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -843,7 +927,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1915_s",
@@ -872,7 +958,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -884,7 +973,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1916",
@@ -912,7 +1003,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -925,7 +1018,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1916_d",
@@ -954,7 +1049,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -966,7 +1064,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1916_s",
@@ -995,7 +1095,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -1007,7 +1110,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1917",
@@ -1035,7 +1140,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1048,7 +1155,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1917_d",
@@ -1077,7 +1186,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -1089,7 +1201,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1917_s",
@@ -1118,7 +1232,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -1130,7 +1247,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1918",
@@ -1158,7 +1277,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1171,7 +1292,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1918_d",
@@ -1200,7 +1323,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -1212,7 +1338,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1918_s",
@@ -1241,7 +1369,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -1253,7 +1384,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1919",
@@ -1281,7 +1414,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1294,7 +1429,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1919_d",
@@ -1323,7 +1460,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -1335,7 +1475,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1919_s",
@@ -1364,7 +1506,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -1376,7 +1521,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1920",
@@ -1404,7 +1551,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1417,7 +1566,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1920_d",
@@ -1446,7 +1597,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -1458,7 +1612,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1920_s",
@@ -1487,7 +1643,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -1499,7 +1658,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1921",
@@ -1527,7 +1688,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1540,7 +1703,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1921_s",
@@ -1569,7 +1734,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -1581,7 +1749,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1922_d",
@@ -1615,7 +1785,9 @@
       "varieties": [
         "us_variety_lincoln_1922_plain"
       ],
-      "mintage_note": "No Philadelphia cents were struck in 1922. The plain (no D) cent is a Denver die variety."
+      "mintage_note": "No Philadelphia cents were struck in 1922. The plain (no D) cent is a Denver die variety.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1628,7 +1800,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1923",
@@ -1656,7 +1830,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1669,7 +1845,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1923_s",
@@ -1698,7 +1876,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -1710,7 +1891,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1924",
@@ -1738,7 +1921,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1751,7 +1936,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1924_d",
@@ -1781,7 +1968,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "key_tier": "SEMI_KEY"
+      "key_tier": "SEMI_KEY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1794,7 +1983,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1924_s",
@@ -1823,7 +2014,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -1835,7 +2029,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1925",
@@ -1863,7 +2059,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1876,7 +2074,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1925_d",
@@ -1905,7 +2105,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -1917,7 +2120,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1925_s",
@@ -1946,7 +2151,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -1958,7 +2166,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1926",
@@ -1986,7 +2196,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1999,7 +2211,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1926_d",
@@ -2028,7 +2242,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -2040,7 +2257,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1926_s",
@@ -2070,7 +2289,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "key_tier": "SEMI_KEY"
+      "key_tier": "SEMI_KEY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2083,7 +2304,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1927",
@@ -2111,7 +2334,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2124,7 +2349,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1927_d",
@@ -2153,7 +2380,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -2165,7 +2395,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1927_s",
@@ -2194,7 +2426,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -2206,7 +2441,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1928",
@@ -2234,7 +2471,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2247,7 +2486,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1928_d",
@@ -2276,7 +2517,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -2288,7 +2532,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1928_s",
@@ -2317,7 +2563,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -2329,7 +2578,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1929",
@@ -2357,7 +2608,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2370,7 +2623,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1929_d",
@@ -2399,7 +2654,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -2411,7 +2669,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1929_s",
@@ -2440,7 +2700,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -2452,7 +2715,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1930",
@@ -2480,7 +2745,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2493,7 +2760,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1930_d",
@@ -2522,7 +2791,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -2534,7 +2806,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1930_s",
@@ -2563,7 +2837,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -2575,7 +2852,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1931",
@@ -2603,7 +2882,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2616,7 +2897,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1931_d",
@@ -2646,7 +2929,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "key_tier": "SEMI_KEY"
+      "key_tier": "SEMI_KEY",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2659,7 +2944,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1931_s",
@@ -2689,7 +2976,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "key_tier": "KEY_DATE"
+      "key_tier": "KEY_DATE",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2702,7 +2991,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1932",
@@ -2730,7 +3021,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2743,7 +3036,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1932_d",
@@ -2772,7 +3067,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -2784,7 +3082,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1933",
@@ -2812,7 +3112,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2825,7 +3127,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1933_d",
@@ -2854,7 +3158,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -2866,7 +3173,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1934",
@@ -2894,7 +3203,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2907,7 +3218,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1934_d",
@@ -2936,7 +3249,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -2948,7 +3264,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1935",
@@ -2976,7 +3294,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2989,7 +3309,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1935_d",
@@ -3018,7 +3340,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -3030,7 +3355,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1935_s",
@@ -3059,7 +3386,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -3071,7 +3401,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1936",
@@ -3099,7 +3431,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3112,7 +3446,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1936_d",
@@ -3141,7 +3477,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -3153,7 +3492,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1936_s",
@@ -3182,7 +3523,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -3194,7 +3538,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1937",
@@ -3222,7 +3568,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3235,7 +3583,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1937_d",
@@ -3264,7 +3614,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -3276,7 +3629,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1937_s",
@@ -3305,7 +3660,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -3317,7 +3675,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1938",
@@ -3345,7 +3705,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3358,7 +3720,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1938_d",
@@ -3387,7 +3751,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -3399,7 +3766,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1938_s",
@@ -3428,7 +3797,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -3440,7 +3812,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1939",
@@ -3468,7 +3842,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3481,7 +3857,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1939_d",
@@ -3510,7 +3888,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -3522,7 +3903,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1939_s",
@@ -3551,7 +3934,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -3563,7 +3949,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1940",
@@ -3591,7 +3979,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3604,7 +3994,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1940_d",
@@ -3633,7 +4025,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -3645,7 +4040,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1940_s",
@@ -3674,7 +4071,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -3686,7 +4086,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1941",
@@ -3714,7 +4116,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3727,7 +4131,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1941_d",
@@ -3756,7 +4162,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -3768,7 +4177,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1941_s",
@@ -3797,7 +4208,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -3809,7 +4223,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1942",
@@ -3837,7 +4253,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3850,7 +4268,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1942_d",
@@ -3879,7 +4299,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -3891,7 +4314,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1942_s",
@@ -3920,7 +4345,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -3932,7 +4360,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1943",
@@ -3964,7 +4394,9 @@
       "varieties": [
         "us_variety_lincoln_1943_copper"
       ],
-      "authentication": "Genuine 1943 cents are magnetic and weigh about 2.70 g. Replated steel cents are common. A non-magnetic copper example is the off-metal variety."
+      "authentication": "Genuine 1943 cents are magnetic and weigh about 2.70 g. Replated steel cents are common. A non-magnetic copper example is the off-metal variety.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3977,7 +4409,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Zinc-coated steel"
+    "composition": "Zinc-coated steel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1943_d",
@@ -4011,7 +4445,9 @@
       "varieties": [
         "us_variety_lincoln_1943_d_copper"
       ],
-      "authentication": "Genuine 1943 cents are magnetic and weigh about 2.70 g. Replated steel cents are common. A non-magnetic copper example is the off-metal variety."
+      "authentication": "Genuine 1943 cents are magnetic and weigh about 2.70 g. Replated steel cents are common. A non-magnetic copper example is the off-metal variety.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4024,7 +4460,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Zinc-coated steel"
+    "composition": "Zinc-coated steel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1943_s",
@@ -4058,7 +4496,9 @@
       "varieties": [
         "us_variety_lincoln_1943_s_copper"
       ],
-      "authentication": "Genuine 1943 cents are magnetic and weigh about 2.70 g. Replated steel cents are common. A non-magnetic copper example is the off-metal variety."
+      "authentication": "Genuine 1943 cents are magnetic and weigh about 2.70 g. Replated steel cents are common. A non-magnetic copper example is the off-metal variety.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4071,7 +4511,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Zinc-coated steel"
+    "composition": "Zinc-coated steel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1944",
@@ -4100,7 +4542,9 @@
     ],
     "extra_specs": {
       "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
-      "planchet_note": "Shell-case brass was used. The published spec remains 95% copper, 3.11 g."
+      "planchet_note": "Shell-case brass was used. The published spec remains 95% copper, 3.11 g.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4113,7 +4557,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1944_d",
@@ -4143,7 +4589,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "planchet_note": "Shell-case brass was used. The published spec remains 95% copper, 3.11 g."
+      "planchet_note": "Shell-case brass was used. The published spec remains 95% copper, 3.11 g.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4156,7 +4604,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1944_s",
@@ -4186,7 +4636,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "planchet_note": "Shell-case brass was used. The published spec remains 95% copper, 3.11 g."
+      "planchet_note": "Shell-case brass was used. The published spec remains 95% copper, 3.11 g.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4199,7 +4651,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1945",
@@ -4228,7 +4682,9 @@
     ],
     "extra_specs": {
       "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
-      "planchet_note": "Shell-case brass was used. The published spec remains 95% copper, 3.11 g."
+      "planchet_note": "Shell-case brass was used. The published spec remains 95% copper, 3.11 g.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4241,7 +4697,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1945_d",
@@ -4271,7 +4729,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "planchet_note": "Shell-case brass was used. The published spec remains 95% copper, 3.11 g."
+      "planchet_note": "Shell-case brass was used. The published spec remains 95% copper, 3.11 g.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4284,7 +4744,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1945_s",
@@ -4314,7 +4776,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "planchet_note": "Shell-case brass was used. The published spec remains 95% copper, 3.11 g."
+      "planchet_note": "Shell-case brass was used. The published spec remains 95% copper, 3.11 g.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4327,7 +4791,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1946",
@@ -4356,7 +4822,9 @@
     ],
     "extra_specs": {
       "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
-      "planchet_note": "Shell-case brass was used. The published spec remains 95% copper, 3.11 g."
+      "planchet_note": "Shell-case brass was used. The published spec remains 95% copper, 3.11 g.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4369,7 +4837,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1946_d",
@@ -4399,7 +4869,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "planchet_note": "Shell-case brass was used. The published spec remains 95% copper, 3.11 g."
+      "planchet_note": "Shell-case brass was used. The published spec remains 95% copper, 3.11 g.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4412,7 +4884,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1946_s",
@@ -4442,7 +4916,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "planchet_note": "Shell-case brass was used. The published spec remains 95% copper, 3.11 g."
+      "planchet_note": "Shell-case brass was used. The published spec remains 95% copper, 3.11 g.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4455,7 +4931,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1947",
@@ -4483,7 +4961,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4496,7 +4976,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1947_d",
@@ -4525,7 +5007,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -4537,7 +5022,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1947_s",
@@ -4566,7 +5053,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -4578,7 +5068,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1948",
@@ -4606,7 +5098,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4619,7 +5113,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1948_d",
@@ -4648,7 +5144,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -4660,7 +5159,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1948_s",
@@ -4689,7 +5190,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -4701,7 +5205,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1949",
@@ -4729,7 +5235,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4742,7 +5250,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1949_d",
@@ -4771,7 +5281,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -4783,7 +5296,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1949_s",
@@ -4812,7 +5327,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -4824,7 +5342,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1950",
@@ -4852,7 +5372,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4865,7 +5387,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1950_d",
@@ -4894,7 +5418,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -4906,7 +5433,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1950_s",
@@ -4935,7 +5464,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -4947,7 +5479,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1951",
@@ -4975,7 +5509,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4988,7 +5524,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1951_d",
@@ -5017,7 +5555,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -5029,7 +5570,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1951_s",
@@ -5058,7 +5601,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -5070,7 +5616,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1952",
@@ -5098,7 +5646,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5111,7 +5661,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1952_d",
@@ -5140,7 +5692,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -5152,7 +5707,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1952_s",
@@ -5181,7 +5738,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -5193,7 +5753,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1953",
@@ -5221,7 +5783,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5234,7 +5798,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1953_d",
@@ -5263,7 +5829,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -5275,7 +5844,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1953_s",
@@ -5304,7 +5875,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -5316,7 +5890,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1954",
@@ -5344,7 +5920,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5357,7 +5935,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1954_d",
@@ -5386,7 +5966,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -5398,7 +5981,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1954_s",
@@ -5427,7 +6012,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -5439,7 +6027,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1955",
@@ -5470,7 +6060,9 @@
       "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
       "varieties": [
         "us_variety_lincoln_1955_ddo"
-      ]
+      ],
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5483,7 +6075,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1955_d",
@@ -5512,7 +6106,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -5524,7 +6121,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1955_s",
@@ -5553,7 +6152,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -5565,7 +6167,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1956",
@@ -5593,7 +6197,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5606,7 +6212,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1956_d",
@@ -5635,7 +6243,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -5647,7 +6258,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1957",
@@ -5675,7 +6288,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5688,7 +6303,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1957_d",
@@ -5717,7 +6334,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -5729,7 +6349,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1958",
@@ -5757,7 +6379,9 @@
       "LINCOLN CENT"
     ],
     "extra_specs": {
-      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes."
+      "mintage_basis": "Bureau of the Mint pamphlet figure from the wheat compilation (struck for circulation). Some early Philadelphia pamphlet totals mix proofs with business strikes.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5770,7 +6394,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1958_d",
@@ -5799,7 +6425,10 @@
       "WHEAT CENT",
       "LINCOLN CENT"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
     "metal_type": "COPPER",
@@ -5811,7 +6440,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1960",
@@ -5842,7 +6473,9 @@
       "role": "Host date for a major variety. Memorial cents are not expanded date-by-date in this pack.",
       "varieties": [
         "us_variety_lincoln_1960_small_date"
-      ]
+      ],
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5855,7 +6488,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1960_d",
@@ -5888,7 +6523,9 @@
       "role": "Host date for a major variety. Memorial cents are not expanded date-by-date in this pack.",
       "varieties": [
         "us_variety_lincoln_1960_d_small_date"
-      ]
+      ],
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5901,7 +6538,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1970_s",
@@ -5934,7 +6573,9 @@
       "role": "Host date for a major variety. Memorial cents are not expanded date-by-date in this pack.",
       "varieties": [
         "us_variety_lincoln_1970_s_small_date"
-      ]
+      ],
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5947,7 +6588,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_1972",
@@ -5978,7 +6621,9 @@
       "role": "Host date for a major variety. Memorial cents are not expanded date-by-date in this pack.",
       "varieties": [
         "us_variety_lincoln_1972_ddo"
-      ]
+      ],
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5991,7 +6636,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_memorial_copper",
@@ -6027,7 +6674,9 @@
         "us_variety_lincoln_1960_d_small_date",
         "us_variety_lincoln_1970_s_small_date",
         "us_variety_lincoln_1972_ddo"
-      ]
+      ],
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -6040,7 +6689,9 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_lincoln_memorial_zinc",
@@ -6072,7 +6723,9 @@
     ],
     "extra_specs": {
       "composition_note": "Copper-plated zinc, about 2.50 g. 1982 is the transition year and exists in both alloys.",
-      "later_reverse": "The Shield reverse begins in 2010 and is not given its own date table here."
+      "later_reverse": "The Shield reverse begins in 2010 and is not given its own date table here.",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -6085,6 +6738,8 @@
     "diameter_mm": "19.05",
     "thickness_mm": "1.52",
     "edge_type": "Plain",
-    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)"
+    "composition": "Copper-plated zinc (97.5% zinc, 2.5% copper)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   }
 ]

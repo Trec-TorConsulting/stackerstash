@@ -23,7 +23,10 @@
     "secondary_keywords": [
       "TWO-CENT PIECE"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -35,7 +38,9 @@
     "diameter_mm": "23.00",
     "thickness_mm": "1.80",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_two_cent_1865",
@@ -61,7 +66,10 @@
     "secondary_keywords": [
       "TWO-CENT PIECE"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -73,7 +81,9 @@
     "diameter_mm": "23.00",
     "thickness_mm": "1.80",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_two_cent_1866",
@@ -99,7 +109,10 @@
     "secondary_keywords": [
       "TWO-CENT PIECE"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -111,7 +124,9 @@
     "diameter_mm": "23.00",
     "thickness_mm": "1.80",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_two_cent_1867",
@@ -137,7 +152,10 @@
     "secondary_keywords": [
       "TWO-CENT PIECE"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -149,7 +167,9 @@
     "diameter_mm": "23.00",
     "thickness_mm": "1.80",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_two_cent_1868",
@@ -175,7 +195,10 @@
     "secondary_keywords": [
       "TWO-CENT PIECE"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -187,7 +210,9 @@
     "diameter_mm": "23.00",
     "thickness_mm": "1.80",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_two_cent_1869",
@@ -213,7 +238,10 @@
     "secondary_keywords": [
       "TWO-CENT PIECE"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -225,7 +253,9 @@
     "diameter_mm": "23.00",
     "thickness_mm": "1.80",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_two_cent_1870",
@@ -251,7 +281,10 @@
     "secondary_keywords": [
       "TWO-CENT PIECE"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -263,7 +296,9 @@
     "diameter_mm": "23.00",
     "thickness_mm": "1.80",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_two_cent_1871",
@@ -289,7 +324,10 @@
     "secondary_keywords": [
       "TWO-CENT PIECE"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -301,7 +339,9 @@
     "diameter_mm": "23.00",
     "thickness_mm": "1.80",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_two_cent_1872",
@@ -327,7 +367,10 @@
     "secondary_keywords": [
       "TWO-CENT PIECE"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -339,7 +382,9 @@
     "diameter_mm": "23.00",
     "thickness_mm": "1.80",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_two_cent_1873",
@@ -365,7 +410,10 @@
     "secondary_keywords": [
       "TWO-CENT PIECE"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "COPPER",
@@ -377,7 +425,9 @@
     "diameter_mm": "23.00",
     "thickness_mm": "1.80",
     "edge_type": "Plain",
-    "composition": "95% Copper, 5% Tin/Zinc"
+    "composition": "95% Copper, 5% Tin/Zinc",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_three_cent_silver_1851",
@@ -405,7 +455,10 @@
     "secondary_keywords": [
       "THREE-CENT SILVER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -417,7 +470,9 @@
     "diameter_mm": "14.00",
     "thickness_mm": "0.70",
     "edge_type": "Plain",
-    "composition": "75%–90% Silver"
+    "composition": "75%–90% Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_three_cent_silver_1852",
@@ -445,7 +500,10 @@
     "secondary_keywords": [
       "THREE-CENT SILVER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -457,7 +515,9 @@
     "diameter_mm": "14.00",
     "thickness_mm": "0.70",
     "edge_type": "Plain",
-    "composition": "75%–90% Silver"
+    "composition": "75%–90% Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_three_cent_silver_1853",
@@ -485,7 +545,10 @@
     "secondary_keywords": [
       "THREE-CENT SILVER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -497,7 +560,9 @@
     "diameter_mm": "14.00",
     "thickness_mm": "0.70",
     "edge_type": "Plain",
-    "composition": "75%–90% Silver"
+    "composition": "75%–90% Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_three_cent_silver_1854",
@@ -525,7 +590,10 @@
     "secondary_keywords": [
       "THREE-CENT SILVER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -537,7 +605,9 @@
     "diameter_mm": "14.00",
     "thickness_mm": "0.70",
     "edge_type": "Plain",
-    "composition": "75%–90% Silver"
+    "composition": "75%–90% Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_three_cent_silver_1855",
@@ -565,7 +635,10 @@
     "secondary_keywords": [
       "THREE-CENT SILVER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -577,7 +650,9 @@
     "diameter_mm": "14.00",
     "thickness_mm": "0.70",
     "edge_type": "Plain",
-    "composition": "75%–90% Silver"
+    "composition": "75%–90% Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_three_cent_silver_1856",
@@ -605,7 +680,10 @@
     "secondary_keywords": [
       "THREE-CENT SILVER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -617,7 +695,9 @@
     "diameter_mm": "14.00",
     "thickness_mm": "0.70",
     "edge_type": "Plain",
-    "composition": "75%–90% Silver"
+    "composition": "75%–90% Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_three_cent_silver_1857",
@@ -645,7 +725,10 @@
     "secondary_keywords": [
       "THREE-CENT SILVER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -657,7 +740,9 @@
     "diameter_mm": "14.00",
     "thickness_mm": "0.70",
     "edge_type": "Plain",
-    "composition": "75%–90% Silver"
+    "composition": "75%–90% Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_three_cent_silver_1858",
@@ -685,7 +770,10 @@
     "secondary_keywords": [
       "THREE-CENT SILVER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -697,7 +785,9 @@
     "diameter_mm": "14.00",
     "thickness_mm": "0.70",
     "edge_type": "Plain",
-    "composition": "75%–90% Silver"
+    "composition": "75%–90% Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_three_cent_silver_1859",
@@ -725,7 +815,10 @@
     "secondary_keywords": [
       "THREE-CENT SILVER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -737,7 +830,9 @@
     "diameter_mm": "14.00",
     "thickness_mm": "0.70",
     "edge_type": "Plain",
-    "composition": "75%–90% Silver"
+    "composition": "75%–90% Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_three_cent_silver_1860",
@@ -765,7 +860,10 @@
     "secondary_keywords": [
       "THREE-CENT SILVER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -777,7 +875,9 @@
     "diameter_mm": "14.00",
     "thickness_mm": "0.70",
     "edge_type": "Plain",
-    "composition": "75%–90% Silver"
+    "composition": "75%–90% Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_three_cent_silver_1861",
@@ -805,7 +905,10 @@
     "secondary_keywords": [
       "THREE-CENT SILVER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -817,7 +920,9 @@
     "diameter_mm": "14.00",
     "thickness_mm": "0.70",
     "edge_type": "Plain",
-    "composition": "75%–90% Silver"
+    "composition": "75%–90% Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_three_cent_silver_1862",
@@ -845,7 +950,10 @@
     "secondary_keywords": [
       "THREE-CENT SILVER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -857,7 +965,9 @@
     "diameter_mm": "14.00",
     "thickness_mm": "0.70",
     "edge_type": "Plain",
-    "composition": "75%–90% Silver"
+    "composition": "75%–90% Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_three_cent_silver_1863",
@@ -885,7 +995,10 @@
     "secondary_keywords": [
       "THREE-CENT SILVER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -897,7 +1010,9 @@
     "diameter_mm": "14.00",
     "thickness_mm": "0.70",
     "edge_type": "Plain",
-    "composition": "75%–90% Silver"
+    "composition": "75%–90% Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_three_cent_silver_1864",
@@ -925,7 +1040,10 @@
     "secondary_keywords": [
       "THREE-CENT SILVER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -937,7 +1055,9 @@
     "diameter_mm": "14.00",
     "thickness_mm": "0.70",
     "edge_type": "Plain",
-    "composition": "75%–90% Silver"
+    "composition": "75%–90% Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_three_cent_silver_1865",
@@ -965,7 +1085,10 @@
     "secondary_keywords": [
       "THREE-CENT SILVER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -977,7 +1100,9 @@
     "diameter_mm": "14.00",
     "thickness_mm": "0.70",
     "edge_type": "Plain",
-    "composition": "75%–90% Silver"
+    "composition": "75%–90% Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_three_cent_silver_1866",
@@ -1005,7 +1130,10 @@
     "secondary_keywords": [
       "THREE-CENT SILVER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -1017,7 +1145,9 @@
     "diameter_mm": "14.00",
     "thickness_mm": "0.70",
     "edge_type": "Plain",
-    "composition": "75%–90% Silver"
+    "composition": "75%–90% Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_three_cent_silver_1867",
@@ -1045,7 +1175,10 @@
     "secondary_keywords": [
       "THREE-CENT SILVER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -1057,7 +1190,9 @@
     "diameter_mm": "14.00",
     "thickness_mm": "0.70",
     "edge_type": "Plain",
-    "composition": "75%–90% Silver"
+    "composition": "75%–90% Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_three_cent_silver_1868",
@@ -1085,7 +1220,10 @@
     "secondary_keywords": [
       "THREE-CENT SILVER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -1097,7 +1235,9 @@
     "diameter_mm": "14.00",
     "thickness_mm": "0.70",
     "edge_type": "Plain",
-    "composition": "75%–90% Silver"
+    "composition": "75%–90% Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_three_cent_silver_1869",
@@ -1125,7 +1265,10 @@
     "secondary_keywords": [
       "THREE-CENT SILVER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -1137,7 +1280,9 @@
     "diameter_mm": "14.00",
     "thickness_mm": "0.70",
     "edge_type": "Plain",
-    "composition": "75%–90% Silver"
+    "composition": "75%–90% Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_three_cent_silver_1870",
@@ -1165,7 +1310,10 @@
     "secondary_keywords": [
       "THREE-CENT SILVER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -1177,7 +1325,9 @@
     "diameter_mm": "14.00",
     "thickness_mm": "0.70",
     "edge_type": "Plain",
-    "composition": "75%–90% Silver"
+    "composition": "75%–90% Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_three_cent_silver_1871",
@@ -1205,7 +1355,10 @@
     "secondary_keywords": [
       "THREE-CENT SILVER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -1217,7 +1370,9 @@
     "diameter_mm": "14.00",
     "thickness_mm": "0.70",
     "edge_type": "Plain",
-    "composition": "75%–90% Silver"
+    "composition": "75%–90% Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_three_cent_silver_1872",
@@ -1245,7 +1400,10 @@
     "secondary_keywords": [
       "THREE-CENT SILVER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -1257,7 +1415,9 @@
     "diameter_mm": "14.00",
     "thickness_mm": "0.70",
     "edge_type": "Plain",
-    "composition": "75%–90% Silver"
+    "composition": "75%–90% Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_three_cent_silver_1873",
@@ -1285,7 +1445,10 @@
     "secondary_keywords": [
       "THREE-CENT SILVER"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "SILVER",
@@ -1297,7 +1460,9 @@
     "diameter_mm": "14.00",
     "thickness_mm": "0.70",
     "edge_type": "Plain",
-    "composition": "75%–90% Silver"
+    "composition": "75%–90% Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_three_cent_nickel_1865",
@@ -1323,7 +1488,10 @@
     "secondary_keywords": [
       "THREE-CENT NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -1335,7 +1503,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.00",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_three_cent_nickel_1866",
@@ -1361,7 +1531,10 @@
     "secondary_keywords": [
       "THREE-CENT NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -1373,7 +1546,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.00",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_three_cent_nickel_1867",
@@ -1399,7 +1574,10 @@
     "secondary_keywords": [
       "THREE-CENT NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -1411,7 +1589,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.00",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_three_cent_nickel_1868",
@@ -1437,7 +1617,10 @@
     "secondary_keywords": [
       "THREE-CENT NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -1449,7 +1632,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.00",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_three_cent_nickel_1869",
@@ -1475,7 +1660,10 @@
     "secondary_keywords": [
       "THREE-CENT NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -1487,7 +1675,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.00",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_three_cent_nickel_1870",
@@ -1513,7 +1703,10 @@
     "secondary_keywords": [
       "THREE-CENT NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -1525,7 +1718,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.00",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_three_cent_nickel_1871",
@@ -1551,7 +1746,10 @@
     "secondary_keywords": [
       "THREE-CENT NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -1563,7 +1761,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.00",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_three_cent_nickel_1872",
@@ -1589,7 +1789,10 @@
     "secondary_keywords": [
       "THREE-CENT NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -1601,7 +1804,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.00",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_three_cent_nickel_1873",
@@ -1627,7 +1832,10 @@
     "secondary_keywords": [
       "THREE-CENT NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -1639,7 +1847,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.00",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_three_cent_nickel_1874",
@@ -1665,7 +1875,10 @@
     "secondary_keywords": [
       "THREE-CENT NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -1677,7 +1890,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.00",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_three_cent_nickel_1875",
@@ -1703,7 +1918,10 @@
     "secondary_keywords": [
       "THREE-CENT NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -1715,7 +1933,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.00",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_three_cent_nickel_1876",
@@ -1741,7 +1961,10 @@
     "secondary_keywords": [
       "THREE-CENT NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -1753,7 +1976,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.00",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_three_cent_nickel_1877",
@@ -1779,7 +2004,10 @@
     "secondary_keywords": [
       "THREE-CENT NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -1791,7 +2019,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.00",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_three_cent_nickel_1878",
@@ -1817,7 +2047,10 @@
     "secondary_keywords": [
       "THREE-CENT NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -1829,7 +2062,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.00",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_three_cent_nickel_1879",
@@ -1855,7 +2090,10 @@
     "secondary_keywords": [
       "THREE-CENT NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -1867,7 +2105,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.00",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_three_cent_nickel_1880",
@@ -1893,7 +2133,10 @@
     "secondary_keywords": [
       "THREE-CENT NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -1905,7 +2148,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.00",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_three_cent_nickel_1881",
@@ -1931,7 +2176,10 @@
     "secondary_keywords": [
       "THREE-CENT NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -1943,7 +2191,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.00",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_three_cent_nickel_1882",
@@ -1969,7 +2219,10 @@
     "secondary_keywords": [
       "THREE-CENT NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -1981,7 +2234,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.00",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_three_cent_nickel_1883",
@@ -2007,7 +2262,10 @@
     "secondary_keywords": [
       "THREE-CENT NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -2019,7 +2277,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.00",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_three_cent_nickel_1884",
@@ -2045,7 +2305,10 @@
     "secondary_keywords": [
       "THREE-CENT NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -2057,7 +2320,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.00",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_three_cent_nickel_1885",
@@ -2083,7 +2348,10 @@
     "secondary_keywords": [
       "THREE-CENT NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -2095,7 +2363,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.00",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_three_cent_nickel_1886",
@@ -2121,7 +2391,10 @@
     "secondary_keywords": [
       "THREE-CENT NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -2133,7 +2406,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.00",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_three_cent_nickel_1887",
@@ -2159,7 +2434,10 @@
     "secondary_keywords": [
       "THREE-CENT NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -2171,7 +2449,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.00",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_three_cent_nickel_1888",
@@ -2197,7 +2477,10 @@
     "secondary_keywords": [
       "THREE-CENT NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -2209,7 +2492,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.00",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_three_cent_nickel_1889",
@@ -2235,7 +2520,10 @@
     "secondary_keywords": [
       "THREE-CENT NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -2247,7 +2535,9 @@
     "diameter_mm": "17.90",
     "thickness_mm": "1.00",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_shield_nickel_1866",
@@ -2273,7 +2563,10 @@
     "secondary_keywords": [
       "SHIELD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -2285,7 +2578,9 @@
     "diameter_mm": "20.50",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_shield_nickel_1867",
@@ -2311,7 +2606,10 @@
     "secondary_keywords": [
       "SHIELD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -2323,7 +2621,9 @@
     "diameter_mm": "20.50",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_shield_nickel_1868",
@@ -2349,7 +2649,10 @@
     "secondary_keywords": [
       "SHIELD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -2361,7 +2664,9 @@
     "diameter_mm": "20.50",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_shield_nickel_1869",
@@ -2387,7 +2692,10 @@
     "secondary_keywords": [
       "SHIELD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -2399,7 +2707,9 @@
     "diameter_mm": "20.50",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_shield_nickel_1870",
@@ -2425,7 +2735,10 @@
     "secondary_keywords": [
       "SHIELD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -2437,7 +2750,9 @@
     "diameter_mm": "20.50",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_shield_nickel_1871",
@@ -2463,7 +2778,10 @@
     "secondary_keywords": [
       "SHIELD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -2475,7 +2793,9 @@
     "diameter_mm": "20.50",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_shield_nickel_1872",
@@ -2501,7 +2821,10 @@
     "secondary_keywords": [
       "SHIELD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -2513,7 +2836,9 @@
     "diameter_mm": "20.50",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_shield_nickel_1873",
@@ -2539,7 +2864,10 @@
     "secondary_keywords": [
       "SHIELD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -2551,7 +2879,9 @@
     "diameter_mm": "20.50",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_shield_nickel_1874",
@@ -2577,7 +2907,10 @@
     "secondary_keywords": [
       "SHIELD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -2589,7 +2922,9 @@
     "diameter_mm": "20.50",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_shield_nickel_1875",
@@ -2615,7 +2950,10 @@
     "secondary_keywords": [
       "SHIELD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -2627,7 +2965,9 @@
     "diameter_mm": "20.50",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_shield_nickel_1876",
@@ -2653,7 +2993,10 @@
     "secondary_keywords": [
       "SHIELD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -2665,7 +3008,9 @@
     "diameter_mm": "20.50",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_shield_nickel_1877",
@@ -2691,7 +3036,10 @@
     "secondary_keywords": [
       "SHIELD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -2703,7 +3051,9 @@
     "diameter_mm": "20.50",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_shield_nickel_1878",
@@ -2729,7 +3079,10 @@
     "secondary_keywords": [
       "SHIELD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -2741,7 +3094,9 @@
     "diameter_mm": "20.50",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_shield_nickel_1879",
@@ -2767,7 +3122,10 @@
     "secondary_keywords": [
       "SHIELD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -2779,7 +3137,9 @@
     "diameter_mm": "20.50",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_shield_nickel_1880",
@@ -2805,7 +3165,10 @@
     "secondary_keywords": [
       "SHIELD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -2817,7 +3180,9 @@
     "diameter_mm": "20.50",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_shield_nickel_1881",
@@ -2843,7 +3208,10 @@
     "secondary_keywords": [
       "SHIELD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -2855,7 +3223,9 @@
     "diameter_mm": "20.50",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_shield_nickel_1882",
@@ -2881,7 +3251,10 @@
     "secondary_keywords": [
       "SHIELD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -2893,7 +3266,9 @@
     "diameter_mm": "20.50",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_shield_nickel_1883",
@@ -2919,7 +3294,10 @@
     "secondary_keywords": [
       "SHIELD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -2931,7 +3309,9 @@
     "diameter_mm": "20.50",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_v_nickel_1883",
@@ -2960,7 +3340,10 @@
     "secondary_keywords": [
       "LIBERTY HEAD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -2972,7 +3355,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_v_nickel_1884",
@@ -3001,7 +3386,10 @@
     "secondary_keywords": [
       "LIBERTY HEAD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -3013,7 +3401,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_v_nickel_1885",
@@ -3042,7 +3432,10 @@
     "secondary_keywords": [
       "LIBERTY HEAD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -3054,7 +3447,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_v_nickel_1886",
@@ -3083,7 +3478,10 @@
     "secondary_keywords": [
       "LIBERTY HEAD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -3095,7 +3493,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_v_nickel_1887",
@@ -3124,7 +3524,10 @@
     "secondary_keywords": [
       "LIBERTY HEAD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -3136,7 +3539,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_v_nickel_1888",
@@ -3165,7 +3570,10 @@
     "secondary_keywords": [
       "LIBERTY HEAD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -3177,7 +3585,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_v_nickel_1889",
@@ -3206,7 +3616,10 @@
     "secondary_keywords": [
       "LIBERTY HEAD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -3218,7 +3631,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_v_nickel_1890",
@@ -3247,7 +3662,10 @@
     "secondary_keywords": [
       "LIBERTY HEAD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -3259,7 +3677,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_v_nickel_1891",
@@ -3288,7 +3708,10 @@
     "secondary_keywords": [
       "LIBERTY HEAD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -3300,7 +3723,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_v_nickel_1892",
@@ -3329,7 +3754,10 @@
     "secondary_keywords": [
       "LIBERTY HEAD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -3341,7 +3769,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_v_nickel_1893",
@@ -3370,7 +3800,10 @@
     "secondary_keywords": [
       "LIBERTY HEAD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -3382,7 +3815,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_v_nickel_1894",
@@ -3411,7 +3846,10 @@
     "secondary_keywords": [
       "LIBERTY HEAD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -3423,7 +3861,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_v_nickel_1895",
@@ -3452,7 +3892,10 @@
     "secondary_keywords": [
       "LIBERTY HEAD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -3464,7 +3907,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_v_nickel_1896",
@@ -3493,7 +3938,10 @@
     "secondary_keywords": [
       "LIBERTY HEAD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -3505,7 +3953,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_v_nickel_1897",
@@ -3534,7 +3984,10 @@
     "secondary_keywords": [
       "LIBERTY HEAD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -3546,7 +3999,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_v_nickel_1898",
@@ -3575,7 +4030,10 @@
     "secondary_keywords": [
       "LIBERTY HEAD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -3587,7 +4045,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_v_nickel_1899",
@@ -3616,7 +4076,10 @@
     "secondary_keywords": [
       "LIBERTY HEAD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -3628,7 +4091,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_v_nickel_1900",
@@ -3657,7 +4122,10 @@
     "secondary_keywords": [
       "LIBERTY HEAD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -3669,7 +4137,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_v_nickel_1901",
@@ -3698,7 +4168,10 @@
     "secondary_keywords": [
       "LIBERTY HEAD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -3710,7 +4183,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_v_nickel_1902",
@@ -3739,7 +4214,10 @@
     "secondary_keywords": [
       "LIBERTY HEAD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -3751,7 +4229,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_v_nickel_1903",
@@ -3780,7 +4260,10 @@
     "secondary_keywords": [
       "LIBERTY HEAD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -3792,7 +4275,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_v_nickel_1904",
@@ -3821,7 +4306,10 @@
     "secondary_keywords": [
       "LIBERTY HEAD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -3833,7 +4321,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_v_nickel_1905",
@@ -3862,7 +4352,10 @@
     "secondary_keywords": [
       "LIBERTY HEAD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -3874,7 +4367,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_v_nickel_1906",
@@ -3903,7 +4398,10 @@
     "secondary_keywords": [
       "LIBERTY HEAD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -3915,7 +4413,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_v_nickel_1907",
@@ -3944,7 +4444,10 @@
     "secondary_keywords": [
       "LIBERTY HEAD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -3956,7 +4459,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_v_nickel_1908",
@@ -3985,7 +4490,10 @@
     "secondary_keywords": [
       "LIBERTY HEAD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -3997,7 +4505,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_v_nickel_1909",
@@ -4026,7 +4536,10 @@
     "secondary_keywords": [
       "LIBERTY HEAD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -4038,7 +4551,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_v_nickel_1910",
@@ -4067,7 +4582,10 @@
     "secondary_keywords": [
       "LIBERTY HEAD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -4079,7 +4597,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_v_nickel_1911",
@@ -4108,7 +4628,10 @@
     "secondary_keywords": [
       "LIBERTY HEAD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -4120,7 +4643,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_v_nickel_1912",
@@ -4149,7 +4674,10 @@
     "secondary_keywords": [
       "LIBERTY HEAD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -4161,7 +4689,9 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_v_nickel_1913",
@@ -4190,7 +4720,10 @@
     "secondary_keywords": [
       "LIBERTY HEAD NICKEL"
     ],
-    "extra_specs": {},
+    "extra_specs": {
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
+    },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
     "metal_type": "NONE",
@@ -4202,6 +4735,8 @@
     "diameter_mm": "21.20",
     "thickness_mm": "1.95",
     "edge_type": "Plain",
-    "composition": "75% Copper, 25% Nickel"
+    "composition": "75% Copper, 25% Nickel",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   }
 ]

@@ -25,7 +25,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1oz"
+      "size": "1oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -38,7 +40,9 @@
     "diameter_mm": "32.70",
     "thickness_mm": "2.87",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1986_1_2oz",
@@ -66,7 +70,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_2oz"
+      "size": "1_2oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -79,7 +85,9 @@
     "diameter_mm": "27.00",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1986_1_4oz",
@@ -107,7 +115,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_4oz"
+      "size": "1_4oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -120,7 +130,9 @@
     "diameter_mm": "22.00",
     "thickness_mm": "1.83",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1986_1_10oz",
@@ -148,7 +160,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_10oz"
+      "size": "1_10oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -161,7 +175,9 @@
     "diameter_mm": "16.50",
     "thickness_mm": "1.19",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1987_1oz",
@@ -189,7 +205,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1oz"
+      "size": "1oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -202,7 +220,9 @@
     "diameter_mm": "32.70",
     "thickness_mm": "2.87",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1987_1_2oz",
@@ -230,7 +250,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_2oz"
+      "size": "1_2oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -243,7 +265,9 @@
     "diameter_mm": "27.00",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1987_1_4oz",
@@ -271,7 +295,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_4oz"
+      "size": "1_4oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -284,7 +310,9 @@
     "diameter_mm": "22.00",
     "thickness_mm": "1.83",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1987_1_10oz",
@@ -312,7 +340,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_10oz"
+      "size": "1_10oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -325,7 +355,9 @@
     "diameter_mm": "16.50",
     "thickness_mm": "1.19",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1988_1oz",
@@ -353,7 +385,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1oz"
+      "size": "1oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -366,7 +400,9 @@
     "diameter_mm": "32.70",
     "thickness_mm": "2.87",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1988_1_2oz",
@@ -394,7 +430,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_2oz"
+      "size": "1_2oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -407,7 +445,9 @@
     "diameter_mm": "27.00",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1988_1_4oz",
@@ -435,7 +475,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_4oz"
+      "size": "1_4oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -448,7 +490,9 @@
     "diameter_mm": "22.00",
     "thickness_mm": "1.83",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1988_1_10oz",
@@ -476,7 +520,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_10oz"
+      "size": "1_10oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -489,7 +535,9 @@
     "diameter_mm": "16.50",
     "thickness_mm": "1.19",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1989_1oz",
@@ -517,7 +565,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1oz"
+      "size": "1oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -530,7 +580,9 @@
     "diameter_mm": "32.70",
     "thickness_mm": "2.87",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1989_1_2oz",
@@ -558,7 +610,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_2oz"
+      "size": "1_2oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -571,7 +625,9 @@
     "diameter_mm": "27.00",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1989_1_4oz",
@@ -599,7 +655,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_4oz"
+      "size": "1_4oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -612,7 +670,9 @@
     "diameter_mm": "22.00",
     "thickness_mm": "1.83",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1989_1_10oz",
@@ -640,7 +700,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_10oz"
+      "size": "1_10oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -653,7 +715,9 @@
     "diameter_mm": "16.50",
     "thickness_mm": "1.19",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1990_1oz",
@@ -681,7 +745,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1oz"
+      "size": "1oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -694,7 +760,9 @@
     "diameter_mm": "32.70",
     "thickness_mm": "2.87",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1990_1_2oz",
@@ -722,7 +790,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_2oz"
+      "size": "1_2oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -735,7 +805,9 @@
     "diameter_mm": "27.00",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1990_1_4oz",
@@ -763,7 +835,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_4oz"
+      "size": "1_4oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -776,7 +850,9 @@
     "diameter_mm": "22.00",
     "thickness_mm": "1.83",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1990_1_10oz",
@@ -804,7 +880,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_10oz"
+      "size": "1_10oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -817,7 +895,9 @@
     "diameter_mm": "16.50",
     "thickness_mm": "1.19",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1991_1oz",
@@ -845,7 +925,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1oz"
+      "size": "1oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -858,7 +940,9 @@
     "diameter_mm": "32.70",
     "thickness_mm": "2.87",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1991_1_2oz",
@@ -886,7 +970,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_2oz"
+      "size": "1_2oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -899,7 +985,9 @@
     "diameter_mm": "27.00",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1991_1_4oz",
@@ -927,7 +1015,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_4oz"
+      "size": "1_4oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -940,7 +1030,9 @@
     "diameter_mm": "22.00",
     "thickness_mm": "1.83",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1991_1_10oz",
@@ -968,7 +1060,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_10oz"
+      "size": "1_10oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -981,7 +1075,9 @@
     "diameter_mm": "16.50",
     "thickness_mm": "1.19",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1992_1oz",
@@ -1009,7 +1105,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1oz"
+      "size": "1oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1022,7 +1120,9 @@
     "diameter_mm": "32.70",
     "thickness_mm": "2.87",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1992_1_2oz",
@@ -1050,7 +1150,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_2oz"
+      "size": "1_2oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1063,7 +1165,9 @@
     "diameter_mm": "27.00",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1992_1_4oz",
@@ -1091,7 +1195,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_4oz"
+      "size": "1_4oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1104,7 +1210,9 @@
     "diameter_mm": "22.00",
     "thickness_mm": "1.83",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1992_1_10oz",
@@ -1132,7 +1240,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_10oz"
+      "size": "1_10oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1145,7 +1255,9 @@
     "diameter_mm": "16.50",
     "thickness_mm": "1.19",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1993_1oz",
@@ -1173,7 +1285,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1oz"
+      "size": "1oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1186,7 +1300,9 @@
     "diameter_mm": "32.70",
     "thickness_mm": "2.87",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1993_1_2oz",
@@ -1214,7 +1330,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_2oz"
+      "size": "1_2oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1227,7 +1345,9 @@
     "diameter_mm": "27.00",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1993_1_4oz",
@@ -1255,7 +1375,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_4oz"
+      "size": "1_4oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1268,7 +1390,9 @@
     "diameter_mm": "22.00",
     "thickness_mm": "1.83",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1993_1_10oz",
@@ -1296,7 +1420,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_10oz"
+      "size": "1_10oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1309,7 +1435,9 @@
     "diameter_mm": "16.50",
     "thickness_mm": "1.19",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1994_1oz",
@@ -1337,7 +1465,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1oz"
+      "size": "1oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1350,7 +1480,9 @@
     "diameter_mm": "32.70",
     "thickness_mm": "2.87",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1994_1_2oz",
@@ -1378,7 +1510,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_2oz"
+      "size": "1_2oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1391,7 +1525,9 @@
     "diameter_mm": "27.00",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1994_1_4oz",
@@ -1419,7 +1555,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_4oz"
+      "size": "1_4oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1432,7 +1570,9 @@
     "diameter_mm": "22.00",
     "thickness_mm": "1.83",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1994_1_10oz",
@@ -1460,7 +1600,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_10oz"
+      "size": "1_10oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1473,7 +1615,9 @@
     "diameter_mm": "16.50",
     "thickness_mm": "1.19",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1995_1oz",
@@ -1501,7 +1645,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1oz"
+      "size": "1oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1514,7 +1660,9 @@
     "diameter_mm": "32.70",
     "thickness_mm": "2.87",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1995_1_2oz",
@@ -1542,7 +1690,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_2oz"
+      "size": "1_2oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1555,7 +1705,9 @@
     "diameter_mm": "27.00",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1995_1_4oz",
@@ -1583,7 +1735,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_4oz"
+      "size": "1_4oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1596,7 +1750,9 @@
     "diameter_mm": "22.00",
     "thickness_mm": "1.83",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1995_1_10oz",
@@ -1624,7 +1780,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_10oz"
+      "size": "1_10oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1637,7 +1795,9 @@
     "diameter_mm": "16.50",
     "thickness_mm": "1.19",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1996_1oz",
@@ -1665,7 +1825,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1oz"
+      "size": "1oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1678,7 +1840,9 @@
     "diameter_mm": "32.70",
     "thickness_mm": "2.87",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1996_1_2oz",
@@ -1706,7 +1870,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_2oz"
+      "size": "1_2oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1719,7 +1885,9 @@
     "diameter_mm": "27.00",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1996_1_4oz",
@@ -1747,7 +1915,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_4oz"
+      "size": "1_4oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1760,7 +1930,9 @@
     "diameter_mm": "22.00",
     "thickness_mm": "1.83",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1996_1_10oz",
@@ -1788,7 +1960,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_10oz"
+      "size": "1_10oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1801,7 +1975,9 @@
     "diameter_mm": "16.50",
     "thickness_mm": "1.19",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1997_1oz",
@@ -1829,7 +2005,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1oz"
+      "size": "1oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1842,7 +2020,9 @@
     "diameter_mm": "32.70",
     "thickness_mm": "2.87",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1997_1_2oz",
@@ -1870,7 +2050,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_2oz"
+      "size": "1_2oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1883,7 +2065,9 @@
     "diameter_mm": "27.00",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1997_1_4oz",
@@ -1911,7 +2095,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_4oz"
+      "size": "1_4oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1924,7 +2110,9 @@
     "diameter_mm": "22.00",
     "thickness_mm": "1.83",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1997_1_10oz",
@@ -1952,7 +2140,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_10oz"
+      "size": "1_10oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -1965,7 +2155,9 @@
     "diameter_mm": "16.50",
     "thickness_mm": "1.19",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1998_1oz",
@@ -1993,7 +2185,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1oz"
+      "size": "1oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2006,7 +2200,9 @@
     "diameter_mm": "32.70",
     "thickness_mm": "2.87",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1998_1_2oz",
@@ -2034,7 +2230,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_2oz"
+      "size": "1_2oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2047,7 +2245,9 @@
     "diameter_mm": "27.00",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1998_1_4oz",
@@ -2075,7 +2275,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_4oz"
+      "size": "1_4oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2088,7 +2290,9 @@
     "diameter_mm": "22.00",
     "thickness_mm": "1.83",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1998_1_10oz",
@@ -2116,7 +2320,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_10oz"
+      "size": "1_10oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2129,7 +2335,9 @@
     "diameter_mm": "16.50",
     "thickness_mm": "1.19",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1999_1oz",
@@ -2157,7 +2365,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1oz"
+      "size": "1oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2170,7 +2380,9 @@
     "diameter_mm": "32.70",
     "thickness_mm": "2.87",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1999_1_2oz",
@@ -2198,7 +2410,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_2oz"
+      "size": "1_2oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2211,7 +2425,9 @@
     "diameter_mm": "27.00",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1999_1_4oz",
@@ -2239,7 +2455,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_4oz"
+      "size": "1_4oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2252,7 +2470,9 @@
     "diameter_mm": "22.00",
     "thickness_mm": "1.83",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_1999_1_10oz",
@@ -2280,7 +2500,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_10oz"
+      "size": "1_10oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2293,7 +2515,9 @@
     "diameter_mm": "16.50",
     "thickness_mm": "1.19",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2000_1oz",
@@ -2321,7 +2545,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1oz"
+      "size": "1oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2334,7 +2560,9 @@
     "diameter_mm": "32.70",
     "thickness_mm": "2.87",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2000_1_2oz",
@@ -2362,7 +2590,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_2oz"
+      "size": "1_2oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2375,7 +2605,9 @@
     "diameter_mm": "27.00",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2000_1_4oz",
@@ -2403,7 +2635,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_4oz"
+      "size": "1_4oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2416,7 +2650,9 @@
     "diameter_mm": "22.00",
     "thickness_mm": "1.83",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2000_1_10oz",
@@ -2444,7 +2680,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_10oz"
+      "size": "1_10oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2457,7 +2695,9 @@
     "diameter_mm": "16.50",
     "thickness_mm": "1.19",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2001_1oz",
@@ -2485,7 +2725,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1oz"
+      "size": "1oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2498,7 +2740,9 @@
     "diameter_mm": "32.70",
     "thickness_mm": "2.87",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2001_1_2oz",
@@ -2526,7 +2770,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_2oz"
+      "size": "1_2oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2539,7 +2785,9 @@
     "diameter_mm": "27.00",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2001_1_4oz",
@@ -2567,7 +2815,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_4oz"
+      "size": "1_4oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2580,7 +2830,9 @@
     "diameter_mm": "22.00",
     "thickness_mm": "1.83",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2001_1_10oz",
@@ -2608,7 +2860,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_10oz"
+      "size": "1_10oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2621,7 +2875,9 @@
     "diameter_mm": "16.50",
     "thickness_mm": "1.19",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2002_1oz",
@@ -2649,7 +2905,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1oz"
+      "size": "1oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2662,7 +2920,9 @@
     "diameter_mm": "32.70",
     "thickness_mm": "2.87",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2002_1_2oz",
@@ -2690,7 +2950,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_2oz"
+      "size": "1_2oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2703,7 +2965,9 @@
     "diameter_mm": "27.00",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2002_1_4oz",
@@ -2731,7 +2995,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_4oz"
+      "size": "1_4oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2744,7 +3010,9 @@
     "diameter_mm": "22.00",
     "thickness_mm": "1.83",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2002_1_10oz",
@@ -2772,7 +3040,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_10oz"
+      "size": "1_10oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2785,7 +3055,9 @@
     "diameter_mm": "16.50",
     "thickness_mm": "1.19",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2003_1oz",
@@ -2813,7 +3085,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1oz"
+      "size": "1oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2826,7 +3100,9 @@
     "diameter_mm": "32.70",
     "thickness_mm": "2.87",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2003_1_2oz",
@@ -2854,7 +3130,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_2oz"
+      "size": "1_2oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2867,7 +3145,9 @@
     "diameter_mm": "27.00",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2003_1_4oz",
@@ -2895,7 +3175,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_4oz"
+      "size": "1_4oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2908,7 +3190,9 @@
     "diameter_mm": "22.00",
     "thickness_mm": "1.83",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2003_1_10oz",
@@ -2936,7 +3220,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_10oz"
+      "size": "1_10oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2949,7 +3235,9 @@
     "diameter_mm": "16.50",
     "thickness_mm": "1.19",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2004_1oz",
@@ -2977,7 +3265,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1oz"
+      "size": "1oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -2990,7 +3280,9 @@
     "diameter_mm": "32.70",
     "thickness_mm": "2.87",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2004_1_2oz",
@@ -3018,7 +3310,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_2oz"
+      "size": "1_2oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3031,7 +3325,9 @@
     "diameter_mm": "27.00",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2004_1_4oz",
@@ -3059,7 +3355,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_4oz"
+      "size": "1_4oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3072,7 +3370,9 @@
     "diameter_mm": "22.00",
     "thickness_mm": "1.83",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2004_1_10oz",
@@ -3100,7 +3400,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_10oz"
+      "size": "1_10oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3113,7 +3415,9 @@
     "diameter_mm": "16.50",
     "thickness_mm": "1.19",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2005_1oz",
@@ -3141,7 +3445,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1oz"
+      "size": "1oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3154,7 +3460,9 @@
     "diameter_mm": "32.70",
     "thickness_mm": "2.87",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2005_1_2oz",
@@ -3182,7 +3490,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_2oz"
+      "size": "1_2oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3195,7 +3505,9 @@
     "diameter_mm": "27.00",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2005_1_4oz",
@@ -3223,7 +3535,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_4oz"
+      "size": "1_4oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3236,7 +3550,9 @@
     "diameter_mm": "22.00",
     "thickness_mm": "1.83",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2005_1_10oz",
@@ -3264,7 +3580,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_10oz"
+      "size": "1_10oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3277,7 +3595,9 @@
     "diameter_mm": "16.50",
     "thickness_mm": "1.19",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2006_1oz",
@@ -3305,7 +3625,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1oz"
+      "size": "1oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3318,7 +3640,9 @@
     "diameter_mm": "32.70",
     "thickness_mm": "2.87",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2006_1_2oz",
@@ -3346,7 +3670,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_2oz"
+      "size": "1_2oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3359,7 +3685,9 @@
     "diameter_mm": "27.00",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2006_1_4oz",
@@ -3387,7 +3715,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_4oz"
+      "size": "1_4oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3400,7 +3730,9 @@
     "diameter_mm": "22.00",
     "thickness_mm": "1.83",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2006_1_10oz",
@@ -3428,7 +3760,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_10oz"
+      "size": "1_10oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3441,7 +3775,9 @@
     "diameter_mm": "16.50",
     "thickness_mm": "1.19",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2007_1oz",
@@ -3469,7 +3805,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1oz"
+      "size": "1oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3482,7 +3820,9 @@
     "diameter_mm": "32.70",
     "thickness_mm": "2.87",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2007_1_2oz",
@@ -3510,7 +3850,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_2oz"
+      "size": "1_2oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3523,7 +3865,9 @@
     "diameter_mm": "27.00",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2007_1_4oz",
@@ -3551,7 +3895,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_4oz"
+      "size": "1_4oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3564,7 +3910,9 @@
     "diameter_mm": "22.00",
     "thickness_mm": "1.83",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2007_1_10oz",
@@ -3592,7 +3940,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_10oz"
+      "size": "1_10oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3605,7 +3955,9 @@
     "diameter_mm": "16.50",
     "thickness_mm": "1.19",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2008_1oz",
@@ -3633,7 +3985,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1oz"
+      "size": "1oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3646,7 +4000,9 @@
     "diameter_mm": "32.70",
     "thickness_mm": "2.87",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2008_1_2oz",
@@ -3674,7 +4030,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_2oz"
+      "size": "1_2oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3687,7 +4045,9 @@
     "diameter_mm": "27.00",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2008_1_4oz",
@@ -3715,7 +4075,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_4oz"
+      "size": "1_4oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3728,7 +4090,9 @@
     "diameter_mm": "22.00",
     "thickness_mm": "1.83",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2008_1_10oz",
@@ -3756,7 +4120,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_10oz"
+      "size": "1_10oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3769,7 +4135,9 @@
     "diameter_mm": "16.50",
     "thickness_mm": "1.19",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2009_1oz",
@@ -3797,7 +4165,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1oz"
+      "size": "1oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3810,7 +4180,9 @@
     "diameter_mm": "32.70",
     "thickness_mm": "2.87",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2009_1_2oz",
@@ -3838,7 +4210,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_2oz"
+      "size": "1_2oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3851,7 +4225,9 @@
     "diameter_mm": "27.00",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2009_1_4oz",
@@ -3879,7 +4255,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_4oz"
+      "size": "1_4oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3892,7 +4270,9 @@
     "diameter_mm": "22.00",
     "thickness_mm": "1.83",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2009_1_10oz",
@@ -3920,7 +4300,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_10oz"
+      "size": "1_10oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3933,7 +4315,9 @@
     "diameter_mm": "16.50",
     "thickness_mm": "1.19",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2010_1oz",
@@ -3961,7 +4345,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1oz"
+      "size": "1oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -3974,7 +4360,9 @@
     "diameter_mm": "32.70",
     "thickness_mm": "2.87",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2010_1_2oz",
@@ -4002,7 +4390,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_2oz"
+      "size": "1_2oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4015,7 +4405,9 @@
     "diameter_mm": "27.00",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2010_1_4oz",
@@ -4043,7 +4435,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_4oz"
+      "size": "1_4oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4056,7 +4450,9 @@
     "diameter_mm": "22.00",
     "thickness_mm": "1.83",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2010_1_10oz",
@@ -4084,7 +4480,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_10oz"
+      "size": "1_10oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4097,7 +4495,9 @@
     "diameter_mm": "16.50",
     "thickness_mm": "1.19",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2011_1oz",
@@ -4125,7 +4525,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1oz"
+      "size": "1oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4138,7 +4540,9 @@
     "diameter_mm": "32.70",
     "thickness_mm": "2.87",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2011_1_2oz",
@@ -4166,7 +4570,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_2oz"
+      "size": "1_2oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4179,7 +4585,9 @@
     "diameter_mm": "27.00",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2011_1_4oz",
@@ -4207,7 +4615,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_4oz"
+      "size": "1_4oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4220,7 +4630,9 @@
     "diameter_mm": "22.00",
     "thickness_mm": "1.83",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2011_1_10oz",
@@ -4248,7 +4660,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_10oz"
+      "size": "1_10oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4261,7 +4675,9 @@
     "diameter_mm": "16.50",
     "thickness_mm": "1.19",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2012_1oz",
@@ -4289,7 +4705,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1oz"
+      "size": "1oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4302,7 +4720,9 @@
     "diameter_mm": "32.70",
     "thickness_mm": "2.87",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2012_1_2oz",
@@ -4330,7 +4750,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_2oz"
+      "size": "1_2oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4343,7 +4765,9 @@
     "diameter_mm": "27.00",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2012_1_4oz",
@@ -4371,7 +4795,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_4oz"
+      "size": "1_4oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4384,7 +4810,9 @@
     "diameter_mm": "22.00",
     "thickness_mm": "1.83",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2012_1_10oz",
@@ -4412,7 +4840,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_10oz"
+      "size": "1_10oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4425,7 +4855,9 @@
     "diameter_mm": "16.50",
     "thickness_mm": "1.19",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2013_1oz",
@@ -4453,7 +4885,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1oz"
+      "size": "1oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4466,7 +4900,9 @@
     "diameter_mm": "32.70",
     "thickness_mm": "2.87",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2013_1_2oz",
@@ -4494,7 +4930,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_2oz"
+      "size": "1_2oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4507,7 +4945,9 @@
     "diameter_mm": "27.00",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2013_1_4oz",
@@ -4535,7 +4975,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_4oz"
+      "size": "1_4oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4548,7 +4990,9 @@
     "diameter_mm": "22.00",
     "thickness_mm": "1.83",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2013_1_10oz",
@@ -4576,7 +5020,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_10oz"
+      "size": "1_10oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4589,7 +5035,9 @@
     "diameter_mm": "16.50",
     "thickness_mm": "1.19",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2014_1oz",
@@ -4617,7 +5065,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1oz"
+      "size": "1oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4630,7 +5080,9 @@
     "diameter_mm": "32.70",
     "thickness_mm": "2.87",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2014_1_2oz",
@@ -4658,7 +5110,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_2oz"
+      "size": "1_2oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4671,7 +5125,9 @@
     "diameter_mm": "27.00",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2014_1_4oz",
@@ -4699,7 +5155,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_4oz"
+      "size": "1_4oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4712,7 +5170,9 @@
     "diameter_mm": "22.00",
     "thickness_mm": "1.83",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2014_1_10oz",
@@ -4740,7 +5200,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_10oz"
+      "size": "1_10oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4753,7 +5215,9 @@
     "diameter_mm": "16.50",
     "thickness_mm": "1.19",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2015_1oz",
@@ -4781,7 +5245,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1oz"
+      "size": "1oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4794,7 +5260,9 @@
     "diameter_mm": "32.70",
     "thickness_mm": "2.87",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2015_1_2oz",
@@ -4822,7 +5290,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_2oz"
+      "size": "1_2oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4835,7 +5305,9 @@
     "diameter_mm": "27.00",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2015_1_4oz",
@@ -4863,7 +5335,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_4oz"
+      "size": "1_4oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4876,7 +5350,9 @@
     "diameter_mm": "22.00",
     "thickness_mm": "1.83",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2015_1_10oz",
@@ -4904,7 +5380,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_10oz"
+      "size": "1_10oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4917,7 +5395,9 @@
     "diameter_mm": "16.50",
     "thickness_mm": "1.19",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2016_1oz",
@@ -4945,7 +5425,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1oz"
+      "size": "1oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4958,7 +5440,9 @@
     "diameter_mm": "32.70",
     "thickness_mm": "2.87",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2016_1_2oz",
@@ -4986,7 +5470,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_2oz"
+      "size": "1_2oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -4999,7 +5485,9 @@
     "diameter_mm": "27.00",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2016_1_4oz",
@@ -5027,7 +5515,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_4oz"
+      "size": "1_4oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5040,7 +5530,9 @@
     "diameter_mm": "22.00",
     "thickness_mm": "1.83",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2016_1_10oz",
@@ -5068,7 +5560,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_10oz"
+      "size": "1_10oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5081,7 +5575,9 @@
     "diameter_mm": "16.50",
     "thickness_mm": "1.19",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2017_1oz",
@@ -5109,7 +5605,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1oz"
+      "size": "1oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5122,7 +5620,9 @@
     "diameter_mm": "32.70",
     "thickness_mm": "2.87",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2017_1_2oz",
@@ -5150,7 +5650,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_2oz"
+      "size": "1_2oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5163,7 +5665,9 @@
     "diameter_mm": "27.00",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2017_1_4oz",
@@ -5191,7 +5695,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_4oz"
+      "size": "1_4oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5204,7 +5710,9 @@
     "diameter_mm": "22.00",
     "thickness_mm": "1.83",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2017_1_10oz",
@@ -5232,7 +5740,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_10oz"
+      "size": "1_10oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5245,7 +5755,9 @@
     "diameter_mm": "16.50",
     "thickness_mm": "1.19",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2018_1oz",
@@ -5273,7 +5785,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1oz"
+      "size": "1oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5286,7 +5800,9 @@
     "diameter_mm": "32.70",
     "thickness_mm": "2.87",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2018_1_2oz",
@@ -5314,7 +5830,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_2oz"
+      "size": "1_2oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5327,7 +5845,9 @@
     "diameter_mm": "27.00",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2018_1_4oz",
@@ -5355,7 +5875,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_4oz"
+      "size": "1_4oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5368,7 +5890,9 @@
     "diameter_mm": "22.00",
     "thickness_mm": "1.83",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2018_1_10oz",
@@ -5396,7 +5920,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_10oz"
+      "size": "1_10oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5409,7 +5935,9 @@
     "diameter_mm": "16.50",
     "thickness_mm": "1.19",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2019_1oz",
@@ -5437,7 +5965,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1oz"
+      "size": "1oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5450,7 +5980,9 @@
     "diameter_mm": "32.70",
     "thickness_mm": "2.87",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2019_1_2oz",
@@ -5478,7 +6010,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_2oz"
+      "size": "1_2oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5491,7 +6025,9 @@
     "diameter_mm": "27.00",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2019_1_4oz",
@@ -5519,7 +6055,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_4oz"
+      "size": "1_4oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5532,7 +6070,9 @@
     "diameter_mm": "22.00",
     "thickness_mm": "1.83",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2019_1_10oz",
@@ -5560,7 +6100,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_10oz"
+      "size": "1_10oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5573,7 +6115,9 @@
     "diameter_mm": "16.50",
     "thickness_mm": "1.19",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2020_1oz",
@@ -5601,7 +6145,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1oz"
+      "size": "1oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5614,7 +6160,9 @@
     "diameter_mm": "32.70",
     "thickness_mm": "2.87",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2020_1_2oz",
@@ -5642,7 +6190,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_2oz"
+      "size": "1_2oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5655,7 +6205,9 @@
     "diameter_mm": "27.00",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2020_1_4oz",
@@ -5683,7 +6235,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_4oz"
+      "size": "1_4oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5696,7 +6250,9 @@
     "diameter_mm": "22.00",
     "thickness_mm": "1.83",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2020_1_10oz",
@@ -5724,7 +6280,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_10oz"
+      "size": "1_10oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5737,7 +6295,9 @@
     "diameter_mm": "16.50",
     "thickness_mm": "1.19",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2021_1oz",
@@ -5765,7 +6325,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1oz"
+      "size": "1oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5778,7 +6340,9 @@
     "diameter_mm": "32.70",
     "thickness_mm": "2.87",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2021_1_2oz",
@@ -5806,7 +6370,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_2oz"
+      "size": "1_2oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5819,7 +6385,9 @@
     "diameter_mm": "27.00",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2021_1_4oz",
@@ -5847,7 +6415,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_4oz"
+      "size": "1_4oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5860,7 +6430,9 @@
     "diameter_mm": "22.00",
     "thickness_mm": "1.83",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2021_1_10oz",
@@ -5888,7 +6460,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_10oz"
+      "size": "1_10oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5901,7 +6475,9 @@
     "diameter_mm": "16.50",
     "thickness_mm": "1.19",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2022_1oz",
@@ -5929,7 +6505,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1oz"
+      "size": "1oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5942,7 +6520,9 @@
     "diameter_mm": "32.70",
     "thickness_mm": "2.87",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2022_1_2oz",
@@ -5970,7 +6550,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_2oz"
+      "size": "1_2oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -5983,7 +6565,9 @@
     "diameter_mm": "27.00",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2022_1_4oz",
@@ -6011,7 +6595,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_4oz"
+      "size": "1_4oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -6024,7 +6610,9 @@
     "diameter_mm": "22.00",
     "thickness_mm": "1.83",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2022_1_10oz",
@@ -6052,7 +6640,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_10oz"
+      "size": "1_10oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -6065,7 +6655,9 @@
     "diameter_mm": "16.50",
     "thickness_mm": "1.19",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2023_1oz",
@@ -6093,7 +6685,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1oz"
+      "size": "1oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -6106,7 +6700,9 @@
     "diameter_mm": "32.70",
     "thickness_mm": "2.87",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2023_1_2oz",
@@ -6134,7 +6730,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_2oz"
+      "size": "1_2oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -6147,7 +6745,9 @@
     "diameter_mm": "27.00",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2023_1_4oz",
@@ -6175,7 +6775,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_4oz"
+      "size": "1_4oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -6188,7 +6790,9 @@
     "diameter_mm": "22.00",
     "thickness_mm": "1.83",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2023_1_10oz",
@@ -6216,7 +6820,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_10oz"
+      "size": "1_10oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -6229,7 +6835,9 @@
     "diameter_mm": "16.50",
     "thickness_mm": "1.19",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2024_1oz",
@@ -6257,7 +6865,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1oz"
+      "size": "1oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -6270,7 +6880,9 @@
     "diameter_mm": "32.70",
     "thickness_mm": "2.87",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2024_1_2oz",
@@ -6298,7 +6910,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_2oz"
+      "size": "1_2oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -6311,7 +6925,9 @@
     "diameter_mm": "27.00",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2024_1_4oz",
@@ -6339,7 +6955,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_4oz"
+      "size": "1_4oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -6352,7 +6970,9 @@
     "diameter_mm": "22.00",
     "thickness_mm": "1.83",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2024_1_10oz",
@@ -6380,7 +7000,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_10oz"
+      "size": "1_10oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -6393,7 +7015,9 @@
     "diameter_mm": "16.50",
     "thickness_mm": "1.19",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2025_1oz",
@@ -6421,7 +7045,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1oz"
+      "size": "1oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -6434,7 +7060,9 @@
     "diameter_mm": "32.70",
     "thickness_mm": "2.87",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2025_1_2oz",
@@ -6462,7 +7090,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_2oz"
+      "size": "1_2oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -6475,7 +7105,9 @@
     "diameter_mm": "27.00",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2025_1_4oz",
@@ -6503,7 +7135,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_4oz"
+      "size": "1_4oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -6516,7 +7150,9 @@
     "diameter_mm": "22.00",
     "thickness_mm": "1.83",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2025_1_10oz",
@@ -6544,7 +7180,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_10oz"
+      "size": "1_10oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -6557,7 +7195,9 @@
     "diameter_mm": "16.50",
     "thickness_mm": "1.19",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2026_1oz",
@@ -6585,7 +7225,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1oz"
+      "size": "1oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -6598,7 +7240,9 @@
     "diameter_mm": "32.70",
     "thickness_mm": "2.87",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2026_1_2oz",
@@ -6626,7 +7270,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_2oz"
+      "size": "1_2oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -6639,7 +7285,9 @@
     "diameter_mm": "27.00",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2026_1_4oz",
@@ -6667,7 +7315,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_4oz"
+      "size": "1_4oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -6680,7 +7330,9 @@
     "diameter_mm": "22.00",
     "thickness_mm": "1.83",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_age_2026_1_10oz",
@@ -6708,7 +7360,9 @@
     ],
     "extra_specs": {
       "bullion": true,
-      "size": "1_10oz"
+      "size": "1_10oz",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "US_MINT_PUBLISHED",
@@ -6721,6 +7375,8 @@
     "diameter_mm": "16.50",
     "thickness_mm": "1.19",
     "edge_type": "Reeded",
-    "composition": "22K gold (91.67% Au)"
+    "composition": "22K gold (91.67% Au)",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   }
 ]

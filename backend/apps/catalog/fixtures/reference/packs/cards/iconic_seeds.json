@@ -35,10 +35,14 @@
       "hp": 120,
       "sub_types": [
         "Stage 2"
-      ]
+      ],
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STATIC_SEED"
+    "source_name": "STATIC_SEED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "mtg_alpha_black_lotus",
@@ -57,7 +61,7 @@
     "height_mm": "88.90",
     "thickness_pt": 35,
     "external_ids": {
-      "scryfall_id": "d060060c-3493-4757-99d0-43883c42c40c",
+      "scryfall_id": "b0faa7f2-b547-42c4-a810-839da50dadfe",
       "pricecharting_id": "magic-limited-edition-alpha-black-lotus"
     },
     "keywords": [
@@ -69,10 +73,14 @@
       "is_high_counterfeit_risk": true,
       "power_nine": true,
       "mana_cost": "{0}",
-      "type_line": "Artifact"
+      "type_line": "Artifact",
+      "citation_publisher": "Scryfall",
+      "citation_locator": "https://scryfall.com/docs/api"
     },
     "sync_tier": "STATIC",
-    "source_name": "STATIC_SEED"
+    "source_name": "STATIC_SEED",
+    "citation_publisher": "Scryfall",
+    "citation_locator": "https://scryfall.com/docs/api"
   },
   {
     "ref_key": "yugioh_lob_001_blue_eyes",
@@ -102,10 +110,14 @@
       "japanese_size": true,
       "attack": 3000,
       "defense": 2500,
-      "level": 8
+      "level": 8,
+      "citation_publisher": "YGOPRODeck",
+      "citation_locator": "https://db.ygoprodeck.com/api-guide/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STATIC_SEED"
+    "source_name": "STATIC_SEED",
+    "citation_publisher": "YGOPRODeck",
+    "citation_locator": "https://db.ygoprodeck.com/api-guide/"
   },
   {
     "ref_key": "lorcana_tfc_214_elsa",
@@ -133,10 +145,14 @@
     ],
     "extra_specs": {
       "ink_cost": 8,
-      "enchanted_case_hit": true
+      "enchanted_case_hit": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STATIC_SEED"
+    "source_name": "STATIC_SEED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "ref_key": "sports_topps_chrome_2011_trout",
@@ -164,10 +180,14 @@
     ],
     "extra_specs": {
       "rookie_card": true,
-      "is_high_counterfeit_risk": true
+      "is_high_counterfeit_risk": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
-    "source_name": "STATIC_SEED"
+    "source_name": "STATIC_SEED",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "release_year": 1986,
@@ -187,7 +207,9 @@
     ],
     "extra_specs": {
       "rookie_card": true,
-      "is_high_counterfeit_risk": true
+      "is_high_counterfeit_risk": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -196,7 +218,9 @@
     "set_name": "1986-87 Fleer",
     "set_code": "1986F",
     "card_number": "57",
-    "card_name": "Michael Jordan (Rookie Card)"
+    "card_name": "Michael Jordan (Rookie Card)",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "release_year": 1952,
@@ -215,7 +239,9 @@
     ],
     "extra_specs": {
       "is_high_counterfeit_risk": true,
-      "high_number": true
+      "high_number": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -224,7 +250,9 @@
     "set_name": "1952 Topps",
     "set_code": "1952T",
     "card_number": "311",
-    "card_name": "Mickey Mantle"
+    "card_name": "Mickey Mantle",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "release_year": 1989,
@@ -244,7 +272,9 @@
     ],
     "extra_specs": {
       "rookie_card": true,
-      "is_high_counterfeit_risk": true
+      "is_high_counterfeit_risk": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -253,7 +283,9 @@
     "set_name": "1989 Upper Deck",
     "set_code": "1989UD",
     "card_number": "1",
-    "card_name": "Ken Griffey Jr. (Rookie Card)"
+    "card_name": "Ken Griffey Jr. (Rookie Card)",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "release_year": 2003,
@@ -273,7 +305,9 @@
     ],
     "extra_specs": {
       "rookie_card": true,
-      "is_high_counterfeit_risk": true
+      "is_high_counterfeit_risk": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -282,7 +316,9 @@
     "set_name": "2003-04 Topps Chrome",
     "set_code": "2003TC",
     "card_number": "111",
-    "card_name": "LeBron James (Rookie Card)"
+    "card_name": "LeBron James (Rookie Card)",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "release_year": 1979,
@@ -302,7 +338,9 @@
     ],
     "extra_specs": {
       "rookie_card": true,
-      "is_high_counterfeit_risk": true
+      "is_high_counterfeit_risk": true,
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -311,7 +349,9 @@
     "set_name": "1979-80 O-Pee-Chee",
     "set_code": "1979OPC",
     "card_number": "18",
-    "card_name": "Wayne Gretzky (Rookie Card)"
+    "card_name": "Wayne Gretzky (Rookie Card)",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "release_year": 1999,
@@ -334,7 +374,9 @@
       "hp": 100,
       "sub_types": [
         "Stage 2"
-      ]
+      ],
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -343,7 +385,9 @@
     "set_name": "Base Set",
     "set_code": "BS",
     "card_number": "2/102",
-    "card_name": "Blastoise"
+    "card_name": "Blastoise",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "release_year": 1999,
@@ -366,7 +410,9 @@
       "hp": 100,
       "sub_types": [
         "Stage 2"
-      ]
+      ],
+      "citation_publisher": "TCGdex",
+      "citation_locator": "https://tcgdex.dev/"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -375,7 +421,9 @@
     "set_name": "Base Set",
     "set_code": "BS",
     "card_number": "15/102",
-    "card_name": "Venusaur"
+    "card_name": "Venusaur",
+    "citation_publisher": "TCGdex",
+    "citation_locator": "https://tcgdex.dev/"
   },
   {
     "release_year": 1993,
@@ -396,7 +444,9 @@
     "extra_specs": {
       "power_nine": true,
       "is_high_counterfeit_risk": true,
-      "type_line": "Instant"
+      "type_line": "Instant",
+      "citation_publisher": "Scryfall",
+      "citation_locator": "https://scryfall.com/docs/api"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -404,7 +454,9 @@
     "card_game": "Magic: The Gathering",
     "set_name": "Limited Edition Alpha",
     "set_code": "LEA",
-    "card_number": "48",
-    "card_name": "Ancestral Recall"
+    "card_number": "47",
+    "card_name": "Ancestral Recall",
+    "citation_publisher": "Scryfall",
+    "citation_locator": "https://scryfall.com/docs/api"
   }
 ]

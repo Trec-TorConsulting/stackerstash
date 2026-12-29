@@ -1,0 +1,7 @@
+# tier: required
+# domain: banknotes
+# source: banknotes
+# description: Core audited U.S. and world banknote rules
+entry_id,match_json,expected_json,citation_publisher,citation_locator
+us_frn_serial_prefix,"{""record_id"":""NOTE-US-003""}","{""source_name"":""BEP_PD""}",Bureau of Engraving and Printing,https://www.bep.gov/currency/serial-numbers/
+canada_notes,"{""record_id"":""NOTE-WLD-001""}","{""source_name"":""BANK_OF_CANADA""}",Bank of Canada,https://www.bankofcanada.ca/banknotes/

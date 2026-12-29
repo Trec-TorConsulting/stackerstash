@@ -1,0 +1,8 @@
+# tier: required
+# domain: bullion
+# source: modern_bullion
+# description: Core modern bullion specifications verified in audit
+entry_id,match_json,expected_json,citation_publisher,citation_locator
+age_1oz,"{""corpus_id"":""P6-BULL-001""}","{""gross_weight_g"":""33.931""}",U.S. Mint,https://www.usmint.gov/learn/coins-and-medals/bullion-coins
+age_half_oz,"{""corpus_id"":""P6-BULL-002""}","{""thickness_mm"":""2.24""}",Wikipedia,https://en.wikipedia.org/wiki/American_Gold_Eagle
+age_quarter_oz,"{""corpus_id"":""P6-BULL-003""}","{""thickness_mm"":""1.83""}",Wikipedia,https://en.wikipedia.org/wiki/American_Gold_Eagle

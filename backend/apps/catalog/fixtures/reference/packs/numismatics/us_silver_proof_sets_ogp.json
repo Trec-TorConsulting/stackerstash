@@ -23,7 +23,9 @@
       "US SILVER PROOF SET"
     ],
     "extra_specs": {
-      "proof_silver_era": "90_PERCENT_PRE_2019"
+      "proof_silver_era": "90_PERCENT_PRE_2019",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -36,7 +38,9 @@
     "diameter_mm": "17.91",
     "thickness_mm": "1.35",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_silver_proof_2019_plus_dime",
@@ -62,7 +66,9 @@
       "US SILVER PROOF SET"
     ],
     "extra_specs": {
-      "proof_silver_era": "999_FINE_2019_PLUS"
+      "proof_silver_era": "999_FINE_2019_PLUS",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -75,7 +81,9 @@
     "diameter_mm": "17.91",
     "thickness_mm": "1.35",
     "edge_type": "Reeded",
-    "composition": "99.9% Fine Silver"
+    "composition": "99.9% Fine Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_silver_proof_1992_2018_quarter",
@@ -101,7 +109,9 @@
       "US SILVER PROOF SET"
     ],
     "extra_specs": {
-      "proof_silver_era": "90_PERCENT_PRE_2019"
+      "proof_silver_era": "90_PERCENT_PRE_2019",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -114,7 +124,9 @@
     "diameter_mm": "24.26",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_silver_proof_2019_plus_quarter",
@@ -140,7 +152,9 @@
       "US SILVER PROOF SET"
     ],
     "extra_specs": {
-      "proof_silver_era": "999_FINE_2019_PLUS"
+      "proof_silver_era": "999_FINE_2019_PLUS",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -153,7 +167,9 @@
     "diameter_mm": "24.26",
     "thickness_mm": "1.75",
     "edge_type": "Reeded",
-    "composition": "99.9% Fine Silver"
+    "composition": "99.9% Fine Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_silver_proof_1992_2018_half",
@@ -179,7 +195,9 @@
       "US SILVER PROOF SET"
     ],
     "extra_specs": {
-      "proof_silver_era": "90_PERCENT_PRE_2019"
+      "proof_silver_era": "90_PERCENT_PRE_2019",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -192,7 +210,9 @@
     "diameter_mm": "30.61",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_silver_proof_2019_plus_half",
@@ -218,7 +238,9 @@
       "US SILVER PROOF SET"
     ],
     "extra_specs": {
-      "proof_silver_era": "999_FINE_2019_PLUS"
+      "proof_silver_era": "999_FINE_2019_PLUS",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -231,7 +253,9 @@
     "diameter_mm": "30.61",
     "thickness_mm": "2.15",
     "edge_type": "Reeded",
-    "composition": "99.9% Fine Silver"
+    "composition": "99.9% Fine Silver",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_ogp_gsa_morgan",
@@ -260,7 +284,9 @@
     ],
     "extra_specs": {
       "ogp_packaging": true,
-      "ogp_premium": "HIGH"
+      "ogp_premium": "HIGH",
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -273,7 +299,9 @@
     "diameter_mm": "38.10",
     "thickness_mm": "2.40",
     "edge_type": "Reeded",
-    "composition": "90% Silver, 10% Copper"
+    "composition": "90% Silver, 10% Copper",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   },
   {
     "ref_key": "us_ogp_2009_uhr_gold",
@@ -300,7 +328,9 @@
       "ULTRA HIGH RELIEF $20 GOLD"
     ],
     "extra_specs": {
-      "ogp_packaging": true
+      "ogp_packaging": true,
+      "citation_publisher": "U.S. Mint",
+      "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
     },
     "sync_tier": "STATIC",
     "source_name": "STACKER_STASH_CURATED",
@@ -313,6 +343,8 @@
     "diameter_mm": "27.00",
     "thickness_mm": "4.00",
     "edge_type": "Lettered",
-    "composition": "99.99% Gold"
+    "composition": "99.99% Gold",
+    "citation_publisher": "U.S. Mint",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics"
   }
 ]

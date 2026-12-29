@@ -1,0 +1,12 @@
+# tier: required
+# domain: us_coins
+# source: coin_master_catalog
+# description: Core audited U.S. coin key dates and corrected mintages
+entry_id,match_json,expected_json,citation_publisher,citation_locator
+morgan_1893_s,"{""ref_key"":""kd_morgan_dollar_1893_s""}","{""original_mintage"":""100000"",""key_date_tier"":""KEY_DATE""}",NGC,https://www.ngccoin.com/coin-explorer/united-states/dollars/morgan-dollars-1878-1921/17222/1893-s-1-ms/
+lincoln_1909_s_vdb,"{""ref_key"":""kd_lincoln_wheat_1909_s_vdb""}","{""original_mintage"":""484000"",""key_date_tier"":""KEY_DATE""}",NGC,https://www.ngccoin.com/coin-explorer/united-states/cents/lincoln-cents-wheat-reverse-1909-1958/12428/1909-s-vdb-1c-ms/
+mercury_1916_d,"{""ref_key"":""kd_mercury_dime_1916_d""}","{""original_mintage"":""264000"",""key_date_tier"":""KEY_DATE""}",NGC,https://www.ngccoin.com/coin-explorer/united-states/dimes/mercury-dimes-1916-1945/14906/1916-d-10c-ms/
+slq_1916_p,"{""ref_key"":""kd_slq_1916_p""}","{""original_mintage"":""52000""}",NGC,https://www.ngccoin.com/redirects/coin-explorer/15704/
+barber_dime_1894_s,"{""ref_key"":""us_barber_dime_1894_s""}","{""original_mintage"":""24""}",NGC,https://www.ngccoin.com/redirects/coin-explorer/14805/
+roosevelt_1949_s,"{""ref_key"":""kd_roosevelt_dime_1949_s""}","{""original_mintage"":""13510000""}",NGC,https://www.ngccoin.com/redirects/coin-explorer/15093/
+lincoln_1995,"{""ref_key"":""us_lincoln_mem_1995""}","{""original_mintage"":""6411440000"",""key_date_tier"":""""}",Wikipedia,https://en.wikipedia.org/wiki/Lincoln_cent_mintage_figures
