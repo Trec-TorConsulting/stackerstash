@@ -70,19 +70,22 @@
       "diameter_mm": 40.6,
       "thickness_mm": 2.98,
       "edge_type": "Reeded",
-      "reed_count": 201,
+      "reed_count": null,
       "sg_target": 10.49,
       "sg_tolerance": 0.08,
       "magnetic_response": "DIAMAGNETIC_SLIDE",
-      "f1_hz": 4680,
-      "f2_hz": 6650,
-      "f3_hz": 9120,
-      "tolerance_pct": 2.5,
+      "f1_hz": null,
+      "f2_hz": null,
+      "f3_hz": null,
+      "tolerance_pct": null,
       "match_keywords": [
         "SILVER EAGLE",
         "ASE",
         "AMERICAN EAGLE SILVER"
-      ]
+      ],
+      "measurement_source": null,
+      "measured_at": null,
+      "reed_source": null
     },
     {
       "code": "AGE",
@@ -94,18 +97,21 @@
       "diameter_mm": 32.7,
       "thickness_mm": 2.87,
       "edge_type": "Reeded",
-      "reed_count": 195,
+      "reed_count": null,
       "sg_target": 17.45,
       "sg_tolerance": 0.15,
       "magnetic_response": "NON_MAGNETIC",
-      "f1_hz": 4520,
-      "f2_hz": 6410,
-      "f3_hz": 8790,
-      "tolerance_pct": 2.5,
+      "f1_hz": null,
+      "f2_hz": null,
+      "f3_hz": null,
+      "tolerance_pct": null,
       "match_keywords": [
         "GOLD EAGLE",
         "AMERICAN EAGLE GOLD"
-      ]
+      ],
+      "measurement_source": null,
+      "measured_at": null,
+      "reed_source": null
     },
     {
       "code": "BUFFALO",
@@ -117,18 +123,21 @@
       "diameter_mm": 32.7,
       "thickness_mm": 2.95,
       "edge_type": "Reeded",
-      "reed_count": 190,
+      "reed_count": null,
       "sg_target": 19.32,
       "sg_tolerance": 0.12,
       "magnetic_response": "NON_MAGNETIC",
-      "f1_hz": 4210,
-      "f2_hz": 5980,
-      "f3_hz": 8200,
-      "tolerance_pct": 2.5,
+      "f1_hz": null,
+      "f2_hz": null,
+      "f3_hz": null,
+      "tolerance_pct": null,
       "match_keywords": [
         "GOLD BUFFALO",
         "AMERICAN BUFFALO"
-      ]
+      ],
+      "measurement_source": null,
+      "measured_at": null,
+      "reed_source": null
     },
     {
       "code": "MAPLE_AG",
@@ -144,14 +153,17 @@
       "sg_target": 10.5,
       "sg_tolerance": 0.08,
       "magnetic_response": "DIAMAGNETIC_SLIDE",
-      "f1_hz": 4890,
-      "f2_hz": 6950,
-      "f3_hz": 9510,
-      "tolerance_pct": 2.5,
+      "f1_hz": null,
+      "f2_hz": null,
+      "f3_hz": null,
+      "tolerance_pct": null,
       "match_keywords": [
         "SILVER MAPLE",
         "MAPLE LEAF SILVER"
-      ]
+      ],
+      "measurement_source": null,
+      "measured_at": null,
+      "reed_source": null
     },
     {
       "code": "MAPLE_AU",
@@ -167,14 +179,17 @@
       "sg_target": 19.32,
       "sg_tolerance": 0.12,
       "magnetic_response": "NON_MAGNETIC",
-      "f1_hz": 4480,
-      "f2_hz": 6350,
-      "f3_hz": 8710,
-      "tolerance_pct": 2.5,
+      "f1_hz": null,
+      "f2_hz": null,
+      "f3_hz": null,
+      "tolerance_pct": null,
       "match_keywords": [
         "GOLD MAPLE",
         "MAPLE LEAF GOLD"
-      ]
+      ],
+      "measurement_source": null,
+      "measured_at": null,
+      "reed_source": null
     },
     {
       "code": "KRUGERRAND",
@@ -186,17 +201,20 @@
       "diameter_mm": 32.77,
       "thickness_mm": 2.84,
       "edge_type": "Reeded",
-      "reed_count": 180,
+      "reed_count": null,
       "sg_target": 17.45,
       "sg_tolerance": 0.15,
       "magnetic_response": "NON_MAGNETIC",
-      "f1_hz": 4550,
-      "f2_hz": 6450,
-      "f3_hz": 8840,
-      "tolerance_pct": 2.5,
+      "f1_hz": null,
+      "f2_hz": null,
+      "f3_hz": null,
+      "tolerance_pct": null,
       "match_keywords": [
         "KRUGERRAND"
-      ]
+      ],
+      "measurement_source": null,
+      "measured_at": null,
+      "reed_source": null
     },
     {
       "code": "MORGAN",
@@ -208,18 +226,21 @@
       "diameter_mm": 38.1,
       "thickness_mm": 2.4,
       "edge_type": "Reeded",
-      "reed_count": 189,
+      "reed_count": null,
       "sg_target": 10.31,
       "sg_tolerance": 0.12,
       "magnetic_response": "DIAMAGNETIC_SLIDE",
-      "f1_hz": 5980,
-      "f2_hz": 8520,
-      "f3_hz": 11450,
-      "tolerance_pct": 3.0,
+      "f1_hz": null,
+      "f2_hz": null,
+      "f3_hz": null,
+      "tolerance_pct": null,
       "match_keywords": [
         "MORGAN DOLLAR",
         "MORGAN SILVER DOLLAR"
-      ]
+      ],
+      "measurement_source": null,
+      "measured_at": null,
+      "reed_source": null
     },
     {
       "code": "PEACE",
@@ -231,18 +252,21 @@
       "diameter_mm": 38.1,
       "thickness_mm": 2.4,
       "edge_type": "Reeded",
-      "reed_count": 189,
+      "reed_count": null,
       "sg_target": 10.31,
       "sg_tolerance": 0.12,
       "magnetic_response": "DIAMAGNETIC_SLIDE",
-      "f1_hz": 5980,
-      "f2_hz": 8520,
-      "f3_hz": 11450,
-      "tolerance_pct": 3.0,
+      "f1_hz": null,
+      "f2_hz": null,
+      "f3_hz": null,
+      "tolerance_pct": null,
       "match_keywords": [
         "PEACE DOLLAR",
         "PEACE SILVER DOLLAR"
-      ]
+      ],
+      "measurement_source": null,
+      "measured_at": null,
+      "reed_source": null
     },
     {
       "code": "BRITANNIA_AU",
@@ -258,13 +282,16 @@
       "sg_target": 19.32,
       "sg_tolerance": 0.12,
       "magnetic_response": "NON_MAGNETIC",
-      "f1_hz": 4240,
-      "f2_hz": 6010,
-      "f3_hz": 8250,
-      "tolerance_pct": 2.5,
+      "f1_hz": null,
+      "f2_hz": null,
+      "f3_hz": null,
+      "tolerance_pct": null,
       "match_keywords": [
         "GOLD BRITANNIA"
-      ]
+      ],
+      "measurement_source": null,
+      "measured_at": null,
+      "reed_source": null
     },
     {
       "code": "BRITANNIA_AG",
@@ -280,14 +307,17 @@
       "sg_target": 10.49,
       "sg_tolerance": 0.08,
       "magnetic_response": "DIAMAGNETIC_SLIDE",
-      "f1_hz": 4760,
-      "f2_hz": 6760,
-      "f3_hz": 9270,
-      "tolerance_pct": 2.5,
+      "f1_hz": null,
+      "f2_hz": null,
+      "f3_hz": null,
+      "tolerance_pct": null,
       "match_keywords": [
         "SILVER BRITANNIA",
         "BRITANNIA"
-      ]
+      ],
+      "measurement_source": null,
+      "measured_at": null,
+      "reed_source": null
     },
     {
       "code": "LIBERTAD_AG",
@@ -303,13 +333,16 @@
       "sg_target": 10.49,
       "sg_tolerance": 0.08,
       "magnetic_response": "DIAMAGNETIC_SLIDE",
-      "f1_hz": 4710,
-      "f2_hz": 6690,
-      "f3_hz": 9170,
-      "tolerance_pct": 2.5,
+      "f1_hz": null,
+      "f2_hz": null,
+      "f3_hz": null,
+      "tolerance_pct": null,
       "match_keywords": [
         "LIBERTAD"
-      ]
+      ],
+      "measurement_source": null,
+      "measured_at": null,
+      "reed_source": null
     },
     {
       "code": "PHILHARMONIC_AG",
@@ -321,17 +354,20 @@
       "diameter_mm": 37.0,
       "thickness_mm": 3.2,
       "edge_type": "Plain",
-      "reed_count": 0,
+      "reed_count": null,
       "sg_target": 10.49,
       "sg_tolerance": 0.08,
       "magnetic_response": "DIAMAGNETIC_SLIDE",
-      "f1_hz": 4940,
-      "f2_hz": 7010,
-      "f3_hz": 9610,
-      "tolerance_pct": 2.5,
+      "f1_hz": null,
+      "f2_hz": null,
+      "f3_hz": null,
+      "tolerance_pct": null,
       "match_keywords": [
         "PHILHARMONIC"
-      ]
+      ],
+      "measurement_source": null,
+      "measured_at": null,
+      "reed_source": null
     },
     {
       "code": "HALF_90",
@@ -343,19 +379,22 @@
       "diameter_mm": 30.61,
       "thickness_mm": 2.15,
       "edge_type": "Reeded",
-      "reed_count": 150,
+      "reed_count": null,
       "sg_target": 10.31,
       "sg_tolerance": 0.12,
       "magnetic_response": "DIAMAGNETIC_SLIDE",
-      "f1_hz": 5310,
-      "f2_hz": 7540,
-      "f3_hz": 10340,
-      "tolerance_pct": 3.0,
+      "f1_hz": null,
+      "f2_hz": null,
+      "f3_hz": null,
+      "tolerance_pct": null,
       "match_keywords": [
         "WALKING LIBERTY",
         "FRANKLIN HALF",
         "1964 KENNEDY"
-      ]
+      ],
+      "measurement_source": null,
+      "measured_at": null,
+      "reed_source": null
     },
     {
       "code": "QUARTER_90",
@@ -367,19 +406,22 @@
       "diameter_mm": 24.26,
       "thickness_mm": 1.75,
       "edge_type": "Reeded",
-      "reed_count": 119,
+      "reed_count": null,
       "sg_target": 10.31,
       "sg_tolerance": 0.12,
       "magnetic_response": "DIAMAGNETIC_SLIDE",
-      "f1_hz": 6120,
-      "f2_hz": 8690,
-      "f3_hz": 11910,
-      "tolerance_pct": 3.0,
+      "f1_hz": null,
+      "f2_hz": null,
+      "f3_hz": null,
+      "tolerance_pct": null,
       "match_keywords": [
         "90% QUARTER",
         "STANDING LIBERTY",
         "BARBER QUARTER"
-      ]
+      ],
+      "measurement_source": null,
+      "measured_at": null,
+      "reed_source": null
     },
     {
       "code": "SOVEREIGN",
@@ -395,13 +437,16 @@
       "sg_target": 17.45,
       "sg_tolerance": 0.15,
       "magnetic_response": "NON_MAGNETIC",
-      "f1_hz": 6240,
-      "f2_hz": 8860,
-      "f3_hz": 12150,
-      "tolerance_pct": 3.0,
+      "f1_hz": null,
+      "f2_hz": null,
+      "f3_hz": null,
+      "tolerance_pct": null,
       "match_keywords": [
         "SOVEREIGN"
-      ]
+      ],
+      "measurement_source": null,
+      "measured_at": null,
+      "reed_source": null
     },
     {
       "code": "PANDA_PRE2016",
@@ -417,15 +462,18 @@
       "sg_target": 10.49,
       "sg_tolerance": 0.08,
       "magnetic_response": "DIAMAGNETIC_SLIDE",
-      "f1_hz": 4690,
-      "f2_hz": 6660,
-      "f3_hz": 9130,
-      "tolerance_pct": 2.5,
+      "f1_hz": null,
+      "f2_hz": null,
+      "f3_hz": null,
+      "tolerance_pct": null,
       "year_max": 2015,
       "match_keywords": [
         "SILVER PANDA",
         "CHINESE PANDA"
-      ]
+      ],
+      "measurement_source": null,
+      "measured_at": null,
+      "reed_source": null
     },
     {
       "code": "PANDA_2016_PLUS",
@@ -441,15 +489,18 @@
       "sg_target": 10.49,
       "sg_tolerance": 0.08,
       "magnetic_response": "DIAMAGNETIC_SLIDE",
-      "f1_hz": 4790,
-      "f2_hz": 6800,
-      "f3_hz": 9320,
-      "tolerance_pct": 2.5,
+      "f1_hz": null,
+      "f2_hz": null,
+      "f3_hz": null,
+      "tolerance_pct": null,
       "year_min": 2016,
       "match_keywords": [
         "SILVER PANDA",
         "CHINESE PANDA"
-      ]
+      ],
+      "measurement_source": null,
+      "measured_at": null,
+      "reed_source": null
     },
     {
       "code": "AGE_1_2",
@@ -461,18 +512,21 @@
       "diameter_mm": 27.0,
       "thickness_mm": 2.24,
       "edge_type": "Reeded",
-      "reed_count": 165,
+      "reed_count": null,
       "sg_target": 17.45,
       "sg_tolerance": 0.15,
       "magnetic_response": "NON_MAGNETIC",
-      "f1_hz": 5420,
-      "f2_hz": 7700,
-      "f3_hz": 10550,
-      "tolerance_pct": 3.0,
+      "f1_hz": null,
+      "f2_hz": null,
+      "f3_hz": null,
+      "tolerance_pct": null,
       "match_keywords": [
         "1/2 OZ GOLD EAGLE",
         "HALF OZ GOLD EAGLE"
-      ]
+      ],
+      "measurement_source": null,
+      "measured_at": null,
+      "reed_source": null
     },
     {
       "code": "AGE_1_4",
@@ -484,18 +538,21 @@
       "diameter_mm": 22.0,
       "thickness_mm": 1.83,
       "edge_type": "Reeded",
-      "reed_count": 140,
+      "reed_count": null,
       "sg_target": 17.45,
       "sg_tolerance": 0.15,
       "magnetic_response": "NON_MAGNETIC",
-      "f1_hz": 6680,
-      "f2_hz": 9490,
-      "f3_hz": 13010,
-      "tolerance_pct": 3.0,
+      "f1_hz": null,
+      "f2_hz": null,
+      "f3_hz": null,
+      "tolerance_pct": null,
       "match_keywords": [
         "1/4 OZ GOLD EAGLE",
         "QUARTER OZ GOLD EAGLE"
-      ]
+      ],
+      "measurement_source": null,
+      "measured_at": null,
+      "reed_source": null
     },
     {
       "code": "AGE_1_10",
@@ -507,18 +564,21 @@
       "diameter_mm": 16.5,
       "thickness_mm": 1.19,
       "edge_type": "Reeded",
-      "reed_count": 119,
+      "reed_count": null,
       "sg_target": 17.45,
       "sg_tolerance": 0.15,
       "magnetic_response": "NON_MAGNETIC",
-      "f1_hz": 8740,
-      "f2_hz": 12410,
-      "f3_hz": 17010,
-      "tolerance_pct": 3.5,
+      "f1_hz": null,
+      "f2_hz": null,
+      "f3_hz": null,
+      "tolerance_pct": null,
       "match_keywords": [
         "1/10 OZ GOLD EAGLE",
         "TENTH OZ GOLD EAGLE"
-      ]
+      ],
+      "measurement_source": null,
+      "measured_at": null,
+      "reed_source": null
     },
     {
       "code": "ROUND1AG",
@@ -534,14 +594,17 @@
       "sg_target": 10.49,
       "sg_tolerance": 0.08,
       "magnetic_response": "DIAMAGNETIC_SLIDE",
-      "f1_hz": 4790,
-      "f2_hz": 6810,
-      "f3_hz": 9320,
-      "tolerance_pct": 2.5,
+      "f1_hz": null,
+      "f2_hz": null,
+      "f3_hz": null,
+      "tolerance_pct": null,
       "match_keywords": [
         "SILVER ROUND",
         "1 OZ FINE SILVER ROUND"
-      ]
+      ],
+      "measurement_source": null,
+      "measured_at": null,
+      "reed_source": null
     },
     {
       "code": "KANGAG",
@@ -557,14 +620,17 @@
       "sg_target": 10.5,
       "sg_tolerance": 0.08,
       "magnetic_response": "DIAMAGNETIC_SLIDE",
-      "f1_hz": 4650,
-      "f2_hz": 6610,
-      "f3_hz": 9070,
-      "tolerance_pct": 2.5,
+      "f1_hz": null,
+      "f2_hz": null,
+      "f3_hz": null,
+      "tolerance_pct": null,
       "match_keywords": [
         "SILVER KANGAROO",
         "KANGAROO 1 OZ"
-      ]
+      ],
+      "measurement_source": null,
+      "measured_at": null,
+      "reed_source": null
     },
     {
       "code": "KANGAU",
@@ -580,13 +646,16 @@
       "sg_target": 19.32,
       "sg_tolerance": 0.12,
       "magnetic_response": "NON_MAGNETIC",
-      "f1_hz": 4250,
-      "f2_hz": 6030,
-      "f3_hz": 8270,
-      "tolerance_pct": 2.5,
+      "f1_hz": null,
+      "f2_hz": null,
+      "f3_hz": null,
+      "tolerance_pct": null,
       "match_keywords": [
         "GOLD KANGAROO"
-      ]
+      ],
+      "measurement_source": null,
+      "measured_at": null,
+      "reed_source": null
     },
     {
       "code": "KRUGAG",
@@ -602,13 +671,16 @@
       "sg_target": 10.49,
       "sg_tolerance": 0.08,
       "magnetic_response": "DIAMAGNETIC_SLIDE",
-      "f1_hz": 4810,
-      "f2_hz": 6830,
-      "f3_hz": 9350,
-      "tolerance_pct": 2.5,
+      "f1_hz": null,
+      "f2_hz": null,
+      "f3_hz": null,
+      "tolerance_pct": null,
       "match_keywords": [
         "SILVER KRUGERRAND"
-      ]
+      ],
+      "measurement_source": null,
+      "measured_at": null,
+      "reed_source": null
     },
     {
       "code": "SOVAU",
@@ -624,14 +696,17 @@
       "sg_target": 17.45,
       "sg_tolerance": 0.15,
       "magnetic_response": "NON_MAGNETIC",
-      "f1_hz": 7890,
-      "f2_hz": 11180,
-      "f3_hz": 14850,
-      "tolerance_pct": 2.5,
+      "f1_hz": null,
+      "f2_hz": null,
+      "f3_hz": null,
+      "tolerance_pct": null,
       "match_keywords": [
         "GOLD SOVEREIGN",
         "BRITISH SOVEREIGN"
-      ]
+      ],
+      "measurement_source": null,
+      "measured_at": null,
+      "reed_source": null
     },
     {
       "code": "FR20AU",
@@ -647,14 +722,17 @@
       "sg_target": 17.18,
       "sg_tolerance": 0.15,
       "magnetic_response": "NON_MAGNETIC",
-      "f1_hz": 8150,
-      "f2_hz": 11540,
-      "f3_hz": 15320,
-      "tolerance_pct": 2.5,
+      "f1_hz": null,
+      "f2_hz": null,
+      "f3_hz": null,
+      "tolerance_pct": null,
       "match_keywords": [
         "20 FRANCS",
         "ROOSTER GOLD"
-      ]
+      ],
+      "measurement_source": null,
+      "measured_at": null,
+      "reed_source": null
     },
     {
       "code": "CH20AU",
@@ -670,14 +748,17 @@
       "sg_target": 17.18,
       "sg_tolerance": 0.15,
       "magnetic_response": "NON_MAGNETIC",
-      "f1_hz": 8160,
-      "f2_hz": 11550,
-      "f3_hz": 15340,
-      "tolerance_pct": 2.5,
+      "f1_hz": null,
+      "f2_hz": null,
+      "f3_hz": null,
+      "tolerance_pct": null,
       "match_keywords": [
         "VRENELI",
         "HELVETIA 20"
-      ]
+      ],
+      "measurement_source": null,
+      "measured_at": null,
+      "reed_source": null
     },
     {
       "code": "AT100AU",
@@ -693,13 +774,16 @@
       "sg_target": 17.18,
       "sg_tolerance": 0.15,
       "magnetic_response": "NON_MAGNETIC",
-      "f1_hz": 3860,
-      "f2_hz": 5480,
-      "f3_hz": 7510,
-      "tolerance_pct": 2.5,
+      "f1_hz": null,
+      "f2_hz": null,
+      "f3_hz": null,
+      "tolerance_pct": null,
       "match_keywords": [
         "100 CORONA"
-      ]
+      ],
+      "measurement_source": null,
+      "measured_at": null,
+      "reed_source": null
     },
     {
       "code": "MX50AU",
@@ -715,14 +799,17 @@
       "sg_target": 17.18,
       "sg_tolerance": 0.15,
       "magnetic_response": "NON_MAGNETIC",
-      "f1_hz": 4120,
-      "f2_hz": 5840,
-      "f3_hz": 8010,
-      "tolerance_pct": 2.5,
+      "f1_hz": null,
+      "f2_hz": null,
+      "f3_hz": null,
+      "tolerance_pct": null,
       "match_keywords": [
         "50 PESOS",
         "CENTENARIO"
-      ]
+      ],
+      "measurement_source": null,
+      "measured_at": null,
+      "reed_source": null
     },
     {
       "code": "ATB5OZ",
@@ -738,14 +825,17 @@
       "sg_target": 10.49,
       "sg_tolerance": 0.08,
       "magnetic_response": "DIAMAGNETIC_SLIDE",
-      "f1_hz": 1980,
-      "f2_hz": 2810,
-      "f3_hz": 3860,
-      "tolerance_pct": 2.5,
+      "f1_hz": null,
+      "f2_hz": null,
+      "f3_hz": null,
+      "tolerance_pct": null,
       "match_keywords": [
         "ATB 5 OZ",
         "5 OZ SILVER"
-      ]
+      ],
+      "measurement_source": null,
+      "measured_at": null,
+      "reed_source": null
     },
     {
       "code": "APE1OZ",
@@ -761,13 +851,16 @@
       "sg_target": 21.45,
       "sg_tolerance": 0.12,
       "magnetic_response": "NON_MAGNETIC",
-      "f1_hz": 3620,
-      "f2_hz": 5140,
-      "f3_hz": 7040,
-      "tolerance_pct": 2.5,
+      "f1_hz": null,
+      "f2_hz": null,
+      "f3_hz": null,
+      "tolerance_pct": null,
       "match_keywords": [
         "PLATINUM EAGLE"
-      ]
+      ],
+      "measurement_source": null,
+      "measured_at": null,
+      "reed_source": null
     },
     {
       "code": "PML1OZ",
@@ -783,13 +876,16 @@
       "sg_target": 21.45,
       "sg_tolerance": 0.12,
       "magnetic_response": "NON_MAGNETIC",
-      "f1_hz": 3980,
-      "f2_hz": 5650,
-      "f3_hz": 7740,
-      "tolerance_pct": 2.5,
+      "f1_hz": null,
+      "f2_hz": null,
+      "f3_hz": null,
+      "tolerance_pct": null,
       "match_keywords": [
         "PLATINUM MAPLE"
-      ]
+      ],
+      "measurement_source": null,
+      "measured_at": null,
+      "reed_source": null
     }
   ]
 }

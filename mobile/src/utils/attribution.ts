@@ -163,6 +163,23 @@ export function findDieMarkerOverlay(
 
 const PROOF_OR_MINT_SET_RE = /\b(?:proof|mint|prestige|premier)\s+set\b/i;
 
+function compactCatalogCode(raw: string | null | undefined): string {
+  return String(raw || '')
+    .replace(/[\u2010-\u2015\u2212]/g, '-')
+    .toUpperCase()
+    .replace(/[^A-Z0-9]/g, '');
+}
+
+function isUnmarkedOverlayMint(series: string, year: number | undefined): boolean {
+  if (!year || Number.isNaN(year)) return false;
+  const s = series.toLowerCase();
+  if (s.includes('cent') || s.includes('penny')) return year !== 2017;
+  if (s.includes('nickel')) return year <= 1942 || (year >= 1946 && year <= 1979);
+  if (s.includes('dime') || s.includes('quarter') || s.includes('half')) return year <= 1979;
+  if (s.includes('morgan') || s.includes('peace') || s.includes('dollar')) return year <= 1978;
+  return false;
+}
+
 export function findSpecificDieMarkerOverlay(opts: {
   series?: string | null;
   title?: string | null;
@@ -172,11 +189,12 @@ export function findSpecificDieMarkerOverlay(opts: {
 }): DieMarkerOverlayDef | null {
   const overlays = (overlayData.overlays || []) as DieMarkerOverlayDef[];
   const yearNum = opts.year ? parseInt(String(opts.year), 10) : NaN;
-  const mm = (opts.mintMark || '').trim().toUpperCase();
+  const rawMm = (opts.mintMark || '').trim().toUpperCase();
+  const mm = rawMm === 'PLAIN' || rawMm === 'NONE' || rawMm === 'NO MINT MARK' ? '' : rawMm;
   const seriesBlob = `${opts.series || ''} ${opts.title || ''}`.toLowerCase();
-  const code = (opts.catalogCode || '').trim().toUpperCase();
+  const codeCompact = compactCatalogCode(opts.catalogCode);
 
-  if (PROOF_OR_MINT_SET_RE.test(seriesBlob) && !code) {
+  if (PROOF_OR_MINT_SET_RE.test(seriesBlob) && !codeCompact) {
     return null;
   }
 
@@ -192,27 +210,32 @@ export function findSpecificDieMarkerOverlay(opts: {
       (o.series.toLowerCase().includes('capped bust') && seriesBlob.includes('bust')) ||
       (o.series.toLowerCase().includes('large cent') && seriesBlob.includes('large cent'));
     if (!sMatch) return false;
-    if (o.year && !Number.isNaN(yearNum) && o.year !== yearNum) return false;
-    if (o.mint_mark && mm && o.mint_mark !== mm) return false;
-    if (o.catalog_code && code && o.catalog_code === code) return true;
-    return Boolean(o.year && !Number.isNaN(yearNum) && o.year === yearNum);
-  });
 
-  if (exact) return exact;
-
-  const bySeries = overlays.find((o) => {
-    if (o.series === '*' || o.year) return false;
-    if (o.id === 'lincoln_close_wide_am' && !Number.isNaN(yearNum) && (yearNum < 1992 || yearNum > 2000)) {
+    if (o.year != null) {
+      if (Number.isNaN(yearNum) || o.year !== yearNum) return false;
+    } else if (o.id === 'lincoln_close_wide_am' && !Number.isNaN(yearNum) && (yearNum < 1992 || yearNum > 2000)) {
       return false;
     }
-    return (
-      seriesBlob.includes(o.series.toLowerCase()) ||
-      (o.series.toLowerCase().includes('capped bust') && seriesBlob.includes('bust')) ||
-      (o.series.toLowerCase().includes('large cent') && seriesBlob.includes('large cent'))
-    );
+
+    if (o.mint_mark) {
+      const om = o.mint_mark.trim().toUpperCase();
+      if (om !== 'ANY' && om !== 'ALL') {
+        const mintOk =
+          mm === om ||
+          (mm === '' && om === 'P' && isUnmarkedOverlayMint(o.series, o.year)) ||
+          (mm === '' && o.id === 'roosevelt_1982_no_p');
+        if (!mintOk) return false;
+      }
+    }
+
+    if (o.catalog_code) {
+      if (!codeCompact || compactCatalogCode(o.catalog_code) !== codeCompact) return false;
+    }
+
+    return true;
   });
 
-  return bySeries || null;
+  return exact || null;
 }
 
 export function isEligibleForCoinTriage(item: {

@@ -670,62 +670,42 @@ def _infer_sg_target(item: CollectionItem) -> Decimal | None:
     return None
 
 
-_CMC_INDEX_CACHE: dict[tuple[str, int, str], dict[str, Any]] | None = None
+_CMC_INDEX_CACHE: dict[str, Any] | None = None
 
 
-def _load_coin_master_index() -> dict[tuple[str, int, str], dict[str, Any]]:
+def _load_coin_master_index() -> dict[str, Any]:
     global _CMC_INDEX_CACHE
     if _CMC_INDEX_CACHE is not None:
         return _CMC_INDEX_CACHE
     import json
     from pathlib import Path
 
-    idx: dict[tuple[str, int, str], dict[str, Any]] = {}
+    from apps.catalog.reference_matching import build_coin_master_index
+
+    rows: list[dict[str, Any]] = []
     cmc_path = Path(__file__).resolve().parent / "fixtures" / "reference" / "compiled" / "chunks" / "coin_master_catalog.json"
     if cmc_path.exists():
         try:
-            for r in json.loads(cmc_path.read_text(encoding="utf-8")):
-                ser = "".join(ch for ch in str(r.get("series_name") or "").lower() if ch.isalnum())
-                yr = r.get("year")
-                mm = str(r.get("mint_mark") or "").strip().upper()
-                if mm in ("PLAIN", "NONE"):
-                    mm = ""
-                if ser and yr and str(yr).strip().isdigit():
-                    yi = int(str(yr).strip())
-                    idx[(ser, yi, mm)] = r
-                    if mm == "P":
-                        idx.setdefault((ser, yi, ""), r)
+            loaded = json.loads(cmc_path.read_text(encoding="utf-8"))
+            if isinstance(loaded, list):
+                rows = loaded
         except Exception as exc:
             logger.debug("Failed loading coin_master_catalog index: %s", exc)
-    _CMC_INDEX_CACHE = idx
-    return idx
+    _CMC_INDEX_CACHE = build_coin_master_index(rows)
+    return _CMC_INDEX_CACHE
 
 
 def _lookup_coin_master_row(series: str, title: str, year: str, mint_mark: str) -> dict[str, Any] | None:
-    import re
+    from apps.catalog.reference_matching import lookup_coin_master_candidate
 
-    m_yr = re.search(r"\b(1[7-9]\d{2}|20[0-2]\d)\b", str(year or title or ""))
-    if not m_yr:
-        return None
-    yi = int(m_yr.group(1))
-    mm = (mint_mark or "").strip().upper()
-    if mm in ("PLAIN", "NONE"):
-        mm = ""
     idx = _load_coin_master_index()
-    ser_norm = "".join(ch for ch in (series or "").lower() if ch.isalnum())
-    if ser_norm:
-        hit = idx.get((ser_norm, yi, mm)) or idx.get((ser_norm, yi, "P")) or idx.get((ser_norm, yi, ""))
-        if hit:
-            return hit
-    t_norm = "".join(ch for ch in (title or "").lower() if ch.isalnum())
-    for (s_key, s_yr, s_mm), row in idx.items():
-        if s_yr != yi:
-            continue
-        if mm and s_mm and s_mm != mm:
-            continue
-        if s_key and s_key in t_norm:
-            return row
-    return None
+    return lookup_coin_master_candidate(
+        idx,
+        series=series or "",
+        title=title or "",
+        year=year or "",
+        mint_mark=mint_mark or "",
+    )
 
 
 def enrich_item_from_new_corpus_fields(
@@ -801,7 +781,10 @@ def enrich_item_from_new_corpus_fields(
     # 2. Coins & Slabs: physical auth targets, survival/key-date tier, transition alert, grading modifiers
     if item.category in (CollectionItem.Category.COIN, CollectionItem.Category.SLAB, CollectionItem.Category.ROUND):
         try:
-            from apps.catalog.reference_data.authentication import get_physical_profile_for_item
+            from apps.catalog.reference_data.authentication import (
+                get_physical_profile_for_item,
+                has_measured_acoustic_profile,
+            )
 
             prof = get_physical_profile_for_item(
                 title=item.title or "",
@@ -816,14 +799,12 @@ def enrich_item_from_new_corpus_fields(
                     _set("diameter_mm", Decimal(str(prof["diameter_mm"])), "AUTH_PROFILE")
                 if prof.get("thickness_mm") and not item.thickness_mm:
                     _set("thickness_mm", Decimal(str(prof["thickness_mm"])), "AUTH_PROFILE")
-                if prof.get("tolerance_pct") and (item.gross_weight_grams or prof.get("weight_g")):
-                    base_wt = float(item.gross_weight_grams or prof.get("weight_g"))
-                    tol_g = round(base_wt * (float(prof["tolerance_pct"]) / 100.0), 4)
-                    _set("weight_tolerance_g", tol_g, "AUTH_PROFILE")
-                if prof.get("f1_hz"):
+                if prof.get("weight_tolerance_g"):
+                    _set("weight_tolerance_g", prof["weight_tolerance_g"], "AUTH_PROFILE")
+                if has_measured_acoustic_profile(prof):
                     _set("ping_frequency_hz_target", prof["f1_hz"], "AUTH_PROFILE")
-                if prof.get("sg"):
-                    _set("specific_gravity_target", prof["sg"], "AUTH_PROFILE")
+                if prof.get("sg_target") or prof.get("sg"):
+                    _set("specific_gravity_target", prof.get("sg_target") or prof.get("sg"), "AUTH_PROFILE")
                 if prof.get("edge_type"):
                     _set("edge_type", prof["edge_type"], "AUTH_PROFILE")
         except Exception as exc:
@@ -1009,19 +990,22 @@ def enrich_item_from_new_corpus_fields(
                     if analysis.get("is_star_note") or "*" in (item.serial_number or "") or "star" in (item.title or "").lower():
                         _set("is_star_note", True, "BEP")
                         digits_m = re.search(r"(\d{1,8})", item.serial_number or "")
-                        serial_int = int(digits_m.group(1)) if digits_m else 1
+                        serial_int = int(digits_m.group(1)) if digits_m else None
                         series_cand = item.series_year or item.year or ""
                         m_sy = re.search(r"\b(19\d{2}[-\s]?[A-H]|20\d{2}[-\s]?[A-H]?)\b", item.title or "", re.I)
                         if m_sy:
                             series_cand = m_sy.group(1).replace(" ", "")
-                        star = lookup_star_note_run(
-                            series_cand,
-                            item.denomination or "$1",
-                            dist_code,
-                            serial_int,
-                        )
-                        if isinstance(star, dict) and star.get("star_note_rarity_tier"):
-                            _set("star_note_rarity_tier", star["star_note_rarity_tier"], "BEP", allow_replace_default=True)
+                        denom_cand = (item.denomination or "").strip()
+                        if serial_int is not None and serial_int > 0 and series_cand and denom_cand:
+                            star = lookup_star_note_run(
+                                series_cand,
+                                denom_cand,
+                                dist_code,
+                                serial_int,
+                                block=str(analysis.get("prefix") or ""),
+                            )
+                            if isinstance(star, dict) and star.get("star_note_rarity_tier"):
+                                _set("star_note_rarity_tier", star["star_note_rarity_tier"], "BEP", allow_replace_default=True)
             except Exception as exc:
                 logger.debug("Banknote serial enrichment skipped for %s: %s", item.id, exc)
         if item.year and not item.series_year:
@@ -1080,7 +1064,14 @@ def enrich_item_from_new_corpus_fields(
                     break
         # Fallback lookup against compiled tcg_packs/*.json for cards
         if not item.card_game or not item.card_rarity or not item.set_code:
-            tcg_hit = _lookup_compiled_tcg_card(item.set_code or "", item.card_number or "", item.title or "")
+            tcg_hit = _lookup_compiled_tcg_card(
+                item.set_code or "",
+                item.card_number or "",
+                item.title or "",
+                card_game=item.card_game or "",
+                set_name=item.set_name or "",
+                year=item.year or "",
+            )
             if tcg_hit:
                 _set("card_game", tcg_hit["card_game"], "TCG_PACK")
                 _set("set_code", tcg_hit["set_code"], "TCG_PACK")
@@ -1099,14 +1090,24 @@ def enrich_item_from_new_corpus_fields(
 _TCG_PACK_CACHE: dict[str, Any] | None = None
 
 
-def _lookup_compiled_tcg_card(set_code: str, card_number: str, title: str) -> dict[str, str] | None:
+def _lookup_compiled_tcg_card(
+    set_code: str,
+    card_number: str,
+    title: str,
+    *,
+    card_game: str = "",
+    set_name: str = "",
+    year: str = "",
+) -> dict[str, str] | None:
     import json
     from pathlib import Path
 
+    from apps.catalog.reference_matching import match_card_candidates
+
     global _TCG_PACK_CACHE
     if _TCG_PACK_CACHE is None:
-        by_key: dict[tuple[str, str], dict[str, str]] = {}
-        by_name: list[tuple[str, dict[str, str]]] = []
+        by_key: dict[tuple[str, str], list[dict[str, str]]] = {}
+        all_rows: list[dict[str, str]] = []
         packs_dir = Path(__file__).resolve().parent / "fixtures" / "reference" / "compiled" / "tcg_packs"
         manifest_path = packs_dir / "manifest.json"
         if manifest_path.exists():
@@ -1140,21 +1141,25 @@ def _lookup_compiled_tcg_card(set_code: str, card_number: str, title: str) -> di
                                 "card_name": str(t[2]),
                                 "rarity": str(t[3]),
                             }
-                            by_key[(str(t[0]).lower(), str(t[1]).lower())] = rec
-                            cname_l = str(t[2]).lower().strip()
-                            if len(cname_l) >= 5:
-                                by_name.append((cname_l, rec))
+                            by_key.setdefault((str(t[0]).lower(), str(t[1]).lower()), []).append(rec)
+                            all_rows.append(rec)
             except Exception as exc:
                 logger.debug("Compiled TCG pack load skipped: %s", exc)
-        _TCG_PACK_CACHE = {"by_key": by_key, "by_name": by_name}
+        _TCG_PACK_CACHE = {"by_key": by_key, "all_rows": all_rows}
 
     sc_l = (set_code or "").strip().lower()
     cn_l = (card_number or "").strip().lower()
-    if sc_l and cn_l and (sc_l, cn_l) in _TCG_PACK_CACHE["by_key"]:
-        return _TCG_PACK_CACHE["by_key"][(sc_l, cn_l)]
-    t_l = (title or "").lower()
-    if t_l:
-        for cname_l, rec in _TCG_PACK_CACHE["by_name"]:
-            if cname_l in t_l:
-                return rec
-    return None
+    pool = (
+        _TCG_PACK_CACHE["by_key"].get((sc_l, cn_l), [])
+        if (sc_l and cn_l)
+        else _TCG_PACK_CACHE["all_rows"]
+    )
+    return match_card_candidates(
+        pool,
+        card_game=card_game,
+        set_code=set_code,
+        set_name=set_name,
+        card_number=card_number,
+        year=year,
+        query_text=title,
+    )

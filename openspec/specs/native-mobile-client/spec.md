@@ -387,16 +387,16 @@ Native Mobile (iOS/Android) SHALL store the relational static corpus locally in 
 - **WHEN** a collector scans a `1921-D Morgan Dollar` in airplane mode on iOS or Android
 - **THEN** on-device OCR extracts text, `expo-sqlite` resolves the canonical coin record, physical tolerances, varieties, and spot checks in under 10 ms, and returns `gate_decision = LOCAL_PASS` with zero network requests
 
-### Requirement: Live Acoustic Coin Ping Verification via AVAudioEngine and vDSP
-The iOS client SHALL provide live acoustic coin ping capture in the Verification Lab using measurement-mode microphone input and hardware-accelerated FFT peak extraction, comparing measured flexural resonance frequencies against the item's canonical `(f1_hz, f2_hz, f3_hz)` profile and recording verification results with method `ACOUSTIC_PING`. On unsupported platforms or simulators, capture SHALL fail gracefully with a clear message without crashing.
+### Requirement: Gated live acoustic capture on iOS
+The iOS client SHALL offer live acoustic capture only for items with a measured acoustic profile, SHALL submit readings for server scoring, and SHALL fail gracefully when capture is unavailable or permission is denied.
 
-#### Scenario: Collector runs live acoustic coin ping test
-- **WHEN** a collector taps "Listen for Coin Ping" in Verification Lab on an iPhone with microphone access granted and strikes the coin
-- **THEN** the app captures raw PCM audio in measurement mode, extracts dominant resonance peaks via accelerated FFT, displays the measured Hz values and match verdict against the target profile, and can submit or queue an `ACOUSTIC_PING` verification log
+#### Scenario: No profile
+- **WHEN** an iPhone user opens the Verification Lab for an item without a measured profile
+- **THEN** live capture is not offered
 
-#### Scenario: Acoustic ping unavailable or permission denied
-- **WHEN** microphone permission is denied or native audio capture is unavailable
-- **THEN** Verification Lab surfaces a clear non-blocking status message while manual weight, dimension, and specific-gravity checks remain fully usable
+#### Scenario: Capture unavailable
+- **WHEN** a measured profile exists but microphone access is denied
+- **THEN** a non-blocking message appears and manual checks remain usable
 
 ### Requirement: On-Device Apple Vision Assist and Live Slab Barcode Scanning
 The iOS client SHALL detect slab barcodes and QR codes in the live camera viewfinder without requiring photo upload, prefill parsed grading service, certificate number, and grade into Scan Review, and provide on-device OCR, still barcode decode, rectangle detection, and iOS 17+ foreground subject lifting (background removal) from staged photos.

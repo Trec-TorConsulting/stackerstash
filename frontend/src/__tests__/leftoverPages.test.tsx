@@ -1004,17 +1004,16 @@ describe("VerificationLabPage and panel", () => {
     fireEvent.change(picker, { target: { value: "i1" } });
     expect(await screen.findByText(/Open item detail/i)).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: /Acoustic ping/i }));
-    await vi.advanceTimersByTimeAsync(900);
-    await waitFor(() => expect(stop).toHaveBeenCalled());
-    vi.useRealTimers();
+    expect(screen.getByTestId("acoustic-unavailable-notice")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Acoustic ping/i })).not.toBeInTheDocument();
 
     fireEvent.change(screen.getByPlaceholderText("Sigma reading"), { target: { value: "12" } });
     fireEvent.click(screen.getByRole("button", { name: "Save hardware / SG log" }));
     expect(await screen.findByText(/Verification logged/i)).toBeInTheDocument();
+    vi.useRealTimers();
   });
 
-  it("covers BLE scale, XRF logging, and microphone errors", async () => {
+  it("covers BLE scale, XRF logging, and unavailable acoustic notice", async () => {
     vi.spyOn(verificationApiMod.verificationApi, "list").mockResolvedValue([]);
     const createSpy = vi.spyOn(verificationApiMod.verificationApi, "create").mockResolvedValue({
       id: "v2",
@@ -1032,11 +1031,6 @@ describe("VerificationLabPage and panel", () => {
       evidence_photo_id: null,
       created_at: "2026-01-01T00:00:00Z",
     });
-    const denied = new DOMException("Permission denied", "NotAllowedError");
-    vi.stubGlobal("navigator", {
-      userAgent: navigator.userAgent,
-      mediaDevices: { getUserMedia: vi.fn().mockRejectedValue(denied) },
-    });
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     render(
       <QueryClientProvider client={client}>
@@ -1045,11 +1039,11 @@ describe("VerificationLabPage and panel", () => {
         </ToastProvider>
       </QueryClientProvider>,
     );
-    expect(screen.getByRole("button", { name: /Acoustic ping/i })).toBeInTheDocument();
+    expect(screen.getByTestId("acoustic-unavailable-notice")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Acoustic ping/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Play reference tone/i })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /BLE unsupported/i }));
     expect(await screen.findByText(/not supported/i)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: /Acoustic ping/i }));
-    expect(await screen.findByText(/Permission denied/i)).toBeInTheDocument();
     expect(createSpy).not.toHaveBeenCalledWith(
       expect.anything(),
       expect.objectContaining({ method: "ACOUSTIC_PING", passed: true }),

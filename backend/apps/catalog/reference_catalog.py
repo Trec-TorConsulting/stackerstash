@@ -20,7 +20,7 @@ from apps.catalog.spot_checks import build_spot_checks
 
 logger = logging.getLogger(__name__)
 
-CATALOG_MATCHER_VERSION = 5
+CATALOG_MATCHER_VERSION = 6
 
 # Goldback fractional denominations -> fine troy ounces of 24K (.9999) gold
 GOLDBACK_DENOM_OZT: dict[str, str] = {
@@ -903,7 +903,8 @@ _SNAPSHOT_CACHE: dict[str, Any] = {
     "numismatics": None,
     "banknotes_by_cat": None,
     "cards_by_set_num": None,
-    "cards_by_set": None,
+    "cards_by_set_index": None,
+    "cards_all": None,
 }
 
 
@@ -913,7 +914,8 @@ def clear_static_reference_snapshot_cache() -> None:
     _SNAPSHOT_CACHE["numismatics"] = None
     _SNAPSHOT_CACHE["banknotes_by_cat"] = None
     _SNAPSHOT_CACHE["cards_by_set_num"] = None
-    _SNAPSHOT_CACHE["cards_by_set"] = None
+    _SNAPSHOT_CACHE["cards_by_set_index"] = None
+    _SNAPSHOT_CACHE["cards_all"] = None
 
 
 def _current_ref_version() -> int:
@@ -1089,14 +1091,23 @@ def _get_numismatic_snapshot() -> dict[str, Any]:
     return index_bundle
 
 
-def _get_card_snapshot() -> tuple[dict[tuple[str, str], dict[str, Any]], dict[str, dict[str, Any]]]:
+def _get_card_snapshot() -> tuple[
+    dict[tuple[str, str], list[dict[str, Any]]],
+    dict[str, list[dict[str, Any]]],
+    list[dict[str, Any]],
+]:
     _ensure_snapshot_version()
     if _SNAPSHOT_CACHE["cards_by_set_num"] is not None:
-        return _SNAPSHOT_CACHE["cards_by_set_num"], _SNAPSHOT_CACHE["cards_by_set"]
+        return (
+            _SNAPSHOT_CACHE["cards_by_set_num"],
+            _SNAPSHOT_CACHE["cards_by_set_index"],
+            _SNAPSHOT_CACHE["cards_all"],
+        )
     from apps.catalog.reference_models import StaticCardSpec
 
-    by_sn: dict[tuple[str, str], dict[str, Any]] = {}
-    by_s: dict[str, dict[str, Any]] = {}
+    by_sn: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    by_set_index: dict[str, list[dict[str, Any]]] = {}
+    all_cards: list[dict[str, Any]] = []
     for row in StaticCardSpec.objects.values(
         "ref_key",
         "card_game",
@@ -1112,23 +1123,27 @@ def _get_card_snapshot() -> tuple[dict[tuple[str, str], dict[str, Any]], dict[st
     ):
         sc = (row.get("set_code") or "").strip().lower()
         cn = (row.get("card_number") or "").strip().lower()
-        if sc and cn:
-            by_sn[(sc, cn)] = row
-        if sc:
-            if cn == "set_index" or sc not in by_s:
-                by_s[sc] = row
+        if cn == "set_index":
+            if sc:
+                by_set_index.setdefault(sc, []).append(row)
+        else:
+            all_cards.append(row)
+            if sc and cn:
+                by_sn.setdefault((sc, cn), []).append(row)
     _SNAPSHOT_CACHE["cards_by_set_num"] = by_sn
-    _SNAPSHOT_CACHE["cards_by_set"] = by_s
-    return by_sn, by_s
+    _SNAPSHOT_CACHE["cards_by_set_index"] = by_set_index
+    _SNAPSHOT_CACHE["cards_all"] = all_cards
+    return by_sn, by_set_index, all_cards
 
 
-def _get_banknote_snapshot() -> dict[str, dict[str, Any]]:
+def _get_banknote_snapshot() -> dict[str, dict[str, dict[str, Any]]]:
     _ensure_snapshot_version()
     if _SNAPSHOT_CACHE["banknotes_by_cat"] is not None:
         return _SNAPSHOT_CACHE["banknotes_by_cat"]
     from apps.catalog.reference_models import StaticBanknoteSpec
 
-    by_cat: dict[str, dict[str, Any]] = {}
+    by_friedberg: dict[str, dict[str, Any]] = {}
+    by_pick: dict[str, dict[str, Any]] = {}
     for row in StaticBanknoteSpec.objects.values(
         "ref_key",
         "record_kind",
@@ -1145,13 +1160,19 @@ def _get_banknote_snapshot() -> dict[str, dict[str, Any]]:
         "is_scarce_run",
         "extra_specs",
     ):
-        for field in ("friedberg_number", "pick_number"):
-            val = (row.get(field) or "").strip()
-            if val:
-                compact = "".join(ch for ch in val.upper() if ch.isalnum())
-                if compact:
-                    by_cat.setdefault(compact, row)
-                by_cat.setdefault(val.lower(), row)
+        fr_val = (row.get("friedberg_number") or "").strip()
+        if fr_val:
+            compact = "".join(ch for ch in fr_val.upper() if ch.isalnum())
+            if compact:
+                by_friedberg.setdefault(compact, row)
+            by_friedberg.setdefault(fr_val.lower(), row)
+        pk_val = (row.get("pick_number") or "").strip()
+        if pk_val:
+            compact = "".join(ch for ch in pk_val.upper() if ch.isalnum())
+            if compact:
+                by_pick.setdefault(compact, row)
+            by_pick.setdefault(pk_val.lower(), row)
+    by_cat = {"friedberg": by_friedberg, "pick": by_pick}
     _SNAPSHOT_CACHE["banknotes_by_cat"] = by_cat
     return by_cat
 
@@ -1163,15 +1184,47 @@ def _match_from_database(
     """Attempt match against StaticCardSpec, StaticBanknoteSpec, and StaticNumismaticSpec DB models."""
     try:
         from apps.catalog.models import StaticNumismaticSpec
-        # A. Trading cards: check set_code+number, set-index stubs, or keywords via cached snapshot
+        from apps.catalog.reference_matching import (
+            detect_banknote_catalog_query,
+            match_card_candidates,
+        )
+
+        # A. Trading cards: strict matching within one franchise; set-only returns SET_INDEX only.
         set_code = str(hints.get("set_code") or "").strip()
         card_num = str(hints.get("card_number") or "").strip()
+        card_game_hint = str(hints.get("card_game") or "").strip()
         card = None
-        by_sn, by_s = _get_card_snapshot()
+        by_sn, by_set_index, all_cards = _get_card_snapshot()
         if set_code and card_num:
-            card = by_sn.get((set_code.lower(), card_num.lower()))
-        if card is None and set_code and not card_num:
-            card = by_sn.get((set_code.lower(), "set_index")) or by_s.get(set_code.lower())
+            card = match_card_candidates(
+                by_sn.get((set_code.lower(), card_num.lower()), []),
+                card_game=card_game_hint,
+                set_code=set_code,
+                set_name=str(hints.get("set_name") or ""),
+                card_number=card_num,
+                year=hints.get("year") or "",
+                brand=str(hints.get("brand") or ""),
+                query_text=upper,
+            )
+        elif set_code and not card_num:
+            idx_rows = list(by_set_index.get(set_code.lower()) or [])
+            if card_game_hint:
+                idx_rows = [
+                    r for r in idx_rows if (r.get("card_game") or "").upper() == card_game_hint.upper()
+                ]
+            if len(idx_rows) == 1:
+                card = idx_rows[0]
+        elif all_cards:
+            card = match_card_candidates(
+                all_cards,
+                card_game=card_game_hint,
+                set_code=set_code,
+                set_name=str(hints.get("set_name") or ""),
+                card_number=card_num,
+                year=hints.get("year") or "",
+                brand=str(hints.get("brand") or ""),
+                query_text=upper,
+            )
         if card is not None:
             cand_title = f"{card.get('release_year') or ''} {card['card_game']} {card['set_name']} #{card['card_number']} {card['card_name']}".strip()
             return {
@@ -1212,23 +1265,24 @@ def _match_from_database(
                     "is_set_index": card["card_number"] == "SET_INDEX",
                 },
             }
-        # B. Banknotes: check catalog_number via cached snapshot
-        cat_num = str(hints.get("catalog_number") or "").strip()
-        if not cat_num:
-            # Accept FR-1600 / Fr. 1600 style tokens embedded in OCR text
-            import re as _re
-
-            fr_m = _re.search(r"\bFR[.\s-]*(\d{1,5}[A-Z]?)\b", upper)
-            if fr_m:
-                cat_num = f"Fr. {fr_m.group(1)}"
-        if cat_num:
+        # B. Banknotes: strictly separate Pick and Friedberg lookup (no cross-system fallback)
+        cat_system, cat_key = detect_banknote_catalog_query(
+            str(hints.get("catalog_number") or ""),
+            upper,
+            pick_number=str(hints.get("pick_number") or ""),
+            friedberg_number=str(hints.get("friedberg_number") or ""),
+        )
+        if cat_system and cat_key:
             by_cat = _get_banknote_snapshot()
-            cat_compact = "".join(ch for ch in cat_num.upper() if ch.isalnum())
-            bn = by_cat.get(cat_num.lower()) or by_cat.get(cat_compact)
-            if bn is None and cat_compact:
-                digits = "".join(ch for ch in cat_compact if ch.isdigit())
-                if digits:
-                    bn = by_cat.get(f"FR{digits}")
+            system_map = by_cat.get(cat_system) or {}
+            raw_hint = str(
+                hints.get("pick_number")
+                if cat_system == "pick"
+                else hints.get("friedberg_number")
+                if cat_system == "friedberg"
+                else hints.get("catalog_number") or ""
+            ).strip()
+            bn = system_map.get(cat_key) or (system_map.get(raw_hint.lower()) if raw_hint else None)
             if bn:
                 cand_title = f"{bn['series']} {bn['title']} {bn['denomination']}".strip()
                 return {

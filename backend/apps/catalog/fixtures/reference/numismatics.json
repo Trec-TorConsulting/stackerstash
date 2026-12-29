@@ -39,10 +39,6 @@
       "KEY DATE"
     ],
     "extra_specs": {
-      "ping_hz": [
-        6220,
-        12440
-      ],
       "key_tier": "KEY_DATE",
       "diagnostics": [
         "Slanted 1 over denticle",
@@ -191,11 +187,6 @@
       "E PLURIBUS UNUM"
     ],
     "extra_specs": {
-      "ping_hz": [
-        5920,
-        11850,
-        16400
-      ],
       "tube_capacity": 20,
       "capsule_code": "H40.6"
     },
@@ -242,11 +233,6 @@
       "CHARLES III"
     ],
     "extra_specs": {
-      "ping_hz": [
-        6450,
-        12900,
-        17800
-      ],
       "tube_capacity": 25,
       "capsule_code": "H38"
     },

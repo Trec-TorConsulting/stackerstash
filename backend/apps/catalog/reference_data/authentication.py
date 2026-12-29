@@ -25,6 +25,30 @@ PING_FREQUENCIES_HZ: dict[str, dict[str, Any]] = {
 }
 
 
+def has_measured_acoustic_profile(profile: dict[str, Any] | None) -> bool:
+    """Return True only when a profile carries a sourced acoustic measurement and tolerance."""
+    if not isinstance(profile, dict):
+        return False
+    source = str(profile.get("measurement_source") or "").strip()
+    f1 = profile.get("f1_hz")
+    tol = profile.get("tolerance_pct")
+    if not source or f1 is None or tol is None:
+        return False
+    try:
+        return float(f1) > 0 and float(tol) > 0
+    except (TypeError, ValueError):
+        return False
+
+
+def has_sourced_reed_count(profile: dict[str, Any] | None) -> bool:
+    """Return True only when a profile carries a sourced expected reed count."""
+    if not isinstance(profile, dict):
+        return False
+    source = str(profile.get("reed_source") or "").strip()
+    reed = profile.get("reed_count")
+    return bool(source and reed is not None)
+
+
 def get_physical_profile_for_item(
     title: str = "",
     series: str = "",
@@ -126,7 +150,7 @@ HIGH_RISK_COUNTERFEITS: list[tuple[re.Pattern[str], dict[str, Any]]] = [
             "diagnostics": [
                 "Genuine 1893-S obverse date has slight upward tilt, 1 rests slightly above denticle.",
                 "Mint mark 'S' is slightly filled in top loop and tilted.",
-                "Weight must be 26.73g ±0.15g (90% silver ping test).",
+                "Weight must be 26.73g ±0.15g (90% silver, SG 10.31).",
             ],
         },
     ),
@@ -264,10 +288,12 @@ def get_authentication_profile(ref_key_or_text: str) -> dict[str, Any]:
     elif "PAMP" in upper or "FORTUNA" in upper:
         mint_key = "PAMP_SUISSE"
 
+    measured_ping = ping_data if has_measured_acoustic_profile(ping_data) else None
+
     return {
         "has_counterfeit_alert": counterfeit_alert is not None,
         "counterfeit_alert": counterfeit_alert,
-        "ping_specs": ping_data,
-        "ping_frequencies_hz": ping_data,
+        "ping_specs": measured_ping,
+        "ping_frequencies_hz": measured_ping,
         "security_features": MINT_SECURITY_FEATURES.get(mint_key) or [],
     }

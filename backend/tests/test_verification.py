@@ -57,17 +57,38 @@ def test_create_and_list_verifications_badge(api_client, plus):
             "method": "ACOUSTIC_PING",
             "passed": True,
             "resonance_hz": "4550.0",
-            "notes": "Matches Krugerrand canonical profile",
+            "notes": "Unsourced ping stored unscored",
         },
         content_type="application/json",
         **_h(token, ws.id),
     )
     assert r.status_code == 200
     assert r.json()["method"] == "ACOUSTIC_PING"
+    assert r.json()["overall_status"] == "INCONCLUSIVE"
+    assert r.json()["passed"] is False
 
     listed = api_client.get(f"{BASE}/items/{item.id}/verifications", **_h(token, ws.id))
     assert listed.status_code == 200
     assert len(listed.json()) == 1
+
+    # Unscored ping does not mark item verified
+    detail_unverified = api_client.get(f"{BASE}/items/{item.id}", **_h(token, ws.id))
+    assert detail_unverified.json()["physically_verified"] is False
+
+    # Passing measured weight check marks item verified
+    r_wt = api_client.post(
+        f"{BASE}/items/{item.id}/verifications",
+        data={
+            "method": "SPECIFIC_GRAVITY",
+            "passed": True,
+            "measured_weight_g": "33.93",
+            "notes": "Measured Krugerrand weight within tolerance",
+        },
+        content_type="application/json",
+        **_h(token, ws.id),
+    )
+    assert r_wt.status_code == 200
+    assert r_wt.json()["overall_status"] == "PASSED"
 
     detail2 = api_client.get(f"{BASE}/items/{item.id}", **_h(token, ws.id))
     assert detail2.json()["physically_verified"] is True
@@ -82,14 +103,26 @@ def test_free_tier_can_log_counterfeit_safety_checks(api_client, user_b):
         category=CollectionItem.Category.COIN,
         quantity=1,
     )
-    r = api_client.post(
+    # Empty MANUAL submission is INCONCLUSIVE regardless of client passed flag
+    r_empty = api_client.post(
         f"{BASE}/items/{item.id}/verifications",
         data={"method": "MANUAL", "passed": True},
         content_type="application/json",
         **_h(token, ws.id),
     )
-    assert r.status_code == 200
-    assert r.json()["passed"] is True
+    assert r_empty.status_code == 200
+    assert r_empty.json()["overall_status"] == "INCONCLUSIVE"
+    assert r_empty.json()["passed"] is False
+
+    # Manual Sigma instrument attestation keeps existing passing behavior
+    r_sigma = api_client.post(
+        f"{BASE}/items/{item.id}/verifications",
+        data={"method": "SIGMA", "passed": True, "sigma_reading": "PASS .999 Ag"},
+        content_type="application/json",
+        **_h(token, ws.id),
+    )
+    assert r_sigma.status_code == 200
+    assert r_sigma.json()["passed"] is True
 
 
 def test_failed_log_does_not_set_badge(api_client, plus):

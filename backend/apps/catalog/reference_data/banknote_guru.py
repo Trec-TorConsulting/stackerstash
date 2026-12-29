@@ -113,41 +113,75 @@ def lookup_star_note_run(
     series: str,
     denomination: str,
     frb_district: str,
-    serial_num: int,
+    serial_num: int | None,
+    *,
+    block: str = "",
 ) -> dict[str, Any] | None:
-    """Query StaticBanknoteSpec(STAR_RUN) for BEP print-run rarity tier."""
+    """Query StaticBanknoteSpec(STAR_RUN) with strict exact matching.
+
+    Requires exact series (including suffix), exact numeric denomination,
+    district match for Federal Reserve Notes, block match when recorded,
+    and exactly one matching run (overlapping candidates return None).
+    """
+    from apps.catalog.reference_matching import (
+        normalize_frb_district,
+        normalize_star_block,
+        normalize_star_denomination,
+        normalize_star_series,
+    )
+
+    if serial_num is None:
+        return None
+    try:
+        sn_int = int(serial_num)
+    except (TypeError, ValueError):
+        return None
+    if sn_int <= 0:
+        return None
+
+    target_series = normalize_star_series(series)
+    target_denom = normalize_star_denomination(denomination)
+    if not target_series or target_denom is None:
+        return None
+
+    target_district = normalize_frb_district(frb_district)
+    target_block = normalize_star_block(block)
+
     try:
         from apps.catalog.reference_models import StaticBanknoteSpec
 
-        qs = StaticBanknoteSpec.objects.filter(
-            record_kind=StaticBanknoteSpec.RecordKind.STAR_RUN,
-            serial_range_start__lte=serial_num,
-            serial_range_end__gte=serial_num,
+        candidates = list(
+            StaticBanknoteSpec.objects.filter(
+                record_kind=StaticBanknoteSpec.RecordKind.STAR_RUN,
+                serial_range_start__lte=sn_int,
+                serial_range_end__gte=sn_int,
+            )
         )
-        if series:
-            raw_s = series.strip().upper()
-            norm_s = raw_s.replace("-", "").replace(" ", "")
-            candidates = {raw_s, norm_s}
-            if len(norm_s) == 5 and norm_s[:4].isdigit() and norm_s[4].isalpha():
-                candidates.add(f"{norm_s[:4]}-{norm_s[4]}")
-            if norm_s[:4].isdigit():
-                candidates.add(norm_s[:4])
-            from django.db.models import Q
+        matches: list[StaticBanknoteSpec] = []
+        for row in candidates:
+            if normalize_star_series(row.series) != target_series:
+                continue
+            if normalize_star_denomination(row.denomination) != target_denom:
+                continue
 
-            s_q = Q()
-            for cand in candidates:
-                s_q |= Q(series__iexact=cand)
-            qs = qs.filter(s_q)
-        if denomination:
-            denom_digits = denomination.strip().replace("$", "").split(".")[0]
-            if denom_digits:
-                qs = qs.filter(denomination__icontains=denom_digits)
-        if frb_district:
-            dist_norm = frb_district.strip().upper()
-            qs = qs.filter(frb_district__iexact=dist_norm) | qs.filter(frb_district__istartswith=dist_norm[:1]) | qs.filter(frb_district="")
-        row = qs.order_by("print_run_size").first()
-        if row is None:
+            row_dist = normalize_frb_district(row.frb_district)
+            is_frn = bool(row_dist) or "federal reserve" in (row.title or "").lower()
+            if is_frn:
+                if not target_district or (row_dist and row_dist != target_district):
+                    continue
+            elif row_dist and target_district and row_dist != target_district:
+                continue
+
+            row_block = normalize_star_block((row.extra_specs or {}).get("block"))
+            if row_block:
+                if not target_block or target_block != row_block:
+                    continue
+
+            matches.append(row)
+
+        if len(matches) != 1:
             return None
+        row = matches[0]
         return {
             "ref_key": row.ref_key,
             "print_run_size": row.print_run_size,
@@ -311,11 +345,16 @@ def analyze_us_serial(
     star_note_rarity_tier = "NONE"
     if is_star:
         patterns.append("STAR_NOTE")
-        star_run_info = lookup_star_note_run(
-            series=series,
-            denomination=denomination,
-            frb_district=district_info.get("code", ""),
-            serial_num=numeric_val,
+        star_run_info = (
+            lookup_star_note_run(
+                series=series,
+                denomination=denomination,
+                frb_district=district_info.get("code", ""),
+                serial_num=numeric_val,
+                block=prefix,
+            )
+            if (series and denomination)
+            else None
         )
         if star_run_info:
             star_note_rarity_tier = star_run_info["star_note_rarity_tier"]

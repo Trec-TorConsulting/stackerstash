@@ -8,6 +8,8 @@ import re
 from pathlib import Path
 from typing import Any
 
+from apps.catalog.reference_matching import normalize_mint_mark, variety_mint_matches
+
 COMPILED_DIR = Path(__file__).resolve().parent / "fixtures" / "reference" / "compiled"
 CHUNKS_DIR = COMPILED_DIR / "chunks"
 
@@ -30,11 +32,9 @@ def _load_compiled_chunks() -> dict[str, list[dict[str, Any]]]:
 
 def _norm_mint(mint: Any) -> str:
     m = str(mint or "").strip().upper()
-    if m in {"", "P", "NONE", "NO MINT MARK", "PLAIN"}:
-        return "P"
     if m in {"ANY", "ALL"}:
         return "ANY"
-    return m
+    return normalize_mint_mark(m)
 
 
 def _norm_series(text: Any) -> str:
@@ -143,7 +143,7 @@ def _extract_mint(candidate: dict[str, Any]) -> str:
     if mm:
         return _norm_mint(mm)
     m = re.search(r"\b(?:1[7-9]\d{2}|20[0-2]\d)[- ]([PDSW]|CC|O)\b", str(candidate.get("title") or "").upper())
-    return m.group(1) if m else "P"
+    return m.group(1) if m else ""
 
 
 def _row_year_matches(row_year: Any, cand_year: int | None) -> bool:
@@ -164,15 +164,14 @@ def _row_year_matches(row_year: Any, cand_year: int | None) -> bool:
     return str(cand_year) in s
 
 
-def _mint_matches(row_mint: Any, cand_mint: str) -> bool:
-    rm = _norm_mint(row_mint)
-    if rm == "ANY":
-        return True
-    # Support composite tokens like "P/D/S" or "D, S"
-    tokens = {_norm_mint(t) for t in re.split(r"[/,;\s]+", str(row_mint or "")) if t.strip()}
-    if not tokens:
-        return True
-    return cand_mint in tokens or rm == cand_mint
+def _mint_matches(
+    row_mint: Any,
+    cand_mint: str,
+    *,
+    series: str = "",
+    year: int | None = None,
+) -> bool:
+    return variety_mint_matches(row_mint, cand_mint, series=series, year=year)
 
 
 def _make_check(
@@ -428,10 +427,10 @@ def build_spot_checks(
     for row in _rows_for_year("varieties_errors", year):
         row_series = str(row.get("series_name") or row.get("Series_Name") or "")
         row_year = row.get("year") if "year" in row else row.get("Year")
-        row_mint = row.get("mint_mark") or row.get("Mint_Mark") or "Any"
+        row_mint = row.get("mint_mark") if "mint_mark" in row else row.get("Mint_Mark", "")
         if not _row_year_matches(row_year, year):
             continue
-        if not _mint_matches(row_mint, mint):
+        if not _mint_matches(row_mint, mint, series=row_series, year=year):
             continue
         if not _series_matches(row_series, series, title):
             continue
@@ -467,7 +466,7 @@ def build_spot_checks(
         row_series = str(row.get("series_name") or "")
         if not _row_year_matches(row.get("year"), year):
             continue
-        if not _mint_matches(row.get("mint_mark") or "Any", mint):
+        if not _mint_matches(row.get("mint_mark", ""), mint, series=row_series, year=year):
             continue
         if not _series_matches(row_series, series, title):
             continue
@@ -522,7 +521,11 @@ def build_spot_checks(
         if sg and sg not in {"0", "0.0"}:
             bullets.append(f"Specific Gravity: {sg}")
         ping = row.get("ping_frequency_hz")
-        if ping and ping.upper() not in {"N/A", "NONE"}:
+        if (
+            ping
+            and str(ping).strip().upper() not in {"N/A", "NONE"}
+            and str(row.get("measurement_source") or "").strip()
+        ):
             bullets.append(f"Acoustic ping target: {ping} Hz")
         if row.get("genuine_die_markers"):
             bullets.append(f"Genuine markers: {row['genuine_die_markers']}")

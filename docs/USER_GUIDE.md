@@ -171,8 +171,8 @@ The native **iOS & Android** app (`mobile/`, React Native) is a full collection 
 
 ## Physical Authentication & Counterfeit Guardrails (`0.20.31`)
 
-- Open **Verification Lab** on any item detail page (Web or Mobile) to run tolerance-checked measurements against catalog specs: weight, diameter, thickness, edge reed count, magnetic slide response, specific gravity (dry vs. displaced water or suspended wet weight), and non-harmonic multi-mode acoustic ping (`f1`/`f2`/`f3`).
-- Results are validated server-side and summarized on each item (`PASSED`, `WARNING`, `FAILED`, `UNVERIFIED`) so you can sort by **Recently Verified** / **Auth Status** and filter by **Physical Auth Status** or **Magnetic Response** across your vault.
+- Open **Verification Lab** on any item detail page (Web or Mobile) to run tolerance-checked measurements against catalog specs: weight, diameter, thickness, magnetic slide response, specific gravity (dry vs. displaced water or suspended wet weight), and Sigma/XRF notes. Acoustic ping and reed-count scoring are enabled only for issues with measured, sourced reference profiles; otherwise readings are recorded as unscored/informational.
+- Results are validated server-side and summarized on each item (`PASSED`, `WARNING`, `FAILED`, `UNVERIFIED`, with `INCONCLUSIVE` recorded on logs when no check could be evaluated) so you can sort by **Recently Verified** / **Auth Status** and filter by **Physical Auth Status** or **Magnetic Response** across your vault.
 - Key counterfeited dates display inline genuine mintmark and die-diagnostic callouts directly on the item reference card.
 
 ## Photograde Comparison & Strike/Surface Modifiers (`0.20.32`)
@@ -219,6 +219,6 @@ The native **iOS & Android** app (`mobile/`, React Native) is a full collection 
   - **U.S. Coinage & Survival:** `5,277` rows spanning 1793–2026 classic series, commemoratives, pre-1933 gold, and modern bullion with survival estimates & key-date tiers.
   - **Varieties, Errors & Overlays:** `766` FS/VAM/Overton/Sheldon/Snow/Error-Ref entries and `160` mirrored SVG die-marker overlays (Web & Mobile) plus multi-service pop sync (`PCGS`, `NGC`, `CACG`, `ANACS`).
   - **BEP Star Notes & World Banknotes:** `1,450` BEP Star Note runs (`$1–$100`, 1928–2026) and `230` U.S. + 60+ world banknote security-feature rules.
-  - **Bullion Refiners & Acoustics:** `491` LBMA/sovereign/vintage pour/alternative-metal bar rows and `32` resonant acoustic ping frequency profiles.
+  - **Bullion Refiners & Physical Specs:** `491` LBMA/sovereign/vintage pour/alternative-metal bar rows and `32` physical verification profiles (acoustic ping targets cleared until measured profiles are published).
   - **World & Ancient Coinage:** `405` taxonomy rows across 60+ countries plus Greek, Roman Imperial, Byzantine, and Medieval coinage.
   - **TCG & Sports Card Packs:** `8` opt-in facts-only packs totaling **`2,856` cards** (`pokemon`, `mtg`, `yugioh`, `sports_nfl`, `sports_mlb`, `sports_nba`, `sports_nhl`, `sports_soccer`), `163` OCR set rules, and `PSA`/`BGS`/`SGC`/`CGC`/`TAG` slab rules.

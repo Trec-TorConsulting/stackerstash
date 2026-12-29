@@ -15,12 +15,15 @@ export type CoinPingProfile = {
   key?: string;
   label: string;
   alloy: string;
-  targetHz: number;
-  f1Hz: number;
+  targetHz: number | null;
+  f1Hz: number | null;
   f2Hz: number | null;
   f3Hz: number | null;
-  tolerancePct: number;
-  toleranceHz: number;
+  tolerancePct: number | null;
+  toleranceHz: number | null;
+  measurementSource: string | null;
+  measuredAt: string | null;
+  reedSource: string | null;
   weightG: number;
   weightToleranceG: number;
   diameterMm: number;
@@ -35,6 +38,27 @@ export type CoinPingProfile = {
   matchKeywords?: string[];
 };
 
+export function hasMeasuredAcousticProfile(profile?: CoinPingProfile | null): boolean {
+  if (!profile) return false;
+  return Boolean(
+    profile.measurementSource &&
+      profile.measurementSource.trim().length > 0 &&
+      profile.f1Hz != null &&
+      profile.f1Hz > 0 &&
+      profile.tolerancePct != null &&
+      profile.tolerancePct > 0
+  );
+}
+
+export function hasSourcedReedCount(profile?: CoinPingProfile | null): boolean {
+  if (!profile) return false;
+  return Boolean(
+    profile.reedSource &&
+      profile.reedSource.trim().length > 0 &&
+      profile.reedCount != null
+  );
+}
+
 export type CounterfeitDiagnosticCard = {
   target: string;
   risk_level: string;
@@ -46,30 +70,40 @@ export const ALLOY_SG: Record<string, number> = Object.fromEntries(
   Object.entries(canonicalData.alloy_sg).map(([k, v]) => [k, v.sg])
 );
 
-export const COIN_PING_PROFILES: CoinPingProfile[] = canonicalData.profiles.map((row) => ({
-  code: row.code,
-  key: row.key,
-  label: row.title,
-  alloy: row.alloy,
-  targetHz: row.f1_hz,
-  f1Hz: row.f1_hz,
-  f2Hz: row.f2_hz,
-  f3Hz: row.f3_hz,
-  tolerancePct: row.tolerance_pct,
-  toleranceHz: Math.round((row.f1_hz * row.tolerance_pct) / 100),
-  weightG: row.weight_g,
-  weightToleranceG: row.weight_tolerance_g,
-  diameterMm: row.diameter_mm,
-  thicknessMm: row.thickness_mm,
-  edgeType: row.edge_type,
-  reedCount: row.reed_count,
-  sgTarget: row.sg_target,
-  sgTolerance: row.sg_tolerance,
-  magneticResponse: row.magnetic_response as MagneticResponse,
-  yearMin: "year_min" in row ? (row.year_min as number) : undefined,
-  yearMax: "year_max" in row ? (row.year_max as number) : undefined,
-  matchKeywords: row.match_keywords,
-}));
+export const COIN_PING_PROFILES: CoinPingProfile[] = canonicalData.profiles.map((row) => {
+  const r = row as Record<string, unknown>;
+  const f1 = typeof r.f1_hz === "number" ? r.f1_hz : null;
+  const f2 = typeof r.f2_hz === "number" ? r.f2_hz : null;
+  const f3 = typeof r.f3_hz === "number" ? r.f3_hz : null;
+  const tolPct = typeof r.tolerance_pct === "number" ? r.tolerance_pct : null;
+  return {
+    code: row.code,
+    key: row.key,
+    label: row.title,
+    alloy: row.alloy,
+    targetHz: f1,
+    f1Hz: f1,
+    f2Hz: f2,
+    f3Hz: f3,
+    tolerancePct: tolPct,
+    toleranceHz: f1 != null && tolPct != null ? Math.round((f1 * tolPct) / 100) : null,
+    measurementSource: typeof r.measurement_source === "string" ? r.measurement_source : null,
+    measuredAt: typeof r.measured_at === "string" ? r.measured_at : null,
+    reedSource: typeof r.reed_source === "string" ? r.reed_source : null,
+    weightG: row.weight_g,
+    weightToleranceG: row.weight_tolerance_g,
+    diameterMm: row.diameter_mm,
+    thicknessMm: row.thickness_mm,
+    edgeType: row.edge_type,
+    reedCount: typeof r.reed_count === "number" ? r.reed_count : null,
+    sgTarget: row.sg_target,
+    sgTolerance: row.sg_tolerance,
+    magneticResponse: row.magnetic_response as MagneticResponse,
+    yearMin: "year_min" in row ? (row.year_min as number) : undefined,
+    yearMax: "year_max" in row ? (row.year_max as number) : undefined,
+    matchKeywords: row.match_keywords,
+  };
+});
 
 export const COUNTERFEIT_DIAGNOSTICS: Array<{
   pattern: RegExp;
@@ -233,18 +267,20 @@ export function buildProfileFromItem(item?: {
   const d = Number(item.diameter_mm || 0);
   const t = Number(item.thickness_mm || 0);
   const sg = Number(item.specific_gravity_target || 0);
-  const ping = Number(item.ping_frequency_hz_target || 0);
-  if (w > 0 || d > 0 || sg > 0 || ping > 0) {
+  if (w > 0 || d > 0 || sg > 0) {
     return {
       code: "ITEM_CATALOG",
       label: item.title || "Item Catalog Specs",
       alloy: item.metal_type || "other",
-      targetHz: ping || 0,
-      f1Hz: ping || 0,
+      targetHz: null,
+      f1Hz: null,
       f2Hz: null,
       f3Hz: null,
-      tolerancePct: 2.5,
-      toleranceHz: ping ? Math.round(ping * 0.025) : 0,
+      tolerancePct: null,
+      toleranceHz: null,
+      measurementSource: null,
+      measuredAt: null,
+      reedSource: null,
       weightG: w || 0,
       weightToleranceG: Number(item.weight_tolerance_g || 0) || (w > 0 ? Number((w * 0.02).toFixed(4)) : 0),
       diameterMm: d || 0,
@@ -268,7 +304,12 @@ export function matchResonance(
   peaksHz: number[],
   profile: CoinPingProfile
 ): { matched: boolean; nearestHz: number | null; deltaHz: number | null } {
-  if (!peaksHz.length || !profile.targetHz) {
+  if (
+    !peaksHz.length ||
+    !hasMeasuredAcousticProfile(profile) ||
+    profile.targetHz == null ||
+    profile.toleranceHz == null
+  ) {
     return { matched: false, nearestHz: null, deltaHz: null };
   }
   let nearest = peaksHz[0];
@@ -310,7 +351,7 @@ export type DimensionalCheck = {
   reedOk: boolean;
   expectedSg: number;
   measuredSg: number | null;
-  overallStatus: "PASSED" | "WARNING" | "FAILED";
+  overallStatus: "PASSED" | "WARNING" | "FAILED" | "INCONCLUSIVE";
   allOk: boolean;
   hint: string | null;
 };
@@ -337,8 +378,11 @@ export function checkDimensions(
     measuredSg = computeSpecificGravity(measured.dryG, measured.wetG, sgMethod);
   }
 
+  let evaluatedCount = 0;
+
   let weightStatus: "PASSED" | "WARNING" | "FAILED" = "PASSED";
   if (measured.weightG != null && profile.weightG > 0) {
+    evaluatedCount += 1;
     const wtTol = profile.weightToleranceG || profile.weightG * tolerances.weightPct;
     const diff = Math.abs(measured.weightG - profile.weightG);
     if (diff > wtTol * 1.5) weightStatus = "FAILED";
@@ -346,29 +390,34 @@ export function checkDimensions(
   }
   const weightOk = weightStatus === "PASSED";
 
-  const diameterOk =
-    measured.diameterMm == null || !profile.diameterMm
-      ? true
-      : Math.abs(measured.diameterMm - profile.diameterMm) <= tolerances.diameterMm;
-  const thicknessOk =
-    measured.thicknessMm == null || !profile.thicknessMm
-      ? true
-      : Math.abs(measured.thicknessMm - profile.thicknessMm) <= tolerances.thicknessMm;
-  const sgOk =
-    measuredSg == null || expectedSg === 0 ? true : Math.abs(measuredSg - expectedSg) <= sgTol;
+  const diameterEvaluated = measured.diameterMm != null && profile.diameterMm > 0;
+  if (diameterEvaluated) evaluatedCount += 1;
+  const diameterOk = !diameterEvaluated
+    ? true
+    : Math.abs(measured.diameterMm! - profile.diameterMm) <= tolerances.diameterMm;
+
+  const thicknessEvaluated = measured.thicknessMm != null && profile.thicknessMm > 0;
+  if (thicknessEvaluated) evaluatedCount += 1;
+  const thicknessOk = !thicknessEvaluated
+    ? true
+    : Math.abs(measured.thicknessMm! - profile.thicknessMm) <= tolerances.thicknessMm;
+
+  const sgEvaluated = measuredSg != null && expectedSg !== 0;
+  if (sgEvaluated) evaluatedCount += 1;
+  const sgOk = !sgEvaluated ? true : Math.abs(measuredSg! - expectedSg) <= sgTol;
 
   const mag = measured.magneticResponse || "UNKNOWN";
-  const magneticOk =
-    mag === "UNKNOWN" || profile.magneticResponse === "UNKNOWN"
-      ? true
-      : profile.magneticResponse === "STRONGLY_MAGNETIC"
-        ? mag === "STRONGLY_MAGNETIC"
-        : mag !== "STRONGLY_MAGNETIC";
+  const magEvaluated = mag !== "UNKNOWN" && profile.magneticResponse !== "UNKNOWN";
+  if (magEvaluated) evaluatedCount += 1;
+  const magneticOk = !magEvaluated
+    ? true
+    : profile.magneticResponse === "STRONGLY_MAGNETIC"
+      ? mag === "STRONGLY_MAGNETIC"
+      : mag !== "STRONGLY_MAGNETIC";
 
-  const reedOk =
-    measured.reedCount == null || profile.reedCount == null
-      ? true
-      : Number(measured.reedCount) === Number(profile.reedCount);
+  const reedScored = hasSourcedReedCount(profile) && measured.reedCount != null;
+  if (reedScored) evaluatedCount += 1;
+  const reedOk = !reedScored ? true : Number(measured.reedCount) === Number(profile.reedCount);
 
   let hint: string | null = null;
   if (!magneticOk) {
@@ -383,11 +432,15 @@ export function checkDimensions(
     }
   }
 
-  let overallStatus: "PASSED" | "WARNING" | "FAILED" = "PASSED";
-  if (weightStatus === "FAILED" || !diameterOk || !thicknessOk || !sgOk || !magneticOk || !reedOk) {
-    overallStatus = "FAILED";
-  } else if (weightStatus === "WARNING" || mag === "WEAKLY_MAGNETIC") {
-    overallStatus = "WARNING";
+  let overallStatus: "PASSED" | "WARNING" | "FAILED" | "INCONCLUSIVE" = "INCONCLUSIVE";
+  if (evaluatedCount > 0) {
+    if (weightStatus === "FAILED" || !diameterOk || !thicknessOk || !sgOk || !magneticOk || !reedOk) {
+      overallStatus = "FAILED";
+    } else if (weightStatus === "WARNING" || mag === "WEAKLY_MAGNETIC") {
+      overallStatus = "WARNING";
+    } else {
+      overallStatus = "PASSED";
+    }
   }
 
   return {

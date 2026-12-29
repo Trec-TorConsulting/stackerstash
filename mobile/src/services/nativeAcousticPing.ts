@@ -1,6 +1,6 @@
 import StackersIosNative, { type NativeFrequencyPeak } from 'stackers-ios-native';
 import { matchProfileModes } from '../utils/pcmFft';
-import type { PhysicalProfile } from '../utils/physicalAuth';
+import { hasMeasuredAcousticProfile, type PhysicalProfile } from '../utils/physicalAuth';
 
 export interface AcousticPingOutcome {
   available: boolean;
@@ -30,11 +30,42 @@ export async function captureAcousticPing(
     };
   }
 
+  if (!hasMeasuredAcousticProfile(profile)) {
+    return {
+      available: false,
+      sampleRate: 0,
+      peaks: [],
+      peakRms: 0,
+      matched: false,
+      matchedModes: 0,
+      deltaPct: null,
+      summary: 'Acoustic ping scoring is unavailable for this item (no measured profile).',
+    };
+  }
+
   const durationMs = opts.durationMs ?? 2000;
   const minHz = opts.minHz ?? 1500;
   const maxHz = opts.maxHz ?? 16000;
 
-  const raw = await StackersIosNative.captureAcousticPing(durationMs, minHz, maxHz);
+  let raw: Awaited<ReturnType<NonNullable<typeof StackersIosNative>['captureAcousticPing']>>;
+  try {
+    raw = await StackersIosNative.captureAcousticPing(durationMs, minHz, maxHz);
+  } catch (err: any) {
+    const msg = String(err?.message || err || '');
+    const denied = /permission|denied|microphone|authorized/i.test(msg);
+    return {
+      available: false,
+      sampleRate: 0,
+      peaks: [],
+      peakRms: 0,
+      matched: false,
+      matchedModes: 0,
+      deltaPct: null,
+      summary: denied
+        ? 'Microphone access denied — manual checks remain available.'
+        : msg || 'Acoustic capture unavailable — manual checks remain available.',
+    };
+  }
   const peaks = Array.isArray(raw?.peakFrequencies) ? raw.peakFrequencies : [];
 
   if (!peaks.length) {

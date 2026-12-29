@@ -8,15 +8,15 @@ import {
 import { decryptField, encryptField, generateDek } from "../lib/vaultCrypto";
 
 describe("acoustic ping FFT matcher", () => {
-  it("extracts synthetic sine-sum peaks near ASE resonance", () => {
+  it("extracts synthetic sine-sum peaks and does not match unsourced profiles", () => {
     const sampleRate = 44100;
     const buf = syntheticFrequencyBuffer([4680, 6650], sampleRate);
     const peaks = extractPeaksFromFrequencyData(buf, sampleRate, { floor: 0.05 });
     expect(peaks.length).toBeGreaterThan(0);
     expect(Math.abs(peaks[0].hz - 4680)).toBeLessThan(30);
     const best = matchBestProfile(peaks.map((p) => p.hz));
-    expect(best.matched).toBe(true);
-    expect(best.profile?.code).toBe("ASE");
+    expect(best.matched).toBe(false);
+    expect(best.profile).toBeNull();
   });
 });
 
@@ -49,10 +49,19 @@ describe("specific gravity calculator", () => {
     ).toBe(false);
   });
 
-  it("matchResonance respects tolerance window", () => {
+  it("matchResonance gates on measured profiles and respects tolerance window", () => {
     const ase = COIN_PING_PROFILES.find((p) => p.code === "ASE")!;
-    expect(matchResonance([4685], ase).matched).toBe(true);
-    expect(matchResonance([5500], ase).matched).toBe(false);
+    expect(matchResonance([4685], ase).matched).toBe(false);
+    const measuredAse = {
+      ...ase,
+      targetHz: 4680,
+      f1Hz: 4680,
+      tolerancePct: 2.5,
+      toleranceHz: 117,
+      measurementSource: "Test Lab",
+    };
+    expect(matchResonance([4685], measuredAse).matched).toBe(true);
+    expect(matchResonance([5500], measuredAse).matched).toBe(false);
   });
 });
 

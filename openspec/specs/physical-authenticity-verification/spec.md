@@ -5,12 +5,81 @@ Captures acoustic ping, specific gravity, and hardware verification provenance w
 
 ## Requirements
 
-### Requirement: Client-side FFT acoustic ping verifier
-The system SHALL provide an offline-capable Web Audio FFT acoustic ping verifier that samples microphone audio, extracts dominant resonance peaks, and compares them against seeded alloy frequency profiles (`ASE`, `AGE`, `Buffalo`, `Maple`, `Krugerrand`, `Morgan/Peace`, `90% Silver`, `Sovereign`, `Panda`).
+### Requirement: Acoustic scoring requires a measured profile
+The system SHALL score an acoustic ping only against a profile that records a measurement source, the exact issue and size it covers, and a measured tolerance. Without such a profile the reading SHALL be stored as unscored and SHALL NOT affect the verdict.
 
-#### Scenario: Verifying an American Silver Eagle via acoustic ping
-- **WHEN** a user selects `1 oz American Silver Eagle` in the Verification Lab, taps **Listen**, and pings the coin
-- **THEN** the client computes the FFT spectrum locally, highlights matched resonance peaks within tolerance, and displays a `PASS` result
+#### Scenario: No measured profile
+- **WHEN** a user submits a ping reading for an American Silver Eagle and no measured profile exists
+- **THEN** the reading is stored as unscored and the verdict ignores it
+
+#### Scenario: Measured profile
+- **WHEN** a measured profile exists for that issue and size
+- **THEN** the server scores the reading against its frequencies and tolerance
+
+### Requirement: Clients hide unavailable acoustic targets
+Web and mobile clients SHALL hide ping targets, reference tone playback and ping verdicts for items without a measured profile, and SHALL explain that acoustic scoring is unavailable.
+
+#### Scenario: Verification Lab without profile
+- **WHEN** a user opens the Verification Lab for an item with no measured profile
+- **THEN** no target frequency or reference tone is shown and the other checks remain usable
+
+### Requirement: One shared table of measured acoustic profiles
+Backend, web and mobile SHALL read measured acoustic profiles from the same published table.
+
+#### Scenario: Consistent targets
+- **WHEN** a measured profile is published
+- **THEN** backend, web and mobile return identical frequencies and tolerance
+
+### Requirement: Reed scoring requires a sourced count
+The system SHALL score a reed count only when the expected count or range is sourced for the exact issue. Otherwise the count SHALL be recorded as informational.
+
+#### Scenario: Unsourced count
+- **WHEN** a user enters 160 reeds for a Krugerrand whose expected count is unsourced
+- **THEN** the check is informational and the verdict is unaffected
+
+#### Scenario: Sourced count
+- **WHEN** a sourced count exists and the measured count differs
+- **THEN** the check reports the mismatch
+
+### Requirement: No evaluated checks means inconclusive
+A verification submission in which no check was evaluated SHALL be recorded as inconclusive and SHALL NOT mark the item verified, whatever pass flag the client sent. Manually attested instrument results from supported devices SHALL keep their existing behavior.
+
+#### Scenario: Empty submission
+- **WHEN** a client submits `passed = true` with no evaluable measurement for a calculated check
+- **THEN** the result is inconclusive and the item is not marked verified
+
+#### Scenario: Instrument attestation
+- **WHEN** a user logs a passing Sigma Metalytics result
+- **THEN** the existing attestation behavior applies
+
+### Requirement: Earlier verdicts are re-evaluated
+Stored verification logs that used unsourced ping or reed targets SHALL be re-evaluated without those checks, and each affected item's verification summary SHALL be recomputed. Original readings SHALL be kept.
+
+#### Scenario: Ping-only pass
+- **WHEN** an item was verified solely by an unsourced ping check
+- **THEN** the item returns to unverified and the original reading remains in the log
+
+#### Scenario: Mixed log
+- **WHEN** a log has a passing weight check and a failing unsourced ping check
+- **THEN** the recomputed verdict reflects only the weight check
+
+### Requirement: Counterfeit diagnostics remain available
+The system SHALL continue to surface high-risk counterfeit diagnostics with risk level, common fakes and weight, diameter and die checkpoints on web and mobile.
+
+#### Scenario: Key-date diagnostics
+- **WHEN** a user opens an 1893-S Morgan dollar, 1909-S VDB cent or 1916-D Mercury dime
+- **THEN** genuine mint mark placement and die diagnostics are shown inline
+
+#### Scenario: High-risk target
+- **WHEN** an item matches a target such as an 1877-CC Trade dollar
+- **THEN** the risk level, common fakes and diagnostics are returned
+
+### Requirement: Mobile Verification Lab works offline
+The mobile Verification Lab SHALL support specific gravity, caliper, weight, thickness and magnet checks and counterfeit diagnostics offline, and SHALL queue logs for server evaluation.
+
+#### Scenario: Offline check
+- **WHEN** a collector runs a specific gravity and caliper check without connectivity
+- **THEN** the check runs locally and the log is queued for sync
 
 ### Requirement: Weight, diameter, thickness, and Specific Gravity calculator
 The system SHALL compute Specific Gravity using either `TARED_WATER_CUP` (`dry_weight_g / water_displaced_g`, default with tare guidance) or `SUSPENDED_WEIGHT` (`dry_weight_g / (dry_weight_g - submerged_weight_g)`), SHALL validate measurements, edge/reed count, and magnetic response against the item's catalog specs and tolerances offline and free for all tiers.
@@ -56,25 +125,6 @@ The Verification Lab Listen action SHALL be able to call `navigator.mediaDevices
 - **WHEN** the user denies the microphone or the call fails
 - **THEN** the UI shows an error and does not write a passing acoustic verification
 
-### Requirement: Expanded acoustic ping and high-risk counterfeit diagnostic registry
-The system SHALL expose one canonical multi-mode flexural resonance table `(f1_hz, f2_hz, f3_hz)` shared across backend, Web PWA, and Native Mobile (reconciling divergent tables and shifted Part 7 rows), paired with inline key-date counterfeit diagnostic cards.
-
-#### Scenario: Acoustic ping lookup for Gold Buffalo or Silver Britannia
-- **WHEN** the verification service or UI queries `PING_FREQUENCIES_HZ` for a 1 oz American Gold Buffalo or 1 oz Silver Britannia
-- **THEN** it returns the fundamental and harmonic frequencies (Hz), diameter, and tolerance percentage
-
-#### Scenario: Counterfeit alert for Trade Dollar or Pre-1933 Gold
-- **WHEN** an item matches a high-risk counterfeit target such as an 1877-CC Trade Dollar or Pre-1933 $2.50/$5/$20 Gold Eagle
-- **THEN** the system surfaces the target's `risk_level`, `common_fakes`, and weight/diameter/die `diagnostics`
-
-#### Scenario: Single source of truth for Morgan Dollar ping modes
-- **WHEN** backend, Web, or Mobile fetches acoustic ping reference targets for a Morgan Silver Dollar
-- **THEN** all three return the exact same canonical `(f1_hz, f2_hz, f3_hz)` and `tolerance_pct` values from the unified corpus table
-
-#### Scenario: Key-date counterfeit card shows die diagnostics inline
-- **WHEN** a user opens an `1893-S Morgan Dollar`, `1909-S VDB`, or `1916-D Mercury Dime` on Web or Mobile
-- **THEN** the item displays known genuine mintmark placement and die diagnostic checkpoints inline (not just a one-line risk banner)
-
 ### Requirement: Server-side deterministic tolerance evaluation and atomic summary sync
 `POST /api/v1/catalog/items/{item_id}/verifications` SHALL evaluate submitted physical measurements server-side against catalog tolerances, persist `evaluated_tolerance_details` on `PhysicalVerificationLog`, and atomically update the parent `CollectionItem`'s authentication summary fields without paywalling core counterfeit safety checks.
 
@@ -85,17 +135,3 @@ The system SHALL expose one canonical multi-mode flexural resonance table `(f1_h
 #### Scenario: VerificationLog indexes support fast lookup
 - **WHEN** database migrations are applied
 - **THEN** `PhysicalVerificationLog` has indexes on `(item, passed)` and `(workspace, -created_at)`
-
-### Requirement: Reference tone playback and phased Mobile Verification Lab
-The system SHALL provide Web and Mobile reference target tone playback for verified acoustic ping modes, Mobile Phase 1 support for SG, caliper/weight/thickness/reed/magnet checks, server-verified logs, and counterfeit diagnostic cards, and Mobile Phase 2 native PCM FFT microphone ping capture.
-
-#### Scenario: Mobile user runs SG and caliper check offline
-- **WHEN** a collector on iOS or Android opens the Verification Lab on an item without network connectivity
-- **THEN** they can run the dual-mode SG calculator, tolerance check, magnetic test, reference tone playback, and view genuine die diagnostics locally, queueing the log for sync when online
-
-### Requirement: Expanded Acoustic Ping Reference Profiles
-`backend/apps/catalog/reference_data/authentication.py` SHALL provide physical weight, diameter, thickness, specific gravity, and acoustic ping Hz target profiles for major sovereign gold, silver, and platinum bullion coins and rounds.
-
-#### Scenario: Physical auth lookup returns acoustic ping frequency
-- **WHEN** `get_physical_profile_for_item()` is called for a major sovereign bullion coin or round
-- **THEN** it returns physical tolerance specs along with `f1_hz` resonant frequency target

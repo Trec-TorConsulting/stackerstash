@@ -31,6 +31,7 @@ const MORGAN_PROFILE = {
   thickness_mm: 2.4,
   edge_type: 'REEDED',
   reed_count: 189,
+  reed_source: 'Test Lab',
   sg_target: 10.31,
   sg_tolerance: 0.2,
   magnetic_response: 'NON_MAGNETIC' as const,
@@ -38,6 +39,8 @@ const MORGAN_PROFILE = {
   f2_hz: 5600,
   f3_hz: 9100,
   tolerance_pct: 5,
+  measurement_source: 'Test Lab',
+  measured_at: '2026-12-29',
   match_keywords: ['morgan', 'dollar'],
 };
 
@@ -114,7 +117,7 @@ describe('iOS Native Acoustic Ping & Core Motion Sensors', () => {
       durationMs: 2000,
     }));
     const noProfile = await captureAcousticPing(null);
-    expect(noProfile.summary).toMatch(/no target profile/i);
+    expect(noProfile.summary).toMatch(/unavailable|no measured profile/i);
   });
 
   it('computes tilt angle and directional leveling cues accurately', () => {
@@ -167,7 +170,7 @@ describe('iOS Native Acoustic Ping & Core Motion Sensors', () => {
     );
   });
 
-  it('triggers acoustic ping, magnetometer, and BLE scale from VerificationLabCard', async () => {
+  it('hides unavailable acoustic ping and triggers magnetometer and BLE scale from VerificationLabCard', async () => {
     (NativeMod as any).default = {
       captureAcousticPing: jest.fn(async () => ({
         sampleRate: 48000,
@@ -185,17 +188,28 @@ describe('iOS Native Acoustic Ping & Core Motion Sensors', () => {
       })),
     };
     const onSaved = jest.fn();
-    const { getByTestId, findByText } = await render(
+    const { getByTestId, queryByTestId, findByText } = await render(
       <VerificationLabCard item={{ id: 'item-1', title: '1921 Morgan Dollar' }} onSaved={onSaved} />,
     );
 
-    fireEvent.press(getByTestId('acoustic-ping-btn'));
-    await waitFor(() => expect(apiFetch).toHaveBeenCalled());
+    expect(queryByTestId('acoustic-ping-btn')).toBeNull();
+    expect(getByTestId('mobile-acoustic-unavailable')).toBeTruthy();
 
     fireEvent.press(getByTestId('ble-scale-btn'));
     expect(await findByText(/26\.73g from Pocket Scale/)).toBeTruthy();
 
     fireEvent.press(getByTestId('mag-prescreen-btn'));
     expect(await findByText(/Magnetometer unavailable|Advisory pre-screen/i)).toBeTruthy();
+  });
+
+  it('handles microphone permission denial gracefully', async () => {
+    (NativeMod as any).default = {
+      captureAcousticPing: jest.fn(async () => {
+        throw new Error('Microphone permission denied');
+      }),
+    };
+    const out = await captureAcousticPing(MORGAN_PROFILE);
+    expect(out.available).toBe(false);
+    expect(out.summary).toMatch(/Microphone access denied/i);
   });
 });

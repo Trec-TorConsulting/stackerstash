@@ -24,8 +24,8 @@
     },
     "varieties_and_errors": {
       "file": "chunks/varieties_and_errors.json",
-      "sha256": "b0c9773505a4fd3b83a8bde95c796f921692b4d6d8459f533eb52a010a69c64f",
-      "bytes": 83111,
+      "sha256": "a851c57528fdc03c6d1dfc6d84181db0bfd6339470f0a2f804658bf1075dcfbd",
+      "bytes": 83159,
       "row_count": 78
     },
     "slab_and_barcode_rules": {
@@ -54,14 +54,14 @@
     },
     "counterfeit_diagnostics": {
       "file": "chunks/counterfeit_diagnostics.json",
-      "sha256": "393d94212abe48413711d2fef3757b479eddcc95e066ea8335ab12142783e986",
-      "bytes": 25950,
+      "sha256": "f6b9c0919a4abf8239a9c836dd956366cae3a6d9a55d9e16c165fb7c63d6291f",
+      "bytes": 25786,
       "row_count": 24
     },
     "world_ancient": {
       "file": "chunks/world_ancient.json",
-      "sha256": "5ec036bff432def4fe84e893b140db8fed8eaa951aec247c5f03637d405255cf",
-      "bytes": 74068,
+      "sha256": "159701cf4789e44b0081ba54e904264dc4416cc008af2905c80a6e2168605f71",
+      "bytes": 74055,
       "row_count": 94
     },
     "banknotes": {
@@ -120,14 +120,14 @@
     },
     "varieties_errors": {
       "file": "chunks/varieties_errors.json",
-      "sha256": "b0c9773505a4fd3b83a8bde95c796f921692b4d6d8459f533eb52a010a69c64f",
-      "bytes": 83111,
+      "sha256": "a851c57528fdc03c6d1dfc6d84181db0bfd6339470f0a2f804658bf1075dcfbd",
+      "bytes": 83159,
       "row_count": 78
     },
     "verification_profiles": {
       "file": "chunks/verification_profiles.json",
-      "sha256": "8090dd7ab7224213fb6ee9b0c7bc18dcfbcf19dbd59b64e765c9404259e308f4",
-      "bytes": 17539,
+      "sha256": "21d4b99348877568bc8d90a77a27f651901f1959175cde13e0887396e724eccb",
+      "bytes": 20194,
       "row_count": 32
     }
   },

@@ -1766,7 +1766,6 @@ def _enrich_preview_from_corpus(enriched: dict[str, Any], ocr_text: str, hints: 
         "refiner_id",
         "bar_dimensions_mm",
         "specific_gravity_target",
-        "ping_frequency_hz_target",
         "is_star_note",
         "star_note_rarity_tier",
         "card_game",
@@ -1776,6 +1775,8 @@ def _enrich_preview_from_corpus(enriched: dict[str, Any], ocr_text: str, hints: 
     ):
         if key in specs and specs.get(key) not in (None, "", [], {}):
             enriched.setdefault(key, specs[key])
+    if specs.get("acoustic_scoring_available") and specs.get("ping_frequency_hz_target") not in (None, ""):
+        enriched.setdefault("ping_frequency_hz_target", specs["ping_frequency_hz_target"])
     try:
         from apps.catalog.reference_data.refiners import lookup_refiner_stamp
 
@@ -1815,14 +1816,18 @@ def _enrich_preview_from_corpus(enriched: dict[str, Any], ocr_text: str, hints: 
                 enriched["is_star_note"] = True
                 m_digits = re.search(r"(\d{1,8})", sn)
                 m_frb = re.match(r"^[A-Z]?([A-L])\d{8}", sn.strip().upper())
-                star = lookup_star_note_run(
-                    str(enriched.get("year") or ""),
-                    str(enriched.get("denomination") or "$1"),
-                    m_frb.group(1) if m_frb else "",
-                    int(m_digits.group(1)) if m_digits else 1,
-                )
-                if isinstance(star, dict) and star.get("star_note_rarity_tier"):
-                    enriched["star_note_rarity_tier"] = star["star_note_rarity_tier"]
+                series_cand = str(enriched.get("series_year") or enriched.get("year") or "").strip()
+                denom_cand = str(enriched.get("denomination") or "").strip()
+                if m_digits and series_cand and denom_cand:
+                    star = lookup_star_note_run(
+                        series_cand,
+                        denom_cand,
+                        m_frb.group(1) if m_frb else "",
+                        int(m_digits.group(1)),
+                        block=str(analysis.get("prefix") or ""),
+                    )
+                    if isinstance(star, dict) and star.get("star_note_rarity_tier"):
+                        enriched["star_note_rarity_tier"] = star["star_note_rarity_tier"]
         except Exception as exc:
             logger.debug("Star note preview enrichment skipped: %s", exc)
 

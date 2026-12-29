@@ -94,7 +94,9 @@ def test_domain10_star_runs_and_refiner_acoustics() -> None:
 
     ping = get_physical_profile_for_item(title="Australian Silver Kangaroo 1 oz")
     assert ping is not None
-    assert ping.get("f1_hz")
+    assert ping.get("weight_g") == 31.103
+    assert ping.get("f1_hz") is None
+    assert ping.get("measurement_source") is None
 
 
 def test_phase0_celery_beat_and_rag_prompt_cache_safety() -> None:

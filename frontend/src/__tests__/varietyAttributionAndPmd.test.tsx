@@ -56,12 +56,13 @@ describe("attribution utilities", () => {
   });
 
   it("finds specific overlays and returns none when nothing matches", () => {
-    expect(findDieMarkerOverlay({ series: "Lincoln Cent", year: 1955, mintMark: "P" })?.id).toBe(
-      "lincoln_1955_ddo"
-    );
-    expect(findDieMarkerOverlay({ series: "Capped Bust Half Dollar" })?.id).toBe(
-      "capped_bust_half_overton"
-    );
+    expect(
+      findDieMarkerOverlay({ series: "Lincoln Cent", year: 1955, mintMark: "P", catalogCode: "FS-101" })?.id
+    ).toBe("lincoln_1955_ddo");
+    expect(
+      findDieMarkerOverlay({ series: "Capped Bust Half Dollar", catalogCode: "O-101" })?.id
+    ).toBe("capped_bust_half_overton");
+    expect(findDieMarkerOverlay({ series: "Lincoln Cent", year: 1955, mintMark: "P" })).toBeNull();
     expect(findDieMarkerOverlay({ series: "Unknown Series", year: 2020 })).toBeNull();
   });
 });
@@ -96,7 +97,7 @@ describe("DieMarkerOverlay", () => {
   });
 
   it("renders reverse-only overlay without photos", () => {
-    render(<DieMarkerOverlay series="Buffalo Nickel" year={1937} mintMark="D" />);
+    render(<DieMarkerOverlay series="Buffalo Nickel" year={1937} mintMark="D" catalogCode="FS-901" />);
     expect(screen.getByText("Front Right Leg")).toBeInTheDocument();
   });
 
@@ -353,6 +354,8 @@ describe("NumismaticSpecsCard & ScanDetailsForm & CollectionFilterModal attribut
         title: "1955 Lincoln Cent",
         series: "Lincoln Cent",
         year: "1955",
+        mintMark: "P",
+        catalogCode: "FS-101",
       })?.id
     ).toBe("lincoln_1955_ddo");
 
