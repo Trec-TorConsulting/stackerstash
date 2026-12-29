@@ -1,0 +1,30 @@
+[
+  {
+    "estimate_id": "est_1ATVEX4K2XQ42ZT13Z49YXRFW0",
+    "issue_id": "isu_0QVX8QJC4TM7SJK8S1NCBRF0HC",
+    "estimate_kind": "SURVIVAL_TOTAL",
+    "value": "9",
+    "estimator": "NGC",
+    "estimate_date": "2026-12-29",
+    "basis": "Migrated from coin_master_catalog survival estimate",
+    "source_id": "src_3SDDT9H2TBCAC1Z3NHEA6QPWXT",
+    "citation_locator": "https://www.ngccoin.com/redirects/coin-explorer/14805/",
+    "review_status": "REVIEWED",
+    "reviewer": "kb-foundation-1-conversion",
+    "review_date": "2026-12-29"
+  },
+  {
+    "estimate_id": "est_1BSXJ64Q87PRHST13QT9T6T30D",
+    "issue_id": "isu_6GET4CQX54G2RSS0FFK27C206P",
+    "estimate_kind": "SURVIVAL_TOTAL",
+    "value": "9",
+    "estimator": "NGC",
+    "estimate_date": "2026-12-29",
+    "basis": "Migrated from coin_master_catalog survival estimate",
+    "source_id": "src_3SDDT9H2TBCAC1Z3NHEA6QPWXT",
+    "citation_locator": "https://www.ngccoin.com/redirects/coin-explorer/16965/",
+    "review_status": "REVIEWED",
+    "reviewer": "kb-foundation-1-conversion",
+    "review_date": "2026-12-29"
+  }
+]

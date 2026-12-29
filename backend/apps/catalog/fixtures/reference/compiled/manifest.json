@@ -2,12 +2,14 @@
   "version": "2026.12.29",
   "schema_version": "2.0.0",
   "policy": "facts-only-no-static-usd-prices",
-  "source_table_count": 16,
-  "total_rows": 1710,
+  "source_table_count": 25,
+  "total_rows": 5248,
   "license_summary": {
-    "CC-BY-SA-4.0": 87,
+    "CC-BY-SA-4.0": 95,
     "Clean-Room-Facts": 471,
-    "Public-Domain": 1152
+    "FACTUAL_NON_COPYRIGHTABLE": 26,
+    "Public-Domain": 1152,
+    "Unknown": 3504
   },
   "chunks": {
     "metallurgy_specs": {
@@ -105,6 +107,60 @@
       "sha256": "3f908df82b804e99ac8160f8841f492e2606a10c237109fab1c5a858261ab168",
       "bytes": 44277,
       "row_count": 45
+    },
+    "sources": {
+      "file": "chunks/sources.json",
+      "sha256": "69b2228c2176eccdcce8cfd6bfb842687b76defdb25624b0f421c8fb1f10dfcd",
+      "bytes": 16497,
+      "row_count": 34
+    },
+    "issuers": {
+      "file": "chunks/issuers.json",
+      "sha256": "743904762b89b980dc48643b41d799edcaf8ee44432bdbd55945948c9dff5a0f",
+      "bytes": 35574,
+      "row_count": 82
+    },
+    "mints": {
+      "file": "chunks/mints.json",
+      "sha256": "7a5a05ee181068f27f15ebd242412cc575b29830939ada4209a62c227860a366",
+      "bytes": 3558,
+      "row_count": 8
+    },
+    "types": {
+      "file": "chunks/types.json",
+      "sha256": "617085b2edfe3bfe0e3993f4565902fc9e37e83834e49ceae3c780c9747f866d",
+      "bytes": 159872,
+      "row_count": 297
+    },
+    "specs": {
+      "file": "chunks/specs.json",
+      "sha256": "fb5dfc94c2df082e213b4cf6948cd7daa17cf633eb8149941cf27977c39e2c34",
+      "bytes": 15764,
+      "row_count": 22
+    },
+    "issues": {
+      "file": "chunks/issues.json",
+      "sha256": "43c363640ccd090b593192d387f311b98438257474d8885b7cc0310f1d7ed328",
+      "bytes": 1339814,
+      "row_count": 1449
+    },
+    "estimates": {
+      "file": "chunks/estimates.json",
+      "sha256": "5b1a85ed9c418bf027aa21c6f14b3febf2e870b3e34916f6299931960ba8f7a3",
+      "bytes": 1082,
+      "row_count": 2
+    },
+    "aliases": {
+      "file": "chunks/aliases.json",
+      "sha256": "4f9629a4872f741fb7cbde41437f3ab285290b37302a1fe72a51c0f8ddc76ac4",
+      "bytes": 292614,
+      "row_count": 1639
+    },
+    "field_sources": {
+      "file": "chunks/field_sources.json",
+      "sha256": "359a8448a563de6fa054738623f5cc8a0b10dd178acc2b336ad0d0ae9c5c989e",
+      "bytes": 1627,
+      "row_count": 5
     },
     "metallurgy": {
       "file": "chunks/metallurgy.json",

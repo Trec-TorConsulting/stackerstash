@@ -1,0 +1,47 @@
+[
+  {
+    "record_id": "isu_4NPFPNPSFFSKP1EK0T1TZZRTM6",
+    "field_name": "mintage",
+    "source_id": "src_4JK5QX4X582PNM7VQXH7T9NQYZ",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics",
+    "review_status": "REVIEWED",
+    "reviewer": "kb-foundation-1-conversion",
+    "review_date": "2026-12-29"
+  },
+  {
+    "record_id": "isu_2NPPSZ392VC0Q9C76X9GKPT4SM",
+    "field_name": "mintage",
+    "source_id": "src_4JK5QX4X582PNM7VQXH7T9NQYZ",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics",
+    "review_status": "REVIEWED",
+    "reviewer": "kb-foundation-1-conversion",
+    "review_date": "2026-12-29"
+  },
+  {
+    "record_id": "isu_6D64Y0H1ETMZ9ASD28H2KYF0VY",
+    "field_name": "mintage",
+    "source_id": "src_4JK5QX4X582PNM7VQXH7T9NQYZ",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics",
+    "review_status": "REVIEWED",
+    "reviewer": "kb-foundation-1-conversion",
+    "review_date": "2026-12-29"
+  },
+  {
+    "record_id": "isu_4VX3D6WNE1B749ARXWDX7XZR7S",
+    "field_name": "mintage",
+    "source_id": "src_4JK5QX4X582PNM7VQXH7T9NQYZ",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics",
+    "review_status": "REVIEWED",
+    "reviewer": "kb-foundation-1-conversion",
+    "review_date": "2026-12-29"
+  },
+  {
+    "record_id": "isu_7E0VZZ5DWR5XZR8AN0Y47SZ07K",
+    "field_name": "mintage",
+    "source_id": "src_4JK5QX4X582PNM7VQXH7T9NQYZ",
+    "citation_locator": "https://www.usmint.gov/learn/collecting-basics",
+    "review_status": "REVIEWED",
+    "reviewer": "kb-foundation-1-conversion",
+    "review_date": "2026-12-29"
+  }
+]

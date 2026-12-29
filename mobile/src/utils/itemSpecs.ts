@@ -104,14 +104,24 @@ export function buildSpecCards(item: CollectionItem): SpecCard[] {
     ],
     ['Mintage', item.mintage, (v) => Number(v).toLocaleString('en-US')],
     [
-      'Est. Survival (Total)',
+      'Survival (Estimate, Total)',
       item.survival_estimate_total,
-      (v) => Number(v).toLocaleString('en-US'),
+      (v) =>
+        `${Number(v).toLocaleString('en-US')} (Estimate${
+          (item as { estimate_source?: string }).estimate_source
+            ? ` · ${(item as { estimate_source?: string }).estimate_source}`
+            : ''
+        })`,
     ],
     [
-      'Est. Survival (MS-65)',
+      'Survival (Estimate, MS-65)',
       item.survival_estimate_ms65,
-      (v) => Number(v).toLocaleString('en-US'),
+      (v) =>
+        `${Number(v).toLocaleString('en-US')} (Estimate${
+          (item as { estimate_source?: string }).estimate_source
+            ? ` · ${(item as { estimate_source?: string }).estimate_source}`
+            : ''
+        })`,
     ],
     [
       'MS-65 / Mintage Ratio',

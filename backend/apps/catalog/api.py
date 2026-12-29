@@ -195,6 +195,8 @@ class ItemIn(Schema):
     error_classification: str = CollectionItem.ErrorClassification.NONE
     pmd_type: str = CollectionItem.PmdType.NONE
     static_ref_key: str = ""
+    canonical_issue_id: str = ""
+    canonical_type_id: str = ""
     error_type: str = ""
     pick_number: str = ""
     friedberg_number: str = ""
@@ -442,6 +444,8 @@ class ItemOut(Schema):
     error_classification: str = CollectionItem.ErrorClassification.NONE
     pmd_type: str = CollectionItem.PmdType.NONE
     static_ref_key: str = ""
+    canonical_issue_id: str = ""
+    canonical_type_id: str = ""
     error_type: str = ""
     pick_number: str = ""
     friedberg_number: str = ""
@@ -805,6 +809,8 @@ def _item_to_out(
         error_classification=item.error_classification,
         pmd_type=item.pmd_type,
         static_ref_key=item.static_ref_key,
+        canonical_issue_id=item.canonical_issue_id,
+        canonical_type_id=item.canonical_type_id,
         error_type=item.error_type,
         pick_number=item.pick_number,
         friedberg_number=item.friedberg_number,

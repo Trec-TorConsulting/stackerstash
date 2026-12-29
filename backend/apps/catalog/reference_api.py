@@ -10,7 +10,7 @@ from pydantic import Field
 
 from apps.accounts.auth import WorkspaceAuth, enforce_rate_limit
 from apps.catalog.models import ReferenceSyncLog, StaticMarketBaseline
-from apps.catalog.reference_catalog import match_static_reference
+from apps.catalog.reference_catalog import match_static_reference, resolve_canonical_issue
 from apps.catalog.reference_data.banknote_guru import analyze_us_serial
 from apps.catalog.reference_data.grading import (
     DESIGNATION_ELIGIBILITY,
@@ -51,8 +51,24 @@ def reference_lookup(
         hints["year"] = year
     res = match_static_reference(q, hints)
     if res:
+        canon = resolve_canonical_issue(str(res.get("key") or ""))
+        if canon is not None:
+            res["canonical_issue_id"] = canon["canonical_issue_id"]
+            res["canonical_type_id"] = canon["canonical_type_id"]
+            res["provenance"] = canon["provenance"]
+            res["estimates"] = canon["estimates"]
         return res
     return {"matched": False, "query": q}
+
+
+@reference_router.get("/issues/{identifier}")
+def reference_canonical_issue(request: Any, identifier: str) -> dict[str, Any]:
+    """Return canonical issue/type details by canonical ULID or legacy ref_key alias."""
+    _rl(request, "reference_lookup")
+    resolved = resolve_canonical_issue(identifier)
+    if resolved is None:
+        raise HttpError(404, f"Canonical corpus record not found: {identifier}")
+    return resolved
 
 
 @reference_router.post("/analyze-serial")

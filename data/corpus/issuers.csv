@@ -1,0 +1,83 @@
+issuer_id,name,iso_code,entity_kind,year_start,year_end,parent_issuer_id,source_id,citation_locator,review_status,reviewer,review_date
+iss_3VF663CFAHPQV5MMXHEJM5494J,United States,US,SOVEREIGN,1792,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:united states,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_7G00EN280H8MW9A48VMEHQZE36,Canada,CA,SOVEREIGN,1858,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:canada,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_5EZH7MY5CW9B9RV6D784CNT9GF,Mexico,MX,SOVEREIGN,1535,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:mexico,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_60F598289HHTX90D1W35N01EJ6,United Kingdom,GB,SOVEREIGN,1707,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:united kingdom,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_5HF42X3WQ35PF93CHPN030D3RH,Austria,AT,SOVEREIGN,1804,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:austria,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_0QMBGYCQ5D2AHS6J6PDBF5PG1J,Australia,AU,SOVEREIGN,1901,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:australia,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_1DPM79EQVAYZR0T9FRFH3N2D1P,South Africa,ZA,SOVEREIGN,1910,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:south africa,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_0BQ4PFH1E6DZ64HM8WP2ETZ2WH,China,CN,SOVEREIGN,1949,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:china,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_526ZQV5AVWR4N70B9JKKTYK9AY,Anastasius I through Constantine XI,,HISTORICAL,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:anastasius i through constantine xi,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_18CWQZ31FWY75EJ28HG1YQV8W5,Ancient Greece,,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:ancient greece,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_0BRE6NCN8AJKGR97HJCGH96JC4,Athens / Corinth / Macedon / Alexander III,,HISTORICAL,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:athens / corinth / macedon / alexander iii,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_388SZGQ24GF071CBPVMGR012C4,Umayyad / Abbasid / Fatimid / Ottoman,,HISTORICAL,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:umayyad / abbasid / fatimid / ottoman,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_48YDC185263ZQDQQPR99D1VCW1,England / France / Venice / Crusader States,,HISTORICAL,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:england / france / venice / crusader states,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_46JEP562G5M4F9QGQX7MN49WQC,Arsacid & Sasanian Kings (Persia),,HISTORICAL,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:arsacid & sasanian kings (persia),REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_5SKKF5R3AT64NS079NGTF2DZ2H,Roman Republican Moneyers,,HISTORICAL,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:roman republican moneyers,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_25943C8C4M72C71J7FY742SCHF,Augustus through Severus Alexander,,HISTORICAL,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:augustus through severus alexander,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_33HMZR453C05SCASV3NRXT9ZN0,Gordian III through Constantine & Fall of West,,HISTORICAL,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:gordian iii through constantine & fall of west,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_6P8NPNKSBT9VEEX5K993XZ0YRZ,Roman Empire,,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:roman empire,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_6MP7XPAKGXMYHZBG24TA84NJAK,France / Switzerland / Belgium / Italy,,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:france / switzerland / belgium / italy,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_0JMEMT5Z1MJ6NP1MH2653GSW9V,Central Bank of Armenia,,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:central bank of armenia,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_59WTHHBR52Y9XDZYKF48F7ZPAV,Scottsdale Mint,,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:scottsdale mint,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_67QX9RAD56DAHV9K206JVPZNFH,Rome / Traveling Mints,,HISTORICAL,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:rome / traveling mints,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_3FACMKQVGP42VG8WEKXGSABTBS,Rome / Lugdunum,,HISTORICAL,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:rome / lugdunum,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_1JXWBFAEGMBJZY39877Z13PF42,Rome,,HISTORICAL,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:rome,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_2930ZN6PTQF8J1P56YHYP160HE,Rome / Antioch,,HISTORICAL,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:rome / antioch,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_1E8CD7MCHRZM1XH5TSDNMMJ9XH,Athens,,HISTORICAL,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:athens,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_4A2VX3A5P45N8T663QDH1MC906,Macedon / Eastern Mints,,HISTORICAL,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:macedon / eastern mints,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_01A8QAN8ESXWKZ032VEYKW9EBB,Constantinople,,HISTORICAL,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:constantinople,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_66XETEBWW7NACNKTRMGY6JDCQ1,London / Canterbury,,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:london / canterbury,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_5TKNKD85A1VKPVD229AEVWY95A,Casa de Moneda,,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:casa de moneda,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_7CDE11QVPJ6ERAYPR6VCS62EQF,Austria (Austrian Mint),,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:austria (austrian mint),REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_5TV9FZT8EKZ8TJ1SVGSVBG7S6H,Austria (Vienna Mint),,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:austria (vienna mint),REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_1Y0CMTW0JHWEFDETA425PNX38G,Royal Australian Mint / Perth / Melbourne,,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:royal australian mint / perth / melbourne,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_7X4B4393HZYP624RA1H692W63J,Perth Mint,,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:perth mint,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_4VS1Q6A16GERQEV2H4FCFVMA8R,Royal Belgian Mint,,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:royal belgian mint,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_726HGJW947QPJ9NACKYWFQZPXY,Rio Mint,,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:rio mint,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_7CP81JT288421C12BE7RAD6BBY,Royal Canadian Mint,,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:royal canadian mint,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_77XQNGGC0CNW9R3EDYDCYXJ7R4,Swissmint (Bern),,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:swissmint (bern),REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_52ZTSY7404NQE6E61V8KT9XJZD,Swissmint,,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:swissmint,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_28NHJ32GRHVSXJMAE7FTPSGCDR,Casa de Moneda Chile,,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:casa de moneda chile,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_0QHVFJEJP56F1KHB698CBZQ4MC,China Mint,,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:china mint,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_71NYA7PT71BJZ5QGY82V4KXBB5,Philadelphia Mint,,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:philadelphia mint,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_6NSTQ7C3DNN4DPXA1VFJ5M394Z,German Empire / Weimar / Federal Republic,,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:german empire / weimar / federal republic,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_1QT66MTHRS7CYHQ7ARVZJ4TSC1,German Federal Mints,,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:german federal mints,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_25383T3VF0V3W1Z5J63BT2TTC8,Royal Danish Mint,,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:royal danish mint,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_7CGJ15DH5W2T0QXK0G723NFDA7,Madrid/Colonial Mints,,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:madrid/colonial mints,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_09ZEWZDQ2KATQ6PZXPGYJ4H00R,ECB / National Mints,,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:ecb / national mints,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_74QFFX8P7MYB8P716W68JDJXC7,European Central Bank / National Mints,,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:european central bank / national mints,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_162CSGBCXQCMS9BBS9PSNPG3BW,Mint of Finland,,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:mint of finland,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_2JGR9YA4VD080CS8WPNZ1ZDAVJ,Monnaie de Paris,,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:monnaie de paris,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_0JFWRGCYPDYYA9M0AM0SJ4CRJY,United Kingdom (Royal Mint),,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:united kingdom (royal mint),REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_3XN9EWXQFKSB5Y83PZGMAJ6P2M,United Kingdom & Branch Mints,,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:united kingdom & branch mints,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_5CDSVJ4FZBP0XPC5SXBXWF9A1H,Royal Mint (UK),,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:royal mint (uk),REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_2B0NGW9HQXTD41G6ZGCWDB8DEX,Bank of Greece,,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:bank of greece,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_704AWM57T6QY0TT87C3NTJZ76T,Royal Mint,,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:royal mint,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_3ZG6VJGQ3W15D5AMR384D1GRZ2,Calcutta/Bombay Mint,,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:calcutta/bombay mint,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_1NZK7BXACW617CJCK1F2HVKXK5,Rome Mint,,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:rome mint,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_2BMH0PW1YRWBG4W6EB1NY2XNAA,Japan Mint (Osaka),,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:japan mint (osaka),REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_7TE67Q39HYT4HG0PJSHRX3DTK3,Japan Mint,,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:japan mint,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_1E09FSYDJ50WDA5F3HWAXJ2531,KOMSCO,,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:komsco,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_11W9Y3QGT09H87XSK5XF8JAEH1,Casa de Moneda de Mexico,,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:casa de moneda de mexico,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_22Z4TT7AJ3YR0J1N1Z017MK0GX,Casa de Moneda de México,,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:casa de moneda de méxico,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_20BR48JTZAMAY4CEABTW39AC56,New Zealand Mint,,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:new zealand mint,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_3QZ2229E8RFPT4V34YXZ511Q4E,Royal Dutch Mint,,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:royal dutch mint,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_6F4RAQ3JPR56Z8Y1XSE1F7PH5B,Royal Norwegian Mint,,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:royal norwegian mint,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_628S8KZQDYW779SBN6514P2CDV,U.S. / RCM,,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:u.s. / rcm,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_68SWGET01TR73QFB7VP5YZWSY2,Manila / U.S. Mint,,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:manila / u.s. mint,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_7BRF7X64C57P6R7GXCM53E88NW,Warsaw Mint,,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:warsaw mint,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_2MBVSD3GKWTVV1378H149332A8,INCM,,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:incm,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_1DHBWRSKMB3TYFFP581HQ5WDZ8,St. Petersburg Mint,,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:st. petersburg mint,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_48D21KYC0224HKHR582A32SHDA,Royal Swedish Mint,,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:royal swedish mint,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_55KC6XANYR4NEEAEKBKR92M03R,Singapore Mint,,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:singapore mint,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_4HJCRGJ3NXR0PC8RE12H2EGG46,South African Mint,,SOVEREIGN,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:south african mint,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_7VK7JEZZW2NEFY7PQS6FYDYWTY,Federal Reserve Note District Seals,,CURRENCY_AUTHORITY,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:federal reserve note district seals,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_7AR8GNE2AF2RM90GQXMXPAF8VB,United States Note (Legal Tender),,CURRENCY_AUTHORITY,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:united states note (legal tender),REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_7X5RB92FG3S55QN2QVE4ASD122,U.S. Silver Certificate,,CURRENCY_AUTHORITY,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:u.s. silver certificate,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_79EQ9YEZG2ECT0YP2D5Y4BC484,Goldback Inc.,,CURRENCY_AUTHORITY,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:goldback inc.,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_673H53006CZWGCXYSHK6V36ENR,Eurozone (ECB),,CURRENCY_AUTHORITY,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:eurozone (ecb),REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_2KPN2GNPN45GQ0EBN86CC8TYQB,Zimbabwe,,CURRENCY_AUTHORITY,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:zimbabwe,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_36J6AFTHEXFBRF2HZ93ZDP7H7V,TCG:mtg,,CARD_PUBLISHER,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:tcg:mtg,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_38S6V9X4YCW3FGAF35EBH9FRCJ,TCG:pokemon,,CARD_PUBLISHER,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:tcg:pokemon,REVIEWED,kb-foundation-1-conversion,2026-12-29
+iss_57N2P70FYSC1Y7C0ABDVXEPW8R,TCG:yugioh,,CARD_PUBLISHER,,,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,issuer:tcg:yugioh,REVIEWED,kb-foundation-1-conversion,2026-12-29

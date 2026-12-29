@@ -1,0 +1,9 @@
+mint_id,issuer_id,name,mint_mark,city,year_start,year_end,source_id,citation_locator,review_status,reviewer,review_date
+mnt_5SB9KM4MJZ6BR7DMERCV9PW72M,iss_3VF663CFAHPQV5MMXHEJM5494J,Philadelphia Mint,P,Philadelphia,1793,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,mint:us_philadelphia,REVIEWED,kb-foundation-1-conversion,2026-12-29
+mnt_7PSC3GVE1YKDK7BWER3QR3J76C,iss_3VF663CFAHPQV5MMXHEJM5494J,New Orleans Mint,O,New Orleans,1838,1909,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,mint:us_new_orleans,REVIEWED,kb-foundation-1-conversion,2026-12-29
+mnt_0BXWZ1PN8E418RA42K92HPXJJ2,iss_3VF663CFAHPQV5MMXHEJM5494J,Charlotte Mint,C,Charlotte,1838,1861,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,mint:us_charlotte,REVIEWED,kb-foundation-1-conversion,2026-12-29
+mnt_6P4XW39XYD42BNYM0EMRMJX8NT,iss_3VF663CFAHPQV5MMXHEJM5494J,Dahlonega Mint,D,Dahlonega,1838,1861,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,mint:us_dahlonega,REVIEWED,kb-foundation-1-conversion,2026-12-29
+mnt_53VDZ6C626SM0FEY3PP85NGRCT,iss_3VF663CFAHPQV5MMXHEJM5494J,San Francisco Mint,S,San Francisco,1854,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,mint:us_san_francisco,REVIEWED,kb-foundation-1-conversion,2026-12-29
+mnt_6NACS33S6JWR21N56C36E4V289,iss_3VF663CFAHPQV5MMXHEJM5494J,Carson City Mint,CC,Carson City,1870,1893,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,mint:us_carson_city,REVIEWED,kb-foundation-1-conversion,2026-12-29
+mnt_7BJXP04PGZKKXJBECTH2Y8310P,iss_3VF663CFAHPQV5MMXHEJM5494J,Denver Mint,D,Denver,1906,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,mint:us_denver,REVIEWED,kb-foundation-1-conversion,2026-12-29
+mnt_27YGQ12HPX5M2NT1BX9HXCQSAX,iss_3VF663CFAHPQV5MMXHEJM5494J,West Point Mint,W,West Point,1984,,src_6GPXAQYQPJH8AKKWT94JZ7DGHA,mint:us_west_point,REVIEWED,kb-foundation-1-conversion,2026-12-29

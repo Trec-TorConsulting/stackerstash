@@ -1,0 +1,3 @@
+estimate_id,issue_id,estimate_kind,value,estimator,estimate_date,basis,source_id,citation_locator,review_status,reviewer,review_date
+est_1ATVEX4K2XQ42ZT13Z49YXRFW0,isu_0QVX8QJC4TM7SJK8S1NCBRF0HC,SURVIVAL_TOTAL,9,NGC,2026-12-29,Migrated from coin_master_catalog survival estimate,src_3SDDT9H2TBCAC1Z3NHEA6QPWXT,https://www.ngccoin.com/redirects/coin-explorer/14805/,REVIEWED,kb-foundation-1-conversion,2026-12-29
+est_1BSXJ64Q87PRHST13QT9T6T30D,isu_6GET4CQX54G2RSS0FFK27C206P,SURVIVAL_TOTAL,9,NGC,2026-12-29,Migrated from coin_master_catalog survival estimate,src_3SDDT9H2TBCAC1Z3NHEA6QPWXT,https://www.ngccoin.com/redirects/coin-explorer/16965/,REVIEWED,kb-foundation-1-conversion,2026-12-29

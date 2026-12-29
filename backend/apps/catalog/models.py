@@ -501,6 +501,8 @@ class CollectionItem(models.Model):
 
     # Numismatic & Physical Specifications
     static_ref_key = models.CharField(max_length=120, blank=True, default="")
+    canonical_issue_id = models.CharField(max_length=40, blank=True, default="", db_index=True)
+    canonical_type_id = models.CharField(max_length=40, blank=True, default="", db_index=True)
     mint_mark = models.CharField(max_length=16, blank=True, default="")
     mintage = models.PositiveBigIntegerField(null=True, blank=True)
     is_key_date = models.BooleanField(default=False)
@@ -1043,6 +1045,15 @@ from .collection_models import (  # noqa: E402
     CollectionPackSlot,
 )
 from .reference_models import (  # noqa: E402
+    CorpusAlias,
+    CorpusEstimate,
+    CorpusFieldSource,
+    CorpusIssue,
+    CorpusIssuer,
+    CorpusMint,
+    CorpusSource,
+    CorpusSpec,
+    CorpusType,
     ReferenceSyncLog,
     StaticBanknoteSpec,
     StaticCardSpec,
@@ -1068,6 +1079,15 @@ __all__ = [
     "StaticGradingReference",
     "StaticMarketBaseline",
     "ReferenceSyncLog",
+    "CorpusSource",
+    "CorpusIssuer",
+    "CorpusMint",
+    "CorpusType",
+    "CorpusSpec",
+    "CorpusIssue",
+    "CorpusEstimate",
+    "CorpusAlias",
+    "CorpusFieldSource",
     "CollectionPack",
     "CollectionPackSlot",
     "CollectionLearning",

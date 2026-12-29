@@ -40,11 +40,11 @@ class NumismaticSpecSchema(BaseModel):
     year_end: int | None = None
     mint_or_refiner: str = ""
     valid_mint_marks: list[str] = Field(default_factory=list)
-    metal_type: str = "NONE"
-    purity: Decimal = Decimal("0.999000")
-    weight_value: Decimal = Decimal("0.000000")
+    metal_type: str = ""
+    purity: Decimal | None = None
+    weight_value: Decimal | None = None
     weight_unit: str = "OZ_T"
-    fine_troy_oz: Decimal = Decimal("0.000000")
+    fine_troy_oz: Decimal | None = None
     gross_weight_grams: Decimal | None = None
     diameter_mm: Decimal | None = None
     thickness_mm: Decimal | None = None
@@ -75,7 +75,7 @@ class BanknoteSpecSchema(BaseModel):
     charter_number: int | None = None
     frb_district: str = ""
     seal_color: str = ""
-    size_class: str = "SMALL"
+    size_class: str = ""
     width_mm: Decimal | None = None
     height_mm: Decimal | None = None
     signatures: list[str] = Field(default_factory=list)

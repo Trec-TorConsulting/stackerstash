@@ -150,16 +150,16 @@ export function NumismaticSpecsCard({ item, onSaveSpecs, isSaving }: NumismaticS
     },
     {
       key: "survival_estimate_total",
-      label: "Est. Survival (Total)",
+      label: "Survival (Estimate — Total)",
       value: item.survival_estimate_total
-        ? item.survival_estimate_total.toLocaleString()
+        ? `${item.survival_estimate_total.toLocaleString()} (Estimate${(item as unknown as { estimate_source?: string }).estimate_source ? ` · ${(item as unknown as { estimate_source?: string }).estimate_source}` : ""})`
         : null,
     },
     {
       key: "survival_estimate_ms65",
-      label: "Est. Survival (MS-65)",
+      label: "Survival (Estimate — MS-65)",
       value: item.survival_estimate_ms65
-        ? item.survival_estimate_ms65.toLocaleString()
+        ? `${item.survival_estimate_ms65.toLocaleString()} (Estimate${(item as unknown as { estimate_source?: string }).estimate_source ? ` · ${(item as unknown as { estimate_source?: string }).estimate_source}` : ""})`
         : null,
     },
     {

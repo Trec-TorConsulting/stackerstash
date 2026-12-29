@@ -1487,9 +1487,9 @@ def _match_from_database(
                     "denomination": best_num["denomination"],
                     "series": best_num["series"],
                     "metal_type": best_num["metal_type"],
-                    "weight_value": str(best_num["weight_value"] or "0.0000"),
+                    "weight_value": str(best_num["weight_value"]) if best_num["weight_value"] is not None else None,
                     "weight_unit": best_num["weight_unit"],
-                    "purity": str(best_num["purity"] or "0.000000"),
+                    "purity": str(best_num["purity"]) if best_num["purity"] is not None else None,
                     "grading_service": grading_service_val,
                     "cert_number": str(hints.get("cert_number") or ""),
                     "grade": str(hints.get("grade") or ""),
@@ -1534,6 +1534,153 @@ def _match_from_database(
             raise
         logger.debug("Database reference match skipped or failed: %s", exc)
 
+    return None
+
+
+def resolve_canonical_issue(ref_or_id: str) -> dict[str, Any] | None:
+    """Resolve a canonical issue/type ID or legacy ref_key alias with provenance and estimates."""
+    key = (ref_or_id or "").strip()
+    if not key:
+        return None
+    from apps.catalog.reference_models import (
+        CorpusAlias,
+        CorpusEstimate,
+        CorpusFieldSource,
+        CorpusIssue,
+        CorpusType,
+    )
+
+    canonical_id = key
+    alias_used: str | None = None
+    if not key.startswith(("isu_", "typ_")):
+        alias = CorpusAlias.objects.filter(alias_key=key).first()
+        if alias is None:
+            return None
+        canonical_id = alias.canonical_id
+        alias_used = alias.alias_key
+
+    issue = (
+        CorpusIssue.objects.select_related("corpus_type", "spec", "issuer", "mint", "source")
+        .filter(issue_id=canonical_id)
+        .first()
+    )
+    if issue is not None:
+        overrides = {
+            fs.field_name: {
+                "source_id": fs.source_id,
+                "publisher": fs.source.publisher,
+                "title": fs.source.title,
+                "locator": fs.citation_locator,
+                "license": fs.source.license,
+                "review_status": fs.review_status,
+                "reviewer": fs.reviewer,
+                "review_date": fs.review_date.isoformat() if fs.review_date else None,
+            }
+            for fs in CorpusFieldSource.objects.select_related("source").filter(record_id=issue.issue_id)
+        }
+        estimates = [
+            {
+                "estimate_id": est.estimate_id,
+                "estimate_kind": est.estimate_kind,
+                "value": est.value,
+                "is_estimate": True,
+                "estimator": est.estimator,
+                "estimate_date": est.estimate_date.isoformat() if est.estimate_date else None,
+                "basis": est.basis,
+                "source_id": est.source_id,
+                "source_publisher": est.source.publisher,
+                "license": est.source.license,
+            }
+            for est in CorpusEstimate.objects.select_related("source").filter(issue=issue)
+        ]
+        spec = issue.spec
+        return {
+            "entity_kind": "ISSUE",
+            "canonical_issue_id": issue.issue_id,
+            "canonical_type_id": issue.corpus_type_id,
+            "alias_used": alias_used,
+            "asset_class": issue.asset_class,
+            "title": issue.title,
+            "issuer": issue.issuer.name,
+            "mint": issue.mint.name if issue.mint else None,
+            "year": issue.year,
+            "year_start": issue.year_start,
+            "year_end": issue.year_end,
+            "inscribed_date": issue.inscribed_date or None,
+            "strike_period": issue.strike_period or None,
+            "is_bce": issue.is_bce,
+            "is_undated": issue.is_undated,
+            "mint_mark": issue.mint_mark or None,
+            "design": issue.design or None,
+            "finish": issue.finish or None,
+            "variant_key": issue.variant_key or None,
+            "language": issue.language or None,
+            "denomination": issue.denomination or None,
+            "mintage": issue.mintage,
+            "is_aggregate": issue.is_aggregate,
+            "catalog_numbers": issue.catalog_numbers or {},
+            "spec": (
+                {
+                    "spec_id": spec.spec_id,
+                    "metal_type": spec.metal_type or None,
+                    "fineness": str(spec.fineness) if spec.fineness is not None else None,
+                    "composition": spec.composition or None,
+                    "weight_g": str(spec.weight_g) if spec.weight_g is not None else None,
+                    "weight_tolerance_g": str(spec.weight_tolerance_g) if spec.weight_tolerance_g is not None else None,
+                    "diameter_mm": str(spec.diameter_mm) if spec.diameter_mm is not None else None,
+                    "thickness_mm": str(spec.thickness_mm) if spec.thickness_mm is not None else None,
+                    "edge_type": spec.edge_type or None,
+                    "size_class": spec.size_class or None,
+                }
+                if spec is not None
+                else None
+            ),
+            "estimates": estimates,
+            "provenance": {
+                "source_id": issue.source_id,
+                "publisher": issue.source.publisher,
+                "title": issue.source.title,
+                "locator": issue.citation_locator,
+                "license": issue.source.license,
+                "review_status": issue.review_status,
+                "reviewer": issue.reviewer,
+                "review_date": issue.review_date.isoformat() if issue.review_date else None,
+                "field_overrides": overrides,
+            },
+        }
+
+    ctype = (
+        CorpusType.objects.select_related("issuer", "source")
+        .filter(type_id=canonical_id)
+        .first()
+    )
+    if ctype is not None:
+        return {
+            "entity_kind": "TYPE",
+            "canonical_issue_id": "",
+            "canonical_type_id": ctype.type_id,
+            "alias_used": alias_used,
+            "asset_class": ctype.asset_class,
+            "name": ctype.name,
+            "issuer": ctype.issuer.name,
+            "denomination": ctype.denomination or None,
+            "year_start": ctype.year_start,
+            "year_end": ctype.year_end,
+            "era": ctype.era or None,
+            "is_aggregate": ctype.is_aggregate,
+            "estimates": [],
+            "provenance": {
+                "source_id": ctype.source_id,
+                "publisher": ctype.source.publisher,
+                "title": ctype.source.title,
+                "locator": ctype.citation_locator,
+                "license": ctype.source.license,
+                "review_status": ctype.review_status,
+                "reviewer": ctype.reviewer,
+                "review_date": ctype.review_date.isoformat() if ctype.review_date else None,
+                "field_overrides": {},
+            },
+        }
     return None
 
 
