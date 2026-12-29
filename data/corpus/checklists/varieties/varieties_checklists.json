@@ -1,0 +1,5 @@
+{
+  "taxonomy_classes": ["PLANCHET", "DIE", "STRIKE", "NON_VARIETY_MECHANICAL"],
+  "attribution_systems": ["VAM", "FS", "CONECA", "SNOW", "OVERTON", "SHELDON", "BREEN", "WB", "GREER", "FORTIN", "CHARLTON"],
+  "variety_licensing_note": "Factual catalog identifiers only; zero proprietary Red Book or Cherrypickers narrative prose imported."
+}
