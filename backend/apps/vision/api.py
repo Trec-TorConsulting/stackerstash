@@ -221,3 +221,13 @@ def get_fallback_telemetry_backlog(request, days: int = 7):
     from .telemetry import build_fallback_backlog_report
 
     return build_fallback_backlog_report(days=days)
+
+
+@vision_router.get("/visual-index/status")
+def get_visual_index_status(request):
+    """Operator-only health status for the active visual reference index release."""
+    if not (getattr(request.user, "is_staff", False) or getattr(request.user, "is_superuser", False)):
+        raise HttpError(403, "Operator access required.")
+    from .visual_library import build_visual_index_status
+
+    return build_visual_index_status()

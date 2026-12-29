@@ -130,3 +130,11 @@ After deploying a corpus retraction release (new `bundle_version` in `data/corpu
 - **Cache switchover**: Call `invalidate_legacy_identification_cache()` when enabling grounded mode globally so pre-grounding cache hits are purged.
 - **Fallback telemetry**: `IdentificationFallbackEvent` excludes images, user/workspace IDs, serial numbers, and cert numbers. Run `rollup_fallback_events()` daily and `purge_expired_fallback_events(180)` for retention.
 - **Operator backlog report**: `GET /api/v1/vision/telemetry/backlog?days=7` (requires `is_staff` or `is_superuser`).
+
+## Visual Reference Index Releases (`kb-foundation-4`)
+
+- **Manifest & license policy**: Only `CC0-1.0`, `PUBLIC_DOMAIN`, `PDM-1.0`, and `ORIGINAL_PHOTO` entries are accepted in `data/corpus/visual/manifest.json`. Trading card artwork and certification-lookup images (`--include-public-certs`) are disallowed.
+- **Coverage checklist**: Tracked in `data/corpus/visual/coverage_checklist.json` (US coins from 1793, sovereign bullion, small-size US banknotes).
+- **Activation & rollback**: `activate_visual_release(release_id)` atomically retires the prior `ACTIVE` release and refuses activation on `model_version` mismatch.
+- **Calibration**: Run `python3 scripts/calibrate_visual_thresholds.py --eval-json <heldout.json> --precision-target 0.95`. Any category missing the precision target stays `enabled: false` in `VISUAL_CATEGORY_THRESHOLDS`.
+- **Health endpoint**: `GET /api/v1/vision/visual-index/status` (staff/superuser only).
