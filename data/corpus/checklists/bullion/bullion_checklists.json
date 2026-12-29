@@ -1,0 +1,16 @@
+{
+  "core_programs": [
+    "American Silver Eagle",
+    "American Gold Eagle",
+    "American Gold Buffalo",
+    "Canadian Maple Leaf",
+    "British Britannia",
+    "South African Krugerrand",
+    "Austrian Philharmonic",
+    "Australian Kangaroo",
+    "Mexican Libertad",
+    "Chinese Panda"
+  ],
+  "metals_covered": ["GOLD", "SILVER", "PLATINUM", "PALLADIUM", "RHODIUM", "COPPER"],
+  "accreditation_licensing_note": "LBMA/COMEX refiner list tracked factually with non-copyrightable attribution; historical accreditation dates pending full source import."
+}
