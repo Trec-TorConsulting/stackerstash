@@ -1,0 +1,202 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Shared strict reference matching parity cases for backend (pytest), web (vitest), and mobile (jest).",
+  "variety_mint_cases": [
+    {
+      "id": "blank_row_rejects_d_mint",
+      "row_mint": "",
+      "cand_mint": "D",
+      "series": "Lincoln Memorial Cent",
+      "year": 1983,
+      "expected": false
+    },
+    {
+      "id": "blank_row_matches_unmarked",
+      "row_mint": "",
+      "cand_mint": "",
+      "series": "Lincoln Memorial Cent",
+      "year": 1983,
+      "expected": true
+    },
+    {
+      "id": "blank_row_matches_p_unmarked_era",
+      "row_mint": "",
+      "cand_mint": "P",
+      "series": "Lincoln Memorial Cent",
+      "year": 1983,
+      "expected": true
+    },
+    {
+      "id": "blank_row_rejects_p_marked_era_dime",
+      "row_mint": "",
+      "cand_mint": "P",
+      "series": "Roosevelt Dime",
+      "year": 1982,
+      "expected": false
+    },
+    {
+      "id": "any_row_matches_d",
+      "row_mint": "ANY",
+      "cand_mint": "D",
+      "series": "Lincoln Cent",
+      "year": 1983,
+      "expected": true
+    },
+    {
+      "id": "composite_pd_rejects_s",
+      "row_mint": "P/D",
+      "cand_mint": "S",
+      "series": "Morgan Dollar",
+      "year": 1921,
+      "expected": false
+    }
+  ],
+  "unmarked_era_cases": [
+    { "id": "morgan_1921_unmarked", "series": "Morgan Dollar", "year": 1921, "expected": true },
+    { "id": "lincoln_2017_marked", "series": "Lincoln Cent", "year": 2017, "expected": false },
+    { "id": "dime_1980_marked", "series": "Roosevelt Dime", "year": 1980, "expected": false },
+    { "id": "nickel_1943_war_marked", "series": "Jefferson Nickel", "year": 1943, "expected": false },
+    { "id": "nickel_1950_unmarked", "series": "Jefferson Nickel", "year": 1950, "expected": true },
+    { "id": "quarter_2004_marked", "series": "Washington Quarter", "year": 2004, "expected": false },
+    { "id": "ase_2024_bullion_not_implied_p", "series": "American Silver Eagle", "year": 2024, "expected": false }
+  ],
+  "coin_lookup_cases": [
+    {
+      "id": "unknown_mint_x_no_match",
+      "rows": [
+        { "series_name": "Morgan Dollar", "year": 1921, "mint_mark": "P", "original_mintage": 44690000 }
+      ],
+      "query": { "series": "Morgan Dollar", "title": "1921-X Morgan Dollar", "year": 1921, "mint_mark": "X" },
+      "expected_mintage": null
+    },
+    {
+      "id": "unmarked_1921_morgan_matches_p",
+      "rows": [
+        { "series_name": "Morgan Dollar", "year": 1921, "mint_mark": "P", "original_mintage": 44690000 }
+      ],
+      "query": { "series": "Morgan Dollar", "title": "1921 Morgan Dollar", "year": 1921, "mint_mark": "" },
+      "expected_mintage": 44690000
+    },
+    {
+      "id": "marked_era_blank_does_not_assume_p",
+      "rows": [
+        { "series_name": "Roosevelt Dime", "year": 1985, "mint_mark": "P", "original_mintage": 705200962 }
+      ],
+      "query": { "series": "Roosevelt Dime", "title": "1985 Roosevelt Dime", "year": 1985, "mint_mark": "" },
+      "expected_mintage": null
+    },
+    {
+      "id": "conflicting_duplicates_no_match",
+      "rows": [
+        { "series_name": "Standing Liberty Quarter", "year": 1917, "mint_mark": "P", "variety": "Type 1", "original_mintage": 8740000 },
+        { "series_name": "Standing Liberty Quarter", "year": 1917, "mint_mark": "P", "variety": "Type 2", "original_mintage": 13880000 }
+      ],
+      "query": { "series": "Standing Liberty Quarter", "title": "1917 Standing Liberty Quarter", "year": 1917, "mint_mark": "P" },
+      "expected_mintage": null
+    },
+    {
+      "id": "two_series_in_title_no_match",
+      "rows": [
+        { "series_name": "Morgan Dollar", "year": 1921, "mint_mark": "P", "original_mintage": 44690000 },
+        { "series_name": "Peace Dollar", "year": 1921, "mint_mark": "P", "original_mintage": 1006473 }
+      ],
+      "query": { "series": "", "title": "1921 Morgan Dollar Peace Dollar", "year": 1921, "mint_mark": "" },
+      "expected_mintage": null
+    }
+  ],
+  "card_lookup_cases": [
+    {
+      "id": "name_only_no_match",
+      "candidates": [
+        { "ref_key": "mahomes_2024_topps_1", "card_game": "FOOTBALL", "set_name": "2024 Topps", "set_code": "TOP24", "card_number": "1", "card_name": "Patrick Mahomes", "release_year": 2024 }
+      ],
+      "query": { "query_text": "Patrick Mahomes" },
+      "expected_ref_key": null
+    },
+    {
+      "id": "conflicting_brand_and_year_no_match",
+      "candidates": [
+        { "ref_key": "mahomes_2024_topps_1", "card_game": "FOOTBALL", "set_name": "2024 Topps", "set_code": "TOP24", "card_number": "1", "card_name": "Patrick Mahomes", "release_year": 2024 }
+      ],
+      "query": { "query_text": "2023 Donruss Patrick Mahomes #1", "year": 2023, "card_number": "1" },
+      "expected_ref_key": null
+    },
+    {
+      "id": "exact_franchise_disambiguates_shared_code",
+      "candidates": [
+        { "ref_key": "pk_base_1", "card_game": "POKEMON", "set_name": "Base Set", "set_code": "BASE", "card_number": "1", "card_name": "Alakazam", "release_year": 1999 },
+        { "ref_key": "mtg_base_1", "card_game": "MTG", "set_name": "Base", "set_code": "BASE", "card_number": "1", "card_name": "Plains", "release_year": 1999 }
+      ],
+      "query": { "card_game": "POKEMON", "set_code": "BASE", "card_number": "1", "query_text": "Pokemon Base 1" },
+      "expected_ref_key": "pk_base_1"
+    },
+    {
+      "id": "shared_code_without_franchise_no_match",
+      "candidates": [
+        { "ref_key": "pk_base_1", "card_game": "POKEMON", "set_name": "Base Set", "set_code": "BASE", "card_number": "1", "card_name": "Alakazam", "release_year": 1999 },
+        { "ref_key": "mtg_base_1", "card_game": "MTG", "set_name": "Base", "set_code": "BASE", "card_number": "1", "card_name": "Plains", "release_year": 1999 }
+      ],
+      "query": { "set_code": "BASE", "card_number": "1", "query_text": "BASE 1" },
+      "expected_ref_key": null
+    }
+  ],
+  "star_note_cases": [
+    {
+      "id": "similar_denomination_1_vs_10_no_match",
+      "rows": [
+        { "ref_key": "sr_10", "series": "2017A", "denomination": "$10", "frb_district": "A", "serial_range_start": 1, "serial_range_end": 640000, "print_run_size": 640000 }
+      ],
+      "query": { "series": "2017A", "denomination": "$1", "frb_district": "A", "serial_num": 500 },
+      "expected_ref_key": null
+    },
+    {
+      "id": "series_suffix_2017a_vs_2017_no_match",
+      "rows": [
+        { "ref_key": "sr_2017", "series": "2017", "denomination": "$1", "frb_district": "A", "serial_range_start": 1, "serial_range_end": 640000, "print_run_size": 640000 }
+      ],
+      "query": { "series": "2017A", "denomination": "$1", "frb_district": "A", "serial_num": 500 },
+      "expected_ref_key": null
+    },
+    {
+      "id": "missing_denomination_no_match",
+      "rows": [
+        { "ref_key": "sr_2017a_1", "series": "2017A", "denomination": "$1", "frb_district": "A", "serial_range_start": 1, "serial_range_end": 640000, "print_run_size": 640000 }
+      ],
+      "query": { "series": "2017A", "denomination": "", "frb_district": "A", "serial_num": 500 },
+      "expected_ref_key": null
+    },
+    {
+      "id": "normalized_formatting_matches",
+      "rows": [
+        { "ref_key": "sr_2017a_1", "series": "2017A", "denomination": "$1", "frb_district": "A", "serial_range_start": 1, "serial_range_end": 640000, "print_run_size": 640000 }
+      ],
+      "query": { "series": "2017-A", "denomination": "1", "frb_district": "A1", "serial_num": 500 },
+      "expected_ref_key": "sr_2017a_1"
+    },
+    {
+      "id": "overlapping_runs_no_match",
+      "rows": [
+        { "ref_key": "sr_a", "series": "2017A", "denomination": "$1", "frb_district": "A", "serial_range_start": 1, "serial_range_end": 640000, "print_run_size": 640000 },
+        { "ref_key": "sr_b", "series": "2017A", "denomination": "$1", "frb_district": "A", "serial_range_start": 1, "serial_range_end": 3200000, "print_run_size": 3200000 }
+      ],
+      "query": { "series": "2017A", "denomination": "$1", "frb_district": "A", "serial_num": 500 },
+      "expected_ref_key": null
+    }
+  ],
+  "banknote_catalog_cases": [
+    {
+      "id": "pick_122_does_not_match_friedberg_122",
+      "catalog_number": "P-122",
+      "ocr_text": "P-122",
+      "expected_system": "pick",
+      "expected_key": "P122"
+    },
+    {
+      "id": "friedberg_122_exact",
+      "catalog_number": "Fr. 122",
+      "ocr_text": "Fr. 122",
+      "expected_system": "friedberg",
+      "expected_key": "FR122"
+    }
+  ]
+}

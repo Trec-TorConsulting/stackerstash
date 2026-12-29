@@ -37,13 +37,21 @@ def test_unified_ping_table_matches_across_backend_web_and_mobile():
     assert canon == be == web == mob
 
     morgan = PING_FREQUENCIES_HZ["MORGAN_SILVER_DOLLAR"]
-    assert (morgan["f1_hz"], morgan["f2_hz"], morgan["f3_hz"]) == (5980, 8520, 11450)
+    assert (morgan["f1_hz"], morgan["f2_hz"], morgan["f3_hz"]) == (None, None, None)
+    assert morgan["measurement_source"] is None
+    assert morgan["measured_at"] is None
+    assert morgan["reed_count"] is None
+    assert morgan["reed_source"] is None
     assert morgan["sg_target"] == 10.31
     assert morgan["sg_tolerance"] == 0.12
 
-    # Non-harmonic modal check (f2 != 2 * f1)
+    # Unsourced profiles must keep frequencies and reed counts cleared
     for row in canon["profiles"]:
-        assert row["f2_hz"] != row["f1_hz"] * 2
+        assert row["measurement_source"] is None
+        assert row["f1_hz"] is None
+        assert row["f2_hz"] is None
+        assert row["f3_hz"] is None
+        assert row["reed_count"] is None
 
 
 def test_chinese_panda_2016_transition_weight():

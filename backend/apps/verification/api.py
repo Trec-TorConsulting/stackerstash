@@ -78,7 +78,7 @@ class VerificationOut(Schema):
 
 def _serialize(log: PhysicalVerificationLog) -> VerificationOut:
     details = log.evaluated_tolerance_details or {}
-    overall = str(details.get("overall_status") or ("PASSED" if log.passed else "FAILED"))
+    overall = str(log.outcome or details.get("overall_status") or ("PASSED" if log.passed else "FAILED"))
     return VerificationOut(
         id=log.id,
         item_id=log.item_id,
@@ -189,6 +189,7 @@ def _create_verification_inner(request, item_id: UUID, payload: VerificationIn) 
         item=item,
         method=payload.method,
         passed=passed,
+        outcome=overall_status,
         notes=payload.notes,
         measured_weight_g=payload.measured_weight_g,
         measured_diameter_mm=payload.measured_diameter_mm,
@@ -211,7 +212,11 @@ def _create_verification_inner(request, item_id: UUID, payload: VerificationIn) 
     )
 
     # Atomically update denormalized summary columns on CollectionItem.
-    item.physical_auth_status = overall_status
+    item.physical_auth_status = (
+        CollectionItem.PhysicalAuthStatus.UNVERIFIED
+        if overall_status == PhysicalVerificationLog.Outcome.INCONCLUSIVE
+        else overall_status
+    )
     item.last_verified_at = log.created_at
     if payload.measured_weight_g is not None:
         item.measured_weight_g = payload.measured_weight_g
@@ -229,7 +234,7 @@ def _create_verification_inner(request, item_id: UUID, payload: VerificationIn) 
         item.weight_tolerance_g = Decimal(expected["weight_tolerance_g"])
     if expected.get("specific_gravity_target") is not None and item.specific_gravity_target is None:
         item.specific_gravity_target = Decimal(expected["specific_gravity_target"])
-    if expected.get("f1_hz") is not None and item.ping_frequency_hz_target is None:
+    if expected.get("acoustic_scoring_available") and expected.get("f1_hz") is not None and item.ping_frequency_hz_target is None:
         item.ping_frequency_hz_target = Decimal(expected["f1_hz"])
     item.save()
 

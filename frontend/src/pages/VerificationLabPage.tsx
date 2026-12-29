@@ -20,7 +20,7 @@ export function VerificationLabPage() {
           <Mic className="h-6 w-6 text-amber-400" /> Verification Lab
         </h1>
         <p className="text-sm text-slate-400 mt-1">
-          Acoustic ping FFT, specific gravity, BLE scale, and Sigma/XRF provenance logs.
+          Specific gravity, caliper, weight, magnetic, BLE scale, and Sigma/XRF provenance logs.
         </p>
       </div>
       <select

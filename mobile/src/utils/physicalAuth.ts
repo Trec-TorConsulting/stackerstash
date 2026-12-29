@@ -20,14 +20,38 @@ export interface PhysicalProfile {
   thickness_mm: number;
   edge_type: string;
   reed_count: number | null;
+  reed_source?: string | null;
   sg_target: number;
   sg_tolerance: number;
   magnetic_response: MagneticResponse;
-  f1_hz: number;
-  f2_hz: number;
-  f3_hz: number;
-  tolerance_pct: number;
+  f1_hz: number | null;
+  f2_hz: number | null;
+  f3_hz: number | null;
+  tolerance_pct: number | null;
+  measurement_source?: string | null;
+  measured_at?: string | null;
   match_keywords: string[];
+}
+
+export function hasMeasuredAcousticProfile(profile: PhysicalProfile | null | undefined): boolean {
+  if (!profile) return false;
+  return Boolean(
+    profile.measurement_source &&
+      profile.measurement_source.trim().length > 0 &&
+      profile.f1_hz != null &&
+      profile.f1_hz > 0 &&
+      profile.tolerance_pct != null &&
+      profile.tolerance_pct > 0,
+  );
+}
+
+export function hasSourcedReedCount(profile: PhysicalProfile | null | undefined): boolean {
+  if (!profile) return false;
+  return Boolean(
+    profile.reed_source &&
+      profile.reed_source.trim().length > 0 &&
+      profile.reed_count != null,
+  );
 }
 
 export interface CounterfeitDiagnosticCard {
@@ -210,7 +234,7 @@ export function evaluatePhysicalChecks(
     reedCount?: number | null;
   }
 ): {
-  overallStatus: 'PASSED' | 'WARNING' | 'FAILED';
+  overallStatus: 'PASSED' | 'WARNING' | 'FAILED' | 'INCONCLUSIVE';
   measuredSg: number | null;
   message: string;
 } {
@@ -222,16 +246,18 @@ export function evaluatePhysicalChecks(
 
   if (!profile) {
     return {
-      overallStatus: 'PASSED',
+      overallStatus: 'INCONCLUSIVE',
       measuredSg,
-      message: measuredSg != null ? `SG ${measuredSg.toFixed(4)} (no catalog target)` : 'Saved offline',
+      message: measuredSg != null ? `SG ${measuredSg.toFixed(4)} (no catalog target)` : 'No catalog target available',
     };
   }
 
   let status: 'PASSED' | 'WARNING' | 'FAILED' = 'PASSED';
+  let evaluatedCount = 0;
   const notes: string[] = [];
 
   if (input.weightG != null && profile.weight_g > 0) {
+    evaluatedCount += 1;
     const diff = Math.abs(input.weightG - profile.weight_g);
     if (diff > profile.weight_tolerance_g * 1.5) {
       status = 'FAILED';
@@ -241,24 +267,37 @@ export function evaluatePhysicalChecks(
       notes.push('Weight slightly outside mint tolerance (heavy wear?)');
     }
   }
-  if (input.diameterMm != null && Math.abs(input.diameterMm - profile.diameter_mm) > 0.15) {
-    status = 'FAILED';
-    notes.push(`Diameter ${input.diameterMm}mm vs ${profile.diameter_mm}mm`);
+  if (input.diameterMm != null && profile.diameter_mm > 0) {
+    evaluatedCount += 1;
+    if (Math.abs(input.diameterMm - profile.diameter_mm) > 0.15) {
+      status = 'FAILED';
+      notes.push(`Diameter ${input.diameterMm}mm vs ${profile.diameter_mm}mm`);
+    }
   }
-  if (input.thicknessMm != null && Math.abs(input.thicknessMm - profile.thickness_mm) > 0.12) {
-    status = 'FAILED';
-    notes.push(`Thickness ${input.thicknessMm}mm vs ${profile.thickness_mm}mm`);
+  if (input.thicknessMm != null && profile.thickness_mm > 0) {
+    evaluatedCount += 1;
+    if (Math.abs(input.thicknessMm - profile.thickness_mm) > 0.12) {
+      status = 'FAILED';
+      notes.push(`Thickness ${input.thicknessMm}mm vs ${profile.thickness_mm}mm`);
+    }
   }
-  if (measuredSg != null && Math.abs(measuredSg - profile.sg_target) > profile.sg_tolerance) {
-    status = 'FAILED';
-    notes.push(`SG ${measuredSg.toFixed(3)} vs ${profile.sg_target}±${profile.sg_tolerance}`);
+  if (measuredSg != null && profile.sg_target > 0) {
+    evaluatedCount += 1;
+    if (Math.abs(measuredSg - profile.sg_target) > profile.sg_tolerance) {
+      status = 'FAILED';
+      notes.push(`SG ${measuredSg.toFixed(3)} vs ${profile.sg_target}±${profile.sg_tolerance}`);
+    }
   }
-  if (input.reedCount != null && profile.reed_count != null && input.reedCount !== profile.reed_count) {
-    status = 'FAILED';
-    notes.push(`Reed count ${input.reedCount} vs ${profile.reed_count}`);
+  if (input.reedCount != null && hasSourcedReedCount(profile) && profile.reed_count != null) {
+    evaluatedCount += 1;
+    if (input.reedCount !== profile.reed_count) {
+      status = 'FAILED';
+      notes.push(`Reed count ${input.reedCount} vs ${profile.reed_count}`);
+    }
   }
   const mag = input.magneticResponse || 'UNKNOWN';
   if (mag !== 'UNKNOWN') {
+    evaluatedCount += 1;
     if (profile.magnetic_response === 'STRONGLY_MAGNETIC' && mag !== 'STRONGLY_MAGNETIC') {
       status = 'FAILED';
       notes.push('Expected magnetic steel planchet');
@@ -269,6 +308,14 @@ export function evaluatePhysicalChecks(
       status = 'WARNING';
       notes.push('Weak magnetic pull — verify with SG/XRF');
     }
+  }
+
+  if (evaluatedCount === 0) {
+    return {
+      overallStatus: 'INCONCLUSIVE',
+      measuredSg,
+      message: 'Enter one or more measurements to evaluate',
+    };
   }
 
   return {

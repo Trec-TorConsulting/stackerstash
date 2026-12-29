@@ -5,6 +5,8 @@ import {
   buildProfileFromItem,
   checkDimensions,
   getCounterfeitDiagnosticForItem,
+  hasMeasuredAcousticProfile,
+  hasSourcedReedCount,
   type MagneticResponse,
   type SgMethod,
 } from "../data/coinPingProfiles";
@@ -59,6 +61,8 @@ export function VerificationLabPanel({ itemId, item, physicallyVerified }: Props
     if (profileCode === "ITEM_CATALOG" && itemProfile) return itemProfile;
     return COIN_PING_PROFILES.find((p) => p.code === profileCode) || itemProfile || COIN_PING_PROFILES[0];
   }, [profileCode, itemProfile]);
+  const acousticAvailable = hasMeasuredAcousticProfile(profile);
+  const reedScored = hasSourcedReedCount(profile);
 
   const dims = checkDimensions(profile, {
     weightG: weightG ? Number(weightG) : scale.weightG,
@@ -139,7 +143,7 @@ export function VerificationLabPanel({ itemId, item, physicallyVerified }: Props
   }
 
   async function handlePlayReferenceTone() {
-    if (!profile.f1Hz) return;
+    if (!acousticAvailable || !profile.f1Hz) return;
     setPlayingTone(true);
     try {
       const modes = [profile.f1Hz, profile.f2Hz, profile.f3Hz].filter(
@@ -205,23 +209,25 @@ export function VerificationLabPanel({ itemId, item, physicallyVerified }: Props
             </option>
           ))}
         </select>
-        <button
-          type="button"
-          className="rounded-lg bg-amber-500/90 text-slate-950 px-3 py-2 text-sm font-semibold"
-          onClick={() => void runPing()}
-          disabled={listening}
-        >
-          {listening ? "Listening…" : "Acoustic ping (FFT)"}
-        </button>
-        {profile.f1Hz > 0 && (
-          <button
-            type="button"
-            className="rounded-lg border border-amber-500/40 text-amber-200 px-3 py-2 text-sm"
-            onClick={() => void handlePlayReferenceTone()}
-            disabled={playingTone}
-          >
-            {playingTone ? "Playing…" : "Play reference tone"}
-          </button>
+        {acousticAvailable && (
+          <>
+            <button
+              type="button"
+              className="rounded-lg bg-amber-500/90 text-slate-950 px-3 py-2 text-sm font-semibold"
+              onClick={() => void runPing()}
+              disabled={listening}
+            >
+              {listening ? "Listening…" : "Acoustic ping (FFT)"}
+            </button>
+            <button
+              type="button"
+              className="rounded-lg border border-amber-500/40 text-amber-200 px-3 py-2 text-sm"
+              onClick={() => void handlePlayReferenceTone()}
+              disabled={playingTone}
+            >
+              {playingTone ? "Playing…" : "Play reference tone"}
+            </button>
+          </>
         )}
         <button
           type="button"
@@ -232,13 +238,25 @@ export function VerificationLabPanel({ itemId, item, physicallyVerified }: Props
         </button>
       </div>
 
-      {profile.f1Hz > 0 && (
+      {!acousticAvailable && (
+        <p
+          className="rounded-lg border border-slate-700 bg-slate-900/70 px-3 py-2 text-xs text-slate-300"
+          data-testid="acoustic-unavailable-notice"
+        >
+          Acoustic ping scoring is currently unavailable for this item because no measured
+          reference profile exists. Weight, caliper, specific gravity, magnetic, and Sigma/XRF
+          checks remain usable.
+        </p>
+      )}
+
+      {(acousticAvailable || profile.weightG > 0 || profile.sgTarget > 0 || reedScored) && (
         <p className="text-[11px] font-mono text-slate-400">
-          Target modes: f1 {profile.f1Hz} Hz
-          {profile.f2Hz ? ` · f2 ${profile.f2Hz} Hz` : ""}
-          {profile.f3Hz ? ` · f3 ${profile.f3Hz} Hz` : ""} (±{profile.tolerancePct}%)
-          {profile.weightG > 0 ? ` · ${profile.weightG} g ±${profile.weightToleranceG} g` : ""}
-          {profile.reedCount != null ? ` · ${profile.reedCount} reeds` : ""}
+          {acousticAvailable && profile.f1Hz != null
+            ? `Target modes: f1 ${profile.f1Hz} Hz${profile.f2Hz ? ` · f2 ${profile.f2Hz} Hz` : ""}${profile.f3Hz ? ` · f3 ${profile.f3Hz} Hz` : ""} (±${profile.tolerancePct}%)`
+            : "Physical specs:"}
+          {profile.weightG > 0 ? ` ${profile.weightG} g ±${profile.weightToleranceG} g` : ""}
+          {profile.sgTarget > 0 ? ` · SG ${profile.sgTarget} ±${profile.sgTolerance}` : ""}
+          {reedScored && profile.reedCount != null ? ` · ${profile.reedCount} reeds` : ""}
         </p>
       )}
 
@@ -296,7 +314,7 @@ export function VerificationLabPanel({ itemId, item, physicallyVerified }: Props
               setWetG,
               "",
             ],
-            ["Reed count", reedCount, setReedCount, profile.reedCount != null ? String(profile.reedCount) : ""],
+            ["Reed count (informational)", reedCount, setReedCount, reedScored && profile.reedCount != null ? String(profile.reedCount) : ""],
           ] as const
         ).map(([label, value, setter, placeholder]) => (
           <label key={label} className="text-xs text-slate-400 space-y-1">
@@ -356,14 +374,18 @@ export function VerificationLabPanel({ itemId, item, physicallyVerified }: Props
               ? "text-rose-300 font-semibold"
               : dims.overallStatus === "WARNING"
                 ? "text-amber-300 font-semibold"
-                : "text-emerald-300 font-semibold"
+                : dims.overallStatus === "INCONCLUSIVE"
+                  ? "text-slate-400 font-semibold"
+                  : "text-emerald-300 font-semibold"
           }
         >
           {dims.overallStatus === "PASSED"
             ? "within tolerance"
             : dims.overallStatus === "WARNING"
               ? "warning (review wear/magnet)"
-              : "out of tolerance"}
+              : dims.overallStatus === "INCONCLUSIVE"
+                ? "inconclusive (enter measurements)"
+                : "out of tolerance"}
         </span>
         {dims.hint ? ` · ${dims.hint}` : ""}
       </p>
@@ -398,12 +420,17 @@ export function VerificationLabPanel({ itemId, item, physicallyVerified }: Props
       </p>
 
       <ul className="text-xs text-slate-500 space-y-1">
-        {(logsQ.data || []).map((l) => (
-          <li key={l.id}>
-            {new Date(l.created_at).toLocaleString()} — {l.method} —{" "}
-            {l.overall_status || (l.passed ? "pass" : "fail")}
-          </li>
-        ))}
+        {(logsQ.data || []).map((l) => {
+          const reeval = (l.evaluated_tolerance_details as Record<string, unknown> | undefined)
+            ?.reevaluation as { reason?: string } | undefined;
+          return (
+            <li key={l.id}>
+              {new Date(l.created_at).toLocaleString()} — {l.method} —{" "}
+              {l.overall_status || (l.passed ? "pass" : "fail")}
+              {reeval?.reason ? ` (${reeval.reason})` : ""}
+            </li>
+          );
+        })}
       </ul>
     </div>
   );

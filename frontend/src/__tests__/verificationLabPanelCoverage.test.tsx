@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { VerificationLabPanel } from "../components/VerificationLabPanel";
 import { ToastProvider } from "../components/ToastProvider";
@@ -61,45 +61,12 @@ describe("VerificationLabPanel coverage", () => {
     });
   });
 
-  it("auto-saves matched acoustic pings and renders SG / BLE paths", async () => {
-    const stop = vi.fn();
-    vi.stubGlobal("navigator", {
-      userAgent: navigator.userAgent,
-      mediaDevices: {
-        getUserMedia: vi.fn().mockResolvedValue({ getTracks: () => [{ stop }] }),
-      },
-    });
-    class FakeAnalyser {
-      fftSize = 16384;
-      frequencyBinCount = 64;
-      getByteFrequencyData(arr: Uint8Array) {
-        arr.fill(180);
-      }
-    }
-    class FakeAudioContext {
-      sampleRate = 44100;
-      createMediaStreamSource() {
-        return { connect: vi.fn() };
-      }
-      createAnalyser() {
-        return new FakeAnalyser();
-      }
-      async close() {}
-    }
-    vi.stubGlobal("AudioContext", FakeAudioContext);
-    vi.useFakeTimers({ shouldAdvanceTime: true });
-
+  it("hides unavailable acoustic ping targets/tones and renders SG / BLE paths", async () => {
     renderPanel();
-    fireEvent.click(screen.getByRole("button", { name: /Acoustic ping/i }));
-    await vi.advanceTimersByTimeAsync(1100);
-    vi.useRealTimers();
-    await waitFor(() =>
-      expect(verificationApiMod.verificationApi.create).toHaveBeenCalledWith(
-        "i1",
-        expect.objectContaining({ method: "ACOUSTIC_PING", passed: true }),
-      ),
-    );
-    expect(await screen.findByText(/Peaks:/)).toBeInTheDocument();
+    expect(screen.getByTestId("acoustic-unavailable-notice")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Acoustic ping/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Play reference tone/i })).not.toBeInTheDocument();
+    expect(screen.queryByText(/Target modes:/i)).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: /BLE scale/i }));
     expect(connectMock).toHaveBeenCalled();

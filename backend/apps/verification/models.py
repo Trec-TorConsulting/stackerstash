@@ -25,6 +25,12 @@ class PhysicalVerificationLog(models.Model):
         TARED_WATER_CUP = "TARED_WATER_CUP", "Tared Water Cup"
         SUSPENDED_WEIGHT = "SUSPENDED_WEIGHT", "Suspended Weight"
 
+    class Outcome(models.TextChoices):
+        PASSED = "PASSED", "Passed"
+        WARNING = "WARNING", "Warning"
+        FAILED = "FAILED", "Failed"
+        INCONCLUSIVE = "INCONCLUSIVE", "Inconclusive"
+
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     workspace = models.ForeignKey(
         Workspace, on_delete=models.CASCADE, related_name="physical_verifications"
@@ -34,6 +40,11 @@ class PhysicalVerificationLog(models.Model):
     )
     method = models.CharField(max_length=24, choices=Method.choices, default=Method.MANUAL)
     passed = models.BooleanField(default=True)
+    outcome = models.CharField(
+        max_length=16,
+        choices=Outcome.choices,
+        default=Outcome.PASSED,
+    )
     notes = models.TextField(blank=True, default="")
     measured_weight_g = models.DecimalField(max_digits=12, decimal_places=4, null=True, blank=True)
     measured_diameter_mm = models.DecimalField(max_digits=10, decimal_places=3, null=True, blank=True)

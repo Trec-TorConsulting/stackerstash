@@ -2722,10 +2722,6 @@
       "KEY DATE"
     ],
     "extra_specs": {
-      "ping_hz": [
-        6220,
-        12440
-      ],
       "key_tier": "KEY_DATE",
       "diagnostics": [
         "Slanted 1 over denticle",

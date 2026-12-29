@@ -13,6 +13,7 @@ import {
   enqueueOfflineVerification,
   evaluatePhysicalChecks,
   getCounterfeitDiagnosticForItem,
+  hasMeasuredAcousticProfile,
   resolveMobilePhysicalProfile,
   type MagneticResponse,
   type SgMethod,
@@ -32,6 +33,7 @@ interface VerificationLabCardProps {
 
 export const VerificationLabCard: React.FC<VerificationLabCardProps> = ({ item, onSaved }) => {
   const profile = useMemo(() => resolveMobilePhysicalProfile(item), [item]);
+  const acousticAvailable = hasMeasuredAcousticProfile(profile);
   const counterfeit = useMemo(() => getCounterfeitDiagnosticForItem(item), [item]);
   const [sgMethod, setSgMethod] = useState<SgMethod>('TARED_WATER_CUP');
   const [weightG, setWeightG] = useState('');
@@ -185,9 +187,19 @@ export const VerificationLabCard: React.FC<VerificationLabCardProps> = ({ item, 
           <Volume2 color="#FCD34D" size={14} />
           <Text style={styles.targetText}>
             Target: {profile.weight_g}g ±{profile.weight_tolerance_g}g · SG {profile.sg_target} ±
-            {profile.sg_tolerance} · Ping f1 {profile.f1_hz} / f2 {profile.f2_hz} / f3 {profile.f3_hz} Hz
+            {profile.sg_tolerance}
+            {acousticAvailable && profile.f1_hz != null
+              ? ` · Ping f1 ${profile.f1_hz}${profile.f2_hz != null ? ` / f2 ${profile.f2_hz}` : ''}${profile.f3_hz != null ? ` / f3 ${profile.f3_hz}` : ''} Hz`
+              : ''}
           </Text>
         </View>
+      ) : null}
+
+      {!acousticAvailable ? (
+        <Text style={styles.hint} testID="mobile-acoustic-unavailable">
+          Acoustic ping scoring is unavailable for this item (no measured profile). Weight, caliper,
+          specific gravity, magnet, and BLE scale checks work offline.
+        </Text>
       ) : null}
 
       <View style={styles.toggleRow}>
@@ -290,7 +302,9 @@ export const VerificationLabCard: React.FC<VerificationLabCardProps> = ({ item, 
             ? styles.resultFail
             : evalRes.overallStatus === 'WARNING'
               ? styles.resultWarn
-              : styles.resultPass,
+              : evalRes.overallStatus === 'INCONCLUSIVE'
+                ? styles.hint
+                : styles.resultPass,
         ]}
       >
         {evalRes.overallStatus}
@@ -298,16 +312,18 @@ export const VerificationLabCard: React.FC<VerificationLabCardProps> = ({ item, 
       </Text>
 
       <View style={styles.toggleRow}>
-        <TouchableOpacity
-          testID="acoustic-ping-btn"
-          style={styles.pill}
-          disabled={pingBusy}
-          onPress={() => void handleAcousticPing()}
-          accessibilityRole="button"
-          accessibilityLabel="Listen for coin ping"
-        >
-          <Text style={styles.pillText}>{pingBusy ? 'Listening…' : 'Listen for Coin Ping'}</Text>
-        </TouchableOpacity>
+        {acousticAvailable ? (
+          <TouchableOpacity
+            testID="acoustic-ping-btn"
+            style={styles.pill}
+            disabled={pingBusy}
+            onPress={() => void handleAcousticPing()}
+            accessibilityRole="button"
+            accessibilityLabel="Listen for coin ping"
+          >
+            <Text style={styles.pillText}>{pingBusy ? 'Listening…' : 'Listen for Coin Ping'}</Text>
+          </TouchableOpacity>
+        ) : null}
         <TouchableOpacity
           testID="mag-prescreen-btn"
           style={styles.pill}

@@ -1,6 +1,6 @@
 /** Pure TypeScript Radix-2 Cooley-Tukey FFT peak extractor for mobile PCM acoustic ping capture. */
 
-import type { PhysicalProfile } from './physicalAuth';
+import { hasMeasuredAcousticProfile, type PhysicalProfile } from './physicalAuth';
 
 export interface FrequencyPeak {
   hz: number;
@@ -109,12 +109,17 @@ export function extractPcmPeaks(
   return peaks.slice(0, maxPeaks).sort((a, b) => a.hz - b.hz);
 }
 
-/** Match extracted PCM peaks against a canonical profile's (f1_hz, f2_hz, f3_hz) modes. */
+/** Match extracted PCM peaks against a canonical profile's measured (f1_hz, f2_hz, f3_hz) modes. */
 export function matchProfileModes(
   peaks: FrequencyPeak[],
   profile: PhysicalProfile
 ): { matched: boolean; matchedModes: number; deltaPct: number | null } {
-  const targets = [profile.f1_hz, profile.f2_hz, profile.f3_hz].filter((v) => v > 0);
+  if (!hasMeasuredAcousticProfile(profile) || profile.tolerance_pct == null) {
+    return { matched: false, matchedModes: 0, deltaPct: null };
+  }
+  const targets = [profile.f1_hz, profile.f2_hz, profile.f3_hz].filter(
+    (v): v is number => v != null && v > 0
+  );
   if (!peaks.length || !targets.length) {
     return { matched: false, matchedModes: 0, deltaPct: null };
   }

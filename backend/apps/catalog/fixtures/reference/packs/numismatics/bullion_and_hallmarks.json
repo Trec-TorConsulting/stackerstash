@@ -39,11 +39,6 @@
       "1 OZ FINE SILVER"
     ],
     "extra_specs": {
-      "ping_hz": [
-        5920,
-        11850,
-        16400
-      ],
       "tube_capacity": 20,
       "capsule_code": "H40.6",
       "citation_publisher": "U.S. Mint",
@@ -92,11 +87,6 @@
       "CHARLES III"
     ],
     "extra_specs": {
-      "ping_hz": [
-        6450,
-        12900,
-        17800
-      ],
       "tube_capacity": 25,
       "capsule_code": "H38",
       "citation_publisher": "Royal Canadian Mint",

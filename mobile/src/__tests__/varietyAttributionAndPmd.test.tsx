@@ -22,7 +22,8 @@ describe('mobile attribution utilities & itemSpecs', () => {
     expect(normalizeAttributionCode('coneca', 'ddo 2')).toBe('DDO-002');
     expect(routeCatalogCodeToField('o-101')).toEqual({ overton_number: 'O-101' });
     expect(routeCatalogCodeToField('s-1', 'Early Large Cent')).toEqual({ sheldon_number: 'S-1' });
-    expect(findDieMarkerOverlay({ series: 'Lincoln Cent', year: 1955 })?.id).toBe('lincoln_1955_ddo');
+    expect(findDieMarkerOverlay({ series: 'Lincoln Cent', year: 1955, mintMark: 'P', catalogCode: 'FS-101' })?.id).toBe('lincoln_1955_ddo');
+    expect(findDieMarkerOverlay({ series: 'Lincoln Cent', year: 1955, mintMark: 'P' })).toBeNull();
     expect(findDieMarkerOverlay({ series: 'Morgan Dollar', year: 1901, mintMark: 'P' })).toBeNull();
   });
 
@@ -52,6 +53,8 @@ describe('mobile DieMarkerOverlay & PmdTriageWizard & FilterModal', () => {
       <DieMarkerOverlay
         series="Lincoln Cent"
         year={1955}
+        mintMark="P"
+        catalogCode="FS-101"
         obverseImageUrl="https://example.com/obv.jpg"
         reverseImageUrl="https://example.com/rev.jpg"
       />
@@ -115,6 +118,8 @@ describe('mobile DieMarkerOverlay & PmdTriageWizard & FilterModal', () => {
         title: '1955 Lincoln Cent',
         series: 'Lincoln Cent',
         year: '1955',
+        mintMark: 'P',
+        catalogCode: 'FS-101',
       })?.id
     ).toBe('lincoln_1955_ddo');
 

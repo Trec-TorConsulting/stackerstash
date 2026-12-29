@@ -19,7 +19,7 @@ describe('mobile physical auth & pcm fft', () => {
     expect(resolveMobilePhysicalProfile({ title: '2015 Chinese Silver Panda', year: 2015 })?.weight_g).toBe(31.103);
   });
 
-  it('extracts synthetic multi-mode PCM sine peaks matching ASE profile', () => {
+  it('extracts synthetic multi-mode PCM sine peaks and gates scoring on measured profiles', () => {
     const sampleRate = 32000;
     const len = 4096;
     const samples = new Int16Array(len);
@@ -33,7 +33,18 @@ describe('mobile physical auth & pcm fft', () => {
     }
     const peaks = extractPcmPeaks(samples, sampleRate);
     const ase = resolveMobilePhysicalProfile({ title: '2024 American Silver Eagle' })!;
-    const match = matchProfileModes(peaks, ase);
+    expect(matchProfileModes(peaks, ase).matched).toBe(false);
+
+    const measuredAse = {
+      ...ase,
+      f1_hz: 4680,
+      f2_hz: 6650,
+      f3_hz: 9120,
+      tolerance_pct: 2.5,
+      measurement_source: 'Test Lab',
+      measured_at: '2026-12-29',
+    };
+    const match = matchProfileModes(peaks, measuredAse);
     expect(match.matched).toBe(true);
     expect(match.matchedModes).toBeGreaterThanOrEqual(2);
   });
