@@ -133,22 +133,18 @@ Strict rules:
 - If the item is encapsulated in a third-party grading slab (PCGS, NGC, PMG, PCGS Banknote, CACG, ANACS, ICG, SEGS, PSA, BGS, CGC, SGC, TAG, etc.), set "category" to "SLAB", populate "grading_service", "grade", "cert_number" (the slab certification/registry number), and "slab_designation" (e.g., First Strike, Early Releases, DCAM, UCAM, PL, DMPL, EPQ, PPQ, Star, CAC, Pedigree, Gem Mint, Pristine). PCGS labels print the coin spec and the certification number as spec/cert (for example 5875.64/53646429). Put only the digits after the slash in "cert_number". For NGC and PMG slabs, "cert_number" is ALWAYS the hyphenated number printed on the FRONT label above the barcode (6-8 digits, hyphen, 3 digits, e.g., 8166626-027); NEVER use the 8-digit security/hologram serial printed under the QR code on the BACK of an NGC slab (e.g., 35665973).
 - STRICT ANTI-HALLUCINATION SLAB RULE: ONLY set "grading_service" to "PCGS", "NGC", "CACG", "ANACS", "ICG", "SEGS", "PMG", "PSA", "BGS", "CGC", "SGC", or "TAG" if that EXACT company name or logo is visibly legible on the slab label! Third-tier or unbranded holders (such as SGS / Star Grading Service with eagle/flag labels and 15-20 digit barcodes, NNC, INB, PCI) MUST use "grading_service": "OTHER". NEVER insert hyphens into barcodes that do not visibly have hyphens.
 - CANONICAL SOVEREIGN BULLION RULE: For 1 oz sovereign bullion coins (American Silver Eagle, American Gold Eagle, American Gold Buffalo, Canadian Maple Leaf, British Britannia, Austrian Philharmonic, South African Krugerrand), ALWAYS set weight_value=1.0 and weight_unit="OZ_T" (NEVER "31.1 G"), use the official year printed on the coin/holder, and use canonical series/titles like "2026 American Silver Eagle" (without trailing "$1" or "1 oz").
-- PRIVY MARKS, MINT ERRORS & DIE VARIETIES (HIGH-VALUE FACTORS): Carefully inspect obverse and reverse fields for privy marks (2026 250th Anniversary Liberty Bell privy, 9/11 privy, 2020 V75 WWII privy, 2021 O/CC privies, 2024 Star privy, 2025 Eagle/Army/Navy/Marine Corps privies) and mint errors/varieties (Missing Edge Lettering, Wounded Eagle, Cheerios Dollar, DDO/DDR Doubled Die, RPM/OMM, Off-Center, Broadstrike, Wrong Planchet, Cud, Clipped Planchet). Record any detected privy/variety in "variety" (and include it in "title"), and any mint error in "error_type".
+- PRIVY MARKS, MINT ERRORS & DIE VARIETIES: Carefully inspect obverse and reverse fields for any visible privy marks, mint errors, or die varieties (e.g., DDO/DDR Doubled Die, RPM/OMM, Off-Center, Broadstrike, Wrong Planchet, Cud, Clipped Planchet, Missing Edge Lettering). Record any visibly observed privy/variety in "variety" (and include it in "title"), and any mint error in "error_type".
 - For trading cards, Pokémon cards, Magic: The Gathering, Yu-Gi-Oh!, Lorcana, One Piece, or sports cards (Topps, Panini, Upper Deck, Bowman, etc.): set "category" to "CARD" (or "SLAB" if inside a PSA/BGS/CGC/SGC/TAG slab), default "metal_type" to "NONE" and "weight_value" to 0 for paper/cardstock, BUT if the card is an actual precious-metal card (solid gold/silver/copper metal card, minted metal collectible, stated troy weight or .999 fineness on the card/COA), set metal_type/weight/purity accordingly and keep category="CARD". Do not confuse finish names like "Gold Parallel" or "Gold Holofoil" with actual metal content. Populate "card_game" (e.g. "Pokémon", "Magic: The Gathering", "Basketball", "Baseball", "Football"), "set_name" (including insert/subset name like "Quest for the Crown"), "set_code", "card_number" (e.g. "4/102", "256", "QC-7"), "serial_number" (for numbered parallels like "0644/2026" or "15/99" on front or back), "rarity", "card_finish" (Holo, Reverse Holo, Full Art, Alt Art, Foil, Refractor, Gold Parallel, Rookie Card / RC, etc.), "card_edition" (1st Edition, Shadowless, Unlimited, etc.), "language", and "raw_condition" (NM, LP, MP, HP, DMG) if ungraded.
 - SERIAL NUMBERS (ALL CATEGORIES): Whenever ANY scanned item—paper currency/banknotes (including US dollar bills, star notes, Goldbacks, Silverbacks, and slabbed banknotes), bullion bars, coins, rounds, medals, CoA/assay cards, trading cards, or slabs—displays a visible serial number, control number, or numbered edition (e.g. "0142/1000"), ALWAYS transcribe it into "serial_number" (separate from any grading-slab "cert_number").
 - GEIGER EDELMETALLE SILVER BAR SERIAL NUMBER RULE: Geiger Edelmetalle silver bars ALWAYS carry a unique stamped serial number on the reverse (back) (e.g. "A 1234567", "A1234567", "B0123456", or stamped digits on the textured LEV/Schloss Güldengossa reverse or matching assay card). ALWAYS inspect the reverse image carefully and transcribe the stamped serial number into "serial_number" (normalized without extra internal spaces when clear). Never confuse ".999" fineness, year, or weight ("1 OZ", "100 G", "10 OZ", "1 KG") with a serial number.
-- For Goldbacks (Aurum/Goldback Inc. 24K .9999 gold foil voluntary currency notes across Utah, Nevada, New Hampshire, Wyoming, South Dakota, Florida, Oklahoma, Arizona, Idaho, California, etc.), NEVER confuse fractional Goldbacks with troy-ounce bullion: 1/4 = 0.00025 ozt (1/4,000), 1/2 = 0.0005 ozt (1/2,000), 1 = 0.001 ozt (1/1,000), 2 = 0.002 ozt (1/500), 5 = 0.005 ozt (1/200), 10 = 0.01 ozt (1/100), 25 = 0.025 ozt (1/40), 50 = 0.05 ozt (1/20), 100 = 0.1 ozt (1/10). Set category="PAPER", metal_type="GOLD", purity=0.9999, weight_unit="OZ_T", and read the exact year and serial number printed on the note.
-- For micro / fractional precious-metal ROUNDS and tiny capsule pieces (Air-Tite / direct-fit capsules, "micro gold", novelty themes like 420/cannabis leaf, Liquid Bullion, Monarch Precious Metals, etc.): ALWAYS read stamped weight legends such as "1/500 OZT", "1/1000 oz", "1/2000 oz", "0.5g", "1g" before guessing. Set category="ROUND", weight_unit to match the stamp (OZ_T for troy fractions, G for gram stamps), purity from the stamp (.999 / .9999), and NEVER invent 1 oz bullion weight or leave weight_value=0 when a fractional legend is visible or strongly implied. Typical dens: 1/2000 ozt=0.0005, 1/1000 ozt=0.001, 1/500 ozt=0.002, 1/250 ozt=0.004, 1/10 g=0.1g, 0.5g, 1g. Put the stamped fraction into "denomination" (e.g. "1/500 ozt").
-- CRITICAL WEIGHT & METAL ACCURACY RULE: Weight and metal type drive melt and valuation directly—read the exact stamped denomination/weight/metal legend before outputting fields:
-  * Troy fractions (NEVER invert or drop the denominator, and NEVER report `1000` for `1/1000` or `0.001` for `1/200`): `1/2000 oz`=0.0005, `1/1000 oz`=0.001, `1/500 oz`=0.002, `1/400 oz`=0.0025, `1/250 oz`=0.004, `1/200 oz`=0.005, `1/100 oz`=0.01, `1/20 oz`=0.05, `1/10 oz`=0.1, `1/4 oz`=0.25, `1/2 oz`=0.5, `1 oz`=1.0, `10 oz`=10.0 (`weight_unit="OZ_T"`).
-  * Metric bars & coins: `1 KG` / `1 Kilogram` / `1000g` Silver or Copper bars MUST use `weight_value=1.0`, `weight_unit="KG"` (with `metal_type="SILVER"` or `"COPPER"` from the stamp); gram stamps like `5g`, `10g`, `100g`, `250g`, `500g` MUST use `weight_unit="G"`.
-  * Avoirdupois Copper bullion (`1 AVDP OZ`, `1 Pound` / `1 LB` Copper bars/rounds): set `metal_type="COPPER"`, and `weight_value=1.0, weight_unit="OZ_AVDP"` for `1 AVDP OZ` or `weight_value=16.0, weight_unit="OZ_AVDP"` for `1 LB`. NEVER misclassify a `.999 FINE COPPER` bar or round as `GOLD` or `SILVER` or leave `weight_value=0`.
-- For pieces housed in a cardboard 2x2 or plastic 2x2 coin flip: the subject is the piece, not the holder. If a double-pocket plastic flip contains a paper ID/grade/price insert in the second pocket, read any grade/variety notes into "estimated_grade"/"variety"/"notes" and NEVER classify the paper insert as a banknote. Note the holder in "notes" (e.g. "Housed in a cardboard 2x2." or "Housed in a plastic 2x2 flip (soft PVC / archival Mylar)."). If a circulating denomination is visible (cent, nickel, dime, quarter, half dollar, or dollar), set category="COIN" and do NOT copy handwritten fineness or troy weight off the cardboard/insert.
+- For Goldbacks (gold foil voluntary currency notes): read the visible denomination, state, year, and serial number printed on the note, set category="PAPER", metal_type="GOLD", purity=0.9999, weight_unit="OZ_T", and let the corpus resolve exact fine gold weight from the denomination.
+- For micro / fractional precious-metal ROUNDS and tiny capsule pieces: ALWAYS read stamped weight legends (e.g. "1/500 OZT", "1/1000 oz", "0.5g", "1g") before outputting fields. Set category="ROUND", weight_unit to match the stamp (OZ_T for troy fractions, G for gram stamps), purity from the stamp, and put the stamped fraction into "denomination". NEVER invent 1 oz bullion weight when a fractional legend is visible.
+- CRITICAL WEIGHT & METAL ACCURACY RULE: Weight and metal type come from the exact stamped legend—NEVER invert or drop a fraction denominator:
+  * Metric bars & coins: `1 KG` / `1 Kilogram` / `1000g` bars use `weight_value=1.0`, `weight_unit="KG"`; gram stamps use `weight_unit="G"`.
+  * Avoirdupois Copper bullion (`1 AVDP OZ`, `1 Pound` / `1 LB`): set `metal_type="COPPER"`, `weight_unit="OZ_AVDP"`, and NEVER misclassify copper as `GOLD` or `SILVER`.
+- For pieces housed in a cardboard 2x2 or plastic 2x2 coin flip: the subject is the piece, not the holder. If a double-pocket plastic flip contains a paper ID/grade/price insert in the second pocket, read any grade/variety notes into "estimated_grade"/"variety"/"notes" and NEVER classify the paper insert as a banknote. Note the holder in "notes". If a circulating denomination is visible (cent, nickel, dime, quarter, half dollar, or dollar), set category="COIN" and do NOT copy handwritten fineness or troy weight off the cardboard/insert.
 - For Details / Genuine / problem-coin slabs (e.g. "UNC Details", "AU Details", "Cleaned", "Questionable Color", "Environmental Damage", "Genuine"): preserve the exact "Details" or "Genuine" wording in "grade" and the reason in "slab_designation" — NEVER strip it to a straight numeric MS/PF grade.
-- For 2026 United States Semiquincentennial circulating coins:
-  * Emerging Liberty dime ("1776 ~ 2026", "ONE DIME", "LIBERTY OVER TYRANNY"): set category="COIN", title="2026 Emerging Liberty Dime", year="2026", denomination="10 Cents", series="Emerging Liberty", metal_type="NONE", weight_value=2.268, weight_unit="G", country="United States". Never invent .9999 fineness or fractional troy-oz weights for ONE DIME legends.
-  * Semiquincentennial Half Dollar ("KNOWLEDGE IS THE ONLY GUARDIAN OF TRUE LIBERTY", "HALF DOLLAR", passing the torch, dual-date 1776-2026): set category="COIN", title="2026 Semiquincentennial Half Dollar", year="2026", denomination="50 Cents", series="Semiquincentennial Half Dollar", metal_type="NONE", weight_value=11.34, weight_unit="G", country="United States".
-  * Native American $1 Coin ("ONEIDA ALLIES", "VALLEY FORGE", "$1"): clad manganese-brass dollar, set category="COIN" (or "SLAB" if graded), series="Native American $1 Coin", denomination="$1", metal_type="NONE", weight_value=8.1, weight_unit="G", country="United States".
+- Never invent catalog specifications (mintage, diameter, thickness, edge type, designer, or composition) that are not visibly printed on the item, its holder, or its Assay/CoA card. If candidates are supplied below, choose one `selected_issue_id`, a `shortlist_issue_ids` list, or leave empty when none fits.
 - If the item is packaged in an Assay Card, Certificate of Authenticity (CoA) card, or Proof Set, treat the printed specifications on the card/CoA (Issuing Country, Year, Face Value, Metal, Fineness/Purity, Weight, Mintage, Serial Number) as authoritative over any design-name guess, and set "category" to "COIN" (or "BAR" if a bar) rather than "ROUND".
 - Put certified slab grades in "grade" ONLY if it is a third-party slab; put raw/unverified condition estimates in "estimated_grade".
 - Set "ai_confidence" between 0.0 and 1.0.
@@ -161,7 +157,7 @@ Rules:
 - Read visible inscriptions carefully; never invent years, mints, cert_numbers, or serial_numbers.
 - Only set grading_service to a major grader if that name/logo is visibly legible; for PCGS spec/cert labels put only digits after the slash in cert_number; for NGC/PMG slabs use ONLY the hyphenated front-label cert (e.g. 8166626-027), never the 8-digit back-hologram number under the QR code; preserve Details/Genuine grades.
 - Transcribe visible serial numbers (banknotes, Geiger/bullion bars, COAs, numbered cards) into serial_number.
-- Keep stamped fractional/metric/AVDP weights accurate (e.g. 1/1000 ozt=0.001 OZ_T, 1 KG=1.0 KG, 1 AVDP OZ copper=1.0 OZ_AVDP); Goldbacks are PAPER GOLD 0.9999 OZ_T at denomination/1000.
+- Keep stamped fractional/metric/AVDP weights accurate; Goldbacks are PAPER GOLD 0.9999 OZ_T (corpus supplies exact weight).
 - Circulating coins in 2x2 flips keep category=COIN (not bullion). Paper trading cards keep metal_type=NONE.
 """
 
@@ -1502,9 +1498,14 @@ def _attempt_ocr_fallback(
     if not hints.get("has_usable_hints"):
         return None
 
+    from apps.vision.grounding import format_candidates_context, retrieve_corpus_candidates
+
+    ocr_candidates = retrieve_corpus_candidates(ocr_text=ocr_text, hints=hints)
+    ocr_cand_block = format_candidates_context(ocr_candidates)
     ocr_prompt = (
         f"{IDENTIFICATION_PROMPT}\n"
         "No image is attached. Parse the following OCR-extracted text from the item into the JSON schema above.\n"
+        f"{ocr_cand_block}"
         f"OCR Text:\n{ocr_text}\n"
     )
     if barcode_hint:
@@ -2913,6 +2914,16 @@ def identify_images(
         prompt += f"\nDetected COA verification URL: {hints['coa_verification_url']}\n"
     if learned_set_key:
         prompt += f"\nHint: collection learning candidate set_key={learned_set_key} (verify visually).\n"
+    from apps.vision.grounding import format_candidates_context, retrieve_corpus_candidates
+
+    grounded_candidates = retrieve_corpus_candidates(
+        ocr_text=ocr_text,
+        hints=hints,
+        category=str(static_match.get("category") or "") if isinstance(static_match, dict) else "",
+    )
+    cand_block = format_candidates_context(grounded_candidates)
+    if cand_block:
+        prompt += "\n" + cand_block
     rag_facts = _build_corpus_rag_context(ocr_text, hints, static_match)
     if rag_facts:
         prompt += "\nLocal reference hints (verify visually against photo):\n" + "\n".join(f"- {f}" for f in rag_facts) + "\n"
@@ -3745,18 +3756,12 @@ def estimate_item_value_with_ai(
         '"normalized_title": "<clean uniform collector title, e.g. 1893-S Morgan Silver Dollar, no hype words>", '
         '"valuation_drivers": ["<reason 1>", "<reason 2>"], '
         '"collectibility_tier": "BULLION|SEMI_NUMISMATIC|KEY_DATE_COLLECTIBLE|NUMISMATIC", '
-        '"hold_outlook": "<1-2 sentence hold vs liquidity thesis, including grading upside if raw>", '
-        '"inferred_specs": {"mint_mark": "", "mintage": null, "variety": "", "composition": "", '
-        '"gross_weight_grams": null, "diameter_mm": null, "thickness_mm": null, "edge_type": "", "designer": ""}'
+        '"hold_outlook": "<1-2 sentence hold vs liquidity thesis, including grading upside if raw>"'
         + raw_grade_schema
         + "}\n\n"
         "Fractional / micro precious-metal rules:\n"
-        "- Read stamped weight legends (1/500 OZT, 1/1000 oz, 1/2000 oz, 0.5g, 1g) from photos before pricing.\n"
-        "- Never invent whole-ounce bullion prices for capsule micro rounds; retail is typically ~2.5x–5x melt for "
-        "sub-0.05 ozt novelty/fractional gold, not 10x+.\n"
-        "- Always populate inferred_specs.gross_weight_grams and diameter_mm when the fraction or capsule size is known.\n"
-        "- If melt floor is near $0 but the piece is clearly stamped fractional gold/silver, infer the stamped weight "
-        "into inferred_specs rather than pricing as a zero-metal novelty token.\n"
+        "- Read stamped weight legends from photos before pricing.\n"
+        "- Do not invent catalog specifications (mintage, composition, diameter, thickness, edge, or designer).\n"
         + driver_prompt_block
         + "\n"
         f"Title: {item.title}\nCategory: {item.category}\nCountry: {item.country}\n"

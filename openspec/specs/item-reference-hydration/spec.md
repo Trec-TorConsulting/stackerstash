@@ -6,7 +6,7 @@ Ensures Stacker Stash persists every factual attribute it already has or can obt
 ## Requirements
 
 ### Requirement: Persist all available factual enrichment on the item
-The system SHALL write factual identification and specification attributes onto the saved `CollectionItem` whenever they are available from local static reference, transition-year rules, certification/catalog providers, deterministic paper/serial analyzers, or appraisal inference, filling empty or non-USER fields and recording field-level `specs_provenance`.
+The system SHALL write factual identification and specification attributes onto the saved `CollectionItem` whenever they are available from local static reference, transition-year rules, certification/catalog providers, or deterministic paper/serial analyzers (never AI-inferred catalog facts), filling empty or non-USER fields and recording field-level `specs_provenance`.
 
 #### Scenario: Static match facts survive save
 - **WHEN** identification matches a local reference entry that includes mintage, composition, diameter, and key-date flag

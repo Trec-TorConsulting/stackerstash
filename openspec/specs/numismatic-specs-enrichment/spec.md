@@ -13,7 +13,7 @@ The system SHALL persist structured numismatic specification attributes on `Coll
 - **THEN** the system validates and persists those fields and returns them in `ItemOut`
 
 ### Requirement: Automatic spec enrichment during appraisal
-The system SHALL populate empty non-USER specification fields during appraisal from local static reference first when matched, then PCGS/Numista (when configured), then AI `inferred_specs`, preserve USER variety/mintage/attributions, return matched static records without `AttributeError` on varieties, preserve `VINTAGE_BAR` as `"BAR"`, and search beyond the first 200 database rows.
+The system SHALL populate empty non-USER specification fields during appraisal from local static reference first when matched, then PCGS/Numista (when configured), never from AI inference, preserve USER variety/mintage/attributions, return matched static records without `AttributeError` on varieties, preserve `VINTAGE_BAR` as `"BAR"`, and search beyond the first 200 database rows.
 
 #### Scenario: Auto-populating specs for a coin missing mintage and diameter
 - **WHEN** an appraisal runs for a coin whose `mintage` and `diameter_mm` are empty and Numista or PCGS returns matching catalog specs

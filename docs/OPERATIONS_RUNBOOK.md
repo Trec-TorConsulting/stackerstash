@@ -122,3 +122,11 @@ After deploying a corpus retraction release (new `bundle_version` in `data/corpu
    ```bash
    python manage.py repair_retracted_corpus_fields --rollback <run_id>
    ```
+
+## Corpus-Grounded Identification Rollout & Telemetry (`kb-foundation-3`)
+
+- **Feature switch**: `CORPUS_GROUNDED_IDENTIFY_ENABLED` (default `false` until eval passes) and `CORPUS_CANDIDATE_LIMIT` (default `8`).
+- **Evaluation script**: `python3 scripts/eval_corpus_grounding.py` runs against `data/eval/identification_eval_set.json` and reports `grounded_accuracy`, `grounded_ai_call_rate`, and `legacy_ai_call_rate`.
+- **Cache switchover**: Call `invalidate_legacy_identification_cache()` when enabling grounded mode globally so pre-grounding cache hits are purged.
+- **Fallback telemetry**: `IdentificationFallbackEvent` excludes images, user/workspace IDs, serial numbers, and cert numbers. Run `rollup_fallback_events()` daily and `purge_expired_fallback_events(180)` for retention.
+- **Operator backlog report**: `GET /api/v1/vision/telemetry/backlog?days=7` (requires `is_staff` or `is_superuser`).

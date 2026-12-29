@@ -28,8 +28,8 @@ describe('Mintage, Survival, Transitions & Reports Completeness (Mobile)', () =>
     expect(idCard?.rows).toEqual(
       expect.arrayContaining([
         { label: 'Key Date Tier', value: 'CONDITIONAL RARITY' },
-        { label: 'Est. Survival (Total)', value: '25,000' },
-        { label: 'Est. Survival (MS-65)', value: '250' },
+        { label: 'Survival (Estimate, Total)', value: '25,000 (Estimate)' },
+        { label: 'Survival (Estimate, MS-65)', value: '250 (Estimate)' },
         { label: 'MS-65 / Mintage Ratio', value: '0.0025%' },
         { label: 'Cert Population', value: '120 (14 higher)' },
         { label: 'Transition Variant', value: 'COPPER SMALL DATE' },

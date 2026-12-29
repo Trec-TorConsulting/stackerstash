@@ -201,16 +201,16 @@ The system SHALL require `EDITOR` or higher workspace role on `POST /spots/refre
 - **WHEN** a `cert_number` contains `/`, `..`, `?`, or `#`
 - **THEN** `lookup_pcgs_cert` and `lookup_psa_cert` reject it before issuing any outbound HTTP request
 
-### Requirement: Appraisal merges local static reference specs before guessing
-The system SHALL include a confident local static reference match (and local paper/serial analyzers when applicable) as an explicit specification source during appraisal merge, applying it to empty non-USER fields before or alongside external catalog providers, and before AI inferred specs fill remaining gaps.
+### Requirement: Appraisal takes catalog facts from data sources
+Appraisal SHALL fill empty non-user catalog fields from a confident corpus match and local analyzers first, then from external catalog providers, and SHALL leave remaining catalog fields empty.
 
-#### Scenario: Static mintage preferred over AI guess when both available
-- **WHEN** appraisal has a static match mintage and an AI `inferred_specs.mintage` for an empty item field
-- **THEN** the item stores the static mintage with static provenance rather than the AI value
+#### Scenario: Static first
+- **WHEN** both the corpus and an external provider have a mintage
+- **THEN** the corpus value is stored
 
-#### Scenario: AI still fills gaps static data lacks
-- **WHEN** static match lacks designer but AI inferred specs include designer and the field is empty
-- **THEN** designer is stored with AI provenance after static merge leaves it empty
+#### Scenario: No source
+- **WHEN** no data source has a designer
+- **THEN** designer stays empty
 
 ### Requirement: Appraisal records key-date and collectibility-aligned facts when known
 The system SHALL persist key-date status from local reference onto the item when matched (dedicated field or equivalent attribute) during appraisal/hydration, and SHALL NOT rely solely on AI `collectibility_tier` as the only stored key-date signal when the corpus provides an explicit flag.
@@ -220,7 +220,7 @@ The system SHALL persist key-date status from local reference onto the item when
 - **THEN** the item stores key-date true for client display after appraisal
 
 ### Requirement: AI appraisal runs only for uncovered details
-The system SHALL call the multimodal AI provider only when a detail gap remains after deterministic sources. A gap is an empty enrichable spec field, a raw grade that is neither user-locked nor covered by an exact photo observation, a missing narrative field, or the lack of a non-melt market quote. Melt alone SHALL NOT close the market gap for a coin, note, or card. A valid `LOCAL_PRICE_REGISTRY` match SHALL close the market gap while leaving empty specs or uncovered raw grades open for enrichment.
+The system SHALL call the multimodal AI provider only when a detail gap remains after deterministic sources. A gap is a raw grade that is neither user-locked nor covered by an exact photo observation, a missing narrative field, or the lack of a non-melt market quote. Melt alone SHALL NOT close the market gap for a coin, note, or card. A valid `LOCAL_PRICE_REGISTRY` match SHALL close the market gap while leaving uncovered raw grades open. Empty catalog spec fields SHALL NOT open a gap.
 
 #### Scenario: Fully covered slab is not sent to AI
 - **WHEN** appraisal of a certified coin already has a price-guide or `LOCAL_PRICE_REGISTRY` quote, filled specs, a certified grade, and narrative fields
@@ -241,6 +241,10 @@ The system SHALL call the multimodal AI provider only when a detail gap remains 
 #### Scenario: Bullion with a dealer quote and full specs skips AI
 - **WHEN** a cataloged round has fine weight, a dealer, `LOCAL_PRICE_REGISTRY`, or exchange benchmark, no empty enrichable spec, no raw-grade gap, and narrative fields
 - **THEN** the system records `SKIPPED_COVERED` and does not call the AI provider
+
+#### Scenario: Empty specs alone do not call AI
+- **WHEN** every market, grade and narrative need is covered and a catalog spec field is empty
+- **THEN** the system records `SKIPPED_COVERED` and makes no AI request
 
 #### Scenario: Skipped AI performs no provider call
 - **WHEN** the checklist is covered
