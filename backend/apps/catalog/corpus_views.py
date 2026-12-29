@@ -66,10 +66,35 @@ def _build_public_manifest() -> tuple[bytes, str, dict[str, Any]]:
     sqlite_sha = (
         hashlib.sha256(sqlite_path.read_bytes()).hexdigest() if sqlite_path else ""
     )
+    packs_out = [
+        {
+            "pack_id": "core",
+            "title": "Core Reference Bundle",
+            "category": "ALL",
+            "version": version,
+            "required": True,
+            "bytes": sqlite_path.stat().st_size if sqlite_path else 0,
+        },
+        *[
+            {
+                "pack_id": name,
+                "title": meta.get("title") or name.replace("_", " ").title(),
+                "category": "CARD" if "card" in name else ("PAPER" if "banknote" in name else "COIN"),
+                "version": version,
+                "required": False,
+                "bytes": int(meta.get("bytes") or 0),
+                "url": meta.get("url"),
+                "sha256": meta.get("sha256"),
+            }
+            for name, meta in sorted(chunks_out.items())
+            if name in {"world_ancient", "banknotes", "cards_ocr", "varieties_errors"}
+        ],
+    ]
     payload = {
         "version": version,
         "schema_version": str(raw.get("schema_version") or "2.0.0"),
         "chunks": chunks_out,
+        "packs": packs_out,
         "sqlite": {
             "version": version,
             "url": f"/api/corpus/sqlite/{version}.sqlite.gz",

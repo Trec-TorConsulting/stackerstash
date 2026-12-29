@@ -222,3 +222,7 @@ The native **iOS & Android** app (`mobile/`, React Native) is a full collection 
   - **Bullion Refiners & Physical Specs:** `491` LBMA/sovereign/vintage pour/alternative-metal bar rows and `32` physical verification profiles (acoustic ping targets cleared until measured profiles are published).
   - **World & Ancient Coinage:** `405` taxonomy rows across 60+ countries plus Greek, Roman Imperial, Byzantine, and Medieval coinage.
   - **TCG & Sports Card Packs:** `8` opt-in facts-only packs totaling **`2,856` cards** (`pokemon`, `mtg`, `yugioh`, `sports_nfl`, `sports_mlb`, `sports_nba`, `sports_nhl`, `sports_soccer`), `163` OCR set rules, and `PSA`/`BGS`/`SGC`/`CGC`/`TAG` slab rules.
+
+## Offline Reference Corpus & Optional Packs
+
+Settings on web and mobile display the installed offline corpus version, last successful sync date, any sync error with a **Sync now** retry button, and optional packs (such as world coins, banknotes, cards, and varieties) that can be installed or removed without affecting your vault items.

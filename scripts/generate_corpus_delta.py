@@ -1,63 +1,82 @@
 #!/usr/bin/env python3
-"""Generate incremental SHA-256-verified delta patches between two compiled corpus snapshots."""
+"""Generate and verify incremental corpus delta patches between two chunk sets."""
 
 from __future__ import annotations
 
 import hashlib
 import json
-import sys
 from pathlib import Path
+from typing import Any
 
 
-def compute_delta(
-    old_chunks: dict[str, list[dict]],
-    new_chunks: dict[str, list[dict]],
-    *,
+def _row_key(row: dict[str, Any]) -> str:
+    for field in ("issue_id", "type_id", "spec_id", "ref_key", "id", "record_id", "service_code", "variety_id"):
+        val = row.get(field)
+        if val not in (None, ""):
+            return str(val)
+    return hashlib.sha256(json.dumps(row, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()[:16]
+
+
+def compute_corpus_delta(
     from_version: str,
     to_version: str,
-    key_field: str = "id",
-) -> dict:
-    upserts: dict[str, list[dict]] = {}
+    old_chunks: dict[str, list[dict[str, Any]]],
+    new_chunks: dict[str, list[dict[str, Any]]],
+) -> dict[str, Any]:
+    upserts: dict[str, list[dict[str, Any]]] = {}
     deletes: dict[str, list[str]] = {}
-
-    for table in sorted(set(old_chunks.keys()) | set(new_chunks.keys())):
-        old_rows = {str(r.get(key_field) or r.get("ref_key") or i): r for i, r in enumerate(old_chunks.get(table, []))}
-        new_rows = {str(r.get(key_field) or r.get("ref_key") or i): r for i, r in enumerate(new_chunks.get(table, []))}
-
-        changed = [row for k, row in new_rows.items() if old_rows.get(k) != row]
-        removed = [k for k in old_rows if k not in new_rows]
-        if changed:
-            upserts[table] = changed
-        if removed:
-            deletes[table] = sorted(removed)
-
+    for name in sorted(set(old_chunks) | set(new_chunks)):
+        old_map = {_row_key(r): r for r in old_chunks.get(name, []) if isinstance(r, dict)}
+        new_map = {_row_key(r): r for r in new_chunks.get(name, []) if isinstance(r, dict)}
+        chunk_upserts = [r for k, r in sorted(new_map.items()) if old_map.get(k) != r]
+        chunk_deletes = sorted(k for k in old_map if k not in new_map)
+        if chunk_upserts:
+            upserts[name] = chunk_upserts
+        if chunk_deletes:
+            deletes[name] = chunk_deletes
     body = {
         "from_version": from_version,
         "to_version": to_version,
         "upserts": upserts,
         "deletes": deletes,
     }
-    encoded = json.dumps(body, sort_keys=True, separators=(",", ":")).encode("utf-8")
-    body["sha256"] = hashlib.sha256(encoded).hexdigest()
+    digest = hashlib.sha256(json.dumps(body, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+    body["sha256"] = digest
     return body
 
 
-def main() -> int:
-    if len(sys.argv) != 5:
-        print("Usage: generate_corpus_delta.py <old_dir> <new_dir> <from_version> <to_version>")
-        return 1
-    old_dir, new_dir = Path(sys.argv[1]), Path(sys.argv[2])
-    from_v, to_v = sys.argv[3], sys.argv[4]
-    old_chunks = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in old_dir.glob("*.json")}
-    new_chunks = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in new_dir.glob("*.json")}
-    patch = compute_delta(old_chunks, new_chunks, from_version=from_v, to_version=to_v)
-    out_dir = Path(__file__).resolve().parents[1] / "build" / "corpus" / "deltas"
-    out_dir.mkdir(parents=True, exist_ok=True)
-    out_path = out_dir / f"{from_v}..{to_v}.json"
-    out_path.write_text(json.dumps(patch, separators=(",", ":")), encoding="utf-8")
-    print(f"Wrote delta patch -> {out_path} (sha256={patch['sha256'][:16]}...)")
-    return 0
+def verify_delta_sha256(patch: dict[str, Any]) -> bool:
+    expected = str(patch.get("sha256") or "")
+    if not expected:
+        return False
+    body = {k: v for k, v in patch.items() if k != "sha256"}
+    actual = hashlib.sha256(json.dumps(body, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+    return actual == expected
 
 
-if __name__ == "__main__":
-    raise SystemExit(main())
+def apply_corpus_delta(
+    old_chunks: dict[str, list[dict[str, Any]]],
+    patch: dict[str, Any],
+) -> dict[str, list[dict[str, Any]]]:
+    if not verify_delta_sha256(patch):
+        raise ValueError("Delta patch SHA-256 verification failed.")
+    result: dict[str, list[dict[str, Any]]] = {}
+    names = sorted(set(old_chunks) | set((patch.get("upserts") or {}).keys()) | set((patch.get("deletes") or {}).keys()))
+    for name in names:
+        cur = {_row_key(r): r for r in old_chunks.get(name, []) if isinstance(r, dict)}
+        for dk in (patch.get("deletes") or {}).get(name, []):
+            cur.pop(str(dk), None)
+        for row in (patch.get("upserts") or {}).get(name, []):
+            if isinstance(row, dict):
+                cur[_row_key(row)] = row
+        result[name] = [cur[k] for k in sorted(cur)]
+    return result
+
+
+def load_chunks_dir(chunks_dir: Path) -> dict[str, list[dict[str, Any]]]:
+    out: dict[str, list[dict[str, Any]]] = {}
+    for path in sorted(chunks_dir.glob("*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if isinstance(data, list):
+            out[path.stem] = data
+    return out

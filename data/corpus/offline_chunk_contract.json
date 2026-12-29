@@ -1,0 +1,20 @@
+{
+  "core_gzip_budget_bytes": 2097152,
+  "required_chunks": {
+    "web": [
+      "slab_and_barcode_rules",
+      "pmd_rules",
+      "banknotes",
+      "fractional_cards",
+      "varieties_errors",
+      "counterfeit_diagnostics",
+      "collector_sets"
+    ],
+    "mobile": [
+      "slab_and_barcode_rules",
+      "pmd_rules",
+      "banknotes",
+      "varieties_errors"
+    ]
+  }
+}
