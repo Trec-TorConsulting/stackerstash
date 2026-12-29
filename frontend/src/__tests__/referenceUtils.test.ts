@@ -116,6 +116,22 @@ describe("certPatterns", () => {
     expect(parseSlabBarcode("https://www.pcgs.com/cert/87654321")?.grading_service).toBe("PCGS");
     expect(parseSlabBarcode("https://www.psacard.com/cert/11223344")?.grading_service).toBe("PSA");
     expect(parseSlabBarcode("https://www.ngccoin.com/certlookup/1234567-001/")?.grading_service).toBe("NGC");
+    expect(parseSlabBarcode("https://www.ngccoin.com/certlookup/317860-048/")?.cert_number).toBe("317860-048");
+    expect(parseSlabBarcode("https://www.ngccoin.com/certlookup/G47234NRJ8DCMRXD")).toEqual({
+      grading_service: "NGC",
+      cert_number: "",
+      barcode_format: "URL_OPAQUE",
+      candidate_services: ["NGC"],
+      verification_url: "https://www.ngccoin.com/certlookup/G47234NRJ8DCMRXD",
+    });
+    expect(parseSlabBarcode("83478470008166626027")).toBeNull();
+    expect(parseSlabBarcode("83478470008166626027", "NGC coin")).toEqual({
+      grading_service: "NGC",
+      cert_number: "8166626-027",
+      barcode_format: "NGC_CODE128",
+      candidate_services: ["NGC"],
+      verification_url: "https://www.ngccoin.com/certlookup/8166626-027/",
+    });
     expect(parseSlabBarcode("https://www.icgcoin.com/verify-coin/?cert=1234567")?.grading_service).toBe("ICG");
 
     // Invalid / empty

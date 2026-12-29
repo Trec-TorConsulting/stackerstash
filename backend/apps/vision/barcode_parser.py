@@ -37,8 +37,8 @@ NUMERIC_AMBIGUOUS_CANDIDATES = (
 URL_RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("PCGS_BANKNOTE", re.compile(r"pcgs\.com/banknote/cert/([A-Za-z0-9-]+)", re.I)),
     ("PCGS", re.compile(r"pcgs\.com/cert/(\d{7,9})", re.I)),
-    ("NGC", re.compile(r"ngccoin\.com/certlookup/(\d{7,8}(?:-\d{3})?)", re.I)),
-    ("PMG", re.compile(r"pmgnotes\.com/certlookup/(\d{7,8}(?:-\d{3})?)", re.I)),
+    ("NGC", re.compile(r"ngccoin\.com/certlookup/(\d{6,8}(?:-\d{3})?)", re.I)),
+    ("PMG", re.compile(r"pmgnotes\.com/certlookup/(\d{6,8}(?:-\d{3})?)", re.I)),
     ("CACG", re.compile(r"cacgrading\.com/cert/(\d{7,10})", re.I)),
     ("CAC", re.compile(r"caccoin\.com/verify-cert/\?cert=(\d{7,10})", re.I)),
     ("ANACS", re.compile(r"anacs\.com/Verify/CertVerification\.aspx\?cert=(\d{6,8})", re.I)),
@@ -51,10 +51,39 @@ URL_RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
 )
 
 _PCGS_COMPOSITE_RE = re.compile(r"^(\d{3,8})\.(\d{1,2})/(\d{7,9})$")
-_HYPHEN_RE = re.compile(r"\b(\d{7,8}-\d{3})\b")
+_NGC_OPAQUE_URL_RE = re.compile(
+    r"^https?://(?:www\.)?ngccoin\.com/certlookup/(?=[A-Za-z0-9]*[A-Za-z])[A-Za-z0-9]{10,24}/?(?:[?#].*)?$",
+    re.I,
+)
+_NGC_CODE128_20_RE = re.compile(r"^\d{20}$")
+_NGC_CONTEXT_RE = re.compile(r"(?:\b[CL]?NGC\b|NGCCOIN|NUMISMATIC\s+GUARANTY)", re.I)
+_HYPHEN_RE = re.compile(r"\b(\d{6,8}-\d{3})\b")
+_NGC_PMG_CERT_RE = re.compile(r"^(?:\d{6,8}-\d{3}|\d{9,10})$")
 _TAG_ALNUM_RE = re.compile(r"^(?=[A-Za-z0-9]*[A-Za-z])[A-Za-z0-9]{7,10}$")
 _NUMERIC_6_RE = re.compile(r"^\d{6}$")
 _NUMERIC_AMBIG_RE = re.compile(r"\b(\d{7,10})\b")
+
+
+def is_valid_cert_number_for_service(grading_service: str, cert_number: str) -> bool:
+    """Validate cert number format for a specific grading service.
+
+    NGC/PMG certs are either hyphenated ``6-8 digits + - + 3 digits`` or
+    9-10 digit unhyphenated registry numbers. This rejects 8-digit NGC Gen 6+
+    reverse hologram serials (e.g. ``35665973``) and alphanumeric OCR noise.
+    """
+    svc = (grading_service or "").strip().upper()
+    cert = (cert_number or "").strip()
+    if not cert:
+        return False
+    if svc in {"NGC", "PMG"}:
+        return bool(_NGC_PMG_CERT_RE.fullmatch(cert))
+    from config.safe_http import validate_cert_number
+
+    try:
+        validate_cert_number(cert)
+    except ValueError:
+        return False
+    return True
 
 
 def build_cert_verification_url(service: str, cert_number: str) -> str:
@@ -100,6 +129,28 @@ def parse_slab_barcode(raw_code: str, context_hint: str = "") -> dict[str, Any] 
                 "barcode_format": "URL",
                 "candidate_services": [service],
                 "verification_url": build_cert_verification_url(service, cert),
+            }
+
+    if _NGC_OPAQUE_URL_RE.fullmatch(clean):
+        return {
+            "grading_service": "NGC",
+            "cert_number": "",
+            "barcode_format": "URL_OPAQUE",
+            "candidate_services": ["NGC"],
+            "verification_url": clean,
+        }
+
+    if _NGC_CODE128_20_RE.fullmatch(clean) and _NGC_CONTEXT_RE.search(context_hint or ""):
+        invoice = clean[10:17].lstrip("0")
+        line = clean[17:20]
+        if len(invoice) >= 6 and int(line) > 0:
+            cert = f"{invoice}-{line}"
+            return {
+                "grading_service": "NGC",
+                "cert_number": cert,
+                "barcode_format": "NGC_CODE128",
+                "candidate_services": ["NGC"],
+                "verification_url": build_cert_verification_url("NGC", cert),
             }
 
     pcgs_match = _PCGS_COMPOSITE_RE.match(clean)

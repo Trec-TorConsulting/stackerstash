@@ -130,7 +130,7 @@ Strict rules:
 - For tokens and exonumia (arcade, amusement, laundromat, car wash, transit, or merchant tokens—especially items bearing "NO CASH VALUE", "GOOD FOR...", business names, street addresses, or city/state names): set "category" to "OTHER", "denomination" to "", "metal_type" to "NONE" (unless precious metal fineness is explicitly stamped), and "weight_value" to 0. Do NOT force-fit merchant/arcade tokens into US Mint coins or political medals.
 - NEVER invent or guess a cert_number or serial_number. Only populate them if clearly legible in the image or barcode hint.
 - Check carefully whether the image shows a real physical item vs. a photo of a screen/monitor, a printed photo, a screenshot, or a synthetic/edited image. Set authenticity flags and add concise warnings if suspicious.
-- If the item is encapsulated in a third-party grading slab (PCGS, NGC, PMG, PCGS Banknote, CACG, ANACS, ICG, SEGS, PSA, BGS, CGC, SGC, TAG, etc.), set "category" to "SLAB", populate "grading_service", "grade", "cert_number" (the slab certification/registry number), and "slab_designation" (e.g., First Strike, Early Releases, DCAM, UCAM, PL, DMPL, EPQ, PPQ, Star, CAC, Pedigree, Gem Mint, Pristine). PCGS labels print the coin spec and the certification number as spec/cert (for example 5875.64/53646429). Put only the digits after the slash in "cert_number".
+- If the item is encapsulated in a third-party grading slab (PCGS, NGC, PMG, PCGS Banknote, CACG, ANACS, ICG, SEGS, PSA, BGS, CGC, SGC, TAG, etc.), set "category" to "SLAB", populate "grading_service", "grade", "cert_number" (the slab certification/registry number), and "slab_designation" (e.g., First Strike, Early Releases, DCAM, UCAM, PL, DMPL, EPQ, PPQ, Star, CAC, Pedigree, Gem Mint, Pristine). PCGS labels print the coin spec and the certification number as spec/cert (for example 5875.64/53646429). Put only the digits after the slash in "cert_number". For NGC and PMG slabs, "cert_number" is ALWAYS the hyphenated number printed on the FRONT label above the barcode (6-8 digits, hyphen, 3 digits, e.g., 8166626-027); NEVER use the 8-digit security/hologram serial printed under the QR code on the BACK of an NGC slab (e.g., 35665973).
 - STRICT ANTI-HALLUCINATION SLAB RULE: ONLY set "grading_service" to "PCGS", "NGC", "CACG", "ANACS", "ICG", "SEGS", "PMG", "PSA", "BGS", "CGC", "SGC", or "TAG" if that EXACT company name or logo is visibly legible on the slab label! Third-tier or unbranded holders (such as SGS / Star Grading Service with eagle/flag labels and 15-20 digit barcodes, NNC, INB, PCI) MUST use "grading_service": "OTHER". NEVER insert hyphens into barcodes that do not visibly have hyphens.
 - CANONICAL SOVEREIGN BULLION RULE: For 1 oz sovereign bullion coins (American Silver Eagle, American Gold Eagle, American Gold Buffalo, Canadian Maple Leaf, British Britannia, Austrian Philharmonic, South African Krugerrand), ALWAYS set weight_value=1.0 and weight_unit="OZ_T" (NEVER "31.1 G"), use the official year printed on the coin/holder, and use canonical series/titles like "2026 American Silver Eagle" (without trailing "$1" or "1 oz").
 - PRIVY MARKS, MINT ERRORS & DIE VARIETIES (HIGH-VALUE FACTORS): Carefully inspect obverse and reverse fields for privy marks (2026 250th Anniversary Liberty Bell privy, 9/11 privy, 2020 V75 WWII privy, 2021 O/CC privies, 2024 Star privy, 2025 Eagle/Army/Navy/Marine Corps privies) and mint errors/varieties (Missing Edge Lettering, Wounded Eagle, Cheerios Dollar, DDO/DDR Doubled Die, RPM/OMM, Off-Center, Broadstrike, Wrong Planchet, Cud, Clipped Planchet). Record any detected privy/variety in "variety" (and include it in "title"), and any mint error in "error_type".
@@ -159,7 +159,7 @@ Return ONLY a compact JSON object (omit empty/zero fields) with applicable keys:
 {"category":"COIN|PAPER|BAR|ROUND|CARD|SLAB|OTHER","title":"","country":"","year":"","mint_or_refiner":"","denomination":"","series":"","metal_type":"NONE|GOLD|SILVER|PLATINUM|PALLADIUM|COPPER","weight_value":0,"weight_unit":"OZ_T|G|KG|OZ_AVDP","purity":0.999,"grading_service":"NONE|PCGS|NGC|PMG|PCGS_BANKNOTE|CACG|ANACS|ICG|SEGS|PSA|BGS|CGC|SGC|TAG|OTHER","cert_number":"","grade":"","slab_designation":"","variety":"","error_type":"","estimated_grade":"","serial_number":"","card_game":"","set_name":"","set_code":"","card_number":"","rarity":"","card_finish":"","card_edition":"","language":"","raw_condition":"","estimated_value_usd":0,"ai_confidence":0.0,"notes":"","authenticity":{"is_physical_item":true,"is_pic_of_pic":false,"is_synthetic_or_edited":false,"front_back_consistent":true,"warnings":[]}}
 Rules:
 - Read visible inscriptions carefully; never invent years, mints, cert_numbers, or serial_numbers.
-- Only set grading_service to a major grader if that name/logo is visibly legible; for PCGS spec/cert labels put only digits after the slash in cert_number; preserve Details/Genuine grades.
+- Only set grading_service to a major grader if that name/logo is visibly legible; for PCGS spec/cert labels put only digits after the slash in cert_number; for NGC/PMG slabs use ONLY the hyphenated front-label cert (e.g. 8166626-027), never the 8-digit back-hologram number under the QR code; preserve Details/Genuine grades.
 - Transcribe visible serial numbers (banknotes, Geiger/bullion bars, COAs, numbered cards) into serial_number.
 - Keep stamped fractional/metric/AVDP weights accurate (e.g. 1/1000 ozt=0.001 OZ_T, 1 KG=1.0 KG, 1 AVDP OZ copper=1.0 OZ_AVDP); Goldbacks are PAPER GOLD 0.9999 OZ_T at denomination/1000.
 - Circulating coins in 2x2 flips keep category=COIN (not bullion). Paper trading cards keep metal_type=NONE.
@@ -192,24 +192,39 @@ def _extract_json_block(text: str) -> dict[str, Any]:
 _PCGS_SPEC_CERT_RE = re.compile(r"\d{3,7}\.\d{1,2}/(\d{7,10})")
 
 
-def _coerce_cert_number(raw_cert: str) -> str:
-    """Keep a cert that passes validation.
+_NGC_DOT_CERT_RE = re.compile(r"^(\d{6,8})\.(\d{3})$")
+
+
+def _coerce_cert_number(raw_cert: str, grading_service: str = "") -> str:
+    """Keep a cert that passes validation (including service-specific format rules).
 
     PCGS labels print the coin spec and the cert together (5875.64/53646429).
     The slash fails cert validation, so the cert digits after the slash are kept.
+    For NGC/PMG, Unicode dashes and dot-for-hyphen OCR errors are normalized to
+    ``-`` and non-conforming numbers (such as 8-digit reverse hologram serials
+    like ``35665973``) are rejected.
     """
-    text = (raw_cert or "").strip()
+    text = re.sub(r"[–—]", "-", (raw_cert or "").strip())
     if not text:
         return ""
     from config.safe_http import validate_cert_number
 
+    from .barcode_parser import is_valid_cert_number_for_service
+
+    svc = (grading_service or "").strip().upper()
     candidates: list[str] = []
     slash = _PCGS_SPEC_CERT_RE.search(text)
     if slash:
         candidates.append(slash.group(1))
+    if svc in {"NGC", "PMG"}:
+        dot_m = _NGC_DOT_CERT_RE.fullmatch(text)
+        if dot_m:
+            candidates.append(f"{dot_m.group(1)}-{dot_m.group(2)}")
     if text not in candidates:
         candidates.append(text)
     for candidate in candidates:
+        if svc in {"NGC", "PMG"} and not is_valid_cert_number_for_service(svc, candidate):
+            continue
         try:
             return validate_cert_number(candidate)
         except ValueError:
@@ -431,7 +446,9 @@ def _normalize_candidate(
     )
 
     raw_cert = str(raw.get("cert_number") or (barcode_hint or "")).strip()
-    safe_cert = _coerce_cert_number(raw_cert)
+    safe_cert = _coerce_cert_number(raw_cert, grading_service=grading_service)
+    if not safe_cert and barcode_hint:
+        safe_cert = _coerce_cert_number(str(barcode_hint), grading_service=grading_service)
     year_norm, notes_norm = _normalize_year_value(str(raw.get("year") or ""), str(raw.get("notes") or ""))
 
     raw_category = str(raw.get("category") or "").upper()
@@ -1220,6 +1237,52 @@ _GENERIC_PLACEHOLDER_TITLE_RE = re.compile(
 )
 
 
+_VALID_SLAB_GRADE_RE = re.compile(
+    r"^(?:"
+    r"(?:CAC\s+)?(?:MS|PR|PF|SP|AU|XF|EF|VF|VG|F|G|AG|FR|PO)\s*-?\s*(?:[1-9]|[1-6]\d|70)(?:\s*(?:ULTRA\s*CAMEO|DEEP\s*CAMEO|CAMEO|UCAM|DCAM|CAM|UC|DMPL|PL|FB|FH|FSB|FT|FS|FBL|RD|RB|BN|RDV|DETAILS|EPQ|PPQ|\+|★))*"
+    r"|(?:UNC|AU|XF|EF|VF|VG|F|G|AG|FR|PO)\s+DETAILS\b.*"
+    r"|(?:[1-6]\d|70)\s*(?:EPQ|PPQ)\b.*"
+    r"|(?:GEM\s*MT|GEM\s*MINT|PRISTINE|MINT|NM-MT|NM|EX-MT|EX|VG-EX|VG|GOOD|PR)\s*(?:10|9\.5|9|8\.5|8|7\.5|7|6\.5|6|5|4|3|2|1)(?:\.\d)?"
+    r"|(?:10|9\.5|9|8\.5|8|7\.5|7|6\.5|6|5|4|3|2|1)"
+    r"|GENUINE\b.*|DETAILS\b.*|BU|BRILLIANT\s+UNCIRCULATED|GEM\s+UNCIRCULATED|GEM\s+PROOF|UNC|PROOF"
+    r")$",
+    re.I,
+)
+_SLAB_GRADE_IN_OCR_RE = re.compile(
+    r"\b(?:MS|PR|PF|SP|AU|XF|EF|VF|VG|F|G|AG|FR|PO)\s*-?\s*(?:[1-9]|[1-6]\d|70)\b|\b(?:GEM\s*MT|GENUINE|BRILLIANT\s+UNCIRCULATED|GEM\s+UNCIRCULATED|GEM\s+PROOF)\b",
+    re.I,
+)
+_SLAB_YEAR_RE = re.compile(r"\b(?:1[5-9]\d{2}|20[0-3]\d)\b")
+_DATELESS_SLAB_RE = re.compile(
+    r"\b(?:TOKEN|MEDAL|PRIVATE\s+ISSUE|UNDATED|ANCIENT|CARD)\b",
+    re.I,
+)
+
+
+def _is_valid_slab_grade(grade: str) -> bool:
+    """Return True when ``grade`` matches a known coin, paper, or card slab grade."""
+    g = re.sub(r"\s+", " ", (grade or "").strip())
+    if not g:
+        return False
+    return bool(_VALID_SLAB_GRADE_RE.fullmatch(g))
+
+
+def _slab_needs_year(candidate: dict[str, Any]) -> bool:
+    """Return True when a slab candidate is missing a year and does not look dateless."""
+    if str(candidate.get("year") or "").strip():
+        return False
+    cat = str(candidate.get("category") or "").strip().upper()
+    if cat == "CARD":
+        return False
+    title = str(candidate.get("title") or "")
+    if _SLAB_YEAR_RE.search(title):
+        return False
+    blob = f"{title} {candidate.get('notes') or ''}"
+    if _DATELESS_SLAB_RE.search(blob):
+        return False
+    return True
+
+
 def _ocr_text_candidate_is_grounded(
     ocr_text: str,
     hints: dict[str, Any] | None,
@@ -1227,8 +1290,11 @@ def _ocr_text_candidate_is_grounded(
 ) -> bool:
     """
     Return True when an OCR_TEXT candidate's critical claims are supported by OCR/hints.
-    Blocks motto-only hallucinations (e.g. Lincoln cent → American Liberty silver medal).
+    Blocks motto-only hallucinations (e.g. Lincoln cent → American Liberty silver medal)
+    and incomplete/invalid-cert slabs (e.g. NGC Gen 6+ reverse hologram serials).
     """
+    from .barcode_parser import is_valid_cert_number_for_service
+
     hints = hints or {}
     cand = candidate or {}
     text = (ocr_text or "").upper()
@@ -1247,11 +1313,22 @@ def _ocr_text_candidate_is_grounded(
     if 0.0 < conf < 0.75:
         return False
 
-    if hints.get("looks_like_slab"):
-        svc = str(cand.get("grading_service") or "NONE").upper()
+    svc = str(cand.get("grading_service") or hints.get("grading_service") or "NONE").strip().upper()
+    cert = str(cand.get("cert_number") or "").strip()
+    grade = str(cand.get("grade") or "").strip()
+
+    if cert and svc not in ("", "NONE") and not is_valid_cert_number_for_service(svc, cert):
+        return False
+
+    if hints.get("looks_like_slab") or category == "SLAB":
         if not svc or svc == "NONE":
             return False
-        if not str(cand.get("grade") or "").strip() and not str(cand.get("cert_number") or "").strip():
+        if not cert or not is_valid_cert_number_for_service(svc, cert):
+            return False
+        if not grade or not _is_valid_slab_grade(grade):
+            if hints.get("looks_like_slab") or not _SLAB_GRADE_IN_OCR_RE.search(text):
+                return False
+        if _slab_needs_year(cand):
             return False
 
     from apps.catalog.reference_catalog import _candidate_contradicts_ocr
@@ -1365,6 +1442,19 @@ def _cached_ocr_text_hit_is_safe(provider_used: str | None, candidate: dict[str,
         conf = 0.0
     if 0.0 < conf < 0.70:
         return False
+    svc = str(cand.get("grading_service") or "NONE").strip().upper()
+    cat_u = str(cand.get("category") or "").strip().upper()
+    if cat_u == "SLAB" or svc not in ("", "NONE"):
+        from .barcode_parser import is_valid_cert_number_for_service
+
+        cert = str(cand.get("cert_number") or "").strip()
+        grade = str(cand.get("grade") or "").strip()
+        if not cert or not is_valid_cert_number_for_service(svc, cert):
+            return False
+        if not grade or not _is_valid_slab_grade(grade):
+            return False
+        if _slab_needs_year(cand):
+            return False
     metal = str(cand.get("metal_type") or "NONE").upper()
     denom = str(cand.get("denomination") or "").upper().strip()
     if denom not in _EMPTY_DENOM:
@@ -2415,9 +2505,9 @@ def identify_images(
     hints: dict[str, Any] = {}
     try:
         try:
-            ocr_text = extract_text_from_images(vision_images, deadline=deadline)
+            ocr_text = extract_text_from_images(images, deadline=deadline)
         except TypeError:
-            ocr_text = extract_text_from_images(vision_images)
+            ocr_text = extract_text_from_images(images)
         if ocr_text.strip() or barcode_hint:
             hints = parse_ocr_numismatic_hints(ocr_text, barcode_hint=barcode_hint)
     except Exception as exc:
@@ -2459,8 +2549,11 @@ def identify_images(
             hints = {}
 
     if barcode_meta:
-        if barcode_meta.get("cert_number") and not hints.get("cert_number"):
-            hints["cert_number"] = str(barcode_meta["cert_number"])
+        if barcode_meta.get("cert_number"):
+            # Decoded barcode cert is checksummed and overrides any OCR regex guess.
+            bc_cert = str(barcode_meta["cert_number"])
+            hints["cert_number"] = bc_cert
+            barcode_hint = bc_cert
             hints["has_usable_hints"] = True
         bc_svc = str(barcode_meta.get("grading_service") or "").strip().upper()
         if bc_svc and hints.get("grading_service") in (None, "", "NONE"):
@@ -2474,7 +2567,9 @@ def identify_images(
                     hints["category"] = "SLAB"
         if barcode_meta.get("grade") and not hints.get("grade"):
             hints["grade"] = str(barcode_meta["grade"])
-        if barcode_meta.get("verification_url") and not hints.get("verification_url"):
+        if barcode_meta.get("verification_url") and (
+            not hints.get("verification_url") or barcode_meta.get("cert_number")
+        ):
             hints["verification_url"] = str(barcode_meta["verification_url"])
         if barcode_meta.get("serial_number") and not hints.get("serial_number"):
             hints["serial_number"] = str(barcode_meta["serial_number"])

@@ -230,3 +230,134 @@ def test_identify_images_rejects_poisoned_ocr_text_cache(user_a, monkeypatch):
     assert called["vision"] >= 1
     assert result["provider_used"] == "GEMINI"
     assert "Medal" not in (result["candidate"].get("title") or "")
+
+
+def test_grounding_and_cache_reject_incomplete_or_invalid_cert_ngc_slabs():
+    poisoned_hologram = {
+        "title": "US Mint Set Ultra Cameo",
+        "category": "SLAB",
+        "grading_service": "NGC",
+        "cert_number": "35665973",
+        "grade": "",
+        "year": "",
+        "ai_confidence": 0.85,
+    }
+    assert (
+        services._ocr_text_candidate_is_grounded(
+            "US MintSet NGC 35665973",
+            {"grading_service": "NGC", "cert_number": "35665973", "looks_like_slab": True},
+            poisoned_hologram,
+        )
+        is False
+    )
+    assert services._cached_ocr_text_hit_is_safe("OCR_TEXT", poisoned_hologram) is False
+
+    poisoned_p70 = {
+        "title": "2024 US Mint 50c Clad Proof Set (First Day of Issue)",
+        "category": "SLAB",
+        "grading_service": "NGC",
+        "cert_number": "EA4S9958",
+        "grade": "P70",
+        "year": "2024",
+        "ai_confidence": 0.85,
+    }
+    assert (
+        services._ocr_text_candidate_is_grounded(
+            "NGC 2024 50c EA4S9958 P70",
+            {"grading_service": "NGC", "looks_like_slab": True},
+            poisoned_p70,
+        )
+        is False
+    )
+    assert services._cached_ocr_text_hit_is_safe("OCR_TEXT", poisoned_p70) is False
+
+    valid_ngc = {
+        "title": "2024-S Clad 50C Kennedy Half Dollar",
+        "category": "SLAB",
+        "grading_service": "NGC",
+        "cert_number": "8166626-027",
+        "grade": "PF 70 ULTRA CAMEO",
+        "year": "2024",
+        "denomination": "50 Cents",
+        "ai_confidence": 0.9,
+    }
+    assert (
+        services._ocr_text_candidate_is_grounded(
+            "2024SClad50C PF7OULTRACAMEO 8166626-027 NGC",
+            {"grading_service": "NGC", "cert_number": "8166626-027", "looks_like_slab": True},
+            valid_ngc,
+        )
+        is True
+    )
+    assert services._cached_ocr_text_hit_is_safe("OCR_TEXT", valid_ngc) is True
+
+
+def test_coerce_cert_number_normalizes_and_rejects_ngc_hologram_serial():
+    assert services._coerce_cert_number("35665973", grading_service="NGC") == ""
+    assert services._coerce_cert_number("EA4S9958", grading_service="NGC") == ""
+    assert services._coerce_cert_number("8166626–027", grading_service="NGC") == "8166626-027"
+    assert services._coerce_cert_number("9019655.186", grading_service="NGC") == "9019655-186"
+    assert services._coerce_cert_number("5875.64/53646429", grading_service="PCGS") == "53646429"
+    assert services._coerce_cert_number("12345678", grading_service="PCGS") == "12345678"
+
+    norm = services._normalize_candidate(
+        {
+            "category": "SLAB",
+            "title": "2024-S Clad 50C",
+            "grading_service": "NGC",
+            "cert_number": "35665973",
+            "grade": "PF 70 ULTRA CAMEO",
+            "year": "2024",
+        },
+        barcode_hint="8166626-027",
+    )
+    assert norm["cert_number"] == "8166626-027"
+
+
+def test_slab_grade_and_year_helpers_cover_all_branches():
+    assert services._is_valid_slab_grade("") is False
+    assert services._is_valid_slab_grade("PF 70 ULTRA CAMEO") is True
+
+    assert services._slab_needs_year({"category": "CARD", "title": "Charizard"}) is False
+    assert services._slab_needs_year({"category": "SLAB", "title": "1921 Morgan Dollar"}) is False
+    assert services._slab_needs_year({"category": "SLAB", "title": "Private Issue Token"}) is False
+    assert services._slab_needs_year({"category": "SLAB", "title": "Kennedy Half Dollar"}) is True
+
+    # Missing grade & missing year on SLAB grounding + cache safety
+    no_grade_slab = {
+        "title": "2024-S Kennedy Half Dollar",
+        "category": "SLAB",
+        "grading_service": "NGC",
+        "cert_number": "8166626-027",
+        "grade": "",
+        "year": "2024",
+        "ai_confidence": 0.9,
+    }
+    assert (
+        services._ocr_text_candidate_is_grounded(
+            "2024SClad50C 8166626-027 NGC",
+            {"grading_service": "NGC", "cert_number": "8166626-027", "looks_like_slab": True},
+            no_grade_slab,
+        )
+        is False
+    )
+    assert services._cached_ocr_text_hit_is_safe("OCR_TEXT", no_grade_slab) is False
+
+    no_year_slab = {
+        "title": "Kennedy Half Dollar",
+        "category": "SLAB",
+        "grading_service": "NGC",
+        "cert_number": "8166626-027",
+        "grade": "PF70 ULTRA CAMEO",
+        "year": "",
+        "ai_confidence": 0.9,
+    }
+    assert (
+        services._ocr_text_candidate_is_grounded(
+            "PF70 8166626-027 NGC",
+            {"grading_service": "NGC", "cert_number": "8166626-027", "looks_like_slab": True},
+            no_year_slab,
+        )
+        is False
+    )
+    assert services._cached_ocr_text_hit_is_safe("OCR_TEXT", no_year_slab) is False
