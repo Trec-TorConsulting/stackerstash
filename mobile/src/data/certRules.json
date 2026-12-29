@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "rules": [
+    {
+      "service_code": "PCGS",
+      "asset_class": "COIN",
+      "cert_regex": "^\\d{7,9}$|^\\d{3,7}\\.\\d{1,2}/\\d{7,9}$",
+      "url_regex": "pcgs\\.com/cert/(\\d{7,9})",
+      "verify_url_template": "https://www.pcgs.com/cert/{cert}",
+      "disambiguation_priority": 10
+    },
+    {
+      "service_code": "NGC",
+      "asset_class": "COIN",
+      "cert_regex": "^\\d{7,8}-\\d{3}$|^\\d{10}$",
+      "url_regex": "ngccoin\\.com/certlookup/(\\d{7,8}(?:-\\d{3})?)",
+      "verify_url_template": "https://www.ngccoin.com/certlookup/{cert}/",
+      "disambiguation_priority": 20
+    },
+    {
+      "service_code": "PMG",
+      "asset_class": "PAPER",
+      "cert_regex": "^\\d{7,8}-\\d{3}$",
+      "url_regex": "pmgnotes\\.com/certlookup/(\\d{7,8}(?:-\\d{3})?)",
+      "verify_url_template": "https://www.pmgnotes.com/certlookup/{cert}/",
+      "disambiguation_priority": 21
+    },
+    {
+      "service_code": "PCGS_BANKNOTE",
+      "asset_class": "PAPER",
+      "cert_regex": "^\\d{7,9}$|^[A-Za-z0-9-]{4,24}$",
+      "url_regex": "pcgs\\.com/banknote/cert/([A-Za-z0-9-]+)",
+      "verify_url_template": "https://www.pcgs.com/banknote/cert/{cert}",
+      "disambiguation_priority": 25
+    },
+    {
+      "service_code": "CACG",
+      "asset_class": "COIN",
+      "cert_regex": "^\\d{8,10}$",
+      "url_regex": "cacgrading\\.com/cert/(\\d{7,10})",
+      "verify_url_template": "https://www.cacgrading.com/cert/{cert}",
+      "disambiguation_priority": 30
+    },
+    {
+      "service_code": "CAC",
+      "asset_class": "COIN",
+      "cert_regex": "^\\d{7,10}$",
+      "url_regex": "caccoin\\.com/verify-cert/\\?cert=(\\d{7,10})",
+      "verify_url_template": "https://www.caccoin.com/verify-cert/?cert={cert}",
+      "disambiguation_priority": 31
+    },
+    {
+      "service_code": "ANACS",
+      "asset_class": "COIN",
+      "cert_regex": "^\\d{6,8}$",
+      "url_regex": "anacs\\.com/Verify/CertVerification\\.aspx\\?cert=(\\d{6,8})",
+      "verify_url_template": "https://www.anacs.com/Verify/CertVerification.aspx?cert={cert}",
+      "disambiguation_priority": 40
+    },
+    {
+      "service_code": "ICG",
+      "asset_class": "COIN",
+      "cert_regex": "^\\d{6,10}$",
+      "url_regex": "icgcoin\\.com/verify-coin/\\?cert=(\\d{6,10})",
+      "verify_url_template": "https://www.icgcoin.com/verify-coin/?cert={cert}",
+      "disambiguation_priority": 45
+    },
+    {
+      "service_code": "PSA",
+      "asset_class": "CARD",
+      "cert_regex": "^\\d{7,10}$",
+      "url_regex": "psacard\\.com/cert/(\\d{7,10})",
+      "verify_url_template": "https://www.psacard.com/cert/{cert}",
+      "disambiguation_priority": 50
+    },
+    {
+      "service_code": "BGS",
+      "asset_class": "CARD",
+      "cert_regex": "^\\d{7,10}$",
+      "url_regex": "beckett\\.com/grading/card-lookup\\?[^#]*item_id=(\\d{7,10})",
+      "verify_url_template": "https://www.beckett.com/grading/card-lookup?item_type=BGS&item_id={cert}",
+      "disambiguation_priority": 55
+    },
+    {
+      "service_code": "CGC",
+      "asset_class": "CARD",
+      "cert_regex": "^\\d{7,10}$",
+      "url_regex": "cgccards\\.com/certlookup/(\\d{7,10})",
+      "verify_url_template": "https://www.cgccards.com/certlookup/{cert}/",
+      "disambiguation_priority": 60
+    },
+    {
+      "service_code": "SGC",
+      "asset_class": "CARD",
+      "cert_regex": "^\\d{7,10}$",
+      "url_regex": "gosgc\\.com/cert-code-lookup\\?cert=(\\d{7,10})",
+      "verify_url_template": "https://www.gosgc.com/cert-code-lookup?cert={cert}",
+      "disambiguation_priority": 65
+    },
+    {
+      "service_code": "TAG",
+      "asset_class": "CARD",
+      "cert_regex": "^(?=[A-Za-z0-9]*[A-Za-z])[A-Za-z0-9]{7,10}$",
+      "url_regex": "taggrading\\.com/card/([A-Za-z0-9]{7,10})",
+      "verify_url_template": "https://my.taggrading.com/card/{cert}",
+      "disambiguation_priority": 70
+    }
+  ]
+}

@@ -253,3 +253,99 @@ def load_canonical_corpus_to_db(corpus_dir: Path | None = None) -> dict[str, int
             counts["field_sources"] = counts.get("field_sources", 0) + 1
 
     return counts
+
+
+def sync_canonical_corpus_lossless(corpus_dir: Path | None = None) -> dict[str, int]:
+    """Load canonical tables and project reviewed issues losslessly into Static*Spec tables.
+
+    Executes inside a single atomic transaction so any failure leaves the previously
+    served catalog intact. Maps SURVIVAL_MS65 (never SURVIVAL_MS) to survival_estimate_ms65.
+    """
+    from apps.catalog.reference_models import (
+        StaticBanknoteSpec,
+        StaticCardSpec,
+        StaticNumismaticSpec,
+    )
+
+    with transaction.atomic():
+        counts = load_canonical_corpus_to_db(corpus_dir)
+
+        estimates_by_issue: dict[str, dict[str, int]] = {}
+        for est in CorpusEstimate.objects.filter(review_status="REVIEWED"):
+            estimates_by_issue.setdefault(est.issue_id, {})[est.estimate_kind] = int(est.value)
+
+        aliases_by_canon: dict[str, str] = {}
+        for al in CorpusAlias.objects.order_by("alias_key"):
+            aliases_by_canon.setdefault(al.canonical_id, al.alias_key)
+
+        projected = {"static_numismatic": 0, "static_banknote": 0, "static_card": 0}
+        issues = CorpusIssue.objects.select_related("issuer", "spec", "source", "corpus_type").filter(
+            review_status="REVIEWED"
+        )
+        for isu in issues:
+            spec = isu.spec
+            ref_key = aliases_by_canon.get(isu.issue_id) or isu.issue_id
+            ests = estimates_by_issue.get(isu.issue_id, {})
+            if isu.asset_class in {"COIN", "BULLION"}:
+                StaticNumismaticSpec.objects.update_or_create(
+                    ref_key=ref_key,
+                    defaults={
+                        "item_kind": "BULLION" if isu.asset_class == "BULLION" else "COIN",
+                        "title": isu.title[:200],
+                        "country": (isu.issuer.name if isu.issuer else "")[:100],
+                        "series": (isu.corpus_type.name if isu.corpus_type else "")[:120],
+                        "denomination": isu.denomination[:64],
+                        "year_start": isu.year if isu.year is not None else isu.year_start,
+                        "year_end": isu.year if isu.year is not None else isu.year_end,
+                        "valid_mint_marks": [isu.mint_mark] if isu.mint_mark else [],
+                        "metal_type": (spec.metal_type if spec else "")[:16],
+                        "purity": spec.fineness if spec else None,
+                        "weight_value": spec.weight_g if (spec and spec.weight_g is not None) else None,
+                        "weight_unit": "G" if (spec and spec.weight_g is not None) else "OZ_T",
+                        "gross_weight_grams": spec.weight_g if spec else None,
+                        "diameter_mm": spec.diameter_mm if spec else None,
+                        "thickness_mm": spec.thickness_mm if spec else None,
+                        "edge_type": (spec.edge_type if spec else "")[:64],
+                        "composition": (spec.composition if spec else "")[:120],
+                        "mintage": isu.mintage,
+                        "survival_estimate_total": ests.get("SURVIVAL_TOTAL"),
+                        "survival_estimate_ms65": ests.get("SURVIVAL_MS65"),
+                        "catalog_numbers": isu.catalog_numbers or {},
+                        "source_name": isu.source_id[:64],
+                    },
+                )
+                projected["static_numismatic"] += 1
+            elif isu.asset_class == "BANKNOTE":
+                StaticBanknoteSpec.objects.update_or_create(
+                    ref_key=ref_key,
+                    defaults={
+                        "record_kind": "BANKNOTE",
+                        "country": (isu.issuer.name if isu.issuer else "")[:100],
+                        "title": isu.title[:200],
+                        "series": (isu.corpus_type.name if isu.corpus_type else "")[:64],
+                        "denomination": isu.denomination[:64],
+                        "size_class": (spec.size_class if spec else "")[:16],
+                        "width_mm": spec.width_mm if spec else None,
+                        "height_mm": spec.height_mm if spec else None,
+                        "source_name": isu.source_id[:64],
+                    },
+                )
+                projected["static_banknote"] += 1
+            elif isu.asset_class == "TRADING_CARD":
+                cn = isu.catalog_numbers or {}
+                StaticCardSpec.objects.update_or_create(
+                    ref_key=ref_key,
+                    defaults={
+                        "card_game": (isu.issuer.name.removeprefix("TCG:") if isu.issuer else "")[:64],
+                        "set_name": (isu.corpus_type.name if isu.corpus_type else "")[:160],
+                        "set_code": str(cn.get("set_code") or "")[:32],
+                        "card_number": str(cn.get("card_number") or "")[:32],
+                        "card_name": (isu.design or isu.title)[:200],
+                        "language": (isu.language or "English")[:32],
+                        "source_name": isu.source_id[:64],
+                    },
+                )
+                projected["static_card"] += 1
+
+        counts.update(projected)
+        return counts

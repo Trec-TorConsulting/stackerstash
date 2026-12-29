@@ -48,6 +48,7 @@ TABLE_SPECS: list[dict[str, Any]] = [
         "name": "metallurgy_specs",
         "file": "metallurgy_specs.csv",
         "pk": "spec_id",
+        "consumers": ["apps.catalog.reference_data.constants"],
         "schema": """
             CREATE TABLE metallurgy_specs (
                 spec_id TEXT PRIMARY KEY,
@@ -86,6 +87,7 @@ TABLE_SPECS: list[dict[str, Any]] = [
         "name": "coin_master_catalog",
         "file": "coin_master_catalog.csv",
         "pk": "ref_key",
+        "consumers": ["apps.catalog.hydration", "apps.catalog.spot_checks"],
         "schema": """
             CREATE TABLE coin_master_catalog (
                 ref_key TEXT PRIMARY KEY,
@@ -116,6 +118,7 @@ TABLE_SPECS: list[dict[str, Any]] = [
         "name": "varieties_and_errors",
         "file": "varieties_and_errors.csv",
         "pk": "variety_id",
+        "consumers": ["apps.catalog.spot_checks"],
         "schema": """
             CREATE TABLE varieties_and_errors (
                 variety_id TEXT PRIMARY KEY,
@@ -155,6 +158,7 @@ TABLE_SPECS: list[dict[str, Any]] = [
         "name": "slab_and_barcode_rules",
         "file": "slab_and_barcode_rules.csv",
         "pk": "service_code",
+        "consumers": ["apps.catalog.reference_data.cert_patterns", "frontend/src/data/certRules.json", "mobile/src/data/certRules.json"],
         "schema": """
             CREATE TABLE slab_and_barcode_rules (
                 service_code TEXT PRIMARY KEY,
@@ -181,6 +185,7 @@ TABLE_SPECS: list[dict[str, Any]] = [
         "name": "pmd_rules",
         "file": "pmd_rules.csv",
         "pk": "rule_id",
+        "consumers": ["apps.catalog.spot_checks"],
         "schema": """
             CREATE TABLE pmd_rules (
                 rule_id TEXT PRIMARY KEY,
@@ -201,6 +206,7 @@ TABLE_SPECS: list[dict[str, Any]] = [
         "name": "us_series",
         "file": "us_series_master.csv",
         "pk": None,
+        "consumers": ["apps.catalog.reference_data.value_drivers"],
         "schema": None,
         "indexes": [],
     },
@@ -208,6 +214,7 @@ TABLE_SPECS: list[dict[str, Any]] = [
         "name": "modern_bullion",
         "file": "modern_bullion.csv",
         "pk": None,
+        "consumers": ["apps.catalog.canonical_loader"],
         "schema": None,
         "indexes": [],
     },
@@ -215,6 +222,7 @@ TABLE_SPECS: list[dict[str, Any]] = [
         "name": "counterfeit_diagnostics",
         "file": "counterfeit_diagnostics.csv",
         "pk": "diagnostic_id",
+        "consumers": ["apps.catalog.spot_checks"],
         "schema": None,
         "indexes": [],
     },
@@ -222,6 +230,7 @@ TABLE_SPECS: list[dict[str, Any]] = [
         "name": "world_ancient",
         "file": "world_ancient_taxonomy.csv",
         "pk": "corpus_id",
+        "consumers": ["apps.catalog.canonical_loader"],
         "schema": None,
         "indexes": [],
     },
@@ -229,6 +238,7 @@ TABLE_SPECS: list[dict[str, Any]] = [
         "name": "banknotes",
         "file": "banknote_rules.csv",
         "pk": "record_id",
+        "consumers": ["apps.catalog.spot_checks", "apps.catalog.goldback"],
         "schema": None,
         "indexes": [],
     },
@@ -236,6 +246,7 @@ TABLE_SPECS: list[dict[str, Any]] = [
         "name": "cards_ocr",
         "file": "cards_ocr.csv",
         "pk": "record_id",
+        "consumers": ["apps.catalog.reference_catalog"],
         "schema": None,
         "indexes": [],
     },
@@ -243,6 +254,7 @@ TABLE_SPECS: list[dict[str, Any]] = [
         "name": "bullion_refiners",
         "file": "bullion_refiners.csv",
         "pk": "refiner_id",
+        "consumers": ["apps.catalog.reference_data.refiners"],
         "schema": None,
         "indexes": [],
     },
@@ -250,6 +262,7 @@ TABLE_SPECS: list[dict[str, Any]] = [
         "name": "storage_fit",
         "file": "storage_fit.csv",
         "pk": None,
+        "consumers": ["apps.catalog.reference_data.storage_fit"],
         "schema": None,
         "indexes": [],
     },
@@ -257,6 +270,7 @@ TABLE_SPECS: list[dict[str, Any]] = [
         "name": "fractional_cards",
         "file": "fractional_cards.csv",
         "pk": "item_id",
+        "consumers": ["apps.catalog.fractional_metal"],
         "schema": None,
         "indexes": [],
     },
@@ -264,13 +278,7 @@ TABLE_SPECS: list[dict[str, Any]] = [
         "name": "collector_sets",
         "file": "collector_sets.csv",
         "pk": "set_id",
-        "schema": None,
-        "indexes": [],
-    },
-    {
-        "name": "dealer_rules",
-        "file": "dealer_rules.csv",
-        "pk": None,
+        "consumers": ["apps.catalog.collection_completeness"],
         "schema": None,
         "indexes": [],
     },
@@ -280,6 +288,7 @@ TABLE_SPECS: list[dict[str, Any]] = [
         "file": "sources.csv",
         "pk": "source_id",
         "canonical": True,
+        "consumers": ["apps.catalog.canonical_loader", "apps.catalog.reference_catalog"],
         "schema": None,
         "indexes": [],
     },
@@ -288,6 +297,7 @@ TABLE_SPECS: list[dict[str, Any]] = [
         "file": "issuers.csv",
         "pk": "issuer_id",
         "canonical": True,
+        "consumers": ["apps.catalog.canonical_loader"],
         "schema": None,
         "indexes": [],
     },
@@ -296,6 +306,7 @@ TABLE_SPECS: list[dict[str, Any]] = [
         "file": "mints.csv",
         "pk": "mint_id",
         "canonical": True,
+        "consumers": ["apps.catalog.canonical_loader"],
         "schema": None,
         "indexes": [],
     },
@@ -304,6 +315,7 @@ TABLE_SPECS: list[dict[str, Any]] = [
         "file": "types.csv",
         "pk": "type_id",
         "canonical": True,
+        "consumers": ["apps.catalog.canonical_loader", "apps.catalog.reference_catalog"],
         "schema": None,
         "indexes": [],
     },
@@ -312,6 +324,7 @@ TABLE_SPECS: list[dict[str, Any]] = [
         "file": "specs.csv",
         "pk": "spec_id",
         "canonical": True,
+        "consumers": ["apps.catalog.canonical_loader", "apps.catalog.reference_catalog"],
         "schema": None,
         "indexes": [],
     },
@@ -320,6 +333,7 @@ TABLE_SPECS: list[dict[str, Any]] = [
         "file": "issues.csv",
         "pk": "issue_id",
         "canonical": True,
+        "consumers": ["apps.catalog.canonical_loader", "apps.catalog.reference_catalog"],
         "schema": None,
         "indexes": [],
     },
@@ -328,6 +342,7 @@ TABLE_SPECS: list[dict[str, Any]] = [
         "file": "estimates.csv",
         "pk": "estimate_id",
         "canonical": True,
+        "consumers": ["apps.catalog.canonical_loader", "apps.catalog.reference_catalog"],
         "schema": None,
         "indexes": [],
     },
@@ -336,6 +351,7 @@ TABLE_SPECS: list[dict[str, Any]] = [
         "file": "aliases.csv",
         "pk": "alias_key",
         "canonical": True,
+        "consumers": ["apps.catalog.canonical_loader", "apps.catalog.reference_catalog"],
         "schema": None,
         "indexes": [],
     },
@@ -344,6 +360,7 @@ TABLE_SPECS: list[dict[str, Any]] = [
         "file": "field_sources.csv",
         "pk": None,
         "canonical": True,
+        "consumers": ["apps.catalog.canonical_loader", "apps.catalog.reference_catalog"],
         "schema": None,
         "indexes": [],
     },
@@ -772,14 +789,14 @@ def _validate_corpus(tables: dict[str, tuple[list[str], list[dict[str, Any]]]]) 
                 try:
                     re.compile(pat)
                 except re.error as exc:
-                    raise ValueError(f"[slab_and_barcode_rules] Invalid {col} for {r['service_code']}: {exc}")
+                    raise ValueError(f"[slab_and_barcode_rules] Invalid {col} for {r['service_code']}: {exc}") from exc
     for r in tables["cards_ocr"][1]:
         pat = str(r.get("collector_number_regex") or "").strip()
         if pat:
             try:
                 re.compile(pat)
             except re.error as exc:
-                raise ValueError(f"[cards_ocr] Invalid regex in {r.get('record_id')}: {exc}")
+                raise ValueError(f"[cards_ocr] Invalid regex in {r.get('record_id')}: {exc}") from exc
 
     # 5. Domain invariants: Part 8 keywords/diagnostics non-empty; NOTE-GB-001 = 0.0005 ozt; Part 14 math <= 1%.
     for r in tables["world_ancient"][1]:
@@ -1183,7 +1200,7 @@ def _build_sqlite(
                         else:
                             row_vals.append("" if raw is None else str(raw))
                     values.append(tuple(row_vals))
-                conn.executemany(f'INSERT INTO "{tname}" ({col_sql}) VALUES ({placeholders})', values)
+                conn.executemany(f'INSERT INTO "{tname}" ({col_sql}) VALUES ({placeholders})', values)  # noqa: S608  # nosec B608
                 for idx_sql in spec["indexes"]:
                     conn.execute(idx_sql)
             else:
@@ -1197,7 +1214,7 @@ def _build_sqlite(
                 placeholders = ",".join("?" for _ in headers)
                 col_sql = ",".join(f'"{c}"' for c in headers)
                 conn.executemany(
-                    f'INSERT INTO "{tname}" ({col_sql}) VALUES ({placeholders})',
+                    f'INSERT INTO "{tname}" ({col_sql}) VALUES ({placeholders})',  # noqa: S608  # nosec B608
                     [tuple("" if r.get(c) is None else str(r.get(c)) for c in headers) for r in rows],
                 )
                 if pk:
@@ -1211,186 +1228,86 @@ def _build_sqlite(
         conn.close()
 
 
-def _sync_world_ancient_pack(packs_dir: Path, world_rows: list[dict[str, Any]]) -> None:
-    """Keep corpus_world_and_ancient.json synchronized with ALL rows of world_ancient_taxonomy.csv."""
-    pack_path = packs_dir / "numismatics" / "corpus_world_and_ancient.json"
-    if not pack_path.exists():
-        return
-    by_id = {str(r.get("corpus_id") or "").strip(): r for r in world_rows if str(r.get("corpus_id") or "").strip()}
-    existing = json.loads(pack_path.read_text(encoding="utf-8"))
-    kept: list[dict[str, Any]] = []
-    seen_src_ids: set[str] = set()
-    updated = False
-    for row in existing:
-        src_id = str((row.get("extra_specs") or {}).get("source_id") or "").strip()
-        if not src_id:
-            rk = str(row.get("ref_key") or "")
-            for cid in by_id:
-                if cid.lower().replace("-", "_") in rk:
-                    src_id = cid
-                    break
-        if src_id and src_id not in by_id:
-            updated = True
-            continue
-        if not src_id and str(row.get("ref_key") or "").startswith("wa_"):
-            updated = True
-            continue
-        if src_id:
-            seen_src_ids.add(src_id)
-        match = by_id.get(src_id)
-        if match:
-            kws = [k.strip().upper() for k in re.split(r"[,;]+", str(match.get("ocr_keywords") or "")) if k.strip()]
-            diag = str(match.get("diagnostics") or "").strip()
-            if kws and not row.get("keywords"):
-                row["keywords"] = kws
-                updated = True
-            extra = dict(row.get("extra_specs") or {})
-            if diag and extra.get("diagnostics") != diag:
-                extra["diagnostics"] = diag
-                updated = True
-            if match.get("citation_publisher") and extra.get("citation_publisher") != match["citation_publisher"]:
-                extra["citation_publisher"] = match["citation_publisher"]
-                updated = True
-            if match.get("citation_locator") and extra.get("citation_locator") != match["citation_locator"]:
-                extra["citation_locator"] = match["citation_locator"]
-                updated = True
-            row["extra_specs"] = extra
-            if match.get("citation_publisher") and row.get("citation_publisher") != match["citation_publisher"]:
-                row["citation_publisher"] = match["citation_publisher"]
-                updated = True
-            if match.get("citation_locator") and row.get("citation_locator") != match["citation_locator"]:
-                row["citation_locator"] = match["citation_locator"]
-                updated = True
-        kept.append(row)
-    existing = kept
-    for cid, match in by_id.items():
-        if cid in seen_src_ids:
-            continue
-        rk = f"wa_{re.sub(r'[^a-z0-9]+', '_', cid.lower()).strip('_')}"
-        country = str(match.get("issuing_authority") or match.get("country_or_era") or match.get("country") or "World").strip()
-        series = str(match.get("denomination_or_type") or match.get("series_or_type") or match.get("series") or cid).strip()
-        denom = str(match.get("denomination_or_type") or match.get("denomination") or "").strip()
-        metal_raw = str(match.get("metal_alloy") or match.get("metal") or match.get("composition") or "").upper()
-        metal_type = "SILVER" if "SILVER" in metal_raw or "AG" in metal_raw else (
-            "GOLD" if "GOLD" in metal_raw or "AU" in metal_raw else (
-                "PLATINUM" if "PLATINUM" in metal_raw else (
-                    "COPPER" if "COPPER" in metal_raw or "BRONZE" in metal_raw else "NONE"
-                )
-            )
-        )
-        kws = [k.strip().upper() for k in re.split(r"[,;]+", str(match.get("ocr_keywords") or "")) if k.strip()]
-        if not kws:
-            kws = [series.upper()[:40]]
-        existing.append({
-            "ref_key": rk[:100],
-            "item_kind": "COIN",
-            "title": f"{country} {series}".strip()[:180],
-            "series": series[:120],
-            "country": country[:80],
-            "denomination": denom[:60],
-            "metal_type": metal_type,
-            "composition": str(match.get("metal_alloy") or match.get("composition") or match.get("metal") or "")[:120],
-            "keywords": kws[:16],
-            "source_name": str(match.get("source_name") or "CORPUS_WORLD_ANCIENT").strip(),
-            "citation_publisher": str(match.get("citation_publisher") or "").strip(),
-            "citation_locator": str(match.get("citation_locator") or "").strip(),
-            "extra_specs": {
-                "source_id": cid,
-                "diagnostics": str(match.get("diagnostics") or "").strip(),
-                "era": str(match.get("region_era") or match.get("era") or "").strip(),
-                "nomisma_concept": str(match.get("nomisma_concept") or "").strip(),
-                "citation_publisher": str(match.get("citation_publisher") or "").strip(),
-                "citation_locator": str(match.get("citation_locator") or "").strip(),
-            },
-        })
-        updated = True
-    if updated:
-        pack_path.write_text(json.dumps(existing, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+def validate_table_consumers(table_specs: list[dict[str, Any]]) -> None:
+    """Fail compilation if any published table declares zero runtime consumers."""
+    orphans = [
+        str(spec.get("name") or "?")
+        for spec in table_specs
+        if not [c for c in (spec.get("consumers") or []) if str(c).strip()]
+    ]
+    if orphans:
+        raise ValueError(f"Orphan corpus table(s) with no declared consumer: {', '.join(orphans)}")
 
 
-def _sync_banknote_pack(packs_dir: Path, bn_rows: list[dict[str, Any]]) -> None:
-    """Keep corpus_banknote_rules.json synchronized with ALL banknote_rules.csv rows and Goldback accuracy."""
-    pack_path = packs_dir / "banknotes" / "corpus_banknote_rules.json"
-    if not pack_path.exists():
-        return
-    by_id = {
-        str(r.get("record_id") or r.get("corpus_id") or r.get("rule_id") or "").strip(): r
-        for r in bn_rows
-        if str(r.get("record_id") or r.get("corpus_id") or r.get("rule_id") or "").strip()
-    }
-    existing = json.loads(pack_path.read_text(encoding="utf-8"))
-    kept: list[dict[str, Any]] = []
-    seen_ids: set[str] = set()
-    updated = False
-    for row in existing:
-        rk = str(row.get("ref_key") or "").lower()
-        src_id = str((row.get("extra_specs") or {}).get("source_id") or "").strip()
-        if src_id and src_id not in by_id:
-            updated = True
-            continue
-        if not src_id and rk.startswith("bn_"):
-            updated = True
-            continue
-        if src_id:
-            seen_ids.add(src_id)
-        match = by_id.get(src_id)
-        if match:
-            extra = dict(row.get("extra_specs") or {})
-            if match.get("source_name") and row.get("source_name") != match["source_name"]:
-                row["source_name"] = match["source_name"]
-                updated = True
-            if match.get("citation_publisher") and row.get("citation_publisher") != match["citation_publisher"]:
-                row["citation_publisher"] = match["citation_publisher"]
-                extra["citation_publisher"] = match["citation_publisher"]
-                updated = True
-            if match.get("citation_locator") and row.get("citation_locator") != match["citation_locator"]:
-                row["citation_locator"] = match["citation_locator"]
-                extra["citation_locator"] = match["citation_locator"]
-                updated = True
-            row["extra_specs"] = extra
-        if "note_gb_001" in rk or (
-            "1/2" in str(row.get("title") or "") and "goldback" in str(row.get("title") or "").lower()
+def _expected_generated_files(corpus_dir: Path, tables: dict[str, tuple[list[str], list[dict[str, Any]]]]) -> dict[Path, bytes]:
+    """Compute exact byte contents for every generated backend/web/mobile data file."""
+    out: dict[Path, bytes] = {}
+    ping_src = corpus_dir / "acoustic_ping_profiles.json"
+    if ping_src.exists():
+        raw = ping_src.read_bytes()
+        for rel in (
+            "backend/apps/catalog/reference_data/acoustic_ping_profiles.json",
+            "frontend/src/data/acousticPingProfiles.json",
+            "mobile/src/data/acousticPingProfiles.json",
         ):
-            extra = dict(row.get("extra_specs") or {})
-            if "0.00025" in json.dumps(extra):
-                extra["gold_or_silver_backing"] = "0.0005 ozt (0.01555 g) .9999 Au"
-                row["extra_specs"] = extra
-                updated = True
-        kept.append(row)
-    existing = kept
-    for rid, r in by_id.items():
-        if rid in seen_ids:
-            continue
-        rk = f"bn_{re.sub(r'[^a-z0-9]+', '_', rid.lower()).strip('_')}"
-        if any(str(e.get("ref_key") or "").lower() == rk for e in existing):
-            continue
-        title = str(r.get("note_or_series_type") or r.get("title") or rid).strip()
-        country = str(r.get("country_or_issuer") or r.get("country") or ("United States" if "u.s." in title.lower() or "us " in title.lower() else "World")).strip()
-        existing.append({
-            "ref_key": rk[:100],
-            "record_kind": "BANKNOTE",
-            "title": title[:180],
-            "country": country[:80],
-            "denomination": str(r.get("denomination") or "")[:40],
-            "series": str(r.get("years_or_series") or r.get("series_years") or "")[:60],
-            "seal_color": str(r.get("seal_color") or "")[:30],
-            "pick_number": str(r.get("pick_number") or "")[:40],
-            "friedberg_number": str(r.get("friedberg_number") or "")[:40],
-            "keywords": [k.strip().upper() for k in re.split(r"[,;]+", f"{country}, {title}") if k.strip()][:12],
-            "source_name": str(r.get("source_name") or "CORPUS_BANKNOTES").strip(),
-            "citation_publisher": str(r.get("citation_publisher") or "").strip(),
-            "citation_locator": str(r.get("citation_locator") or "").strip(),
-            "extra_specs": {
-                "source_id": rid,
-                "security_features": str(r.get("security_features") or r.get("local_id_guardrails") or "").strip(),
-                "demonetized": str(r.get("demonetized") or "").strip(),
-                "citation_publisher": str(r.get("citation_publisher") or "").strip(),
-                "citation_locator": str(r.get("citation_locator") or "").strip(),
+            out[ROOT / rel] = raw
+
+    elig_src = corpus_dir / "designation_eligibility.json"
+    if elig_src.exists():
+        raw = elig_src.read_bytes()
+        for rel in (
+            "backend/apps/catalog/reference_data/designation_eligibility.json",
+            "frontend/src/data/designation_eligibility.json",
+            "mobile/src/data/designation_eligibility.json",
+        ):
+            out[ROOT / rel] = raw
+
+    if "slab_and_barcode_rules" in tables:
+        slab_rows = sorted(
+            tables["slab_and_barcode_rules"][1],
+            key=lambda r: int(r.get("disambiguation_priority") or 999),
+        )
+        cert_payload = json.dumps(
+            {
+                "schema_version": 1,
+                "rules": [
+                    {
+                        "service_code": r.get("service_code", ""),
+                        "asset_class": r.get("asset_class", ""),
+                        "cert_regex": r.get("cert_regex", ""),
+                        "url_regex": r.get("url_regex", ""),
+                        "verify_url_template": r.get("verify_url_template", ""),
+                        "disambiguation_priority": int(r.get("disambiguation_priority") or 999),
+                    }
+                    for r in slab_rows
+                ],
             },
-        })
-        updated = True
-    if updated:
-        pack_path.write_text(json.dumps(existing, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            indent=2,
+            ensure_ascii=False,
+        ) + "\n"
+        raw = cert_payload.encode("utf-8")
+        out[ROOT / "frontend/src/data/certRules.json"] = raw
+        out[ROOT / "mobile/src/data/certRules.json"] = raw
+    return out
+
+
+def check_generated_client_drift(expected: dict[Path, bytes]) -> list[str]:
+    """Return list of generated files missing or differing from canonical corpus output."""
+    drifted: list[str] = []
+    for path, content in sorted(expected.items()):
+        if not path.exists() or path.read_bytes() != content:
+            drifted.append(str(path.relative_to(ROOT)) if str(path).startswith(str(ROOT)) else str(path))
+    return drifted
+
+
+def _write_generated_files(expected: dict[Path, bytes]) -> dict[str, str]:
+    hashes: dict[str, str] = {}
+    for path, content in sorted(expected.items()):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(content)
+        rel = str(path.relative_to(ROOT)) if str(path).startswith(str(ROOT)) else str(path)
+        hashes[rel] = _sha256_bytes(content)
+    return hashes
 
 
 def compile_corpus(
@@ -1400,7 +1317,9 @@ def compile_corpus(
     compiled_dir: Path = DEFAULT_COMPILED_DIR,
     packs_dir: Path = DEFAULT_PACKS_DIR,
     skip_packs: bool = False,
+    check_drift: bool = False,
 ) -> dict[str, Any]:
+    validate_table_consumers(TABLE_SPECS)
     meta = _parse_manifest_yaml(corpus_dir / "manifest.yaml")
     tables: dict[str, tuple[list[str], list[dict[str, Any]]]] = {}
     for spec in TABLE_SPECS:
@@ -1590,10 +1509,31 @@ def compile_corpus(
     # Package compressed SQLite DB inside backend/ compiled dir so Docker images serve /api/corpus/sqlite/<ver>.sqlite.gz
     (compiled_dir / "stackerstash_corpus.sqlite.gz").write_bytes(sqlite_gz_bytes)
 
-    # 3. Synchronize additive fixture packs for Django seeding
-    if not skip_packs:
-        _sync_world_ancient_pack(packs_dir, tables["world_ancient"][1])
-        _sync_banknote_pack(packs_dir, tables["banknotes"][1])
+    # 3. Generate synchronized backend/web/mobile client files (or fail on drift)
+    generated_expected = _expected_generated_files(corpus_dir, tables)
+    if check_drift:
+        drifted = check_generated_client_drift(generated_expected)
+        if drifted:
+            raise ValueError("Generated client data drift detected:\n" + "\n".join(f"  - {d}" for d in drifted))
+        generated_hashes = {
+            (str(p.relative_to(ROOT)) if str(p).startswith(str(ROOT)) else str(p)): _sha256_bytes(c)
+            for p, c in sorted(generated_expected.items())
+        }
+    else:
+        generated_hashes = _write_generated_files(generated_expected)
+
+    build_manifest["tables"] = [s["name"] for s in TABLE_SPECS]
+    build_manifest["generated_files"] = generated_hashes
+    (build_dir / "manifest.json").write_text(
+        json.dumps(build_manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    rt_manifest["tables"] = [s["name"] for s in TABLE_SPECS]
+    rt_manifest["generated_files"] = generated_hashes
+    (compiled_dir / "manifest.json").write_text(
+        json.dumps(rt_manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+
+    _ = (packs_dir, skip_packs)
 
     print(
         f"Compiled {len(TABLE_SPECS)} relational tables ({total_rows} rows) -> "
@@ -1609,6 +1549,7 @@ def main() -> int:
     parser.add_argument("--compiled-dir", type=Path, default=DEFAULT_COMPILED_DIR)
     parser.add_argument("--packs-dir", type=Path, default=DEFAULT_PACKS_DIR)
     parser.add_argument("--skip-packs", action="store_true")
+    parser.add_argument("--check-drift", action="store_true", help="Fail if generated client files drifted.")
     args = parser.parse_args()
     compile_corpus(
         corpus_dir=args.corpus_dir,
@@ -1616,6 +1557,7 @@ def main() -> int:
         compiled_dir=args.compiled_dir,
         packs_dir=args.packs_dir,
         skip_packs=args.skip_packs,
+        check_drift=args.check_drift,
     )
     return 0
 

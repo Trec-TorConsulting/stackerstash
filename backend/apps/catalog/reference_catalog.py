@@ -1684,6 +1684,13 @@ def resolve_canonical_issue(ref_or_id: str) -> dict[str, Any] | None:
     return None
 
 
+def load_cards_ocr_rules() -> list[dict[str, Any]]:
+    """Load card OCR pattern rules from the compiled cards_ocr corpus chunk."""
+    from apps.catalog.corpus_runtime import load_compiled_chunk
+
+    return load_compiled_chunk("cards_ocr")
+
+
 def match_static_reference(
     ocr_text: str,
     hints: dict[str, Any] | None = None,

@@ -3,6 +3,13 @@ from __future__ import annotations
 import re
 from typing import Any
 
+
+def load_us_series_corpus() -> list[dict[str, Any]]:
+    """Load U.S. series master rows from the compiled us_series corpus chunk."""
+    from apps.catalog.corpus_runtime import load_compiled_chunk
+
+    return load_compiled_chunk("us_series")
+
 # ---------------------------------------------------------------------------
 # Grading Service Tiers & Third-Tier / Self-Slabber Recognition
 # ---------------------------------------------------------------------------

@@ -305,3 +305,12 @@ Deterministic confidence gate (`backend/apps/vision/confidence_gate.py` & `mobil
 - `bullion_refiners.csv`: `242` rows (synced to `backend/apps/catalog/reference_data/bullion_refiners.csv`, matched dynamically in `lookup_refiner_stamp()`).
 - `varieties_and_errors.csv`: `418` rows; `die_marker_overlays.json`: `37` overlays (mirrored in `frontend/src/data/` and `mobile/src/data/`).
 - Batch cert-population command: `backend/apps/catalog/management/commands/sync_cert_populations.py`.
+
+## 5. Single-Source Canonical Pipeline (`kb-foundation-2`)
+
+The canonical corpus (`data/corpus/{sources,issuers,mints,types,specs,issues,estimates,aliases,field_sources}.csv`) is the single authored source of truth:
+- `dealer_rules` is dropped from `TABLE_SPECS` (bullion facts reside in canonical `BULLION` issues).
+- Every published table in `TABLE_SPECS` declares at least one runtime consumer (`validate_table_consumers`).
+- `scripts/compile_static_corpus.py` generates synchronized client JSONs (`acousticPingProfiles.json`, `designation_eligibility.json`, `certRules.json`) for backend, web, and mobile, enforced by `--check-drift` in CI.
+- `apps.catalog.canonical_loader.sync_canonical_corpus_lossless()` performs one atomic lossless sync into `Corpus*` and `Static*Spec` tables (mapping only `SURVIVAL_MS65` to `survival_estimate_ms65`, never `SURVIVAL_MS`).
+- `apps.catalog.corpus_runtime.load_compiled_chunk()` backs runtime consumers (`storage_fit`, `pmd_rules`, `cards_ocr`, `cert_patterns`, `goldback`, `constants`, `value_drivers`, `collector_sets`).

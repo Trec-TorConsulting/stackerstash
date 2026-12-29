@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 import re
 from collections import Counter
 from typing import Any
@@ -13,6 +14,8 @@ from apps.catalog.collection_learning import (
 )
 from apps.catalog.collection_models import CollectionLearning, CollectionPack, CollectionPackSlot
 from apps.catalog.models import CollectionItem
+
+logger = logging.getLogger(__name__)
 
 
 def _norm(s: str | None) -> str:
@@ -67,7 +70,7 @@ def _infer_set_keys_for_item(item: CollectionItem) -> list[str]:
         elif _norm(pack.name) in title:
             keys.append(pack.set_key)
     # Learning item→set
-    from apps.catalog.collection_learning import item_fingerprint, item_cache_key
+    from apps.catalog.collection_learning import item_cache_key, item_fingerprint
 
     fp = item_fingerprint(
         {
@@ -369,7 +372,8 @@ def _load_series_slots_from_fixture_packs() -> dict[str, list[dict[str, Any]]]:
             continue
         try:
             rows = json.loads(path.read_text(encoding="utf-8"))
-        except Exception:
+        except Exception as exc:
+            logger.debug("Skipping unreadable numismatics pack %s: %s", path, exc)
             continue
         if not isinstance(rows, list):
             continue
@@ -454,10 +458,39 @@ def _upsert_pack(
     return was_created
 
 
+def load_corpus_set_templates() -> list[dict[str, Any]]:
+    """Load published collection set templates from compiled collector_sets chunk."""
+    from apps.catalog.corpus_runtime import load_compiled_chunk
+
+    return load_compiled_chunk("collector_sets")
+
+
 def seed_core_collection_packs() -> int:
     """Idempotent CORE seeds: full checklists derived from static identify packs/DB."""
     created = 0
     active_set_keys: set[str] = set()
+    for row in load_corpus_set_templates():
+        set_id = str(row.get("set_id") or "").strip()
+        set_name = str(row.get("set_name") or row.get("name") or set_id).strip()
+        if not set_id or not set_name:
+            continue
+        set_key = f"corpus-{_slug(set_id)}"
+        active_set_keys.add(set_key)
+        cat_raw = str(row.get("category") or row.get("asset_class") or "COIN").upper()
+        cat = (
+            CollectionPack.Category.PAPER
+            if "PAPER" in cat_raw or "NOTE" in cat_raw
+            else (CollectionPack.Category.CARD if "CARD" in cat_raw else CollectionPack.Category.COIN)
+        )
+        if _upsert_pack(
+            set_key=set_key,
+            name=set_name[:120],
+            category=cat,
+            match_criteria={"series": set_name},
+            slots=[{"slot_key": _slug(set_id), "label": set_name}],
+            supports_condition_cues=False,
+        ):
+            created += 1
     series_slots = _load_series_slots_from_db()
     if not series_slots or sum(len(v) for v in series_slots.values()) < 50:
         # Prefer fixtures when DB corpus is empty/demo-scale
@@ -528,9 +561,9 @@ def seed_core_collection_packs() -> int:
 
     # Card packs from StaticCardSpec non-index rows when present
     try:
-        from apps.catalog.reference_models import StaticCardSpec
-
         from collections import defaultdict
+
+        from apps.catalog.reference_models import StaticCardSpec
 
         by_set: dict[tuple[str, str], list] = defaultdict(list)
         for c in StaticCardSpec.objects.exclude(card_number__iexact="SET_INDEX").exclude(card_number=""):
@@ -560,8 +593,8 @@ def seed_core_collection_packs() -> int:
                 supports_condition_cues=False,
             ):
                 created += 1
-    except Exception:
-        pass
+    except Exception as exc:
+        logger.debug("Skipping StaticCardSpec pack seeding: %s", exc)
 
     # Minimal Pokémon Base fallback if no card rows yet (keeps category covered)
     if not CollectionPack.objects.filter(category=CollectionPack.Category.CARD).exists():

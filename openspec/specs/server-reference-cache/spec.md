@@ -140,7 +140,7 @@ The system SHALL map physical item dimensions and categories to compatible stora
 - **THEN** the system returns the matching Air-Tite direct-fit/ring capsule code (`H40.6` / `H38`) and standard Mint tube/monster box counts (`20 per tube / 500 per box`)
 
 ### Requirement: Static certification verification patterns and client-side barcode decoding
-The system SHALL maintain synchronized cert verification URL templates, hyphen-preserving sanitization, barcode parsers, grading designations, and Goldback denominations between backend `reference_data` and frontend `certPatterns.ts` / `specificationsCatalog.ts`.
+The system SHALL generate from the corpus synchronized cert verification URL templates, hyphen-preserving sanitization, barcode parsers, grading designations, and Goldback denominations between backend `reference_data` and frontend `certPatterns.ts` / `specificationsCatalog.ts`.
 
 #### Scenario: Direct cert verification link generation
 - **WHEN** an item possesses a known grading service and certification number

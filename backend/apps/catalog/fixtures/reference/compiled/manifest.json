@@ -2,11 +2,11 @@
   "version": "2026.12.29",
   "schema_version": "2.0.0",
   "policy": "facts-only-no-static-usd-prices",
-  "source_table_count": 25,
-  "total_rows": 5248,
+  "source_table_count": 24,
+  "total_rows": 5203,
   "license_summary": {
     "CC-BY-SA-4.0": 95,
-    "Clean-Room-Facts": 471,
+    "Clean-Room-Facts": 426,
     "FACTUAL_NON_COPYRIGHTABLE": 26,
     "Public-Domain": 1152,
     "Unknown": 3504
@@ -101,12 +101,6 @@
       "sha256": "1e9e3c8bc4caaa1e61dbeafc13ec44a77ea83fdd010876d9173fe0a71eef0195",
       "bytes": 36267,
       "row_count": 44
-    },
-    "dealer_rules": {
-      "file": "chunks/dealer_rules.json",
-      "sha256": "3f908df82b804e99ac8160f8841f492e2606a10c237109fab1c5a858261ab168",
-      "bytes": 44277,
-      "row_count": 45
     },
     "sources": {
       "file": "chunks/sources.json",
@@ -340,5 +334,41 @@
         }
       ]
     }
+  },
+  "tables": [
+    "metallurgy_specs",
+    "coin_master_catalog",
+    "varieties_and_errors",
+    "slab_and_barcode_rules",
+    "pmd_rules",
+    "us_series",
+    "modern_bullion",
+    "counterfeit_diagnostics",
+    "world_ancient",
+    "banknotes",
+    "cards_ocr",
+    "bullion_refiners",
+    "storage_fit",
+    "fractional_cards",
+    "collector_sets",
+    "sources",
+    "issuers",
+    "mints",
+    "types",
+    "specs",
+    "issues",
+    "estimates",
+    "aliases",
+    "field_sources"
+  ],
+  "generated_files": {
+    "backend/apps/catalog/reference_data/acoustic_ping_profiles.json": "a97ae2c86fbbdcbd791e7ab5b2af0c5688f56c933c4037549fb8750b7901a3f2",
+    "backend/apps/catalog/reference_data/designation_eligibility.json": "81c4d8cd06d3593de908f356eab2b6b3e162de5700a37c688bcac694caa46fc1",
+    "frontend/src/data/acousticPingProfiles.json": "a97ae2c86fbbdcbd791e7ab5b2af0c5688f56c933c4037549fb8750b7901a3f2",
+    "frontend/src/data/certRules.json": "6b8a0f07a214a3f8a9cd697be5b46dbf0eed4f1b80ceaad76978cd9e9a1429f8",
+    "frontend/src/data/designation_eligibility.json": "81c4d8cd06d3593de908f356eab2b6b3e162de5700a37c688bcac694caa46fc1",
+    "mobile/src/data/acousticPingProfiles.json": "a97ae2c86fbbdcbd791e7ab5b2af0c5688f56c933c4037549fb8750b7901a3f2",
+    "mobile/src/data/certRules.json": "6b8a0f07a214a3f8a9cd697be5b46dbf0eed4f1b80ceaad76978cd9e9a1429f8",
+    "mobile/src/data/designation_eligibility.json": "81c4d8cd06d3593de908f356eab2b6b3e162de5700a37c688bcac694caa46fc1"
   }
 }

@@ -4,6 +4,13 @@ import re
 from decimal import ROUND_HALF_UP, Decimal
 from typing import Any
 
+
+def load_metallurgy_specs_corpus() -> list[dict[str, Any]]:
+    """Load compiled metallurgy specifications from the single-source corpus."""
+    from apps.catalog.corpus_runtime import load_compiled_chunk
+
+    return load_compiled_chunk("metallurgy_specs")
+
 # ---------------------------------------------------------------------------
 # High-precision Unit Conversion Constants
 # ---------------------------------------------------------------------------
