@@ -550,10 +550,12 @@ def _issue_session_tokens(
     family_id=None,
 ) -> tuple[str, str]:
     raw_refresh = secrets.token_urlsafe(48)
+    effective_amr = list(amr) if amr else ["pwd"]
     ttl_seconds = int(getattr(settings, "JWT_REFRESH_TTL_SECONDS", 30 * 86400))
     session_kwargs: dict[str, Any] = {
         "user": user,
         "token_hash": hash_token(raw_refresh),
+        "amr": effective_amr,
         "user_agent": (request.headers.get("User-Agent") or "")[:255],
         "ip_address": get_client_ip(request)[:64],
         "expires_at": timezone.now() + timedelta(seconds=ttl_seconds),
@@ -561,7 +563,7 @@ def _issue_session_tokens(
     if family_id is not None:
         session_kwargs["family_id"] = family_id
     session = UserSession.objects.create(**session_kwargs)
-    return issue_access_token(user, amr=amr, sid=str(session.id)), raw_refresh
+    return issue_access_token(user, amr=effective_amr, sid=str(session.id)), raw_refresh
 
 
 @auth_router.post("/register", response={201: AuthResponse}, exclude_none=True)
@@ -697,6 +699,7 @@ def refresh_session(request, response: HttpResponse, payload: RefreshIn | None =
     next_raw = ""
     next_session_id = ""
     session_user = None
+    session_amr: list[str] = ["pwd"]
 
     with transaction.atomic():
         session = (
@@ -722,10 +725,16 @@ def refresh_session(request, response: HttpResponse, payload: RefreshIn | None =
             now = timezone.now()
             next_raw = secrets.token_urlsafe(48)
             ttl_seconds = int(getattr(settings, "JWT_REFRESH_TTL_SECONDS", 30 * 86400))
+            session_amr = (
+                [str(m) for m in session.amr if m]
+                if isinstance(session.amr, list) and session.amr
+                else ["pwd"]
+            )
             next_session = UserSession.objects.create(
                 user=session.user,
                 family_id=session.family_id,
                 token_hash=hash_token(next_raw),
+                amr=session_amr,
                 user_agent=(request.headers.get("User-Agent") or "")[:255],
                 ip_address=get_client_ip(request)[:64],
                 expires_at=now + timedelta(seconds=ttl_seconds),
@@ -754,7 +763,7 @@ def refresh_session(request, response: HttpResponse, payload: RefreshIn | None =
             return err_resp
         raise HttpError(401, "Refresh token expired.")
 
-    access_token = issue_access_token(session_user, sid=next_session_id)
+    access_token = issue_access_token(session_user, amr=session_amr, sid=next_session_id)
     set_cookie = used_cookie or _is_web_client(request)
     if set_cookie:
         _set_refresh_cookie(response, next_raw)
@@ -1043,6 +1052,10 @@ def mfa_disable(request, payload: MfaCodeIn):
         raise HttpError(400, "Invalid MFA code.")
     device.delete()
     MFARecoveryCode.objects.filter(user=user).delete()
+    for active_session in UserSession.objects.filter(user=user, revoked_at__isnull=True):
+        if isinstance(active_session.amr, list) and "totp" in active_session.amr:
+            active_session.amr = [m for m in active_session.amr if m != "totp"] or ["pwd"]
+            active_session.save(update_fields=["amr"])
     return {"detail": "MFA disabled."}
 
 

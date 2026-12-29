@@ -335,6 +335,47 @@ export interface AdminOverview {
   redis_healthy?: boolean;
 }
 
+export interface PlatformSettingItem {
+  key: string;
+  label: string;
+  group: "general" | "stripe" | "apple_iap" | "google_play" | string;
+  input_type: "boolean" | "url" | "secret" | "text" | "json_secret" | string;
+  is_secret: boolean;
+  description: string;
+  placeholder: string;
+  default_value: string;
+  is_configured: boolean;
+  source: "database" | "environment" | "unset" | string;
+  value: string;
+  masked_hint: string;
+  updated_at: string | null;
+  updated_by_email: string | null;
+}
+
+export interface AdminBillingReadiness {
+  stripe_live_mode: boolean | null;
+  stripe_monthly_tiers_ready: string[];
+  stripe_annual_tiers_ready: string[];
+  stripe_checkout_ready: boolean;
+  stripe_webhook_ready: boolean;
+  apple_iap_ready: boolean;
+  google_play_ready: boolean;
+  enforce_tiers: boolean;
+  app_base_url: string;
+  webhook_urls: {
+    stripe: string;
+    apple_asn: string;
+    google_rtdn: string;
+    [key: string]: string;
+  };
+}
+
+export interface AdminBillingSettingsResponse {
+  can_edit: boolean;
+  readiness: AdminBillingReadiness;
+  settings: PlatformSettingItem[];
+}
+
 export interface AdminUserRecord {
   id: string;
   email: string;
@@ -2287,6 +2328,23 @@ export const api = {
     const suffix = q ? `?q=${encodeURIComponent(q)}` : "";
     return apiFetch<AdminWorkspaceRecord[]>(`/admin/workspaces${suffix}`);
   },
+  adminBillingSettings: () =>
+    apiFetch<AdminBillingSettingsResponse>("/admin/settings/billing"),
+  adminUpsertBillingSetting: (settingKey: string, value: string) =>
+    apiFetch<AdminBillingSettingsResponse>(
+      `/admin/settings/billing/${encodePathSegment(settingKey)}`,
+      {
+        method: "PUT",
+        body: JSON.stringify({ value }),
+      }
+    ),
+  adminDeleteBillingSetting: (settingKey: string) =>
+    apiFetch<AdminBillingSettingsResponse>(
+      `/admin/settings/billing/${encodePathSegment(settingKey)}`,
+      {
+        method: "DELETE",
+      }
+    ),
   getPlans: () => apiFetch<PlanInfo[]>("/billing/plans"),
   getBillingStatus: () => apiFetch<BillingStatus>("/billing/status"),
   createCheckoutSession: (payload: {

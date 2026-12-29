@@ -254,6 +254,7 @@ class UserSession(models.Model):
     )
     family_id = models.UUIDField(default=uuid.uuid4, db_index=True)
     token_hash = models.CharField(max_length=64, unique=True)
+    amr = models.JSONField(default=list, blank=True)
     user_agent = models.CharField(max_length=255, blank=True, default="")
     ip_address = models.CharField(max_length=64, blank=True, default="")
     expires_at = models.DateTimeField()
@@ -428,6 +429,73 @@ class ProviderCredential(models.Model):
 
     def __str__(self) -> str:
         return f"{self.workspace.slug}:{self.provider}"
+
+
+class PlatformSetting(models.Model):
+    """Encrypted platform-wide settings (billing, IAP, enforcement) managed via /admin."""
+
+    class Key(models.TextChoices):
+        STRIPE_SECRET_KEY = "STRIPE_SECRET_KEY", "Stripe Secret Key"
+        STRIPE_WEBHOOK_SECRET = "STRIPE_WEBHOOK_SECRET", "Stripe Webhook Signing Secret"
+        STRIPE_PRICE_PLUS = "STRIPE_PRICE_PLUS", "Stripe Price ID — Plus (Monthly)"
+        STRIPE_PRICE_UNLIMITED = "STRIPE_PRICE_UNLIMITED", "Stripe Price ID — Unlimited (Monthly)"
+        STRIPE_PRICE_DEALER_PRO = "STRIPE_PRICE_DEALER_PRO", "Stripe Price ID — Dealer Pro (Monthly)"
+        STRIPE_PRICE_PLUS_ANNUAL = "STRIPE_PRICE_PLUS_ANNUAL", "Stripe Price ID — Plus (Annual)"
+        STRIPE_PRICE_UNLIMITED_ANNUAL = (
+            "STRIPE_PRICE_UNLIMITED_ANNUAL",
+            "Stripe Price ID — Unlimited (Annual)",
+        )
+        STRIPE_PRICE_DEALER_PRO_ANNUAL = (
+            "STRIPE_PRICE_DEALER_PRO_ANNUAL",
+            "Stripe Price ID — Dealer Pro (Annual)",
+        )
+        APPLE_SHARED_SECRET = "APPLE_SHARED_SECRET", "Apple App Store Shared Secret"
+        APPLE_BUNDLE_ID = "APPLE_BUNDLE_ID", "Apple Bundle ID"
+        GOOGLE_PLAY_SERVICE_ACCOUNT_JSON = (
+            "GOOGLE_PLAY_SERVICE_ACCOUNT_JSON",
+            "Google Play Service Account JSON",
+        )
+        GOOGLE_PLAY_PACKAGE_NAME = "GOOGLE_PLAY_PACKAGE_NAME", "Google Play Package Name"
+        BILLING_ENFORCE_TIERS = "BILLING_ENFORCE_TIERS", "Enforce Plan Tiers & Quotas"
+        APP_BASE_URL = "APP_BASE_URL", "App Base URL"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    key = models.CharField(max_length=64, choices=Key.choices, unique=True)
+    encrypted_value = models.TextField()
+    masked_hint = models.CharField(max_length=64, blank=True, default="")
+    updated_by = models.ForeignKey(
+        User,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="updated_platform_settings",
+    )
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ("key",)
+
+    def set_value(self, plaintext: str, *, is_secret: bool = True) -> None:
+        self.encrypted_value = encrypt_secret(plaintext)
+        if self.key == self.Key.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON:
+            import json as _json
+
+            try:
+                parsed = _json.loads(plaintext)
+                email = str(parsed.get("client_email") or "").strip() if isinstance(parsed, dict) else ""
+                self.masked_hint = f"JSON ({mask_secret(email)})" if email else "JSON configured"
+            except ValueError:
+                self.masked_hint = "JSON configured"
+        elif is_secret:
+            self.masked_hint = mask_secret(plaintext)
+        else:
+            self.masked_hint = plaintext[:64]
+
+    def get_value(self) -> str:
+        return decrypt_secret(self.encrypted_value)
+
+    def __str__(self) -> str:
+        return f"{self.key}"
 
 
 def get_owner_default_workspace(user: User) -> Workspace | None:
@@ -817,7 +885,9 @@ def get_user_usage_counts(user: User) -> tuple[int, int]:
 
 def get_user_entitlement_status(user: User) -> dict[str, Any]:
     """Evaluate active tier limits, enforcement toggle, and usage counts."""
-    enforce = bool(getattr(settings, "BILLING_ENFORCE_TIERS", True))
+    from .platform_settings import get_platform_bool
+
+    enforce = get_platform_bool("BILLING_ENFORCE_TIERS", True)
     sub = get_or_create_subscription(user)
     effective_tier = _resolve_effective_tier(sub)
     plan = PLAN_CATALOG.get(effective_tier, PLAN_CATALOG[PlanTier.FREE])

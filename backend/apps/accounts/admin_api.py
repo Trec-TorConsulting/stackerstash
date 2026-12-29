@@ -22,6 +22,7 @@ from .models import (
     AccountSubscription,
     PasswordResetToken,
     PlanTier,
+    PlatformSetting,
     ProviderCredential,
     User,
     UserMFADevice,
@@ -31,6 +32,11 @@ from .models import (
     get_owner_default_workspace,
     get_user_entitlement_status,
     record_audit_event,
+)
+from .platform_settings import (
+    SETTING_SPECS_BY_KEY,
+    build_admin_billing_settings_payload,
+    validate_platform_setting_value,
 )
 from .totp import hash_token
 
@@ -415,3 +421,105 @@ def update_user_subscription(
         request=request,
     )
     return _serialize_admin_user(target)
+
+
+class PlatformSettingItemOut(Schema):
+    key: str
+    label: str
+    group: str
+    input_type: str
+    is_secret: bool
+    description: str
+    placeholder: str
+    default_value: str = ""
+    is_configured: bool
+    source: str
+    value: str = ""
+    masked_hint: str = ""
+    updated_at: datetime | None = None
+    updated_by_email: str | None = None
+
+
+class AdminBillingReadinessOut(Schema):
+    stripe_live_mode: bool | None = None
+    stripe_monthly_tiers_ready: list[str]
+    stripe_annual_tiers_ready: list[str]
+    stripe_checkout_ready: bool
+    stripe_webhook_ready: bool
+    apple_iap_ready: bool
+    google_play_ready: bool
+    enforce_tiers: bool
+    app_base_url: str
+    webhook_urls: dict[str, str]
+
+
+class AdminBillingSettingsOut(Schema):
+    can_edit: bool
+    readiness: AdminBillingReadinessOut
+    settings: list[PlatformSettingItemOut]
+
+
+class PlatformSettingUpsertIn(Schema):
+    value: str
+
+
+@admin_router.get("/settings/billing", response=AdminBillingSettingsOut)
+def get_admin_billing_settings(request):
+    """Return platform-wide billing settings (masked secrets) and live readiness status."""
+    return build_admin_billing_settings_payload(can_edit=bool(request.user.is_superuser))
+
+
+@admin_router.put("/settings/billing/{setting_key}", response=AdminBillingSettingsOut)
+def upsert_admin_billing_setting(
+    request, setting_key: str, payload: PlatformSettingUpsertIn
+):
+    """Save an encrypted platform billing setting override (superuser only)."""
+    if not request.user.is_superuser:
+        raise HttpError(403, "Only a superuser can modify platform billing settings.")
+    spec = SETTING_SPECS_BY_KEY.get(setting_key)
+    if spec is None:
+        raise HttpError(400, "Unknown platform setting key.")
+    try:
+        cleaned = validate_platform_setting_value(setting_key, payload.value)
+    except ValueError as exc:
+        raise HttpError(400, str(exc)) from exc
+
+    row, _ = PlatformSetting.objects.get_or_create(key=setting_key)
+    row.set_value(cleaned, is_secret=spec.is_secret)
+    row.updated_by = request.user
+    row.save()
+
+    audit_diff: dict[str, object] = (
+        {"key": setting_key, "masked": True, "masked_hint": row.masked_hint}
+        if spec.is_secret
+        else {"key": setting_key, "value": cleaned}
+    )
+    record_audit_event(
+        action="admin.platform_setting.update",
+        actor=request.user,
+        target_model="PlatformSetting",
+        target_id=setting_key,
+        diff=audit_diff,
+        request=request,
+    )
+    return build_admin_billing_settings_payload(can_edit=True)
+
+
+@admin_router.delete("/settings/billing/{setting_key}", response=AdminBillingSettingsOut)
+def delete_admin_billing_setting(request, setting_key: str):
+    """Remove a DB override so the setting reverts to its environment default (superuser only)."""
+    if not request.user.is_superuser:
+        raise HttpError(403, "Only a superuser can modify platform billing settings.")
+    if setting_key not in SETTING_SPECS_BY_KEY:
+        raise HttpError(400, "Unknown platform setting key.")
+
+    PlatformSetting.objects.filter(key=setting_key).delete()
+    record_audit_event(
+        action="admin.platform_setting.delete",
+        actor=request.user,
+        target_model="PlatformSetting",
+        target_id=setting_key,
+        diff={"key": setting_key, "cleared": True},
+        request=request,
+    )
+    return build_admin_billing_settings_payload(can_edit=True)
