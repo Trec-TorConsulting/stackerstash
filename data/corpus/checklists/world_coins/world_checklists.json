@@ -1,0 +1,10 @@
+{
+  "core_silver_countries": ["Canada", "United Kingdom", "Australia", "Mexico", "Germany", "Switzerland"],
+  "calendars_supported": ["HIJRI", "SHAMSI", "THAI_BE", "ROC", "JAPANESE_ERA", "HEBREW", "ETHIOPIAN"],
+  "ancient_importers": ["OCRE", "CRRO", "PELLA"],
+  "expansion_checklists": {
+    "two_euro_commemoratives": {"status": "requires_ecb_feed_import"},
+    "bimetallic_coins": {"status": "checklist_registered"},
+    "chinese_cash_islamic_byzantine_medieval": {"status": "checklist_registered"}
+  }
+}
